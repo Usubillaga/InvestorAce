@@ -243,6 +243,13 @@ def report(r):
     return '\n'.join(lines) + '\n'
 
 
+def _plain(o):
+    """numpy scalars (counts, flags) as plain JSON numbers."""
+    if hasattr(o, 'item'):
+        return o.item()
+    raise TypeError(type(o).__name__)
+
+
 def main():
     spx, vix = ph.index_series()
     credit = ph.credit_series()
@@ -256,7 +263,7 @@ def main():
         move = None
     result['today'] = now_and_analogs(spx, vix, credit[1], move)
     OUT_JSON.parent.mkdir(exist_ok=True)
-    OUT_JSON.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n', encoding='utf-8')
+    OUT_JSON.write_text(json.dumps(result, indent=1, allow_nan=False, default=_plain) + '\n', encoding='utf-8')
     OUT_MD.write_text(report(result), encoding='utf-8')
     print(report(result))
 

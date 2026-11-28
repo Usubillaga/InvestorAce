@@ -45,6 +45,21 @@ class CreditFollowupTest(unittest.TestCase):
         self.assertIn('Today (', cf.report(r))
         self.assertGreater(r['today']['analogs']['252']['days'], 0)
 
+    def test_main_writes_json(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        spx, credit = series()
+        daily = credit.reindex(pd.date_range(spx.index[0], spx.index[-1], freq='D')).ffill()
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(cf.ph, 'index_series', return_value=(spx, spx * 0 + 20)), \
+                mock.patch.object(cf.ph, 'credit_series', return_value=('BAA10Y', daily)), \
+                mock.patch.object(cf.ph, 'move_series', return_value=spx * 0 + 100), \
+                mock.patch.object(cf, 'OUT_JSON', Path(tmp) / 'c.json'), mock.patch.object(cf, 'OUT_MD', Path(tmp) / 'c.md'):
+            cf.main()
+            self.assertIn('today', json.loads((Path(tmp) / 'c.json').read_text()))
+
     def test_buy_days(self):
         spx, _ = series()
         self.assertEqual(cf.buy_days(spx, 10, 'time3'), [10, 31, 52])
