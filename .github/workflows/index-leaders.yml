@@ -27,12 +27,16 @@ on:
     - cron: '10 17 * * 1-5'     # the same in winter (EST); on other days these runs only print 'outside'
     - cron: '25 17 * * 1-5'
     - cron: '40 17 * * 1-5'
+    - cron: '35 12 * * 1-5'     # premarket fill of a dated account (07:35-09:05 New York in winter); the script
+    - cron: '5 13 * * 1-5'      # acts only on that account's buy day, the first run with every quote fills
+    - cron: '35 13 * * 1-5'
+    - cron: '5 14 * * 1-5'
   workflow_dispatch:
     inputs:
       mode:
         description: 'close (fill, mark, sell) or check (intraday: morning reading or the pre-close decision, by the time)'
         type: choice
-        options: [close, check]
+        options: [close, check, premarket]
         default: close
 
 permissions:
@@ -74,11 +78,14 @@ jobs:
           # Only the three after-the-close schedules (and a manual 'close') fill and mark; every other schedule,
           # and a manual 'check', is an intraday check that index_leaders.py --decide times itself.
           case "$SCHEDULE" in
+            '35 12 * * 1-5'|'5 13 * * 1-5'|'35 13 * * 1-5'|'5 14 * * 1-5') decide=2 ;;
             '41 22 * * 1-5'|'41 23 * * 1-5'|'41 1 * * 2-6') decide=0 ;;
-            '') if [ "$MODE" = check ]; then decide=1; else decide=0; fi ;;
+            '') if [ "$MODE" = check ]; then decide=1; elif [ "$MODE" = premarket ]; then decide=2; else decide=0; fi ;;
             *) decide=1 ;;
           esac
-          if [ "$decide" = 1 ]; then
+          if [ "$decide" = 2 ]; then
+            python index_leaders.py --premarket | tee run.json
+          elif [ "$decide" = 1 ]; then
             python index_leaders.py --decide | tee run.json
           else
             python index_leaders.py | tee run.json

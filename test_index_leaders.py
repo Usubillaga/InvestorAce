@@ -385,7 +385,7 @@ class NowAccount(unittest.TestCase):
         state['pending'] = None
         self.assertIsNone(il.decide(state, days, heat, '2026-12-01', 45.))         # never twice
         html = il.accounts_html([('now', 0., state)], {'heat': 45.}, {})
-        self.assertIn('at the close of 2026-11-30', html)
+        self.assertIn('premarket of 2026-11-30', html)
 
 
 class CreditAlert(unittest.TestCase):
@@ -402,3 +402,26 @@ class CreditAlert(unittest.TestCase):
         self.assertTrue(c['alert'])
         self.assertIn('ALERT', il.credit_html(c))
         self.assertIn('calm', il.credit_html(dict(c, alert=False)))
+
+
+class Premarket(unittest.TestCase):
+    def test_fills_before_the_open_or_leaves_it_to_the_close(self):
+        holdings = lambda: [('NVDA', 8., 'Nvidia'), ('MSFT', 6., 'Microsoft'), ('AAPL', 6., 'Apple')]
+        quotes = lambda syms: {s: ('2026-11-30T09:10-05:00', 100.) for s in syms}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'now.json'
+            state = il.fresh('2026-11-20', 0., 'now')
+            with unittest.mock.patch.object(il, '_accounts', return_value=[('now', 0., path, state)]):
+                early = pd.Timestamp('2026-11-27 09:10', tz='America/New_York')
+                self.assertEqual(il.premarket_run(early, holdings, quotes), {})          # not its day
+                late = pd.Timestamp('2026-11-30 10:00', tz='America/New_York')
+                self.assertEqual(il.premarket_run(late, holdings, quotes)['now'], 'outside the premarket')
+                thin = lambda syms: {s: v for s, v in quotes(syms).items() if s != 'RSP'}
+                pre = pd.Timestamp('2026-11-30 09:10', tz='America/New_York')
+                self.assertIn('left to the pre-close', il.premarket_run(pre, holdings, thin)['now'])
+                self.assertFalse(state['positions'])
+                event = il.premarket_run(pre, holdings, quotes)['now']
+                self.assertEqual((event['type'], event['signal']), ('BUY', 'date:2026-11-30'))
+                self.assertAlmostEqual(sum(p['account_share'] for p in state['positions'].values()), 1.)
+                self.assertTrue(path.exists())
+                self.assertIsNone(il.decide(state, [], {}, '2026-11-30', 45.))          # no second buy at the close

@@ -63,8 +63,8 @@ SETUP = {'20': dict(capital=CAPITAL, currency='USD', basket_spec=MIX),
                          basket_spec=(('top10', .35), (EQUAL_WEIGHT, .35), ('SPCX', .15), ('ANT', .15)),
                          basket='35% the ten largest S&P 500 holdings by weight, 35% RSP, 15% SpaceX (SPCX), '
                                 '15% Anthropic (ANT)'),
-         # The fifth account (user's request, 28 Nov 2026): the same basket as the account under 20, bought at the
-         # close of Monday 30 Nov 2026 without waiting for a panic, all at once, and held with the same exit. It tests
+         # The fifth account (user's request, 28 Nov 2026): the same basket as the account under 20, bought in the
+         # premarket of Monday 30 Nov 2026 (the user's choice; at that day's close if premarket quotes are missing) without waiting for a panic, all at once, and held with the same exit. It tests
          # whether waiting in cash costs more than it saves. Basis (backtests/credit_followup.md): sessions since 1989
          # with a similar S&P drawdown and Baa spread gave +11% after 12 months (81% positive, worst -45%) and +40%
          # after 42 months; with tight credit, buying all at once beat buying in thirds. Not a tested rule.
@@ -150,39 +150,13 @@ def advance(state, sessions, heat, prices, holdings, today_signal=None):
         pending = state.get('pending')
         # Fill the order decided intraday (thermometer still in panic before this close) at this close.
         if pending and pending['date'] == day and not state['positions']:
-            spec = state.get('basket_spec') or [list(x) for x in MIX]
             picks = [(s_, w) for s_, w in holdings() if w and w > 0 and (prices.get(s_) or {}).get(day)][:TOP]
-            total_w = sum(w for _, w in picks)
-            fixed = [(sym, share) for sym, share in spec if sym != 'top10']
-            top_share = sum(share for sym, share in spec if sym == 'top10')
             euro = state.get('currency', 'USD') == 'EUR'
             rate = (prices.get(FX) or {}).get(day) if euro else 1.
-            ready = (picks and total_w > 0 and rate and all((prices.get(sym) or {}).get(day) for sym, _ in fixed))
-            if ready:
-                usd = state['cash'] * rate                     # a euro account converts at this close
-                # The same symbol can be an index holding and a fixed allocation.
-                index_weights = {}
-                for symbol, weight in picks:
-                    index_weights[symbol] = index_weights.get(symbol, 0.) + weight
-                allocations = {s: top_share * w / total_w for s, w in index_weights.items()}
-                for symbol, share in fixed:
-                    allocations[symbol] = allocations.get(symbol, 0.) + share
-                spent = 0.
-                for symbol, share in allocations.items():
-                    px = prices[symbol][day]
-                    # Debit only the six-decimal quantity booked, including its buy fee.
-                    shares = floor(usd * share / (px * (1 + COST)) * 1_000_000) / 1_000_000
-                    index_weight = index_weights.get(symbol)
-                    state['positions'][symbol] = dict(shares=shares, entry=px, account_share=round(share, 6),
-                                                      index_weight=None if index_weight is None else round(index_weight, 6))
-                    spent += shares * px * (1 + COST)
-                state['cash'] = round((usd - spent) / rate, 6)
-                state.update(bought=day, signal=pending['signal'], sessions_held=0, pending=None,
-                             fx_buy=rate if euro else None)
-                state['done_signals'].append(pending['signal'])
-                events.append(dict(type='BUY', date=day, signal=pending['signal'], heat=pending['heat'],
-                                   heat_close=heat.get(day), symbols=list(allocations),
-                                   **({'eurusd': rate} if euro else {})))
+            event = buy(state, day, picks, lambda sym: (prices.get(sym) or {}).get(day), rate, pending['signal'],
+                        pending['heat'], heat.get(day))
+            if event:
+                events.append(event)
         elif state['positions']:
             state['sessions_held'] = state.get('sessions_held', 0) + 1
             # Sell at this close when the previous close was euphoric and the account had then held 42 months.
@@ -216,6 +190,40 @@ def advance(state, sessions, heat, prices, holdings, today_signal=None):
             state['pending'] = None                 # unfilled (a missing close): decided again on the next day
         state['marks'].append(dict(date=day, equity=round(value(state, prices, day), 2), heat=heat.get(day)))
     return events
+
+
+def buy(state, day, picks, price, rate, signal, heat_signal, heat_fill, when=None):
+    """Fill the account's basket: picks [(symbol, index weight)] for the 'top10' share, price(symbol) the fill
+    price, rate USD per account currency unit. Returns the BUY event, or None when a price is missing."""
+    spec = state.get('basket_spec') or [list(x) for x in MIX]
+    total_w = sum(w for _, w in picks)
+    fixed = [(sym, share) for sym, share in spec if sym != 'top10']
+    top_share = sum(share for sym, share in spec if sym == 'top10')
+    euro = state.get('currency', 'USD') == 'EUR'
+    if not (picks and total_w > 0 and rate and all(price(sym) for sym, _ in fixed)):
+        return None
+    usd = state['cash'] * rate                     # a euro account converts at this price
+    # The same symbol can be an index holding and a fixed allocation.
+    index_weights = {}
+    for symbol, weight in picks:
+        index_weights[symbol] = index_weights.get(symbol, 0.) + weight
+    allocations = {s: top_share * w / total_w for s, w in index_weights.items()}
+    for symbol, share in fixed:
+        allocations[symbol] = allocations.get(symbol, 0.) + share
+    spent = 0.
+    for symbol, share in allocations.items():
+        px = price(symbol)
+        # Debit only the six-decimal quantity booked, including its buy fee.
+        shares = floor(usd * share / (px * (1 + COST)) * 1_000_000) / 1_000_000
+        index_weight = index_weights.get(symbol)
+        state['positions'][symbol] = dict(shares=shares, entry=px, account_share=round(share, 6),
+                                          index_weight=None if index_weight is None else round(index_weight, 6))
+        spent += shares * px * (1 + COST)
+    state['cash'] = round((usd - spent) / rate, 6)
+    state.update(bought=day, signal=signal, sessions_held=0, pending=None, fx_buy=rate if euro else None)
+    state['done_signals'].append(signal)
+    return dict(type='BUY', date=day, signal=signal, heat=heat_signal, heat_close=heat_fill, symbols=list(allocations),
+                **({'eurusd': rate} if euro else {}), **({'fill': when} if when else {}))
 
 
 def decide(state, sessions, heat, today, heat_now, move_now=None):
@@ -454,6 +462,60 @@ def decide_run(latest=LATEST, now=None, collect_fn=None, move_fn=None):
     return order
 
 
+PREMARKET = (4 * 60, 9 * 60 + 29)      # New York minutes in which a premarket fill is allowed
+
+
+def premarket_quotes(symbols, download=None):
+    """{symbol: (time, price)}: the last premarket trade of today from Yahoo's 1-minute bars (prepost)."""
+    import pandas as pd
+    if download is None:
+        import yfinance as yf
+        download = lambda syms: yf.download(syms, period='1d', interval='1m', prepost=True, auto_adjust=False,
+                                            progress=False, threads=True, group_by='column')['Close']
+    raw = download(sorted(symbols))
+    if isinstance(raw, pd.Series):
+        raw = raw.to_frame(sorted(symbols)[0])
+    idx = raw.index.tz_convert('America/New_York') if raw.index.tz is not None else raw.index.tz_localize('America/New_York')
+    raw.index = idx
+    out = {}
+    for sym in raw.columns:
+        s = raw[sym].dropna()
+        s = s[[(t.hour * 60 + t.minute) <= PREMARKET[1] for t in s.index]]
+        if len(s):
+            out[str(sym)] = (s.index[-1].isoformat(timespec='minutes'), float(s.iloc[-1]))
+    return out
+
+
+def premarket_run(now=None, holdings_fn=None, quotes_fn=None):
+    """The dated account (user's request, 28 Nov 2026: buy in the premarket of Monday 30 Nov): before the open of
+    its buy day, fill at the last premarket trade. Anything missing (a quote, the holdings, the time) leaves the
+    account to the pre-close order of the same day, which buys at the close instead."""
+    import pandas as pd
+    now = now or pd.Timestamp.now(tz='America/New_York')
+    today, minutes = str(now.date()), now.hour * 60 + now.minute
+    out = {}
+    for name, _, path, state in _accounts():
+        if not state.get('buy_on') or state['positions'] or state['buy_on'] != today:
+            continue
+        if not PREMARKET[0] <= minutes <= PREMARKET[1]:
+            out[name] = 'outside the premarket'
+            continue
+        picks = [(s, w) for s, w, _ in (holdings_fn or (lambda: top_holdings('SPY')))()[:TOP]]
+        spec = [sym for sym, _ in state['basket_spec'] if sym != 'top10']
+        quotes = (quotes_fn or premarket_quotes)({s for s, _ in picks} | set(spec))
+        picks = [(s, w) for s, w in picks if s in quotes]
+        event = buy(state, today, picks, lambda sym: (quotes.get(sym) or (None, None))[1], 1.,
+                    'date:' + state['buy_on'], None, None,
+                    when='premarket ' + max(t for t, _ in quotes.values()) if quotes else None)
+        if event:
+            event['quotes'] = {s: quotes[s] for s in event['symbols']}
+            state['trades_note'] = 'filled at premarket prices (last trade before 09:29 New York)'
+            Path(path).write_text(json.dumps(state, indent=1) + '\n', encoding='utf-8')
+        out[name] = event or 'missing premarket quotes: left to the pre-close order'
+    print(json.dumps(dict(now=now.isoformat(timespec='minutes'), premarket=out), indent=1))
+    return out
+
+
 # ------------------------------------------------------------------ page
 YELLOW = '#f5d000'
 BAND_COLOURS = (('Panic', '#0b6b2b'), ('Fear', '#7fb07f'), ('Neutral', '#c8c6b8'), ('Greed', '#7a4a0a'),
@@ -654,7 +716,7 @@ def accounts_html(states, snapshot, intraday):
             f'({_pct(result, 1)})</span></dd>'
             f'<dt>Start capital</dt><dd>{capital:,.0f} {cur}</dd>'
             f'<dt>Cash</dt><dd>{state.get("cash", 0):,.2f} {cur}</dd>'
-            + (f'<dt>Buys when</dt><dd>at the close of {escape(state["buy_on"])}, without waiting for a panic</dd>'
+            + (f'<dt>Buys when</dt><dd>premarket of {escape(state["buy_on"])} (else at its close), without waiting for a panic</dd>'
                if state.get('buy_on') else f'<dt>Buys when</dt><dd>thermometer &lt; {level:g} shortly before the close</dd>')
             + ('' if invested or state.get('buy_on') else
                f'<dt>Thermometer now</dt><dd class="gap {"near" if gap is not None and gap < 5 else ""}">'
@@ -763,7 +825,11 @@ def mcclellan_html(root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--decide', action='store_true', help='before the close: intraday thermometer, buy order')
-    if parser.parse_args().decide:
+    parser.add_argument('--premarket', action='store_true', help='before the open: the dated account buys')
+    args = parser.parse_args()
+    if args.premarket:
+        premarket_run()
+    elif args.decide:
         decide_run()
     else:
         run()
