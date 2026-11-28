@@ -43,7 +43,9 @@ EUPHORIA = 80.
 ACCOUNTS = (('20', 20., STATE), ('17', 17., ROOT / 'paper_trades' / 'index-leaders-17.json'),
             ('17-spcx-ant', 17., ROOT / 'paper_trades' / 'index-leaders-17-spcx-ant.json'),
             ('20-move', 20., ROOT / 'paper_trades' / 'index-leaders-20-move.json'),
-            ('now', 0., ROOT / 'paper_trades' / 'index-leaders-now.json'))
+            ('now', 0., ROOT / 'paper_trades' / 'index-leaders-now.json'),
+            ('now-open30', 0., ROOT / 'paper_trades' / 'index-leaders-now-open30.json'),
+            ('now-close', 0., ROOT / 'paper_trades' / 'index-leaders-now-close.json'))
 FX = 'EURUSD=X'                 # USD per EUR, for accounts kept in euros
 MIX = (('top10', .5), (EQUAL_WEIGHT, .5))
 # The third account (user's request, 24 Nov 2026): 25,000 EUR, level 17, 15% SpaceX and 15% Anthropic on top of the
@@ -68,8 +70,14 @@ SETUP = {'20': dict(capital=CAPITAL, currency='USD', basket_spec=MIX),
          # whether waiting in cash costs more than it saves. Basis (backtests/credit_followup.md): sessions since 1989
          # with a similar S&P drawdown and Baa spread gave +11% after 12 months (81% positive, worst -45%) and +40%
          # after 42 months; with tight credit, buying all at once beat buying in thirds. Not a tested rule.
-         'now': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30',
-                     basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)')}
+         'now': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='premarket',
+                     basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)'),
+         # Two twins (user's request, 28 Nov 2026) to compare the time of the same buy: 30 minutes after the open
+         # (the 10:00 New York one-minute bar) and at the close. Same basket, capital and exit.
+         'now-open30': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='open30',
+                            basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)'),
+         'now-close': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='close',
+                           basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)')}
 MOVE_WINDOW = 756               # three years of sessions
 FIRST_START = '2026-11-20'      # both accounts watch the panic that began on 20 Nov 2026 (buys only via decide())
 RULES = dict(basket='half the ten largest S&P 500 holdings by weight, half RSP', min_hold=MIN_HOLD,
@@ -83,7 +91,7 @@ FUNDS = (('SPY', 'S&P 500'), ('QQQ', 'Nasdaq-100'))
 def fresh(start, level=20., name=None):
     """A new account that never fills before `start` and buys under `level` (setup of the account `name`)."""
     setup = dict(SETUP.get(name or f'{level:g}', SETUP['20']))
-    rules = dict(RULES, **{k: v for k, v in setup.items() if k in ('basket', 'move_max', 'buy_on')})
+    rules = dict(RULES, **{k: v for k, v in setup.items() if k in ('basket', 'move_max', 'buy_on', 'fill_at')})
     return dict(schema='index-leaders-v2', start=start, level=level, capital=setup['capital'], cash=setup['capital'],
                 currency=setup['currency'], basket_spec=[list(x) for x in setup['basket_spec']], cost=COST, top=TOP,
                 positions={}, bought=None, signal=None, done_signals=[], trades=[], marks=[], **rules)
@@ -442,6 +450,10 @@ def decide_run(latest=LATEST, now=None, collect_fn=None, move_fn=None):
         snapshot = {}
     checked_at = datetime.now(timezone.utc).isoformat(timespec='minutes')
     if when == 'morning':
+        try:
+            premarket_run(now, kind='open30')         # the 'now-open30' account, on its buy day only
+        except Exception as exc:                      # its pre-close order buys at the close instead
+            print(f'open30 fill failed: {type(exc).__name__}: {exc}')
         levels = {name: level for name, level, _ in ACCOUNTS if level > 0}
         snapshot['morning'] = dict(date=today, heat=heat_now, move_excess=move_now, checked_at=checked_at,
                                    under={k: heat_now is not None and heat_now < v for k, v in levels.items()})
@@ -463,10 +475,14 @@ def decide_run(latest=LATEST, now=None, collect_fn=None, move_fn=None):
 
 
 PREMARKET = (4 * 60, 9 * 60 + 29)      # New York minutes in which a premarket fill is allowed
+OPEN30 = 10 * 60                       # the 10:00 New York bar: 30 minutes after the open
+# kind: (first minute a run may fill, last minute), New York
+FILL_WINDOWS = {'premarket': PREMARKET, 'open30': (OPEN30 + 1, 15 * 60)}
 
 
-def premarket_quotes(symbols, download=None):
-    """{symbol: (time, price)}: the last premarket trade of today from Yahoo's 1-minute bars (prepost)."""
+def premarket_quotes(symbols, download=None, kind='premarket'):
+    """{symbol: (time, price)} from Yahoo's 1-minute bars (prepost) of today: the last premarket trade
+    (kind 'premarket') or the 10:00 New York bar, else the first one after it (kind 'open30')."""
     import pandas as pd
     if download is None:
         import yfinance as yf
@@ -480,39 +496,45 @@ def premarket_quotes(symbols, download=None):
     out = {}
     for sym in raw.columns:
         s = raw[sym].dropna()
-        s = s[[(t.hour * 60 + t.minute) <= PREMARKET[1] for t in s.index]]
+        if kind == 'open30':
+            s = s[[(t.hour * 60 + t.minute) >= OPEN30 for t in s.index]].iloc[:1]
+        else:
+            s = s[[(t.hour * 60 + t.minute) <= PREMARKET[1] for t in s.index]].iloc[-1:]
         if len(s):
             out[str(sym)] = (s.index[-1].isoformat(timespec='minutes'), float(s.iloc[-1]))
     return out
 
 
-def premarket_run(now=None, holdings_fn=None, quotes_fn=None):
-    """The dated account (user's request, 28 Nov 2026: buy in the premarket of Monday 30 Nov): before the open of
-    its buy day, fill at the last premarket trade. Anything missing (a quote, the holdings, the time) leaves the
-    account to the pre-close order of the same day, which buys at the close instead."""
+def premarket_run(now=None, holdings_fn=None, quotes_fn=None, kind='premarket'):
+    """The dated accounts (user's requests, 28 Nov 2026): on the buy day, 'now' fills at the last premarket trade
+    and 'now-open30' at the 10:00 New York bar ('now-close' buys at the close through decide()). Anything missing
+    (a quote, the holdings, the time) leaves the account to the pre-close order, which buys at the close."""
     import pandas as pd
     now = now or pd.Timestamp.now(tz='America/New_York')
     today, minutes = str(now.date()), now.hour * 60 + now.minute
     out = {}
     for name, _, path, state in _accounts():
-        if not state.get('buy_on') or state['positions'] or state['buy_on'] != today:
+        if (not state.get('buy_on') or state.get('fill_at', 'premarket') != kind or state['positions']
+                or state['buy_on'] != today):
             continue
-        if not PREMARKET[0] <= minutes <= PREMARKET[1]:
-            out[name] = 'outside the premarket'
+        lo, hi = FILL_WINDOWS[kind]
+        if not lo <= minutes <= hi:
+            out[name] = f'outside the {kind} window'
             continue
         picks = [(s, w) for s, w, _ in (holdings_fn or (lambda: top_holdings('SPY')))()[:TOP]]
         spec = [sym for sym, _ in state['basket_spec'] if sym != 'top10']
-        quotes = (quotes_fn or premarket_quotes)({s for s, _ in picks} | set(spec))
+        quotes = (quotes_fn or (lambda syms: premarket_quotes(syms, kind=kind)))({s for s, _ in picks} | set(spec))
         picks = [(s, w) for s, w in picks if s in quotes]
         event = buy(state, today, picks, lambda sym: (quotes.get(sym) or (None, None))[1], 1.,
                     'date:' + state['buy_on'], None, None,
-                    when='premarket ' + max(t for t, _ in quotes.values()) if quotes else None)
+                    when=f'{kind} ' + max(t for t, _ in quotes.values()) if quotes else None)
         if event:
             event['quotes'] = {s: quotes[s] for s in event['symbols']}
-            state['trades_note'] = 'filled at premarket prices (last trade before 09:29 New York)'
+            state['trades_note'] = ('filled at premarket prices (last trade before 09:29 New York)' if kind == 'premarket'
+                                    else 'filled at the 10:00 New York one-minute bar (30 minutes after the open)')
             Path(path).write_text(json.dumps(state, indent=1) + '\n', encoding='utf-8')
-        out[name] = event or 'missing premarket quotes: left to the pre-close order'
-    print(json.dumps(dict(now=now.isoformat(timespec='minutes'), premarket=out), indent=1))
+        out[name] = event or f'missing {kind} quotes: left to the pre-close order'
+    print(json.dumps(dict(now=now.isoformat(timespec='minutes'), **{kind: out}), indent=1))
     return out
 
 
@@ -596,6 +618,8 @@ def render(snapshot, states, backtest=None):
     return shell('Panic & index leaders', ''.join(parts))
 
 
+FILL_TEXT = {'premarket': 'premarket (else the close) of', 'open30': '10:00 New York (else the close) of',
+             'close': 'at the close of'}
 CREDIT_ALERT = 0.5             # pp above the 3-year mean: the step from 'tight' to 'widening' that preceded 2008
 
 
@@ -656,8 +680,9 @@ ACCOUNT_STYLE = {'20': ('#f5d000', 'Buys under 20', ''),
                                  'No backtest · the user\'s conviction'),
                  '20-move': ('#2ec4b6', 'Buys under 20 · only if MOVE ≤ +15 · SpaceX + Anthropic',
                              'Experimental · backtest: the filter would have skipped 5 winners'),
-                 'now': ('#4da3ff', 'Bought on 30 Nov 2026 · no panic wait',
-                         'Test: does waiting in cash pay? Same basket as the account under 20')}
+                 'now': ('#4da3ff', 'Now · premarket 30 Nov 2026', 'Test: does waiting in cash pay? Same basket as 20'),
+                 'now-open30': ('#7ad1ff', 'Now · 30 min after the open', 'Same buy, timed 10:00 New York'),
+                 'now-close': ('#a9c7ff', 'Now · at the close', 'Same buy, at the close (as the panic accounts)')}
 CARD_CSS = '''
 .acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
 .acc{border:2px solid var(--acc);border-radius:12px;padding:14px 16px;background:#11161f}
@@ -716,7 +741,8 @@ def accounts_html(states, snapshot, intraday):
             f'({_pct(result, 1)})</span></dd>'
             f'<dt>Start capital</dt><dd>{capital:,.0f} {cur}</dd>'
             f'<dt>Cash</dt><dd>{state.get("cash", 0):,.2f} {cur}</dd>'
-            + (f'<dt>Buys when</dt><dd>premarket of {escape(state["buy_on"])} (else at its close), without waiting for a panic</dd>'
+            + (f'<dt>Buys when</dt><dd>{escape(FILL_TEXT.get(state.get("fill_at"), "at the close of"))} '
+               f'{escape(state["buy_on"])}, without waiting for a panic</dd>'
                if state.get('buy_on') else f'<dt>Buys when</dt><dd>thermometer &lt; {level:g} shortly before the close</dd>')
             + ('' if invested or state.get('buy_on') else
                f'<dt>Thermometer now</dt><dd class="gap {"near" if gap is not None and gap < 5 else ""}">'
