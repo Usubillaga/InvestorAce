@@ -370,3 +370,35 @@ class Page(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NowAccount(unittest.TestCase):
+    def test_buys_once_on_its_date_without_a_panic(self):
+        state = il.fresh('2026-11-20', 0., 'now')
+        self.assertEqual(state['buy_on'], '2026-11-30')
+        days = ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-27']
+        heat = {d: 45. for d in days}
+        self.assertIsNone(il.decide(state, days[:-1], heat, '2026-11-27', 45.))     # before its date
+        order = il.decide(state, days, heat, '2026-11-30', 45.)                    # thermometer neutral: buys
+        self.assertEqual(order['signal'], 'date:2026-11-30')
+        state['done_signals'].append(order['signal'])
+        state['pending'] = None
+        self.assertIsNone(il.decide(state, days, heat, '2026-12-01', 45.))         # never twice
+        html = il.accounts_html([('now', 0., state)], {'heat': 45.}, {})
+        self.assertIn('at the close of 2026-11-30', html)
+
+
+class CreditAlert(unittest.TestCase):
+    def test_alert_above_half_a_point(self):
+        idx = pd.bdate_range('2020-01-01', periods=900)
+        calm = pd.Series(1.6, index=idx)
+        body = lambda s: ('DATE,BAA10Y\n' + ''.join(f'{d.date()},{v}\n' for d, v in s.items())).encode()
+        fetch = lambda sid: body(calm) if sid == 'BAA10Y' else b'DATE,X\n'
+        c = il.credit_now(fetch)
+        self.assertEqual((c['series'], c['excess'], c['alert']), ('BAA10Y', 0.0, False))
+        wide = calm.copy()
+        wide.iloc[-1] = 2.3
+        c = il.credit_now(lambda sid: body(wide) if sid == 'BAA10Y' else b'DATE,X\n')
+        self.assertTrue(c['alert'])
+        self.assertIn('ALERT', il.credit_html(c))
+        self.assertIn('calm', il.credit_html(dict(c, alert=False)))
