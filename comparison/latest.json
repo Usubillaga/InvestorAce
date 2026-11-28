@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-11-28T10:10:13.995074+00:00",
+ "generated_at": "2026-11-28T16:31:54.746611+00:00",
  "universe_count": 134,
  "rows": [
   {
@@ -1744,12 +1744,12 @@
   {
    "ticker": "ANT",
    "listing": "ANT",
-   "name": "Anthropic, PBC",
+   "name": "Anthropic, PBC Class A Common Stock",
    "sector": "Technology",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-21T11:01:01.182074+00:00",
-   "attempted_at": "2026-11-21T11:01:01.182074+00:00",
+   "retrieved_at": "2026-11-28T16:31:54.746611+00:00",
+   "attempted_at": "2026-11-28T16:31:54.746611+00:00",
    "status": "OK",
    "annual": [
     {
@@ -1844,10 +1844,10 @@
     }
    ],
    "market": {
-    "shares_outstanding": 7583103996.0,
-    "float_shares": 151078915.0,
-    "float_pct": 1.9923096805700198,
-    "retrieved_at": "2026-11-21T11:01:01.182074+00:00"
+    "shares_outstanding": 7730103996.0,
+    "float_shares": 246424249.0,
+    "float_pct": 3.187851665741031,
+    "retrieved_at": "2026-11-28T16:31:54.746611+00:00"
    },
    "warnings": [],
    "sources": [
@@ -10065,7 +10065,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-11-28T10:10:13.995074+00:00",
+   "attempted_at": "2026-11-28T16:31:54.746611+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -10871,8 +10871,8 @@
    "sector": "Consumer Cyclical",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-21T13:56:49.993945+00:00",
-   "attempted_at": "2026-11-21T13:56:49.993945+00:00",
+   "retrieved_at": "2026-11-28T16:31:54.746611+00:00",
+   "attempted_at": "2026-11-28T16:31:54.746611+00:00",
    "status": "OK",
    "annual": [
     {
@@ -10998,9 +10998,9 @@
    ],
    "market": {
     "shares_outstanding": 50696802.0,
-    "float_shares": 50585269.0,
-    "float_pct": 99.77999992977861,
-    "retrieved_at": "2026-11-21T13:56:49.993945+00:00"
+    "float_shares": 50584762.0,
+    "float_pct": 99.7789998666977,
+    "retrieved_at": "2026-11-28T16:31:54.746611+00:00"
    },
    "warnings": [],
    "sources": [
@@ -14509,8 +14509,8 @@
    "sector": "Technology",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-21T13:56:49.993945+00:00",
-   "attempted_at": "2026-11-21T13:56:49.993945+00:00",
+   "retrieved_at": "2026-11-28T16:31:54.746611+00:00",
+   "attempted_at": "2026-11-28T16:31:54.746611+00:00",
    "status": "OK",
    "annual": [
     {
@@ -14638,7 +14638,7 @@
     "shares_outstanding": 355980473.0,
     "float_shares": 319585029.0,
     "float_pct": 89.77599987626289,
-    "retrieved_at": "2026-11-21T13:56:49.993945+00:00"
+    "retrieved_at": "2026-11-28T16:31:54.746611+00:00"
    },
    "warnings": [],
    "sources": [
