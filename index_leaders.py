@@ -26,6 +26,7 @@ current list). The live thermometer on the scoreboard can differ slightly when F
 """
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from html import escape
 from math import floor
@@ -41,7 +42,10 @@ EQUAL_WEIGHT = 'RSP'            # the equal-weight half of the basket
 EUPHORIA = 80.
 ACCOUNTS = (('20', 20., STATE), ('17', 17., ROOT / 'paper_trades' / 'index-leaders-17.json'),
             ('17-spcx-ant', 17., ROOT / 'paper_trades' / 'index-leaders-17-spcx-ant.json'),
-            ('20-move', 20., ROOT / 'paper_trades' / 'index-leaders-20-move.json'))
+            ('20-move', 20., ROOT / 'paper_trades' / 'index-leaders-20-move.json'),
+            ('now', 0., ROOT / 'paper_trades' / 'index-leaders-now.json'),
+            ('now-open30', 0., ROOT / 'paper_trades' / 'index-leaders-now-open30.json'),
+            ('now-close', 0., ROOT / 'paper_trades' / 'index-leaders-now-close.json'))
 FX = 'EURUSD=X'                 # USD per EUR, for accounts kept in euros
 MIX = (('top10', .5), (EQUAL_WEIGHT, .5))
 # The third account (user's request, 24 Nov 2026): 25,000 EUR, level 17, 15% SpaceX and 15% Anthropic on top of the
@@ -60,7 +64,20 @@ SETUP = {'20': dict(capital=CAPITAL, currency='USD', basket_spec=MIX),
          '20-move': dict(capital=CAPITAL, currency='USD', move_max=15.,
                          basket_spec=(('top10', .35), (EQUAL_WEIGHT, .35), ('SPCX', .15), ('ANT', .15)),
                          basket='35% the ten largest S&P 500 holdings by weight, 35% RSP, 15% SpaceX (SPCX), '
-                                '15% Anthropic (ANT)')}
+                                '15% Anthropic (ANT)'),
+         # The fifth account (user's request, 28 Nov 2026): the same basket as the account under 20, bought in the
+         # premarket of Monday 30 Nov 2026 (the user's choice; at that day's close if premarket quotes are missing) without waiting for a panic, all at once, and held with the same exit. It tests
+         # whether waiting in cash costs more than it saves. Basis (backtests/credit_followup.md): sessions since 1989
+         # with a similar S&P drawdown and Baa spread gave +11% after 12 months (81% positive, worst -45%) and +40%
+         # after 42 months; with tight credit, buying all at once beat buying in thirds. Not a tested rule.
+         'now': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='premarket',
+                     basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)'),
+         # Two twins (user's request, 28 Nov 2026) to compare the time of the same buy: 30 minutes after the open
+         # (the 10:00 New York one-minute bar) and at the close. Same basket, capital and exit.
+         'now-open30': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='open30',
+                            basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)'),
+         'now-close': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='close',
+                           basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)')}
 MOVE_WINDOW = 756               # three years of sessions
 FIRST_START = '2026-11-20'      # both accounts watch the panic that began on 20 Nov 2026 (buys only via decide())
 RULES = dict(basket='half the ten largest S&P 500 holdings by weight, half RSP', min_hold=MIN_HOLD,
@@ -74,7 +91,7 @@ FUNDS = (('SPY', 'S&P 500'), ('QQQ', 'Nasdaq-100'))
 def fresh(start, level=20., name=None):
     """A new account that never fills before `start` and buys under `level` (setup of the account `name`)."""
     setup = dict(SETUP.get(name or f'{level:g}', SETUP['20']))
-    rules = dict(RULES, **{k: v for k, v in setup.items() if k in ('basket', 'move_max')})
+    rules = dict(RULES, **{k: v for k, v in setup.items() if k in ('basket', 'move_max', 'buy_on', 'fill_at')})
     return dict(schema='index-leaders-v2', start=start, level=level, capital=setup['capital'], cash=setup['capital'],
                 currency=setup['currency'], basket_spec=[list(x) for x in setup['basket_spec']], cost=COST, top=TOP,
                 positions={}, bought=None, signal=None, done_signals=[], trades=[], marks=[], **rules)
@@ -141,39 +158,13 @@ def advance(state, sessions, heat, prices, holdings, today_signal=None):
         pending = state.get('pending')
         # Fill the order decided intraday (thermometer still in panic before this close) at this close.
         if pending and pending['date'] == day and not state['positions']:
-            spec = state.get('basket_spec') or [list(x) for x in MIX]
             picks = [(s_, w) for s_, w in holdings() if w and w > 0 and (prices.get(s_) or {}).get(day)][:TOP]
-            total_w = sum(w for _, w in picks)
-            fixed = [(sym, share) for sym, share in spec if sym != 'top10']
-            top_share = sum(share for sym, share in spec if sym == 'top10')
             euro = state.get('currency', 'USD') == 'EUR'
             rate = (prices.get(FX) or {}).get(day) if euro else 1.
-            ready = (picks and total_w > 0 and rate and all((prices.get(sym) or {}).get(day) for sym, _ in fixed))
-            if ready:
-                usd = state['cash'] * rate                     # a euro account converts at this close
-                # The same symbol can be an index holding and a fixed allocation.
-                index_weights = {}
-                for symbol, weight in picks:
-                    index_weights[symbol] = index_weights.get(symbol, 0.) + weight
-                allocations = {s: top_share * w / total_w for s, w in index_weights.items()}
-                for symbol, share in fixed:
-                    allocations[symbol] = allocations.get(symbol, 0.) + share
-                spent = 0.
-                for symbol, share in allocations.items():
-                    px = prices[symbol][day]
-                    # Debit only the six-decimal quantity booked, including its buy fee.
-                    shares = floor(usd * share / (px * (1 + COST)) * 1_000_000) / 1_000_000
-                    index_weight = index_weights.get(symbol)
-                    state['positions'][symbol] = dict(shares=shares, entry=px, account_share=round(share, 6),
-                                                      index_weight=None if index_weight is None else round(index_weight, 6))
-                    spent += shares * px * (1 + COST)
-                state['cash'] = round((usd - spent) / rate, 6)
-                state.update(bought=day, signal=pending['signal'], sessions_held=0, pending=None,
-                             fx_buy=rate if euro else None)
-                state['done_signals'].append(pending['signal'])
-                events.append(dict(type='BUY', date=day, signal=pending['signal'], heat=pending['heat'],
-                                   heat_close=heat.get(day), symbols=list(allocations),
-                                   **({'eurusd': rate} if euro else {})))
+            event = buy(state, day, picks, lambda sym: (prices.get(sym) or {}).get(day), rate, pending['signal'],
+                        pending['heat'], heat.get(day))
+            if event:
+                events.append(event)
         elif state['positions']:
             state['sessions_held'] = state.get('sessions_held', 0) + 1
             # Sell at this close when the previous close was euphoric and the account had then held 42 months.
@@ -209,6 +200,40 @@ def advance(state, sessions, heat, prices, holdings, today_signal=None):
     return events
 
 
+def buy(state, day, picks, price, rate, signal, heat_signal, heat_fill, when=None):
+    """Fill the account's basket: picks [(symbol, index weight)] for the 'top10' share, price(symbol) the fill
+    price, rate USD per account currency unit. Returns the BUY event, or None when a price is missing."""
+    spec = state.get('basket_spec') or [list(x) for x in MIX]
+    total_w = sum(w for _, w in picks)
+    fixed = [(sym, share) for sym, share in spec if sym != 'top10']
+    top_share = sum(share for sym, share in spec if sym == 'top10')
+    euro = state.get('currency', 'USD') == 'EUR'
+    if not (picks and total_w > 0 and rate and all(price(sym) for sym, _ in fixed)):
+        return None
+    usd = state['cash'] * rate                     # a euro account converts at this price
+    # The same symbol can be an index holding and a fixed allocation.
+    index_weights = {}
+    for symbol, weight in picks:
+        index_weights[symbol] = index_weights.get(symbol, 0.) + weight
+    allocations = {s: top_share * w / total_w for s, w in index_weights.items()}
+    for symbol, share in fixed:
+        allocations[symbol] = allocations.get(symbol, 0.) + share
+    spent = 0.
+    for symbol, share in allocations.items():
+        px = price(symbol)
+        # Debit only the six-decimal quantity booked, including its buy fee.
+        shares = floor(usd * share / (px * (1 + COST)) * 1_000_000) / 1_000_000
+        index_weight = index_weights.get(symbol)
+        state['positions'][symbol] = dict(shares=shares, entry=px, account_share=round(share, 6),
+                                          index_weight=None if index_weight is None else round(index_weight, 6))
+        spent += shares * px * (1 + COST)
+    state['cash'] = round((usd - spent) / rate, 6)
+    state.update(bought=day, signal=signal, sessions_held=0, pending=None, fx_buy=rate if euro else None)
+    state['done_signals'].append(signal)
+    return dict(type='BUY', date=day, signal=signal, heat=heat_signal, heat_close=heat_fill, symbols=list(allocations),
+                **({'eurusd': rate} if euro else {}), **({'fill': when} if when else {}))
+
+
 def decide(state, sessions, heat, today, heat_now, move_now=None):
     """Before the close of `today`: leave a buy order for today's close if the thermometer is still under the
     account's level now (heat_now, from intraday prices) and the current episode has not bought yet.
@@ -221,6 +246,13 @@ def decide(state, sessions, heat, today, heat_now, move_now=None):
     import pandas as pd
     if (state.get('pending') or {}).get('date') == today:
         state['pending'] = None               # the last check before the close decides; an earlier one is replaced
+    if state.get('buy_on'):                   # a dated buy (the 'now' account): no thermometer, once
+        signal = 'date:' + state['buy_on']
+        if state['positions'] or signal in state['done_signals'] or today < state['buy_on']:
+            return None
+        state['pending'] = dict(date=today, signal=signal, heat=None if heat_now is None else round(float(heat_now), 2),
+                                decided_at=datetime.now(timezone.utc).isoformat(timespec='minutes'))
+        return state['pending']
     level = state.get('level', pb.PANIC)
     if state['positions'] or heat_now is None or heat_now >= level:
         return None
@@ -322,7 +354,7 @@ def _accounts(start=FIRST_START):
         yield name, level, path, upgrade(load(path, start=start, level=level, name=name), level, name)
 
 
-def run(latest=LATEST, collect_fn=None, move_fn=None):
+def run(latest=LATEST, collect_fn=None, move_fn=None, credit_fn=None):
     sessions, heat, prices, holdings = (collect_fn or collect)()
     events = {}
     for name, _, path, state in _accounts():
@@ -347,6 +379,16 @@ def run(latest=LATEST, collect_fn=None, move_fn=None):
     for key in ('morning', 'intraday'):
         if previous.get(key):
             snapshot[key] = previous[key]
+    try:
+        # FRED only when the workflow asks for it (it downloads the file first); tests and local runs stay offline
+        credit = (credit_fn or (credit_now if os.environ.get('INDEX_LEADERS_CREDIT') else lambda: None))()
+    except Exception as exc:                    # optional: the page shows no credit line
+        print(f'credit unavailable: {type(exc).__name__}')
+        credit = None
+    if credit:
+        # a new alert only on the crossing, so the workflow comments once per episode
+        credit['new_alert'] = bool(credit['alert'] and not (previous.get('credit') or {}).get('alert'))
+        snapshot['credit'] = credit
     Path(latest).parent.mkdir(parents=True, exist_ok=True)
     Path(latest).write_text(json.dumps(snapshot, indent=1) + '\n', encoding='utf-8')
     print(json.dumps(dict(session=last, heat=heat.get(last), events=events), indent=1))
@@ -408,7 +450,11 @@ def decide_run(latest=LATEST, now=None, collect_fn=None, move_fn=None):
         snapshot = {}
     checked_at = datetime.now(timezone.utc).isoformat(timespec='minutes')
     if when == 'morning':
-        levels = {name: level for name, level, _ in ACCOUNTS}
+        try:
+            premarket_run(now, kind='open30')         # the 'now-open30' account, on its buy day only
+        except Exception as exc:                      # its pre-close order buys at the close instead
+            print(f'open30 fill failed: {type(exc).__name__}: {exc}')
+        levels = {name: level for name, level, _ in ACCOUNTS if level > 0}
         snapshot['morning'] = dict(date=today, heat=heat_now, move_excess=move_now, checked_at=checked_at,
                                    under={k: heat_now is not None and heat_now < v for k, v in levels.items()})
         order = None
@@ -426,6 +472,70 @@ def decide_run(latest=LATEST, now=None, collect_fn=None, move_fn=None):
     Path(latest).write_text(json.dumps(snapshot, indent=1) + '\n', encoding='utf-8')
     print(json.dumps(dict(today=today, check=when, heat_now=heat_now, order=order), indent=1))
     return order
+
+
+PREMARKET = (4 * 60, 9 * 60 + 29)      # New York minutes in which a premarket fill is allowed
+OPEN30 = 10 * 60                       # the 10:00 New York bar: 30 minutes after the open
+# kind: (first minute a run may fill, last minute), New York
+FILL_WINDOWS = {'premarket': PREMARKET, 'open30': (OPEN30 + 1, 15 * 60)}
+
+
+def premarket_quotes(symbols, download=None, kind='premarket'):
+    """{symbol: (time, price)} from Yahoo's 1-minute bars (prepost) of today: the last premarket trade
+    (kind 'premarket') or the 10:00 New York bar, else the first one after it (kind 'open30')."""
+    import pandas as pd
+    if download is None:
+        import yfinance as yf
+        download = lambda syms: yf.download(syms, period='1d', interval='1m', prepost=True, auto_adjust=False,
+                                            progress=False, threads=True, group_by='column')['Close']
+    raw = download(sorted(symbols))
+    if isinstance(raw, pd.Series):
+        raw = raw.to_frame(sorted(symbols)[0])
+    idx = raw.index.tz_convert('America/New_York') if raw.index.tz is not None else raw.index.tz_localize('America/New_York')
+    raw.index = idx
+    out = {}
+    for sym in raw.columns:
+        s = raw[sym].dropna()
+        if kind == 'open30':
+            s = s[[(t.hour * 60 + t.minute) >= OPEN30 for t in s.index]].iloc[:1]
+        else:
+            s = s[[(t.hour * 60 + t.minute) <= PREMARKET[1] for t in s.index]].iloc[-1:]
+        if len(s):
+            out[str(sym)] = (s.index[-1].isoformat(timespec='minutes'), float(s.iloc[-1]))
+    return out
+
+
+def premarket_run(now=None, holdings_fn=None, quotes_fn=None, kind='premarket'):
+    """The dated accounts (user's requests, 28 Nov 2026): on the buy day, 'now' fills at the last premarket trade
+    and 'now-open30' at the 10:00 New York bar ('now-close' buys at the close through decide()). Anything missing
+    (a quote, the holdings, the time) leaves the account to the pre-close order, which buys at the close."""
+    import pandas as pd
+    now = now or pd.Timestamp.now(tz='America/New_York')
+    today, minutes = str(now.date()), now.hour * 60 + now.minute
+    out = {}
+    for name, _, path, state in _accounts():
+        if (not state.get('buy_on') or state.get('fill_at', 'premarket') != kind or state['positions']
+                or state['buy_on'] != today):
+            continue
+        lo, hi = FILL_WINDOWS[kind]
+        if not lo <= minutes <= hi:
+            out[name] = f'outside the {kind} window'
+            continue
+        picks = [(s, w) for s, w, _ in (holdings_fn or (lambda: top_holdings('SPY')))()[:TOP]]
+        spec = [sym for sym, _ in state['basket_spec'] if sym != 'top10']
+        quotes = (quotes_fn or (lambda syms: premarket_quotes(syms, kind=kind)))({s for s, _ in picks} | set(spec))
+        picks = [(s, w) for s, w in picks if s in quotes]
+        event = buy(state, today, picks, lambda sym: (quotes.get(sym) or (None, None))[1], 1.,
+                    'date:' + state['buy_on'], None, None,
+                    when=f'{kind} ' + max(t for t, _ in quotes.values()) if quotes else None)
+        if event:
+            event['quotes'] = {s: quotes[s] for s in event['symbols']}
+            state['trades_note'] = ('filled at premarket prices (last trade before 09:29 New York)' if kind == 'premarket'
+                                    else 'filled at the 10:00 New York one-minute bar (30 minutes after the open)')
+            Path(path).write_text(json.dumps(state, indent=1) + '\n', encoding='utf-8')
+        out[name] = event or f'missing {kind} quotes: left to the pre-close order'
+    print(json.dumps(dict(now=now.isoformat(timespec='minutes'), **{kind: out}), indent=1))
+    return out
 
 
 # ------------------------------------------------------------------ page
@@ -485,7 +595,7 @@ def render(snapshot, states, backtest=None):
                 f'{"—" if morning.get("heat") is None else format(morning["heat"], ".1f")}'
                 + ''.join(f' · under {k}: {"yes" if v else "no"}' for k, v in (morning.get('under') or {}).items())
                 + '</p>' if morning.get('date') else '')
-             + _move_html(snapshot.get('move_excess'))
+             + _move_html(snapshot.get('move_excess')) + credit_html(snapshot.get('credit'))
              + f'<div style="margin-top:8px">Last 30 sessions: {recent}</div>'
              '<p class="muted">Rebuilt from closes without CNN Fear &amp; Greed, so it can differ slightly from the '
              'scoreboard\'s gauge. The industry bubble monitor is on the <a href="crash-monitor.html">crash '
@@ -508,6 +618,42 @@ def render(snapshot, states, backtest=None):
     return shell('Panic & index leaders', ''.join(parts))
 
 
+FILL_TEXT = {'premarket': 'premarket (else the close) of', 'open30': '10:00 New York (else the close) of',
+             'close': 'at the close of'}
+CREDIT_ALERT = 0.5             # pp above the 3-year mean: the step from 'tight' to 'widening' that preceded 2008
+
+
+def credit_now(fetch=None):
+    """Moody's Baa minus 10-year (FRED BAA10Y, via panic_history.credit_series) against its 3-year mean, with the
+    alert flag at +0.5 pp (user's request, 28 Nov 2026). An alert, not a rule: in backtests/credit_followup.md the
+    widening band still gave +6.9% after 12 months on average (72% positive)."""
+    import panic_history as ph
+    if fetch is None:
+        def fetch(sid):                       # only BAA10Y, from the workflow's curl download (no second request)
+            f = ROOT / '.cache' / f'fred-{sid}.csv'
+            return f.read_bytes() if sid == 'BAA10Y' and f.exists() else b'DATE,X\n'
+    got = ph.credit_series(fetch)
+    if got is None:
+        return None
+    sid, s = got
+    s = s.dropna()
+    mean = s.rolling(MOVE_WINDOW, min_periods=MOVE_WINDOW // 2).mean()
+    ex = float(s.iloc[-1] - mean.iloc[-1])
+    return dict(series=sid, date=str(s.index[-1].date()), level=round(float(s.iloc[-1]), 2),
+                mean_3y=round(float(mean.iloc[-1]), 2), excess=round(ex, 2), alert=ex > CREDIT_ALERT)
+
+
+def credit_html(credit):
+    if not credit:
+        return ''
+    colour = '#ff6b6b' if credit.get('alert') else '#7fb07f'
+    word = 'ALERT: credit spreads widening' if credit.get('alert') else 'Credit spreads calm'
+    return (f'<p style="border-left:4px solid {colour};padding:6px 10px"><b>{word}</b> · Baa minus 10-year '
+            f'{credit["level"]:.2f} pp on {escape(credit["date"])}, {credit["excess"]:+.2f} pp vs its 3-year mean '
+            f'({credit["mean_3y"]:.2f}); alert above +{CREDIT_ALERT:.1f} pp. An alert, not a sell rule '
+            '(backtests/credit_followup.md).</p>')
+
+
 def _move_html(move):
     """Bond-market stress next to the thermometer (panic study, 26 Nov 2026)."""
     if move is None:
@@ -521,12 +667,22 @@ def _move_html(move):
             + '</p>')
 
 
+# Shown on the accounts that buy SpaceX (user's request, 28 Nov 2026). A dated third-party reading, not our data.
+CREDIT_NOTE = ('<p class="muted" style="color:#ffb3b3;font-size:13px;margin:4px 0 6px">Credit warning: SpaceX five-year '
+               'CDS about 266 bp on 19 Nov 2026, from about 100 bp a few months earlier; the market-implied rating is '
+               'B+ (high yield). Source: Groundbreaker, Bloomberg data via Goldman Sachs (not verified by InvestorAce).'
+               '</p>')
+
+
 ACCOUNT_STYLE = {'20': ('#f5d000', 'Buys under 20', ''),
                  '17': ('#ff9d2e', 'Buys under 17', ''),
                  '17-spcx-ant': ('#b57bff', 'Buys under 17 · SpaceX + Anthropic',
                                  'No backtest · the user\'s conviction'),
                  '20-move': ('#2ec4b6', 'Buys under 20 · only if MOVE ≤ +15 · SpaceX + Anthropic',
-                             'Experimental · backtest: the filter would have skipped 5 winners')}
+                             'Experimental · backtest: the filter would have skipped 5 winners'),
+                 'now': ('#4da3ff', 'Now · premarket 30 Nov 2026', 'Test: does waiting in cash pay? Same basket as 20'),
+                 'now-open30': ('#7ad1ff', 'Now · 30 min after the open', 'Same buy, timed 10:00 New York'),
+                 'now-close': ('#a9c7ff', 'Now · at the close', 'Same buy, at the close (as the panic accounts)')}
 CARD_CSS = '''
 .acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
 .acc{border:2px solid var(--acc);border-radius:12px;padding:14px 16px;background:#11161f}
@@ -578,14 +734,17 @@ def accounts_html(states, snapshot, intraday):
         cards.append(
             f'<div class="acc" style="--acc:{colour}"><h3>{escape(title)}</h3>'
             + (f'<span class="tag">{escape(tag)}</span>' if tag else '')
+            + (CREDIT_NOTE if any(sym == 'SPCX' for sym, _ in (state.get('basket_spec') or [])) else '')
             + f'<div class="state {"inv" if invested else "cash"}">{"INVESTED" if invested else "IN CASH · waiting"}</div>'
             '<dl>'
             f'<dt>Value</dt><dd>{equity:,.2f} {cur} <span class="{"up" if (result or 0) >= 0 else "down"}">'
             f'({_pct(result, 1)})</span></dd>'
             f'<dt>Start capital</dt><dd>{capital:,.0f} {cur}</dd>'
             f'<dt>Cash</dt><dd>{state.get("cash", 0):,.2f} {cur}</dd>'
-            f'<dt>Buys when</dt><dd>thermometer &lt; {level:g} shortly before the close</dd>'
-            + ('' if invested else
+            + (f'<dt>Buys when</dt><dd>{escape(FILL_TEXT.get(state.get("fill_at"), "at the close of"))} '
+               f'{escape(state["buy_on"])}, without waiting for a panic</dd>'
+               if state.get('buy_on') else f'<dt>Buys when</dt><dd>thermometer &lt; {level:g} shortly before the close</dd>')
+            + ('' if invested or state.get('buy_on') else
                f'<dt>Thermometer now</dt><dd class="gap {"near" if gap is not None and gap < 5 else ""}">'
                f'{"—" if h is None else format(h, ".1f")}'
                f'{"" if gap is None else (" · " + format(gap, ".1f") + " points to go" if gap > 0 else " · in buy zone")}</dd>')
@@ -606,7 +765,7 @@ def accounts_html(states, snapshot, intraday):
             + (f'<div class="tw"><table><thead><tr><th>Signal</th><th>Bought</th><th>Sold</th><th>Return</th></tr>'
                f'</thead><tbody>{trades}</tbody></table></div>' if trades else '')
             + '</div>')
-    return (f'<style>{CARD_CSS}</style><h2>The three paper accounts</h2><div class="acc-grid">' + ''.join(cards)
+    return (f'<style>{CARD_CSS}</style><h2>The paper accounts</h2><div class="acc-grid">' + ''.join(cards)
             + '</div>' + ''.join(details))
 
 
@@ -692,7 +851,11 @@ def mcclellan_html(root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--decide', action='store_true', help='before the close: intraday thermometer, buy order')
-    if parser.parse_args().decide:
+    parser.add_argument('--premarket', action='store_true', help='before the open: the dated account buys')
+    args = parser.parse_args()
+    if args.premarket:
+        premarket_run()
+    elif args.decide:
         decide_run()
     else:
         run()

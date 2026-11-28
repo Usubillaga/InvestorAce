@@ -325,6 +325,9 @@ class MoveAccount(unittest.TestCase):
         self.assertIn('Not high', il._move_html(3.))
         html = il.accounts_html([('20-move', 20., il.fresh('2026-11-20', 20., '20-move'))], {}, {})
         self.assertIn('only if MOVE', html)
+        self.assertIn('Credit warning', html)                               # the MOVE account buys SpaceX
+        plain = il.accounts_html([('20', 20., il.fresh('2026-11-20', 20., '20'))], {}, {})
+        self.assertNotIn('Credit warning', plain)
 
 
 class Page(unittest.TestCase):
@@ -367,3 +370,77 @@ class Page(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NowAccount(unittest.TestCase):
+    def test_buys_once_on_its_date_without_a_panic(self):
+        state = il.fresh('2026-11-20', 0., 'now')
+        self.assertEqual(state['buy_on'], '2026-11-30')
+        days = ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-27']
+        heat = {d: 45. for d in days}
+        self.assertIsNone(il.decide(state, days[:-1], heat, '2026-11-27', 45.))     # before its date
+        order = il.decide(state, days, heat, '2026-11-30', 45.)                    # thermometer neutral: buys
+        self.assertEqual(order['signal'], 'date:2026-11-30')
+        state['done_signals'].append(order['signal'])
+        state['pending'] = None
+        self.assertIsNone(il.decide(state, days, heat, '2026-12-01', 45.))         # never twice
+        html = il.accounts_html([('now', 0., state)], {'heat': 45.}, {})
+        self.assertIn('premarket (else the close) of 2026-11-30', html)
+
+
+class CreditAlert(unittest.TestCase):
+    def test_alert_above_half_a_point(self):
+        idx = pd.bdate_range('2020-01-01', periods=900)
+        calm = pd.Series(1.6, index=idx)
+        body = lambda s: ('DATE,BAA10Y\n' + ''.join(f'{d.date()},{v}\n' for d, v in s.items())).encode()
+        fetch = lambda sid: body(calm) if sid == 'BAA10Y' else b'DATE,X\n'
+        c = il.credit_now(fetch)
+        self.assertEqual((c['series'], c['excess'], c['alert']), ('BAA10Y', 0.0, False))
+        wide = calm.copy()
+        wide.iloc[-1] = 2.3
+        c = il.credit_now(lambda sid: body(wide) if sid == 'BAA10Y' else b'DATE,X\n')
+        self.assertTrue(c['alert'])
+        self.assertIn('ALERT', il.credit_html(c))
+        self.assertIn('calm', il.credit_html(dict(c, alert=False)))
+
+
+class Premarket(unittest.TestCase):
+    def test_fills_before_the_open_or_leaves_it_to_the_close(self):
+        holdings = lambda: [('NVDA', 8., 'Nvidia'), ('MSFT', 6., 'Microsoft'), ('AAPL', 6., 'Apple')]
+        quotes = lambda syms: {s: ('2026-11-30T09:10-05:00', 100.) for s in syms}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'now.json'
+            state = il.fresh('2026-11-20', 0., 'now')
+            with unittest.mock.patch.object(il, '_accounts', return_value=[('now', 0., path, state)]):
+                early = pd.Timestamp('2026-11-27 09:10', tz='America/New_York')
+                self.assertEqual(il.premarket_run(early, holdings, quotes), {})          # not its day
+                late = pd.Timestamp('2026-11-30 10:00', tz='America/New_York')
+                self.assertEqual(il.premarket_run(late, holdings, quotes)['now'], 'outside the premarket window')
+                thin = lambda syms: {s: v for s, v in quotes(syms).items() if s != 'RSP'}
+                pre = pd.Timestamp('2026-11-30 09:10', tz='America/New_York')
+                self.assertIn('left to the pre-close', il.premarket_run(pre, holdings, thin)['now'])
+                self.assertFalse(state['positions'])
+                event = il.premarket_run(pre, holdings, quotes)['now']
+                self.assertEqual((event['type'], event['signal']), ('BUY', 'date:2026-11-30'))
+                self.assertAlmostEqual(sum(p['account_share'] for p in state['positions'].values()), 1.)
+                self.assertTrue(path.exists())
+                self.assertIsNone(il.decide(state, [], {}, '2026-11-30', 45.))          # no second buy at the close
+
+    def test_open30_twin_and_bar_choice(self):
+        holdings = lambda: [('NVDA', 8., 'Nvidia'), ('MSFT', 6., 'Microsoft')]
+        quotes = lambda syms: {s: ('2026-11-30T10:00-05:00', 101.) for s in syms}
+        with tempfile.TemporaryDirectory() as tmp:
+            accounts = [(n, 0., Path(tmp) / f'{n}.json', il.fresh('2026-11-20', 0., n))
+                        for n in ('now', 'now-open30', 'now-close')]
+            with unittest.mock.patch.object(il, '_accounts', return_value=accounts):
+                at = pd.Timestamp('2026-11-30 10:31', tz='America/New_York')
+                out = il.premarket_run(at, holdings, quotes, kind='open30')
+                self.assertEqual(list(out), ['now-open30'])                # only the 10:00 twin
+                self.assertEqual(out['now-open30']['fill'], 'open30 2026-11-30T10:00-05:00')
+                self.assertFalse(accounts[0][3]['positions'] or accounts[2][3]['positions'])
+            order = il.decide(accounts[2][3], [], {}, '2026-11-30', 45.)    # the close twin buys at the close
+            self.assertEqual(order['signal'], 'date:2026-11-30')
+        idx = pd.date_range('2026-11-30 09:00', periods=90, freq='min', tz='America/New_York')
+        bars = pd.DataFrame({'RSP': range(90)}, index=idx, dtype=float)
+        self.assertEqual(il.premarket_quotes({'RSP'}, download=lambda s: bars)['RSP'][1], 29.)       # the 09:29 bar
+        self.assertEqual(il.premarket_quotes({'RSP'}, download=lambda s: bars, kind='open30')['RSP'][1], 60.)
