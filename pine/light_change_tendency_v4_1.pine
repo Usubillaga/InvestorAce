@@ -1,0 +1,353 @@
+//@version=6
+indicator("Light Change Tendency", shorttitle="Light CT", overlay=true, max_labels_count=50, max_lines_count=50)
+
+// v4.1 — Trend-change ALERT with confidence tiers. NOT a buy/sell system.
+// Trend change = EMA 9/21 cross. Confidence score at the cross, 0-3 points, in the direction of the change:
+//   (1) price vs SMA 200   (2) SMA 50 vs SMA 200   (3) ADX 14 >= 20
+//   HIGH = 3/3, MEDIUM = 2/3, LOW = 0-1/3.
+// InvestorAce backtest, 29 Nov 2026 (light_ct_backtest.py, daily bars of 30 assets since 1993, next 20 bars):
+//   Bearish HIGH  : -1.0 pp vs any bar (worse on 19/30 assets), -1.2 pp vs a bar in the SAME bearish regime (21/30).
+//   Bearish MEDIUM: -0.7 pp vs any bar (20/30), -0.8 pp vs the same regime (24/30).
+//   Bearish LOW and all BULLISH tiers: no edge (bullish HIGH was slightly WORSE than any bar).
+//   ADX counted only when DI agrees with the change: same result (-1.1 / -0.7 pp) -> not adopted.
+//   Trading test (out on bearish MEDIUM/HIGH, back in on the next bullish cross, 0.1% per switch):
+//   median CAGR 9.1% vs 9.7% buy and hold, max drawdown -54% vs -60%; better in no asset in all 3 periods
+//   (2000-09, 2010-19, 2020-now) -> a warning, not an exit rule. Cash below SMA 200 alone was worse (5.2%).
+// v4.1 changes: panel column "vs bear regime" (the fair baseline for bearish changes), bullish-tier alerts
+//   removed (no edge), bullish markers without tier letters.
+
+// ---------------- Inputs
+grpT = "Trend"
+fastLen  = input.int(9, "Fast EMA", minval=2, group=grpT)
+slowLen  = input.int(21, "Slow EMA", minval=3, group=grpT)
+adxMin   = input.int(20, "ADX threshold", minval=5, maxval=60, group=grpT)
+pivotLen = input.int(10, "Pivot length", minval=5, maxval=50, group=grpT)
+minTierS = input.string("Low", "Show bearish changes from tier", options=["Low", "Medium", "High"], group=grpT)
+
+grpG = "SMA 50/200 crosses"
+gcList = input.string("SPY,QQQ", "Active on tickers (comma-separated)", group=grpG, tooltip="Golden/death cross markers, stats and alerts appear only on these tickers.")
+
+grpS = "Statistics"
+fwd    = input.int(20, "Forward window (bars)", minval=1, maxval=250, group=grpS, tooltip="History block and expected range: N bars ahead.")
+volLen = input.int(20, "Volatility lookback (bars)", minval=5, maxval=250, group=grpS)
+
+grpV = "Display"
+showBg    = input.bool(true, "Trend background", group=grpV)
+showSmas  = input.bool(true, "SMA 50 and SMA 200", group=grpV)
+showRange = input.bool(true, "Expected range (+/-1 sigma)", group=grpV)
+showSR    = input.bool(true, "Last pivot support / resistance", group=grpV)
+showGann  = input.bool(true, "Gann 50 %", group=grpV)
+showPanel = input.bool(true, "Panel", group=grpV)
+panelPos  = input.string("Top right", "Panel position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=grpV)
+panelSize = input.string("Small", "Panel text size", options=["Tiny", "Small", "Normal"], group=grpV)
+
+colUp = color.teal
+colDn = color.orange
+colG  = color.rgb(234, 179, 8)
+
+// ---------------- Trend (EMA cross)
+emaF = ta.ema(close, fastLen)
+emaS = ta.ema(close, slowLen)
+upX  = ta.crossover(emaF, emaS)
+dnX  = ta.crossunder(emaF, emaS)
+bool trendUp = emaF > emaS
+sma50  = ta.sma(close, 50)
+sma200 = ta.sma(close, 200)
+[diPlus, diMinus, adx] = ta.dmi(14, 14)
+
+// ---------------- Regime and confidence score
+bool regOk = not na(sma200)
+bool regUp = regOk and close >= sma200
+bool ltOk  = not na(sma50) and not na(sma200)
+bool ltUp  = ltOk and sma50 >= sma200
+bool strong = not na(adx) and adx >= adxMin
+bool bearReg = regOk and not regUp and ltOk and not ltUp
+regUpX = ta.crossover(close, sma200)
+regDnX = ta.crossunder(close, sma200)
+
+int bScore = (regUp ? 1 : 0) + (ltUp ? 1 : 0) + (strong ? 1 : 0)
+int dScore = (regOk and not regUp ? 1 : 0) + (ltOk and not ltUp ? 1 : 0) + (strong ? 1 : 0)
+
+upH = upX and bScore == 3
+upM = upX and bScore == 2
+upL = upX and bScore <= 1
+dnH = dnX and dScore == 3
+dnM = dnX and dScore == 2
+dnL = dnX and dScore <= 1
+
+int minTier = minTierS == "High" ? 3 : minTierS == "Medium" ? 2 : 1
+
+f_tierName(int s) => s >= 3 ? "HIGH" : s == 2 ? "MEDIUM" : "LOW"
+
+// ---------------- SMA 50/200 crosses (only on listed tickers)
+string gcClean = "," + str.upper(str.replace_all(gcList, " ", "")) + ","
+bool gcOn = str.contains(gcClean, "," + str.upper(syminfo.ticker) + ",")
+gX = ta.crossover(sma50, sma200)
+dX = ta.crossunder(sma50, sma200)
+goldX  = gcOn and gX
+deathX = gcOn and dX
+
+// ---------------- Expected range (volatility forecast)
+dret  = math.log(close / close[1])
+volD  = ta.stdev(dret, volLen)
+sigN  = volD * math.sqrt(fwd)
+rngHi = close * math.exp(sigN)
+rngLo = close * math.exp(-sigN)
+volPctRank = ta.percentrank(volD, 252)
+
+// ---------------- Pivots and Gann 50 %
+pH  = ta.pivothigh(high, pivotLen, pivotLen)
+pL  = ta.pivotlow(low, pivotLen, pivotLen)
+ph1 = ta.valuewhen(not na(pH), high[pivotLen], 0)
+pl1 = ta.valuewhen(not na(pL), low[pivotLen], 0)
+int ph1x = int(ta.valuewhen(not na(pH), bar_index[pivotLen], 0))
+int pl1x = int(ta.valuewhen(not na(pL), bar_index[pivotLen], 0))
+g50 = not na(ph1) and not na(pl1) ? (ph1 + pl1) / 2 : na
+
+var int  lastChangeBar  = na
+var int  lastChangeTime = na
+var int  lastScore = 0
+var bool lastUp = true
+var string lastWhy = ""
+if upX or dnX
+    lastChangeBar  := bar_index
+    lastChangeTime := time
+    lastUp := upX
+    lastScore := upX ? bScore : dScore
+    string a1 = upX ? (regUp ? "above SMA200 ✓" : "below SMA200 ✗") : (regOk and not regUp ? "below SMA200 ✓" : "above SMA200 ✗")
+    string a2 = upX ? (ltUp ? "50>200 ✓" : "50<200 ✗") : (ltOk and not ltUp ? "50<200 ✓" : "50>200 ✗")
+    string a3 = strong ? "ADX≥" + str.tostring(adxMin) + " ✓" : "ADX<" + str.tostring(adxMin) + " ✗"
+    lastWhy := a1 + " · " + a2 + " · " + a3
+
+// ---------------- History statistics (forward return after each signal type)
+type Acc
+    int   n = 0
+    float s = 0.0
+    int   p = 0
+
+f_add(Acc a, float r) =>
+    a.n += 1
+    a.s += r
+    a.p += r > 0 ? 1 : 0
+
+var Acc aUH  = Acc.new()
+var Acc aUM  = Acc.new()
+var Acc aUL  = Acc.new()
+var Acc aDH  = Acc.new()
+var Acc aDM  = Acc.new()
+var Acc aDL  = Acc.new()
+var Acc aGC  = Acc.new()
+var Acc aDC  = Acc.new()
+var Acc aAll = Acc.new()
+var Acc aReg = Acc.new()
+float fr = close / close[fwd] - 1
+if barstate.isconfirmed and not na(fr)
+    f_add(aAll, fr)
+    if bearReg[fwd]
+        f_add(aReg, fr)
+    if upH[fwd]
+        f_add(aUH, fr)
+    if upM[fwd]
+        f_add(aUM, fr)
+    if upL[fwd]
+        f_add(aUL, fr)
+    if dnH[fwd]
+        f_add(aDH, fr)
+    if dnM[fwd]
+        f_add(aDM, fr)
+    if dnL[fwd]
+        f_add(aDL, fr)
+    if goldX[fwd]
+        f_add(aGC, fr)
+    if deathX[fwd]
+        f_add(aDC, fr)
+float baseAvg = aAll.n > 0 ? aAll.s / aAll.n : na
+float regAvg  = aReg.n > 0 ? aReg.s / aReg.n : na
+
+// ---------------- Chart
+color trendCol = trendUp ? colUp : colDn
+plot(emaF, "Fast EMA", color=trendCol, linewidth=2)
+plot(emaS, "Slow EMA", color=color.new(trendCol, 40), linewidth=1)
+plot(showSmas ? sma50 : na, "SMA 50", color=color.new(color.gray, 40))
+plot(showSmas ? sma200 : na, "SMA 200", color=regUp ? color.new(colUp, 20) : color.new(colDn, 20), linewidth=2)
+bgcolor(showBg ? color.new(trendCol, 94) : na, title="Trend background")
+
+// Bullish changes: one marker (the tiers showed no edge on 30 assets)
+plotshape(upX, "Bullish change", shape.triangleup, location.belowbar, color.new(colUp, 30), size=size.small)
+plotshape(dnH, "Bearish change HIGH", shape.labeldown, location.abovebar, colDn, text="H", textcolor=color.white, size=size.normal)
+plotshape(dnM and minTier <= 2, "Bearish change MEDIUM", shape.labeldown, location.abovebar, color.new(colDn, 30), text="M", textcolor=color.white, size=size.small)
+plotshape(dnL and minTier <= 1, "Bearish change LOW", shape.triangledown, location.abovebar, color.new(colDn, 55), size=size.tiny)
+plotshape(goldX, "Golden cross 50/200", shape.diamond, location.belowbar, colG, text="GC", textcolor=colG, size=size.small)
+plotshape(deathX, "Death cross 50/200", shape.diamond, location.abovebar, color.gray, text="DC", textcolor=color.gray, size=size.small)
+
+var line resLine = na
+var line supLine = na
+if showSR and not na(pH)
+    line.delete(resLine)
+    resLine := line.new(ph1x, ph1, bar_index, ph1, color=color.new(colDn, 30), style=line.style_dashed, extend=extend.right)
+if showSR and not na(pL)
+    line.delete(supLine)
+    supLine := line.new(pl1x, pl1, bar_index, pl1, color=color.new(colUp, 30), style=line.style_dashed, extend=extend.right)
+
+var line  gannLine  = na
+var label gannLabel = na
+var line  hiLine = na
+var line  loLine = na
+var label hiLab  = na
+var label loLab  = na
+if barstate.islast
+    line.delete(gannLine)
+    label.delete(gannLabel)
+    line.delete(hiLine)
+    line.delete(loLine)
+    label.delete(hiLab)
+    label.delete(loLab)
+    if showGann and not na(g50)
+        gannLine  := line.new(bar_index - 30, g50, bar_index + 15, g50, color=color.new(color.purple, 20), width=2, style=line.style_dotted)
+        gannLabel := label.new(bar_index + 15, g50, "Gann 50 %", style=label.style_label_left, color=color.new(color.purple, 20), textcolor=color.white, size=size.small)
+    if showRange and not na(sigN)
+        hiLine := line.new(bar_index, rngHi, bar_index + fwd, rngHi, color=color.new(color.blue, 30), style=line.style_dashed)
+        loLine := line.new(bar_index, rngLo, bar_index + fwd, rngLo, color=color.new(color.blue, 30), style=line.style_dashed)
+        hiLab  := label.new(bar_index + fwd, rngHi, "+1σ " + str.tostring(fwd) + "b", style=label.style_label_left, color=color.new(color.blue, 40), textcolor=color.white, size=size.tiny)
+        loLab  := label.new(bar_index + fwd, rngLo, "−1σ " + str.tostring(fwd) + "b", style=label.style_label_left, color=color.new(color.blue, 40), textcolor=color.white, size=size.tiny)
+
+// ---------------- Panel
+f_pos(string p) =>
+    switch p
+        "Bottom right" => position.bottom_right
+        "Top left"     => position.top_left
+        "Bottom left"  => position.bottom_left
+        => position.top_right
+f_size(string s) =>
+    switch s
+        "Tiny"   => size.tiny
+        "Normal" => size.normal
+        => size.small
+f_pct(float x) => na(x) ? "–" : str.tostring(x * 100, "+0.0;-0.0") + " %"
+
+color C_HEAD = color.rgb(30, 41, 59)
+color C_SEC  = color.rgb(51, 65, 85)
+color C_ROW  = color.rgb(15, 23, 42)
+color C_TXT  = color.rgb(226, 232, 240)
+color C_DIM  = color.rgb(148, 163, 184)
+sz = f_size(panelSize)
+
+var table panel = table.new(f_pos(panelPos), 6, 23, bgcolor=C_ROW, border_width=1, border_color=C_SEC, frame_width=1, frame_color=C_SEC)
+
+f_label(int row, string txt) =>
+    table.cell(panel, 0, row, txt, bgcolor=C_ROW, text_color=C_DIM, text_size=sz, text_halign=text.align_left)
+
+if showPanel and barstate.isfirst
+    table.cell(panel, 0, 0, "LIGHT · TREND CHANGE   —   alert, not a trade signal", bgcolor=C_HEAD, text_color=color.white, text_size=sz)
+    table.merge_cells(panel, 0, 0, 5, 0)
+    f_label(1, "Trend (EMA " + str.tostring(fastLen) + "/" + str.tostring(slowLen) + ")")
+    f_label(2, "Since")
+    f_label(3, "Last change · confidence")
+    f_label(4, "Score components")
+    f_label(5, "Strength (ADX 14)")
+    f_label(6, "Risk regime (SMA 200)")
+    f_label(7, "Long-term (SMA 50/200)")
+    f_label(8, "Expected range, " + str.tostring(fwd) + " bars")
+    f_label(9, "Price vs Gann 50 %")
+    f_label(10, "Support / resistance")
+    for r = 1 to 10
+        table.cell(panel, 1, r, "", bgcolor=C_ROW, text_color=C_TXT, text_size=sz, text_halign=text.align_left)
+        table.merge_cells(panel, 1, r, 5, r)
+    table.cell(panel, 0, 11, "HISTORY ON THIS SYMBOL — next " + str.tostring(fwd) + " bars after the signal", bgcolor=C_SEC, text_color=color.white, text_size=sz)
+    table.merge_cells(panel, 0, 11, 5, 11)
+    table.cell(panel, 0, 12, "Signal", bgcolor=C_HEAD, text_color=C_DIM, text_size=sz, text_halign=text.align_left)
+    table.cell(panel, 1, 12, "N", bgcolor=C_HEAD, text_color=C_DIM, text_size=sz)
+    table.cell(panel, 2, 12, "Avg", bgcolor=C_HEAD, text_color=C_DIM, text_size=sz)
+    table.cell(panel, 3, 12, "% up", bgcolor=C_HEAD, text_color=C_DIM, text_size=sz)
+    table.cell(panel, 4, 12, "Edge vs any bar", bgcolor=C_HEAD, text_color=C_DIM, text_size=sz)
+    table.cell(panel, 5, 12, "vs bear regime", bgcolor=C_HEAD, text_color=C_DIM, text_size=sz)
+    f_label(13, "▲ Bullish HIGH")
+    f_label(14, "▲ Bullish MEDIUM")
+    f_label(15, "▲ Bullish LOW")
+    f_label(16, "▼ Bearish HIGH")
+    f_label(17, "▼ Bearish MEDIUM")
+    f_label(18, "▼ Bearish LOW")
+    f_label(19, "◆ Golden cross 50/200")
+    f_label(20, "◆ Death cross 50/200")
+    f_label(21, "Any bar (baseline)")
+    f_label(22, "Bear-regime bar (baseline)")
+    for r = 13 to 22
+        for c = 1 to 5
+            table.cell(panel, c, r, "", bgcolor=C_ROW, text_color=C_TXT, text_size=sz)
+
+f_val(int row, string txt, color tc, color bg) =>
+    table.cell_set_text(panel, 1, row, txt)
+    table.cell_set_text_color(panel, 1, row, tc)
+    table.cell_set_bgcolor(panel, 1, row, bg)
+
+f_stat(int row, Acc a, bool bullish, bool isBase, bool active, bool vsRegime) =>
+    if not active
+        table.cell_set_text(panel, 1, row, "off")
+        table.cell_set_text_color(panel, 1, row, C_DIM)
+        table.cell_set_text(panel, 2, row, "")
+        table.cell_set_text(panel, 3, row, "")
+        table.cell_set_text(panel, 4, row, "not in ticker list")
+        table.cell_set_text_color(panel, 4, row, C_DIM)
+    else
+        float avg  = a.n > 0 ? a.s / a.n : na
+        float up   = a.n > 0 ? a.p / a.n : na
+        float edge = isBase or na(avg) or na(baseAvg) ? na : avg - baseAvg
+        bool  good = not na(edge) and (bullish ? edge > 0 : edge < 0)
+        table.cell_set_text(panel, 1, row, str.tostring(a.n))
+        table.cell_set_text_color(panel, 1, row, a.n < 20 ? C_DIM : C_TXT)
+        table.cell_set_text(panel, 2, row, f_pct(avg))
+        table.cell_set_text(panel, 3, row, na(up) ? "–" : str.tostring(up * 100, "0") + " %")
+        table.cell_set_text(panel, 4, row, isBase ? "—" : f_pct(edge) + (na(edge) ? "" : good ? "  ✓" : "  ✗"))
+        table.cell_set_text_color(panel, 4, row, isBase or na(edge) ? C_DIM : good ? colUp : colDn)
+        float edgeR = vsRegime and not na(avg) and not na(regAvg) ? avg - regAvg : na
+        table.cell_set_text(panel, 5, row, na(edgeR) ? "—" : f_pct(edgeR) + (edgeR < 0 ? "  ✓" : "  ✗"))
+        table.cell_set_text_color(panel, 5, row, na(edgeR) ? C_DIM : edgeR < 0 ? colUp : colDn)
+
+if showPanel and barstate.islast
+    int barsSince = na(lastChangeBar) ? na : bar_index - lastChangeBar
+    color lastCol = lastUp ? colUp : colDn
+    f_val(1, trendUp ? "Bullish ▲" : "Bearish ▼", color.white, color.new(trendCol, 25))
+    f_val(2, na(barsSince) ? "–" : str.tostring(barsSince) + " bars  ·  " + str.format_time(lastChangeTime, "yyyy-MM-dd", syminfo.timezone), C_TXT, C_ROW)
+    string lcTxt = na(lastChangeBar) ? "–" : (lastUp ? "▲ Bullish · score " + str.tostring(lastScore) + "/3 · no tier edge (30-asset test)" : "▼ Bearish · " + f_tierName(lastScore) + " (" + str.tostring(lastScore) + "/3)")
+    f_val(3, lcTxt, color.white, na(lastChangeBar) ? C_ROW : color.new(lastCol, lastUp ? 75 : lastScore >= 3 ? 15 : lastScore == 2 ? 45 : 75))
+    f_val(4, na(lastChangeBar) ? "–" : lastWhy, C_TXT, C_ROW)
+    string adxTxt = na(adx) ? "–" : str.tostring(adx, "0.0") + "  ·  " + (adx >= 25 ? "strong trend" : adx >= adxMin ? "moderate" : "no clear trend")
+    f_val(5, adxTxt, na(adx) or adx < adxMin ? C_DIM : C_TXT, C_ROW)
+    string regTxt = not regOk ? "– (needs 200 bars)" : regUp ? "Calm · above by " + f_pct(close / sma200 - 1) : "RISKY · below by " + f_pct(close / sma200 - 1) + " · deep drops more frequent"
+    f_val(6, regTxt, not regOk ? C_DIM : color.white, not regOk ? C_ROW : regUp ? color.new(colUp, 55) : color.new(colDn, 35))
+    f_val(7, not ltOk ? "–" : (ltUp ? "Up · SMA 50 above SMA 200" : "Down · SMA 50 below SMA 200") + (gcOn ? "  · GC/DC on" : ""), not ltOk ? C_DIM : ltUp ? colUp : colDn, C_ROW)
+    string rTxt = na(sigN) ? "–" : str.tostring(rngLo, format.mintick) + " – " + str.tostring(rngHi, format.mintick) + "  (±" + str.tostring(sigN * 100, "0.0") + " %)" + (na(volPctRank) ? "" : "  ·  vol " + str.tostring(volPctRank, "0") + "th pct")
+    f_val(8, rTxt, C_TXT, C_ROW)
+    f_val(9, na(g50) ? "–" : (close >= g50 ? "Above  " : "Below  ") + str.tostring(g50, format.mintick), na(g50) ? C_DIM : close >= g50 ? colUp : colDn, C_ROW)
+    f_val(10, "S " + (na(pl1) ? "–" : str.tostring(pl1, format.mintick)) + "   ·   R " + (na(ph1) ? "–" : str.tostring(ph1, format.mintick)), C_TXT, C_ROW)
+    f_stat(13, aUH, true, false, true, false)
+    f_stat(14, aUM, true, false, true, false)
+    f_stat(15, aUL, true, false, true, false)
+    f_stat(16, aDH, false, false, true, true)
+    f_stat(17, aDM, false, false, true, true)
+    f_stat(18, aDL, false, false, true, true)
+    f_stat(19, aGC, true, false, gcOn, false)
+    f_stat(20, aDC, false, false, gcOn, true)
+    f_stat(21, aAll, true, true, true, false)
+    f_stat(22, aReg, true, true, true, false)
+
+// Statistics in the Data Window
+plot(aUH.n > 0 ? aUH.s / aUH.n * 100 : na, "Stat bull HIGH avg %", display=display.data_window)
+plot(aUM.n > 0 ? aUM.s / aUM.n * 100 : na, "Stat bull MEDIUM avg %", display=display.data_window)
+plot(aUL.n > 0 ? aUL.s / aUL.n * 100 : na, "Stat bull LOW avg %", display=display.data_window)
+plot(aDH.n > 0 ? aDH.s / aDH.n * 100 : na, "Stat bear HIGH avg %", display=display.data_window)
+plot(aDM.n > 0 ? aDM.s / aDM.n * 100 : na, "Stat bear MEDIUM avg %", display=display.data_window)
+plot(aDL.n > 0 ? aDL.s / aDL.n * 100 : na, "Stat bear LOW avg %", display=display.data_window)
+plot(aAll.n > 0 ? aAll.s / aAll.n * 100 : na, "Stat all avg %", display=display.data_window)
+plot(aReg.n > 0 ? aReg.s / aReg.n * 100 : na, "Stat bear-regime bar avg %", display=display.data_window)
+plot(upX ? bScore : dnX ? -dScore : na, "Signal score (+bull / -bear)", display=display.data_window)
+plot(sigN * 100, "Expected move ±1σ %", display=display.data_window)
+
+// ---------------- Alerts (use "Once per bar close")
+alertcondition(upX or dnX, "Trend change: any", "{{ticker}} {{interval}}: EMA trend change. Review — not a trade signal.")
+alertcondition(dnH, "Bearish change: HIGH", "{{ticker}} {{interval}}: BEARISH trend change, HIGH confidence (3/3).")
+alertcondition(dnH or dnM, "Bearish change: MEDIUM or HIGH", "{{ticker}} {{interval}}: BEARISH trend change, MEDIUM/HIGH confidence. A warning, not an exit rule (30-asset test).")
+alertcondition(goldX, "Golden cross 50/200", "{{ticker}} {{interval}}: SMA 50 crossed ABOVE SMA 200.")
+alertcondition(deathX, "Death cross 50/200", "{{ticker}} {{interval}}: SMA 50 crossed BELOW SMA 200 (historically a late signal).")
+alertcondition(regDnX, "Risk regime: RISKY", "{{ticker}} {{interval}}: closed below SMA 200 — deep-drop risk regime.")
+alertcondition(regUpX, "Risk regime: calm", "{{ticker}} {{interval}}: closed back above SMA 200.")
