@@ -1,0 +1,209 @@
+"""Backtest of the TradingView indicator "Light Change Tendency" v4.0 (the user's script, reviewed 29 Nov 2026).
+
+The indicator marks an EMA 9/21 cross and scores it 0-3 in the direction of the change: price vs SMA 200, SMA 50 vs
+SMA 200, ADX 14 >= 20 (HIGH 3, MEDIUM 2, LOW 0-1). Its author tested 6 assets and found that only BEARISH tiers
+separate outcomes. This replicates the logic on daily bars of 30 assets and asks two questions the indicator's own
+table cannot answer:
+
+1. Event study: is the 20-day return after a bearish MEDIUM/HIGH change lower than after an ordinary day IN THE SAME
+   REGIME (below the SMA 200 with SMA 50 < SMA 200)? A bearish HIGH change can only happen in that regime, so a
+   comparison with "any bar" mixes the regime with the cross.
+2. Trading test (long only, daily close, 0.1% per switch, cash earns the 13-week T-bill): hold the asset and go to
+   cash after a bearish MEDIUM/HIGH change, back in at the next bullish EMA cross; against buy and hold and against
+   the regime rule alone (in cash below the SMA 200). Each period 2000-2009, 2010-2019, 2020-now and 20 start dates.
+Research only; nothing here changes an account.
+"""
+import json
+import statistics
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent
+OUT_JSON = ROOT / 'backtests' / 'light_ct.json'
+OUT_MD = ROOT / 'backtests' / 'light_ct.md'
+ASSETS = ('SPY', 'QQQ', 'IWM', 'DIA', 'EFA', 'EEM', 'GLD', 'TLT', 'XLK', 'XLF', 'XLE', 'XLV', 'XLY', 'XLP', 'XLI',
+          'XLU', 'XLB', 'AAPL', 'MSFT', 'JPM', 'XOM', 'JNJ', 'PG', 'KO', 'WMT', 'AMZN', 'NVDA', 'INTC', 'CSCO', 'IBM')
+AUTHOR = ('SPY', 'QQQ', 'IWM', 'GLD', 'AAPL', 'JPM')      # the 6 assets of the indicator's own test
+FWD, COST = 20, 0.001
+PERIODS = (('2000-2009', '2000-01-01', '2009-12-31'), ('2010-2019', '2010-01-01', '2019-12-31'),
+           ('2020-now', '2020-01-01', '2100-01-01'))
+
+
+def rma(x, n):
+    return x.ewm(alpha=1 / n, adjust=False).mean()
+
+
+def indicators(h, l, c):
+    """EMA 9/21, SMA 50/200 and ADX 14 as Pine's ta.ema / ta.sma / ta.dmi(14, 14)."""
+    ef, es = c.ewm(span=9, adjust=False).mean(), c.ewm(span=21, adjust=False).mean()
+    up, dn = h.diff(), -l.diff()
+    plus = pd.Series(np.where((up > dn) & (up > 0), up, 0.), index=c.index)
+    minus = pd.Series(np.where((dn > up) & (dn > 0), dn, 0.), index=c.index)
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    atr = rma(tr, 14)
+    pdi, mdi = 100 * rma(plus, 14) / atr, 100 * rma(minus, 14) / atr
+    adx = rma(100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan), 14)
+    return dict(ef=ef, es=es, s50=c.rolling(50).mean(), s200=c.rolling(200).mean(), adx=adx)
+
+
+def signals(h, l, c, adx_min=20):
+    """DataFrame: up/dn cross flags, bull and bear score, regime flags."""
+    i = indicators(h, l, c)
+    upx = (i['ef'] > i['es']) & (i['ef'].shift() <= i['es'].shift())
+    dnx = (i['ef'] < i['es']) & (i['ef'].shift() >= i['es'].shift())
+    ok = i['s200'].notna()
+    reg_up, lt_up = ok & (c >= i['s200']), ok & (i['s50'] >= i['s200'])
+    strong = i['adx'] >= adx_min
+    b = reg_up.astype(int) + lt_up.astype(int) + strong.astype(int)
+    d = (ok & ~reg_up).astype(int) + (ok & ~lt_up).astype(int) + strong.astype(int)
+    tier = lambda s: np.where(s >= 3, 'HIGH', np.where(s == 2, 'MEDIUM', 'LOW'))
+    return pd.DataFrame(dict(upx=upx & ok, dnx=dnx & ok, up_tier=tier(b), dn_tier=tier(d),
+                             bear_regime=ok & ~reg_up & ~lt_up, below200=ok & ~reg_up), index=c.index)
+
+
+def event_study(c, sig):
+    fwd = c.shift(-FWD) / c - 1
+    base, regime = fwd.mean(), fwd[sig['bear_regime']].mean()
+    num = lambda x: None if x is None or x != x else float(x)
+    out = dict(any_bar=num(base), bear_regime_bar=num(regime))
+    for side, flag, col in (('bull', 'upx', 'up_tier'), ('bear', 'dnx', 'dn_tier')):
+        for t in ('HIGH', 'MEDIUM', 'LOW'):
+            r = fwd[sig[flag] & (sig[col] == t)].dropna()
+            out[f'{side}_{t}'] = dict(n=int(len(r)), mean=num(r.mean()) if len(r) else None)
+    return out
+
+
+def strategies(c, sig, cash):
+    """Daily equity of buy and hold, the regime rule and the Light CT exit (position decided at the close, held
+    from the next session; 0.1% per switch)."""
+    ret = c.pct_change().fillna(0.)
+    pos_ct, inside = [], True
+    for up, dn, t in zip(sig['upx'], sig['dnx'], sig['dn_tier']):
+        if dn and t in ('HIGH', 'MEDIUM'):
+            inside = False
+        elif up:
+            inside = True
+        pos_ct.append(1. if inside else 0.)
+    pos = dict(buy_hold=pd.Series(1., index=c.index), regime=(~sig['below200']).astype(float),
+               light_ct=pd.Series(pos_ct, index=c.index))
+    out = {}
+    for name, p in pos.items():
+        held = p.shift().fillna(1.)
+        daily = held * ret + (1 - held) * cash.reindex(c.index).ffill().fillna(0.) - p.diff().abs().fillna(0.) * COST
+        out[name] = (1 + daily).cumprod()
+    return out
+
+
+def cagr(eq):
+    if len(eq) < 2:
+        return None
+    years = (eq.index[-1] - eq.index[0]).days / 365.25
+    return float((eq.iloc[-1] / eq.iloc[0]) ** (1 / years) - 1) if years > 0.5 else None
+
+
+def maxdd(eq):
+    return float((eq / eq.cummax() - 1).min())
+
+
+def trading_study(eqs, starts):
+    res = dict(full={k: dict(cagr=cagr(v), maxdd=maxdd(v)) for k, v in eqs.items()})
+    res['periods'] = {name: {k: cagr(v[(v.index >= lo) & (v.index <= hi)]) for k, v in eqs.items()}
+                      for name, lo, hi in PERIODS}
+    res['starts'] = [{k: cagr(v[v.index >= s]) for k, v in eqs.items()} for s in starts]
+    return res
+
+
+def study(frames, cash):
+    per, trade = {}, {}
+    starts = [str(d.date()) for d in pd.date_range('2000-01-01', '2004-12-31', freq='QS')][:20]
+    for sym, f in frames.items():
+        f = f.dropna()
+        if len(f) < 600:
+            continue
+        sig = signals(f['High'], f['Low'], f['Close'])
+        per[sym] = event_study(f['Close'], sig)
+        trade[sym] = trading_study(strategies(f['Close'], sig, cash), starts)
+    return dict(schema='light-ct-v1', assets=per, trading=trade, summary=summarize(per, trade))
+
+
+def summarize(per, trade):
+    s = {}
+    for key in ('bear_HIGH', 'bear_MEDIUM', 'bear_LOW', 'bull_HIGH', 'bull_MEDIUM', 'bull_LOW'):
+        rows = [(v[key]['mean'], v['any_bar'], v['bear_regime_bar']) for v in per.values()
+                if None not in (v[key]['mean'], v['any_bar'], v['bear_regime_bar'])]
+        s[key] = dict(assets=len(rows), n=sum(per[a][key]['n'] for a in per),
+                      vs_any_below=sum(m < a for m, a, _ in rows),
+                      vs_regime_below=sum(m < r for m, _, r in rows),
+                      mean_edge_any=statistics.fmean(m - a for m, a, _ in rows) if rows else None,
+                      mean_edge_regime=statistics.fmean(m - r for m, _, r in rows) if rows else None)
+    beats = {k: dict(full=0, periods=0, starts=0) for k in ('light_ct', 'regime')}
+    for t in trade.values():
+        bh = t['full']['buy_hold']['cagr']
+        for k in beats:
+            beats[k]['full'] += t['full'][k]['cagr'] > bh
+            beats[k]['periods'] += all(p[k] is not None and p['buy_hold'] is not None and p[k] > p['buy_hold']
+                                       for p in t['periods'].values())
+            beats[k]['starts'] += sum(x[k] is not None and x['buy_hold'] is not None and x[k] > x['buy_hold']
+                                      for x in t['starts']) >= 15
+    s['trading'] = dict(assets=len(trade), beats=beats,
+                        median_cagr={k: statistics.median(t['full'][k]['cagr'] for t in trade.values())
+                                     for k in ('buy_hold', 'regime', 'light_ct')},
+                        median_maxdd={k: statistics.median(t['full'][k]['maxdd'] for t in trade.values())
+                                      for k in ('buy_hold', 'regime', 'light_ct')})
+    return s
+
+
+def _p(x, d=2):
+    return '—' if x is None else f'{100 * x:+.{d}f}%'
+
+
+def report(r):
+    s = r['summary']
+    lines = ['# Light Change Tendency v4.0: backtest on 30 assets', '',
+             'Event study: 20-day return after each signal minus the mean of (a) any day and (b) days in the bearish '
+             'regime (below SMA 200 and SMA 50 < SMA 200). "Below" counts assets where the signal was worse.', '',
+             '| Signal | Assets | Signals | Below any day | Mean edge vs any day | Below bear-regime day | '
+             'Mean edge vs bear-regime day |', '|---|---:|---:|---:|---:|---:|---:|']
+    for k in ('bear_HIGH', 'bear_MEDIUM', 'bear_LOW', 'bull_HIGH', 'bull_MEDIUM', 'bull_LOW'):
+        c = s[k]
+        lines.append(f"| {k.replace('_', ' ')} | {c['assets']} | {c['n']} | {c['vs_any_below']}/{c['assets']} | "
+                     f"{_p(c['mean_edge_any'])} | {c['vs_regime_below']}/{c['assets']} | {_p(c['mean_edge_regime'])} |")
+    t = s['trading']
+    lines += ['', '## Trading test (long only, 0.1% per switch, cash at the T-bill rate)', '',
+              '| Rule | Median CAGR | Median max drawdown | Beats buy and hold (full) | In all 3 periods | From 15+ of 20 starts |',
+              '|---|---:|---:|---:|---:|---:|']
+    for k, label in (('buy_hold', 'Buy and hold'), ('regime', 'Cash below SMA 200'),
+                     ('light_ct', 'Light CT: out on bearish MEDIUM/HIGH, in on bullish cross')):
+        b = t['beats'].get(k)
+        lines.append(f"| {label} | {_p(t['median_cagr'][k])} | {_p(t['median_maxdd'][k], 1)} | "
+                     + (f"{b['full']}/{t['assets']} | {b['periods']}/{t['assets']} | {b['starts']}/{t['assets']} |"
+                        if b else '— | — | — |'))
+    lines += ['', '## Per asset (20-day mean after the signal vs any day; author\'s 6 assets marked *)', '',
+              '| Asset | Any day | Bear-regime day | Bear HIGH (n) | Bear MEDIUM (n) | Bull HIGH (n) | CAGR B&H / regime / Light CT |',
+              '|---|---:|---:|---:|---:|---:|---|']
+    for sym, v in r['assets'].items():
+        f = r['trading'][sym]['full']
+        cell = lambda k: f"{_p(v[k]['mean'])} ({v[k]['n']})"
+        lines.append(f"| {sym}{'*' if sym in AUTHOR else ''} | {_p(v['any_bar'])} | {_p(v['bear_regime_bar'])} | "
+                     f"{cell('bear_HIGH')} | {cell('bear_MEDIUM')} | {cell('bull_HIGH')} | "
+                     f"{_p(f['buy_hold']['cagr'], 1)} / {_p(f['regime']['cagr'], 1)} / {_p(f['light_ct']['cagr'], 1)} |")
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    import yfinance as yf
+    raw = yf.download(list(ASSETS) + ['^IRX'], start='1993-01-01', auto_adjust=True, progress=False,
+                      threads=True, group_by='ticker')
+    cash = (raw['^IRX']['Close'] / 100 / 252).dropna()
+    frames = {s: raw[s][['High', 'Low', 'Close']] for s in ASSETS if s in raw.columns.get_level_values(0)}
+    r = study(frames, cash)
+    OUT_JSON.parent.mkdir(exist_ok=True)
+    OUT_JSON.write_text(json.dumps(r, indent=1, allow_nan=False, default=lambda o: o.item()) + '\n', encoding='utf-8')
+    OUT_MD.write_text(report(r), encoding='utf-8')
+    print(report(r))
+
+
+if __name__ == '__main__':
+    main()

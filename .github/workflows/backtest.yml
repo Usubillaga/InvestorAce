@@ -18,6 +18,7 @@ on:
       - 'credit_followup.py'
       - 'entry_time_study.py'
       - 'equal_weight_study.py'
+      - 'light_ct_backtest.py'
       - 'insider_backtest.py'
       - 'mcclellan_backtest.py'
       - '.github/workflows/backtest.yml'
@@ -101,6 +102,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python equal_weight_study.py
+      - name: Light Change Tendency indicator on 30 assets (light_ct_backtest.py)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python light_ct_backtest.py
       - name: Insider purchase clusters since 2006 (insider_backtest.py)
         # Optional as well: SEC data sets and Yahoo prices; a failure keeps the previous results.
         continue-on-error: true
@@ -120,7 +125,7 @@ jobs:
           tested=$(git rev-parse HEAD)   # the commit these results were calculated from
           git add backtests/latest.json backtests/latest.md
           if [ -f backtests/crash_study.json ]; then git add backtests/crash_study.json; fi
-          for f in backtests/panic_history.json backtests/panic_history.md backtests/credit_followup.json backtests/credit_followup.md backtests/entry_time.json backtests/entry_time.md backtests/equal_weight.json backtests/equal_weight.md backtests/insider_clusters.json backtests/insider_clusters.md backtests/mcclellan.json backtests/mcclellan.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in backtests/panic_history.json backtests/panic_history.md backtests/credit_followup.json backtests/credit_followup.md backtests/entry_time.json backtests/entry_time.md backtests/equal_weight.json backtests/equal_weight.md backtests/light_ct.json backtests/light_ct.md backtests/insider_clusters.json backtests/insider_clusters.md backtests/mcclellan.json backtests/mcclellan.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "backtest: results $(date -u +%F)"
           target="$BRANCH"
