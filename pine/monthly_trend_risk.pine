@@ -22,8 +22,9 @@ grpV = "Display"
 showBg    = input.bool(true, "Background by state", group=grpV)
 showSma   = input.bool(true, "10-month average", group=grpV)
 showPanel = input.bool(true, "Panel", group=grpV)
-panelPos  = input.string("Top right", "Panel position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=grpV)
-panelSize = input.string("Small", "Panel text size", options=["Tiny", "Small", "Normal"], group=grpV)
+panelMode = input.string("Compact", "Panel detail", options=["Compact", "Full"], group=grpV, tooltip="Compact: one line with the state. Full: the numbers, the next check and what to do.")
+panelPos  = input.string("Bottom right", "Panel position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=grpV)
+panelSize = input.string("Tiny", "Panel text size", options=["Tiny", "Small", "Normal"], group=grpV)
 
 // ---------------- Completed months (lookahead on with [1]: the value of the last finished month, never repaints)
 [mClose, mRet12, mSma] = request.security(syminfo.tickerid, "M", [close[1], close[1] / close[13] - 1, ta.sma(close, smaLen)[1]], lookahead=barmerge.lookahead_on)
@@ -83,13 +84,23 @@ color C_ROW  = color.rgb(15, 23, 42)
 color C_TXT  = color.rgb(226, 232, 240)
 color C_DIM  = color.rgb(148, 163, 184)
 sz = f_size(panelSize)
-var table panel = table.new(f_pos(panelPos), 2, 10, bgcolor=C_ROW, border_width=1, border_color=C_SEC, frame_width=1, frame_color=C_SEC)
+var table panel = na                     // the full panel exists only in "Full" mode
+if na(panel) and panelMode == "Full"
+    panel := table.new(f_pos(panelPos), 2, 10, bgcolor=C_ROW, border_width=1, border_color=C_SEC, frame_width=1, frame_color=C_SEC)
 
 f_row(int r, string k, string v, color tc, color bg) =>
     table.cell(panel, 0, r, k, bgcolor=C_ROW, text_color=C_DIM, text_size=sz, text_halign=text.align_left)
     table.cell(panel, 1, r, v, bgcolor=bg, text_color=tc, text_size=sz, text_halign=text.align_left)
 
-if showPanel and barstate.islast
+bool compact = panelMode == "Compact"
+var table mini = table.new(f_pos(panelPos), 1, 2, border_width=0, frame_width=0)
+if showPanel and compact and barstate.islast
+    string head = not ready ? "Trend –" : (momOn ? "Trend ON" : "Trend OFF") + "  " + f_pct(mRet12) + " vs bills " + f_pct(bill12)
+    table.cell(mini, 0, 0, head, bgcolor=not ready ? C_ROW : color.new(momOn ? colOn : colOff, 20), text_color=color.white, text_size=sz)
+    string note = liveOn != momOn ? "would change at month end" : not tested ? "not a tested broad index" : ""
+    if note != ""
+        table.cell(mini, 0, 1, note, bgcolor=color.new(colOff, 40), text_color=color.white, text_size=sz)
+if showPanel and not compact and barstate.islast
     table.cell(panel, 0, 0, "MONTHLY TREND RISK — risk warning, not a trading rule", bgcolor=C_HEAD, text_color=color.white, text_size=sz)
     table.merge_cells(panel, 0, 0, 1, 0)
     f_row(1, "Trend (last month end)", not ready ? "– needs 13 months" : momOn ? "ON · stay invested" : "OFF · risk of a long fall", color.white, not ready ? C_ROW : color.new(momOn ? colOn : colOff, 25))
