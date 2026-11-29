@@ -8,6 +8,7 @@ on:
     branches-ignore: [main]
     paths:
       - 'light_ct_backtest.py'
+      - '.github/workflows/research-study.yml'
   workflow_dispatch:
     inputs:
       script:
