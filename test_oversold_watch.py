@@ -19,8 +19,12 @@ class OversoldWatch(unittest.TestCase):
         days = [d for d in c.index[60:] if (ow.read_signals(c[:d]) or {}).get('daily')]
         self.assertTrue(days)
         snap = ow.run({'X': c[:days[0]]})
-        self.assertEqual([n['kind'] for n in snap['new']], ['daily'])
-        again = ow.run({'X': c[:days[0]]}, previous=snap)
+        self.assertEqual(snap['new'], [])                  # a daily cross alone raises no alarm
+        fridays = [d for d in c.index if d.weekday() == 4]
+        hit = next(f for f in fridays if (ow.read_signals(c[:f], today=f) or {}).get('weekly'))
+        snap = ow.run({'X': c[:hit]}, today=hit)
+        self.assertEqual([n['kind'] for n in snap['new']], ['weekly'])
+        again = ow.run({'X': c[:hit]}, previous=snap, today=hit)
         self.assertEqual(again['new'], [])
         self.assertIn('Oversold Watch', ow.message(snap))
         self.assertEqual(ow.message(again), '')

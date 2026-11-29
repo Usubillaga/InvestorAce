@@ -12,7 +12,7 @@ indicator("Oversold Watch", shorttitle="OSW", overlay=true)
 grpS = "Signal"
 rsiLen  = input.int(14, "RSI length", minval=2, group=grpS)
 level   = input.float(30, "Oversold level", minval=5, maxval=50, group=grpS)
-showDay = input.bool(true, "Show the daily RSI signal (secondary)", group=grpS)
+showDay = input.bool(false, "Show the daily RSI marker (context only, no alert)", group=grpS)
 
 grpV = "Display"
 showPanel = input.bool(true, "Panel", group=grpV)
@@ -67,7 +67,6 @@ plot(wkRsi, "Weekly RSI (last completed week)", display=display.data_window)
 plot(wkLive, "Weekly RSI (week in progress)", display=display.data_window)
 plot(dRsi, "Daily RSI", display=display.data_window)
 
-// ---------------- Alerts (set "Once per bar close"; works on a whole watchlist in "Add alert on list")
-alertcondition(wkSignal, "Weekly oversold (main buy-watch)", "{{ticker}}: weekly RSI closed below 30 — BUY-WATCH. Review the company; backtest: +4 % vs a normal day over 20 sessions.")
-alertcondition(dSignal, "Daily RSI below 30 (secondary)", "{{ticker}}: daily RSI crossed below 30 — secondary buy-watch.")
-alertcondition(wkSignal or dSignal, "Any oversold signal", "{{ticker}}: oversold signal (weekly or daily RSI below 30).")
+// ---------------- Alert (set "Once per bar close"; works on a whole watchlist in "Add alert on list")
+// Only the weekly signal has an alert: the user asked (29 Nov 2026) for alarms only on what showed an edge.
+alertcondition(wkSignal, "Weekly oversold (buy-watch)", "{{ticker}}: weekly RSI closed below 30 — BUY-WATCH. Review the company; backtest: +4 % vs a normal day over 20 sessions.")

@@ -1,8 +1,8 @@
 """Oversold Watch alarm for the watchlist "Blue" (user's request, 29 Nov 2026).
 
 After each US close: weekly RSI 14 of COMPLETED weeks (a week counts once its Friday has closed) and daily RSI 14.
-A new weekly close below 30 is the main buy-watch, a new daily cross below 30 the secondary one (signal_lab.py:
-the only signal family that held up, +4.0% over 20 sessions vs a normal day for the weekly reading). New signals are
+Only a new weekly close below 30 raises the alarm (user's request, 29 Nov 2026: alarms only on what showed an
+edge; signal_lab.py: +4.0% over 20 sessions vs a normal day). The daily RSI is recorded for context, never alarmed. New signals are
 written to oversold-watch/latest.json; the workflow posts them once on the panic thread (issue 241), so GitHub
 notifies the user. A reason to review the company, not an order.
 """
@@ -51,7 +51,7 @@ def run(closes, previous=None, today=None):
         if not r:
             continue
         rows[sym] = r
-        for kind in ('weekly', 'daily'):
+        for kind in ('weekly',):                   # the daily cross is weaker (t 2.0) and raises no alarm
             if r[kind]:
                 key = f'{sym}:{kind}:{r[kind][0]}'
                 if key not in seen:
@@ -67,12 +67,10 @@ def message(snapshot):
     if not new:
         return ''
     weekly = [n for n in new if n['kind'] == 'weekly']
-    daily = [n for n in new if n['kind'] == 'daily']
-    lines = ['Oversold Watch (watchlist Blue)']
-    if weekly:
-        lines.append('MAIN buy-watch, weekly RSI closed below 30: ' + ', '.join(f"{n['symbol']} ({n['rsi']})" for n in weekly))
-    if daily:
-        lines.append('Secondary, daily RSI crossed below 30: ' + ', '.join(f"{n['symbol']} ({n['rsi']})" for n in daily))
+    if not weekly:
+        return ''
+    lines = ['Oversold Watch (watchlist Blue)',
+             'Buy-watch, weekly RSI closed below 30: ' + ', '.join(f"{n['symbol']} ({n['rsi']})" for n in weekly)]
     lines.append('Review the company (InvestorAce label, news) before buying; backtest: weekly +4% vs a normal day over '
                  '20 sessions, not proven to the full standard. Not an order.')
     return '\n'.join(lines)
