@@ -45,7 +45,7 @@ def indicators(h, l, c):
     atr = rma(tr, 14)
     pdi, mdi = 100 * rma(plus, 14) / atr, 100 * rma(minus, 14) / atr
     adx = rma(100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan), 14)
-    return dict(ef=ef, es=es, s50=c.rolling(50).mean(), s200=c.rolling(200).mean(), adx=adx)
+    return dict(ef=ef, es=es, s50=c.rolling(50).mean(), s200=c.rolling(200).mean(), adx=adx, pdi=pdi, mdi=mdi)
 
 
 def signals(h, l, c, adx_min=20):
@@ -59,7 +59,11 @@ def signals(h, l, c, adx_min=20):
     b = reg_up.astype(int) + lt_up.astype(int) + strong.astype(int)
     d = (ok & ~reg_up).astype(int) + (ok & ~lt_up).astype(int) + strong.astype(int)
     tier = lambda s: np.where(s >= 3, 'HIGH', np.where(s == 2, 'MEDIUM', 'LOW'))
+    # variant for v4.1: the ADX point only when the directional index agrees with the change (DI- > DI+ for bearish)
+    d_di = (ok & ~reg_up).astype(int) + (ok & ~lt_up).astype(int) + (strong & (i['mdi'] > i['pdi'])).astype(int)
+    b_di = reg_up.astype(int) + lt_up.astype(int) + (strong & (i['pdi'] > i['mdi'])).astype(int)
     return pd.DataFrame(dict(upx=upx & ok, dnx=dnx & ok, up_tier=tier(b), dn_tier=tier(d),
+                             up_tier_di=tier(b_di), dn_tier_di=tier(d_di),
                              bear_regime=ok & ~reg_up & ~lt_up, below200=ok & ~reg_up), index=c.index)
 
 
@@ -68,7 +72,8 @@ def event_study(c, sig):
     base, regime = fwd.mean(), fwd[sig['bear_regime']].mean()
     num = lambda x: None if x is None or x != x else float(x)
     out = dict(any_bar=num(base), bear_regime_bar=num(regime))
-    for side, flag, col in (('bull', 'upx', 'up_tier'), ('bear', 'dnx', 'dn_tier')):
+    for side, flag, col in (('bull', 'upx', 'up_tier'), ('bear', 'dnx', 'dn_tier'),
+                            ('bullDI', 'upx', 'up_tier_di'), ('bearDI', 'dnx', 'dn_tier_di')):
         for t in ('HIGH', 'MEDIUM', 'LOW'):
             r = fwd[sig[flag] & (sig[col] == t)].dropna()
             out[f'{side}_{t}'] = dict(n=int(len(r)), mean=num(r.mean()) if len(r) else None)
@@ -130,7 +135,8 @@ def study(frames, cash):
 
 def summarize(per, trade):
     s = {}
-    for key in ('bear_HIGH', 'bear_MEDIUM', 'bear_LOW', 'bull_HIGH', 'bull_MEDIUM', 'bull_LOW'):
+    for key in ('bear_HIGH', 'bear_MEDIUM', 'bear_LOW', 'bull_HIGH', 'bull_MEDIUM', 'bull_LOW',
+                'bearDI_HIGH', 'bearDI_MEDIUM', 'bullDI_HIGH', 'bullDI_MEDIUM'):
         rows = [(v[key]['mean'], v['any_bar'], v['bear_regime_bar']) for v in per.values()
                 if None not in (v[key]['mean'], v['any_bar'], v['bear_regime_bar'])]
         s[key] = dict(assets=len(rows), n=sum(per[a][key]['n'] for a in per),
@@ -166,7 +172,8 @@ def report(r):
              'regime (below SMA 200 and SMA 50 < SMA 200). "Below" counts assets where the signal was worse.', '',
              '| Signal | Assets | Signals | Below any day | Mean edge vs any day | Below bear-regime day | '
              'Mean edge vs bear-regime day |', '|---|---:|---:|---:|---:|---:|---:|']
-    for k in ('bear_HIGH', 'bear_MEDIUM', 'bear_LOW', 'bull_HIGH', 'bull_MEDIUM', 'bull_LOW'):
+    for k in ('bear_HIGH', 'bear_MEDIUM', 'bear_LOW', 'bull_HIGH', 'bull_MEDIUM', 'bull_LOW',
+              'bearDI_HIGH', 'bearDI_MEDIUM', 'bullDI_HIGH', 'bullDI_MEDIUM'):
         c = s[k]
         lines.append(f"| {k.replace('_', ' ')} | {c['assets']} | {c['n']} | {c['vs_any_below']}/{c['assets']} | "
                      f"{_p(c['mean_edge_any'])} | {c['vs_regime_below']}/{c['assets']} | {_p(c['mean_edge_regime'])} |")
