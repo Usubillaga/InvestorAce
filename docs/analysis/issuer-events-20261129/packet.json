@@ -1,0 +1,758 @@
+{
+  "as_of": "2026-11-29T07:59:15.046121+00:00",
+  "window_start": "2026-08-31T07:59:15.046121+00:00",
+  "watchlist_count": 134,
+  "selected": [
+    "ORCL",
+    "SNDK",
+    "JEQE"
+  ],
+  "sources": {
+    "ORCL-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "title": "ORCL-Q",
+      "locator": "Note7 Dividends on Preferred and Common Stock, printed p14; MD&A liquidity p29",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": null,
+      "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+    },
+    "ORCL-IR": {
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx",
+      "title": "ORCL-IR",
+      "locator": "Common Stock Quarterly Dividend; Q1 cashflow and customer funding",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": "2026-09-10",
+      "publication_precision": "date only"
+    },
+    "SNDK-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+      "title": "SNDK-Q",
+      "locator": "Cover common outstanding Oct26; printed p8 cashflows; Flash Ventures investing rows",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": null,
+      "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+    },
+    "SNDK-IR": {
+      "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results",
+      "title": "SNDK-IR",
+      "locator": "Stock split paragraph and footnote1: pre-split per-share data",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": "2026-10-29",
+      "publication_precision": "date only"
+    },
+    "SNDK-F": {
+      "url": "https://investor.sandisk.com/node/8596/html",
+      "title": "SNDK-F",
+      "locator": "Table I, footnotes1-2; signed Nov24, accession0001242648-26-000058",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": "2026-11-24",
+      "publication_precision": "date only"
+    },
+    "JEQE-D": {
+      "url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html",
+      "title": "JEQE-D",
+      "locator": "Directors declaration, IE0006FIW9Z0 row and payment paragraph",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": "2026-11-05",
+      "publication_precision": "date only"
+    },
+    "ORCL-8K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-20260910.htm",
+      "title": "Oracle September10 Form8-K",
+      "locator": "Registered securities table and Item8.01: depositary share is1/2000 preferred; declarations",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "published_on": "2026-09-10",
+      "publication_precision": "date only"
+    },
+    "JEQE-SCHEDULE": {
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/ie/en/supplemental/dividend-distributions/etfs-dividend-distribution-schedule-092026.pdf",
+      "title": "JPMorgan ETF distribution schedule September2026",
+      "locator": "p3 IE0006FIW9Z0 row; December3 announcement, December10 ex, December11 record, December30 indicative payment",
+      "retrieved_at": "2026-11-29",
+      "published_on": null,
+      "publication_precision": "September2026 filename; exact publication date unknown",
+      "retrieval_precision": "date only; read during this run"
+    }
+  },
+  "issuers": {
+    "ORCL": {
+      "as_of": "2026-11-29",
+      "window_start": "2026-08-31",
+      "window_end": "2026-11-29",
+      "attempted_at": "2026-11-29T07:59:15.046121+00:00",
+      "coverage": "PARTIAL",
+      "gap": "October preferred and common payable dates passed; actual paid days are not verified. Sustainable investment/customer-advance normalization and complete 90-day insider documents remain open. FAQ/calendar rendered no date text; a search excerpt suggesting December14 is an unconfirmed lead.",
+      "summary": "29 Nov source check: common USD0.50 due23 Oct and preferred USD1,625 per preferred share due15 Oct remain declared, actual payment unverified; numerical valuation packet retained.",
+      "next_check_date": "2026-12-07",
+      "next_check_reason": "Confirm issuer earnings date from readable announcement and payment evidence at next filing.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+          "title": "ORCL-Q",
+          "locator": "Note7 Dividends on Preferred and Common Stock, printed p14; MD&A liquidity p29",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": null,
+          "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+        },
+        {
+          "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx",
+          "title": "ORCL-IR",
+          "locator": "Common Stock Quarterly Dividend; Q1 cashflow and customer funding",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": "2026-09-10",
+          "publication_precision": "date only"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-20260910.htm",
+          "title": "Oracle September10 Form8-K",
+          "locator": "Registered securities table and Item8.01: depositary share is1/2000 preferred; declarations",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": "2026-09-10",
+          "publication_precision": "date only"
+        }
+      ],
+      "payment_events": [
+        {
+          "kind": "common",
+          "amount": 0.5,
+          "currency": "USD",
+          "declared_on": "2026-09-10",
+          "record_date": "2026-10-09",
+          "payable_date": "2026-10-23",
+          "actual_payment_date": null,
+          "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+        },
+        {
+          "kind": "preferred",
+          "amount": 1625,
+          "currency": "USD",
+          "unit": "USD per Mandatory Convertible Preferred share",
+          "declared_on": "2026-09-10",
+          "record_date": "2026-10-01",
+          "payable_date": "2026-10-15",
+          "actual_payment_date": null,
+          "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+          "security": "6.50% SeriesD Mandatory Convertible Preferred",
+          "depositary_symbol": "ORCL-PRD",
+          "depositary_interest": 0.0005,
+          "depositary_amount_derived": 0.8125,
+          "depositary_unit": "USD per depositary share; derived1625/2000"
+        }
+      ],
+      "next_common_payment": {
+        "kind": "common",
+        "amount": 0.5,
+        "currency": "USD",
+        "declared_on": "2026-09-10",
+        "record_date": "2026-10-09",
+        "payable_date": "2026-10-23",
+        "actual_payment_date": null,
+        "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+      },
+      "next_earnings": null,
+      "insider_status": "UNAVAILABLE"
+    },
+    "SNDK": {
+      "as_of": "2026-11-29",
+      "window_start": "2026-08-31",
+      "window_end": "2026-11-29",
+      "attempted_at": "2026-11-29T07:59:15.046121+00:00",
+      "coverage": "PARTIAL",
+      "gap": "Quarter arithmetic and historical split basis corroborated. FY/prior-quarter/TTM and cycle sustainability, JV funding, current dated shares and cost of equity remain unresolved. First10 filing-list rows and one Form4 sample read; pagination unavailable and two Form4 pages403. No complete insider-window conclusion.",
+      "summary": "29 Nov source check: Oct26 common shares142,289,365 times8 equals1,138,314,920 on the split basis. This is not a Nov29 share count. Quarterly OCF6363 less PPE54 equals6309 million USD; cycle/TTM normalization remains open.",
+      "next_check_date": "2026-12-07",
+      "next_check_reason": "Check new issuer filing/calendar and matched annual cashflow bridge; avoid daily identical source repeats.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+          "title": "SNDK-Q",
+          "locator": "Cover common outstanding Oct26; printed p8 cashflows; Flash Ventures investing rows",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": null,
+          "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+        },
+        {
+          "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results",
+          "title": "SNDK-IR",
+          "locator": "Stock split paragraph and footnote1: pre-split per-share data",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": "2026-10-29",
+          "publication_precision": "date only"
+        },
+        {
+          "url": "https://investor.sandisk.com/node/8596/html",
+          "title": "SNDK-F",
+          "locator": "Table I, footnotes1-2; signed Nov24, accession0001242648-26-000058",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": "2026-11-24",
+          "publication_precision": "date only"
+        }
+      ],
+      "payment_events": [],
+      "next_common_payment": null,
+      "next_earnings": null,
+      "payments": {
+        "period": "Quarter ended2026-10-02",
+        "currency": "USD",
+        "unit": "million",
+        "operating_cash_flow": 6363,
+        "cash_ppe": 54,
+        "ocf_minus_ppe_derived": 6309,
+        "prior_operating_cash_flow": 488,
+        "prior_cash_ppe": 50,
+        "prior_ocf_minus_ppe_derived": 438,
+        "stock_based_compensation": 91,
+        "common_cash_paid": null,
+        "preferred_cash_paid": null,
+        "note": "Equity gain513m is already reversed in OCF. Net Flash Ventures notes148m are investing cash flows requiring economic review. No TTM input override."
+      },
+      "insider_status": "PARTIAL",
+      "insider_events": [
+        {
+          "owner": "Luis Felipe Visoso",
+          "role": "EVP and CFO",
+          "transaction_date": "2026-11-21",
+          "filing_date": "2026-11-24",
+          "publication_date": "2026-11-24",
+          "instrument": "Common Stock",
+          "table": "NON_DERIVATIVE",
+          "code": "F",
+          "acquisition_disposition": "D",
+          "shares": 12705,
+          "price": 79.24,
+          "currency": "USD",
+          "ownership": "DIRECT",
+          "ten_b5_1": null,
+          "source_url": "https://investor.sandisk.com/node/8596/html",
+          "note": "Footnote1 tax withholding on vesting; footnote2 confirms8:1 split. Unchecked plan box supplies no affirmative plan evidence."
+        }
+      ]
+    },
+    "JEQE": {
+      "as_of": "2026-11-29",
+      "window_start": "2026-08-31",
+      "window_end": "2026-11-29",
+      "attempted_at": "2026-11-29T07:59:15.046121+00:00",
+      "coverage": "PARTIAL",
+      "gap": "November27 payable passed; issuer declaration supplies no payment confirmation. Product page returned only a dynamic shell. December schedule remains indicative until a new declaration. Operating-company preferred claims and manager transactions are not applicable to this fund share class.",
+      "summary": "29 Nov fund check: IE0006FIW9Z0 EUR0.2096 was declared payable27 Nov; actual cash payment remains unverified. Fund distribution is separate from company preferred claims; manager transactions not applicable.",
+      "next_check_date": "2026-12-03",
+      "next_check_reason": "Read December declaration and any issuer cash-distribution evidence.",
+      "sources": [
+        {
+          "url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html",
+          "title": "JEQE-D",
+          "locator": "Directors declaration, IE0006FIW9Z0 row and payment paragraph",
+          "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+          "published_on": "2026-11-05",
+          "publication_precision": "date only"
+        },
+        {
+          "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/ie/en/supplemental/dividend-distributions/etfs-dividend-distribution-schedule-092026.pdf",
+          "title": "JPMorgan ETF distribution schedule September2026",
+          "locator": "p3 IE0006FIW9Z0 row; December3 announcement, December10 ex, December11 record, December30 indicative payment",
+          "retrieved_at": "2026-11-29",
+          "published_on": null,
+          "publication_precision": "September2026 filename; exact publication date unknown",
+          "retrieval_precision": "date only; read during this run"
+        }
+      ],
+      "payment_events": [
+        {
+          "kind": "fund",
+          "amount": 0.2096,
+          "currency": "EUR",
+          "declared_on": "2026-11-05",
+          "ex_date": "2026-11-12",
+          "record_date": "2026-11-13",
+          "payable_date": "2026-11-27",
+          "actual_payment_date": null,
+          "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+          "source_url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html"
+        }
+      ],
+      "next_common_payment": {
+        "kind": "fund",
+        "amount": 0.2096,
+        "currency": "EUR",
+        "declared_on": "2026-11-05",
+        "ex_date": "2026-11-12",
+        "record_date": "2026-11-13",
+        "payable_date": "2026-11-27",
+        "actual_payment_date": null,
+        "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+        "source_url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html"
+      },
+      "next_earnings": null,
+      "insider_status": "NOT_APPLICABLE"
+    }
+  },
+  "limits": "Two companies and one fund partial checks. No numerical valuation overrides; same-input replay required. Prior entry dates/financial packets retained.",
+  "review_mode": "three separate analyst passes; coordinator adjudication",
+  "register_entries": {
+    "ORCL": {
+      "issuer": "Oracle Corporation",
+      "listing": "NYSE: ORCL (USD common stock)",
+      "as_of": "2026-11-25",
+      "insider": {
+        "status": "UNAVAILABLE",
+        "reason": "No transaction review in this valuation update.",
+        "sources": [],
+        "transactions": [],
+        "limitations": [
+          "No transaction review in this valuation update."
+        ]
+      },
+      "valuation": {
+        "status": "PARTIAL",
+        "reason": "Reported capex and preferred claims reconciled. The sustainable level of data-center investment and customer advances remains uncertain.",
+        "sources": [
+          {
+            "title": "Oracle FY2026 Form 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+          },
+          {
+            "title": "Oracle Q1 FY2027 Form 10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+          },
+          {
+            "title": "Oracle 2026 proxy, record-date common shares",
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm"
+          }
+        ],
+        "common_equity_bridge": {
+          "schema": "common-equity-bridge-v1",
+          "issuer_key": "ORCL",
+          "symbol": "ORCL",
+          "currency": "USD",
+          "units": "currency_units",
+          "required_scope": "REPORTED",
+          "preferred_claims_required": false,
+          "published_at": "2026-09-11T23:59:59+00:00",
+          "fetched_at": "2026-11-25T23:10:00+00:00",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+            "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+          ],
+          "periods": [
+            {
+              "period": "2026-08-31",
+              "basis": "TTM",
+              "scope": "REPORTED",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+                "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+              ],
+              "operating_cash_flow": 46940000000,
+              "capex": 75660000000,
+              "preferred_cash_paid": 144000000,
+              "preferred_earnings_deduction": 184000000,
+              "net_income": 18920000000,
+              "net_income_common": 18736000000,
+              "preferred_outstanding": 4954000000,
+              "revenue": 71776000000,
+              "common_dividends_paid": 5795000000
+            },
+            {
+              "period": "2026-05-31",
+              "basis": "FY",
+              "scope": "REPORTED",
+              "source_urls": [
+                "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+                "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+              ],
+              "operating_cash_flow": 31977000000,
+              "capex": 55663000000,
+              "preferred_cash_paid": 63000000,
+              "preferred_earnings_deduction": 103000000,
+              "net_income": 17087000000,
+              "net_income_common": 16984000000,
+              "preferred_outstanding": 4954000000,
+              "revenue": 67357000000,
+              "common_dividends_paid": 5724000000
+            }
+          ]
+        },
+        "financial_packet": {
+          "schema": "dynamic-analysis-v1",
+          "symbol": "ORCL",
+          "currency": "USD",
+          "financial_currency": "USD",
+          "published_at": "2026-09-25T23:59:59+00:00",
+          "fetched_at": "2026-11-25T23:10:00+00:00",
+          "financial_period": "2026-08-31",
+          "basis": "TTM",
+          "period_ends": [
+            "2026-08-31",
+            "2026-05-31",
+            "2026-02-28",
+            "2025-11-30"
+          ],
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+            "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+            "https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm"
+          ],
+          "shares_basis": "ISSUER_PROXY_RECORD_DATE",
+          "shares_asof": "2026-09-21",
+          "revenue_growth_pct": 17.34873429850694,
+          "revenue_growth_periods": [
+            "2026-05-31",
+            "2025-05-31"
+          ],
+          "share_change_pct": 2.6006412540078294,
+          "share_change_periods": [
+            "2026-05-31",
+            "2025-05-31"
+          ],
+          "market_reference": {
+            "price": 103.88,
+            "currency": "USD",
+            "quote_observed_at": "2026-11-25T21:00:00+00:00",
+            "quote_url": "https://stockanalysis.com/stocks/orcl/history/"
+          },
+          "inputs": {
+            "revenue": 71776000000,
+            "operating_income": 23057000000,
+            "net_income": 18920000000,
+            "net_income_common": 18736000000,
+            "operating_cash_flow": 46940000000,
+            "capex": 75660000000,
+            "fcf": -28720000000,
+            "stock_based_compensation": 4814000000,
+            "depreciation": 10881000000,
+            "debt": 125337000000,
+            "cash": 36369000000,
+            "dividends": 5939000000,
+            "common_dividends_paid": 5795000000,
+            "shares": 3031501149
+          },
+          "cash_flow_calculation": "OCF_MINUS_CASH_PP_AND_E",
+          "primary_warnings": [
+            "TTM = FY26 + Q1 FY27 \u2212 Q1 FY26. Customer prepayments are included in OCF. Borrowings exclude separately presented operating leases. Common shares use the 21 September proxy record date."
+          ]
+        }
+      },
+      "monitoring": {
+        "as_of": "2026-11-29",
+        "window_start": "2026-08-31",
+        "window_end": "2026-11-29",
+        "attempted_at": "2026-11-29T07:59:15.046121+00:00",
+        "coverage": "PARTIAL",
+        "gap": "October preferred and common payable dates passed; actual paid days are not verified. Sustainable investment/customer-advance normalization and complete 90-day insider documents remain open. FAQ/calendar rendered no date text; a search excerpt suggesting December14 is an unconfirmed lead.",
+        "summary": "29 Nov source check: common USD0.50 due23 Oct and preferred USD1,625 per preferred share due15 Oct remain declared, actual payment unverified; numerical valuation packet retained.",
+        "next_check_date": "2026-12-07",
+        "next_check_reason": "Confirm issuer earnings date from readable announcement and payment evidence at next filing.",
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+            "title": "ORCL-Q",
+            "locator": "Note7 Dividends on Preferred and Common Stock, printed p14; MD&A liquidity p29",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": null,
+            "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+          },
+          {
+            "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx",
+            "title": "ORCL-IR",
+            "locator": "Common Stock Quarterly Dividend; Q1 cashflow and customer funding",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-09-10",
+            "publication_precision": "date only"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-20260910.htm",
+            "title": "Oracle September10 Form8-K",
+            "locator": "Registered securities table and Item8.01: depositary share is1/2000 preferred; declarations",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-09-10",
+            "publication_precision": "date only"
+          }
+        ],
+        "payment_events": [
+          {
+            "kind": "common",
+            "amount": 0.5,
+            "currency": "USD",
+            "declared_on": "2026-09-10",
+            "record_date": "2026-10-09",
+            "payable_date": "2026-10-23",
+            "actual_payment_date": null,
+            "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+          },
+          {
+            "kind": "preferred",
+            "amount": 1625,
+            "currency": "USD",
+            "unit": "USD per Mandatory Convertible Preferred share",
+            "declared_on": "2026-09-10",
+            "record_date": "2026-10-01",
+            "payable_date": "2026-10-15",
+            "actual_payment_date": null,
+            "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+            "security": "6.50% SeriesD Mandatory Convertible Preferred",
+            "depositary_symbol": "ORCL-PRD",
+            "depositary_interest": 0.0005,
+            "depositary_amount_derived": 0.8125,
+            "depositary_unit": "USD per depositary share; derived1625/2000"
+          }
+        ],
+        "next_common_payment": {
+          "kind": "common",
+          "amount": 0.5,
+          "currency": "USD",
+          "declared_on": "2026-09-10",
+          "record_date": "2026-10-09",
+          "payable_date": "2026-10-23",
+          "actual_payment_date": null,
+          "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+        },
+        "next_earnings": null,
+        "insider_status": "UNAVAILABLE"
+      }
+    },
+    "SNDK": {
+      "issuer": "Sandisk Corporation",
+      "listing": "Nasdaq:SNDK / USD common",
+      "as_of": "2026-11-29",
+      "window_start": "2026-08-31",
+      "window_end": "2026-11-29",
+      "valuation": {
+        "status": "PARTIAL",
+        "reason": "Quarter arithmetic and historical split basis corroborated. FY/prior-quarter/TTM and cycle sustainability, JV funding, current dated shares and cost of equity remain unresolved. First10 filing-list rows and one Form4 sample read; pagination unavailable and two Form4 pages403. No complete insider-window conclusion.",
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+            "title": "SNDK-Q",
+            "locator": "Cover common outstanding Oct26; printed p8 cashflows; Flash Ventures investing rows",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": null,
+            "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+          },
+          {
+            "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results",
+            "title": "SNDK-IR",
+            "locator": "Stock split paragraph and footnote1: pre-split per-share data",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-10-29",
+            "publication_precision": "date only"
+          }
+        ]
+      },
+      "insider": {
+        "status": "PARTIAL",
+        "reason": "Quarter arithmetic and historical split basis corroborated. FY/prior-quarter/TTM and cycle sustainability, JV funding, current dated shares and cost of equity remain unresolved. First10 filing-list rows and one Form4 sample read; pagination unavailable and two Form4 pages403. No complete insider-window conclusion.",
+        "sources": [
+          {
+            "url": "https://investor.sandisk.com/node/8596/html",
+            "title": "SNDK-F",
+            "locator": "Table I, footnotes1-2; signed Nov24, accession0001242648-26-000058",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-11-24",
+            "publication_precision": "date only"
+          }
+        ],
+        "transactions": [
+          {
+            "owner": "Luis Felipe Visoso",
+            "role": "EVP and CFO",
+            "transaction_date": "2026-11-21",
+            "filing_date": "2026-11-24",
+            "publication_date": "2026-11-24",
+            "instrument": "Common Stock",
+            "table": "NON_DERIVATIVE",
+            "code": "F",
+            "acquisition_disposition": "D",
+            "shares": 12705,
+            "price": 79.24,
+            "currency": "USD",
+            "ownership": "DIRECT",
+            "ten_b5_1": null,
+            "source_url": "https://investor.sandisk.com/node/8596/html",
+            "note": "Footnote1 tax withholding on vesting; footnote2 confirms8:1 split. Unchecked plan box supplies no affirmative plan evidence."
+          }
+        ],
+        "limitations": [
+          "One Form4 sample; first10 filing rows, incomplete pagination, two original pages403; no no-events certification."
+        ],
+        "coverage": {
+          "complete": false,
+          "checked_through": "2026-11-29"
+        }
+      },
+      "monitoring": {
+        "as_of": "2026-11-29",
+        "window_start": "2026-08-31",
+        "window_end": "2026-11-29",
+        "attempted_at": "2026-11-29T07:59:15.046121+00:00",
+        "coverage": "PARTIAL",
+        "gap": "Quarter arithmetic and historical split basis corroborated. FY/prior-quarter/TTM and cycle sustainability, JV funding, current dated shares and cost of equity remain unresolved. First10 filing-list rows and one Form4 sample read; pagination unavailable and two Form4 pages403. No complete insider-window conclusion.",
+        "summary": "29 Nov source check: Oct26 common shares142,289,365 times8 equals1,138,314,920 on the split basis. This is not a Nov29 share count. Quarterly OCF6363 less PPE54 equals6309 million USD; cycle/TTM normalization remains open.",
+        "next_check_date": "2026-12-07",
+        "next_check_reason": "Check new issuer filing/calendar and matched annual cashflow bridge; avoid daily identical source repeats.",
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+            "title": "SNDK-Q",
+            "locator": "Cover common outstanding Oct26; printed p8 cashflows; Flash Ventures investing rows",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": null,
+            "publication_precision": "Exact filing publication timestamp not independently established; period and original accession retained."
+          },
+          {
+            "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results",
+            "title": "SNDK-IR",
+            "locator": "Stock split paragraph and footnote1: pre-split per-share data",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-10-29",
+            "publication_precision": "date only"
+          },
+          {
+            "url": "https://investor.sandisk.com/node/8596/html",
+            "title": "SNDK-F",
+            "locator": "Table I, footnotes1-2; signed Nov24, accession0001242648-26-000058",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-11-24",
+            "publication_precision": "date only"
+          }
+        ],
+        "payment_events": [],
+        "next_common_payment": null,
+        "next_earnings": null,
+        "payments": {
+          "period": "Quarter ended2026-10-02",
+          "currency": "USD",
+          "unit": "million",
+          "operating_cash_flow": 6363,
+          "cash_ppe": 54,
+          "ocf_minus_ppe_derived": 6309,
+          "prior_operating_cash_flow": 488,
+          "prior_cash_ppe": 50,
+          "prior_ocf_minus_ppe_derived": 438,
+          "stock_based_compensation": 91,
+          "common_cash_paid": null,
+          "preferred_cash_paid": null,
+          "note": "Equity gain513m is already reversed in OCF. Net Flash Ventures notes148m are investing cash flows requiring economic review. No TTM input override."
+        },
+        "insider_status": "PARTIAL",
+        "insider_events": [
+          {
+            "owner": "Luis Felipe Visoso",
+            "role": "EVP and CFO",
+            "transaction_date": "2026-11-21",
+            "filing_date": "2026-11-24",
+            "publication_date": "2026-11-24",
+            "instrument": "Common Stock",
+            "table": "NON_DERIVATIVE",
+            "code": "F",
+            "acquisition_disposition": "D",
+            "shares": 12705,
+            "price": 79.24,
+            "currency": "USD",
+            "ownership": "DIRECT",
+            "ten_b5_1": null,
+            "source_url": "https://investor.sandisk.com/node/8596/html",
+            "note": "Footnote1 tax withholding on vesting; footnote2 confirms8:1 split. Unchecked plan box supplies no affirmative plan evidence."
+          }
+        ]
+      }
+    },
+    "JEQE": {
+      "issuer": "JPMorgan ETFs (Ireland) ICAV",
+      "listing": "JEQE.DE / EUR",
+      "valuation": {
+        "status": "NOT_APPLICABLE",
+        "reason": "JEQE is the EUR-hedged distributing share class of the JPMorgan Nasdaq Equity Premium Income Active UCITS ETF (IE0006FIW9Z0). The operating-company score does not apply.",
+        "sources": [
+          {
+            "url": "https://am.jpmorgan.com/es/en/asset-management/institutional/products/jpm-nasdaq-equity-premium-income-active-ucits-etf-eur-hedged-dist-ie0006fiw9z0",
+            "title": "J.P. Morgan JEQE product profile",
+            "period": null,
+            "published_at": null,
+            "locator": null,
+            "retrieved_at": "2026-11-05T20:55:32+00:00"
+          }
+        ],
+        "data_review": {
+          "reviewed_at": "2026-11-05T20:55:32+00:00",
+          "baseline_generation": "20261105T111945687481-061f3668ea0a4140a367e5def4c2fb3f",
+          "baseline_financial_period": null,
+          "status": "NOT_APPLICABLE",
+          "latest_source_period": null
+        }
+      },
+      "insider": {
+        "status": "UNAVAILABLE",
+        "reason": "Insider transactions were outside this financial input review.",
+        "sources": [],
+        "transactions": [],
+        "limitations": []
+      },
+      "as_of": "2026-11-21",
+      "monitoring": {
+        "as_of": "2026-11-29",
+        "window_start": "2026-08-31",
+        "window_end": "2026-11-29",
+        "attempted_at": "2026-11-29T07:59:15.046121+00:00",
+        "coverage": "PARTIAL",
+        "gap": "November27 payable passed; issuer declaration supplies no payment confirmation. Product page returned only a dynamic shell. December schedule remains indicative until a new declaration. Operating-company preferred claims and manager transactions are not applicable to this fund share class.",
+        "summary": "29 Nov fund check: IE0006FIW9Z0 EUR0.2096 was declared payable27 Nov; actual cash payment remains unverified. Fund distribution is separate from company preferred claims; manager transactions not applicable.",
+        "next_check_date": "2026-12-03",
+        "next_check_reason": "Read December declaration and any issuer cash-distribution evidence.",
+        "sources": [
+          {
+            "url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html",
+            "title": "JEQE-D",
+            "locator": "Directors declaration, IE0006FIW9Z0 row and payment paragraph",
+            "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+            "published_on": "2026-11-05",
+            "publication_precision": "date only"
+          },
+          {
+            "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/ie/en/supplemental/dividend-distributions/etfs-dividend-distribution-schedule-092026.pdf",
+            "title": "JPMorgan ETF distribution schedule September2026",
+            "locator": "p3 IE0006FIW9Z0 row; December3 announcement, December10 ex, December11 record, December30 indicative payment",
+            "retrieved_at": "2026-11-29",
+            "published_on": null,
+            "publication_precision": "September2026 filename; exact publication date unknown",
+            "retrieval_precision": "date only; read during this run"
+          }
+        ],
+        "payment_events": [
+          {
+            "kind": "fund",
+            "amount": 0.2096,
+            "currency": "EUR",
+            "declared_on": "2026-11-05",
+            "ex_date": "2026-11-12",
+            "record_date": "2026-11-13",
+            "payable_date": "2026-11-27",
+            "actual_payment_date": null,
+            "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+            "source_url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html"
+          }
+        ],
+        "next_common_payment": {
+          "kind": "fund",
+          "amount": 0.2096,
+          "currency": "EUR",
+          "declared_on": "2026-11-05",
+          "ex_date": "2026-11-12",
+          "record_date": "2026-11-13",
+          "payable_date": "2026-11-27",
+          "actual_payment_date": null,
+          "status": "PAYABLE_PASSED_ACTUAL_NOT_VERIFIED",
+          "source_url": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html"
+        },
+        "next_earnings": null,
+        "insider_status": "NOT_APPLICABLE"
+      }
+    }
+  }
+}
