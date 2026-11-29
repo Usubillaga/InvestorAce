@@ -38,7 +38,42 @@ BLUE = ('UBER', 'SOFI', 'PYPL', 'ORCL', 'MSFT', 'META', 'GRAB', 'GOOGL', 'FISV',
         'AMZN', 'ADBE', 'AAPL', 'SNAP', 'NOW', 'ETOR', 'RKLB', 'RCAT', 'PL', 'LUNR', 'BA', 'ASTS', 'MP', 'IREN', 'FSLR',
         'DVN', 'CVX', 'CEG', 'CDE', 'VG', 'OXY', 'BATL', 'ZTS', 'PFE', 'GEHC', 'BSX', 'ABT', 'UNH', 'PTON', 'ONON', 'MCD',
         'KO', 'INGR', 'AWR', 'PEP', 'WKL.AS', 'RHM.DE', 'NOVO-B.CO', 'MC.PA', 'ENG.MC', 'SZU.DE')
-SIGNALS = ('rsi30', 'rsi30_vol', 'rsi30_up', 'rsi30_down', 'rsi_week30', 'rsi2_up', 'macd_below0', 'macd_up')
+BATCH1 = ('rsi30', 'rsi30_vol', 'rsi30_up', 'rsi30_down', 'rsi_week30', 'rsi2_up', 'macd_below0', 'macd_up')
+# Batch 2 (user's request the same day): Ichimoku, weekly confirmation, hammer with a confirmation candle. Fixed before
+# its run; its own Bonferroni threshold for six signals is about 2.6, the stricter 2.7 is kept.
+BATCH2 = ('ichi_cloud', 'ichi_tk', 'ichi_week', 'hammer_conf', 'hammer_week', 'rsi_week30_conf')
+SIGNALS = BATCH1 + BATCH2
+
+
+def ichimoku(h, l, c):
+    """Tenkan 9, Kijun 26, cloud top/bottom from spans A and B (52) plotted 26 ahead, so today's cloud uses data
+    from 26 sessions ago (no look-ahead)."""
+    mid = lambda n: (h.rolling(n).max() + l.rolling(n).min()) / 2
+    tenkan, kijun = mid(9), mid(26)
+    a, b = ((tenkan + kijun) / 2).shift(26), mid(52).shift(26)
+    return tenkan, kijun, pd.concat([a, b], axis=1).max(axis=1), pd.concat([a, b], axis=1).min(axis=1)
+
+
+def hammer_confirmed(o, h, l, c, trend_len=50):
+    """Confirmation day of a hammer in a downtrend: hammer = lower shadow >= 2x body, upper shadow <= body, close
+    below its SMA trend_len and below the close 10 bars back; the next bar closes above the hammer's high."""
+    body = (c - o).abs().clip(lower=1e-9 * c)
+    lower = pd.concat([o, c], axis=1).min(axis=1) - l
+    upper = h - pd.concat([o, c], axis=1).max(axis=1)
+    down = (c < c.rolling(trend_len).mean()) & (c < c.shift(10))
+    ham = (lower >= 2 * body) & (upper <= body) & down
+    return ham.shift().fillna(False).astype(bool) & (c > h.shift())
+
+
+def weekly_ohlc(o, h, l, c):
+    w = pd.DataFrame(dict(o=o, h=h, l=l, c=c)).resample('W-FRI').agg(dict(o='first', h='max', l='min', c='last')).dropna()
+    return w
+
+
+def on_days(flags, index):
+    out = pd.Series(False, index=index)
+    out[out.index.isin(flags[flags].index)] = True
+    return out
 
 
 def rsi(c, n):
@@ -51,7 +86,7 @@ def crosses_below(x, level):
     return (x < level) & (x.shift() >= level)
 
 
-def signals(c, v):
+def signals(c, v, o=None, h=None, l=None):
     """DataFrame of boolean signal columns and the 'up' context (close above SMA 200)."""
     s200 = c.rolling(200).mean()
     up = c > s200
@@ -66,9 +101,25 @@ def signals(c, v):
     m = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()
     sig = m.ewm(span=9, adjust=False).mean()
     mx = (m > sig) & (m.shift() <= sig.shift()) & ok
-    return pd.DataFrame(dict(rsi30=x30, rsi30_vol=x30 & vol, rsi30_up=x30 & up, rsi30_down=x30 & ~up,
-                             rsi_week30=week & ok, rsi2_up=crosses_below(r2, 10) & up & ok,
-                             macd_below0=mx & (m < 0) & (sig < 0), macd_up=mx & up, up=up, ok=ok), index=c.index)
+    out = dict(rsi30=x30, rsi30_vol=x30 & vol, rsi30_up=x30 & up, rsi30_down=x30 & ~up,
+               rsi_week30=week & ok, rsi2_up=crosses_below(r2, 10) & up & ok,
+               macd_below0=mx & (m < 0) & (sig < 0), macd_up=mx & up, up=up, ok=ok)
+    if o is not None and h is not None and l is not None:
+        tk, kj, top, _ = ichimoku(h, l, c)
+        out['ichi_cloud'] = (c > top) & (c.shift() <= top.shift()) & (tk > kj) & ok
+        out['ichi_tk'] = (tk > kj) & (tk.shift() <= kj.shift()) & (c > top) & ok
+        w = weekly_ohlc(o, h, l, c)
+        wtk, wkj, wtop, _ = ichimoku(w['h'], w['l'], w['c'])
+        out['ichi_week'] = on_days((w['c'] > wtop) & (w['c'].shift() <= wtop.shift()) & (wtk > wkj), c.index) & ok
+        out['hammer_conf'] = hammer_confirmed(o, h, l, c) & ok
+        out['hammer_week'] = on_days(hammer_confirmed(w['o'], w['h'], w['l'], w['c'], trend_len=10), c.index) & ok
+        wr = rsi(w['c'], 14)
+        conf = (wr.shift() < 30) & (wr.shift(2) >= 30) & (w['c'] > w['c'].shift())   # oversold week, next week up
+        out['rsi_week30_conf'] = on_days(conf, c.index) & ok
+    else:
+        for k in BATCH2:
+            out[k] = pd.Series(False, index=c.index)
+    return pd.DataFrame(out, index=c.index)
 
 
 def edges(c, sig, lo, hi):
@@ -116,7 +167,7 @@ def study(frames):
         f = f.dropna(subset=['Close'])
         if len(f) < 400:
             continue
-        sig = signals(f['Close'], f.get('Volume'))
+        sig = signals(f['Close'], f.get('Volume'), f.get('Open'), f.get('High'), f.get('Low'))
         per[sym] = dict(design=edges(f['Close'], sig, '1900-01-01', OOS), test=edges(f['Close'], sig, OOS, '2100-01-01'),
                         today={k: bool(sig[k].iloc[-1]) for k in SIGNALS}, last=str(f.index[-1].date()))
     return dict(schema='signal-lab-v1', assets=sorted(per), design=summarize(per, 'design'), test=summarize(per, 'test'),
@@ -131,7 +182,11 @@ def _p(x):
 LABELS = dict(rsi30='RSI 14 below 30', rsi30_vol='RSI 14 below 30 + volume > 1.5x', rsi30_up='RSI 14 below 30, above SMA 200',
               rsi30_down='RSI 14 below 30, below SMA 200', rsi_week30='Weekly RSI 14 below 30',
               rsi2_up='RSI 2 below 10, above SMA 200', macd_below0='MACD cross up below zero',
-              macd_up='MACD cross up, above SMA 200')
+              macd_up='MACD cross up, above SMA 200', ichi_cloud='Ichimoku: close breaks above the cloud, Tenkan > Kijun',
+              ichi_tk='Ichimoku: Tenkan crosses above Kijun, above the cloud',
+              ichi_week='Weekly Ichimoku: close breaks above the weekly cloud',
+              hammer_conf='Hammer in a downtrend + confirmation close above its high',
+              hammer_week='Weekly hammer + confirming week', rsi_week30_conf='Weekly RSI < 30 + next week up (confirmation)')
 
 
 def report(r):
@@ -140,9 +195,12 @@ def report(r):
              'minus the mean after any day in the same context (above / below SMA 200). Judged on 2010-now; passes with a '
              f'positive edge at 20 and 60 sessions on 60%+ of assets and t >= {T_PASS} across assets.', '']
     for period, title in (('test', '2010-now (decides)'), ('design', 'Before 2010 (reference)')):
-        lines += [f'## {title}', '', '| Signal | Assets | Signals | 20 d edge vs same context | positive | t | '
+        lines += [f'## {title}', '', 'Batch 1 (RSI, MACD, volume) above the line, batch 2 (Ichimoku, hammers, weekly '
+                  'confirmation) below it.', '', '| Signal | Assets | Signals | 20 d edge vs same context | positive | t | '
                   '60 d edge vs same context | positive | t | Passes |', '|---|---:|---:|---:|---:|---:|---:|---:|---:|---|']
         for name in SIGNALS:
+            if name == BATCH2[0]:
+                lines.append('| **batch 2** | | | | | | | | | |')
             c = r[period][name]
             a, b = c[20], c[60]
             if 'edge_ctx' not in a or 'edge_ctx' not in b:
@@ -163,7 +221,7 @@ def main():
     import yfinance as yf
     syms = sorted(set(BLUE) | set(lc.ASSETS))
     raw = yf.download(syms, start='1993-01-01', auto_adjust=True, progress=False, threads=True, group_by='ticker')
-    frames = {s: raw[s][['Close', 'Volume']] for s in syms if s in raw.columns.get_level_values(0)}
+    frames = {s: raw[s][['Open', 'High', 'Low', 'Close', 'Volume']] for s in syms if s in raw.columns.get_level_values(0)}
     r = study(frames)
     r['missing'] = [s for s in syms if s not in r['assets']]
     OUT_JSON.parent.mkdir(exist_ok=True)
