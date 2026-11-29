@@ -46,6 +46,10 @@ CLOCK_GUESS = {
 # Yahoo's sector names that the regime table spells differently. An unmapped
 # sector stops the build (it would score 0 regime affinity silently).
 SECTOR_ALIAS = {"Basic Materials": "Materials"}
+# Yahoo puts payment processors and bitcoin/AI-hosting miners under "Financial Services", which the regime table does
+# not map (banks, brokers and insurers stay out of the model). Named non-bank exceptions, mapped like DLO/CPAY and
+# NBIS/CRWV (user's request, 29 Nov 2026: the Blue watchlist into the universe).
+SYMBOL_SECTOR = {"PYPL": "Technology", "FISV": "Technology", "IREN": "AI Infra"}
 # Commodity producers are valued on the multi-year cycle mean, never on a
 # peak-price TTM (AGENTS.md); the label stays capped until review.
 COMMODITY_SECTORS = ("Energy", "Materials")
@@ -210,6 +214,8 @@ def auto_row(symbol, r=0.080):
     tk = yf.Ticker(symbol)
     f = _fin(tk)
     warn = []
+    if symbol.upper() in SYMBOL_SECTOR:
+        f["sector"] = SYMBOL_SECTOR[symbol.upper()]
 
     if f["fcf"] is None or f["shares"] is None or f["shares"] <= 0:
         return None, ["no usable cash flow or share count — cannot build NGV"]
