@@ -33,8 +33,8 @@ OUT_MD = ROOT / 'backtests' / 'signal_lab.md'
 OOS = '2010-01-01'
 HORIZONS = (20, 60)
 T_PASS = 2.7
-# TradingView watchlist "Blue" (29 Nov 2026), stocks only, as Yahoo symbols; macro rows (gold, oil, FX, futures) left out
-BLUE = ('UBER', 'SOFI', 'PYPL', 'ORCL', 'MSFT', 'META', 'GRAB', 'GOOGL', 'FISV', 'DT', 'CSCO', 'CRM', 'CMCSA', 'AVGO',
+# TradingView watchlist "Blue" (29 Nov 2026, NVDA added the same day at the user's request), stocks only, as Yahoo symbols; macro rows (gold, oil, FX, futures) left out
+BLUE = ('NVDA', 'UBER', 'SOFI', 'PYPL', 'ORCL', 'MSFT', 'META', 'GRAB', 'GOOGL', 'FISV', 'DT', 'CSCO', 'CRM', 'CMCSA', 'AVGO',
         'AMZN', 'ADBE', 'AAPL', 'SNAP', 'NOW', 'ETOR', 'RKLB', 'RCAT', 'PL', 'LUNR', 'BA', 'ASTS', 'MP', 'IREN', 'FSLR',
         'DVN', 'CVX', 'CEG', 'CDE', 'VG', 'OXY', 'BATL', 'ZTS', 'PFE', 'GEHC', 'BSX', 'ABT', 'UNH', 'PTON', 'ONON', 'MCD',
         'KO', 'INGR', 'AWR', 'PEP', 'WKL.AS', 'RHM.DE', 'NOVO-B.CO', 'MC.PA', 'ENG.MC', 'SZU.DE')
