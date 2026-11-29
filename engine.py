@@ -688,6 +688,7 @@ DATA = {
         '(Form 4, May-Nov 2026): no open-market purchases; $134.6m of sales, incl. CEO Goeckeler $105.0m in Sep 2026 '
         'at about $1,523-1,576 before the split (~$190-197 after), CTO Ilkbahar $11.6m, CLO Shek $9.7m (monthly), '
         'CAO Pokorny $5.9m (26,016 shares at $90.99 on 23 Nov), CFO Visoso $1.6m.')),
+'VG': dict(yf='VG', fcf=None, shares=2517.65, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 9.0, 'c': 1.5, 'b': 3.0, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=3.5, clock='DIV', ins='NOT CHECKED', held=False, sector='Energy', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(2.86, 35.24), name='Venture Global, Inc.', midcycle=True, na='FCF non-positive (-7,513.0m from Yahoo); NGV intentionally disabled until a model-appropriate metric is supplied'),
 'VIS': dict(name='Viscofan', yf='VIS.MC', cur='EUR',
     fcf=None, shares=None, deliver=None, deliver_basis='UNSPECIFIED', dl='',
     sub=None, pr=None, dil=None, clock=None, ins='NOT CHECKED', held=False,
