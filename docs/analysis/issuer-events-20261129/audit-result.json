@@ -1,0 +1,40 @@
+{
+  "valid": true,
+  "posture": "live",
+  "errors": [],
+  "warnings": [
+    "Source truth, accounting judgments, formulas and reviewer independence require human/agent review."
+  ],
+  "issuers": {
+    "ORCL": {
+      "ready_for_price_judgment": false,
+      "blockers": [
+        "quote_missing_or_invalid",
+        "checks_incomplete"
+      ],
+      "unresolved_issue_ids": []
+    },
+    "SNDK": {
+      "ready_for_price_judgment": false,
+      "blockers": [
+        "quote_missing_or_invalid",
+        "checks_incomplete",
+        "unresolved_major_or_critical"
+      ],
+      "unresolved_issue_ids": [
+        "SNDK-normalization"
+      ]
+    },
+    "JEQE": {
+      "ready_for_price_judgment": false,
+      "blockers": [
+        "quote_missing_or_invalid",
+        "checks_incomplete",
+        "unresolved_major_or_critical"
+      ],
+      "unresolved_issue_ids": [
+        "JEQE-payment"
+      ]
+    }
+  }
+}
