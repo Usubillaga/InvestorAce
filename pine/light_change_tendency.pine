@@ -1,7 +1,7 @@
 //@version=6
 indicator("Light Change Tendency", shorttitle="Light CT", overlay=true, max_labels_count=50, max_lines_count=50)
 
-// v4.1 — Trend-change ALERT with confidence tiers. NOT a buy/sell system.
+// v4.2 — Trend-change ALERT with confidence tiers. NOT a buy/sell system.
 // Trend change = EMA 9/21 cross. Confidence score at the cross, 0-3 points, in the direction of the change:
 //   (1) price vs SMA 200   (2) SMA 50 vs SMA 200   (3) ADX 14 >= 20
 //   HIGH = 3/3, MEDIUM = 2/3, LOW = 0-1/3.
@@ -13,6 +13,7 @@ indicator("Light Change Tendency", shorttitle="Light CT", overlay=true, max_labe
 //   Trading test (out on bearish MEDIUM/HIGH, back in on the next bullish cross, 0.1% per switch):
 //   median CAGR 9.1% vs 9.7% buy and hold, max drawdown -54% vs -60%; better in no asset in all 3 periods
 //   (2000-09, 2010-19, 2020-now) -> a warning, not an exit rule. Cash below SMA 200 alone was worse (5.2%).
+// v4.2: panel row "What to do": a bearish MEDIUM/HIGH change is a reason to review, not to sell.
 // v4.1 changes: panel column "vs bear regime" (the fair baseline for bearish changes), bullish-tier alerts
 //   removed (no edge), bullish markers without tier letters.
 
@@ -232,7 +233,7 @@ color C_TXT  = color.rgb(226, 232, 240)
 color C_DIM  = color.rgb(148, 163, 184)
 sz = f_size(panelSize)
 
-var table panel = table.new(f_pos(panelPos), 6, 23, bgcolor=C_ROW, border_width=1, border_color=C_SEC, frame_width=1, frame_color=C_SEC)
+var table panel = table.new(f_pos(panelPos), 6, 24, bgcolor=C_ROW, border_width=1, border_color=C_SEC, frame_width=1, frame_color=C_SEC)
 
 f_label(int row, string txt) =>
     table.cell(panel, 0, row, txt, bgcolor=C_ROW, text_color=C_DIM, text_size=sz, text_halign=text.align_left)
@@ -274,6 +275,9 @@ if showPanel and barstate.isfirst
     for r = 13 to 22
         for c = 1 to 5
             table.cell(panel, c, r, "", bgcolor=C_ROW, text_color=C_TXT, text_size=sz)
+    table.cell(panel, 0, 23, "What to do", bgcolor=C_HEAD, text_color=color.white, text_size=sz, text_halign=text.align_left)
+    table.cell(panel, 1, 23, "", bgcolor=C_HEAD, text_color=C_TXT, text_size=sz, text_halign=text.align_left)
+    table.merge_cells(panel, 1, 23, 5, 23)
 
 f_val(int row, string txt, color tc, color bg) =>
     table.cell_set_text(panel, 1, row, txt)
@@ -330,6 +334,11 @@ if showPanel and barstate.islast
     f_stat(20, aDC, false, false, gcOn, true)
     f_stat(21, aAll, true, true, true, false)
     f_stat(22, aReg, true, true, true, false)
+    bool warnNow = not na(lastChangeBar) and not lastUp and lastScore >= 2
+    string todo = warnNow ? "NOT a sell signal. Selling on it lost vs holding (2010-now: 9.8 % vs 11.5 % a year, better in 3 of 30 assets). Don't add; check the thesis and the position size; protect only if leveraged or the money is needed soon." : "Bearish MEDIUM/HIGH changes mean review, not sell (30-asset backtest, InvestorAce)."
+    table.cell_set_text(panel, 1, 23, todo)
+    table.cell_set_text_color(panel, 1, 23, warnNow ? color.white : C_DIM)
+    table.cell_set_bgcolor(panel, 1, 23, warnNow ? color.new(colDn, 35) : C_HEAD)
 
 // Statistics in the Data Window
 plot(aUH.n > 0 ? aUH.s / aUH.n * 100 : na, "Stat bull HIGH avg %", display=display.data_window)
