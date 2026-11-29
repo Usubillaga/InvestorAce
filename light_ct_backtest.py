@@ -127,6 +127,45 @@ def candle_exits(o, h, l, c, sig, kind):
     return out
 
 
+PIVOT = 10                # the indicator's pivot length
+STOCKS = ('AAPL', 'MSFT', 'JPM', 'XOM', 'JNJ', 'PG', 'KO', 'WMT', 'AMZN', 'NVDA', 'INTC', 'CSCO', 'IBM')
+
+
+def confirmed_pivots(x, find_low=True, n=PIVOT):
+    """Series of the last pivot value known on each day (a pivot at k is known at k + n, as ta.pivotlow/high),
+    and of the one before it."""
+    roll = x.rolling(2 * n + 1, center=True)
+    piv = (x == (roll.min() if find_low else roll.max()))
+    vals = x.where(piv).shift(n)                     # value appears on the day it is confirmed
+    last = vals.ffill()
+    prev = vals.dropna().shift().reindex(x.index).ffill()
+    return last, prev
+
+
+def structure_exits(o, h, l, c, v, sig, kind):
+    """Pre-registered volume and structure filters (user's request, 29 Nov 2026), on a bearish MEDIUM/HIGH change:
+    'volume' a day with volume over 1.5x its 20-day mean within the cross day and the next 2;
+    'support' a close below the last confirmed pivot low within the cross day and the next 4;
+    'lowerhigh' the last confirmed pivot high below the one before it on the cross day."""
+    trig = sig['dnx'] & sig['dn_tier'].isin(['HIGH', 'MEDIUM'])
+    out = pd.Series(False, index=c.index)
+    vmean = v.rolling(20).mean().shift()
+    pl, _ = confirmed_pivots(l, True)
+    ph, ph_prev = confirmed_pivots(h, False)
+    for i in np.flatnonzero(trig.to_numpy()):
+        if kind == 'lowerhigh':
+            if ph.iat[i] == ph.iat[i] and ph_prev.iat[i] == ph_prev.iat[i] and ph.iat[i] < ph_prev.iat[i]:
+                out.iat[i] = True
+            continue
+        span = 3 if kind == 'volume' else 5
+        for j in range(i, min(i + span, len(c))):
+            hit = (v.iat[j] > 1.5 * vmean.iat[j]) if kind == 'volume' else (c.iat[j] < pl.iat[j])
+            if hit:
+                out.iat[j] = True
+                break
+    return out
+
+
 def rule_equity(c, exits, entries, cash):
     """Long-only equity: out after an exit day, back in after an entry day (decided at the close)."""
     ret = c.pct_change().fillna(0.)
@@ -161,6 +200,10 @@ def candle_study(frames, cash):
         eq = dict(buy_hold=(1 + c.pct_change().fillna(0.)).cumprod(), v40=rule_equity(c, v40, sig['upx'], cash))
         for kind in ('engulf', 'low', 'body', 'any'):
             eq[kind] = rule_equity(c, candle_exits(o, h, l, c, sig, kind), sig['upx'], cash)
+        if 'Volume' in f and f['Volume'].sum() > 0:
+            eq['volume'] = rule_equity(c, structure_exits(o, h, l, c, f['Volume'], sig, 'volume'), sig['upx'], cash)
+        for kind in ('support', 'lowerhigh'):
+            eq[kind] = rule_equity(c, structure_exits(o, h, l, c, f.get('Volume', c * 0), sig, kind), sig['upx'], cash)
         w = weekly(f)
         if len(w) > 260:
             ws = signals(w['High'], w['Low'], w['Close'])
@@ -169,12 +212,15 @@ def candle_study(frames, cash):
             eq['weekly'] = rule_equity(c, wexit.astype(bool), went.astype(bool), cash)
         rows[sym] = {k: dict(oos=cagr(v[v.index >= OOS]), design=cagr(v[v.index < OOS]), maxdd_oos=maxdd(v[v.index >= OOS]))
                      for k, v in eq.items()}
-    variants = ('v40', 'engulf', 'low', 'body', 'any', 'weekly')
+    variants = ('v40', 'engulf', 'low', 'body', 'any', 'weekly', 'volume', 'support', 'lowerhigh')
     summary = {}
     for k in variants:
         got = [r for r in rows.values() if k in r and None not in (r[k]['oos'], r['buy_hold']['oos'], r['v40']['oos'])]
         summary[k] = dict(assets=len(got),
                           beats_bh_oos=sum(r[k]['oos'] > r['buy_hold']['oos'] for r in got),
+                          stocks=sum(1 for s_, r in rows.items() if r in got and s_ in STOCKS),
+                          beats_bh_oos_stocks=sum(r[k]['oos'] > r['buy_hold']['oos'] for s_, r in rows.items()
+                                                  if r in got and s_ in STOCKS),
                           beats_v40_oos=sum(r[k]['oos'] > r['v40']['oos'] for r in got) if k != 'v40' else None,
                           median_oos=statistics.median(r[k]['oos'] for r in got) if got else None,
                           median_design=statistics.median(r[k]['design'] for r in got if r[k]['design'] is not None)
@@ -280,16 +326,21 @@ def report(r):
                   f"Buy and hold 2010-now: median CAGR {_p(bh['median_oos'])}, median max drawdown "
                   f"{_p(bh['median_dd_oos'], 1) if bh['median_dd_oos'] is not None else '—'}.", '',
                   '| Exit rule | Assets | Median CAGR 1993-2009 | Median CAGR 2010-now | Median max DD 2010-now | '
-                  'Beats buy and hold 2010-now | Beats v4.0 exit 2010-now |', '|---|---:|---:|---:|---:|---:|---:|']
+                  'Beats buy and hold 2010-now | of them single stocks | Beats v4.0 exit 2010-now |',
+                  '|---|---:|---:|---:|---:|---:|---:|---:|']
         names = dict(v40='v4.0: bearish MEDIUM/HIGH change', engulf='+ bearish engulfing within 3 bars',
                      low='+ close below the cross-bar low within 3 bars', body='+ red body > 1.5 ATR within 3 bars',
-                     any='+ any of the three', weekly='v4.0 logic on weekly bars')
+                     any='+ any of the three', weekly='v4.0 logic on weekly bars',
+                     volume='+ volume > 1.5x 20-day mean within 3 days',
+                     support='+ close below the last pivot low within 5 days',
+                     lowerhigh='+ last pivot high below the previous one')
         for k, label in names.items():
             c = cs.get(k)
             if not c or not c['assets']:
                 continue
             lines.append(f"| {label} | {c['assets']} | {_p(c['median_design'])} | {_p(c['median_oos'])} | "
                          f"{_p(c['median_dd_oos'], 1) if c['median_dd_oos'] is not None else '—'} | {c['beats_bh_oos']}/{c['assets']} | "
+                         f"{c['beats_bh_oos_stocks']}/{c['stocks']} | "
                          f"{'—' if c['beats_v40_oos'] is None else str(c['beats_v40_oos']) + '/' + str(c['assets'])} |")
     lines += ['', '## Per asset (20-day mean after the signal vs any day; author\'s 6 assets marked *)', '',
               '| Asset | Any day | Bear-regime day | Bear HIGH (n) | Bear MEDIUM (n) | Bull HIGH (n) | CAGR B&H / regime / Light CT |',
@@ -308,7 +359,7 @@ def main():
     raw = yf.download(list(ASSETS) + ['^IRX'], start='1993-01-01', auto_adjust=True, progress=False,
                       threads=True, group_by='ticker')
     cash = (raw['^IRX']['Close'] / 100 / 252).dropna()
-    frames = {s: raw[s][['Open', 'High', 'Low', 'Close']] for s in ASSETS if s in raw.columns.get_level_values(0)}
+    frames = {s: raw[s][['Open', 'High', 'Low', 'Close', 'Volume']] for s in ASSETS if s in raw.columns.get_level_values(0)}
     r = study(frames, cash)
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, allow_nan=False, default=lambda o: o.item()) + '\n', encoding='utf-8')

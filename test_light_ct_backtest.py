@@ -12,7 +12,9 @@ def frame(n=1500, seed=1):
     c = pd.Series(100 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, n))), index=idx)
     c.iloc[700:900] *= np.linspace(1, 0.6, 200)               # a bear phase
     c.iloc[900:] *= 0.6
-    return pd.DataFrame({'Open': c.shift().fillna(c.iloc[0]), 'High': c * 1.005, 'Low': c * 0.995, 'Close': c})
+    vol = pd.Series(rng.integers(1_000, 3_000, n), index=idx, dtype=float)
+    return pd.DataFrame({'Open': c.shift().fillna(c.iloc[0]), 'High': c * 1.005, 'Low': c * 0.995, 'Close': c,
+                         'Volume': vol})
 
 
 class LightCT(unittest.TestCase):
@@ -36,6 +38,24 @@ class LightCT(unittest.TestCase):
         self.assertIn('Light Change Tendency', lc.report(r))
 
 
+class Structure(unittest.TestCase):
+    def test_pivots_are_known_only_after_n_bars(self):
+        x = pd.Series([5., 4, 3, 2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], dtype=float)
+        last, _ = lc.confirmed_pivots(x, True, n=3)
+        self.assertTrue(np.isnan(last.iloc[6]))       # pivot low at 4 is known at 7
+        self.assertEqual(last.iloc[7], 1.)
+
+    def test_exits_follow_a_bearish_change(self):
+        f = frame(seed=5)
+        sig = lc.signals(f['High'], f['Low'], f['Close'])
+        trig = sig['dnx'] & sig['dn_tier'].isin(['HIGH', 'MEDIUM'])
+        for kind in ('volume', 'support', 'lowerhigh'):
+            ex = lc.structure_exits(f['Open'], f['High'], f['Low'], f['Close'], f['Volume'], sig, kind)
+            for d in ex[ex].index:
+                i = f.index.get_loc(d)
+                self.assertTrue(trig.iloc[max(0, i - 4):i + 1].any())
+
+
 class Candles(unittest.TestCase):
     def test_candle_exits_follow_a_bearish_change(self):
         f = frame(seed=3)
@@ -55,6 +75,8 @@ class Candles(unittest.TestCase):
         cash = pd.Series(0.0001, index=frames['SPY'].index)
         r = lc.candle_study(frames, cash)
         self.assertIn('weekly', r['summary'])
+        for k in ('volume', 'support', 'lowerhigh'):
+            self.assertIn(k, r['summary'])
         self.assertIsNotNone(r['summary']['v40']['median_oos'])
 
 
