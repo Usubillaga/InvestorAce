@@ -1,4 +1,5 @@
-"""Oversold Watch alarm for the watchlist "Blue" (user's request, 29 Nov 2026).
+"""Oversold Watch alarm for the watchlist "Blue", which also holds the whole InvestorAce universe (user's request,
+29 Nov 2026).
 
 After each US close: weekly RSI 14 of COMPLETED weeks (a week counts once its Friday has closed) and daily RSI 14.
 Only a new weekly close below 30 raises the alarm (user's request, 29 Nov 2026: alarms only on what showed an
@@ -78,7 +79,10 @@ def message(snapshot):
 
 def main():
     import yfinance as yf
-    raw = yf.download(list(sl.BLUE), period='2y', auto_adjust=True, progress=False, threads=True)['Close']
+    import engine
+    # the Blue watchlist holds every InvestorAce universe member since 29 Nov 2026 (user's request)
+    symbols = sorted(set(sl.BLUE) | {row.get('yf') or key for key, row in engine.DATA.items()})
+    raw = yf.download(symbols, period='2y', auto_adjust=True, progress=False, threads=True)['Close']
     raw.index = raw.index.tz_localize(None) if raw.index.tz is not None else raw.index
     try:
         previous = json.loads(LATEST.read_text(encoding='utf-8'))
