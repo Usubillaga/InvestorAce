@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-11-28T16:31:54.746611+00:00",
+ "generated_at": "2026-11-29T15:25:29.393781+00:00",
  "universe_count": 134,
  "rows": [
   {
@@ -642,8 +642,8 @@
    "sector": "Services",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T11:11:34.572684+00:00",
-   "attempted_at": "2026-11-22T11:11:34.572684+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -771,7 +771,7 @@
     "shares_outstanding": 675786587.0,
     "float_shares": 527195082.0,
     "float_pct": 78.01206655201045,
-    "retrieved_at": "2026-11-22T11:11:34.572684+00:00"
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -1116,8 +1116,8 @@
    "sector": "Industrials",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T11:11:34.572684+00:00",
-   "attempted_at": "2026-11-22T11:11:34.572684+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -1245,7 +1245,7 @@
     "shares_outstanding": 84321432.0,
     "float_shares": 83880431.0,
     "float_pct": 99.47700010597543,
-    "retrieved_at": "2026-11-22T11:11:34.572684+00:00"
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -3140,8 +3140,8 @@
    "sector": "Consumer Cyclical",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T08:28:11.817244+00:00",
-   "attempted_at": "2026-11-22T08:28:11.817244+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -3269,7 +3269,7 @@
     "shares_outstanding": 12319335.0,
     "float_shares": 11386164.0,
     "float_pct": 92.42515119525527,
-    "retrieved_at": "2026-11-22T08:28:11.817244+00:00"
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -5036,8 +5036,8 @@
    "sector": "Technology",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T12:11:38.392300+00:00",
-   "attempted_at": "2026-11-22T12:11:38.392300+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -5163,9 +5163,9 @@
    ],
    "market": {
     "shares_outstanding": 63971827.0,
-    "float_shares": 61407196.0,
-    "float_pct": 95.99099928785839,
-    "retrieved_at": "2026-11-22T12:11:38.392300+00:00"
+    "float_shares": 61600391.0,
+    "float_pct": 96.29299941675889,
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -10065,7 +10065,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-11-28T16:31:54.746611+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -15615,10 +15615,40 @@
    "sector": "Technology",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T12:11:38.392300+00:00",
-   "attempted_at": "2026-11-22T12:11:38.392300+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
+    {
+     "period_end": "2026-09-30",
+     "basis": "FY",
+     "revenue": 2733431000.0,
+     "gross_profit": 2276623000.0,
+     "operating_income": 902223000.0,
+     "net_income": 1033284000.0,
+     "ebitda": 1499836000.0,
+     "shares_diluted": 115716000.0,
+     "shares_basic": 115240000.0,
+     "debt": 1796831000.0,
+     "cash": 232852000.0,
+     "equity": 3412182000.0,
+     "assets": 6712556000.0,
+     "liabilities": 3300374000.0,
+     "ocf": 898609000.0,
+     "capex": 25948000.0,
+     "stock_comp": 252092000.0,
+     "buybacks": 1624910000.0,
+     "fcf": 872661000.0,
+     "net_debt": 1563979000.0,
+     "gross_margin": 83.28810933950774,
+     "operating_margin": 33.00697914086728,
+     "net_margin": 37.80172245064902,
+     "fcf_margin": 31.925481199269345,
+     "net_debt_ebitda": 1.0427666758232232,
+     "debt_equity": 0.5265929543031409,
+     "revenue_growth": -0.21155611110583727,
+     "dilution": -4.190367371271019
+    },
     {
      "period_end": "2025-09-30",
      "basis": "FY",
@@ -15706,45 +15736,15 @@
      "fcf_margin": 27.993903825988188,
      "net_debt_ebitda": 2.6719308347728847,
      "debt_equity": 0.7055556178075592,
-     "revenue_growth": 8.467491867729905,
-     "dilution": 0.9312120981451955
-    },
-    {
-     "period_end": "2022-09-30",
-     "basis": "FY",
-     "revenue": 1933347000.0,
-     "gross_profit": 1547367000.0,
-     "operating_income": 483596000.0,
-     "net_income": 313081000.0,
-     "ebitda": 573406000.0,
-     "shares_diluted": 118233000.0,
-     "shares_basic": 117194000.0,
-     "debt": 1540203000.0,
-     "cash": 272182000.0,
-     "equity": 2296034000.0,
-     "assets": 4687268000.0,
-     "liabilities": 2391234000.0,
-     "ocf": 435326000.0,
-     "capex": 25947000.0,
-     "stock_comp": 174863000.0,
-     "buybacks": 125000000.0,
-     "fcf": 409379000.0,
-     "net_debt": 1268021000.0,
-     "gross_margin": 80.03565836862188,
-     "operating_margin": 25.01340938796812,
-     "net_margin": 16.193730354664734,
-     "fcf_margin": 21.174626179366662,
-     "net_debt_ebitda": 2.211384254786312,
-     "debt_equity": 0.6708101883508694,
      "revenue_growth": null,
      "dilution": null
     }
    ],
    "market": {
-    "shares_outstanding": 108633154.0,
-    "float_shares": 108349727.0,
-    "float_pct": 99.73909714524169,
-    "retrieved_at": "2026-11-22T12:11:38.392300+00:00"
+    "shares_outstanding": 109025686.0,
+    "float_shares": 108343185.0,
+    "float_pct": 99.3739998113839,
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -16249,8 +16249,8 @@
    "sector": "Healthcare",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T12:11:38.392300+00:00",
-   "attempted_at": "2026-11-22T12:11:38.392300+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -16376,9 +16376,9 @@
    ],
    "market": {
     "shares_outstanding": 140657071.0,
-    "float_shares": 139779371.0,
-    "float_pct": 99.37600008747516,
-    "retrieved_at": "2026-11-22T12:11:38.392300+00:00"
+    "float_shares": 139777964.0,
+    "float_pct": 99.37499978227187,
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -17957,8 +17957,8 @@
    "sector": "Materials",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T12:11:38.392300+00:00",
-   "attempted_at": "2026-11-22T12:11:38.392300+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -18086,7 +18086,7 @@
     "shares_outstanding": 40541461.0,
     "float_shares": 40378484.0,
     "float_pct": 99.59799919396096,
-    "retrieved_at": "2026-11-22T12:11:38.392300+00:00"
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -18115,8 +18115,8 @@
    "sector": "Technology",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T12:11:38.392300+00:00",
-   "attempted_at": "2026-11-22T12:11:38.392300+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -18244,7 +18244,7 @@
     "shares_outstanding": 234815941.0,
     "float_shares": 200367642.0,
     "float_pct": 85.32965911373113,
-    "retrieved_at": "2026-11-22T12:11:38.392300+00:00"
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
@@ -19853,8 +19853,8 @@
    "sector": "Industrials",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-22T11:11:34.572684+00:00",
-   "attempted_at": "2026-11-22T11:11:34.572684+00:00",
+   "retrieved_at": "2026-11-29T15:25:29.393781+00:00",
+   "attempted_at": "2026-11-29T15:25:29.393781+00:00",
    "status": "OK",
    "annual": [
     {
@@ -19982,7 +19982,7 @@
     "shares_outstanding": 132800000.0,
     "float_shares": 131815952.0,
     "float_pct": 99.259,
-    "retrieved_at": "2026-11-22T11:11:34.572684+00:00"
+    "retrieved_at": "2026-11-29T15:25:29.393781+00:00"
    },
    "warnings": [],
    "sources": [
