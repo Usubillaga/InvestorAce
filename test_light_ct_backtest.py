@@ -12,7 +12,7 @@ def frame(n=1500, seed=1):
     c = pd.Series(100 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, n))), index=idx)
     c.iloc[700:900] *= np.linspace(1, 0.6, 200)               # a bear phase
     c.iloc[900:] *= 0.6
-    return pd.DataFrame({'High': c * 1.005, 'Low': c * 0.995, 'Close': c})
+    return pd.DataFrame({'Open': c.shift().fillna(c.iloc[0]), 'High': c * 1.005, 'Low': c * 0.995, 'Close': c})
 
 
 class LightCT(unittest.TestCase):
@@ -34,6 +34,28 @@ class LightCT(unittest.TestCase):
                            cash)
         self.assertAlmostEqual(eq['buy_hold'].iloc[-1], frames['SPY']['Close'].iloc[-1] / frames['SPY']['Close'].iloc[0])
         self.assertIn('Light Change Tendency', lc.report(r))
+
+
+class Candles(unittest.TestCase):
+    def test_candle_exits_follow_a_bearish_change(self):
+        f = frame(seed=3)
+        sig = lc.signals(f['High'], f['Low'], f['Close'])
+        trig = sig['dnx'] & sig['dn_tier'].isin(['HIGH', 'MEDIUM'])
+        for kind in ('engulf', 'low', 'body', 'any'):
+            ex = lc.candle_exits(f['Open'], f['High'], f['Low'], f['Close'], sig, kind)
+            for d in ex[ex].index:                       # every exit lies within 3 bars of a trigger
+                i = f.index.get_loc(d)
+                self.assertTrue(trig.iloc[max(0, i - 2):i + 1].any())
+        any_ = lc.candle_exits(f['Open'], f['High'], f['Low'], f['Close'], sig, 'any')
+        low = lc.candle_exits(f['Open'], f['High'], f['Low'], f['Close'], sig, 'low')
+        self.assertTrue((any_ | low).sum() >= low.sum())
+
+    def test_candle_study_runs(self):
+        frames = {s: frame(n=4500, seed=i) for i, s in enumerate(('SPY', 'QQQ'))}
+        cash = pd.Series(0.0001, index=frames['SPY'].index)
+        r = lc.candle_study(frames, cash)
+        self.assertIn('weekly', r['summary'])
+        self.assertIsNotNone(r['summary']['v40']['median_oos'])
 
 
 if __name__ == '__main__':

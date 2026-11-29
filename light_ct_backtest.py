@@ -101,6 +101,91 @@ def strategies(c, sig, cash):
     return out
 
 
+OOS = '2010-01-01'        # candle variants: fixed before the run (1993-2009 for design), judged only from here on
+CANDLE_WINDOW = 3
+
+
+def candle_exits(o, h, l, c, sig, kind):
+    """Exit days of the pre-registered candle variants (user's request, 29 Nov 2026): after a bearish MEDIUM/HIGH
+    change, exit at the close of the first of the next CANDLE_WINDOW bars (the cross bar included) that confirms:
+    'engulf' a bearish engulfing candle, 'low' a close below the cross bar's low, 'body' a red body over 1.5 ATR 14,
+    'any' any of the three. Returns a boolean Series."""
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    atr = rma(tr, 14)
+    engulf = (c < o) & (c.shift() > o.shift()) & (o >= c.shift()) & (c <= o.shift())
+    body = (o - c) > 1.5 * atr
+    trig = sig['dnx'] & sig['dn_tier'].isin(['HIGH', 'MEDIUM'])
+    out = pd.Series(False, index=c.index)
+    pos = np.flatnonzero(trig.to_numpy())
+    for i in pos:
+        for j in range(i, min(i + CANDLE_WINDOW, len(c))):
+            ok = dict(engulf=engulf.iat[j], low=j > i and c.iat[j] < l.iat[i], body=body.iat[j])
+            hit = any(ok.values()) if kind == 'any' else ok[kind]
+            if hit:
+                out.iat[j] = True
+                break
+    return out
+
+
+def rule_equity(c, exits, entries, cash):
+    """Long-only equity: out after an exit day, back in after an entry day (decided at the close)."""
+    ret = c.pct_change().fillna(0.)
+    p, inside = [], True
+    for x, e in zip(exits, entries):
+        if x:
+            inside = False
+        elif e:
+            inside = True
+        p.append(1. if inside else 0.)
+    p = pd.Series(p, index=c.index)
+    held = p.shift().fillna(1.)
+    daily = held * ret + (1 - held) * cash.reindex(c.index).ffill().fillna(0.) - p.diff().abs().fillna(0.) * COST
+    return (1 + daily).cumprod()
+
+
+def weekly(f):
+    w = f.resample('W-FRI').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last'}).dropna()
+    return w
+
+
+def candle_study(frames, cash):
+    """Out-of-sample (2010-now) CAGR per asset: buy and hold, v4.0 exit, the candle variants and weekly bars."""
+    rows = {}
+    for sym, f in frames.items():
+        f = f.dropna()
+        if len(f) < 600 or 'Open' not in f:
+            continue
+        o, h, l, c = f['Open'], f['High'], f['Low'], f['Close']
+        sig = signals(h, l, c)
+        v40 = sig['dnx'] & sig['dn_tier'].isin(['HIGH', 'MEDIUM'])
+        eq = dict(buy_hold=(1 + c.pct_change().fillna(0.)).cumprod(), v40=rule_equity(c, v40, sig['upx'], cash))
+        for kind in ('engulf', 'low', 'body', 'any'):
+            eq[kind] = rule_equity(c, candle_exits(o, h, l, c, sig, kind), sig['upx'], cash)
+        w = weekly(f)
+        if len(w) > 260:
+            ws = signals(w['High'], w['Low'], w['Close'])
+            wexit = (ws['dnx'] & ws['dn_tier'].isin(['HIGH', 'MEDIUM'])).reindex(c.index).fillna(False)
+            went = ws['upx'].reindex(c.index).fillna(False)
+            eq['weekly'] = rule_equity(c, wexit.astype(bool), went.astype(bool), cash)
+        rows[sym] = {k: dict(oos=cagr(v[v.index >= OOS]), design=cagr(v[v.index < OOS]), maxdd_oos=maxdd(v[v.index >= OOS]))
+                     for k, v in eq.items()}
+    variants = ('v40', 'engulf', 'low', 'body', 'any', 'weekly')
+    summary = {}
+    for k in variants:
+        got = [r for r in rows.values() if k in r and None not in (r[k]['oos'], r['buy_hold']['oos'], r['v40']['oos'])]
+        summary[k] = dict(assets=len(got),
+                          beats_bh_oos=sum(r[k]['oos'] > r['buy_hold']['oos'] for r in got),
+                          beats_v40_oos=sum(r[k]['oos'] > r['v40']['oos'] for r in got) if k != 'v40' else None,
+                          median_oos=statistics.median(r[k]['oos'] for r in got) if got else None,
+                          median_design=statistics.median(r[k]['design'] for r in got if r[k]['design'] is not None)
+                          if got else None,
+                          median_dd_oos=statistics.median(r[k]['maxdd_oos'] for r in got) if got else None)
+    bh = [r['buy_hold'] for r in rows.values() if r['buy_hold']['oos'] is not None]
+    summary['buy_hold'] = dict(median_oos=statistics.median(x['oos'] for x in bh) if bh else None,
+                               median_dd_oos=statistics.median(x['maxdd_oos'] for x in bh) if bh else None)
+    return dict(assets=rows, summary=summary)
+
+
 def cagr(eq):
     if len(eq) < 2:
         return None
@@ -130,7 +215,8 @@ def study(frames, cash):
         sig = signals(f['High'], f['Low'], f['Close'])
         per[sym] = event_study(f['Close'], sig)
         trade[sym] = trading_study(strategies(f['Close'], sig, cash), starts)
-    return dict(schema='light-ct-v1', assets=per, trading=trade, summary=summarize(per, trade))
+    return dict(schema='light-ct-v1', assets=per, trading=trade, summary=summarize(per, trade),
+                candles=candle_study(frames, cash))
 
 
 def summarize(per, trade):
@@ -187,6 +273,24 @@ def report(r):
         lines.append(f"| {label} | {_p(t['median_cagr'][k])} | {_p(t['median_maxdd'][k], 1)} | "
                      + (f"{b['full']}/{t['assets']} | {b['periods']}/{t['assets']} | {b['starts']}/{t['assets']} |"
                         if b else '— | — | — |'))
+    cs = r.get('candles', {}).get('summary')
+    if cs:
+        bh = cs['buy_hold']
+        lines += ['', '## Candle confirmation and weekly bars (fixed in advance; judged on 2010-now only)', '',
+                  f"Buy and hold 2010-now: median CAGR {_p(bh['median_oos'])}, median max drawdown "
+                  f"{_p(bh['median_dd_oos'], 1) if bh['median_dd_oos'] is not None else '—'}.", '',
+                  '| Exit rule | Assets | Median CAGR 1993-2009 | Median CAGR 2010-now | Median max DD 2010-now | '
+                  'Beats buy and hold 2010-now | Beats v4.0 exit 2010-now |', '|---|---:|---:|---:|---:|---:|---:|']
+        names = dict(v40='v4.0: bearish MEDIUM/HIGH change', engulf='+ bearish engulfing within 3 bars',
+                     low='+ close below the cross-bar low within 3 bars', body='+ red body > 1.5 ATR within 3 bars',
+                     any='+ any of the three', weekly='v4.0 logic on weekly bars')
+        for k, label in names.items():
+            c = cs.get(k)
+            if not c or not c['assets']:
+                continue
+            lines.append(f"| {label} | {c['assets']} | {_p(c['median_design'])} | {_p(c['median_oos'])} | "
+                         f"{_p(c['median_dd_oos'], 1) if c['median_dd_oos'] is not None else '—'} | {c['beats_bh_oos']}/{c['assets']} | "
+                         f"{'—' if c['beats_v40_oos'] is None else str(c['beats_v40_oos']) + '/' + str(c['assets'])} |")
     lines += ['', '## Per asset (20-day mean after the signal vs any day; author\'s 6 assets marked *)', '',
               '| Asset | Any day | Bear-regime day | Bear HIGH (n) | Bear MEDIUM (n) | Bull HIGH (n) | CAGR B&H / regime / Light CT |',
               '|---|---:|---:|---:|---:|---:|---|']
@@ -204,7 +308,7 @@ def main():
     raw = yf.download(list(ASSETS) + ['^IRX'], start='1993-01-01', auto_adjust=True, progress=False,
                       threads=True, group_by='ticker')
     cash = (raw['^IRX']['Close'] / 100 / 252).dropna()
-    frames = {s: raw[s][['High', 'Low', 'Close']] for s in ASSETS if s in raw.columns.get_level_values(0)}
+    frames = {s: raw[s][['Open', 'High', 'Low', 'Close']] for s in ASSETS if s in raw.columns.get_level_values(0)}
     r = study(frames, cash)
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, allow_nan=False, default=lambda o: o.item()) + '\n', encoding='utf-8')
