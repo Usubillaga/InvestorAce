@@ -1,0 +1,72 @@
+//@version=6
+indicator("Oversold Watch", shorttitle="OSW", overlay=true)
+
+// Buy-watch on oversold readings: the only signal family that held up in InvestorAce's signal lab
+// (signal_lab.py, 29 Nov 2026: 79 assets = watchlist Blue + 30 index/sector/stock assets, 2010-now judged).
+//   MAIN  weekly RSI 14 closes below 30: +4.0 % over 20 sessions and +3.8 % over 60 sessions vs a normal day in the
+//         same context, positive on 68 % of assets (t 2.9 / 2.2), also positive before 2010.
+//   ALSO  daily RSI 14 crosses below 30: +1.4 % / +2.3 %, positive on 72-75 % of assets (t 2.0 / 2.6).
+//   Did NOT help: waiting for a confirming week (+1.7 %), volume, MACD, Ichimoku, hammers.
+// Not proven to the user's full standard (t >= 2.7 at both horizons): a reason to REVIEW the company, not an order.
+
+grpS = "Signal"
+rsiLen  = input.int(14, "RSI length", minval=2, group=grpS)
+level   = input.float(30, "Oversold level", minval=5, maxval=50, group=grpS)
+showDay = input.bool(false, "Show the daily RSI marker (context only, no alert)", group=grpS)
+
+grpV = "Display"
+showPanel = input.bool(true, "Panel", group=grpV)
+panelPos  = input.string("Bottom right", "Panel position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=grpV)
+panelSize = input.string("Tiny", "Panel text size", options=["Tiny", "Small", "Normal"], group=grpV)
+
+// ---------------- Weekly RSI of completed weeks (never repaints) and of the week in progress
+[wkRsi, wkRsiPrev] = request.security(syminfo.tickerid, "W", [ta.rsi(close, rsiLen)[1], ta.rsi(close, rsiLen)[2]], lookahead=barmerge.lookahead_on)
+wkLive = request.security(syminfo.tickerid, "W", ta.rsi(close, rsiLen), lookahead=barmerge.lookahead_off)
+bool wkCross = not na(wkRsi) and wkRsi < level and wkRsiPrev >= level
+// fires once: on the first bar after the week that closed below the level
+bool wkSignal = wkCross and not wkCross[1]
+
+// ---------------- Daily RSI
+dRsi = ta.rsi(close, rsiLen)
+bool dSignal = ta.crossunder(dRsi, level)
+
+var int wkTime = na
+if wkSignal
+    wkTime := time
+
+colW = color.new(color.lime, 0)
+colD = color.new(color.aqua, 20)
+plotshape(wkSignal, "Weekly oversold (main)", shape.labelup, location.belowbar, colW, text="W", textcolor=color.black, size=size.small)
+plotshape(showDay and dSignal and not wkSignal, "Daily oversold", shape.triangleup, location.belowbar, colD, size=size.tiny)
+bgcolor(not na(wkRsi) and wkRsi < level ? color.new(color.lime, 93) : na, title="Weekly RSI below the level")
+
+// ---------------- Compact panel
+f_pos(string p) =>
+    switch p
+        "Bottom right" => position.bottom_right
+        "Top left"     => position.top_left
+        "Bottom left"  => position.bottom_left
+        => position.top_right
+f_size(string s) =>
+    switch s
+        "Tiny"   => size.tiny
+        "Normal" => size.normal
+        => size.small
+sz = f_size(panelSize)
+var table t = table.new(f_pos(panelPos), 1, 2, border_width=0, frame_width=0)
+if showPanel and barstate.islast
+    bool wkOs = not na(wkRsi) and wkRsi < level
+    string head = "Weekly RSI " + str.tostring(wkRsi, "0.0") + " (now " + str.tostring(wkLive, "0.0") + ") · daily " + str.tostring(dRsi, "0.0")
+    table.cell(t, 0, 0, head, bgcolor=wkOs ? color.new(color.lime, 30) : color.rgb(15, 23, 42), text_color=wkOs ? color.black : color.rgb(226, 232, 240), text_size=sz)
+    string note = wkOs ? "BUY-WATCH since " + str.format_time(nz(wkTime, time), "yyyy-MM-dd", syminfo.timezone) + ": review the company (model label, news) — not an order" : (not na(wkLive) and wkLive < level ? "week in progress below " + str.tostring(level, "0") + ": signal if it closes there" : "")
+    if note != ""
+        table.cell(t, 0, 1, note, bgcolor=color.new(color.lime, 60), text_color=color.black, text_size=sz)
+
+// Data Window
+plot(wkRsi, "Weekly RSI (last completed week)", display=display.data_window)
+plot(wkLive, "Weekly RSI (week in progress)", display=display.data_window)
+plot(dRsi, "Daily RSI", display=display.data_window)
+
+// ---------------- Alert (set "Once per bar close"; works on a whole watchlist in "Add alert on list")
+// Only the weekly signal has an alert: the user asked (29 Nov 2026) for alarms only on what showed an edge.
+alertcondition(wkSignal, "Weekly oversold (buy-watch)", "{{ticker}}: weekly RSI closed below 30 — BUY-WATCH. Review the company; backtest: +4 % vs a normal day over 20 sessions.")
