@@ -200,7 +200,7 @@ Breakout failure rate 33.23% · 63-day mean: uptrend days 5.02%, just under resi
 | rebound_sleeve_below_200d | 2/3 | 1/3 | 2/3 |
 | rebound_sleeve_no_stop | 2/3 | 1/3 | 2/3 |
 
-Symbols: 130 · generated 2026-11-28T14:20+00:00 · price data 25c913b248b87a79
+Symbols: 130 · generated 2026-11-28T23:30+00:00 · price data 25c913b248b87a79
 
 ## Valuation coverage
 
@@ -526,12 +526,12 @@ Signals: 2015-08-24 (368/500 members priced; leader NFLX, 63 sessions +22.9%; to
 
 | Sessions | Signals | Leader mean / median | Top 5 mean | Top 10 mean | All members mean | S&P 500 mean | Leader beats S&P | Leader worst |
 |---:|---:|---|---:|---:|---:|---:|---:|---:|
-| 21 | 6 | +7.7% / +7.9% | +5.2% | +4.7% | +4.8% | +4.4% | 3/6 | -16.6% |
-| 63 | 6 | +28.3% / +25.9% | +15.3% | +12.7% | +11.6% | +10.3% | 5/6 | +6.4% |
-| 126 | 6 | +38.6% / +19.0% | +18.8% | +13.2% | +14.5% | +13.6% | 3/6 | -16.6% |
-| 252 | 6 | +52.0% / +3.5% | +27.6% | +17.5% | +28.5% | +22.4% | 2/6 | -17.4% |
+| 21 | 6 | +7.7% / +7.9% | +5.8% | +4.2% | +4.7% | +4.4% | 3/6 | -16.6% |
+| 63 | 6 | +28.3% / +25.9% | +16.1% | +12.6% | +11.5% | +10.3% | 5/6 | +6.4% |
+| 126 | 6 | +38.6% / +19.0% | +20.9% | +14.6% | +14.4% | +13.6% | 3/6 | -16.6% |
+| 252 | 6 | +52.0% / +3.5% | +29.7% | +19.9% | +28.7% | +22.4% | 2/6 | -17.4% |
 
-Signals: 2015-08-27 (367/500 members priced; leader NFLX, 63 sessions +6.4%; top 5 NFLX, AMZN, UAA, EXPE, MLM); 2016-01-22 (373/505 members priced; leader NVDA, 63 sessions +28.5%; top 5 NVDA, HRL, FSLR, EXR, AMZN); 2019-01-02 (417/505 members priced; leader CHD, 63 sessions +13.2%; top 5 CHD, MKC, AZO, LLY, MRK); 2020-04-14 (436/505 members priced; leader REGN, 63 sessions +23.4%; top 5 REGN, KR, NVDA, NEM, AMD); 2022-03-09 (457/505 members priced; leader DVN, 63 sessions +30.4%; top 5 DVN, OXY, APA, HAL, CF); 2025-04-09 (484/503 members priced; leader PLTR, 63 sessions +68.0%; top 5 PLTR, TPR, GILD, EQT, VRSN); 2026-11-23 (496/503 members priced; leader MRNA, 63 sessions —; top 5 MRNA, CRL, VEEV, RVTY, CRWD)
+Signals: 2015-08-27 (325/500 members priced; leader NFLX, 63 sessions +6.4%; top 5 NFLX, AMZN, UAA, EXPE, MLM); 2016-01-22 (331/505 members priced; leader NVDA, 63 sessions +28.5%; top 5 NVDA, HRL, EXR, AMZN, TSN); 2019-01-02 (371/505 members priced; leader CHD, 63 sessions +13.2%; top 5 CHD, MKC, AZO, LLY, MRK); 2020-04-14 (382/505 members priced; leader REGN, 63 sessions +23.4%; top 5 REGN, NVDA, NEM, AMD, GILD); 2022-03-09 (401/505 members priced; leader DVN, 63 sessions +30.4%; top 5 DVN, OXY, HAL, CF, COP); 2025-04-09 (423/503 members priced; leader PLTR, 63 sessions +68.0%; top 5 PLTR, TPR, GILD, EQT, VRSN); 2026-11-23 (435/503 members priced; leader MRNA, 63 sessions —; top 5 MRNA, CRL, VEEV, RVTY, CRWD)
 
 #### Ten largest S&P 500 members by market cap, cap-weighted (first panic close)
 
