@@ -10,13 +10,14 @@ on:
       - 'light_ct_backtest.py'
       - 'tsmom_backtest.py'
       - 'signal_lab.py'
+      - 'breadth_top_study.py'
       - '.github/workflows/research-study.yml'
   workflow_dispatch:
     inputs:
       script:
         description: 'Study to run'
         type: choice
-        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py]
+        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py, breadth_top_study.py]
         default: light_ct_backtest.py
 
 permissions:
@@ -29,7 +30,7 @@ concurrency:
 jobs:
   study:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -47,7 +48,7 @@ jobs:
         run: |
           # a manual run names its study; a push runs every study file the push changed
           if [ -z "$SCRIPT" ]; then
-            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab)\.py$' || true)
+            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study)\.py$' || true)
             [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
           fi
           : > study.md
@@ -58,7 +59,7 @@ jobs:
         run: |
           git config user.name  "investorace-bot"
           git config user.email "investorace-bot@users.noreply.github.com"
-          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* 2>/dev/null || true
+          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* backtests/breadth_top.* 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "research study: results $(date -u +%F)"
           git push origin "HEAD:refs/heads/${{ github.ref_name }}"
