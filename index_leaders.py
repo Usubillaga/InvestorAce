@@ -79,6 +79,7 @@ SETUP = {'20': dict(capital=CAPITAL, currency='USD', basket_spec=MIX),
          'now-close': dict(capital=CAPITAL, currency='USD', basket_spec=MIX, buy_on='2026-11-30', fill_at='close',
                            basket='half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)')}
 MOVE_WINDOW = 756               # three years of sessions
+BENCH = 'SPY'                   # the account scoreboard compares every invested account with SPY since its buy
 FIRST_START = '2026-11-20'      # both accounts watch the panic that began on 20 Nov 2026 (buys only via decide())
 RULES = dict(basket='half the ten largest S&P 500 holdings by weight, half RSP', min_hold=MIN_HOLD,
              exit='close after the first euphoria close (80+) once 42 months are held', stop=None)
@@ -302,7 +303,7 @@ def collect(today=None, intraday=False):
     import panic_backtest as pb
     holdings = {fund: top_holdings(fund) for fund, _ in FUNDS}
     universe = sorted({row.get('yf') or key for key, row in engine.DATA.items()})
-    held = {s for s, _, _ in holdings['SPY'][:TOP]} | {EQUAL_WEIGHT, FX}
+    held = {s for s, _, _ in holdings['SPY'][:TOP]} | {EQUAL_WEIGHT, FX, BENCH}
     for name, level, path in ACCOUNTS:
         state = load(path, start='', level=level, name=name)
         held |= set(state['positions']) | {sym for sym, _ in (state.get('basket_spec') or []) if sym != 'top10'}
@@ -379,6 +380,7 @@ def run(latest=LATEST, collect_fn=None, move_fn=None, credit_fn=None):
     for key in ('morning', 'intraday'):
         if previous.get(key):
             snapshot[key] = previous[key]
+    snapshot['bench'] = {d: v for d, v in sorted((prices.get(BENCH) or {}).items())[-400:]}
     try:
         # FRED only when the workflow asks for it (it downloads the file first); tests and local runs stay offline
         credit = (credit_fn or (credit_now if os.environ.get('INDEX_LEADERS_CREDIT') else lambda: None))()
@@ -391,6 +393,10 @@ def run(latest=LATEST, collect_fn=None, move_fn=None, credit_fn=None):
         snapshot['credit'] = credit
     Path(latest).parent.mkdir(parents=True, exist_ok=True)
     Path(latest).write_text(json.dumps(snapshot, indent=1) + '\n', encoding='utf-8')
+    if previous.get('session') != last:          # one account summary per new session, posted by the workflow
+        states = [(n, lv, s_) for n, lv, _, s_ in _accounts()]
+        (Path(latest).parent / 'scoreboard-message.txt').write_text(scoreboard_text(scoreboard(states, snapshot, _mcclellan_state()),
+                                                                  last), encoding='utf-8')
     print(json.dumps(dict(session=last, heat=heat.get(last), events=events), indent=1))
 
 
@@ -548,7 +554,7 @@ def _pct(x, digits=2):
     return '—' if x is None else f'{100 * x:.{digits}f}%'
 
 
-def render(snapshot, states, backtest=None):
+def render(snapshot, states, backtest=None, mcclellan=None):
     """states: [(name, level, state)] of the paper accounts."""
     import market_pulse
     from war_scenario import shell
@@ -600,6 +606,7 @@ def render(snapshot, states, backtest=None):
              '<p class="muted">Rebuilt from closes without CNN Fear &amp; Greed, so it can differ slightly from the '
              'scoreboard\'s gauge. The industry bubble monitor is on the <a href="crash-monitor.html">crash '
              'monitor</a> page.</p></div>']
+    parts.append(scoreboard_html(scoreboard(states, snapshot, mcclellan), snapshot.get('session')))
     for fund, name in FUNDS:
         rows = snapshot.get('holdings', {}).get(fund) or []
         body = ''.join(f'<tr><td>{i}</td><td class="mono"><b>{escape(r["symbol"])}</b></td><td>{escape(r["name"])}</td>'
@@ -698,6 +705,96 @@ CARD_CSS = '''
 .acc-detail h3{color:var(--acc)}
 .up{color:#66e39c}.down{color:#f06a6a}
 '''
+
+
+def _mcclellan_state(root=ROOT):
+    try:
+        return json.loads((Path(root) / 'paper_trades' / 'mcclellan-thrust.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def scoreboard(states, snapshot, mcclellan=None):
+    """Every paper account in one list (user's request, 30 Nov 2026): value, gain or loss in money and percent, SPY
+    over the same days, and the best and worst position. Sorted by percent result, best first."""
+    prices = snapshot.get('prices') or {}
+    bench = snapshot.get('bench') or {}
+    last_bench = bench[max(bench)] if bench else None
+    fx = (prices.get(FX) or [None, None])[1]
+
+    def spy_since(day):
+        known = [d for d in bench if d <= day] if day else []
+        start = bench[max(known)] if known else None
+        return None if not start or not last_bench else last_bench / start - 1
+
+    rows = []
+    for name, level, st in states:
+        title = ACCOUNT_STYLE.get(name, ('', f'Buys under {level:g}', ''))[1]
+        cur = st.get('currency', 'USD')
+        capital = st.get('capital', CAPITAL)
+        euro = cur == 'EUR'
+        rate = (fx or st.get('fx_buy') or 1.) if euro else 1.
+        legs, value = [], st.get('cash', 0.)
+        for sym, p in (st.get('positions') or {}).items():
+            last = (prices.get(sym) or [None, None])[1] or p['entry']
+            cost = p['shares'] * p['entry'] * (1 + COST) / ((st.get('fx_buy') or 1.) if euro else 1.)
+            now = p['shares'] * last / rate
+            value += now
+            legs.append((sym, now - cost, now / cost - 1 if cost else 0.))
+        legs.sort(key=lambda x: -x[1])
+        rows.append(dict(name=name, title=title, currency=cur, capital=capital, value=value, pnl=value - capital,
+                         pct=value / capital - 1, invested=bool(st.get('positions')), since=st.get('bought'),
+                         spy=spy_since(st.get('bought')) if st.get('positions') else None,
+                         best=legs[0] if legs else None, worst=legs[-1] if len(legs) > 1 else None))
+    if mcclellan:
+        cap = mcclellan.get('capital', 10000.)
+        shares = mcclellan.get('shares') or 0.
+        price = (prices.get(BENCH) or [None, None])[1] or last_bench or mcclellan.get('entry')
+        value = (mcclellan.get('cash') or 0.) + shares * (price or 0.)
+        rows.append(dict(name='mcclellan', title='McClellan Thrust (SPY)', currency='USD', capital=cap, value=value,
+                         pnl=value - cap, pct=value / cap - 1, invested=bool(shares), since=mcclellan.get('bought'),
+                         spy=spy_since(mcclellan.get('bought')) if shares else None, best=None, worst=None))
+    return sorted(rows, key=lambda r: -r['pct'])
+
+
+def _money(x, cur):
+    return f"{x:+,.2f} {cur}"
+
+
+def scoreboard_html(rows, session):
+    if not rows:
+        return ''
+    body = ''
+    for r in rows:
+        cls = 'up' if r['pnl'] >= 0 else 'down'
+        legs = ('' if not r['best'] else f"{escape(r['best'][0])} {100 * r['best'][2]:+.1f}%"
+                + ('' if not r['worst'] else f" · {escape(r['worst'][0])} {100 * r['worst'][2]:+.1f}%"))
+        vs = '—' if r['spy'] is None else f"{100 * (r['pct'] - r['spy']):+.2f} pp"
+        body += (f"<tr><td><b>{escape(r['title'])}</b></td><td>{'invested' if r['invested'] else 'cash · waiting'}</td>"
+                 f"<td class='mono'>{r['value']:,.2f} {r['currency']}</td>"
+                 f"<td class='mono {cls}'>{_money(r['pnl'], r['currency'])}</td>"
+                 f"<td class='mono {cls}'>{100 * r['pct']:+.2f}%</td><td>{escape(r['since'] or '—')}</td>"
+                 f"<td class='mono'>{'—' if r['spy'] is None else format(100 * r['spy'], '+.2f') + '%'}</td>"
+                 f"<td class='mono'>{vs}</td><td class='mono'>{legs or '—'}</td></tr>")
+    return (f'<h2>All accounts · close of {escape(session or "—")}</h2><div class="note">Best result first. Value '
+            'includes the 0.1% buy cost. "vs SPY" is the account result minus SPY over the same days since its buy. '
+            'Best / worst: the position with the largest gain and the one with the smallest.</div>'
+            '<div class="tw"><table><thead><tr><th>Account</th><th>State</th><th>Value</th><th>Gain / loss</th>'
+            '<th>%</th><th>Since</th><th>SPY same days</th><th>vs SPY</th><th>Best · worst position</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>')
+
+
+def scoreboard_text(rows, session):
+    """One line per account for the daily comment on the panic thread."""
+    lines = [f'Paper accounts after the close of {session} (best first; includes the 0.1% buy cost)']
+    for r in rows:
+        extra = '' if not r['invested'] else (
+            ('' if r['spy'] is None else f", SPY {100 * r['spy']:+.2f}% since {r['since']}")
+            + ('' if not r['best'] else f"; best {r['best'][0]} {100 * r['best'][2]:+.1f}%")
+            + ('' if not r['worst'] else f", worst {r['worst'][0]} {100 * r['worst'][2]:+.1f}%"))
+        lines.append(f"- {r['title']}: {r['value']:,.2f} {r['currency']} ({_money(r['pnl'], r['currency'])}, "
+                     f"{100 * r['pct']:+.2f}%)" + (' · in cash, waiting' if not r['invested'] else '') + extra)
+    return '\n'.join(lines) + '\n'
 
 
 def accounts_html(states, snapshot, intraday):
@@ -828,7 +925,8 @@ def site_pages(root):
         return []
     states = [(name, level, load(Path(root) / 'paper_trades' / Path(path).name, start='', level=level, name=name))
               for name, level, path in ACCOUNTS]
-    return [(Path(PAGE), render(snapshot, states, mcclellan_html(root) + backtest_html(root) + history_html(root)))]
+    return [(Path(PAGE), render(snapshot, states, mcclellan_html(root) + backtest_html(root) + history_html(root),
+                                mcclellan=_mcclellan_state(root)))]
 
 
 def mcclellan_html(root):
