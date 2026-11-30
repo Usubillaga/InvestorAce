@@ -444,3 +444,26 @@ class Premarket(unittest.TestCase):
         bars = pd.DataFrame({'RSP': range(90)}, index=idx, dtype=float)
         self.assertEqual(il.premarket_quotes({'RSP'}, download=lambda s: bars)['RSP'][1], 29.)       # the 09:29 bar
         self.assertEqual(il.premarket_quotes({'RSP'}, download=lambda s: bars, kind='open30')['RSP'][1], 60.)
+
+
+class Scoreboard(unittest.TestCase):
+    def test_rows_sorted_with_spy_and_legs(self):
+        now = il.fresh('2026-11-20', 0., 'now')
+        now.update(cash=0., bought='2026-11-30', positions={
+            'NVDA': dict(shares=10., entry=100.), 'RSP': dict(shares=10., entry=200.)})
+        cash = il.fresh('2026-11-20', 20., '20')
+        snap = dict(prices={'NVDA': ['2026-12-01', 110.], 'RSP': ['2026-12-01', 198.], 'SPY': ['2026-12-01', 101.]},
+                    bench={'2026-11-30': 100., '2026-12-01': 101.})
+        mc = dict(capital=10000., cash=0., shares=100., bought='2026-11-27', entry=95.)
+        rows = il.scoreboard([('now', 0., now), ('20', 20., cash)], snap, mc)
+        r = next(x for x in rows if x['name'] == 'now')
+        self.assertAlmostEqual(r['value'], 10 * 110 + 10 * 198)
+        self.assertEqual(r['best'][0], 'NVDA')
+        self.assertEqual(r['worst'][0], 'RSP')
+        self.assertAlmostEqual(r['spy'], 0.01)
+        self.assertEqual(rows, sorted(rows, key=lambda x: -x['pct']))
+        html = il.scoreboard_html(rows, '2026-12-01')
+        self.assertIn('All accounts', html)
+        text = il.scoreboard_text(rows, '2026-12-01')
+        self.assertIn('in cash, waiting', text)
+        self.assertIn('best NVDA', text)

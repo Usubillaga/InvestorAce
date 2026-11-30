@@ -92,6 +92,15 @@ jobs:
             python mcclellan_paper.py || echo "::warning::McClellan Thrust account not updated"
           fi
           { echo '### Panic & index leaders'; echo '```json'; cat run.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Daily account summary comment
+        # index_leaders.py writes it once per new session (close runs only)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s index-leaders/scoreboard-message.txt ]; then
+            gh issue comment 241 --repo "$GITHUB_REPOSITORY" --body-file index-leaders/scoreboard-message.txt
+          fi
       - name: Credit alert comment
         continue-on-error: true
         env:
