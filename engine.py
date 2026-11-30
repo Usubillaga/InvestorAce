@@ -594,7 +594,7 @@ DATA = {
     financial_sources=[{'url': 'https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm',
         'title': 'Anthropic PBC Form S-1/A Amendment No. 3', 'published_at': '2026-11-17',
         'period': '9M2026 and 9M2025'}],
-    na='Inputs from the S-1/A No. 3 (17 Nov 2026). FCF = 9M26 operating cash flow $6,569m minus PP&E $925m '
+    boot_note='Inputs from the S-1/A No. 3 (17 Nov 2026). FCF = 9M26 operating cash flow $6,569m minus PP&E $925m '
        'and leased-asset prepayments $1,955m = $3,689m, annualized x4/3 = $4,919m; not normalized, and it '
        'excludes the $900.9bn compute commitments. Shares 13,086.7m Class A+N after the IPO, before the '
        'underwriters option and any further Amazon note conversion. Category scores are an analyst draft '
