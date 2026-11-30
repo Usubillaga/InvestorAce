@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261130T191503299294-c0474b009e9e48929b884ae47c073422",
- "as_of": "2026-11-30T14:15:03.299294-05:00",
+ "archive_build": "20261130T234438275208-a756e50f82124f2faeaebc54e63d5ba2",
+ "as_of": "2026-11-30T18:44:38.275208-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 183,
+ "verified_builds": 184,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 4,
-  "decision_sessions": 4,
+  "sessions": 5,
+  "decision_sessions": 5,
   "first": "2026-11-23",
-  "last": "2026-11-27",
-  "final_equity": 9988.66565408503,
-  "return_pct": -0.11334345914969512,
-  "drawdown_pct": -0.348228513518023,
+  "last": "2026-11-30",
+  "final_equity": 9946.447502515888,
+  "return_pct": -0.5355249748411173,
+  "drawdown_pct": -0.7694172626908746,
   "gap_sessions": 0,
   "execution_fees": 2.0,
-  "borrow_cost": 0.1610763171555556,
-  "borrow_stress_cost": 0.402690792888889,
+  "borrow_cost": 0.3268323065617063,
+  "borrow_stress_cost": 0.8170807664042657,
   "by_side": {
    "LONG": {
     "entries": 2,
     "exits": 0,
-    "net_pnl": -1.8243340437297775
+    "net_pnl": -12.459835098799317
    },
    "SHORT": {
     "entries": 2,
     "exits": 0,
-    "net_pnl": -9.510011871238923
+    "net_pnl": -41.09266238531274
    }
   },
   "fundamental_sides": [
@@ -1049,52 +1049,52 @@
     "side": "SHORT",
     "opened_on": "2026-11-23",
     "entry_close": 313.54998779296875,
-    "mark_close": 312.3399963378906,
-    "marked_on": "2026-11-27",
-    "marked_notional": 498.0704967040833,
+    "mark_close": 324.29998779296875,
+    "marked_on": "2026-11-30",
+    "marked_notional": 517.1424021773547,
     "entry_fee": 0.5,
-    "borrow_cost": 0.10628179660761039,
-    "gross_return_pct": 0.38590065918333494,
-    "net_return_pct": 0.2646442998618128
+    "borrow_cost": 0.1881563988055419,
+    "gross_return_pct": -3.4284804354709424,
+    "net_return_pct": -3.5661117152320507
    },
    "RMD": {
     "symbol": "RMD",
     "side": "LONG",
     "opened_on": "2026-11-24",
     "entry_close": 243.44000244140625,
-    "mark_close": 242.9199981689453,
-    "marked_on": "2026-11-27",
-    "marked_notional": 499.1756659562702,
+    "mark_close": 239.1999969482422,
+    "marked_on": "2026-11-30",
+    "marked_notional": 491.5314452012007,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": -0.1648668087459555,
-    "net_return_pct": -0.2648668087459555
+    "gross_return_pct": -1.6937109597598579,
+    "net_return_pct": -1.7937109597598577
    },
    "NRG": {
     "symbol": "NRG",
     "side": "SHORT",
     "opened_on": "2026-11-25",
     "entry_close": 91.94000244140625,
-    "mark_close": 93.83000183105469,
-    "marked_on": "2026-11-27",
-    "marked_notional": 510.27843885000004,
+    "mark_close": 96.0999984741211,
+    "marked_on": "2026-11-30",
+    "marked_notional": 522.6234279013963,
     "entry_fee": 0.5,
-    "borrow_cost": 0.0547945205479452,
-    "gross_return_pct": -2.0556877700000085,
-    "net_return_pct": -2.166646674109598
+    "borrow_cost": 0.1386759077561644,
+    "gross_return_pct": -4.524685580279265,
+    "net_return_pct": -4.6524207618304985
    },
    "MO": {
     "symbol": "MO",
     "side": "LONG",
     "opened_on": "2026-11-27",
     "entry_close": 76.88999938964844,
-    "mark_close": 76.88999938964844,
-    "marked_on": "2026-11-27",
-    "marked_notional": 500.0,
+    "mark_close": 76.43000030517578,
+    "marked_on": "2026-11-30",
+    "marked_notional": 497.0087197,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": 0.0,
-    "net_return_pct": -0.1
+    "gross_return_pct": -0.5982560600000056,
+    "net_return_pct": -0.6982560600000056
    }
   },
   "pending": [],
@@ -1211,6 +1211,11 @@
    {
     "session": "2026-11-27",
     "equity": 9988.66565408503,
+    "missing": []
+   },
+   {
+    "session": "2026-11-30",
+    "equity": 9946.447502515888,
     "missing": []
    }
   ]

@@ -188,6 +188,33 @@
     }
    },
    "entry_policy": "fundamental-and-technical-v1"
+  },
+  {
+   "session": "2026-11-30",
+   "market": "CORRECTION",
+   "at": "2026-11-30T23:46:26.098989+00:00",
+   "run": "20261130T234438275208-a756e50f82124f2faeaebc54e63d5ba2",
+   "outcomes": {
+    "timing": {
+     "equity": 10000.0,
+     "cash": 10000.0,
+     "gaps": [],
+     "new_orders": 0
+    },
+    "opportunity": {
+     "equity": 10000.0,
+     "cash": 10000.0,
+     "gaps": [],
+     "new_orders": 0
+    },
+    "fundamental": {
+     "equity": 10000.0,
+     "cash": 10000.0,
+     "gaps": [],
+     "new_orders": 0
+    }
+   },
+   "entry_policy": "fundamental-and-technical-v1"
   }
  ],
  "accounts": {
@@ -504,7 +531,8 @@
    "2026-11-23": 7237.169922,
    "2026-11-24": 7201.089844,
    "2026-11-25": 7182.779785,
-   "2026-11-27": 7297.490234
+   "2026-11-27": 7297.490234,
+   "2026-11-30": 7344.72998
   }
  }
 }
