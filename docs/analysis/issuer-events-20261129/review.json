@@ -1,0 +1,150 @@
+{
+  "mode": "live",
+  "as_of": "2026-11-29T08:01:19.766320+00:00",
+  "run_at": "2026-11-29T08:01:19.766320+00:00",
+  "max_quote_age_hours": 96,
+  "methodology": null,
+  "evidence": [
+    {
+      "id": "SNDK-IR",
+      "locator": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results # stock split paragraph",
+      "published_at": "2026-10-29T16:05:00-04:00",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "status": "verified"
+    },
+    {
+      "id": "JEQE-D",
+      "locator": "https://www.globenewswire.com/fr/news-release/2026/11/05/3396881/0/en/jpmorgan-etfs-ireland-icav-dividend-declaration.html # IE0006FIW9Z0 row and payment terms",
+      "published_at": "2026-11-05T12:00:00-05:00",
+      "retrieved_at": "2026-11-29T07:59:15.046121+00:00",
+      "status": "verified"
+    }
+  ],
+  "issuers": [
+    {
+      "ticker": "ORCL",
+      "currency": "USD",
+      "quote": null,
+      "checks": {
+        "source_tieout": "open",
+        "comparability": "open",
+        "per_share_basis": "open",
+        "calculations": "open",
+        "framework": "open"
+      },
+      "metrics": [
+        {
+          "id": "ORCL-ngv",
+          "name": "ngv",
+          "value": null,
+          "unit": "USD",
+          "period": "NOT_REVALUED",
+          "basis": "METADATA_REVIEW_ONLY",
+          "price_dependent": true,
+          "reason": "October preferred and common payable dates passed; actual paid days are not verified. Sustainable investment/customer-advance normalization and complete 90-day insider documents remain open. FAQ/calendar rendered no date text; a search excerpt suggesting December14 is an unconfirmed lead."
+        }
+      ],
+      "decision": "blocked_data",
+      "decision_basis": "data_gap"
+    },
+    {
+      "ticker": "SNDK",
+      "currency": "USD",
+      "quote": null,
+      "checks": {
+        "source_tieout": "open",
+        "comparability": "open",
+        "per_share_basis": "open",
+        "calculations": "open",
+        "framework": "open"
+      },
+      "metrics": [
+        {
+          "id": "SNDK-ngv",
+          "name": "ngv",
+          "value": null,
+          "unit": "USD",
+          "period": "NOT_REVALUED",
+          "basis": "METADATA_REVIEW_ONLY",
+          "price_dependent": true,
+          "reason": "Quarter arithmetic and historical split basis corroborated. FY/prior-quarter/TTM and cycle sustainability, JV funding, current dated shares and cost of equity remain unresolved. First10 filing-list rows and one Form4 sample read; pagination unavailable and two Form4 pages403. No complete insider-window conclusion."
+        }
+      ],
+      "decision": "blocked_data",
+      "decision_basis": "data_gap"
+    },
+    {
+      "ticker": "JEQE",
+      "currency": "EUR",
+      "quote": null,
+      "checks": {
+        "source_tieout": "open",
+        "comparability": "open",
+        "per_share_basis": "open",
+        "calculations": "open",
+        "framework": "open"
+      },
+      "metrics": [
+        {
+          "id": "JEQE-ngv",
+          "name": "ngv",
+          "value": null,
+          "unit": "EUR",
+          "period": "NOT_REVALUED",
+          "basis": "METADATA_REVIEW_ONLY",
+          "price_dependent": true,
+          "reason": "November27 payable passed; issuer declaration supplies no payment confirmation. Product page returned only a dynamic shell. December schedule remains indicative until a new declaration. Operating-company preferred claims and manager transactions are not applicable to this fund share class."
+        }
+      ],
+      "decision": "not_assessed",
+      "decision_basis": "data_gap"
+    }
+  ],
+  "issues": [
+    {
+      "id": "SNDK-normalization",
+      "ticker": "SNDK",
+      "severity": "major",
+      "status": "open",
+      "claim": "Quarter arithmetic and historical split basis corroborated. FY/prior-quarter/TTM and cycle sustainability, JV funding, current dated shares and cost of equity remain unresolved. First10 filing-list rows and one Form4 sample read; pagination unavailable and two Form4 pages403. No complete insider-window conclusion.",
+      "owner": "valuation",
+      "evidence_ids": [
+        "SNDK-IR"
+      ],
+      "affected_metric_ids": [
+        "SNDK-ngv"
+      ]
+    },
+    {
+      "id": "JEQE-payment",
+      "ticker": "JEQE",
+      "severity": "major",
+      "status": "open",
+      "claim": "Declared payable date does not prove actual cash payment.",
+      "owner": "data_steward",
+      "evidence_ids": [
+        "JEQE-D"
+      ],
+      "affected_metric_ids": [
+        "JEQE-ngv"
+      ]
+    }
+  ],
+  "review_rounds": [
+    {
+      "round": 1,
+      "roles": [
+        "quality",
+        "valuation",
+        "risk"
+      ],
+      "isolation": "fresh-context subagents, same supplied frozen facts and cutoff; original source corroboration by quality/valuation"
+    },
+    {
+      "round": 2,
+      "quality": "gain513 already reversed; quarter/JV economics remain open",
+      "valuation": "V-01 verified: actual diff and all134 comparison artifact inspected, script not rerun by reviewer",
+      "risk": "RR-01 verified: paid dates null; unit and coverage wording independently checked"
+    }
+  ]
+}
