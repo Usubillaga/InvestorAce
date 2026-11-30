@@ -144,6 +144,19 @@ def value(state, prices, day):
     return state['cash'] + usd
 
 
+def repair_before_buy(state):
+    """Undo marks that valued today's positions on days before the buy (30 Nov 2026: the premarket and
+    10:00 accounts were filled before any close run had marked them). Only for an account that has never
+    sold, so every day before the buy was cash: equity is the starting capital and no session was held."""
+    bought = state.get('bought')
+    if not (bought and state['positions']) or state.get('trades'):
+        return
+    for mark in state['marks']:
+        if mark['date'] < bought:
+            mark['equity'] = round(state['capital'], 2)
+    state['sessions_held'] = sum(1 for mark in state['marks'] if mark['date'] > bought)
+
+
 def advance(state, sessions, heat, prices, holdings, today_signal=None):
     """Move the account through every completed session not yet marked.
 
@@ -151,9 +164,14 @@ def advance(state, sessions, heat, prices, holdings, today_signal=None):
     holdings: callable returning [(symbol, weight)] for the buy (only called when a buy is due).
     Returns the list of events (BUY/SELL) applied."""
     events = []
+    repair_before_buy(state)
     last_mark = state['marks'][-1]['date'] if state['marks'] else None
     for i, day in enumerate(sessions):
         if day < state.get('start', '') or (last_mark is not None and day <= last_mark):
+            continue
+        if state['positions'] and state.get('bought') and day < state['bought']:
+            # An account filled during the day before its first close run was still cash on earlier days.
+            state['marks'].append(dict(date=day, equity=round(state['capital'], 2), heat=heat.get(day)))
             continue
         prev = sessions[i - 1] if i else None
         pending = state.get('pending')
@@ -166,7 +184,7 @@ def advance(state, sessions, heat, prices, holdings, today_signal=None):
                         pending['heat'], heat.get(day))
             if event:
                 events.append(event)
-        elif state['positions']:
+        elif state['positions'] and day > state['bought']:
             state['sessions_held'] = state.get('sessions_held', 0) + 1
             # Sell at this close when the previous close was euphoric and the account had then held 42 months.
             euphoric = (prev is not None and (heat.get(prev) or 0) >= EUPHORIA and prev > state['bought']

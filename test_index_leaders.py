@@ -446,6 +446,25 @@ class Premarket(unittest.TestCase):
         self.assertEqual(il.premarket_quotes({'RSP'}, download=lambda s: bars, kind='open30')['RSP'][1], 60.)
 
 
+class FilledBeforeFirstClose(unittest.TestCase):
+    def test_days_before_an_intraday_buy_stay_cash(self):
+        days = sessions(6, '2026-11-23')                      # buy on the sixth session
+        heat, prices = book(days, [30.] * 6)
+        for d in days[:-1]:
+            for s in prices:
+                prices[s][d] = 50.                            # earlier closes must not value today's shares
+        state = il.fresh(days[0], 0., 'now')
+        il.buy(state, days[-1], HOLDINGS(), lambda sym: 100., 1., 'date:' + days[-1], None, None)
+        il.advance(state, days, heat, prices, HOLDINGS)
+        self.assertEqual([m['equity'] for m in state['marks'][:-1]], [state['capital']] * 5)
+        self.assertEqual(state['sessions_held'], 0)
+        broken = dict(state, sessions_held=6, marks=[dict(m, equity=1.) for m in state['marks']])
+        il.repair_before_buy(broken)                          # files written by the old code are repaired
+        self.assertEqual(broken['sessions_held'], 0)
+        self.assertEqual(broken['marks'][0]['equity'], state['capital'])
+        self.assertEqual(broken['marks'][-1]['equity'], 1.)   # the buy day itself is left alone
+
+
 class Scoreboard(unittest.TestCase):
     def test_rows_sorted_with_spy_and_legs(self):
         now = il.fresh('2026-11-20', 0., 'now')
