@@ -1,0 +1,38 @@
+{
+ "schema": "index-leaders-v2",
+ "start": "2026-11-20",
+ "level": 0.0,
+ "capital": 10000.0,
+ "cash": 10000.0,
+ "currency": "USD",
+ "basket_spec": [
+  [
+   "top10",
+   0.5
+  ],
+  [
+   "RSP",
+   0.5
+  ]
+ ],
+ "cost": 0.001,
+ "top": 10,
+ "positions": {},
+ "bought": null,
+ "signal": null,
+ "done_signals": [],
+ "trades": [],
+ "marks": [],
+ "basket": "half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)",
+ "min_hold": 882,
+ "exit": "close after the first euphoria close (80+) once 42 months are held",
+ "stop": null,
+ "buy_on": "2026-11-30",
+ "fill_at": "close",
+ "pending": {
+  "date": "2026-11-30",
+  "signal": "date:2026-11-30",
+  "heat": 42.81,
+  "decided_at": "2026-11-30T20:27+00:00"
+ }
+}
