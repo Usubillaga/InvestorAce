@@ -168,7 +168,8 @@ def svg(rows, mpe, mg, highlight=()):
         parts.append(f'<g><title>{tip}</title><circle cx="{x:.1f}" cy="{y:.1f}" r="{6.5 if hi else 4.5}" fill="{col}" '
                      f'stroke="{"#ffffff" if hi else "#10141c"}" stroke-width="{2 if hi else 1}"'
                      f'{dash}/>'
-                     f'<text x="{x + 6:.1f}" y="{y - 5:.1f}" fill="{"#ffffff" if hi else "#c9d1e3"}" '
+                     f'<text x="{x - 6 if x > W - PAD_R - 90 else x + 6:.1f}" y="{y - 5:.1f}" '
+                     f'text-anchor="{"end" if x > W - PAD_R - 90 else "start"}" fill="{"#ffffff" if hi else "#c9d1e3"}" '
                      f'font-size="{12 if hi else 10}" font-weight="{700 if hi else 400}">{escape(tag)}</text></g>')
     parts.append('</svg>')
     return ''.join(parts)
