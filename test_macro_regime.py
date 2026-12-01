@@ -142,6 +142,21 @@ class DisplayTests(unittest.TestCase):
         self.assertIn(signals['cpi_date'], economic_line(M))
 
 
+
+class UnpublishedCpiMonth(unittest.TestCase):
+    def test_october_2025_gap_no_longer_drops_cpi(self):
+        """30 Nov 2026: October 2026 CPI needs October 2025, which BLS never published; the CPI input vanished."""
+        import macro
+        rows = [dict(date=f'{y}-{m:02d}-01', value=300 * 1.003 ** (12 * (y - 2024) + m))
+                for y in (2024, 2025, 2026) for m in range(1, 13)
+                if (y, m) != (2025, 10) and (y, m) <= (2026, 10)]
+        sig = macro.economic_signals(dict(cpi=rows))
+        self.assertAlmostEqual(sig['cpi_yoy'], 100 * (1.003 ** 12 - 1), places=1)
+        self.assertEqual(sig['cpi_bridged_months'], ['2025-10'])
+        self.assertEqual(sig['cpi_date'], '2026-10-01')
+        gap = [r for r in rows if r['date'] not in ('2025-09-01',)]          # two missing months are not bridged
+        self.assertNotIn('cpi_yoy', macro.economic_signals(dict(cpi=gap)))
+
 if __name__ == '__main__':
     unittest.main()
 

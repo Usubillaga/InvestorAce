@@ -229,12 +229,29 @@ def economic_signals(data):
     cpi = _by_month(data.get('cpi'))
     if cpi:
         last = max(cpi)
+        bridged = []
+
+        def level(m):
+            # BLS never published October 2025 (shutdown). From November 2026 that hole is the year-ago base of the
+            # newest CPI, and the whole inflation input dropped out of the regime (30 Nov 2026: inflation score
+            # 0.01 on the market impulse alone, while CPI ran near 4%). A single unpublished month between two
+            # published ones is bridged by their geometric mean, and the reading says so.
+            if m in cpi:
+                return cpi[m]
+            if m - 1 in cpi and m + 1 in cpi:
+                bridged.append(m)
+                return math.sqrt(cpi[m - 1] * cpi[m + 1])
+            return None
+
         def yoy(m):
-            return 100 * (cpi[m] / cpi[m - 12] - 1) if m in cpi and m - 12 in cpi and cpi[m - 12] > 0 else None
+            a, b = level(m), level(m - 12)
+            return 100 * (a / b - 1) if a is not None and b is not None and b > 0 else None
         now, before = yoy(last), yoy(last - 3)
         if now is not None and before is not None:
             out.update(cpi_yoy=round(now, 2), cpi_yoy_3m_change=round(now - before, 2),
                        cpi_date=data['cpi'][-1]['date'])
+            if bridged:
+                out['cpi_bridged_months'] = sorted({f'{m // 12}-{m % 12 + 1:02d}' for m in bridged})
     unemployment = _by_month(data.get('unemployment'))
     if unemployment:
         last = max(unemployment)
