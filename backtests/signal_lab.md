@@ -1,6 +1,6 @@
 # Signal lab: RSI, MACD, volume and context as buy signals
 
-78 assets (watchlist Blue + the 30 of the Light CT test). Edge = mean return after the signal minus the mean after any day in the same context (above / below SMA 200). Judged on 2010-now; passes with a positive edge at 20 and 60 sessions on 60%+ of assets and t >= 2.7 across assets.
+79 assets (watchlist Blue + the 30 of the Light CT test). Edge = mean return after the signal minus the mean after any day in the same context (above / below SMA 200). Judged on 2010-now; passes with a positive edge at 20 and 60 sessions on 60%+ of assets and t >= 2.7 across assets.
 
 ## 2010-now (decides)
 
@@ -8,21 +8,21 @@ Batch 1 (RSI, MACD, volume) above the line, batch 2 (Ichimoku, hammers, weekly c
 
 | Signal | Assets | Signals | 20 d edge vs same context | positive | t | 60 d edge vs same context | positive | t | Passes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| RSI 14 below 30 | 78 | 2702 | +1.37% | 72% | 1.9 | +2.23% | 74% | 2.6 | no |
-| RSI 14 below 30 + volume > 1.5x | 78 | 1268 | -0.25% | 53% | -0.3 | +2.36% | 69% | 2.1 | no |
-| RSI 14 below 30, above SMA 200 | 74 | 450 | +1.13% | 55% | 0.7 | +2.74% | 65% | 2.3 | no |
-| RSI 14 below 30, below SMA 200 | 78 | 2252 | +1.55% | 71% | 1.9 | +2.28% | 77% | 2.5 | no |
-| Weekly RSI 14 below 30 | 73 | 329 | +3.73% | 67% | 2.7 | +3.52% | 68% | 2.0 | no |
-| RSI 2 below 10, above SMA 200 | 78 | 9067 | +0.44% | 69% | 1.8 | +0.31% | 78% | 0.7 | no |
-| MACD cross up below zero | 78 | 5806 | -0.14% | 64% | -0.5 | +0.50% | 68% | 1.3 | no |
-| MACD cross up, above SMA 200 | 78 | 7734 | +0.01% | 38% | 0.0 | -0.37% | 38% | -1.1 | no |
+| RSI 14 below 30 | 79 | 2717 | +1.41% | 73% | 2.0 | +2.27% | 75% | 2.6 | no |
+| RSI 14 below 30 + volume > 1.5x | 79 | 1272 | -0.29% | 51% | -0.4 | +2.31% | 68% | 2.1 | no |
+| RSI 14 below 30, above SMA 200 | 75 | 452 | +1.06% | 55% | 0.7 | +2.95% | 65% | 2.5 | no |
+| RSI 14 below 30, below SMA 200 | 79 | 2265 | +1.60% | 71% | 2.0 | +2.29% | 77% | 2.5 | no |
+| Weekly RSI 14 below 30 | 74 | 331 | +4.04% | 68% | 2.9 | +3.81% | 69% | 2.2 | no |
+| RSI 2 below 10, above SMA 200 | 79 | 9101 | +0.46% | 68% | 1.9 | +0.37% | 78% | 0.8 | no |
+| MACD cross up below zero | 79 | 5833 | -0.12% | 65% | -0.5 | +0.53% | 68% | 1.4 | no |
+| MACD cross up, above SMA 200 | 79 | 7754 | -0.01% | 38% | -0.1 | -0.38% | 37% | -1.1 | no |
 | **batch 2** | | | | | | | | | |
-| Ichimoku: close breaks above the cloud, Tenkan > Kijun | 78 | 4027 | +0.45% | 47% | 0.9 | -0.57% | 38% | -0.7 | no |
-| Ichimoku: Tenkan crosses above Kijun, above the cloud | 78 | 3443 | -0.13% | 46% | -0.3 | -1.75% | 36% | -3.2 | no |
-| Weekly Ichimoku: close breaks above the weekly cloud | 77 | 669 | +1.50% | 44% | 0.8 | +4.20% | 49% | 1.6 | no |
-| Hammer in a downtrend + confirmation close above its high | 78 | 1648 | +0.03% | 54% | 0.0 | +1.54% | 63% | 1.8 | no |
-| Weekly hammer + confirming week | 73 | 360 | +1.76% | 62% | 1.6 | +1.98% | 58% | 0.8 | no |
-| Weekly RSI < 30 + next week up (confirmation) | 66 | 189 | +1.50% | 55% | 1.1 | +0.45% | 53% | 0.2 | no |
+| Ichimoku: close breaks above the cloud, Tenkan > Kijun | 79 | 4049 | +0.38% | 47% | 0.8 | -0.61% | 38% | -0.8 | no |
+| Ichimoku: Tenkan crosses above Kijun, above the cloud | 79 | 3449 | -0.12% | 48% | -0.3 | -1.71% | 37% | -3.2 | no |
+| Weekly Ichimoku: close breaks above the weekly cloud | 78 | 674 | +1.52% | 45% | 0.8 | +4.21% | 50% | 1.6 | no |
+| Hammer in a downtrend + confirmation close above its high | 79 | 1659 | -0.12% | 53% | -0.2 | +1.65% | 61% | 2.0 | no |
+| Weekly hammer + confirming week | 73 | 361 | +1.76% | 62% | 1.6 | +1.98% | 58% | 0.8 | no |
+| Weekly RSI < 30 + next week up (confirmation) | 67 | 191 | +1.67% | 55% | 1.2 | +0.58% | 54% | 0.3 | no |
 
 ## Before 2010 (reference)
 
@@ -39,31 +39,38 @@ Batch 1 (RSI, MACD, volume) above the line, batch 2 (Ichimoku, hammers, weekly c
 | MACD cross up below zero | 57 | 3800 | +0.06% | 56% | 0.3 | +0.27% | 65% | 0.9 | no |
 | MACD cross up, above SMA 200 | 57 | 4901 | -0.58% | 42% | -1.7 | -0.79% | 30% | -2.0 | no |
 | **batch 2** | | | | | | | | | |
-| Ichimoku: close breaks above the cloud, Tenkan > Kijun | 57 | 2774 | -0.60% | 42% | -1.7 | -0.54% | 47% | -1.1 | no |
-| Ichimoku: Tenkan crosses above Kijun, above the cloud | 57 | 2099 | +0.15% | 35% | 0.2 | -0.49% | 39% | -0.9 | no |
-| Weekly Ichimoku: close breaks above the weekly cloud | 56 | 517 | -1.59% | 38% | -2.3 | -1.10% | 41% | -1.0 | no |
-| Hammer in a downtrend + confirmation close above its high | 56 | 926 | -0.64% | 46% | -1.3 | +1.22% | 50% | 0.9 | no |
-| Weekly hammer + confirming week | 54 | 231 | -1.75% | 35% | -1.9 | -3.77% | 33% | -2.1 | no |
+| Ichimoku: close breaks above the cloud, Tenkan > Kijun | 57 | 2777 | -0.62% | 40% | -1.7 | -0.55% | 47% | -1.2 | no |
+| Ichimoku: Tenkan crosses above Kijun, above the cloud | 57 | 2105 | +0.14% | 40% | 0.2 | -0.57% | 39% | -1.0 | no |
+| Weekly Ichimoku: close breaks above the weekly cloud | 56 | 517 | -1.57% | 38% | -2.3 | -1.08% | 41% | -1.0 | no |
+| Hammer in a downtrend + confirmation close above its high | 56 | 936 | -0.59% | 41% | -1.2 | +1.23% | 50% | 0.9 | no |
+| Weekly hammer + confirming week | 54 | 225 | -2.16% | 35% | -1.9 | -4.02% | 31% | -2.1 | no |
 | Weekly RSI < 30 + next week up (confirmation) | 47 | 160 | +2.61% | 66% | 2.0 | +3.64% | 64% | 1.9 | no |
 
 ## Signals on the last close
 
-- AAPL: MACD cross up, above SMA 200
-- ABT: Weekly Ichimoku: close breaks above the weekly cloud
 - ASTS: MACD cross up below zero, Weekly RSI < 30 + next week up (confirmation)
-- BA: Weekly RSI < 30 + next week up (confirmation)
+- BA: Hammer in a downtrend + confirmation close above its high
 - BATL: Hammer in a downtrend + confirmation close above its high
-- CSCO: MACD cross up below zero
+- CDE: MACD cross up below zero
+- CSCO: Hammer in a downtrend + confirmation close above its high
 - DT: Weekly Ichimoku: close breaks above the weekly cloud
+- DVN: MACD cross up below zero
+- EEM: MACD cross up below zero
+- IBM: MACD cross up below zero, MACD cross up, above SMA 200
 - IREN: MACD cross up below zero, Weekly RSI < 30 + next week up (confirmation)
+- IWM: MACD cross up below zero
 - MC.PA: MACD cross up below zero
 - META: MACD cross up below zero, MACD cross up, above SMA 200
 - MP: Hammer in a downtrend + confirmation close above its high
 - NOVO-B.CO: MACD cross up, above SMA 200, Ichimoku: close breaks above the cloud, Tenkan > Kijun
-- NVDA: Weekly RSI < 30 + next week up (confirmation)
+- NVDA: MACD cross up below zero, Hammer in a downtrend + confirmation close above its high
 - PTON: MACD cross up, above SMA 200
 - PYPL: Weekly Ichimoku: close breaks above the weekly cloud
+- QQQ: MACD cross up below zero
 - RCAT: Weekly RSI < 30 + next week up (confirmation)
 - RHM.DE: MACD cross up below zero
+- SPY: Hammer in a downtrend + confirmation close above its high
 - SZU.DE: MACD cross up below zero
-- TLT: Ichimoku: Tenkan crosses above Kijun, above the cloud
+- VG: MACD cross up below zero
+- XLI: MACD cross up below zero, Hammer in a downtrend + confirmation close above its high
+- XLK: MACD cross up below zero, Hammer in a downtrend + confirmation close above its high
