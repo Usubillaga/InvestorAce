@@ -19,7 +19,6 @@ The rule, fixed before the run: the nowcast may stand in for missing data only i
 with the official regime more often than both baselines and at least 70% of the months. Research only.
 """
 import json
-import math
 from pathlib import Path
 
 import numpy as np
