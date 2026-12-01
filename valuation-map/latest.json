@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-01 00:35 UTC",
+ "as_of": "2026-12-01 00:38 UTC",
  "median_growth": 0.0665,
  "median_pe": 15.035545,
  "rows": {
@@ -12,10 +12,10 @@
    "pe": 33.482365,
    "price": 354.0,
    "quadrant": "pricey_growing",
-   "score": 5.525
+   "score": 6.95
   },
   "ABT": {
-   "band": "BUY",
+   "band": "HOLD POS",
    "growth": 0.0725,
    "growth_period": "+1y",
    "key": "ABT",
@@ -23,10 +23,10 @@
    "pe": 17.91309,
    "price": 106.23,
    "quadrant": "pricey_growing",
-   "score": 7.074999999999999
+   "score": 5.9
   },
   "ADBE": {
-   "band": "BUY",
+   "band": "STRONG BUY",
    "growth": 0.0913,
    "growth_period": "+1y",
    "key": "ADBE",
@@ -34,10 +34,10 @@
    "pe": 8.2617035,
    "price": 226.43,
    "quadrant": "cheap_growing",
-   "score": 7.88
+   "score": 8.5
   },
   "ADSK": {
-   "band": "BUY",
+   "band": "HOLD POS",
    "growth": 0.107200004,
    "growth_period": "+1y",
    "key": "ADSK",
@@ -45,10 +45,10 @@
    "pe": 16.934845,
    "price": 241.56,
    "quadrant": "pricey_growing",
-   "score": 7.675
+   "score": 6.85
   },
   "ADT": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0226,
    "growth_period": "+1y",
    "key": "ADT",
@@ -56,7 +56,7 @@
    "pe": 10.093801,
    "price": 9.9,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 7.6
   },
   "AG": {
    "band": "HOLD POS",
@@ -67,7 +67,7 @@
    "pe": 12.763022,
    "price": 12.21,
    "quadrant": "cheap_slow",
-   "score": 6.949999999999999
+   "score": 6.775
   },
   "ALC": {
    "band": null,
@@ -81,7 +81,7 @@
    "score": null
   },
   "ALLE": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0598,
    "growth_period": "+1y",
    "key": "ALLE",
@@ -89,7 +89,7 @@
    "pe": 18.892954,
    "price": 191.13,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 6.949999999999999
   },
   "ALM.MC": {
    "band": null,
@@ -122,10 +122,10 @@
    "pe": 24.296074,
    "price": 427.78,
    "quadrant": "pricey_growing",
-   "score": 6.6
+   "score": 5.574999999999999
   },
   "AMGN": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0454,
    "growth_period": "+1y",
    "key": "AMGN",
@@ -133,7 +133,7 @@
    "pe": 18.567478,
    "price": 466.52,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 6.6499999999999995
   },
   "ANT": {
    "band": "HOLD NEG",
@@ -165,10 +165,10 @@
    "pe": 19.60132,
    "price": 408.9,
    "quadrant": "pricey_growing",
-   "score": 7.3
+   "score": 7.4750000000000005
   },
   "AR": {
-   "band": "HOLD POS",
+   "band": "BUY",
    "growth": 0.0074,
    "growth_period": "+1y",
    "key": "AR",
@@ -176,10 +176,10 @@
    "pe": 8.376361,
    "price": 37.41,
    "quadrant": "cheap_slow",
-   "score": 6.825
+   "score": 7.45
   },
   "ASML.AS": {
-   "band": "HOLD POS",
+   "band": "BUY",
    "growth": 0.2959,
    "growth_period": "+1y",
    "key": "ASML",
@@ -187,7 +187,7 @@
    "pe": 21.653543,
    "price": 1222.0,
    "quadrant": "pricey_growing",
-   "score": 6.975000000000001
+   "score": 7.775
   },
   "ASTS": {
    "band": null,
@@ -208,7 +208,7 @@
    "pe": 16.774843,
    "price": 324.3,
    "quadrant": "pricey_growing",
-   "score": 7.1499999999999995
+   "score": 7.1000000000000005
   },
   "AWK": {
    "band": "HOLD NEG",
@@ -222,7 +222,7 @@
    "score": 4.9411764705882355
   },
   "AWR": {
-   "band": null,
+   "band": "HOLD NEG",
    "growth": 0.053200003,
    "growth_period": "+1y",
    "key": "AWR",
@@ -230,10 +230,10 @@
    "pe": 23.442106,
    "price": 89.08,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 4.975
   },
   "B": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.1427,
    "growth_period": "+1y",
    "key": "B",
@@ -241,7 +241,7 @@
    "pe": 8.521716,
    "price": 35.71,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 7.6499999999999995
   },
   "BA": {
    "band": "HOLD NEG",
@@ -252,7 +252,7 @@
    "pe": 82.63353,
    "price": 171.02,
    "quadrant": "pricey_growing",
-   "score": 4.411764705882353
+   "score": 4.725
   },
   "BABA": {
    "band": "HOLD NEG",
@@ -266,7 +266,7 @@
    "score": 4.823529411764706
   },
   "BBW": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0433,
    "growth_period": "+1y",
    "key": "BBW",
@@ -274,7 +274,7 @@
    "pe": 7.063291,
    "price": 27.9,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 6.3500000000000005
   },
   "BIDU": {
    "band": null,
@@ -288,7 +288,7 @@
    "score": null
   },
   "BKNG": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.10560001,
    "growth_period": "+1y",
    "key": "BKNG",
@@ -296,7 +296,7 @@
    "pe": 12.251876,
    "price": 149.9,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 8.3
   },
   "BNTX": {
    "band": "HOLD NEG",
@@ -317,7 +317,7 @@
    "pe": 14.332514,
    "price": 44.8,
    "quadrant": "cheap_slow",
-   "score": 5.4
+   "score": 5.35
   },
   "BYRN": {
    "band": "HOLD NEG",
@@ -330,7 +330,7 @@
    "score": 4.264705882352941
   },
   "CAE": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.026300002,
    "growth_period": "+1y",
    "key": "CAE",
@@ -338,10 +338,10 @@
    "pe": 25.715925,
    "price": 28.1,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 5.5
   },
   "CAT": {
-   "band": null,
+   "band": "HOLD NEG",
    "growth": 0.1161,
    "growth_period": "+1y",
    "key": "CAT",
@@ -349,7 +349,7 @@
    "pe": 17.782082,
    "price": 572.28,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 5.375000000000001
   },
   "CDE": {
    "band": null,
@@ -363,7 +363,7 @@
    "score": null
   },
   "CEG": {
-   "band": null,
+   "band": "HOLD NEG",
    "growth": 0.018099999,
    "growth_period": "+1y",
    "key": "CEG",
@@ -371,7 +371,7 @@
    "pe": 17.886818,
    "price": 239.7,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 4.75
   },
   "CLX": {
    "band": "HOLD NEG",
@@ -382,7 +382,7 @@
    "pe": 18.100319,
    "price": 111.65,
    "quadrant": "pricey_slow",
-   "score": 4.9
+   "score": 4.7
   },
   "CMCSA": {
    "band": "HOLD POS",
@@ -393,10 +393,10 @@
    "pe": 7.2727895,
    "price": 25.6,
    "quadrant": "cheap_slow",
-   "score": 6.25
+   "score": 6.7749999999999995
   },
   "CNX": {
-   "band": "HOLD POS",
+   "band": "STRONG BUY",
    "growth": -0.1397,
    "growth_period": "+1y",
    "key": "CNX",
@@ -404,7 +404,7 @@
    "pe": 8.70209,
    "price": 36.55,
    "quadrant": "cheap_slow",
-   "score": 6.425000000000001
+   "score": 8.799999999999999
   },
   "COHR": {
    "band": null,
@@ -418,7 +418,7 @@
    "score": null
   },
   "CPAY": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.083100006,
    "growth_period": "+1y",
    "key": "CPAY",
@@ -426,7 +426,7 @@
    "pe": 14.232236,
    "price": 453.1,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 6.6499999999999995
   },
   "CRM": {
    "band": "BUY",
@@ -437,7 +437,7 @@
    "pe": 12.072014,
    "price": 193.56,
    "quadrant": "cheap_growing",
-   "score": 7.7250000000000005
+   "score": 7.4750000000000005
   },
   "CRWV": {
    "band": "SELL",
@@ -450,7 +450,7 @@
    "score": 3.41
   },
   "CSCO": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.085200004,
    "growth_period": "+1y",
    "key": "CSCO",
@@ -458,10 +458,10 @@
    "pe": 16.221579,
    "price": 98.13,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 6.35
   },
   "CSGP": {
-   "band": "HOLD POS",
+   "band": "HOLD NEG",
    "growth": 0.113199994,
    "growth_period": "+1y",
    "key": "CSGP",
@@ -469,7 +469,7 @@
    "pe": 18.854053,
    "price": 33.34,
    "quadrant": "pricey_growing",
-   "score": 6.2
+   "score": 4.699999999999999
   },
   "CTVA": {
    "band": null,
@@ -491,7 +491,7 @@
    "pe": 12.862153,
    "price": 211.99,
    "quadrant": "cheap_slow",
-   "score": 5.800000000000001
+   "score": 6.025
   },
   "DIS": {
    "band": "HOLD POS",
@@ -502,10 +502,10 @@
    "pe": 15.035545,
    "price": 128.59,
    "quadrant": "cheap_slow",
-   "score": 5.62
+   "score": 5.674999999999999
   },
   "DLO": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.3136,
    "growth_period": "+1y",
    "key": "DLO",
@@ -513,10 +513,10 @@
    "pe": 11.501891,
    "price": 12.81,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 8.275
   },
   "DT": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.1546,
    "growth_period": "+1y",
    "key": "DT",
@@ -524,7 +524,7 @@
    "pe": 21.640501,
    "price": 46.41,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 6.574999999999999
   },
   "DVN": {
    "band": "HOLD POS",
@@ -535,10 +535,10 @@
    "pe": 8.516421,
    "price": 43.93,
    "quadrant": "cheap_slow",
-   "score": 6.264705882352941
+   "score": 6.625
   },
   "ELE.MC": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.019199999,
    "growth_period": "+1y",
    "key": "ELE",
@@ -546,7 +546,7 @@
    "pe": 17.97775,
    "price": 43.52,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 6.2
   },
   "ENB.TO": {
    "band": "HOLD POS",
@@ -571,7 +571,7 @@
    "score": 6.0
   },
   "ENS": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0585,
    "growth_period": "+1y",
    "key": "ENS",
@@ -579,10 +579,10 @@
    "pe": 9.217469,
    "price": 132.75,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 7.2250000000000005
   },
   "FICO": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0648,
    "growth_period": "+1y",
    "key": "FICO",
@@ -590,7 +590,7 @@
    "pe": 13.864782,
    "price": 707.19,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 7.7749999999999995
   },
   "FISV": {
    "band": null,
@@ -634,10 +634,10 @@
    "pe": 6.3852725,
    "price": 147.97,
    "quadrant": "cheap_growing",
-   "score": 5.529411764705883
+   "score": 6.0249999999999995
   },
   "GDDY": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0519,
    "growth_period": "+1y",
    "key": "GDDY",
@@ -645,10 +645,10 @@
    "pe": 9.193592,
    "price": 103.29,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 8.05
   },
   "GEHC": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.048699997,
    "growth_period": "+1y",
    "key": "GEHC",
@@ -656,10 +656,10 @@
    "pe": 15.123863,
    "price": 83.2,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 5.575
   },
   "GEN": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0681,
    "growth_period": "+1y",
    "key": "GEN",
@@ -667,10 +667,10 @@
    "pe": 8.989141,
    "price": 30.0,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 8.375000000000002
   },
   "GIB-A.TO": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.027999999,
    "growth_period": "+1y",
    "key": "GIB",
@@ -678,10 +678,10 @@
    "pe": 11.115375,
    "price": 117.89,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 7.2250000000000005
   },
   "GILD": {
-   "band": "HOLD POS",
+   "band": "BUY",
    "growth": 0.0695,
    "growth_period": "+1y",
    "key": "GILD",
@@ -689,7 +689,7 @@
    "pe": 17.293787,
    "price": 175.06,
    "quadrant": "pricey_growing",
-   "score": 6.999999999999999
+   "score": 7.175
   },
   "GIS": {
    "band": "HOLD POS",
@@ -700,7 +700,7 @@
    "pe": 10.951323,
    "price": 34.39,
    "quadrant": "cheap_slow",
-   "score": 6.625
+   "score": 5.9
   },
   "GOOGL": {
    "band": "HOLD POS",
@@ -747,7 +747,7 @@
    "score": 3.7
   },
   "INGR": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0119,
    "growth_period": "+1y",
    "key": "INGR",
@@ -755,10 +755,10 @@
    "pe": 8.628151,
    "price": 88.92,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 5.824999999999999
   },
   "INMD": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0165,
    "growth_period": "+1y",
    "key": "INMD",
@@ -766,7 +766,7 @@
    "pe": 9.484536,
    "price": 12.88,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 6.4
   },
   "INTC": {
    "band": "HOLD NEG",
@@ -777,7 +777,7 @@
    "pe": 33.10425,
    "price": 59.2,
    "quadrant": "pricey_growing",
-   "score": 4.15
+   "score": 3.9
   },
   "INTU": {
    "band": "BUY",
@@ -788,7 +788,7 @@
    "pe": 10.4675865,
    "price": 270.54,
    "quadrant": "cheap_growing",
-   "score": 8.025
+   "score": 8.375
   },
   "IREN": {
    "band": null,
@@ -813,7 +813,7 @@
    "score": 6.65
   },
   "JD": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.14819999,
    "growth_period": "+1y",
    "key": "JD",
@@ -821,7 +821,7 @@
    "pe": 6.5822234,
    "price": 26.6,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 6.075
   },
   "JEQE.DE": {
    "band": null,
@@ -834,7 +834,7 @@
    "score": null
   },
   "KO": {
-   "band": "HOLD NEG",
+   "band": "HOLD POS",
    "growth": -0.0296,
    "growth_period": "+1y",
    "key": "KO",
@@ -842,10 +842,10 @@
    "pe": 27.150475,
    "price": 95.94,
    "quadrant": "pricey_slow",
-   "score": 5.374999999999999
+   "score": 6.8
   },
   "LMT": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0719,
    "growth_period": "+1y",
    "key": "LMT",
@@ -853,7 +853,7 @@
    "pe": 18.319178,
    "price": 610.65,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 6.65
   },
   "LULU": {
    "band": "HOLD POS",
@@ -877,7 +877,7 @@
    "score": null
   },
   "MC.PA": {
-   "band": "BUY",
+   "band": "HOLD POS",
    "growth": 0.0435,
    "growth_period": "+1y",
    "key": "LVMH",
@@ -885,10 +885,10 @@
    "pe": 16.555302,
    "price": 395.75,
    "quadrant": "pricey_slow",
-   "score": 7.275
+   "score": 6.8
   },
   "MCD": {
-   "band": "HOLD NEG",
+   "band": "HOLD POS",
    "growth": 0.0091,
    "growth_period": "+1y",
    "key": "MCD",
@@ -896,7 +896,7 @@
    "pe": 20.39226,
    "price": 278.42,
    "quadrant": "pricey_slow",
-   "score": 5.2
+   "score": 6.675
   },
   "MELI": {
    "band": null,
@@ -918,10 +918,10 @@
    "pe": 17.756613,
    "price": 633.47,
    "quadrant": "pricey_growing",
-   "score": 5.83
+   "score": 6.025
   },
   "MKC": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0286,
    "growth_period": "+1y",
    "key": "MKC",
@@ -929,10 +929,10 @@
    "pe": 14.978732,
    "price": 48.14,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 6.2749999999999995
   },
   "MNDY": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.1276,
    "growth_period": "+1y",
    "key": "MNDY",
@@ -940,10 +940,10 @@
    "pe": 10.219488,
    "price": 76.76,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 5.550000000000001
   },
   "MO": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0114,
    "growth_period": "+1y",
    "key": "MO",
@@ -951,7 +951,7 @@
    "pe": 12.856074,
    "price": 76.43,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 7.725
   },
   "MP": {
    "band": null,
@@ -975,7 +975,7 @@
    "score": 2.97
   },
   "MRVL": {
-   "band": "HOLD NEG",
+   "band": "HOLD POS",
    "growth": 0.6388,
    "growth_period": "+1y",
    "key": "MRVL",
@@ -983,10 +983,10 @@
    "pe": 19.66195,
    "price": 144.93,
    "quadrant": "pricey_growing",
-   "score": 5.4
+   "score": 5.9750000000000005
   },
   "MSFT": {
-   "band": "HOLD NEG",
+   "band": "HOLD POS",
    "growth": 0.2084,
    "growth_period": "+1y",
    "key": "MSFT",
@@ -994,10 +994,10 @@
    "pe": 20.129105,
    "price": 487.2,
    "quadrant": "pricey_growing",
-   "score": 5.375
+   "score": 6.275
   },
   "MU": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.1469,
    "growth_period": "+1y",
    "key": "MU",
@@ -1005,7 +1005,7 @@
    "pe": 3.3847048,
    "price": 690.46,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 8.375
   },
   "NBIS": {
    "band": "HOLD NEG",
@@ -1026,7 +1026,7 @@
    "pe": 16.339289,
    "price": 61.58,
    "quadrant": "pricey_growing",
-   "score": 7.375
+   "score": 7.175
   },
   "NKE": {
    "band": "HOLD NEG",
@@ -1037,10 +1037,10 @@
    "pe": 26.472326,
    "price": 36.27,
    "quadrant": "pricey_slow",
-   "score": 4.6
+   "score": 4.525
   },
   "NOW": {
-   "band": "HOLD NEG",
+   "band": "HOLD POS",
    "growth": 0.1869,
    "growth_period": "+1y",
    "key": "NOW",
@@ -1048,10 +1048,10 @@
    "pe": 18.871262,
    "price": 90.68,
    "quadrant": "pricey_growing",
-   "score": 5.22
+   "score": 5.775
   },
   "NRG": {
-   "band": null,
+   "band": "HOLD NEG",
    "growth": 0.0008,
    "growth_period": "+1y",
    "key": "NRG",
@@ -1059,10 +1059,10 @@
    "pe": 9.965127,
    "price": 96.1,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 3.9750000000000005
   },
   "NTAP": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0586,
    "growth_period": "+1y",
    "key": "NTAP",
@@ -1070,7 +1070,7 @@
    "pe": 15.14765,
    "price": 169.2,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 6.725
   },
   "NVDA": {
    "band": "BUY",
@@ -1081,7 +1081,7 @@
    "pe": 9.186837,
    "price": 152.55,
    "quadrant": "cheap_growing",
-   "score": 7.800000000000001
+   "score": 7.4750000000000005
   },
   "NVO": {
    "band": "HOLD POS",
@@ -1092,7 +1092,7 @@
    "pe": 11.712652,
    "price": 41.14,
    "quadrant": "cheap_slow",
-   "score": 6.15
+   "score": 6.875000000000001
   },
   "O": {
    "band": "BUY",
@@ -1103,7 +1103,7 @@
    "pe": 37.607788,
    "price": 59.62,
    "quadrant": "pricey_growing",
-   "score": 7.074999999999999
+   "score": 7.1000000000000005
   },
   "OKLO": {
    "band": null,
@@ -1124,7 +1124,7 @@
    "pe": 14.928061,
    "price": 30.91,
    "quadrant": "cheap_growing",
-   "score": 6.7749999999999995
+   "score": 6.0
   },
   "OPEN": {
    "band": "SELL",
@@ -1148,7 +1148,7 @@
    "score": null
   },
   "OXY": {
-   "band": "HOLD POS",
+   "band": "BUY",
    "growth": -0.051799998,
    "growth_period": "+1y",
    "key": "OXY",
@@ -1156,10 +1156,10 @@
    "pe": 10.465172,
    "price": 55.13,
    "quadrant": "cheap_slow",
-   "score": 5.999999999999999
+   "score": 7.0
   },
   "PAYX": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0546,
    "growth_period": "+1y",
    "key": "PAYX",
@@ -1167,7 +1167,7 @@
    "pe": 18.040628,
    "price": 115.3,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 7.775
   },
   "PDD": {
    "band": null,
@@ -1189,7 +1189,7 @@
    "pe": 16.545534,
    "price": 142.19,
    "quadrant": "pricey_slow",
-   "score": 5.5
+   "score": 6.199999999999999
   },
   "PFE": {
    "band": "HOLD POS",
@@ -1200,7 +1200,7 @@
    "pe": 9.6808605,
    "price": 28.59,
    "quadrant": "cheap_slow",
-   "score": 6.0
+   "score": 6.2749999999999995
   },
   "PG": {
    "band": "HOLD POS",
@@ -1211,10 +1211,10 @@
    "pe": 23.291077,
    "price": 172.96,
    "quadrant": "pricey_slow",
-   "score": 6.325
+   "score": 6.575
   },
   "PHR": {
-   "band": "HOLD POS",
+   "band": "HOLD NEG",
    "growth": 0.0363,
    "growth_period": "+1y",
    "key": "PHR",
@@ -1222,7 +1222,7 @@
    "pe": 7.787846,
    "price": 12.29,
    "quadrant": "cheap_slow",
-   "score": 5.85
+   "score": 5.1499999999999995
   },
   "PL": {
    "band": "HOLD NEG",
@@ -1235,7 +1235,7 @@
    "score": 4.8
   },
   "PTC": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.081099994,
    "growth_period": "+1y",
    "key": "PTC",
@@ -1243,10 +1243,10 @@
    "pe": 19.605026,
    "price": 196.52,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 6.1000000000000005
   },
   "PTON": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": -0.0116,
    "growth_period": "+1y",
    "key": "PTON",
@@ -1254,7 +1254,7 @@
    "pe": 21.73077,
    "price": 5.65,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 5.7749999999999995
   },
   "PYPL": {
    "band": null,
@@ -1278,7 +1278,7 @@
    "score": 4.6764705882352935
   },
   "REGN": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0759,
    "growth_period": "+1y",
    "key": "REGN",
@@ -1286,7 +1286,7 @@
    "pe": 13.431692,
    "price": 969.6,
    "quadrant": "cheap_growing",
-   "score": null
+   "score": 6.875
   },
   "REP.MC": {
    "band": "HOLD POS",
@@ -1332,7 +1332,7 @@
    "score": null
   },
   "RMD": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.0643,
    "growth_period": "+1y",
    "key": "RMD",
@@ -1340,7 +1340,7 @@
    "pe": 18.085165,
    "price": 239.2,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 7.325
   },
   "ROAD": {
    "band": "HOLD NEG",
@@ -1354,7 +1354,7 @@
    "score": 5.1000000000000005
   },
   "ROK": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0582,
    "growth_period": "+1y",
    "key": "ROK",
@@ -1362,7 +1362,7 @@
    "pe": 23.643831,
    "price": 395.68,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 6.050000000000001
   },
   "ROL": {
    "band": "HOLD POS",
@@ -1373,7 +1373,7 @@
    "pe": 30.449474,
    "price": 37.49,
    "quadrant": "pricey_growing",
-   "score": 6.47
+   "score": 6.425
   },
   "SAN.PA": {
    "band": "BUY",
@@ -1395,10 +1395,10 @@
    "pe": 14.883465,
    "price": 70.34,
    "quadrant": "cheap_growing",
-   "score": 6.47
+   "score": 6.95
   },
   "SITE": {
-   "band": "HOLD POS",
+   "band": "HOLD NEG",
    "growth": 0.0312,
    "growth_period": "+1y",
    "key": "SITE",
@@ -1406,7 +1406,7 @@
    "pe": 22.714106,
    "price": 114.49,
    "quadrant": "pricey_slow",
-   "score": 5.699999999999999
+   "score": 4.8999999999999995
   },
   "SMCI": {
    "band": null,
@@ -1453,7 +1453,7 @@
    "score": 5.029411764705883
   },
   "SPGI": {
-   "band": "BUY",
+   "band": "HOLD POS",
    "growth": 0.0665,
    "growth_period": "+1y",
    "key": "SPGI",
@@ -1461,10 +1461,10 @@
    "pe": 22.90231,
    "price": 462.05,
    "quadrant": "pricey_growing",
-   "score": 7.6000000000000005
+   "score": 6.874999999999999
   },
   "SSD": {
-   "band": null,
+   "band": "BUY",
    "growth": 0.028800001,
    "growth_period": "+1y",
    "key": "SSD",
@@ -1472,10 +1472,10 @@
    "pe": 20.322514,
    "price": 197.23,
    "quadrant": "pricey_slow",
-   "score": null
+   "score": 7.175
   },
   "SSNC": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0494,
    "growth_period": "+1y",
    "key": "SSNC",
@@ -1483,7 +1483,7 @@
    "pe": 10.162505,
    "price": 78.69,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 6.949999999999999
   },
   "SZU.DE": {
    "band": null,
@@ -1497,7 +1497,7 @@
    "score": null
   },
   "TEAM": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.148,
    "growth_period": "+1y",
    "key": "TEAM",
@@ -1505,7 +1505,7 @@
    "pe": 21.648985,
    "price": 144.98,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 5.7250000000000005
   },
   "TEM": {
    "band": "HOLD NEG",
@@ -1540,7 +1540,7 @@
    "score": 4.5249999999999995
   },
   "TTD": {
-   "band": "HOLD NEG",
+   "band": "BUY",
    "growth": -0.073699996,
    "growth_period": "+1y",
    "key": "TTD",
@@ -1548,7 +1548,7 @@
    "pe": 12.256548,
    "price": 14.6,
    "quadrant": "cheap_slow",
-   "score": 4.7
+   "score": 7.749999999999999
   },
   "TTWO": {
    "band": null,
@@ -1562,7 +1562,7 @@
    "score": null
   },
   "UBER": {
-   "band": "BUY",
+   "band": "HOLD POS",
    "growth": 0.1585,
    "growth_period": "+1y",
    "key": "UBER",
@@ -1570,7 +1570,7 @@
    "pe": 14.937121,
    "price": 65.84,
    "quadrant": "cheap_growing",
-   "score": 7.3
+   "score": 6.725
   },
   "UNH": {
    "band": "HOLD POS",
@@ -1581,7 +1581,7 @@
    "pe": 15.133256,
    "price": 355.13,
    "quadrant": "pricey_slow",
-   "score": 6.35
+   "score": 6.249999999999999
   },
   "VG": {
    "band": null,
@@ -1606,7 +1606,7 @@
    "score": 6.8
   },
   "VIS.MC": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.064,
    "growth_period": "+1y",
    "key": "VIS",
@@ -1614,10 +1614,10 @@
    "pe": 14.147701,
    "price": 53.1,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 5.75
   },
   "VNT": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.0078,
    "growth_period": "+1y",
    "key": "VNT",
@@ -1625,7 +1625,7 @@
    "pe": 11.53902,
    "price": 45.3,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 6.55
   },
   "VOW3.DE": {
    "band": null,
@@ -1639,7 +1639,7 @@
    "score": null
   },
   "VRTX": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.1074,
    "growth_period": "+1y",
    "key": "VRTX",
@@ -1647,7 +1647,7 @@
    "pe": 25.994167,
    "price": 517.73,
    "quadrant": "pricey_growing",
-   "score": null
+   "score": 6.574999999999999
   },
   "VST": {
    "band": "HOLD POS",
@@ -1658,7 +1658,7 @@
    "pe": 13.005451,
    "price": 126.87,
    "quadrant": "cheap_growing",
-   "score": 6.58
+   "score": 5.825
   },
   "WIX": {
    "band": "HOLD NEG",
@@ -1680,10 +1680,10 @@
    "pe": 14.161875,
    "price": 87.94,
    "quadrant": "cheap_slow",
-   "score": 7.2250000000000005
+   "score": 7.325
   },
   "YETI": {
-   "band": null,
+   "band": "HOLD POS",
    "growth": 0.059,
    "growth_period": "+1y",
    "key": "YETI",
@@ -1691,10 +1691,10 @@
    "pe": 11.554224,
    "price": 37.47,
    "quadrant": "cheap_slow",
-   "score": null
+   "score": 6.4750000000000005
   },
   "ZTS": {
-   "band": "HOLD NEG",
+   "band": "BUY",
    "growth": 0.0033000002,
    "growth_period": "+1y",
    "key": "ZTS",
@@ -1702,7 +1702,7 @@
    "pe": 12.765209,
    "price": 81.35,
    "quadrant": "cheap_slow",
-   "score": 4.55
+   "score": 7.2250000000000005
   }
  },
  "schema": "valuation-map-v1",
