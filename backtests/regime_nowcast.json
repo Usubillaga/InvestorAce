@@ -1,0 +1,138 @@
+{
+ "schema": "regime-nowcast-v1",
+ "months_test": 131,
+ "features": [
+  "copper",
+  "oil",
+  "gold",
+  "spx",
+  "rates",
+  "breakeven",
+  "cu_au",
+  "staffing",
+  "transports",
+  "consumer"
+ ],
+ "quality": {
+  "cpi_level": {
+   "r": 0.2323400553439645,
+   "mae": 0.5997289390336998,
+   "carry_mae": 0.20346055979643768
+  },
+  "cpi_trend": {
+   "r": -0.1326464059217687,
+   "mae": 0.8521721094645577,
+   "carry_mae": 0.6680916030534352
+  },
+  "labour": {
+   "r": -0.14764292060603695,
+   "mae": 0.7029089775113947,
+   "carry_mae": 0.17475826972010178
+  },
+  "payrolls": {
+   "r": -0.19242268014338845,
+   "mae": 0.5285992956482051,
+   "carry_mae": 0.17713994910941477
+  }
+ },
+ "agreement": {
+  "nowcast": 0.4580152671755725,
+  "carry": 0.5877862595419847,
+  "market_only": 0.366412213740458
+ },
+ "passes": false,
+ "recent": [
+  {
+   "month": "2025-12",
+   "official": "RECESSION",
+   "nowcast": "REFLATION",
+   "carry": "STAGFLATION",
+   "market_only": "GOLDILOCKS"
+  },
+  {
+   "month": "2026-01",
+   "official": "GOLDILOCKS",
+   "nowcast": "REFLATION",
+   "carry": "RECESSION",
+   "market_only": "GOLDILOCKS"
+  },
+  {
+   "month": "2026-02",
+   "official": "RECESSION",
+   "nowcast": "INFLATION",
+   "carry": "RECESSION",
+   "market_only": "GOLDILOCKS"
+  },
+  {
+   "month": "2026-03",
+   "official": "INFLATION",
+   "nowcast": "INFLATION",
+   "carry": "GOLDILOCKS",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-04",
+   "official": "INFLATION",
+   "nowcast": "INFLATION",
+   "carry": "STAGFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-05",
+   "official": "INFLATION",
+   "nowcast": "INFLATION",
+   "carry": "INFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-06",
+   "official": "INFLATION",
+   "nowcast": "INFLATION",
+   "carry": "INFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-07",
+   "official": "REFLATION",
+   "nowcast": "REFLATION",
+   "carry": "INFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-08",
+   "official": "REFLATION",
+   "nowcast": "GOLDILOCKS",
+   "carry": "INFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-09",
+   "official": "INFLATION",
+   "nowcast": "GOLDILOCKS",
+   "carry": "REFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-10",
+   "official": "INFLATION",
+   "nowcast": "GOLDILOCKS",
+   "carry": "REFLATION",
+   "market_only": "REFLATION"
+  },
+  {
+   "month": "2026-11",
+   "official": "INFLATION",
+   "nowcast": "GOLDILOCKS",
+   "carry": "REFLATION",
+   "market_only": "RECESSION"
+  }
+ ],
+ "now": {
+  "month": "2026-11",
+  "cpi_level": -0.413661944092355,
+  "cpi_trend": -0.9479488849200579,
+  "labour": 0.8478178829266664,
+  "payrolls": 0.6119681599298293
+ },
+ "source": "BLS API v2 (FRED unavailable)"
+}

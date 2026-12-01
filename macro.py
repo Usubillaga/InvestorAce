@@ -229,12 +229,29 @@ def economic_signals(data):
     cpi = _by_month(data.get('cpi'))
     if cpi:
         last = max(cpi)
+        bridged = []
+
+        def level(m):
+            # BLS never published October 2025 (shutdown). From November 2026 that hole is the year-ago base of the
+            # newest CPI, and the whole inflation input dropped out of the regime (30 Nov 2026: inflation score
+            # 0.01 on the market impulse alone, while CPI ran near 4%). A single unpublished month between two
+            # published ones is bridged by their geometric mean, and the reading says so.
+            if m in cpi:
+                return cpi[m]
+            if m - 1 in cpi and m + 1 in cpi:
+                bridged.append(m)
+                return math.sqrt(cpi[m - 1] * cpi[m + 1])
+            return None
+
         def yoy(m):
-            return 100 * (cpi[m] / cpi[m - 12] - 1) if m in cpi and m - 12 in cpi and cpi[m - 12] > 0 else None
+            a, b = level(m), level(m - 12)
+            return 100 * (a / b - 1) if a is not None and b is not None and b > 0 else None
         now, before = yoy(last), yoy(last - 3)
         if now is not None and before is not None:
             out.update(cpi_yoy=round(now, 2), cpi_yoy_3m_change=round(now - before, 2),
                        cpi_date=data['cpi'][-1]['date'])
+            if bridged:
+                out['cpi_bridged_months'] = sorted({f'{m // 12}-{m % 12 + 1:02d}' for m in bridged})
     unemployment = _by_month(data.get('unemployment'))
     if unemployment:
         last = max(unemployment)
@@ -362,6 +379,51 @@ def regime_weights(gs, is_, step=None):
             'STAGFLATION': (1 - up) * warm, 'RECESSION': (1 - up) * (1 - warm)}
 
 
+# Fallback when an official series is missing from today's download (shutdown, an unpublished month, FRED and BLS
+# both down): the last stored reading of that input, at most CARRY_MAX_DAYS old, marked as carried. Tested in
+# regime_nowcast_study.py on 2016-2026: the official inputs carried forward two months matched the official regime
+# in 59% of months, a market-data nowcast of them in 46% and the market-only quadrant in 37%.
+CARRY_MAX_DAYS = 120
+CARRY_KEYS = {'cpi': ('cpi_yoy', 'cpi_yoy_3m_change', 'cpi_date'),
+              'unemployment': ('unemployment', 'unemployment_gap', 'unemployment_12m_change', 'unemployment_date'),
+              'payrolls': ('payrolls_3m_avg_thousands', 'payrolls_date')}
+
+
+def carry_forward(signals, history_dir='history', today=None):
+    """Fill each input missing from `signals` with its newest stored value in history/*.json (`_evidence.macro.
+    economic`), if that is at most CARRY_MAX_DAYS older than today. Returns a new dict; 'carried' names what was filled."""
+    import glob
+    out = dict(signals or {})
+    missing = [k for k, keys in CARRY_KEYS.items() if out.get(keys[0]) is None]
+    if not missing:
+        return out
+    today = today or datetime.now(timezone.utc).date()
+    carried = {}
+    for path in sorted(glob.glob(f'{history_dir}/20??-??-??.json'), reverse=True):
+        if not missing:
+            break
+        try:
+            stamp = datetime.strptime(path[-15:-5], '%Y-%m-%d').date()
+        except ValueError:
+            continue
+        if (today - stamp).days > CARRY_MAX_DAYS:
+            break
+        try:
+            with open(path, encoding='utf-8') as fh:
+                old = ((json.load(fh).get('_evidence') or {}).get('macro') or {}).get('economic') or {}
+        except (OSError, ValueError, AttributeError):
+            continue
+        for k in list(missing):
+            keys = CARRY_KEYS[k]
+            if old.get(keys[0]) is not None:
+                out.update({x: old[x] for x in keys if x in old})
+                carried[k] = old.get(keys[-1]) or str(stamp)
+                missing.remove(k)
+    if carried:
+        out['carried'] = carried
+    return out
+
+
 def classify(growth, inflation, signals=None):
     """Five-regime reading from market impulses (percent) and economic signals.
 
@@ -429,7 +491,7 @@ def read_macro():
         regime_growth, regime_inflation = growth, infl
     market_regime = quadrant_of(regime_growth, regime_inflation)
     economy = economic_data()
-    signals = economic_signals(economy)
+    signals = carry_forward(economic_signals(economy))
     reading = classify(regime_growth, regime_inflation, signals)
     regime = reading['regime']
 

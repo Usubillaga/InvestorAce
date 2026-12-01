@@ -10,13 +10,16 @@ on:
       - 'light_ct_backtest.py'
       - 'tsmom_backtest.py'
       - 'signal_lab.py'
+      - 'breadth_top_study.py'
+      - 'divergence_backtest.py'
+      - 'regime_nowcast_study.py'
       - '.github/workflows/research-study.yml'
   workflow_dispatch:
     inputs:
       script:
         description: 'Study to run'
         type: choice
-        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py]
+        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py, breadth_top_study.py, divergence_backtest.py, regime_nowcast_study.py]
         default: light_ct_backtest.py
 
 permissions:
@@ -29,7 +32,7 @@ concurrency:
 jobs:
   study:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -40,6 +43,17 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements-research.txt
+      - name: Official US data from FRED
+        # curl, because FRED refuses Python's urllib; regime_nowcast_study.py reads these files and falls back to
+        # the BLS API when FRED does not answer (it timed out on GitHub's runners on 30 Nov and 1 Dec 2026).
+        run: |
+          mkdir -p .cache
+          for id in CPIAUCSL UNRATE PAYEMS; do
+            curl -sSL --http1.1 --retry 2 --retry-all-errors --retry-delay 5 --max-time 40 \
+              -A 'Mozilla/5.0 (InvestorAce research)' \
+              -o ".cache/fred-$id.csv" -w "$id: HTTP %{http_code}, %{size_download} bytes\n" \
+              "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id" || echo "$id: curl failed"
+          done
       - name: Run the study
         env:
           SCRIPT: ${{ github.event.inputs.script }}
@@ -47,7 +61,7 @@ jobs:
         run: |
           # a manual run names its study; a push runs every study file the push changed
           if [ -z "$SCRIPT" ]; then
-            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab)\.py$' || true)
+            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study)\.py$' || true)
             [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
           fi
           : > study.md
@@ -58,7 +72,7 @@ jobs:
         run: |
           git config user.name  "investorace-bot"
           git config user.email "investorace-bot@users.noreply.github.com"
-          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* 2>/dev/null || true
+          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* backtests/breadth_top.* backtests/divergence.* backtests/regime_nowcast.* 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "research study: results $(date -u +%F)"
           git push origin "HEAD:refs/heads/${{ github.ref_name }}"

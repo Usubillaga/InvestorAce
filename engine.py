@@ -2809,6 +2809,12 @@ def economic_line(M):
     parts = []
     if E.get('cpi_yoy') is not None:
         parts.append(f'US CPI y/y {E["cpi_yoy"]:.1f}% ({E.get("cpi_yoy_3m_change", 0):+.2f}pp over 3 months, {E.get("cpi_date", "")})')
+        if E.get('carried'):
+            parts.append('carried forward from the last stored reading (missing today): '
+                         + ', '.join(f'{k} {v}' for k, v in sorted(E['carried'].items())))
+        if E.get('cpi_bridged_months'):
+            parts.append('CPI not published for ' + ', '.join(E['cpi_bridged_months'])
+                         + ' (shutdown): bridged by the neighbouring months')
     if E.get('unemployment') is not None:
         parts.append(f'unemployment {E["unemployment"]:.1f}% (gap {E.get("unemployment_gap", 0):+.2f}pp, {E.get("unemployment_date", "")})')
     if E.get('payrolls_3m_avg_thousands') is not None:
