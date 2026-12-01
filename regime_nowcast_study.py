@@ -41,12 +41,59 @@ PASS_SHARE = 0.70
 
 # ------------------------------------------------------------------ data
 def fred_rows(series_id, root=ROOT):
-    """[{'date', 'value'}] from .cache/fred-<id>.csv (written by the workflow's curl step)."""
+    """[{'date', 'value'}] from .cache/fred-<id>.csv (written by the workflow's curl step), or None."""
     path = Path(root) / '.cache' / f'fred-{series_id}.csv'
-    frame = pd.read_csv(path)
+    try:
+        frame = pd.read_csv(path)
+    except (OSError, ValueError):
+        return None
+    if frame.shape[1] != 2 or len(frame) < 100:
+        return None
     frame.columns = ['date', 'value']
     frame['value'] = pd.to_numeric(frame['value'], errors='coerce')
     return [dict(date=d, value=float(v)) for d, v in frame.dropna().itertuples(index=False)]
+
+
+BLS = {'cpi': 'CUSR0000SA0', 'unemployment': 'LNS14000000', 'payrolls': 'CES0000000001'}
+
+
+def bls_rows(start=2002, end=None, post=None):
+    """{name: [{'date', 'value'}]} for the three series from the BLS API v2, ten years per request (the limit
+    without a key). FRED did not answer GitHub's runners on 30 Nov and 1 Dec 2026."""
+    import urllib.request
+    from datetime import date
+    end = end or date.today().year
+
+    def _post(body):
+        req = urllib.request.Request('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=json.dumps(body).encode(),
+                                     headers={'Content-Type': 'application/json', 'User-Agent': 'InvestorAce research'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    post = post or _post
+    out = {k: {} for k in BLS}
+    names = {v: k for k, v in BLS.items()}
+    for y0 in range(start, end + 1, 10):
+        payload = post(dict(seriesid=list(BLS.values()), startyear=str(y0), endyear=str(min(end, y0 + 9))))
+        if payload.get('status') != 'REQUEST_SUCCEEDED':
+            raise RuntimeError('BLS: ' + str(payload.get('status')) + ' ' + str(payload.get('message')))
+        for series in payload['Results']['series']:
+            for item in series['data']:
+                if not str(item['period']).startswith('M') or item['period'] == 'M13':
+                    continue
+                try:
+                    value = float(str(item['value']).replace(',', ''))
+                except ValueError:
+                    continue
+                out[names[series['seriesID']]][f"{int(item['year']):04d}-{int(item['period'][1:]):02d}-01"] = value
+    return {k: [dict(date=d, value=v) for d, v in sorted(rows.items())] for k, rows in out.items()}
+
+
+def official_series():
+    """FRED when the curl step got it, else BLS; the source is reported."""
+    fred = {k: fred_rows(v) for k, v in FRED.items()}
+    if all(fred.values()):
+        return fred, 'FRED'
+    return bls_rows(), 'BLS API v2 (FRED unavailable)'
 
 
 def official_signals(series, months):
@@ -141,7 +188,7 @@ def study(feat, official):
 def report(r):
     p = lambda x: f'{100 * x:.0f}%'
     lines = ['# Regime nowcast from market data', '',
-             f"Test 2016-now, {r['months_test']} months. Signals fitted on 2004-2015 from: {', '.join(r['features'])}.", '',
+             f"Official data: {r.get('source', 'FRED')}. Test 2016-now, {r['months_test']} months. Signals fitted on 2004-2015 from: {', '.join(r['features'])}.", '',
              '| Signal | Correlation with official | Mean error | Mean error, carry-forward 2 months |', '|---|---:|---:|---:|']
     for k, q in r['quality'].items():
         lines.append(f"| {k} | {q['r']:.2f} | {q['mae']:.2f} | {q['carry_mae']:.2f} |")
@@ -164,12 +211,14 @@ def report(r):
 
 def main():
     import yfinance as yf
-    series = {k: fred_rows(v) for k, v in FRED.items()}
+    series, source = official_series()
+    print('official data:', source, {k: len(v) for k, v in series.items()})
     raw = yf.download(YAHOO, start='2002-01-01', auto_adjust=True, progress=False, threads=False)['Close']
     raw.index = raw.index.tz_localize(None) if raw.index.tz is not None else raw.index
     feat = features(raw)
     official = official_signals(series, list(feat.index))
     r = study(feat, official)
+    r['source'] = source
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1) + '\n', encoding='utf-8')
     OUT_MD.write_text(report(r), encoding='utf-8')

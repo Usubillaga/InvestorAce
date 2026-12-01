@@ -44,6 +44,21 @@ class Nowcast(unittest.TestCase):
         self.assertGreater(r['quality']['cpi_level']['r'], 0.8)
         self.assertIn('Verdict', rn.report(r))
 
+    def test_bls_fallback_pages_by_decade_and_maps_series(self):
+        calls = []
+        def post(body):
+            calls.append((body['startyear'], body['endyear']))
+            return {'status': 'REQUEST_SUCCEEDED', 'Results': {'series': [
+                {'seriesID': 'CUSR0000SA0', 'data': [{'year': body['startyear'], 'period': 'M01', 'value': '300.1'},
+                                                     {'year': body['startyear'], 'period': 'M13', 'value': '1'}]},
+                {'seriesID': 'CES0000000001', 'data': [{'year': body['startyear'], 'period': 'M02', 'value': '150,000'}]}]}}
+        rows = rn.bls_rows(2002, 2026, post=post)
+        self.assertEqual(calls, [('2002', '2011'), ('2012', '2021'), ('2022', '2026')])
+        self.assertEqual(rows['cpi'][0], dict(date='2002-01-01', value=300.1))
+        self.assertEqual(rows['payrolls'][0]['value'], 150000.)
+        self.assertEqual(len(rows['cpi']), 3)                                # the annual M13 row is skipped
+        self.assertIsNone(rn.fred_rows('NOPE', root='/nonexistent'))
+
 
 if __name__ == '__main__':
     unittest.main()

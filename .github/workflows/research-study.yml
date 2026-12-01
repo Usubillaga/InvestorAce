@@ -44,11 +44,12 @@ jobs:
       - name: Install
         run: pip install -r requirements-research.txt
       - name: Official US data from FRED
-        # curl, because FRED refuses Python's urllib; regime_nowcast_study.py reads these files.
+        # curl, because FRED refuses Python's urllib; regime_nowcast_study.py reads these files and falls back to
+        # the BLS API when FRED does not answer (it timed out on GitHub's runners on 30 Nov and 1 Dec 2026).
         run: |
           mkdir -p .cache
           for id in CPIAUCSL UNRATE PAYEMS; do
-            curl -sSL --http1.1 --retry 6 --retry-all-errors --retry-delay 10 --max-time 120 \
+            curl -sSL --http1.1 --retry 2 --retry-all-errors --retry-delay 5 --max-time 40 \
               -A 'Mozilla/5.0 (InvestorAce research)' \
               -o ".cache/fred-$id.csv" -w "$id: HTTP %{http_code}, %{size_download} bytes\n" \
               "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id" || echo "$id: curl failed"
