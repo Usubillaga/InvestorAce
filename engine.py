@@ -24,6 +24,7 @@ import dashboard_view as DASHBOARD_VIEW
 import opportunity as OPPORTUNITY
 import opportunity_view as OPPORTUNITY_VIEW
 import earnings_view as EARNINGS_VIEW
+import valuation_map as VALUATION_MAP
 import sec_quarters as SEC_QUARTERS
 import market_pulse as MARKET_PULSE
 import war_scenario as WAR
@@ -3221,8 +3222,11 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
         stats=[('Companies', len(DATA)), ('Recorded quotes', f'{priced} / {len(DATA)}'),
                ('NGV available', withngv), ('EPV available', sum(epv(d) is not None for d in DATA.values()))],
         sections=[
-            ('earnings-section', 'Earnings calendar', 'Reporting dates of the universe and post-report data status',
-             EARNINGS_VIEW.panel(DATA, opportunities), True),
+            # 1 Dec 2026 (user's request): the long earnings list moved to its own page, the valuation map took its place.
+            ('valuation-section', 'Valuation map', 'Forward P/E against expected revenue growth; earnings calendar on its own page',
+             VALUATION_MAP.home_box()
+             + '<p><a href="earnings-calendar.html">Earnings calendar: every reporting date of the next 90 days ↗</a></p>'
+             + '<template id="earnings-calendar-page">' + EARNINGS_VIEW.panel(DATA, opportunities) + '</template>', True),
             ('market-context', 'Market & regime', 'Macro context, sector returns and regime rankings',
              MARKET_PULSE.thermometer((macro or {}).get('pulse')) + macro_box + fit_box + regime_book_box + sec_box),
             ('company-research', 'Analysis & research', 'Sources, score explanations and timing observations',

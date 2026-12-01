@@ -74,6 +74,23 @@ class Map(unittest.TestCase):
         vm.classify(r)
         self.assertIn('fill="none"', vm.svg(r, 15., 0.1))                       # fallback values are hollow
 
+    def test_home_box_and_calendar_split(self):
+        import json, tempfile
+        from pathlib import Path
+        import weekly_research
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'valuation-map').mkdir()
+            (Path(tmp) / 'valuation-map' / 'latest.json').write_text(json.dumps(vm.build(rows())))
+            box = vm.home_box(tmp)
+            self.assertIn('<svg', box)
+            self.assertIn('href="valuation-map.html"', box)
+            self.assertEqual(vm.home_box('/nonexistent'), '')
+        html = '<html><body><p>main</p><template id="earnings-calendar-page"><div id="earnings-calendar">LIST</div></template></body></html>'
+        main, page = weekly_research.split_earnings_calendar(html)
+        self.assertNotIn('LIST', main)
+        self.assertIn('LIST', page)
+        self.assertEqual(weekly_research.split_earnings_calendar('<p>x</p>'), ('<p>x</p>', None))
+
 
 if __name__ == '__main__':
     unittest.main()

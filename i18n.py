@@ -190,6 +190,11 @@ class _Report(HTMLParser):
         if self._ticker(value.strip()):
             self.parts.append(raw)
             return
+        if any(f['tag'] == 'svg' for f in self.stack):
+            # Chart labels are data (symbols, values); fixed labels translate when the catalog has them.
+            text, missing = _translate(value, self.language)
+            self.parts.append(raw if missing else escape(text, quote=False))
+            return
         if 'decision-alert' in current['attrs'].get('class', '').split():
             # Translate the event, never the symbol between the two separators.
             fields = value.split(' · ')

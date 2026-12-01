@@ -336,6 +336,27 @@ def body(snapshot, highlight=()):
             + table(rows))
 
 
+def home_box(root=ROOT):
+    """The map for the scoreboard's main page: chart, legend and a link to the full page with the table."""
+    try:
+        snap = json.loads((Path(root) / 'valuation-map' / 'latest.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return ''
+    rows = snap.get('rows') or {}
+    if not placed(rows):
+        return ''
+    classify(rows)
+    shown = len(placed(rows)) + len(losses(rows))
+    stamp = str(snap.get('as_of', '?')).replace(' UTC', '')
+    return ('<div class="box" id="valuation-map"><p class="opportunity-metrics">'
+            'Forward P/E against expected revenue growth from Yahoo consensus.</p>'
+            f'<p class="opportunity-metrics"><time>{escape(stamp)}</time> · {shown} / {len(rows)}</p>'
+            + svg(rows, snap['median_pe'], snap['median_growth']) + legend()
+            + '<p class="opportunity-metrics">Loss-making companies sit in the ☠ column; hollow dots use a fallback '
+            'value.</p>'
+            + f'<p><a href="{PAGE}">Valuation map with the full table ↗</a></p></div>')
+
+
 def render(snapshot):
     from war_scenario import shell
     return shell('Valuation map', body(snapshot))

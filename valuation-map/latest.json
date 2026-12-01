@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-01 00:49 UTC",
+ "as_of": "2026-12-01 08:43 UTC",
  "median_growth": 0.0673,
  "median_pe": 15.0071385,
  "rows": {
@@ -17,7 +17,7 @@
    "price": 354.0,
    "quadrant": "pricey_growing",
    "score": 6.95,
-   "trailing_pe": 39.11602
+   "trailing_pe": 38.901096
   },
   "ABT": {
    "band": "HOLD POS",
@@ -49,7 +49,7 @@
    "price": 226.43,
    "quadrant": "cheap_growing",
    "score": 8.5,
-   "trailing_pe": 12.537652
+   "trailing_pe": 12.642657
   },
   "ADSK": {
    "band": "HOLD POS",
@@ -113,7 +113,7 @@
    "price": 76.17,
    "quadrant": "pricey_slow",
    "score": null,
-   "trailing_pe": 55.195652
+   "trailing_pe": 55.598537
   },
   "ALLE": {
    "band": "HOLD POS",
@@ -161,7 +161,7 @@
    "price": 331.63,
    "quadrant": "cheap_growing",
    "score": 5.525,
-   "trailing_pe": 25.392801
+   "trailing_pe": 27.071836
   },
   "AMD": {
    "band": "HOLD POS",
@@ -193,11 +193,11 @@
    "price": 466.52,
    "quadrant": "pricey_slow",
    "score": 6.6499999999999995,
-   "trailing_pe": 26.765347
+   "trailing_pe": 26.612663
   },
   "ANT": {
    "band": "HOLD NEG",
-   "eps_fwd": 0.5709,
+   "eps_fwd": 0.49884,
    "growth": 1.3692999,
    "growth_period": "+1y",
    "growth_trailing": 11.269,
@@ -205,7 +205,7 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Anthropic PBC",
-   "pe": 186.45996,
+   "pe": 213.39507,
    "price": 106.45,
    "quadrant": "pricey_growing",
    "score": 4.55,
@@ -240,7 +240,7 @@
    "price": 408.9,
    "quadrant": "pricey_growing",
    "score": 7.4750000000000005,
-   "trailing_pe": 26.1445
+   "trailing_pe": 27.535353
   },
   "AR": {
    "band": "BUY",
@@ -256,7 +256,7 @@
    "price": 37.41,
    "quadrant": "cheap_slow",
    "score": 7.45,
-   "trailing_pe": 8.387893
+   "trailing_pe": 8.444695
   },
   "ASML.AS": {
    "band": "BUY",
@@ -268,11 +268,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "ASML HOLDING",
-   "pe": 21.459326,
-   "price": 1222.0,
+   "pe": 21.290743,
+   "price": 1212.4,
    "quadrant": "pricey_growing",
    "score": 7.775,
-   "trailing_pe": 34.93425
+   "trailing_pe": 34.659805
   },
   "ASTS": {
    "band": null,
@@ -290,7 +290,7 @@
    "trailing_pe": null
   },
   "AVGO": {
-   "band": "BUY",
+   "band": "HOLD POS",
    "eps_fwd": 19.32652,
    "growth": 0.6469,
    "growth_period": "+1y",
@@ -302,7 +302,7 @@
    "pe": 16.78005,
    "price": 324.3,
    "quadrant": "pricey_growing",
-   "score": 7.1000000000000005,
+   "score": 6.95,
    "trailing_pe": 41.41762
   },
   "AWK": {
@@ -319,7 +319,7 @@
    "price": 152.53,
    "quadrant": "pricey_growing",
    "score": 4.9411764705882355,
-   "trailing_pe": 26.253012
+   "trailing_pe": 26.389273
   },
   "AWR": {
    "band": "HOLD NEG",
@@ -351,7 +351,7 @@
    "price": 35.71,
    "quadrant": "cheap_growing",
    "score": 7.6499999999999995,
-   "trailing_pe": 8.625604
+   "trailing_pe": 9.132992
   },
   "BA": {
    "band": "HOLD NEG",
@@ -367,7 +367,7 @@
    "price": 171.02,
    "quadrant": "pricey_growing",
    "score": 4.725,
-   "trailing_pe": 17.362436
+   "trailing_pe": 17.649124
   },
   "BABA": {
    "band": "HOLD NEG",
@@ -415,7 +415,7 @@
    "price": 64.54,
    "quadrant": "cheap_slow",
    "score": null,
-   "trailing_pe": 19.797546
+   "trailing_pe": 20.105919
   },
   "BKNG": {
    "band": "BUY",
@@ -431,7 +431,7 @@
    "price": 149.9,
    "quadrant": "cheap_growing",
    "score": 8.3,
-   "trailing_pe": 16.17044
+   "trailing_pe": 16.258133
   },
   "BNTX": {
    "band": "HOLD NEG",
@@ -497,7 +497,7 @@
   },
   "CAT": {
    "band": "HOLD NEG",
-   "eps_fwd": 32.18296,
+   "eps_fwd": 32.16046,
    "growth": 0.1161,
    "growth_period": "+1y",
    "growth_trailing": 0.173,
@@ -505,11 +505,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Caterpillar Inc.",
-   "pe": 17.782082,
+   "pe": 17.794521,
    "price": 572.28,
    "quadrant": "pricey_growing",
    "score": 5.375000000000001,
-   "trailing_pe": 21.734905
+   "trailing_pe": 22.45997
   },
   "CDE": {
    "band": null,
@@ -573,7 +573,7 @@
    "price": 25.6,
    "quadrant": "cheap_slow",
    "score": 6.7749999999999995,
-   "trailing_pe": 8.0
+   "trailing_pe": 7.9503107
   },
   "CNX": {
    "band": "STRONG BUY",
@@ -589,7 +589,7 @@
    "price": 36.55,
    "quadrant": "cheap_slow",
    "score": 8.799999999999999,
-   "trailing_pe": 5.943089
+   "trailing_pe": 5.9819965
   },
   "COHR": {
    "band": null,
@@ -605,7 +605,7 @@
    "price": 242.64,
    "quadrant": "pricey_growing",
    "score": null,
-   "trailing_pe": 44.036297
+   "trailing_pe": 50.236027
   },
   "CPAY": {
    "band": "HOLD POS",
@@ -620,7 +620,7 @@
    "pe": 14.232236,
    "price": 453.1,
    "quadrant": "cheap_growing",
-   "score": 6.6499999999999995,
+   "score": 6.8,
    "trailing_pe": 24.90929
   },
   "CRM": {
@@ -684,7 +684,7 @@
    "price": 33.34,
    "quadrant": "pricey_growing",
    "score": 4.699999999999999,
-   "trailing_pe": 75.77273
+   "trailing_pe": 74.08889
   },
   "CTVA": {
    "band": null,
@@ -719,7 +719,7 @@
    "trailing_pe": 15.564611
   },
   "DIS": {
-   "band": "HOLD POS",
+   "band": "HOLD NEG",
    "eps_fwd": 8.5524,
    "growth": 0.0461,
    "growth_period": "+1y",
@@ -731,7 +731,7 @@
    "pe": 15.035545,
    "price": 128.59,
    "quadrant": "pricey_slow",
-   "score": 5.674999999999999,
+   "score": 5.449999999999999,
    "trailing_pe": 22.559649
   },
   "DLO": {
@@ -748,7 +748,7 @@
    "price": 12.81,
    "quadrant": "cheap_growing",
    "score": 8.275,
-   "trailing_pe": 16.855265
+   "trailing_pe": 17.310812
   },
   "DT": {
    "band": "HOLD POS",
@@ -792,11 +792,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Endesa",
-   "pe": 17.97775,
-   "price": 43.52,
+   "pe": 18.237999,
+   "price": 44.15,
    "quadrant": "pricey_slow",
-   "score": 6.2,
-   "trailing_pe": 18.285713
+   "score": 6.05,
+   "trailing_pe": 18.472803
   },
   "ENB.TO": {
    "band": "HOLD POS",
@@ -812,7 +812,7 @@
    "price": 67.97,
    "quadrant": "pricey_slow",
    "score": 5.975,
-   "trailing_pe": 23.600695
+   "trailing_pe": 23.9331
   },
   "ENG.MC": {
    "band": "HOLD POS",
@@ -824,11 +824,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "ENAGAS,S.A.",
-   "pe": 15.986244,
-   "price": 18.13,
+   "pe": 16.127327,
+   "price": 18.29,
    "quadrant": "pricey_slow",
    "score": 6.0,
-   "trailing_pe": 13.330882
+   "trailing_pe": 13.44853
   },
   "ENS": {
    "band": "BUY",
@@ -924,7 +924,7 @@
    "price": 147.97,
    "quadrant": "cheap_growing",
    "score": 6.0249999999999995,
-   "trailing_pe": 8.4506
+   "trailing_pe": 8.455429
   },
   "GDDY": {
    "band": "BUY",
@@ -956,7 +956,7 @@
    "price": 83.2,
    "quadrant": "pricey_slow",
    "score": 5.575,
-   "trailing_pe": 17.333332
+   "trailing_pe": 17.589851
   },
   "GEN": {
    "band": "BUY",
@@ -972,7 +972,7 @@
    "price": 30.0,
    "quadrant": "cheap_growing",
    "score": 8.375000000000002,
-   "trailing_pe": 15.0753765
+   "trailing_pe": 15.0
   },
   "GIB-A.TO": {
    "band": "BUY",
@@ -1008,7 +1008,7 @@
   },
   "GIS": {
    "band": "HOLD POS",
-   "eps_fwd": 3.14026,
+   "eps_fwd": 3.13974,
    "growth": 0.0023,
    "growth_period": "+1y",
    "growth_trailing": -0.028,
@@ -1016,10 +1016,10 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "General Mills",
-   "pe": 10.951323,
+   "pe": 10.953136,
    "price": 34.39,
    "quadrant": "cheap_slow",
-   "score": 5.9,
+   "score": 5.975,
    "trailing_pe": null
   },
   "GOOGL": {
@@ -1080,8 +1080,8 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "IBSTOCK PLC ORD 1P",
-   "pe": 78.99568,
-   "price": 73.15,
+   "pe": 78.77969,
+   "price": 72.95,
    "quadrant": "pricey_slow",
    "score": 3.7,
    "trailing_pe": null
@@ -1210,7 +1210,7 @@
    "name": "JPM ETFs(I)-NASD Eq.Pr.Inc.   R",
    "pe": 12.576809288449894,
    "pe_basis": "top holdings of JEQE.DE",
-   "price": 20.045,
+   "price": 20.19,
    "quadrant": "cheap_growing",
    "score": null,
    "trailing_pe": null
@@ -1245,11 +1245,11 @@
    "price": 610.65,
    "quadrant": "pricey_growing",
    "score": 6.65,
-   "trailing_pe": 21.448895
+   "trailing_pe": 21.685015
   },
   "LULU": {
    "band": "HOLD POS",
-   "eps_fwd": 8.61902,
+   "eps_fwd": 8.52338,
    "growth": -0.012,
    "growth_period": "+1y",
    "growth_trailing": -0.043,
@@ -1257,11 +1257,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "lululemon athletica inc.",
-   "pe": 11.72523,
+   "pe": 11.856798,
    "price": 101.06,
    "quadrant": "cheap_slow",
    "score": 6.55,
-   "trailing_pe": 8.276822
+   "trailing_pe": 8.317696
   },
   "LUNR": {
    "band": null,
@@ -1288,11 +1288,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "LVMH",
-   "pe": 16.555302,
-   "price": 395.75,
+   "pe": 16.264563,
+   "price": 388.8,
    "quadrant": "pricey_slow",
    "score": 6.8,
-   "trailing_pe": 18.03783
+   "trailing_pe": 17.721056
   },
   "MCD": {
    "band": "HOLD POS",
@@ -1308,7 +1308,7 @@
    "price": 278.42,
    "quadrant": "pricey_slow",
    "score": 6.675,
-   "trailing_pe": 22.096827
+   "trailing_pe": 22.0269
   },
   "MELI": {
    "band": null,
@@ -1355,7 +1355,7 @@
    "pe": 14.978732,
    "price": 48.14,
    "quadrant": "cheap_slow",
-   "score": 6.2749999999999995,
+   "score": 6.35,
    "trailing_pe": 8.736841
   },
   "MNDY": {
@@ -1388,7 +1388,7 @@
    "price": 76.43,
    "quadrant": "cheap_slow",
    "score": 7.725,
-   "trailing_pe": 15.629857
+   "trailing_pe": 15.758763
   },
   "MP": {
    "band": null,
@@ -1467,7 +1467,7 @@
    "price": 690.46,
    "quadrant": "cheap_growing",
    "score": 8.375,
-   "trailing_pe": 8.632908
+   "trailing_pe": 9.289116
   },
   "NBIS": {
    "band": "HOLD NEG",
@@ -1498,7 +1498,7 @@
    "price": 61.58,
    "quadrant": "pricey_growing",
    "score": 7.175,
-   "trailing_pe": 17.34648
+   "trailing_pe": 17.953354
   },
   "NKE": {
    "band": "HOLD NEG",
@@ -1562,7 +1562,7 @@
    "price": 169.2,
    "quadrant": "pricey_slow",
    "score": 6.725,
-   "trailing_pe": 22.803234
+   "trailing_pe": 23.370167
   },
   "NVDA": {
    "band": "BUY",
@@ -1578,7 +1578,7 @@
    "price": 152.55,
    "quadrant": "cheap_growing",
    "score": 7.4750000000000005,
-   "trailing_pe": 16.263327
+   "trailing_pe": 16.617647
   },
   "NVO": {
    "band": "HOLD POS",
@@ -1609,7 +1609,7 @@
    "pe": 38.389717,
    "price": 59.62,
    "quadrant": "pricey_growing",
-   "score": 7.1000000000000005,
+   "score": 7.25,
    "trailing_pe": 40.835613
   },
   "OKLO": {
@@ -1641,7 +1641,7 @@
    "price": 30.91,
    "quadrant": "cheap_growing",
    "score": 6.0,
-   "trailing_pe": 18.620481
+   "trailing_pe": 18.84756
   },
   "OPEN": {
    "band": "SELL",
@@ -1672,7 +1672,7 @@
    "price": 110.44,
    "quadrant": "cheap_growing",
    "score": null,
-   "trailing_pe": 16.784195
+   "trailing_pe": 17.310345
   },
   "OXY": {
    "band": "BUY",
@@ -1704,7 +1704,7 @@
    "price": 115.3,
    "quadrant": "pricey_slow",
    "score": 7.775,
-   "trailing_pe": 22.968128
+   "trailing_pe": 22.344963
   },
   "PDD": {
    "band": null,
@@ -1720,7 +1720,7 @@
    "price": 88.16,
    "quadrant": "cheap_growing",
    "score": null,
-   "trailing_pe": 9.603486
+   "trailing_pe": 9.719956
   },
   "PEP": {
    "band": "HOLD POS",
@@ -1736,7 +1736,7 @@
    "price": 142.19,
    "quadrant": "pricey_slow",
    "score": 6.199999999999999,
-   "trailing_pe": 17.795996
+   "trailing_pe": 17.597773
   },
   "PFE": {
    "band": "HOLD POS",
@@ -1784,7 +1784,7 @@
    "price": 12.29,
    "quadrant": "cheap_slow",
    "score": 5.1499999999999995,
-   "trailing_pe": 68.27778
+   "trailing_pe": 72.29411
   },
   "PL": {
    "band": "HOLD NEG",
@@ -1815,7 +1815,7 @@
    "price": 196.52,
    "quadrant": "pricey_growing",
    "score": 6.1000000000000005,
-   "trailing_pe": 21.908585
+   "trailing_pe": 22.00672
   },
   "PTON": {
    "band": "HOLD POS",
@@ -1882,7 +1882,7 @@
   },
   "REP.MC": {
    "band": "HOLD POS",
-   "eps_fwd": 4.81314,
+   "eps_fwd": 4.8241,
    "growth": -0.1514,
    "growth_period": "+1y",
    "growth_trailing": 0.518,
@@ -1890,11 +1890,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "REPSOL,  S.A.",
-   "pe": 5.9275236,
-   "price": 28.53,
+   "pe": 5.9679527,
+   "price": 28.79,
    "quadrant": "cheap_slow",
    "score": 6.55,
-   "trailing_pe": 5.0674953
+   "trailing_pe": 5.2440805
   },
   "RHM.DE": {
    "band": null,
@@ -1906,11 +1906,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Rheinmetall AG",
-   "pe": 16.502365,
-   "price": 774.4,
+   "pe": 16.487448,
+   "price": 773.7,
    "quadrant": "pricey_growing",
    "score": null,
-   "trailing_pe": 27.248417
+   "trailing_pe": 26.65174
   },
   "RIVN": {
    "band": "HOLD NEG",
@@ -1957,7 +1957,7 @@
    "price": 239.2,
    "quadrant": "pricey_slow",
    "score": 7.325,
-   "trailing_pe": 22.025784
+   "trailing_pe": 21.785065
   },
   "ROAD": {
    "band": "HOLD NEG",
@@ -1977,7 +1977,7 @@
   },
   "ROK": {
    "band": "HOLD POS",
-   "eps_fwd": 16.73502,
+   "eps_fwd": 16.73868,
    "growth": 0.0582,
    "growth_period": "+1y",
    "growth_trailing": 0.007,
@@ -1985,11 +1985,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Rockwell Automation, Inc.",
-   "pe": 23.643831,
+   "pe": 23.638662,
    "price": 395.68,
    "quadrant": "pricey_slow",
    "score": 6.050000000000001,
-   "trailing_pe": 30.816198
+   "trailing_pe": 30.696663
   },
   "ROL": {
    "band": "HOLD POS",
@@ -2017,11 +2017,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "SANOFI",
-   "pe": 10.337839,
-   "price": 97.95,
+   "pe": 10.423329,
+   "price": 98.76,
    "quadrant": "cheap_growing",
    "score": 7.3500000000000005,
-   "trailing_pe": 28.309248
+   "trailing_pe": 28.543352
   },
   "SE": {
    "band": "HOLD POS",
@@ -2149,7 +2149,7 @@
    "price": 197.23,
    "quadrant": "pricey_slow",
    "score": 7.175,
-   "trailing_pe": 21.07158
+   "trailing_pe": 21.322163
   },
   "SSNC": {
    "band": "HOLD POS",
@@ -2201,7 +2201,7 @@
   },
   "TEM": {
    "band": "HOLD NEG",
-   "eps_fwd": -0.03955,
+   "eps_fwd": -0.04169,
    "growth": 0.24120001,
    "growth_period": "+1y",
    "growth_trailing": 0.231,
@@ -2209,7 +2209,7 @@
    "kind": "EQUITY",
    "loss": true,
    "name": "Tempus AI, Inc.",
-   "pe": -1513.78,
+   "pe": -1436.0758,
    "price": 59.87,
    "score": 4.647058823529411,
    "trailing_pe": null
@@ -2228,7 +2228,7 @@
    "price": 130.25,
    "quadrant": "cheap_slow",
    "score": null,
-   "trailing_pe": 16.937582
+   "trailing_pe": 16.741644
   },
   "TSLA": {
    "band": "HOLD NEG",
@@ -2260,7 +2260,7 @@
    "price": 14.6,
    "quadrant": "cheap_slow",
    "score": 7.749999999999999,
-   "trailing_pe": 20.857143
+   "trailing_pe": 21.470589
   },
   "TTWO": {
    "band": null,
@@ -2308,7 +2308,7 @@
    "price": 355.13,
    "quadrant": "pricey_slow",
    "score": 6.249999999999999,
-   "trailing_pe": 19.973566
+   "trailing_pe": 20.269978
   },
   "VG": {
    "band": null,
@@ -2324,7 +2324,7 @@
    "price": 12.28,
    "quadrant": "cheap_slow",
    "score": null,
-   "trailing_pe": 5.765258
+   "trailing_pe": 5.9323673
   },
   "VICI": {
    "band": "HOLD POS",
@@ -2352,11 +2352,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Viscofan",
-   "pe": 14.147701,
-   "price": 53.1,
+   "pe": 14.200988,
+   "price": 53.3,
    "quadrant": "cheap_slow",
    "score": 5.75,
-   "trailing_pe": 14.873949
+   "trailing_pe": 14.929972
   },
   "VNT": {
    "band": "HOLD POS",
@@ -2372,7 +2372,7 @@
    "price": 45.3,
    "quadrant": "cheap_slow",
    "score": 6.55,
-   "trailing_pe": 18.414633
+   "trailing_pe": 18.565573
   },
   "VOW3.DE": {
    "band": null,
@@ -2384,11 +2384,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "Volkswagen AG",
-   "pe": 3.5942628,
-   "price": 68.82,
+   "pe": 3.619332,
+   "price": 69.3,
    "quadrant": "cheap_slow",
    "score": null,
-   "trailing_pe": 32.616116
+   "trailing_pe": 33.000004
   },
   "VRTX": {
    "band": "HOLD POS",
@@ -2420,7 +2420,7 @@
    "price": 126.87,
    "quadrant": "cheap_growing",
    "score": 5.825,
-   "trailing_pe": 16.96123
+   "trailing_pe": 17.144594
   },
   "WIX": {
    "band": "HOLD NEG",
@@ -2448,11 +2448,11 @@
    "kind": "EQUITY",
    "loss": false,
    "name": "WOLTERS KLUWER",
-   "pe": 14.161875,
-   "price": 87.94,
+   "pe": 14.078134,
+   "price": 87.42,
    "quadrant": "cheap_slow",
    "score": 7.325,
-   "trailing_pe": 15.032479
+   "trailing_pe": 14.816949
   },
   "YETI": {
    "band": "HOLD POS",
