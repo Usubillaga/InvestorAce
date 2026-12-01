@@ -24,7 +24,9 @@ class Map(unittest.TestCase):
         snap = vm.build(rows())
         html = vm.body(snap, highlight=('AAA',))
         self.assertIn('DDD (250x) (-30%)', html)          # off-scale values stay readable on the edge
-        self.assertIn('EEE, FFF, GGG', html)
+        self.assertIn('Not shown (no estimate at all): EEE, GGG', html)
+        self.assertIn('\u2620 Loss-making (no P/E to place): FFF', html)
+        self.assertIn('>FFF +20%</text>', html)            # drawn in the loss column with its growth
         self.assertIn('the model agrees:</strong> AAA', html)
         self.assertIn('r="6.5"', html)                     # the highlighted holding is drawn larger
 
@@ -49,6 +51,28 @@ class Map(unittest.TestCase):
             scores = vm.published_scores(tmp)
         self.assertEqual(scores, {'MU': 8.375})
         self.assertEqual(vm.model_band({}, None, scores['MU']), ('BUY', 8.375))
+
+    def test_complete_flags_losses_and_fills_gaps_with_labelled_fallbacks(self):
+        r = {'LOSS': dict(pe=None, eps_fwd=-1.2, growth=0.4),
+             'TRAIL': dict(pe=None, eps_fwd=2., trailing_pe=18., growth=None, growth_trailing=0.07),
+             'FUND': dict(pe=None, growth=None), 'OK': dict(pe=10., growth=0.1)}
+        hold = {'FUND': [], 'QQQ': [('A', 0.6), ('B', 0.3), ('C', 0.1)]}
+        quotes = {'A': dict(pe=20., growth=0.2), 'B': dict(pe=40., growth=0.1), 'C': dict(pe=-5., growth=0.5)}
+        vm.FUND_PROXY['FUND'] = 'QQQ'
+        try:
+            vm.complete(r, funds={'FUND'}, holdings=lambda s: hold.get(s, []), fetch=lambda s: quotes[s])
+        finally:
+            del vm.FUND_PROXY['FUND']
+        self.assertTrue(r['LOSS']['loss'])
+        self.assertEqual(list(vm.losses(r)), ['LOSS'])
+        self.assertEqual((r['TRAIL']['pe'], r['TRAIL']['pe_basis'], r['TRAIL']['growth_period']), (18., 'trailing P/E', 'trailing'))
+        self.assertAlmostEqual(r['FUND']['pe'], 0.9 / (0.6 / 20 + 0.3 / 40))      # weighted harmonic mean
+        self.assertAlmostEqual(r['FUND']['growth'], (0.6 * 0.2 + 0.3 * 0.1) / 0.9)
+        self.assertEqual(r['FUND']['pe_basis'], 'top holdings of QQQ')
+        self.assertTrue(vm.estimated(r['FUND']) and vm.estimated(r['TRAIL']) and not vm.estimated(r['OK']))
+        self.assertEqual(sorted(r), ['FUND', 'LOSS', 'OK', 'TRAIL'])           # holdings are not added as rows
+        vm.classify(r)
+        self.assertIn('fill="none"', vm.svg(r, 15., 0.1))                       # fallback values are hollow
 
 
 if __name__ == '__main__':
