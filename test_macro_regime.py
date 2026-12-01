@@ -157,6 +157,29 @@ class UnpublishedCpiMonth(unittest.TestCase):
         gap = [r for r in rows if r['date'] not in ('2025-09-01',)]          # two missing months are not bridged
         self.assertNotIn('cpi_yoy', macro.economic_signals(dict(cpi=gap)))
 
+
+class CarryForward(unittest.TestCase):
+    def test_missing_input_comes_from_the_newest_stored_reading_within_120_days(self):
+        import json, tempfile
+        from datetime import date
+        from pathlib import Path
+        import macro
+        with tempfile.TemporaryDirectory() as tmp:
+            def write(day, economic):
+                Path(tmp, f'{day}.json').write_text(json.dumps({'_evidence': {'macro': {'economic': economic}}}))
+            write('2026-07-01', {'cpi_yoy': 9.9, 'cpi_yoy_3m_change': 0.0, 'cpi_date': '2026-05-01'})
+            write('2026-11-04', {'cpi_yoy': 3.72, 'cpi_yoy_3m_change': 0.25, 'cpi_date': '2026-09-01'})
+            write('2026-11-30', {'payrolls_3m_avg_thousands': 137.0, 'payrolls_date': '2026-10-01'})
+            today = {'unemployment': 4.1, 'unemployment_gap': 0.0, 'unemployment_date': '2026-10-01'}
+            out = macro.carry_forward(today, tmp, date(2026, 12, 1))
+            self.assertEqual(out['cpi_yoy'], 3.72)                              # newest, not the July one
+            self.assertEqual(out['payrolls_3m_avg_thousands'], 137.0)
+            self.assertEqual(out['unemployment'], 4.1)                          # today's value is kept
+            self.assertEqual(out['carried'], {'cpi': '2026-09-01', 'payrolls': '2026-10-01'})
+            stale = macro.carry_forward({}, tmp, date(2027, 6, 1))
+            self.assertNotIn('cpi_yoy', stale)                                   # older than 120 days: not used
+            self.assertNotIn('carried', macro.carry_forward(dict(cpi_yoy=3., unemployment=4., payrolls_3m_avg_thousands=1.), tmp))
+
 if __name__ == '__main__':
     unittest.main()
 
