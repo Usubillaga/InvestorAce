@@ -1,0 +1,126 @@
+//@version=6
+indicator("Monthly Trend Risk", shorttitle="MTR", overlay=true)
+
+// Monthly absolute momentum: a RISK WARNING, not an InvestorAce trading rule.
+// Rule (checked on the last trading day of each month, using completed months only, no repainting):
+//   Trend ON  = 12-month return of the symbol > 12-month return of 3-month T-bills
+//   Second check: month-end close above its 10-month average.
+// InvestorAce backtest, 29 Nov 2026 (tsmom_backtest.py, 30 assets since 1993, 0.1% per switch, cash at T-bills):
+//   SPY: 10.6% a year, same as buy and hold, max drawdown -34% instead of -55%.
+//   QQQ: 10.9% vs 10.3%, max drawdown -47% instead of -83%.
+//   Median of 30 assets: 7.9% vs 9.7% a year, max drawdown -38% vs -60%; lower drawdown on 27/30.
+//   It did NOT beat buy and hold in all three periods (2000-09, 2010-19, 2020-now) on any asset: it wins in long
+//   bear markets (2000-02, 2008) and lags after short ones (2010-19). Small caps and single stocks: usually worse.
+
+grpS = "Signal"
+billSym = input.symbol("TVC:US03MY", "3-month T-bill yield", group=grpS)
+smaLen  = input.int(10, "Average (months)", minval=3, maxval=24, group=grpS)
+okList  = input.string("SPY,QQQ,VOO,IVV,DIA,VTI", "Tested broad indexes (comma-separated)", group=grpS,
+     tooltip="On other symbols the panel warns that the backtest did not support the rule there.")
+
+grpV = "Display"
+showBg    = input.bool(true, "Background by state", group=grpV)
+showSma   = input.bool(true, "10-month average", group=grpV)
+showPanel = input.bool(true, "Panel", group=grpV)
+panelMode = input.string("Compact", "Panel detail", options=["Compact", "Full"], group=grpV, tooltip="Compact: one line with the state. Full: the numbers, the next check and what to do.")
+panelPos  = input.string("Bottom right", "Panel position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=grpV)
+panelSize = input.string("Tiny", "Panel text size", options=["Tiny", "Small", "Normal"], group=grpV)
+
+// ---------------- Completed months (lookahead on with [1]: the value of the last finished month, never repaints)
+[mClose, mRet12, mSma] = request.security(syminfo.tickerid, "M", [close[1], close[1] / close[13] - 1, ta.sma(close, smaLen)[1]], lookahead=barmerge.lookahead_on)
+bill12 = request.security(billSym, "M", math.sum(close, 12)[1] / 12 / 100, lookahead=barmerge.lookahead_on)
+
+// ---------------- The month in progress (what the check would say if the month ended today)
+// today's close against the month end 12 months back, and the average with today as the newest month
+[yearAgo, sumPrev] = request.security(syminfo.tickerid, "M", [close[12], math.sum(close, smaLen - 1)[1]], lookahead=barmerge.lookahead_on)
+liveClose = close
+liveRet12 = close / yearAgo - 1
+liveSma = (sumPrev + close) / smaLen
+liveBill = bill12
+
+bool ready  = not na(mRet12) and not na(bill12)
+bool momOn  = ready and mRet12 > bill12
+bool smaOn  = not na(mSma) and mClose > mSma
+bool liveOn = not na(liveRet12) and not na(liveBill) and liveRet12 > liveBill
+bool liveSmaOn = not na(liveSma) and liveClose > liveSma
+
+var int lastState = -1                       // -1 unknown, 1 ON, 0 OFF
+bool turnedOff = ready and not momOn and lastState[1] == 1
+bool turnedOn  = ready and momOn and lastState[1] == 0
+if ready
+    lastState := momOn ? 1 : 0
+var int changeTime = na
+if turnedOff or turnedOn
+    changeTime := time
+
+string okClean = "," + str.upper(str.replace_all(okList, " ", "")) + ","
+bool tested = str.contains(okClean, "," + str.upper(syminfo.ticker) + ",")
+
+colOn  = color.teal
+colOff = color.orange
+
+bgcolor(showBg and ready ? color.new(momOn ? colOn : colOff, 92) : na, title="Trend state")
+plot(showSma ? mSma : na, "10-month average (completed months)", color=color.new(color.purple, 20), linewidth=2, style=plot.style_stepline)
+plotshape(turnedOff, "Trend OFF", shape.labeldown, location.abovebar, colOff, text="OFF", textcolor=color.white, size=size.small)
+plotshape(turnedOn, "Trend ON", shape.labelup, location.belowbar, colOn, text="ON", textcolor=color.white, size=size.small)
+
+// ---------------- Panel
+f_pos(string p) =>
+    switch p
+        "Bottom right" => position.bottom_right
+        "Top left"     => position.top_left
+        "Bottom left"  => position.bottom_left
+        => position.top_right
+f_size(string s) =>
+    switch s
+        "Tiny"   => size.tiny
+        "Normal" => size.normal
+        => size.small
+f_pct(float x) => na(x) ? "–" : str.tostring(x * 100, "+0.0;-0.0") + " %"
+
+color C_HEAD = color.rgb(30, 41, 59)
+color C_SEC  = color.rgb(51, 65, 85)
+color C_ROW  = color.rgb(15, 23, 42)
+color C_TXT  = color.rgb(226, 232, 240)
+color C_DIM  = color.rgb(148, 163, 184)
+sz = f_size(panelSize)
+var table panel = na                     // the full panel exists only in "Full" mode
+if na(panel) and panelMode == "Full"
+    panel := table.new(f_pos(panelPos), 2, 10, bgcolor=C_ROW, border_width=1, border_color=C_SEC, frame_width=1, frame_color=C_SEC)
+
+f_row(int r, string k, string v, color tc, color bg) =>
+    table.cell(panel, 0, r, k, bgcolor=C_ROW, text_color=C_DIM, text_size=sz, text_halign=text.align_left)
+    table.cell(panel, 1, r, v, bgcolor=bg, text_color=tc, text_size=sz, text_halign=text.align_left)
+
+bool compact = panelMode == "Compact"
+var table mini = table.new(f_pos(panelPos), 1, 2, border_width=0, frame_width=0)
+if showPanel and compact and barstate.islast
+    string head = not ready ? "Trend –" : (momOn ? "Trend ON" : "Trend OFF") + "  " + f_pct(mRet12) + " vs bills " + f_pct(bill12)
+    table.cell(mini, 0, 0, head, bgcolor=not ready ? C_ROW : color.new(momOn ? colOn : colOff, 20), text_color=color.white, text_size=sz)
+    string note = liveOn != momOn ? "would change at month end" : not tested ? "not a tested broad index" : ""
+    if note != ""
+        table.cell(mini, 0, 1, note, bgcolor=color.new(colOff, 40), text_color=color.white, text_size=sz)
+if showPanel and not compact and barstate.islast
+    table.cell(panel, 0, 0, "MONTHLY TREND RISK — risk warning, not a trading rule", bgcolor=C_HEAD, text_color=color.white, text_size=sz)
+    table.merge_cells(panel, 0, 0, 1, 0)
+    f_row(1, "Trend (last month end)", not ready ? "– needs 13 months" : momOn ? "ON · stay invested" : "OFF · risk of a long fall", color.white, not ready ? C_ROW : color.new(momOn ? colOn : colOff, 25))
+    f_row(2, "12-month return vs T-bills", f_pct(mRet12) + "  vs  " + f_pct(bill12), C_TXT, C_ROW)
+    f_row(3, "Close vs " + str.tostring(smaLen) + "-month average", na(mSma) ? "–" : (smaOn ? "above " : "below ") + str.tostring(mSma, format.mintick), smaOn ? colOn : colOff, C_ROW)
+    f_row(4, "Since", na(changeTime) ? "no change on this chart" : str.format_time(changeTime, "yyyy-MM-dd", syminfo.timezone), C_TXT, C_ROW)
+    f_row(5, "If the month ended today", (liveOn ? "ON" : "OFF") + " (" + f_pct(liveRet12) + " vs " + f_pct(liveBill) + ")" + (liveOn != momOn ? "  · would CHANGE" : "") + " · average " + (liveSmaOn ? "above" : "below"), liveOn != momOn ? color.white : C_TXT, liveOn != momOn ? color.new(colOff, 40) : C_ROW)
+    f_row(6, "Next check", "last trading day of " + str.format_time(time_close("M"), "MMMM yyyy", syminfo.timezone), C_TXT, C_ROW)
+    f_row(7, "Backtest (30 assets)", "SPY 10.6 % a year, max fall -34 % (hold -55 %) · QQQ 10.9 %, -47 % (hold -83 %)", C_DIM, C_ROW)
+    f_row(8, "Symbol", tested ? "broad index: supported by the backtest" : "not a tested broad index: on single stocks and small caps the rule usually LOST", tested ? C_TXT : color.white, tested ? C_ROW : color.new(colOff, 40))
+    f_row(9, "What to do", momOn ? "Nothing. Holding beat the rule in most periods." : "OFF lowers the risk of a long fall (2000-02, 2008), at a cost in quick rebounds. Reduce only if a deep fall would make you sell in panic.", color.white, C_HEAD)
+
+// Data Window: the numbers behind the panel
+plot(ready ? (momOn ? 1 : 0) : na, "Trend ON (1) / OFF (0)", display=display.data_window)
+plot(mRet12 * 100, "12-month return %", display=display.data_window)
+plot(bill12 * 100, "12-month T-bill %", display=display.data_window)
+plot(liveOn ? 1 : 0, "If the month ended today: ON (1) / OFF (0)", display=display.data_window)
+plot(liveRet12 * 100, "12-month return % (month in progress)", display=display.data_window)
+
+// ---------------- Alerts (use "Once per bar close"; they fire on the first bar after the month end)
+alertcondition(turnedOff, "Monthly trend OFF", "{{ticker}}: monthly trend turned OFF (12-month return below T-bills). Risk warning, not a sell rule.")
+alertcondition(turnedOn, "Monthly trend ON", "{{ticker}}: monthly trend turned back ON (12-month return above T-bills).")
+alertcondition(turnedOff or turnedOn, "Monthly trend change", "{{ticker}}: monthly trend changed state.")

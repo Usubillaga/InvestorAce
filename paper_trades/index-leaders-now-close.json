@@ -1,0 +1,135 @@
+{
+ "schema": "index-leaders-v2",
+ "start": "2026-11-20",
+ "level": 0.0,
+ "capital": 10000.0,
+ "cash": 0.003121,
+ "currency": "USD",
+ "basket_spec": [
+  [
+   "top10",
+   0.5
+  ],
+  [
+   "RSP",
+   0.5
+  ]
+ ],
+ "cost": 0.001,
+ "top": 10,
+ "positions": {
+  "AAPL": {
+   "shares": 2.914626,
+   "entry": 354.0,
+   "account_share": 0.103281,
+   "index_weight": 0.077007
+  },
+  "NVDA": {
+   "shares": 6.659573,
+   "entry": 152.55,
+   "account_share": 0.101693,
+   "index_weight": 0.075823
+  },
+  "MSFT": {
+   "shares": 1.631697,
+   "entry": 487.2,
+   "account_share": 0.079576,
+   "index_weight": 0.059332
+  },
+  "AMZN": {
+   "shares": 1.870364,
+   "entry": 258.74,
+   "account_share": 0.048442,
+   "index_weight": 0.036119
+  },
+  "GOOGL": {
+   "shares": 1.141242,
+   "entry": 295.16,
+   "account_share": 0.033719,
+   "index_weight": 0.025141
+  },
+  "AVGO": {
+   "shares": 0.981309,
+   "entry": 324.3,
+   "account_share": 0.031856,
+   "index_weight": 0.023752
+  },
+  "META": {
+   "shares": 0.439155,
+   "entry": 633.47,
+   "account_share": 0.027847,
+   "index_weight": 0.020763
+  },
+  "GOOG": {
+   "shares": 0.929749,
+   "entry": 291.78,
+   "account_share": 0.027155,
+   "index_weight": 0.020247
+  },
+  "LLY": {
+   "shares": 0.166886,
+   "entry": 1394.3199,
+   "account_share": 0.023293,
+   "index_weight": 0.017367
+  },
+  "TSLA": {
+   "shares": 0.558703,
+   "entry": 413.73,
+   "account_share": 0.023138,
+   "index_weight": 0.017252
+  },
+  "RSP": {
+   "shares": 22.944441,
+   "entry": 217.7,
+   "account_share": 0.5,
+   "index_weight": null
+  }
+ },
+ "bought": "2026-11-30",
+ "signal": "date:2026-11-30",
+ "done_signals": [
+  "date:2026-11-30"
+ ],
+ "trades": [],
+ "marks": [
+  {
+   "date": "2026-11-20",
+   "equity": 10000.0,
+   "heat": 11.3
+  },
+  {
+   "date": "2026-11-23",
+   "equity": 10000.0,
+   "heat": 28.99
+  },
+  {
+   "date": "2026-11-24",
+   "equity": 10000.0,
+   "heat": 28.42
+  },
+  {
+   "date": "2026-11-25",
+   "equity": 10000.0,
+   "heat": 25.83
+  },
+  {
+   "date": "2026-11-27",
+   "equity": 10000.0,
+   "heat": 36.95
+  },
+  {
+   "date": "2026-11-30",
+   "equity": 9990.01,
+   "heat": 42.35
+  }
+ ],
+ "basket": "half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)",
+ "min_hold": 882,
+ "exit": "close after the first euphoria close (80+) once 42 months are held",
+ "stop": null,
+ "buy_on": "2026-11-30",
+ "fill_at": "close",
+ "pending": null,
+ "sessions_held": 0,
+ "fx_buy": null
+}

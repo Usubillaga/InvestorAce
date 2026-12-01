@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261127T121003187607-b8bd0e73a3c245aba67fd07a7aa61f2e",
- "as_of": "2026-11-27T07:10:03.187607-05:00",
+ "archive_build": "20261130T234438275208-a756e50f82124f2faeaebc54e63d5ba2",
+ "as_of": "2026-11-30T18:44:38.275208-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 172,
+ "verified_builds": 184,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 3,
-  "decision_sessions": 3,
+  "sessions": 5,
+  "decision_sessions": 5,
   "first": "2026-11-23",
-  "last": "2026-11-25",
-  "final_equity": 10023.570584934378,
-  "return_pct": 0.23570584934378136,
-  "drawdown_pct": -0.004999999999999449,
+  "last": "2026-11-30",
+  "final_equity": 9946.447502515888,
+  "return_pct": -0.5355249748411173,
+  "drawdown_pct": -0.7694172626908746,
   "gap_sessions": 0,
-  "execution_fees": 1.5,
-  "borrow_cost": 0.05370492117808219,
-  "borrow_stress_cost": 0.13426230294520547,
+  "execution_fees": 2.0,
+  "borrow_cost": 0.3268323065617063,
+  "borrow_stress_cost": 0.8170807664042657,
   "by_side": {
    "LONG": {
-    "entries": 1,
+    "entries": 2,
     "exits": 0,
-    "net_pnl": 4.388278150000019
+    "net_pnl": -12.459835098799317
    },
    "SHORT": {
     "entries": 2,
     "exits": 0,
-    "net_pnl": 19.18230678437712
+    "net_pnl": -41.09266238531274
    }
   },
   "fundamental_sides": [
@@ -1049,61 +1049,55 @@
     "side": "SHORT",
     "opened_on": "2026-11-23",
     "entry_close": 313.54998779296875,
-    "mark_close": 300.8599853515625,
-    "marked_on": "2026-11-25",
-    "marked_notional": 479.7639882944448,
+    "mark_close": 324.29998779296875,
+    "marked_on": "2026-11-30",
+    "marked_notional": 517.1424021773547,
     "entry_fee": 0.5,
-    "borrow_cost": 0.05370492117808219,
-    "gross_return_pct": 4.04720234111104,
-    "net_return_pct": 3.936461356875424
+    "borrow_cost": 0.1881563988055419,
+    "gross_return_pct": -3.4284804354709424,
+    "net_return_pct": -3.5661117152320507
    },
    "RMD": {
     "symbol": "RMD",
     "side": "LONG",
     "opened_on": "2026-11-24",
     "entry_close": 243.44000244140625,
-    "mark_close": 245.82000732421875,
-    "marked_on": "2026-11-25",
-    "marked_notional": 504.88827815,
+    "mark_close": 239.1999969482422,
+    "marked_on": "2026-11-30",
+    "marked_notional": 491.5314452012007,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": 0.9776556300000039,
-    "net_return_pct": 0.8776556300000038
+    "gross_return_pct": -1.6937109597598579,
+    "net_return_pct": -1.7937109597598577
    },
    "NRG": {
     "symbol": "NRG",
     "side": "SHORT",
     "opened_on": "2026-11-25",
     "entry_close": 91.94000244140625,
-    "mark_close": 91.94000244140625,
-    "marked_on": "2026-11-25",
-    "marked_notional": 500.0,
+    "mark_close": 96.0999984741211,
+    "marked_on": "2026-11-30",
+    "marked_notional": 522.6234279013963,
+    "entry_fee": 0.5,
+    "borrow_cost": 0.1386759077561644,
+    "gross_return_pct": -4.524685580279265,
+    "net_return_pct": -4.6524207618304985
+   },
+   "MO": {
+    "symbol": "MO",
+    "side": "LONG",
+    "opened_on": "2026-11-27",
+    "entry_close": 76.88999938964844,
+    "mark_close": 76.43000030517578,
+    "marked_on": "2026-11-30",
+    "marked_notional": 497.0087197,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": -0.0,
-    "net_return_pct": -0.1
+    "gross_return_pct": -0.5982560600000056,
+    "net_return_pct": -0.6982560600000056
    }
   },
-  "pending": [
-   {
-    "ticker": "MO",
-    "symbol": "MO",
-    "signal_session": "2026-11-25",
-    "submitted_at": "2026-11-26T00:16:56.729548-05:00",
-    "signal_build": "20261126T051656729548-32cdaacfc6be4955b9d3297ee3b6c2de",
-    "signal_close": 76.27999877929688,
-    "sma36": 75.12749968634711,
-    "sma50": 73.2709992980957,
-    "sma200": 68.73659498214721,
-    "side": "LONG",
-    "action": "OPEN",
-    "entry_basis": "FUNDAMENTAL_AND_TECHNICAL",
-    "fundamental_score": 7.935578126131181,
-    "quality_score": 8.88888888888889,
-    "reason": "Trend and SMA36 crossing",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1173,6 +1167,29 @@
     "execution_close": 91.94000244140625,
     "turnover": 500.0,
     "fee": 0.5
+   },
+   {
+    "ticker": "MO",
+    "symbol": "MO",
+    "signal_session": "2026-11-25",
+    "submitted_at": "2026-11-26T00:16:56.729548-05:00",
+    "signal_build": "20261126T051656729548-32cdaacfc6be4955b9d3297ee3b6c2de",
+    "signal_close": 76.27999877929688,
+    "sma36": 75.12749968634711,
+    "sma50": 73.2709992980957,
+    "sma200": 68.73659498214721,
+    "side": "LONG",
+    "action": "OPEN",
+    "entry_basis": "FUNDAMENTAL_AND_TECHNICAL",
+    "fundamental_score": 7.935578126131181,
+    "quality_score": 8.88888888888889,
+    "reason": "Trend and SMA36 crossing",
+    "execution_session": "2026-11-27",
+    "status": "FILLED",
+    "price_build": "20261127T211605941129-9d5bdf809f4344a6a58c9a2088064e49",
+    "execution_close": 76.88999938964844,
+    "turnover": 500.0,
+    "fee": 0.5
    }
   ],
   "daily_equity": [
@@ -1189,6 +1206,16 @@
    {
     "session": "2026-11-25",
     "equity": 10023.570584934378,
+    "missing": []
+   },
+   {
+    "session": "2026-11-27",
+    "equity": 9988.66565408503,
+    "missing": []
+   },
+   {
+    "session": "2026-11-30",
+    "equity": 9946.447502515888,
     "missing": []
    }
   ]

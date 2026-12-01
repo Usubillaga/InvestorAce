@@ -27,17 +27,22 @@ on:
     - cron: '10 17 * * 1-5'     # the same in winter (EST); on other days these runs only print 'outside'
     - cron: '25 17 * * 1-5'
     - cron: '40 17 * * 1-5'
+    - cron: '35 12 * * 1-5'     # premarket fill of a dated account (07:35-09:05 New York in winter); the script
+    - cron: '5 13 * * 1-5'      # acts only on that account's buy day, the first run with every quote fills
+    - cron: '35 13 * * 1-5'
+    - cron: '5 14 * * 1-5'
   workflow_dispatch:
     inputs:
       mode:
         description: 'close (fill, mark, sell) or check (intraday: morning reading or the pre-close decision, by the time)'
         type: choice
-        options: [close, check]
+        options: [close, check, premarket]
         default: close
 
 permissions:
   contents: write
   actions: write   # republish the pages after the commit
+  issues: write    # one comment on the panic thread when the Baa credit spread alert starts
 
 concurrency:
   group: index-leaders
@@ -57,24 +62,60 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements-research.txt
+      - name: Credit spreads from FRED (alert at +0.5 pp)
+        continue-on-error: true
+        run: |
+          mkdir -p .cache
+          curl -sSL --retry 4 --retry-delay 10 --max-time 120 -A 'Mozilla/5.0 (InvestorAce research)' \
+            -o .cache/fred-BAA10Y.csv -w "BAA10Y: HTTP %{http_code}, %{size_download} bytes\n" \
+            'https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y' || echo 'BAA10Y: curl failed'
       - name: Advance the account
         env:
+          INDEX_LEADERS_CREDIT: '1'
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ github.event.inputs.mode }}
         run: |
           # Only the three after-the-close schedules (and a manual 'close') fill and mark; every other schedule,
           # and a manual 'check', is an intraday check that index_leaders.py --decide times itself.
           case "$SCHEDULE" in
+            '35 12 * * 1-5'|'5 13 * * 1-5'|'35 13 * * 1-5'|'5 14 * * 1-5') decide=2 ;;
             '41 22 * * 1-5'|'41 23 * * 1-5'|'41 1 * * 2-6') decide=0 ;;
-            '') if [ "$MODE" = check ]; then decide=1; else decide=0; fi ;;
+            '') if [ "$MODE" = check ]; then decide=1; elif [ "$MODE" = premarket ]; then decide=2; else decide=0; fi ;;
             *) decide=1 ;;
           esac
-          if [ "$decide" = 1 ]; then
+          if [ "$decide" = 2 ]; then
+            python index_leaders.py --premarket | tee run.json
+          elif [ "$decide" = 1 ]; then
             python index_leaders.py --decide | tee run.json
           else
             python index_leaders.py | tee run.json
+            python mcclellan_paper.py || echo "::warning::McClellan Thrust account not updated"
           fi
           { echo '### Panic & index leaders'; echo '```json'; cat run.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Daily account summary comment
+        # index_leaders.py writes it once per new session (close runs only)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s index-leaders/scoreboard-message.txt ]; then
+            gh issue comment 241 --repo "$GITHUB_REPOSITORY" --body-file index-leaders/scoreboard-message.txt
+          fi
+      - name: Credit alert comment
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(python - <<'PY'
+          import json
+          c = (json.load(open('index-leaders/latest.json')).get('credit') or {})
+          if c.get('new_alert'):
+              print(f"Credit alert: Baa minus 10-year {c['level']:.2f} pp on {c['date']}, {c['excess']:+.2f} pp above its "
+                    f"3-year mean ({c['mean_3y']:.2f}); alert level +0.5 pp. An alert, not a sell rule "
+                    "(backtests/credit_followup.md).")
+          PY
+          )
+          if [ -n "$body" ]; then gh issue comment 241 --repo "$GITHUB_REPOSITORY" --body "$body"; fi
       - name: Commit and republish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,7 +123,7 @@ jobs:
         run: |
           git config user.name  "investorace-bot"
           git config user.email "investorace-bot@users.noreply.github.com"
-          git add paper_trades/index-leaders.json paper_trades/index-leaders-17.json paper_trades/index-leaders-17-spcx-ant.json paper_trades/index-leaders-20-move.json index-leaders/latest.json
+          for f in paper_trades/index-leaders.json paper_trades/index-leaders-17.json paper_trades/index-leaders-17-spcx-ant.json paper_trades/index-leaders-20-move.json paper_trades/index-leaders-now.json paper_trades/index-leaders-now-open30.json paper_trades/index-leaders-now-close.json paper_trades/mcclellan-thrust.json index-leaders/latest.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "index leaders: $(date -u '+%F %H:%M')"
           for attempt in 1 2 3 4 5; do

@@ -1,0 +1,64 @@
+name: research-study
+
+# One research script on its own (light_ct_backtest.py, equal_weight_study.py, entry_time_study.py), so a study does
+# not wait 30 minutes for, or fail with, the full backtest. Results are committed to the branch the run started
+# from; the full monthly backtest still runs them too.
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'light_ct_backtest.py'
+      - 'tsmom_backtest.py'
+      - 'signal_lab.py'
+      - '.github/workflows/research-study.yml'
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Study to run'
+        type: choice
+        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py]
+        default: light_ct_backtest.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-study-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-research.txt
+      - name: Run the study
+        env:
+          SCRIPT: ${{ github.event.inputs.script }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # a manual run names its study; a push runs every study file the push changed
+          if [ -z "$SCRIPT" ]; then
+            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab)\.py$' || true)
+            [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
+          fi
+          : > study.md
+          for f in $SCRIPT; do python "$f" | tee -a study.md; done
+          { echo '```'; cat study.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        if: github.ref_name != 'main'
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "research study: results $(date -u +%F)"
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"

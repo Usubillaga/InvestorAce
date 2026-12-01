@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "issue_date": "2026-11-30",
+  "period_start": "2026-11-23",
+  "period_end": "2026-11-27",
+  "summary": "InvestorAce Monday briefing · 30 November 2026, 08:24 CET. [Sicher] The S&P 500 rebounded 5.60% after losing 8.61% the previous week. Smaller companies participated, but fewer than half of Russell members cleared their long-term average.",
+  "priority_review": "High priority: recheck breadth after a full trading week. Then compare the forward earnings denominator at the next FactSet release.",
+  "items": [
+    {
+      "title": "The rebound and its breadth",
+      "what_changed": "[Sicher] November 20–27, weekly return | share above the 200-session average (weekly change, usable constituents). S&P 500 +5.60% | 59.52% (+13.83 pp, 499/503) · Nasdaq-100 +6.78% | 47.96% (+12.24 pp, 98/101) · Dow Jones Industrial Average +5.46% | 63.33% (+10.00 pp, 30/30) · Russell 2000 +6.53% | 42.95% (+8.08 pp) · DAX +2.57% | 65.00% (+10.00 pp, 40/40).",
+      "investorace_implication": "[Sicher] US price indices in USD, DAX performance index in EUR including dividends. VIX fell from 35.89 to 23.81 (−12.08 points). [Wahrscheinlich] Participation improved as options priced smaller S&P 500 swings over the next month. That combination alone cannot establish a lasting recovery.",
+      "review_question": "High · Check whether small-cap participation persists.",
+      "limitations": "Identical current baskets at both closes, using Yahoo closing prices. Russell uses EODData closing series R2TH, denominator undisclosed. Membership changes can bias reconstructions. https://www.eoddata.com/stockquote/INDEX/R2TH.htm · https://www.slickcharts.com/nasdaq100 · https://www.slickcharts.com/dowjones · https://en.wikipedia.org/wiki/List_of_S%26P_500_companies · https://en.wikipedia.org/wiki/DAX · https://finance.yahoo.com/quote/%5ENDX/history/ · https://finance.yahoo.com/quote/%5EGDAXI/history/",
+      "source_url": "https://portfolio-terminal.com/blog/stock-market-week-in-review-november-27-2026",
+      "publication_date": "2026-11-27",
+      "authors": "Market closes · Yahoo Finance, EODData, constituency lists",
+      "confidence": "Sicher",
+      "review": "framework",
+      "topics": [
+        "portfolio_construction",
+        "macro_regimes"
+      ]
+    },
+    {
+      "title": "Growth and inflation point in different directions",
+      "what_changed": "[Sicher] On November 25 BEA revised third-quarter US real growth from 3.4% to 4.3% annualised. October real consumption stagnated while PCE prices rose 0.3% month on month. Eurostat reported euro-area quarterly growth of 0.4% on November 13 and October annual inflation of 4.0% on November 18. [Sicher] On November 29 OPEC+ deferred its decision on subsequent production levels until June 2027 or earlier if conditions permit.",
+      "investorace_implication": "[Wahrscheinlich] US growth with price pressure fits reflation, but flat real spending weakens that reading. Europe is expanding with elevated inflation. Positive output growth weighs against a recession diagnosis.",
+      "review_question": "Monitor subsequent real spending and underlying prices by region.",
+      "limitations": "Quarterly and monthly releases cover different periods. https://www.bea.gov/sites/default/files/2026-11/pi1026.pdf · https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap · https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap · https://www.opec.org/pr-detail/2063628-29-november-2026.html",
+      "source_url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf",
+      "publication_date": "2026-11-13 – 2026-11-29",
+      "authors": "BEA, Eurostat, OPEC",
+      "confidence": "Sicher",
+      "review": "framework",
+      "topics": [
+        "macro_regimes"
+      ]
+    },
+    {
+      "title": "Discount rates and forward earnings",
+      "what_changed": "[Sicher] US ten-year nominal yields rose from 4.92% to 4.94% and real yields from 2.77% to 2.79%. FactSet reported a forward twelve-month S&P multiple of 17.1 on November 20 and skipped November 27.",
+      "investorace_implication": "[Wahrscheinlich] The rally occurred despite slightly higher discount rates. Its split between earnings revisions and multiple expansion remains unresolved.",
+      "review_question": "Medium · Match the earnings horizon and index before comparing valuations.",
+      "limitations": "No comparable weekly P/E change or verified full-week credit spread. https://ycharts.com/indicators/10_year_real_treasury_rate · https://treasuryratewatch.com/daily/",
+      "source_url": "https://go.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+      "publication_date": "2026-11-20 – 2026-11-27",
+      "authors": "FactSet, US Treasury",
+      "confidence": "Sicher",
+      "review": "framework",
+      "topics": [
+        "valuation_reverse_dcf"
+      ]
+    },
+    {
+      "title": "Dell Technologies Delivers Third Quarter Fiscal 2027 Financial Results",
+      "what_changed": "[Sicher] Technology ETF XLK gained 7.48% in price versus 1.92% for energy ETF XLE. On November 24 Dell reported quarterly revenue of USD 54.9 billion, up 103%, and operating cash flow of USD 4.5 billion. Its full-year adjusted EPS guidance was USD 29.68 versus a FactSet analyst consensus of USD 26.00 reported that day.",
+      "investorace_implication": "[Wahrscheinlich] Strong server demand supports hardware revenue. Free cash flow per share also depends on investment and dilution.",
+      "review_question": "Check cash conversion before revising long-run growth.",
+      "limitations": "One company cannot explain sector returns. https://www.wsj.com/business/earnings/dell-lifts-outlook-as-revenue-doubles-on-server-demand-40c14b0b · https://finance.yahoo.com/quote/XLK/history/ · https://finance.yahoo.com/quote/XLE/history/",
+      "source_url": "https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000050/exhibit991earnings8kq3fy27.htm",
+      "publication_date": "2026-11-24 – 2026-11-27",
+      "authors": "Dell Technologies, FactSet via The Wall Street Journal, Yahoo Finance",
+      "confidence": "Sicher",
+      "review": "framework",
+      "topics": [
+        "stock_selection"
+      ]
+    }
+  ],
+  "translations": {
+    "es": {
+      "summary": "InvestorAce, informe del lunes · 30 de noviembre de 2026, 08:24 CET. [Sicher] El S&P 500 rebotó un 5,60% tras perder un 8,61% la semana anterior. Participaron las pequeñas compañías, aunque menos de la mitad del Russell superaba su media de largo plazo.",
+      "priority_review": "Prioridad alta: revisar la amplitud tras una semana completa. Después, comparar los beneficios previstos en la próxima publicación de FactSet.",
+      "items": [
+        {
+          "title": "El rebote y su amplitud",
+          "what_changed": "[Sicher] Del 20 al 27 de noviembre, rentabilidad semanal | porcentaje sobre la media de 200 sesiones (variación semanal, cobertura). S&P 500 +5.60% | 59.52% (+13.83 pp, 499/503) · Nasdaq-100 +6.78% | 47.96% (+12.24 pp, 98/101) · Dow Jones Industrial Average +5.46% | 63.33% (+10.00 pp, 30/30) · Russell 2000 +6.53% | 42.95% (+8.08 pp) · DAX +2.57% | 65.00% (+10.00 pp, 40/40).",
+          "investorace_implication": "[Sicher] Índices estadounidenses de precios en USD y DAX de rendimiento con dividendos en EUR. El VIX cayó de 35,89 a 23,81 (−12,08 puntos). [Wahrscheinlich] Mejoró la participación mientras las opciones descontaban menores oscilaciones del S&P 500 durante el mes siguiente. Esto por sí solo no confirma una recuperación duradera.",
+          "review_question": "Alta · Revisar la participación de pequeñas compañías.",
+          "limitations": "Cestas actuales fijas, cierres Yahoo. Russell usa R2TH de EODData, sin denominador publicado. Posible sesgo por cambios de composición. https://www.eoddata.com/stockquote/INDEX/R2TH.htm · https://www.slickcharts.com/nasdaq100 · https://www.slickcharts.com/dowjones · https://en.wikipedia.org/wiki/List_of_S%26P_500_companies · https://en.wikipedia.org/wiki/DAX · https://finance.yahoo.com/quote/%5ENDX/history/ · https://finance.yahoo.com/quote/%5EGDAXI/history/",
+          "source_url": "https://portfolio-terminal.com/blog/stock-market-week-in-review-november-27-2026",
+          "publication_date": "2026-11-27"
+        },
+        {
+          "title": "Crecimiento e inflación envían señales distintas",
+          "what_changed": "[Sicher] El 25 de noviembre el BEA revisó del 3,4% al 4,3% anualizado el crecimiento real estadounidense del tercer trimestre. En octubre se estancó el consumo real y los precios PCE subieron un 0,3% mensual. Eurostat publicó el 13 de noviembre un crecimiento trimestral del 0,4% y el 18 de noviembre una inflación interanual de octubre del 4,0% en la eurozona. [Sicher] El 29 de noviembre la OPEP+ aplazó la decisión sobre la producción futura hasta junio de 2027 o antes si las condiciones lo permiten.",
+          "investorace_implication": "[Wahrscheinlich] El crecimiento con presión de precios encaja con reflación estadounidense, aunque el consumo real plano debilita esa lectura. Europa crece con inflación elevada. El avance de la producción debilita la hipótesis de recesión.",
+          "review_question": "Vigilar consumo real y precios subyacentes por región.",
+          "limitations": "Los datos trimestrales y mensuales cubren periodos distintos. https://www.bea.gov/sites/default/files/2026-11/pi1026.pdf · https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap · https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap · https://www.opec.org/pr-detail/2063628-29-november-2026.html",
+          "source_url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf",
+          "publication_date": "2026-11-13 – 2026-11-29"
+        },
+        {
+          "title": "Tipos de descuento y beneficios previstos",
+          "what_changed": "[Sicher] Los rendimientos estadounidenses a diez años subieron del 4,92% al 4,94% nominal y del 2,77% al 2,79% real. FactSet publicó un múltiplo del S&P sobre beneficios esperados a doce meses de 17,1 el 20 de noviembre y no publicó el 27 de noviembre.",
+          "investorace_implication": "[Wahrscheinlich] El rebote se produjo pese a tipos de descuento algo mayores. Falta separar revisiones de beneficios y expansión del múltiplo.",
+          "review_question": "Media · Igualar índice y horizonte de beneficios antes de comparar valoraciones.",
+          "limitations": "Faltan PER y diferencial crediticio semanales comparables. https://ycharts.com/indicators/10_year_real_treasury_rate · https://treasuryratewatch.com/daily/",
+          "source_url": "https://go.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+          "publication_date": "2026-11-20 – 2026-11-27"
+        },
+        {
+          "title": "Dell publica resultados del tercer trimestre fiscal de 2027",
+          "what_changed": "[Sicher] El ETF tecnológico XLK subió un 7,48% en precio frente al 1,92% del energético XLE. El 24 de noviembre Dell publicó ingresos trimestrales de 54,9 mil millones de USD, un 103% más, y flujo de caja operativo de 4,5 mil millones de USD. Su previsión anual de BPA ajustado fue de 29,68 USD frente al consenso FactSet de 26,00 USD publicado ese día.",
+          "investorace_implication": "[Wahrscheinlich] Los servidores impulsan ventas. La caja libre por acción depende también de inversión y dilución.",
+          "review_question": "Comprobar la conversión en caja antes de revisar el crecimiento sostenible.",
+          "limitations": "Una empresa no explica la rentabilidad sectorial. https://www.wsj.com/business/earnings/dell-lifts-outlook-as-revenue-doubles-on-server-demand-40c14b0b · https://finance.yahoo.com/quote/XLK/history/ · https://finance.yahoo.com/quote/XLE/history/",
+          "source_url": "https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000050/exhibit991earnings8kq3fy27.htm",
+          "publication_date": "2026-11-24 – 2026-11-27"
+        }
+      ]
+    },
+    "de": {
+      "summary": "InvestorAce-Montagsbriefing · 30. November 2026, 08:24 MEZ. [Sicher] Der S&P 500 gewann nach dem Vorwochenverlust von 8,61% wieder 5,60%. Auch Nebenwerte legten zu, doch weniger als die Hälfte der Russell-Mitglieder lag über ihrem langfristigen Durchschnitt.",
+      "priority_review": "Hohe Priorität hat die Marktbreite nach einer vollen Handelswoche. Anschließend die Gewinnbasis beim nächsten FactSet-Bericht vergleichen.",
+      "items": [
+        {
+          "title": "Die Erholung und ihre Marktbreite",
+          "what_changed": "[Sicher] Vom 20. bis 27. November, Wochenrendite | Anteil über der 200-Tage-Linie (Wochenänderung, Abdeckung). S&P 500 +5.60% | 59.52% (+13.83 pp, 499/503) · Nasdaq-100 +6.78% | 47.96% (+12.24 pp, 98/101) · Dow Jones Industrial Average +5.46% | 63.33% (+10.00 pp, 30/30) · Russell 2000 +6.53% | 42.95% (+8.08 pp) · DAX +2.57% | 65.00% (+10.00 pp, 40/40).",
+          "investorace_implication": "[Sicher] US-Kursindizes in USD, DAX-Performanceindex mit Dividenden in EUR. Der VIX sank von 35,89 auf 23,81 (−12,08 Punkte). [Wahrscheinlich] Mehr Aktien trugen die Erholung, während Optionen geringere Schwankungen des S&P 500 im kommenden Monat signalisierten. Für eine dauerhafte Trendwende reicht das allein noch nicht.",
+          "review_question": "Hoch · Hält die Beteiligung der Nebenwerte an?",
+          "limitations": "Für beide Stichtage dieselben heutigen Aktienlisten und Yahoo-Schlusskurse. Für den Russell gilt die EODData-Schlussreihe R2TH ohne veröffentlichten Nenner. Änderungen der Indexzusammensetzung können die Rückrechnung verzerren. https://www.eoddata.com/stockquote/INDEX/R2TH.htm · https://www.slickcharts.com/nasdaq100 · https://www.slickcharts.com/dowjones · https://en.wikipedia.org/wiki/List_of_S%26P_500_companies · https://en.wikipedia.org/wiki/DAX · https://finance.yahoo.com/quote/%5ENDX/history/ · https://finance.yahoo.com/quote/%5EGDAXI/history/",
+          "source_url": "https://portfolio-terminal.com/blog/stock-market-week-in-review-november-27-2026",
+          "publication_date": "2026-11-27"
+        },
+        {
+          "title": "Wachstum und Inflation senden unterschiedliche Signale",
+          "what_changed": "[Sicher] Am 25. November hob das BEA das annualisierte reale US-Wachstum im dritten Quartal von 3,4% auf 4,3% an. Im Oktober stagnierte der reale Konsum, während die PCE-Preise um 0,3% zum Vormonat stiegen. Eurostat meldete am 13. November für den Euroraum 0,4% Quartalswachstum und am 18. November für Oktober 4,0% Jahresinflation. [Sicher] Am 29. November vertagte OPEC+ die Entscheidung über künftige Fördermengen auf Juni 2027 oder früher, falls die Marktlage es erlaubt.",
+          "investorace_implication": "[Wahrscheinlich] US-Wachstum bei Preisdruck passt zu Reflation, der stagnierende reale Konsum spricht dagegen. Der Euroraum wächst bei erhöhter Inflation. Das positive Wachstum spricht gegen eine Rezessionsdiagnose.",
+          "review_question": "Realen Konsum und zugrunde liegenden Preisdruck regional verfolgen.",
+          "limitations": "Quartals- und Monatswerte betreffen unterschiedliche Zeiträume. https://www.bea.gov/sites/default/files/2026-11/pi1026.pdf · https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap · https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-18112026-ap · https://www.opec.org/pr-detail/2063628-29-november-2026.html",
+          "source_url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf",
+          "publication_date": "2026-11-13 – 2026-11-29"
+        },
+        {
+          "title": "Diskontsätze und erwartete Gewinne",
+          "what_changed": "[Sicher] Die nominale US-Zehnjahresrendite stieg von 4,92% auf 4,94%, die reale von 2,77% auf 2,79%. FactSet meldete am 20. November für den S&P ein KGV von 17,1 auf die kommenden zwölf Monate. Am 27. November erschien keine Ausgabe.",
+          "investorace_implication": "[Wahrscheinlich] Die Kurse erholten sich trotz leicht gestiegener Diskontsätze. Welcher Anteil auf Gewinnrevisionen oder höhere Multiplikatoren entfiel, bleibt offen.",
+          "review_question": "Mittel · KGV erst bei gleichem Index und Gewinnhorizont vergleichen.",
+          "limitations": "Vergleichbare KGV-Änderung und vollständiger Wochenvergleich der Kreditaufschläge fehlen. https://ycharts.com/indicators/10_year_real_treasury_rate · https://treasuryratewatch.com/daily/",
+          "source_url": "https://go.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+          "publication_date": "2026-11-20 – 2026-11-27"
+        },
+        {
+          "title": "Dell veröffentlicht Zahlen zum dritten Quartal des Geschäftsjahres 2027",
+          "what_changed": "[Sicher] Der Technologie-ETF XLK gewann auf Kursbasis 7,48%, der Energie-ETF XLE 1,92%. Dell meldete am 24. November 54,9 Milliarden USD Quartalsumsatz, ein Plus von 103%, und 4,5 Milliarden USD operativen Cashflow. Die Jahresprognose für den bereinigten Gewinn je Aktie lag bei 29,68 USD gegenüber dem an diesem Tag berichteten FactSet-Konsens von 26,00 USD.",
+          "investorace_implication": "[Wahrscheinlich] Die Servernachfrage stützt die Hardwareumsätze. Für den freien Cashflow je Aktie zählen auch Investitionen und Verwässerung.",
+          "review_question": "Vor einer Wachstumsrevision die Umwandlung in freien Cashflow prüfen.",
+          "limitations": "Ein Unternehmen erklärt die Sektorrendite nicht allein. https://www.wsj.com/business/earnings/dell-lifts-outlook-as-revenue-doubles-on-server-demand-40c14b0b · https://finance.yahoo.com/quote/XLK/history/ · https://finance.yahoo.com/quote/XLE/history/",
+          "source_url": "https://investors.delltechnologies.com/sec-filings/all-sec-filings/content/0001571996-26-000050/exhibit991earnings8kq3fy27.htm",
+          "publication_date": "2026-11-24 – 2026-11-27"
+        }
+      ]
+    }
+  }
+}

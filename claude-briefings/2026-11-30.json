@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "issue_date": "2026-11-30",
+  "period_start": "2026-11-23",
+  "period_end": "2026-11-30",
+  "data_cutoff": "2026-11-30T08:00:00+01:00",
+  "summary": "[Sicher] US stocks rebounded in the holiday-shortened week: the S&P 500 rose 5.60% to 7297.49 and the Nasdaq 100 6.78%, and the VIX fell to 23.81 from 35.89. [Sicher] The InvestorAce build still reads REFLATION, but GOLDILOCKS now has the largest weight (47% against 43%) and the regime margin is only 0.01. [Wahrscheinlich] October PCE inflation of 3.8% (core 3.3%) keeps a Fed hike on 9 December near certain; the euro barely moved, and the peso swung to its weakest TRM since May before recovering to 3498.46 per dollar.",
+  "priority_review": "1) Does the regime flip to GOLDILOCKS with a margin of 0.01, and which labels move with it? 2) Which labels improved only because prices rebounded 5.6%, and which because inputs changed? 3) Do the 18 names added this week (watchlist Blue and the biotechs) get labels after the merge, and are any of them Buy?",
+  "items": [
+    {
+      "section": "regime",
+      "authors": "InvestorAce build (FRED, Yahoo)",
+      "source_url": "https://usubillaga.github.io/InvestorAce/",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Sicher",
+      "sources": [
+        {
+          "title": "InvestorAce build of 29 November 2026 (FRED, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-11-29"
+        }
+      ],
+      "title": "Rebound to Fear from Panic; REFLATION label holds by a margin of 0.01 as GOLDILOCKS leads the weights",
+      "publication_date": "23–29 November 2026",
+      "what_changed": "[Sicher] The 29 November build reads REFLATION from the 21-session mean, but the weights now favour GOLDILOCKS: 47% GOLDILOCKS, 43% REFLATION, 7% INFLATION and 2% each for STAGFLATION and RECESSION; a week earlier REFLATION led with 49% against 39%. The regime margin narrowed to 0.01 from 0.09, the inflation score fell to 0.01 from 0.09 and the growth score to 0.43 from 0.54. [Sicher] The recession score fell back to 15 from 40, the market thermometer rose to 37.0 (Fear) from 15.4 (Panic) and the VIX closed at 23.81 on 27 November. The market-only reading is STAGFLATION. [Sicher] WTI closed at 83.08 USD, 0.40% lower on the week; gold rose 4.36% to 3668.5 USD.",
+      "investorace_implication": "[Wahrscheinlich] A margin of 0.01 means the regime can change on the next build without any new economic data, only from the 21-session mean rolling forward. A move to GOLDILOCKS would favour growth and quality profiles over the cyclical and income profiles that REFLATION rewards. [Vermutung] The STAGFLATION market reading reflects falling equities with sticky inflation earlier in the window and should fade if the rebound holds.",
+      "review_question": "Does the next build switch to GOLDILOCKS, and does the recession score stay at 15?",
+      "limitations": "The build uses Yahoo closes, which can be revised. The thermometer and VIX describe sentiment on 27 November, not a forecast."
+    },
+    {
+      "section": "usa",
+      "authors": "U.S. Bureau of Economic Analysis; Premarket Daily; InvestorAce build (Yahoo)",
+      "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "Personal Income and Outlays, October 2026",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+          "publication_date": "2026-11-25"
+        },
+        {
+          "title": "S&P 500 posts best week since April as Fed rate hike looms",
+          "url": "https://premarketdaily.com/2026/11/28/sp-500-posts-best-week-since-april-as-fed-rate-hike-looms/",
+          "publication_date": "2026-11-28"
+        },
+        {
+          "title": "InvestorAce build of 29 November 2026 (Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-11-29"
+        }
+      ],
+      "title": "Best week since April 2025 as PCE inflation reaches 3.8%; Fed hike on 9 December priced near certain",
+      "publication_date": "23–28 November 2026",
+      "what_changed": "[Sicher] Over the holiday-shortened week the S&P 500 rose 5.60% to 7297.49, the Nasdaq 100 6.78%, the Dow 5.46% and the Russell 2000 6.53% (InvestorAce build); Premarket Daily called it the best week for the S&P 500 since April 2025. [Sicher] BEA reported on 25 November that the PCE price index rose 0.3% in October and 3.8% on the year; excluding food and energy it rose 0.3% and 3.3%. Personal income rose 0.7%, spending 0.3%, real spending was almost unchanged and the saving rate was 4.1%. BEA lists the second estimate of third-quarter GDP growth at 4.3%. [Wahrscheinlich] Futures priced a 25 basis point hike on 9 December at about 94% to 99% depending on the source. [Sicher] The 10-year yield ended at 4.94%, little changed from 4.91%.",
+      "investorace_implication": "[Wahrscheinlich] The rebound came while inflation is still rising, so it rests on lower volatility and positioning rather than on easier policy; a hike in December is already priced. [Vermutung] If November payrolls are strong, markets may start pricing a further hike in 2027, which would weigh again on long-duration growth names.",
+      "review_question": "Next: November payrolls on 4 December, the FOMC decision on 9 December and November CPI on 10 December.",
+      "limitations": "Reports that a Fed governor wants to consider 50 basis points came only from small commentary sites and are left out. Hike odds differ by source and hour. The earlier GDP estimate that 4.3% revises was not confirmed from BEA directly."
+    },
+    {
+      "section": "eu",
+      "authors": "Investing.com via Yahoo Finance; Destatis; InvestorAce build (Yahoo)",
+      "source_url": "https://ca.finance.yahoo.com/news/ecb-lagarde-says-inflation-stay-164342748.html",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "neither",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "ECB's Lagarde says inflation to stay high, sees little reason to alter rate course",
+          "url": "https://ca.finance.yahoo.com/news/ecb-lagarde-says-inflation-stay-164342748.html",
+          "publication_date": "2026-11-20"
+        },
+        {
+          "title": "Destatis press release No. 392 of 11 November 2026 (October CPI)",
+          "url": "https://www.destatis.de/EN/Press/2026/11/PE26_392_611.html",
+          "publication_date": "2026-11-11"
+        },
+        {
+          "title": "InvestorAce build of 29 November 2026 (Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-11-29"
+        }
+      ],
+      "title": "European stocks recover about 2.5%; the euro is flat and a December ECB hike stays open",
+      "publication_date": "20–27 November 2026",
+      "what_changed": "[Sicher] The Euro Stoxx 50 rose 2.48%, the DAX 2.57% and the IBEX 2.72% over the week (InvestorAce build), less than half of the US rebound. [Sicher] Yahoo closes: 1 EUR = 1.0972 USD on 27 November against 1.0970 on 20 November, an unchanged euro. [Wahrscheinlich] ECB President Lagarde said inflation will stay high in the coming quarters, that the bias still points to tighter policy and that she cannot promise a move at the 17 December meeting. [Sicher] Baseline: Destatis put German CPI inflation at 2.8% in October, with core at 2.1%, against euro area inflation of 4.0%.",
+      "investorace_implication": "[Wahrscheinlich] Euro area inflation at twice the German rate shows that energy and southern countries drive it; an ECB hike in December would weigh more on rate-sensitive European names than on exporters. The flat euro means European holdings moved with their local markets for a USD-based reader this week.",
+      "review_question": "Next: the euro area November flash estimate on 1 December and the ECB decision on 17 December.",
+      "limitations": "Germany's November preliminary CPI was not found in the sources and is left out. Lagarde's remarks were read through Investing.com, not the ECB site."
+    },
+    {
+      "section": "colombia",
+      "authors": "Portafolio; La República; Banco de la República; InvestorAce build (Yahoo)",
+      "source_url": "https://www.portafolio.co/economia/finanzas/dolar-mantiene-su-trm-de-3-630-tras-operar-bajo-next-day-por-festivo-de-accion-de-gracias-en-ee-uu-el-jueves-507211",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "neither",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "Dólar en Colombia registró fuerte volatilidad",
+          "url": "https://www.portafolio.co/economia/finanzas/dolar-mantiene-su-trm-de-3-630-tras-operar-bajo-next-day-por-festivo-de-accion-de-gracias-en-ee-uu-el-jueves-507211",
+          "publication_date": "2026-11-27"
+        },
+        {
+          "title": "Dólar: tasa de cambio (Indicadores La República)",
+          "url": "https://www.larepublica.co/indicadores-economicos/mercado-cambiario/dolar",
+          "publication_date": "2026-11-28"
+        },
+        {
+          "title": "Banco de la República: calendario de la Junta Directiva",
+          "url": "https://www.banrep.gov.co/es/calendario-junta-directiva",
+          "publication_date": "2026-11-30"
+        },
+        {
+          "title": "Ley de Rescate Económico entraría a primer debate el 1 o 2 de diciembre",
+          "url": "https://www.portafolio.co/economia/ley-de-rescate-economico-entraria-a-primer-debate-el-1-o-2-de-diciembre-tras-negociacion-con-congresistas-506544",
+          "publication_date": "2026-11-24"
+        },
+        {
+          "title": "InvestorAce build of 29 November 2026 (Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-11-29"
+        }
+      ],
+      "title": "Peso swings to its weakest TRM since May, then recovers; rescue law vote set for 1–2 December",
+      "publication_date": "23–30 November 2026",
+      "what_changed": "[Wahrscheinlich] The official TRM reached 3630.89 COP per dollar on 26–27 November, the weakest since May according to press reports, before the dollar fell 132.56 pesos on 27 November to an average of 3498.33 (La República). The TRM for 28–30 November is 3498.46. [Sicher] Yahoo closes: 1 USD = 3473.49 COP against 3428.83 a week earlier, a peso depreciation of about 1.30%. Derived from Yahoo EUR/USD and USD/COP on the same dates: 1 EUR = 3811.1 COP against 3761.4, about 1.32% weaker peso. [Sicher] The Banco de la República board meets on 30 November in an ordinary session; its calendar lists the policy rate at 12.25% and the next rate decision on 18 December. [Wahrscheinlich] The Ley de Rescate is expected to reach its first vote in the joint economic committees on 1 or 2 December after negotiations with legislators; the government added an income surtax for incomes above 7 million pesos.",
+      "investorace_implication": "[Wahrscheinlich] The swing shows how sensitive the peso is to fiscal news and US rates; the rescue law vote is the next test. For a COP-based investor, USD assets gained about 1.3% in pesos this week on top of the US rebound.",
+      "review_question": "Next: the committee vote on the Ley de Rescate on 1–2 December, October unemployment from DANE and Banco de la República's rate decision on 18 December.",
+      "limitations": "DANE's October unemployment rate was not yet available; September was 8.0%. One report gave the TRM of 3630.89 as still in force on 27 November; the Banco de la República series shows 3498.46 from 28 November. The weekly change uses Yahoo closes."
+    }
+  ],
+  "translations": {
+    "es": {
+      "summary": "[Sicher] Las bolsas de EE. UU. rebotaron en una semana corta por festivo: el S&P 500 subió 5,60 % hasta 7297,49 y el Nasdaq 100 6,78 %, y el VIX bajó a 23,81 desde 35,89. [Sicher] El build de InvestorAce sigue leyendo REFLACIÓN, pero GOLDILOCKS tiene ahora el mayor peso (47 % frente a 43 %) y el margen del régimen es solo 0,01. [Wahrscheinlich] La inflación PCE de octubre de 3,8 % (subyacente 3,3 %) mantiene casi segura una subida de la Fed el 9 de diciembre; el euro apenas se movió y el peso tocó su TRM más débil desde mayo antes de recuperarse a 3498,46 por dólar.",
+      "priority_review": "1) ¿Cambia el régimen a GOLDILOCKS con un margen de 0,01, y qué etiquetas se mueven con él? 2) ¿Qué etiquetas mejoraron solo porque los precios rebotaron 5,6 %, y cuáles porque cambiaron los datos? 3) ¿Reciben etiqueta tras el merge las 18 acciones añadidas esta semana (lista Blue y biotecnológicas), y alguna es Buy?",
+      "items": [
+        {
+          "source_url": "https://usubillaga.github.io/InvestorAce/",
+          "title": "Rebote de Pánico a Miedo; la etiqueta REFLACIÓN se mantiene por un margen de 0,01 mientras GOLDILOCKS lidera los pesos",
+          "publication_date": "23 a 29 de noviembre de 2026",
+          "what_changed": "[Sicher] El build del 29 de noviembre lee REFLACIÓN con la media de 21 sesiones, pero los pesos favorecen ahora a GOLDILOCKS: 47 % GOLDILOCKS, 43 % REFLACIÓN, 7 % INFLACIÓN y 2 % cada uno para ESTANFLACIÓN y RECESIÓN; una semana antes REFLACIÓN lideraba con 49 % frente a 39 %. El margen del régimen se estrechó a 0,01 desde 0,09, la puntuación de inflación bajó a 0,01 desde 0,09 y la de crecimiento a 0,43 desde 0,54. [Sicher] La puntuación de recesión volvió a 15 desde 40, el termómetro de mercado subió a 37,0 (Miedo) desde 15,4 (Pánico) y el VIX cerró en 23,81 el 27 de noviembre. La lectura solo de mercado es ESTANFLACIÓN. [Sicher] El WTI cerró en 83,08 USD, 0,40 % menos en la semana; el oro subió 4,36 % hasta 3668,5 USD.",
+          "investorace_implication": "[Wahrscheinlich] Un margen de 0,01 significa que el régimen puede cambiar en el próximo build sin datos económicos nuevos, solo porque avanza la media de 21 sesiones. Un paso a GOLDILOCKS favorecería los perfiles de crecimiento y calidad frente a los cíclicos y de renta que premia REFLACIÓN. [Vermutung] La lectura de mercado ESTANFLACIÓN refleja caídas de las bolsas con inflación persistente al inicio de la ventana y debería desaparecer si el rebote se mantiene.",
+          "review_question": "¿Cambia el próximo build a GOLDILOCKS, y se mantiene la puntuación de recesión en 15?",
+          "limitations": "El build usa cierres de Yahoo, que pueden revisarse. El termómetro y el VIX describen el sentimiento del 27 de noviembre, no una previsión."
+        },
+        {
+          "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+          "title": "Mejor semana desde abril de 2025 con la inflación PCE en 3,8 %; la subida de la Fed del 9 de diciembre, casi segura",
+          "publication_date": "23 a 28 de noviembre de 2026",
+          "what_changed": "[Sicher] En la semana corta por festivo el S&P 500 subió 5,60 % hasta 7297,49, el Nasdaq 100 6,78 %, el Dow 5,46 % y el Russell 2000 6,53 % (build de InvestorAce); Premarket Daily la calificó como la mejor semana del S&P 500 desde abril de 2025. [Sicher] El BEA informó el 25 de noviembre que el índice de precios PCE subió 0,3 % en octubre y 3,8 % interanual; sin alimentos ni energía subió 0,3 % y 3,3 %. La renta personal subió 0,7 %, el gasto 0,3 %, el gasto real casi no cambió y la tasa de ahorro fue 4,1 %. El BEA indica la segunda estimación del crecimiento del PIB del tercer trimestre en 4,3 %. [Wahrscheinlich] Los futuros descontaban una subida de 25 puntos básicos el 9 de diciembre con una probabilidad de entre 94 % y 99 % según la fuente. [Sicher] El bono a 10 años terminó en 4,94 %, poco cambiado desde 4,91 %.",
+          "investorace_implication": "[Wahrscheinlich] El rebote llegó mientras la inflación sigue subiendo, así que se apoya en menor volatilidad y posicionamiento, no en una política más laxa; la subida de diciembre ya está descontada. [Vermutung] Si el empleo de noviembre sale fuerte, los mercados podrían empezar a descontar otra subida en 2027, lo que volvería a pesar sobre los valores de crecimiento de larga duración.",
+          "review_question": "Próximo: empleo de noviembre el 4 de diciembre, decisión del FOMC el 9 de diciembre e IPC de noviembre el 10 de diciembre.",
+          "limitations": "Las informaciones de que un gobernador de la Fed quiere considerar 50 puntos básicos venían solo de pequeños sitios de comentario y se omiten. Las probabilidades de subida varían según la fuente y la hora. La estimación anterior del PIB que revisa el 4,3 % no se confirmó directamente en el BEA."
+        },
+        {
+          "source_url": "https://ca.finance.yahoo.com/news/ecb-lagarde-says-inflation-stay-164342748.html",
+          "title": "Las bolsas europeas recuperan cerca de 2,5 %; el euro, plano, y una subida del BCE en diciembre sigue abierta",
+          "publication_date": "20 a 27 de noviembre de 2026",
+          "what_changed": "[Sicher] El Euro Stoxx 50 subió 2,48 %, el DAX 2,57 % y el IBEX 2,72 % en la semana (build de InvestorAce), menos de la mitad del rebote de EE. UU. [Sicher] Cierres de Yahoo: 1 EUR = 1,0972 USD el 27 de noviembre frente a 1,0970 el 20 de noviembre, un euro sin cambios. [Wahrscheinlich] La presidenta del BCE, Lagarde, dijo que la inflación seguirá alta en los próximos trimestres, que el sesgo sigue apuntando a una política más restrictiva y que no puede prometer un movimiento en la reunión del 17 de diciembre. [Sicher] Referencia: Destatis situó la inflación IPC alemana en 2,8 % en octubre, con la subyacente en 2,1 %, frente a una inflación de la eurozona de 4,0 %.",
+          "investorace_implication": "[Wahrscheinlich] Una inflación de la eurozona del doble de la alemana muestra que la impulsan la energía y los países del sur; una subida del BCE en diciembre pesaría más sobre los valores europeos sensibles a los tipos que sobre los exportadores. Con el euro plano, las posiciones europeas se movieron como sus mercados locales para un lector en USD esta semana.",
+          "review_question": "Próximo: la estimación flash de noviembre de la eurozona el 1 de diciembre y la decisión del BCE el 17 de diciembre.",
+          "limitations": "No se encontró en las fuentes el IPC preliminar de noviembre de Alemania y se omite. Las declaraciones de Lagarde se leyeron a través de Investing.com, no en la web del BCE."
+        },
+        {
+          "source_url": "https://www.portafolio.co/economia/finanzas/dolar-mantiene-su-trm-de-3-630-tras-operar-bajo-next-day-por-festivo-de-accion-de-gracias-en-ee-uu-el-jueves-507211",
+          "title": "El peso toca su TRM más débil desde mayo y luego se recupera; la votación de la ley de rescate, fijada para el 1 y 2 de diciembre",
+          "publication_date": "23 a 30 de noviembre de 2026",
+          "what_changed": "[Wahrscheinlich] La TRM oficial llegó a 3630,89 COP por dólar el 26 y 27 de noviembre, la más débil desde mayo según la prensa, antes de que el dólar cayera 132,56 pesos el 27 de noviembre hasta un promedio de 3498,33 (La República). La TRM para el 28 al 30 de noviembre es 3498,46. [Sicher] Cierres de Yahoo: 1 USD = 3473,49 COP frente a 3428,83 una semana antes, una depreciación del peso de cerca de 1,30 %. Derivado de EUR/USD y USD/COP de Yahoo en las mismas fechas: 1 EUR = 3811,1 COP frente a 3761,4, un peso cerca de 1,32 % más débil. [Sicher] La Junta Directiva del Banco de la República se reúne el 30 de noviembre en sesión ordinaria; su calendario muestra la tasa de política en 12,25 % y la próxima decisión de tasa el 18 de diciembre. [Wahrscheinlich] Se espera que la Ley de Rescate llegue a su primera votación en las comisiones económicas conjuntas el 1 o 2 de diciembre tras negociar con los congresistas; el Gobierno añadió una sobretasa de renta para ingresos superiores a 7 millones de pesos.",
+          "investorace_implication": "[Wahrscheinlich] El vaivén muestra lo sensible que es el peso a las noticias fiscales y a los tipos de EE. UU.; la votación de la ley de rescate es la próxima prueba. Para un inversor en COP, los activos en USD ganaron cerca de 1,3 % en pesos esta semana, además del rebote de EE. UU.",
+          "review_question": "Próximo: la votación en comisiones de la Ley de Rescate el 1 y 2 de diciembre, el desempleo de octubre del DANE y la decisión de tasa del Banco de la República el 18 de diciembre.",
+          "limitations": "La tasa de desempleo de octubre del DANE aún no estaba disponible; la de septiembre fue 8,0 %. Una fuente daba la TRM de 3630,89 como vigente aún el 27 de noviembre; la serie del Banco de la República muestra 3498,46 desde el 28 de noviembre. La variación semanal usa cierres de Yahoo."
+        }
+      ]
+    },
+    "de": {
+      "summary": "[Sicher] US-Aktien erholten sich in der verkürzten Feiertagswoche: Der S&P 500 stieg um 5,60 % auf 7297,49 und der Nasdaq 100 um 6,78 %, der VIX fiel auf 23,81 von 35,89. [Sicher] Der InvestorAce-Build liest weiter REFLATION, aber GOLDILOCKS hat jetzt das größte Gewicht (47 % gegenüber 43 %) und die Regime-Marge beträgt nur noch 0,01. [Wahrscheinlich] Die PCE-Inflation von 3,8 % im Oktober (Kern 3,3 %) macht eine Fed-Erhöhung am 9. Dezember nahezu sicher; der Euro bewegte sich kaum, und der Peso fiel auf den schwächsten TRM seit Mai, bevor er sich auf 3498,46 je Dollar erholte.",
+      "priority_review": "1) Wechselt das Regime bei einer Marge von 0,01 zu GOLDILOCKS, und welche Labels bewegen sich mit? 2) Welche Labels verbesserten sich nur, weil die Kurse um 5,6 % stiegen, und welche wegen geänderter Daten? 3) Erhalten die 18 diese Woche aufgenommenen Aktien (Liste Blue und Biotechs) nach dem Merge ein Label, und ist eine davon Buy?",
+      "items": [
+        {
+          "source_url": "https://usubillaga.github.io/InvestorAce/",
+          "title": "Erholung von Panik zu Angst; REFLATION-Label hält mit einer Marge von 0,01, GOLDILOCKS führt bei den Gewichten",
+          "publication_date": "23.–29. November 2026",
+          "what_changed": "[Sicher] Der Build vom 29. November liest REFLATION aus dem Mittel der letzten 21 Sitzungen, die Gewichte sprechen aber jetzt für GOLDILOCKS: 47 % GOLDILOCKS, 43 % REFLATION, 7 % INFLATION und je 2 % für STAGFLATION und REZESSION; eine Woche zuvor führte REFLATION mit 49 % gegenüber 39 %. Die Regime-Marge sank auf 0,01 von 0,09, der Inflationswert auf 0,01 von 0,09 und der Wachstumswert auf 0,43 von 0,54. [Sicher] Der Rezessionswert fiel zurück auf 15 von 40, das Markt-Thermometer stieg auf 37,0 (Angst) von 15,4 (Panik), und der VIX schloss am 27. November bei 23,81. Die reine Marktlesung ist STAGFLATION. [Sicher] WTI schloss bei 83,08 USD, 0,40 % tiefer in der Woche; Gold stieg um 4,36 % auf 3668,5 USD.",
+          "investorace_implication": "[Wahrscheinlich] Eine Marge von 0,01 bedeutet, dass das Regime beim nächsten Build ohne neue Konjunkturdaten wechseln kann, allein weil das 21-Sitzungen-Mittel weiterrückt. Ein Wechsel zu GOLDILOCKS würde Wachstums- und Qualitätsprofile gegenüber den zyklischen und Einkommensprofilen bevorzugen, die REFLATION belohnt. [Vermutung] Die Marktlesung STAGFLATION spiegelt fallende Aktien bei hartnäckiger Inflation am Anfang des Fensters und sollte verschwinden, wenn die Erholung hält.",
+          "review_question": "Wechselt der nächste Build zu GOLDILOCKS, und bleibt der Rezessionswert bei 15?",
+          "limitations": "Der Build nutzt Yahoo-Schlusskurse, die revidiert werden können. Thermometer und VIX beschreiben die Stimmung am 27. November, keine Prognose."
+        },
+        {
+          "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+          "title": "Beste Woche seit April 2025, PCE-Inflation bei 3,8 %; Fed-Erhöhung am 9. Dezember nahezu eingepreist",
+          "publication_date": "23.–28. November 2026",
+          "what_changed": "[Sicher] In der verkürzten Feiertagswoche stieg der S&P 500 um 5,60 % auf 7297,49, der Nasdaq 100 um 6,78 %, der Dow um 5,46 % und der Russell 2000 um 6,53 % (InvestorAce-Build); Premarket Daily nannte es die beste Woche des S&P 500 seit April 2025. [Sicher] Das BEA meldete am 25. November, dass der PCE-Preisindex im Oktober um 0,3 % und auf Jahressicht um 3,8 % stieg; ohne Nahrungsmittel und Energie um 0,3 % und 3,3 %. Die persönlichen Einkommen stiegen um 0,7 %, die Ausgaben um 0,3 %, die realen Ausgaben blieben fast unverändert, die Sparquote lag bei 4,1 %. Das BEA führt die zweite Schätzung des BIP-Wachstums im dritten Quartal mit 4,3 %. [Wahrscheinlich] Futures preisten eine Erhöhung um 25 Basispunkte am 9. Dezember je nach Quelle mit etwa 94 % bis 99 % ein. [Sicher] Die 10-jährige Rendite schloss bei 4,94 %, kaum verändert gegenüber 4,91 %.",
+          "investorace_implication": "[Wahrscheinlich] Die Erholung kam, während die Inflation noch steigt; sie beruht also auf geringerer Volatilität und Positionierung, nicht auf lockererer Geldpolitik, und die Dezember-Erhöhung ist eingepreist. [Vermutung] Fällt der Arbeitsmarktbericht für November stark aus, könnten die Märkte eine weitere Erhöhung 2027 einpreisen, was erneut auf langlaufende Wachstumswerte drücken würde.",
+          "review_question": "Als Nächstes: Arbeitsmarktbericht November am 4. Dezember, FOMC-Entscheidung am 9. Dezember und Verbraucherpreise November am 10. Dezember.",
+          "limitations": "Berichte, ein Fed-Gouverneur wolle 50 Basispunkte erwägen, stammten nur von kleinen Kommentarseiten und sind weggelassen. Die Erhöhungswahrscheinlichkeiten unterscheiden sich je nach Quelle und Uhrzeit. Die frühere BIP-Schätzung, die die 4,3 % revidieren, wurde nicht direkt beim BEA bestätigt."
+        },
+        {
+          "source_url": "https://ca.finance.yahoo.com/news/ecb-lagarde-says-inflation-stay-164342748.html",
+          "title": "Europäische Aktien erholen sich um etwa 2,5 %; der Euro bleibt flach, eine EZB-Erhöhung im Dezember bleibt offen",
+          "publication_date": "20.–27. November 2026",
+          "what_changed": "[Sicher] Der Euro Stoxx 50 stieg um 2,48 %, der DAX um 2,57 % und der IBEX um 2,72 % in der Woche (InvestorAce-Build), weniger als die Hälfte der US-Erholung. [Sicher] Yahoo-Schlusskurse: 1 EUR = 1,0972 USD am 27. November gegenüber 1,0970 am 20. November, ein unveränderter Euro. [Wahrscheinlich] EZB-Präsidentin Lagarde sagte, die Inflation bleibe in den kommenden Quartalen hoch, die Tendenz zeige weiter in Richtung strafferer Geldpolitik, und sie könne einen Schritt bei der Sitzung am 17. Dezember nicht versprechen. [Sicher] Vergleichswert: Destatis meldete für Oktober eine deutsche Inflationsrate von 2,8 %, Kernrate 2,1 %, gegenüber 4,0 % im Euroraum.",
+          "investorace_implication": "[Wahrscheinlich] Eine Euroraum-Inflation vom Doppelten der deutschen zeigt, dass Energie und die südlichen Länder sie treiben; eine EZB-Erhöhung im Dezember würde zinsempfindliche europäische Werte stärker belasten als Exporteure. Bei flachem Euro bewegten sich europäische Positionen für einen USD-Leser diese Woche wie ihre Heimatmärkte.",
+          "review_question": "Als Nächstes: die Schnellschätzung für November im Euroraum am 1. Dezember und die EZB-Entscheidung am 17. Dezember.",
+          "limitations": "Die vorläufige deutsche Inflationsrate für November wurde in den Quellen nicht gefunden und ist weggelassen. Lagardes Aussagen wurden über Investing.com gelesen, nicht auf der EZB-Seite."
+        },
+        {
+          "source_url": "https://www.portafolio.co/economia/finanzas/dolar-mantiene-su-trm-de-3-630-tras-operar-bajo-next-day-por-festivo-de-accion-de-gracias-en-ee-uu-el-jueves-507211",
+          "title": "Peso fällt auf schwächsten TRM seit Mai und erholt sich; Abstimmung über das Rettungsgesetz am 1.–2. Dezember",
+          "publication_date": "23.–30. November 2026",
+          "what_changed": "[Wahrscheinlich] Der offizielle TRM erreichte am 26. und 27. November 3630,89 COP je Dollar, laut Presse der schwächste Stand seit Mai, bevor der Dollar am 27. November um 132,56 Pesos auf durchschnittlich 3498,33 fiel (La República). Der TRM für den 28. bis 30. November beträgt 3498,46. [Sicher] Yahoo-Schlusskurse: 1 USD = 3473,49 COP gegenüber 3428,83 eine Woche zuvor, eine Peso-Abwertung von etwa 1,30 %. Abgeleitet aus Yahoo EUR/USD und USD/COP zu denselben Daten: 1 EUR = 3811,1 COP gegenüber 3761,4, ein um etwa 1,32 % schwächerer Peso. [Sicher] Der Vorstand des Banco de la República tagt am 30. November in ordentlicher Sitzung; sein Kalender nennt den Leitzins mit 12,25 % und die nächste Zinsentscheidung am 18. Dezember. [Wahrscheinlich] Die Ley de Rescate soll nach Verhandlungen mit den Abgeordneten am 1. oder 2. Dezember erstmals in den gemeinsamen Wirtschaftsausschüssen abgestimmt werden; die Regierung fügte einen Einkommensteuerzuschlag für Einkommen über 7 Millionen Pesos hinzu.",
+          "investorace_implication": "[Wahrscheinlich] Die Schwankung zeigt, wie empfindlich der Peso auf Haushaltsnachrichten und US-Zinsen reagiert; die Abstimmung über das Rettungsgesetz ist der nächste Test. Für einen Anleger in COP gewannen USD-Anlagen diese Woche zusätzlich zur US-Erholung etwa 1,3 % in Pesos.",
+          "review_question": "Als Nächstes: die Ausschussabstimmung über die Ley de Rescate am 1.–2. Dezember, die Arbeitslosenquote für Oktober vom DANE und die Zinsentscheidung des Banco de la República am 18. Dezember.",
+          "limitations": "Die Arbeitslosenquote des DANE für Oktober lag noch nicht vor; im September betrug sie 8,0 %. Eine Quelle nannte den TRM von 3630,89 als am 27. November noch gültig; die Reihe des Banco de la República zeigt 3498,46 ab dem 28. November. Die Wochenveränderung nutzt Yahoo-Schlusskurse."
+        }
+      ]
+    }
+  }
+}
