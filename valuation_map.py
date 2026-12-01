@@ -71,13 +71,28 @@ def collect(symbols, fetch=fetch_one, pause=0.4, sleep=time.sleep):
     return rows
 
 
-def model_band(row, price):
-    import engine
-    d = dict(row, price=price)
+def published_scores(root=ROOT):
+    """{ticker: score} from the newest daily snapshot (history/YYYY-MM-DD.json): the scores the scoreboard showed,
+    including rows whose score is only built during the daily run."""
+    files = sorted(Path(root).glob('history/20??-??-??.json'))
+    if not files:
+        return {}
     try:
-        s = engine.score(d)
-    except Exception:
-        return None, None
+        snap = json.loads(files[-1].read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return {k: v['score'] for k, v in snap.items() if isinstance(v, dict) and isinstance(v.get('score'), (int, float))}
+
+
+def model_band(row, price, published=None):
+    """(band, score): the published score when there is one, else the row's own arithmetic at today's price."""
+    import engine
+    s = published
+    if s is None:
+        try:
+            s = engine.score(dict(row, price=price))
+        except Exception:
+            return None, None
     return (engine.band(s)[0] if s is not None else None), s
 
 
@@ -229,11 +244,12 @@ def main():
     for key, d in engine.DATA.items():
         symbols[d.get('yf') or key] = key
     rows = collect(sorted(symbols))
+    scores = published_scores()
     for sym, r in rows.items():
         d = engine.DATA[symbols[sym]]
         r['key'] = symbols[sym]
         r['name'] = d.get('name') or r.get('name')
-        r['band'], r['score'] = model_band(d, r.get('price'))
+        r['band'], r['score'] = model_band(d, r.get('price'), scores.get(symbols[sym]))
     snap = build(rows)
     if snap['median_pe'] is None or len(placed(rows)) < 0.5 * len(rows):
         raise SystemExit(f"Only {len(placed(rows))} of {len(rows)} listings placed (rate limited?); keeping the previous map")

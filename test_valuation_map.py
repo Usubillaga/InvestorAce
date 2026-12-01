@@ -39,6 +39,17 @@ class Map(unittest.TestCase):
         self.assertEqual(out['X']['pe'], 12.)
         self.assertEqual(len(calls), 2)
 
+    def test_colour_uses_the_newest_published_score(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'history').mkdir()
+            (Path(tmp) / 'history' / '2026-11-27.json').write_text(json.dumps({'MU': {'score': 4.0}}))
+            (Path(tmp) / 'history' / '2026-11-30.json').write_text(json.dumps({'MU': {'score': 8.375}, 'note': 'x'}))
+            scores = vm.published_scores(tmp)
+        self.assertEqual(scores, {'MU': 8.375})
+        self.assertEqual(vm.model_band({}, None, scores['MU']), ('BUY', 8.375))
+
 
 if __name__ == '__main__':
     unittest.main()
