@@ -547,6 +547,18 @@ def render_page(issue, issues, config, archived=False, series='research', langua
             f'<p>{e(labels["policy"])}</p></aside></div><footer>{e(labels["footer"])}</footer></main></body></html>')
 
 
+def split_earnings_calendar(html):
+    """(main page without the calendar template, calendar page or None)."""
+    match = re.search(r'<template id="earnings-calendar-page">(.*?)</template>', html, re.DOTALL)
+    if not match:
+        return html, None
+    from earnings_view import CSS as EARNINGS_CSS
+    from war_scenario import shell
+    page = shell('Earnings calendar', '<style>' + EARNINGS_CSS + '</style>'
+                 + '<p><a href="index.html">← Scoreboard</a></p>' + match.group(1))
+    return html[:match.start()] + html[match.end():], page
+
+
 def add_research_link(html, include_daily=False, include_claude=False, include_scanner=False,
                       include_comparison=False, include_enagas=False, include_paper=False, include_war=False,
                       include_crash=False, include_market=True, include_research=True, include_trade=False,
@@ -760,6 +772,10 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                                    include_long_short=bool(long_short_pages), include_desk=bool(desk_pages), include_report=bool(report_pages), include_crash_study=bool(crash_pages_),
                                    include_index_leaders=bool(leaders_pages),
                                    include_valuation_map=bool(valuation_pages))
+    # The earnings calendar travels in the report as a <template> and is published as its own page (1 Dec 2026).
+    scoreboard, calendar = split_earnings_calendar(scoreboard)
+    if calendar:
+        report_pages.append((Path('earnings-calendar.html'), calendar))
     # Translate the verified canonical report; never re-fetch or recalculate it.
     # Prepare every variant before replacing any previously published page.
     round2_panels = {}
