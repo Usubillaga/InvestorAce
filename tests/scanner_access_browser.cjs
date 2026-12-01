@@ -4,9 +4,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const {pathToFileURL} = require('node:url');
+const http = require('node:http');
 const {chromium} = require('playwright');
 
+const after = [];
 (async () => {
   const browser = await chromium.launch({headless:true,
     ...(process.env.SCANNER_BROWSER_EXECUTABLE ? {executablePath:process.env.SCANNER_BROWSER_EXECUTABLE} : {}),
@@ -16,7 +17,18 @@ const {chromium} = require('playwright');
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const file = path.resolve(process.env.SCANNER_PAGE || 'research-output/scanner/scanner.html');
-    const base = pathToFileURL(file).href;
+    // Served over HTTP: review packets are separate files fetched on click (1 Dec 2026), which file:// blocks.
+    const root = path.dirname(file);
+    const server = http.createServer(async (req, res) => {
+      try {
+        const local = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+        if (!local.startsWith(root)) throw new Error('outside');
+        res.end(await fs.readFile(local));
+      } catch (_) { res.statusCode = 404; res.end(); }
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    after.push(() => server.close());
+    const base = `http://127.0.0.1:${server.address().port}/${path.basename(file)}`;
     await page.goto(base);
     const original = await page.locator('#scanner-data').textContent().then(JSON.parse);
     assert.ok(original.rows.some(r=>r.ticker==='ZTS'),'ZTS must be available for its public deep link');
@@ -37,7 +49,7 @@ const {chromium} = require('playwright');
       const raw = await fs.readFile(await download.path(),'utf8');
       // Compare bytes rather than reserialized JSON: Python floats and the hash
       // of the archived snapshot must survive each download without changes.
-      assert.equal(raw,original.review_packets[scope][ticker]);
+      assert.equal(raw,await fs.readFile(path.join(root, original.review_packets[scope][ticker]),'utf8'));
       const parsed = JSON.parse(raw);
       assert.equal(parsed.snapshot.scope,scope);
       assert.equal(parsed.snapshot.ticker,ticker);
@@ -166,5 +178,6 @@ const {chromium} = require('playwright');
     console.log('Scanner deep-link, packet identity, and optional dynamic-model checks passed.');
   } finally {
     await browser.close();
+    for (const done of after) done();
   }
 })().catch(error=>{console.error(error);process.exitCode=1;});

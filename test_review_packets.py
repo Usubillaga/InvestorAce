@@ -79,19 +79,23 @@ class ReviewPacketTests(unittest.TestCase):
     def test_download_transport_preserves_numeric_types_and_content_hash(self):
         record = observation()
         record['_evidence']['inputs']['EX'].update(fcf=80.0, tiny=1e-10)
-        html = scanner.render_scan(self.scan(record))
+        scan = self.scan(record)
+        html = scanner.render_scan(scan)
         embedded = re.search(r'id="scanner-data">(.*?)</script>', html, re.S).group(1)
-        # Exercise the actual browser JSON round trip, which would change 80.0
-        # to 80 if the packet itself were parsed and re-serialized there.
-        downloaded = subprocess.check_output(['node', '-e',
+        # The page lists the packet file; the browser fetches that file verbatim (1 Dec 2026: packets left the page,
+        # which had grown to 245 MB). The file must keep 80.0 a float and match its own hash.
+        path = subprocess.check_output(['node', '-e',
             'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>'
             'process.stdout.write(JSON.parse(s).review_packets.universe.EX));'],
             input=embedded, text=True)
-        packet = json.loads(downloaded)
+        self.assertEqual(path, 'review-packets/universe/EX.json')
+        files = dict((str(p), text) for p, text in scanner.packet_pages(scan))
+        packet = json.loads(files[path])
         expected = hashlib.sha256(json.dumps(packet['snapshot'], sort_keys=True,
             separators=(',', ':'), allow_nan=False).encode()).hexdigest()
         self.assertEqual(packet['snapshot_sha256'], expected)
         self.assertIsInstance(packet['snapshot']['inputs']['fcf'], float)
+        self.assertNotIn('"snapshot_sha256"', html)                       # packets are no longer in the page
 
     def test_invalid_market_candidates_do_not_break_universe_or_page(self):
         for candidates in [[{}], [None], None]:
@@ -117,13 +121,16 @@ class ReviewPacketTests(unittest.TestCase):
     def test_macro_history_is_bound_without_duplication_in_every_stock_file(self):
         record = observation()
         macro = dict(ok=True, regime='REFLATION', source_vintage='2026-10-17',
-                     input_series={'CPI': list(range(20000))}, path_points=list(range(20000)))
+                     input_series={'CPI': list(range(20000))}, path_points=list(range(20000)),
+                     pulse={'history': list(range(20000))}, crash_monitor={'rows': list(range(20000))},
+                     economic_series={'cpi': list(range(20000))})
         record['_evidence']['macro'] = macro
         packet = self.scan(record)['review_packets']['universe']['EX']
         self.assertLess(len(json.dumps(packet)), 20000)
         origin = packet['snapshot']['origin']
         self.assertEqual(origin['macro']['regime'], 'REFLATION')
-        self.assertNotIn('input_series', origin['macro'])
+        for bulky in ('input_series', 'pulse', 'crash_monitor', 'economic_series'):
+            self.assertNotIn(bulky, origin['macro'])
         expected = hashlib.sha256(json.dumps(macro, sort_keys=True,
             separators=(',', ':'), allow_nan=False).encode()).hexdigest()
         self.assertEqual(origin['macro_full_snapshot_sha256'], expected)

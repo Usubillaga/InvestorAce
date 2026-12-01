@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import assessment as ASSESSMENT
 import opportunity as OPPORTUNITY
 import opportunity_view as OPPORTUNITY_VIEW
@@ -375,8 +376,7 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
     origin = dict(as_of=as_of.isoformat(), captured_at=evidence.get('captured_at'),
                   run_id=run_id, model_source_sha256=evidence.get('model_source_sha256'),
                   models=record.get('_models', {}),
-                  macro={key: val for key, val in macro.items()
-                         if key not in ('input_series', 'path_points')},
+                  macro={key: val for key, val in macro.items() if key not in MACRO_BULK},
                   macro_full_snapshot_sha256=digest(macro),
                   score_weights=ASSESSMENT.WEIGHTS)
     origin['opportunity_model'] = dict(version=OPPORTUNITY.VERSION,weights=OPPORTUNITY.WEIGHTS)
@@ -412,12 +412,29 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
     return scan
 
 
+# Bulky macro parts stay out of every per-stock packet; macro_full_snapshot_sha256 still binds the whole snapshot.
+# 'pulse' (~425 kB) and 'crash_monitor' (~68 kB) were added to the macro snapshot later and were copied into all 157
+# packets, which made scanner.html about 245 MB and froze the page on phones (user report, 1 Dec 2026).
+MACRO_BULK = ('input_series', 'path_points', 'pulse', 'crash_monitor', 'economic_series')
+
+
+def packet_path(scope, ticker):
+    return f"review-packets/{scope}/{re.sub(r'[^A-Za-z0-9._-]', '_', ticker)}.json"
+
+
+def packet_pages(scan):
+    """One JSON file per review packet, serialized exactly as the download used to be."""
+    return [(Path(packet_path(scope, ticker)), json.dumps(packet, ensure_ascii=False, allow_nan=False, indent=2))
+            for scope, packets in scan.get('review_packets', {}).items() for ticker, packet in packets.items()]
+
+
 def render_scan(scan):
     template = (ASSETS / 'scanner_template.html').read_text(encoding='utf-8')
     # Download the Python-produced JSON verbatim. Re-serializing numeric inputs
     # in JavaScript changes e.g. 50.0 to 50 and invalidates the snapshot hash.
-    page_data = dict(scan, review_packets={scope: {ticker: json.dumps(packet,
-        ensure_ascii=False, allow_nan=False, indent=2) for ticker, packet in packets.items()}
+    # Packets are published as their own files (packet_pages) and fetched on click; the page only lists their paths.
+    # Embedding all of them made the page tens of megabytes (user report, 1 Dec 2026).
+    page_data = dict(scan, review_packets={scope: {ticker: packet_path(scope, ticker) for ticker in packets}
         for scope, packets in scan.get('review_packets', {}).items()})
     payload = json.dumps(page_data, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c').replace('&', '\\u0026')
     market = scan.get('market') or {}
@@ -452,7 +469,8 @@ def site_pages(root, build, as_of=None):
     scan = build_scan(build['record'], as_of=as_of, notes=notes,
                       run_id=build['manifest']['run_id'], market=load_market(root))
     return [(Path('scanner.html'), render_scan(scan)),
-            (Path('scanner.json'), json.dumps(scan, ensure_ascii=False, indent=2, allow_nan=False) + '\n')] + pdf_pages(scan)
+            (Path('scanner.json'), json.dumps(scan, ensure_ascii=False, indent=2, allow_nan=False) + '\n')] + pdf_pages(scan) \
+        + packet_pages(scan)
 
 
 def main():
