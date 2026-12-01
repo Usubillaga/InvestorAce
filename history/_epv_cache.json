@@ -7109,5 +7109,54 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "CBRS": {
+  "asof": "2026-12-01",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    509991000.0,
+    290252000.0,
+    78744000.0,
+    24619000.0
+   ],
+   "gross_profit": [
+    199071000.0,
+    122738000.0,
+    26358000.0,
+    2890000.0
+   ],
+   "rd": [
+    243319000.0,
+    158234000.0,
+    140057000.0,
+    155408000.0
+   ],
+   "rd_source": "reported",
+   "sga": [
+    101614000.0,
+    65942000.0,
+    20235000.0,
+    26303000.0
+   ],
+   "capex": [
+    382739000.0,
+    23435000.0,
+    6593000.0,
+    10463000.0
+   ],
+   "dep_amort": [
+    34454000.0,
+    11537000.0,
+    10583000.0,
+    11941000.0
+   ],
+   "tax_rate": 0.028817725943712125,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -439884000.0,
+   "shares": 215110345.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }

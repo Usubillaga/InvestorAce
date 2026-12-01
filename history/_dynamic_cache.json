@@ -3,7 +3,7 @@
  "entries": {
   "ADBE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ADBE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -281,7 +281,7 @@
   },
   "ASML.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ASML.AS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -437,8 +437,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 1.333,
-   "quote_price": 1220.4,
-   "quote_observed_at": "2026-12-01T08:03:52+00:00",
+   "quote_price": 1210.6,
+   "quote_observed_at": "2026-12-01T09:04:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -567,7 +567,7 @@
   },
   "RIVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "RIVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -1151,7 +1151,7 @@
   },
   "CRM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CRM",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -1165,7 +1165,7 @@
     "revenue": 43938000000.0,
     "operating_income": 9455000000.0,
     "net_income": 9662000000.0,
-    "ebitda": 16588000000.0,
+    "ebitda": null,
     "operating_cash_flow": 15750000000.0,
     "capex": 596000000.0,
     "fcf": 15154000000.0,
@@ -1445,7 +1445,7 @@
   },
   "NVDA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NVDA",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -1739,7 +1739,7 @@
   },
   "SPGI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SPGI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2033,7 +2033,7 @@
   },
   "SAN.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SAN.PA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2189,8 +2189,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.256,
-   "quote_price": 98.7,
-   "quote_observed_at": "2026-12-01T08:03:53+00:00",
+   "quote_price": 99.01,
+   "quote_observed_at": "2026-12-01T09:04:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -2319,7 +2319,7 @@
   },
   "APP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "APP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2735,7 +2735,7 @@
   },
   "WKL.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "WKL.AS",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -2863,8 +2863,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.2,
-   "quote_price": 87.84,
-   "quote_observed_at": "2026-12-01T08:03:42+00:00",
+   "quote_price": 87.32,
+   "quote_observed_at": "2026-12-01T09:04:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -2993,7 +2993,7 @@
   },
   "MC.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MC.PA",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3121,8 +3121,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.896,
-   "quote_price": 392.75,
-   "quote_observed_at": "2026-12-01T08:03:59+00:00",
+   "quote_price": 391.2,
+   "quote_observed_at": "2026-12-01T09:04:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -3251,7 +3251,7 @@
   },
   "UBER": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "UBER",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3545,7 +3545,7 @@
   },
   "AVGO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AVGO",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -3823,7 +3823,7 @@
   },
   "ONON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ONON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4109,7 +4109,7 @@
   },
   "PFE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PFE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4428,7 +4428,7 @@
   },
   "ROL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ROL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4722,7 +4722,7 @@
   },
   "LULU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "LULU",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -5016,7 +5016,7 @@
   },
   "PL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PL",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -5335,7 +5335,7 @@
   },
   "MSFT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MSFT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5513,7 +5513,7 @@
    "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
    "shares_asof": null,
    "revenue_growth_pct": 17.788686799846666,
-   "share_change_pct": -0.07699527634038583,
+   "share_change_pct": -0.09629408426985453,
    "annual_fcf_growth_pct": -6.457108544776635,
    "revenue_growth_periods": [
     "2026-06-30",
@@ -5621,7 +5621,7 @@
   },
   "AAPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AAPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6032,7 +6032,7 @@
   },
   "CVX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CVX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6318,7 +6318,7 @@
   },
   "AMAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AMAT",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -6604,7 +6604,7 @@
   },
   "PHR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PHR",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -6923,7 +6923,7 @@
   },
   "RCAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "RCAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7596,7 +7596,7 @@
   },
   "GILD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GILD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7882,7 +7882,7 @@
   },
   "AG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8176,7 +8176,7 @@
   },
   "BABA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BABA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8462,7 +8462,7 @@
   },
   "BYRN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BYRN",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -8740,7 +8740,7 @@
   },
   "FSLR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "FSLR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9034,7 +9034,7 @@
   },
   "SITE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SITE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9320,7 +9320,7 @@
   },
   "TSLA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "TSLA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9614,7 +9614,7 @@
   },
   "PG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9900,7 +9900,7 @@
   },
   "CSGP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CSGP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10194,7 +10194,7 @@
   },
   "OXY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "OXY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10488,7 +10488,7 @@
   },
   "SPCX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SPCX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10725,7 +10725,7 @@
   },
   "REP.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "REP.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10881,8 +10881,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": -0.181,
-   "quote_price": 28.57,
-   "quote_observed_at": "2026-12-01T08:04:26+00:00",
+   "quote_price": 28.76,
+   "quote_observed_at": "2026-12-01T09:04:53+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -11003,7 +11003,7 @@
   },
   "AWK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AWK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11595,7 +11595,7 @@
   },
   "AR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11889,7 +11889,7 @@
   },
   "DVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "DVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12183,7 +12183,7 @@
   },
   "CNX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CNX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12477,7 +12477,7 @@
   },
   "MRNA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MRNA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12763,7 +12763,7 @@
   },
   "BNTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BNTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13057,7 +13057,7 @@
   },
   "INTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "INTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13343,7 +13343,7 @@
   },
   "CRWV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CRWV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13621,7 +13621,7 @@
   },
   "NBIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NBIS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13940,7 +13940,7 @@
   },
   "OPEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "OPEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14349,7 +14349,7 @@
   },
   "TEM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "TEM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14668,7 +14668,7 @@
   },
   "ISRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ISRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14954,7 +14954,7 @@
   },
   "VST": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "VST",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15248,7 +15248,7 @@
   },
   "SE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15534,7 +15534,7 @@
   },
   "UNH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "UNH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15828,7 +15828,7 @@
   },
   "CMCSA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CMCSA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16122,7 +16122,7 @@
   },
   "NVO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NVO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16408,7 +16408,7 @@
   },
   "META": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "META",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16981,7 +16981,7 @@
   },
   "PEP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PEP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17275,7 +17275,7 @@
   },
   "BSX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-11-30T23:39:44.047111+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BSX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17594,7 +17594,7 @@
   },
   "WIX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "WIX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17880,7 +17880,7 @@
   },
   "GRAB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GRAB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18174,7 +18174,7 @@
   },
   "NOW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NOW",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18468,7 +18468,7 @@
   },
   "MCD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MCD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18640,7 +18640,7 @@
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
-    "estimated": false,
+    "estimated": true,
     "source": "YAHOO"
    },
    "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
@@ -18754,7 +18754,7 @@
   },
   "TTD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "TTD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19048,7 +19048,7 @@
   },
   "NKE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NKE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -19342,7 +19342,7 @@
   },
   "ZTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ZTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19628,7 +19628,7 @@
   },
   "IBST.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "IBST.L",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -19756,8 +19756,8 @@
    "financial_currency": "GBP",
    "currency": "GBp",
    "beta": 0.832,
-   "quote_price": 73.0,
-   "quote_observed_at": "2026-12-01T08:04:23+00:00",
+   "quote_price": 73.15,
+   "quote_observed_at": "2026-12-01T08:44:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -19886,7 +19886,7 @@
   },
   "NFLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NFLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20180,7 +20180,7 @@
   },
   "AMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20474,7 +20474,7 @@
   },
   "GOOGL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GOOGL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20760,7 +20760,7 @@
   },
   "INTU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "INTU",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -21054,7 +21054,7 @@
   },
   "CLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21348,7 +21348,7 @@
   },
   "GIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GIS",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -21634,7 +21634,7 @@
   },
   "O": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "O",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21928,7 +21928,7 @@
   },
   "BBW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BBW",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -22222,7 +22222,7 @@
   },
   "BKNG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BKNG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22516,7 +22516,7 @@
   },
   "MO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22810,7 +22810,7 @@
   },
   "SMCI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SMCI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23096,7 +23096,7 @@
   },
   "CEG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CEG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23390,7 +23390,7 @@
   },
   "CSCO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CSCO",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -23676,7 +23676,7 @@
   },
   "HIMS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "HIMS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23970,7 +23970,7 @@
   },
   "MNDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MNDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24264,7 +24264,7 @@
   },
   "NRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24558,7 +24558,7 @@
   },
   "TTWO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "TTWO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24852,7 +24852,7 @@
   },
   "B": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "B",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25414,7 +25414,7 @@
   },
   "FNV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "FNV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25708,7 +25708,7 @@
   },
   "FICO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "FICO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26002,7 +26002,7 @@
   },
   "GDDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GDDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26296,7 +26296,7 @@
   },
   "GEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26590,7 +26590,7 @@
   },
   "MU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MU",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -26884,7 +26884,7 @@
   },
   "TPR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "TPR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27178,7 +27178,7 @@
   },
   "ALM.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ALM.MC",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -27334,8 +27334,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.081,
-   "quote_price": 10.78,
-   "quote_observed_at": "2026-12-01T08:03:54+00:00",
+   "quote_price": 10.68,
+   "quote_observed_at": "2026-12-01T09:00:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -27456,7 +27456,7 @@
   },
   "ELE.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ELE.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27612,8 +27612,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.499,
-   "quote_price": 44.0,
-   "quote_observed_at": "2026-12-01T08:05:24+00:00",
+   "quote_price": 43.99,
+   "quote_observed_at": "2026-12-01T09:04:01+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -27742,7 +27742,7 @@
   },
   "LMT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "LMT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28036,7 +28036,7 @@
   },
   "OKLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "OKLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28330,7 +28330,7 @@
   },
   "TEAM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "TEAM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28624,7 +28624,7 @@
   },
   "ALC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ALC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28910,7 +28910,7 @@
   },
   "CAE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CAE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29204,7 +29204,7 @@
   },
   "DLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "DLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29767,7 +29767,7 @@
   },
   "GIB-A.TO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GIB-A.TO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30053,7 +30053,7 @@
   },
   "INMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "INMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30625,7 +30625,7 @@
   },
   "CAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30919,7 +30919,7 @@
   },
   "PAYX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PAYX",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -31205,7 +31205,7 @@
   },
   "SSD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SSD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31499,7 +31499,7 @@
   },
   "PTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31793,7 +31793,7 @@
   },
   "CPAY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CPAY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32112,7 +32112,7 @@
   },
   "SSNC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SSNC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32398,7 +32398,7 @@
   },
   "RMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "RMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32692,7 +32692,7 @@
   },
   "NTAP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "NTAP",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -32986,7 +32986,7 @@
   },
   "ROK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ROK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33272,7 +33272,7 @@
   },
   "VOW3.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "VOW3.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33453,8 +33453,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.963,
-   "quote_price": 69.56,
-   "quote_observed_at": "2026-12-01T08:06:07+00:00",
+   "quote_price": 68.72,
+   "quote_observed_at": "2026-12-01T09:06:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -33583,7 +33583,7 @@
   },
   "MKC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MKC",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -33861,7 +33861,7 @@
   },
   "ANT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ANT",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -34057,7 +34057,7 @@
   },
   "MELI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MELI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34376,7 +34376,7 @@
   },
   "ADT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ADT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34670,7 +34670,7 @@
   },
   "ALLE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ALLE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34964,7 +34964,7 @@
   },
   "VNT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "VNT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35258,7 +35258,7 @@
   },
   "VIS.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "VIS.MC",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -35386,8 +35386,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.116,
-   "quote_price": 53.5,
-   "quote_observed_at": "2026-12-01T08:02:56+00:00",
+   "quote_price": 53.4,
+   "quote_observed_at": "2026-12-01T09:05:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -35508,7 +35508,7 @@
   },
   "JD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "JD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35802,7 +35802,7 @@
   },
   "BIDU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "BIDU",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36088,7 +36088,7 @@
   },
   "FPS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "FPS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36325,7 +36325,7 @@
   },
   "ORCL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ORCL",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -36619,7 +36619,7 @@
   },
   "SNDK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SNDK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36897,7 +36897,7 @@
   },
   "APLD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "APLD",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -37216,7 +37216,7 @@
   },
   "COHR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "COHR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37502,7 +37502,7 @@
   },
   "AMGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AMGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37796,7 +37796,7 @@
   },
   "ASTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "ASTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38090,7 +38090,7 @@
   },
   "AWR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "AWR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38376,7 +38376,7 @@
   },
   "CDE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "CDE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38670,7 +38670,7 @@
   },
   "DT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "DT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38964,7 +38964,7 @@
   },
   "GEHC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "GEHC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39258,7 +39258,7 @@
   },
   "INGR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "INGR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39544,7 +39544,7 @@
   },
   "LUNR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "LUNR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39838,7 +39838,7 @@
   },
   "MP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "MP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40132,7 +40132,7 @@
   },
   "PTON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PTON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40426,7 +40426,7 @@
   },
   "REGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "REGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40720,7 +40720,7 @@
   },
   "RHM.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "RHM.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40876,8 +40876,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.449,
-   "quote_price": 776.4,
-   "quote_observed_at": "2026-12-01T08:05:38+00:00",
+   "quote_price": 767.6,
+   "quote_observed_at": "2026-12-01T09:06:05+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -40998,7 +40998,7 @@
   },
   "RKLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "RKLB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41292,7 +41292,7 @@
   },
   "SNAP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SNAP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41578,7 +41578,7 @@
   },
   "SZU.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "SZU.DE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -41889,7 +41889,7 @@
   },
   "VG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "VG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42183,7 +42183,7 @@
   },
   "VRTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "VRTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42477,7 +42477,7 @@
   },
   "IREN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "IREN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42649,7 +42649,7 @@
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
-    "estimated": false,
+    "estimated": true,
     "source": "YAHOO"
    },
    "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
@@ -42771,7 +42771,7 @@
   },
   "PYPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-01T08:21:19.017837+00:00",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
    "symbol": "PYPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43052,6 +43052,284 @@
     "https://finance.yahoo.com/quote/PYPL/financials/",
     "https://finance.yahoo.com/quote/PYPL/balance-sheet/",
     "https://finance.yahoo.com/quote/PYPL/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "CBRS": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-01T09:21:33.081685+00:00",
+   "symbol": "CBRS",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 755768000.0,
+    "operating_income": -750160000.0,
+    "net_income": -651369000.0,
+    "ebitda": -891159000.0,
+    "operating_cash_flow": -264728000.0,
+    "capex": 1127659000.0,
+    "fcf": -1392387000.0,
+    "stock_based_compensation": 557692000.0,
+    "dividends": 0.0,
+    "depreciation": 88855000.0,
+    "debt": 1450221000.0,
+    "cash": 3074752000.0,
+    "liabilities": 2779499000.0,
+    "shares": 238885000.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": -264728000.0,
+     "capex": 1127659000.0,
+     "net_income": -651369000.0,
+     "reported_fcf": -1392387000.0,
+     "net_income_common": -1251849000.0,
+     "revenue": 755768000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": -10050000.0,
+     "capex": 382739000.0,
+     "net_income": 237827000.0,
+     "reported_fcf": -392789000.0,
+     "net_income_common": 87875000.0,
+     "revenue": 509991000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 451978000.0,
+     "capex": 23435000.0,
+     "net_income": -481602000.0,
+     "reported_fcf": 428543000.0,
+     "net_income_common": -484784000.0,
+     "revenue": 290252000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": 3182000.0,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": -78977000.0,
+     "capex": 6593000.0,
+     "net_income": -127155000.0,
+     "reported_fcf": -85570000.0,
+     "net_income_common": -127155000.0,
+     "revenue": 78744000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": -164402000.0,
+     "capex": 10463000.0,
+     "net_income": -177719000.0,
+     "reported_fcf": -174865000.0,
+     "net_income_common": -177719000.0,
+     "revenue": 24619000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": null,
+   "quote_price": 99.56,
+   "quote_observed_at": "2026-11-30T21:00:01+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 15.359998999999998,
+    "days_to_cover": 2.03,
+    "shares": 24584168.0,
+    "prior_month_shares": 19862654.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": 23.770811292388228,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "earnings": {
+    "date": "2027-03-18",
+    "date_end": null,
+    "estimated": false,
+    "source": "YAHOO"
+   },
+   "shares_basis": "ALL_CLASSES_MIN_IMPLIED_DILUTED",
+   "shares_asof": null,
+   "revenue_growth_pct": 75.70628281631133,
+   "share_change_pct": 0.0,
+   "annual_fcf_growth_pct": -191.65684657082252,
+   "revenue_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "share_change_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2025-12-31",
+     "value": -392789000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 428543000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": -85570000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": -174865000.0
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-12-31",
+     "value": 49767000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 58564000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 26631000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 16876000.0
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-12-31",
+     "value": 237827000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": -481602000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": -127155000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": -177719000.0
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-12-31",
+     "value": 509991000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 290252000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 78744000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 24619000.0
+    }
+   ],
+   "listed_class_shares": 160084168.0,
+   "implied_shares": 243003364.0,
+   "diluted_average_shares": 238885000.0,
+   "cash_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/CBRS/cash-flow/",
+    "https://finance.yahoo.com/quote/CBRS/financials/",
+    "https://finance.yahoo.com/quote/CBRS/balance-sheet/",
+    "https://finance.yahoo.com/quote/CBRS/key-statistics/"
    ],
    "last_earnings": null
   }
