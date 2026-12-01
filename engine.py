@@ -700,6 +700,20 @@ DATA = {
         'title':'PDD Holdings FY2025 Form 20-F', 'period':'FY2025'
     }],
     boot_note='Nasdaq PDD is the holding company of Pinduoduo and Temu. Each ADS represents four Class A ordinary shares.'),
+'UPST': dict(name='Upstart Holdings', yf='UPST', cur='USD',
+    fcf=None, shares=None, deliver=None, deliver_basis='UNSPECIFIED', dl='',
+    sub=None, pr=None, dil=None, clock=None, ins='NOT CHECKED', held=False,
+    sector='Platform', built='watch', normalization_status='REVIEW_REQUIRED',
+    fundamentals_refresh='QUOTE_ONLY', cash_flow_basis='LENDER_CASH_FLOW_NOT_FCF',
+    na='Watch only (user request, 1 Dec 2026). A lending platform: operating cash flow is driven by loan purchases '
+       'and sales (9M 2026: -$290m), so the FCF model does not apply; with the bank charter (OCC conditional approval, '
+       'FDIC and Fed pending) it becomes a bank, which the model leaves out. Needs a lender method before any score.',
+    financial_sources=[{
+        'url': 'https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm',
+        'title': 'Upstart Holdings Form 10-Q, quarter ended 30 Sep 2026', 'period': '2026-09-30'}],
+    deep_dive='earnings/upst-deep-dive-2026-12-01.html',
+    boot_note='AI lending marketplace. Q3 2026 revenue $370.5m (+34%), net income $36.6m; FY2026 guidance cut to '
+              '$1.35bn revenue and $260m adjusted EBITDA. Convertible notes $1.62bn; equity $887m.'),
 'PTON': dict(yf='PTON', fcf=453.7, shares=445.85, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 6.0, 'c': 7.5, 'b': 7.0, 'v': None, 'r': 1.0}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=2.0, clock='CONC', ins='NOT CHECKED', held=False, sector='Consumer Cyclical', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(1.83, 14.04), name='Peloton Interactive, Inc.'),
 'PYPL': dict(yf='PYPL', fcf=6299.0, shares=830.66, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 6.0, 'c': 7.5, 'b': 8.0, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=9.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(19.23, 127.86), name='PayPal Holdings, Inc.'),
 'REGN': dict(yf='REGN', fcf=3628.1, shares=103.45, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 9.0, 'c': 9.0, 'b': 9.5, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=8.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Healthcare', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(295.76, 1985.14), name='Regeneron Pharmaceuticals, Inc.'),
