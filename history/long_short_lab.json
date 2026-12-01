@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261130T234438275208-a756e50f82124f2faeaebc54e63d5ba2",
- "as_of": "2026-11-30T18:44:38.275208-05:00",
+ "archive_build": "20261201T082604636427-0fc230b94fdd4a4da5ba3e6d327bea02",
+ "as_of": "2026-12-01T03:26:04.636427-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 184,
+ "verified_builds": 185,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1097,7 +1097,56 @@
     "net_return_pct": -0.6982560600000056
    }
   },
-  "pending": [],
+  "pending": [
+   {
+    "ticker": "NRG",
+    "symbol": "NRG",
+    "signal_session": "2026-11-30",
+    "submitted_at": "2026-12-01T03:26:04.636427-05:00",
+    "signal_build": "20261201T082604636427-0fc230b94fdd4a4da5ba3e6d327bea02",
+    "signal_close": 96.0999984741211,
+    "sma36": 95.7207554711236,
+    "sma50": 96.82586410522461,
+    "sma200": 128.32275302886964,
+    "side": "SHORT",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "status": "PENDING"
+   },
+   {
+    "ticker": "RMD",
+    "symbol": "RMD",
+    "signal_session": "2026-11-30",
+    "submitted_at": "2026-12-01T03:26:04.636427-05:00",
+    "signal_build": "20261201T082604636427-0fc230b94fdd4a4da5ba3e6d327bea02",
+    "signal_close": 239.1999969482422,
+    "sma36": 239.95204077826605,
+    "sma50": 234.8751370239258,
+    "sma200": 221.63722785949707,
+    "side": "LONG",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "status": "PENDING"
+   },
+   {
+    "ticker": "LULU",
+    "symbol": "LULU",
+    "signal_session": "2026-11-30",
+    "submitted_at": "2026-12-01T03:26:04.636427-05:00",
+    "signal_build": "20261201T082604636427-0fc230b94fdd4a4da5ba3e6d327bea02",
+    "signal_close": 101.05999755859375,
+    "sma36": 104.06777742173936,
+    "sma50": 102.23919998168945,
+    "sma200": 126.26045013427735,
+    "side": "SHORT",
+    "action": "OPEN",
+    "entry_basis": "TECHNICAL_ONLY",
+    "fundamental_score": null,
+    "quality_score": null,
+    "reason": "Trend and SMA36 crossing",
+    "status": "PENDING"
+   }
+  ],
   "orders": [
    {
     "ticker": "AVGO",
