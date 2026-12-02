@@ -386,17 +386,19 @@ def main():
     import os
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--as-of',type=date.fromisoformat,default=datetime.now(timezone.utc).date()-timedelta(days=1))
-    parser.add_argument('--days',type=int,default=3)
+    parser.add_argument('--days',type=int,default=3,help='inclusive calendar days for non-SEC sources')
+    parser.add_argument('--sec-days',type=int,help='completed EDGAR filing days (default: --days)')
     parser.add_argument('--sec-limit',type=int,default=100)
     parser.add_argument('--cn-pages',type=int,default=10)
     parser.add_argument('--manual-csv',type=Path)
     parser.add_argument('--out',type=Path,default=Path('reports/global-insider'))
     args=parser.parse_args()
-    if not (1<=args.days<=30 and 1<=args.sec_limit<=2000 and 1<=args.cn_pages<=40):
-        parser.error('days 1–30; sec-limit 1–2000; cn-pages 1–40')
+    sec_days=args.days if args.sec_days is None else args.sec_days
+    if not (1<=args.days<=30 and 1<=sec_days<=30 and 1<=args.sec_limit<=2000 and 1<=args.cn_pages<=40):
+        parser.error('days and sec-days 1–30; sec-limit 1–2000; cn-pages 1–40')
     if args.as_of>datetime.now(timezone.utc).date():
         parser.error('as-of cannot be in the future')
-    rows, sec=sec_scan(args.as_of,args.days,args.sec_limit,os.environ.get('SEC_USER_AGENT'))
+    rows, sec=sec_scan(args.as_of,sec_days,args.sec_limit,os.environ.get('SEC_USER_AGENT'))
     statuses=[sec,dict(market='JP-ISSUER',source='SEC Form 4',
                        status='not_connected' if sec['status']=='not_configured' else 'unavailable' if sec['status']=='unavailable' else 'partial',
                        accepted=sum(r.market=='JP-ISSUER' and r.kind=='purchase_venue_unknown' for r in rows))]

@@ -18,7 +18,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
         run: |
-          python3 global_insider_scan.py --as-of "$(date -u +%F)" --days 3 --sec-limit 800 --cn-pages 20
+          python3 global_insider_scan.py --as-of "$(date -u +%F)" --days 4 --sec-days 3 --sec-limit 800 --cn-pages 20
       - uses: actions/upload-artifact@v4
         with:
           name: global-insider-report

@@ -1,6 +1,10 @@
 import json
+from pathlib import Path
+import re
+import shlex
 import unittest
 from datetime import date, datetime, timezone
+from unittest.mock import patch
 import global_insider_scan as g
 
 class GlobalInsiderTests(unittest.TestCase):
@@ -83,6 +87,41 @@ REPORTING-OWNER:
         self.assertEqual(g.sec_filing_days(monday.date(),3,monday),[date(2026,11,27),date(2026,11,25),date(2026,11,24)])
         utc_tuesday=datetime(2026,12,1,1,0,tzinfo=timezone.utc)
         self.assertEqual(g.sec_filing_days(utc_tuesday.date(),1,utc_tuesday),[date(2026,11,27)])
+
+    def test_scheduled_monday_recovers_friday_without_expanding_sec_window(self):
+        monday = date(2026, 12, 7)
+        friday = date(2026, 12, 4)
+        after_friday_scan = dict(COMPANY_CODE='688772', COMPANY_ABBR='Issuer', NAME='Insider',
+                                 DUTY='Executive', STOCK_TYPE='A股', CURRENCY_TYPE='人民币',
+                                 CHANGE_NUM='12', CURRENT_AVG_PRICE='14', CHANGE_REASON='二级市场买卖',
+                                 CHANGE_DATE=friday.isoformat(), FORM_DATE=friday.isoformat())
+        workflow = Path(__file__).with_name('.github') / 'workflows/global-insider-scan.yml'
+        command = re.search(r'^ *python3 (global_insider_scan[.]py .*)$', workflow.read_text(), re.M)[1]
+        argv = shlex.split(command.replace('$(date -u +%F)', monday.isoformat()))
+
+        def scan_china(market, cutoff, days, cap):
+            if market == 'CN-SZ':
+                return [], dict(market=market)
+            return real_china(market, cutoff, days, cap, fetch=lambda *a: json.dumps(
+                dict(result=[after_friday_scan], pageHelp=dict(pageCount=1, pageNo=1))))
+
+        real_china = g.china_scan
+        with (patch('sys.argv', argv),
+              patch.object(g, 'datetime', wraps=datetime) as clock,
+              patch.object(g, 'sec_scan', return_value=([], {'status':'not_configured'})) as sec,
+              patch.object(g, 'china_scan', side_effect=scan_china) as china,
+              patch.object(g.bafin_insider, 'scan', return_value=([], {})) as bafin,
+              patch.object(g.sweden_insider, 'scan', return_value=([], {})) as sweden,
+              patch.object(g, 'write_output') as output, patch('builtins.print')):
+            clock.now.return_value = datetime(2026, 12, 7, 13, 35, tzinfo=timezone.utc)
+            g.main()
+        data = output.call_args.args[0]
+        self.assertEqual([(e['market'], e['transaction_date']) for e in data['events']],
+                         [('CN-SH', friday.isoformat())])
+        self.assertEqual(sec.call_args.args[:3], (monday, 3, 800))
+        self.assertEqual(china.call_args.args, ('CN-SZ', monday, 4, 20))
+        self.assertEqual(bafin.call_args.args[:2], (friday, monday))
+        self.assertEqual(sweden.call_args.args, (friday, monday))
 
     def test_bad_source_is_not_reported_as_empty_complete(self):
         def down(*args):
