@@ -12,10 +12,16 @@ import time
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 from insider import _strip_namespaces, _text
+import bafin_insider
 
 SEC = 'https://www.sec.gov/Archives/'
+# Verified against https://www.sec.gov/submit-filings/filer-support-resources/edgar-calendar .
+SEC_HOLIDAYS = {date.fromisoformat('2026-'+d) for d in (
+    '01-01','01-19','02-16','05-25','06-19','07-03','09-07','10-12','11-11','11-26','12-25')}
+
 SSE = 'https://www.sse.com.cn/regulation/supervision/change/'
 SZSE = 'https://www.szse.cn/disclosure/'
 SSE_API = 'https://query.sse.com.cn/commonQuery.do'
@@ -42,7 +48,7 @@ class Event:
     transaction_date: str
     publication_date: str | None
     kind: str
-    shares: str
+    shares: str | None
     price: str
     currency: str | None
     amount: str | None
@@ -50,6 +56,8 @@ class Event:
     source_url: str
     reference: str
     owner_key: str = ''
+    instrument_id: str | None = None
+    venue_mic: str | None = None
 
 
 def day(raw):
@@ -187,15 +195,27 @@ def get(url, agent, referer=None):
     return raw.decode('utf-8-sig',errors='replace')
 
 
-def sec_scan(cutoff, days, limit, agent, fetch=get):
+def sec_filing_days(cutoff, days, now):
+    """Use completed New York dates; never request weekend indexes as expected filings."""
+    ny_yesterday = now.astimezone(ZoneInfo('America/New_York')).date() - timedelta(days=1)
+    d, out = min(cutoff, ny_yesterday), []
+    while len(out) < days:
+        if d.weekday() < 5 and d not in SEC_HOLIDAYS:
+            out.append(d)
+        d -= timedelta(days=1)
+    return out
+
+
+def sec_scan(cutoff, days, limit, agent, fetch=get, *, now=None):
     stat = dict(market='US', source='SEC EDGAR daily Form 4 indexes', status='not_configured', checked=0,
                 files_indexed=0, failed=0, missing_dates=[], capped=False, timed_out=False)
+    selected = sec_filing_days(cutoff, days, now or datetime.now(timezone.utc))
+    stat.update(filing_dates=[d.isoformat() for d in selected], calendar='New York completed weekdays; official 2026 EDGAR holidays excluded; other years weekends only')
     if not agent:
         return [],stat
     rows, seen = [], set()
     deadline = time.monotonic() + 360
-    for delta in range(days):
-        d = cutoff - timedelta(days=delta)
+    for d in selected:
         url = f'{SEC}edgar/daily-index/{d.year}/QTR{(d.month-1)//3+1}/master.{d:%Y%m%d}.idx'
         try:
             entries = parse_index(fetch(url,agent),d)
@@ -293,8 +313,8 @@ def write_output(data, output):
                              for k,v in row.items()})
     labels = {'market_purchase':'Börsenkauf gemeldet','purchase_venue_unknown':'Kauf gemeldet · Handelsplatz unklar',
               'amendment_review':'Korrekturmeldung · prüfen','manual_market_purchase':'Manuell belegter Börsenkauf'}
-    keys=['market','ticker','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision']
-    names=['Markt','Ticker','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision']
+    keys=['market','ticker','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision','venue_mic']
+    names=['Markt','Ticker','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision','MIC']
     esc=lambda v:escape(str(v if v is not None else '—'),quote=True)
     lines=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>InvestorAce: Insiderkäufe</title><style>body{font:16px system-ui;margin:2rem;color:#132734}table{border-collapse:collapse;min-width:100%}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}section{overflow:auto}select{font:inherit}</style>',
@@ -348,6 +368,9 @@ def main():
         rows.extend(added)
         statuses.append(stat)
     start=args.as_of-timedelta(days=args.days-1)
+    german,stat=bafin_insider.scan(start,args.as_of,get)
+    rows.extend(Event(**e) for e in german)
+    statuses.append(stat)
     manual=[]
     if args.manual_csv:
         with args.manual_csv.open(encoding='utf-8-sig',newline='') as f:
