@@ -1,40 +1,40 @@
 {
   "schema": 1,
-  "status": "awaiting",
+  "status": "unavailable",
   "weights": {
     "SPX": {
-      "as_of": "2026-11-24",
+      "as_of": "2026-12-01",
       "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
       "rows": [
         {
           "name": "Apple Inc.",
           "ticker": "AAPL",
-          "pct": 8.33
+          "pct": 8.03
         },
         {
           "name": "NVIDIA Corporation",
           "ticker": "NVDA",
-          "pct": 6.06
+          "pct": 5.94
         },
         {
           "name": "Microsoft Corporation",
           "ticker": "MSFT",
-          "pct": 5.94
+          "pct": 5.53
         },
         {
           "name": "Amazon.com Inc.",
           "ticker": "AMZN",
-          "pct": 3.99
+          "pct": 4.04
         },
         {
           "name": "Alphabet Inc. Class A",
           "ticker": "GOOGL",
-          "pct": 2.64
+          "pct": 2.76
         },
         {
           "name": "Broadcom Inc.",
           "ticker": "AVGO",
-          "pct": 2.31
+          "pct": 2.55
         }
       ]
     },
@@ -75,6 +75,13 @@
       ]
     }
   },
-  "weights_checked": "2026-11-25",
-  "weights_previous_session": "2026-11-24"
+  "weights_checked": "2026-12-02",
+  "weights_previous_session": "2026-12-01",
+  "dashboard": {
+    "status": "unavailable",
+    "reason": "Current S&P 500 or VIX quote unavailable",
+    "checked_at": "2026-12-02T14:42:28.235631+00:00"
+  },
+  "reason": "Current S&P 500 or VIX quote unavailable",
+  "checked_at": "2026-12-02T14:42:28.235577+00:00"
 }
