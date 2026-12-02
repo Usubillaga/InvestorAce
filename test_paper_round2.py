@@ -133,6 +133,53 @@ class Round2Tests(unittest.TestCase):
         self.assertAlmostEqual(pooled['capital'], 28000)
         self.assertEqual(pp.combine(historical, old), pooled)
 
+    def test_incomplete_latest_session_keeps_one_reconciled_mark(self):
+        day = '2026-12-01'
+        with TemporaryDirectory() as tmp:
+            for missing in ({'OXY'}, set(self.series), set()):
+                with self.subTest(missing=missing):
+                    series = {s: [rows[0], ('2026-11-30', rows[0][1]),
+                                  *([] if s in missing else [(day, rows[-1][1])])]
+                              for s, rows in self.series.items()}
+                    data = snapshot([self.rules, self.pure], series,
+                                    datetime(2026, 12, 2, 8, tzinfo=timezone.utc), Path(tmp))
+                    self.assertEqual(data['expected_mark'], day)
+                    self.assertEqual(data['mark'], '2026-11-30' if missing else day)
+                    for book in data['accounts'].values():
+                        self.assertEqual(book['days'][-1]['day'], data['mark'])
+                        nav = book['cash'] + sum(p['shares'] * p['close'] *
+                            (1 if p['currency'] == 'EUR' else data['fx']) for p in book['positions'])
+                        self.assertAlmostEqual(nav, book['days'][-1]['nav'])
+                        if missing:
+                            pending, = book['pending_days']
+                            self.assertEqual(pending['day'], day)
+                            self.assertEqual(set(pending['missing']), missing & {p['symbol'] for p in book['positions']})
+                            self.assertEqual(pending['nav'] is None, bool(pending['missing']))
+                        else:
+                            self.assertEqual(book['pending_days'], [])
+
+    def test_first_session_needs_both_accounts(self):
+        data = snapshot([self.rules, self.pure], dict(self.series, OXY=[]),
+                        datetime(2026, 11, 24, 23, tzinfo=timezone.utc), Path('paper_trades'))
+        self.assertIsNone(data['mark'])
+        self.assertEqual(data['accounts']['score']['days'], [])
+        self.assertEqual(data['accounts']['rules']['pending_days'][0]['missing'], ['OXY'])
+        self.assertTrue(all(p['close'] is None for p in data['accounts']['score']['positions']))
+
+    def test_dated_bars_fill_gaps_and_preserve_archived_closes(self):
+        folder = Path(__file__).parent / 'paper_trades' / 'closing-evidence'
+        day = '2026-12-01'
+        quotes = pp.closing_evidence({'BKNG': [(day, 1.0)]}, folder)
+        self.assertEqual(dict(quotes['BKNG'])[day], 1.0)
+        expected = set(self.series)
+        self.assertTrue(all(dict(quotes[s])[day] > 0 for s in expected))
+        with TemporaryDirectory() as tmp:
+            record = json.loads((folder / f'{day}.json').read_text())
+            record['bars']['BKNG']['timestamp'] -= 86400
+            (Path(tmp) / f'{day}.json').write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, 'BKNG'):
+                pp.closing_evidence({}, Path(tmp))
+
     def test_settlement_and_drawdown_have_independent_evidence_gates(self):
         docs = [self.rules, self.pure]
         dates = ['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30',

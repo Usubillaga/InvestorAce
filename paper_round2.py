@@ -76,15 +76,13 @@ def snapshot(docs, series, now, folder):
         trail = []
         peak, high_day, trough, drawdown = capital, entry, entry, 0.
         worst_high = entry
+        expected = [h['yahoo'] for h in doc['holdings'] + doc.get('discretionary', {}).get('holdings', [])]
         for session in sessions:
-            missing = []
-            stock_value = 0.
-            for p in positions:
-                close = price(quotes, p['symbol'], session)
-                if close is None:
-                    missing.append(p['symbol'])
-                else:
-                    stock_value += p['shares'] * close * (1 if p['currency'] == 'EUR' else doc['fx']['USD'])
+            closes = {symbol: price(quotes, symbol, session) for symbol in expected}
+            missing = [symbol for symbol, close in closes.items() if close is None]
+            stock_value = sum(p['shares'] * closes[p['symbol']] *
+                              (1 if p['currency'] == 'EUR' else doc['fx']['USD'])
+                              for p in positions if closes[p['symbol']] is not None)
             nav = None if missing or cash is None else stock_value + cash
             if session == entry and nav is not None:
                 nav = capital
@@ -104,14 +102,21 @@ def snapshot(docs, series, now, folder):
         close_nav = trail[-1]['nav'] if sessions and sessions[-1] == exit_ else None
         net = (close_nav + fees['dividends_eur'] + fees['interest_eur'] - fees['costs_eur']
                if confirmed and close_nav is not None else None)
-        mark = sessions[-1] if sessions else None
-        for p in positions:
-            p['close'] = price(quotes, p['symbol'], mark) if mark else None
         accounts[key] = dict(capital=capital, budget=doc['capital'], invested=opening.get('invested'),
                              cash=cash, positions=positions, days=trail, volume=volume, orders=orders,
                              drawdown=drawdown if complete_path else None,
                              peak_day=worst_high if complete_path else None, trough_day=trough if complete_path else None,
                              final_nav=close_nav, net_nav=net, settlement=fees if confirmed else None)
+    # Existing consumers reconcile the last row in days against the position closes.
+    # Publish both accounts at one common mark and keep subsequent observations explicit.
+    last = next((i for i in reversed(range(len(sessions)))
+                 if all(book['days'][i]['nav'] is not None for book in accounts.values())), -1)
+    mark = sessions[last] if last >= 0 else None
+    for book in accounts.values():
+        book['pending_days'] = book['days'][last + 1:]
+        book['days'] = book['days'][:last + 1]
+        for position in book['positions']:
+            position['close'] = price(quotes, position['symbol'], mark) if mark else None
     benchmark = {d: price(quotes, '^GSPC', d) for d in sessions}
-    return dict(schema=1, round=ROUND2, entry=entry, end=exit_, mark=sessions[-1] if sessions else None,
+    return dict(schema=1, round=ROUND2, entry=entry, end=exit_, mark=mark, expected_mark=sessions[-1] if sessions else None,
                 built=now.isoformat(), fx=rules['fx']['USD'], accounts=accounts, benchmark=benchmark)
