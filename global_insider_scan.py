@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 from insider import _strip_namespaces, _text
 import bafin_insider
+import sweden_insider
 
 SEC = 'https://www.sec.gov/Archives/'
 # Verified against https://www.sec.gov/submit-filings/filer-support-resources/edgar-calendar .
@@ -58,6 +59,9 @@ class Event:
     owner_key: str = ''
     instrument_id: str | None = None
     venue_mic: str | None = None
+    execution_venue: str | None = None
+    related_party: bool | None = None
+    revision_state: str | None = None
 
 
 def day(raw):
@@ -313,8 +317,8 @@ def write_output(data, output):
                              for k,v in row.items()})
     labels = {'market_purchase':'Börsenkauf gemeldet','purchase_venue_unknown':'Kauf gemeldet · Handelsplatz unklar',
               'amendment_review':'Korrekturmeldung · prüfen','manual_market_purchase':'Manuell belegter Börsenkauf'}
-    keys=['market','ticker','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision','venue_mic']
-    names=['Markt','Ticker','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision','MIC']
+    keys=['market','ticker','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision','venue_mic','execution_venue','related_party','revision_state']
+    names=['Markt','Ticker','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision','MIC','Handelsplatz','Nahestehend','Meldestatus']
     esc=lambda v:escape(str(v if v is not None else '—'),quote=True)
     lines=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>InvestorAce: Insiderkäufe</title><style>body{font:16px system-ui;margin:2rem;color:#132734}table{border-collapse:collapse;min-width:100%}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}section{overflow:auto}select{font:inherit}</style>',
@@ -370,6 +374,9 @@ def main():
     start=args.as_of-timedelta(days=args.days-1)
     german,stat=bafin_insider.scan(start,args.as_of,get)
     rows.extend(Event(**e) for e in german)
+    statuses.append(stat)
+    swedish,stat=sweden_insider.scan(start,args.as_of)
+    rows.extend(Event(**e) for e in swedish)
     statuses.append(stat)
     manual=[]
     if args.manual_csv:
