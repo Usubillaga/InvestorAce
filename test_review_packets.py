@@ -84,16 +84,19 @@ class ReviewPacketTests(unittest.TestCase):
         embedded = re.search(r'id="scanner-data">(.*?)</script>', html, re.S).group(1)
         # The page lists the packet file; the browser fetches that file verbatim (1 Dec 2026: packets left the page,
         # which had grown to 245 MB). The file must keep 80.0 a float and match its own hash.
-        path = subprocess.check_output(['node', '-e',
+        entry = json.loads(subprocess.check_output(['node', '-e',
             'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>'
-            'process.stdout.write(JSON.parse(s).review_packets.universe.EX));'],
-            input=embedded, text=True)
-        self.assertEqual(path, 'review-packets/universe/EX.json')
+            'process.stdout.write(JSON.stringify(JSON.parse(s).review_packets.universe.EX)));'],
+            input=embedded, text=True))
+        path, digest = entry['path'], entry['sha256']
+        # Content-addressed: the file name carries the first 16 hex digits of the snapshot hash (2 Dec 2026).
+        self.assertEqual(path, f'review-packets/universe/EX.{digest[:16]}.json')
         files = dict((str(p), text) for p, text in scanner.packet_pages(scan))
         packet = json.loads(files[path])
         expected = hashlib.sha256(json.dumps(packet['snapshot'], sort_keys=True,
             separators=(',', ':'), allow_nan=False).encode()).hexdigest()
         self.assertEqual(packet['snapshot_sha256'], expected)
+        self.assertEqual(packet['snapshot_sha256'], digest)
         self.assertIsInstance(packet['snapshot']['inputs']['fcf'], float)
         self.assertNotIn('"snapshot_sha256"', html)                       # packets are no longer in the page
 
