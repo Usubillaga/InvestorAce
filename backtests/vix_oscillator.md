@@ -43,6 +43,6 @@ Latest signal days: 2025-05-02, 2025-10-24, 2025-11-25, 2026-04-08, 2026-11-11, 
 | relief@4 | 66 | +1.05% | 1.42 | no |
 | relief_after_spike@4 | 50 | +0.98% | 1.08 | no |
 
-Now (2026-12-02): VIX 18.90, oscillator -6.51, S&P 500 7407.64; signal today: none; last spike 2026-11-19.
+Now (2026-12-02): VIX 18.82, oscillator -6.58, S&P 500 7400.53; signal today: none; last spike 2026-11-19.
 
 **Verdict:** no signal passes the rule fixed before the run; research only.
