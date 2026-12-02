@@ -1,0 +1,364 @@
+"""Read-only global insider disclosure scanner. No InvestorAce score or order changes."""
+import argparse
+import csv
+from dataclasses import asdict, dataclass
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from html import escape
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+from insider import _strip_namespaces, _text
+
+SEC = 'https://www.sec.gov/Archives/'
+SSE = 'https://www.sse.com.cn/regulation/supervision/change/'
+SZSE = 'https://www.szse.cn/disclosure/'
+SSE_API = 'https://query.sse.com.cn/commonQuery.do'
+SZSE_API = 'https://www.szse.cn/api/report/ShowReport/data'
+MANUAL_HOSTS = {
+    'EU': {'bafin.de', 'www.bafin.de', 'portal.mvp.bafin.de', 'amf-france.org', 'bdif.amf-france.org',
+           'www.amf-france.org', 'fca.org.uk', 'www.fca.org.uk', 'data.fca.org.uk', 'www.six-group.com'},
+    'JP': {'www.jpx.co.jp', 'jpx.co.jp', 'www.release.tdnet.info', 'www.fsa.go.jp', 'fsa.go.jp',
+           'disclosure2.edinet-fsa.go.jp', 'disclosure.edinet-fsa.go.jp'},
+}
+_PATH = re.compile(r'^edgar/data/(\d{1,10})/(\d{10}-\d{2}-\d{6})\.txt$')
+_XML = re.compile(r'<(?:\w+:)?ownershipDocument\b.*?</(?:\w+:)?ownershipDocument\s*>', re.S)
+_CODE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9.\-]{0,15}$')
+
+
+@dataclass(frozen=True)
+class Event:
+    source: str
+    market: str
+    ticker: str
+    issuer: str
+    owner: str
+    role: str
+    transaction_date: str
+    publication_date: str | None
+    kind: str
+    shares: str
+    price: str
+    currency: str | None
+    amount: str | None
+    quantity_precision: str
+    source_url: str
+    reference: str
+    owner_key: str = ''
+
+
+def day(raw):
+    s = str(raw or '')
+    try:
+        if not re.fullmatch(r'\d{4}-?\d{2}-?\d{2}', s):
+            return None
+        return date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def number(raw):
+    try:
+        value = str(raw).strip()
+        if not re.fullmatch(r'(?:\d{1,15}|\d{1,3}(?:,\d{3}){1,4})(?:\.\d{1,12})?', value):
+            return None
+        n = Decimal(value.replace(',', ''))
+        return n if n.is_finite() and 0 < n <= Decimal('1e15') else None
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def fmt(n):
+    value = format(n, 'f')
+    return value.rstrip('0').rstrip('.') if '.' in value else value
+
+
+def make(source, market, symbol, issuer, owner, role, when, published, kind, shares, price,
+         currency, precision, url, ref, owner_key=''):
+    if not (_CODE.fullmatch(str(symbol or '')) and owner and day(when) and shares and price):
+        return None
+    if published is not None and (not day(published) or day(published) < day(when)):
+        return None
+    return Event(source, market, str(symbol), str(issuer), str(owner), str(role or ''),
+                 day(when).isoformat(), day(published).isoformat() if published else None, kind,
+                 fmt(shares), fmt(price), currency, fmt(shares * price) if currency else None,
+                 precision, url, ref, owner_key)
+
+
+def parse_index(text, expected_day):
+    if not re.search(r'^CIK\|Company Name\|Form Type\|Date Filed\|File ?Name\s*$', text, re.M | re.I):
+        raise ValueError('unrecognized EDGAR master index')
+    entries = {}
+    for line in text.splitlines():
+        p = line.split('|')
+        if len(p) != 5 or p[2] not in {'4', '4/A'}:
+            continue
+        path = _PATH.fullmatch(p[4])
+        if not path or day(p[3]) != expected_day:
+            raise ValueError('malformed or unexpected form index row')
+        previous = entries.get(path[2])
+        if previous is None or p[2] == '4/A':
+            entries[path[2]] = (p[4], p[2])
+    return list(entries.values())
+
+
+def sec_rows(text, path, form, filed):
+    matched = _XML.search(text)
+    if matched is None:
+        raise ValueError('no ownership XML in Form 4')
+    root = _strip_namespaces(ET.fromstring(matched[0]))
+    ticker = root.findtext('issuer/issuerTradingSymbol')
+    issuer = root.findtext('issuer/issuerName') or ''
+    cik = (root.findtext('issuer/issuerCik') or '').lstrip('0')
+    ids, names, roles = [], [], set()
+    for owner in root.findall('reportingOwner'):
+        names.append(owner.findtext('reportingOwnerId/rptOwnerName') or '')
+        ids.append((owner.findtext('reportingOwnerId/rptOwnerCik') or '').lstrip('0'))
+        rel = owner.find('reportingOwnerRelationship')
+        if rel is not None:
+            for field, role in [('isDirector','director'),('isOfficer','officer'),('isTenPercentOwner','10% owner')]:
+                if (rel.findtext(field) or '').lower() in {'1','true'}:
+                    roles.add(role)
+    key = f'{cik}:'+','.join(sorted(ids)) if cik and ids and all(ids) else ''
+    result = []
+    for line, tx in enumerate(root.findall('nonDerivativeTable/nonDerivativeTransaction'), 1):
+        if tx.findtext('transactionCoding/transactionCode') != 'P' or _text(tx,'transactionAmounts/transactionAcquiredDisposedCode') != 'A':
+            continue
+        event = make('SEC Form 4','US',ticker,issuer,' / '.join(filter(None,names)),', '.join(sorted(roles)),
+                     _text(tx,'transactionDate'),filed,'amendment_review' if form=='4/A' else 'purchase_venue_unknown',
+                     number(_text(tx,'transactionAmounts/transactionShares')),
+                     number(_text(tx,'transactionAmounts/transactionPricePerShare')),
+                     None,'reported',SEC+path,f'{_PATH.fullmatch(path)[2]}:{line}',key)
+        if event:
+            result.append(event)
+    return result
+
+
+def sse_row(row):
+    if (row.get('STOCK_TYPE') != 'A股' or row.get('CURRENCY_TYPE') != '人民币' or
+        row.get('CHANGE_REASON') not in {'二级市场买卖', '集中竞价交易', '竞价交易'}):
+        return None
+    return make('Shanghai Stock Exchange','CN-SH',row.get('COMPANY_CODE'),row.get('COMPANY_ABBR',''),
+                row.get('NAME'),row.get('DUTY'),row.get('CHANGE_DATE'),row.get('FORM_DATE'),'market_purchase',
+                number(row.get('CHANGE_NUM')),number(row.get('CURRENT_AVG_PRICE')),'CNY','reported',SSE,
+                row['CHANGE_REASON'])
+
+
+def szse_row(row):
+    code = str(row.get('zqdm') or '')
+    if (not re.fullmatch(r'(?:00[0-3]|30[01])\d{3}', code) or row.get('gxlb') != '本人' or
+        row.get('bdyy') not in {'竞价交易','集中竞价','集中竞价交易'}):
+        return None
+    shares = number(row.get('bdgs'))
+    return make('Shenzhen Stock Exchange','CN-SZ',code,row.get('zqjc',''),row.get('gdxm'),row.get('zw'),
+                row.get('jyrq'),None,'market_purchase',shares * 10000 if shares else None,
+                number(row.get('bdjj')),'CNY','rounded_source',SZSE,row['bdyy'])
+
+
+def manual_row(row):
+    url = str(row.get('source_url') or '')
+    try:
+        p = urlsplit(url)
+    except ValueError:
+        return None
+    market = row.get('market')
+    if (p.scheme != 'https' or p.hostname not in MANUAL_HOSTS.get(market, ()) or p.username or p.password or
+        row.get('classification') != 'market_purchase' or not str(row.get('reference') or '').strip() or
+        not re.fullmatch('[A-Z]{3}', str(row.get('currency') or ''))):
+        return None
+    return make('Manual primary-source review',market,row.get('ticker'),row.get('issuer',''),row.get('owner'),row.get('role'),
+                row.get('transaction_date'),row.get('publication_date') or None,'manual_market_purchase',
+                number(row.get('shares')),number(row.get('price')),row['currency'],'reported',url,row['reference'])
+
+
+def get(url, agent, referer=None):
+    headers = {'User-Agent': agent, 'Accept-Encoding': 'identity'}
+    if referer:
+        headers['Referer'] = referer
+    with urlopen(Request(url, headers=headers), timeout=12) as res:
+        raw = res.read(12_000_001)
+    if len(raw) > 12_000_000:
+        raise ValueError('source response exceeded bound')
+    return raw.decode('utf-8-sig',errors='replace')
+
+
+def sec_scan(cutoff, days, limit, agent, fetch=get):
+    stat = dict(market='US', source='SEC EDGAR daily Form 4 indexes', status='not_configured', checked=0,
+                files_indexed=0, failed=0, missing_dates=[], capped=False, timed_out=False)
+    if not agent:
+        return [],stat
+    rows, seen = [], set()
+    deadline = time.monotonic() + 360
+    for delta in range(days):
+        d = cutoff - timedelta(days=delta)
+        url = f'{SEC}edgar/daily-index/{d.year}/QTR{(d.month-1)//3+1}/master.{d:%Y%m%d}.idx'
+        try:
+            entries = parse_index(fetch(url,agent),d)
+        except (OSError,ValueError):
+            stat['missing_dates'].append(d.isoformat())
+            continue
+        for path,form in entries:
+            accession = _PATH.fullmatch(path)[2]
+            if accession in seen:
+                continue
+            seen.add(accession)
+            if stat['checked'] >= limit:
+                stat['capped'] = True
+                continue
+            if time.monotonic() >= deadline:
+                stat['timed_out'] = True
+                continue
+            stat['checked'] += 1
+            try:
+                rows.extend(sec_rows(fetch(SEC+path,agent),path,form,d))
+            except (OSError,ValueError,ET.ParseError):
+                stat['failed'] += 1
+            if fetch is get:
+                time.sleep(.21)
+    stat['files_indexed'] = len(seen)
+    stat['status'] = ('unavailable' if len(stat['missing_dates'])==days or (stat['checked'] and stat['checked']==stat['failed'])
+                      else 'partial' if stat['missing_dates'] or stat['failed'] or stat['capped'] or stat['timed_out'] else 'indexed_dates_checked')
+    review = {(r.owner_key,r.transaction_date) for r in rows if r.kind=='amendment_review' and r.owner_key}
+    # Avoid surfacing potentially replaced purchases alongside an amendment. This is not a full amendment resolver.
+    return [r for r in rows if r.kind=='amendment_review' or (r.owner_key,r.transaction_date) not in review],stat
+
+
+def china_scan(market, cutoff, days, cap, fetch=get):
+    stat = dict(market=market,source='Shanghai Stock Exchange' if market=='CN-SH' else 'Shenzhen Stock Exchange',
+                status='unavailable',pages=0,pages_reported=None)
+    rows=[]
+    start=cutoff-timedelta(days=days-1)
+    for page in range(1,cap+1):
+        try:
+            if market=='CN-SH':
+                query = dict(sqlId='COMMON_SSE_XXPL_CXJL_SSGSGFBDQK_S',isPagination='true',
+                             BEGIN_DATE=start.isoformat(),END_DATE=cutoff.isoformat())
+                query.update({'pageHelp.pageSize':25,'pageHelp.pageNo':page,'pageHelp.beginPage':page,
+                              'pageHelp.endPage':page,'pageHelp.cacheSize':1})
+                data=json.loads(fetch(SSE_API+'?'+urlencode(query), 'Mozilla/5.0 (compatible; InvestorAce/1.0)', SSE))
+                values,paging=data['result'],data['pageHelp']
+                total, actual=int(paging['pageCount']),int(paging['pageNo'])
+                convert,key=sse_row,'CHANGE_DATE'
+            else:
+                query=dict(SHOWTYPE='JSON',CATALOGID='1801_cxda',TABKEY='tab1',PAGENO=page,
+                           txtStart=start.isoformat(),txtEnd=cutoff.isoformat())
+                data=json.loads(fetch(SZSE_API+'?'+urlencode(query), 'Mozilla/5.0 (compatible; InvestorAce/1.0)', SZSE))[0]
+                values,paging=data['data'],data['metadata']
+                if '(万股)' not in paging['cols']['bdgs'] or data.get('error'):
+                    raise ValueError('unexpected Shenzhen units or error')
+                total,actual=int(paging['pagecount']),int(paging['pageno'])
+                convert,key=szse_row,'jyrq'
+            if actual!=page or not isinstance(values,list) or any(
+                not day(v.get(key)) or not start<=day(v[key])<=cutoff for v in values
+            ):
+                raise ValueError('date/page filters not honored')
+            stat['pages']+=1
+            stat['pages_reported']=total
+            for line in values:
+                event=convert(line)
+                if event and (not event.publication_date or day(event.publication_date) <= cutoff):
+                    rows.append(event)
+            if page>=total:
+                stat['status']='requested_pages_checked'
+                return rows,stat
+        except (OSError,ValueError,KeyError,IndexError,TypeError):
+            stat['status']='partial' if stat['pages'] else 'unavailable'
+            return rows,stat
+    stat['status']='partial'
+    return rows,stat
+
+
+def report(rows, statuses, first, last):
+    rows = sorted(set(rows),key=lambda r:(r.publication_date or r.transaction_date,r.market,r.ticker,r.reference),reverse=True)
+    return dict(schema='investorace-global-insider-v1',window_start=first.isoformat(),window_end=last.isoformat(),
+                observed_at=datetime.now(timezone.utc).isoformat(),coverage=statuses,
+                events=[asdict(r) for r in rows])
+
+
+def write_output(data, output):
+    output.mkdir(parents=True,exist_ok=True)
+    rows=data['events']
+    (output/'global-insider.json').write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+    with (output/'global-insider.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=Event.__dataclass_fields__)
+        writer.writeheader()
+        for row in rows:
+            # Protect spreadsheet users without altering JSON and HTML.
+            writer.writerow({k: "'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v
+                             for k,v in row.items()})
+    labels = {'market_purchase':'Börsenkauf gemeldet','purchase_venue_unknown':'Kauf gemeldet · Handelsplatz unklar',
+              'amendment_review':'Korrekturmeldung · prüfen','manual_market_purchase':'Manuell belegter Börsenkauf'}
+    keys=['market','ticker','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision']
+    names=['Markt','Ticker','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision']
+    esc=lambda v:escape(str(v if v is not None else '—'),quote=True)
+    lines=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+           '<title>InvestorAce: Insiderkäufe</title><style>body{font:16px system-ui;margin:2rem;color:#132734}table{border-collapse:collapse;min-width:100%}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}section{overflow:auto}select{font:inherit}</style>',
+           '<h1>InvestorAce: Insiderkäufe</h1>',
+           f"<p>{esc(data['window_start'])} bis {esc(data['window_end'])}. Keine Kaufempfehlung oder Order. Kein Vollmarktversprechen.</p>",
+           '<h2>Quellenabdeckung</h2><ul>']
+    status_labels = {'not_configured':'SEC-Kontakt nicht konfiguriert','not_connected':'kein automatischer Datenfeed',
+                     'manual_only':'nur belegte manuelle Eingaben','unavailable':'Quelle oder Zeitraum nicht verfügbar',
+                     'partial':'Teildaten','indexed_dates_checked':'abgerufene EDGAR-Tagesindizes geprüft',
+                     'requested_pages_checked':'gemeldete Seiten im Zeitraum geprüft'}
+    lines.extend(f"<li>{esc(s['market'])}: {esc(status_labels.get(s['status'], s['status']))} "
+                 f"<small>{esc(' · '.join(f'{k}: {v}' for k,v in s.items() if k not in ('market','source','status')))}</small></li>"
+                 for s in data['coverage'])
+    lines.extend(['</ul>','<label>Markt <select id="market"><option value="">Alle Meldungen</option>'+
+                  ''.join(f'<option>{esc(m)}</option>' for m in sorted({r["market"] for r in rows}))+'</select></label> ',
+                  '<label>Typ <select id="kind"><option value="">Alle Typen</option>'+
+                  ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k,v in labels.items())+'</select></label>',
+                  '<section><table><thead><tr>'+''.join(f'<th>{x}</th>' for x in names+['Quelle'])+'</tr></thead><tbody>'])
+    for row in rows:
+        metadata=f"data-market=\"{esc(row['market'])}\" data-kind=\"{esc(row['kind'])}\""
+        cols=''.join(f'<td>{esc(labels.get(row[k],row[k]) if k=="kind" else row[k])}</td>' for k in keys)
+        lines.append(f"<tr {metadata}>{cols}<td><a href=\"{esc(row['source_url'])}\">Original</a></td></tr>")
+    lines.append("""</tbody></table></section>
+<script>
+for(const f of document.querySelectorAll('select')) f.addEventListener('change',()=>{
+ const m=document.getElementById('market').value,k=document.getElementById('kind').value;
+ for(const r of document.querySelectorAll('tbody tr')) r.hidden=Boolean((m&&r.dataset.market!==m)||(k&&r.dataset.kind!==k));
+});
+</script>""")
+    (output/'global-insider.html').write_text('\n'.join(lines),encoding='utf-8')
+
+
+def main():
+    import os
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of',type=date.fromisoformat,default=datetime.now(timezone.utc).date()-timedelta(days=1))
+    parser.add_argument('--days',type=int,default=3)
+    parser.add_argument('--sec-limit',type=int,default=100)
+    parser.add_argument('--cn-pages',type=int,default=10)
+    parser.add_argument('--manual-csv',type=Path)
+    parser.add_argument('--out',type=Path,default=Path('reports/global-insider'))
+    args=parser.parse_args()
+    if not (1<=args.days<=30 and 1<=args.sec_limit<=2000 and 1<=args.cn_pages<=40):
+        parser.error('days 1–30; sec-limit 1–2000; cn-pages 1–40')
+    if args.as_of>datetime.now(timezone.utc).date():
+        parser.error('as-of cannot be in the future')
+    rows, usa=sec_scan(args.as_of,args.days,args.sec_limit,os.environ.get('SEC_USER_AGENT'))
+    statuses=[usa]
+    for market in ('CN-SH','CN-SZ'):
+        added,stat=china_scan(market,args.as_of,args.days,args.cn_pages)
+        rows.extend(added)
+        statuses.append(stat)
+    start=args.as_of-timedelta(days=args.days-1)
+    manual=[]
+    if args.manual_csv:
+        with args.manual_csv.open(encoding='utf-8-sig',newline='') as f:
+            manual=[e for r in csv.DictReader(f) if (e:=manual_row(r)) and start<=day(e.publication_date or e.transaction_date)<=args.as_of]
+    rows.extend(manual)
+    for market in ('EU','JP'):
+        statuses.append(dict(market=market,source='manual',status='manual_only' if args.manual_csv else 'not_connected',
+                             accepted=sum(r.market==market for r in manual)))
+    data=report(rows,statuses,start,args.as_of)
+    write_output(data,args.out)
+    print(json.dumps({'events':len(data['events']),'coverage':statuses},ensure_ascii=False))
+
+if __name__=='__main__':
+    main()
