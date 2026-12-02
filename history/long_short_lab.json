@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261202T195939184141-d2ef5f5164954ed1b89343952f0199ba",
- "as_of": "2026-12-02T14:59:39.184141-05:00",
+ "archive_build": "20261202T214355697292-24a73a4514824cdaabf728818e14f5d9",
+ "as_of": "2026-12-02T16:43:55.697292-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 192,
+ "verified_builds": 193,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,66 +1017,66 @@
   }
  },
  "paper": {
-  "sessions": 6,
-  "decision_sessions": 6,
+  "sessions": 7,
+  "decision_sessions": 7,
   "first": "2026-11-23",
-  "last": "2026-12-01",
-  "final_equity": 9873.801988008481,
-  "return_pct": -1.2619801199151848,
+  "last": "2026-12-02",
+  "final_equity": 9886.052388208267,
+  "return_pct": -1.1394761179173263,
   "drawdown_pct": -1.4941641369892844,
   "gap_sessions": 0,
-  "execution_fees": 3.535301017254633,
-  "borrow_cost": 0.38380577670300775,
-  "borrow_stress_cost": 0.9595144417575194,
+  "execution_fees": 4.578053367080111,
+  "borrow_cost": 0.44107395823422596,
+  "borrow_stress_cost": 1.1026848955855648,
   "by_side": {
    "LONG": {
     "entries": 2,
     "exits": 1,
-    "net_pnl": -26.464182597862283
+    "net_pnl": -15.409448785974895
    },
    "SHORT": {
-    "entries": 3,
-    "exits": 1,
-    "net_pnl": -99.73382939365581
+    "entries": 4,
+    "exits": 2,
+    "net_pnl": -98.53816300575848
    }
   },
   "fundamental_sides": [
    "LONG"
   ],
   "positions": {
-   "AVGO": {
-    "symbol": "AVGO",
-    "side": "SHORT",
-    "opened_on": "2026-11-23",
-    "entry_close": 313.54998779296875,
-    "mark_close": 341.8599853515625,
-    "marked_on": "2026-12-01",
-    "marked_notional": 545.1443129447321,
-    "entry_fee": 0.5,
-    "borrow_cost": 0.21649296878786273,
-    "gross_return_pct": -9.028862588946414,
-    "net_return_pct": -9.172161182703984
-   },
    "MO": {
     "symbol": "MO",
     "side": "LONG",
     "opened_on": "2026-11-27",
     "entry_close": 76.88999938964844,
-    "mark_close": 75.63999938964844,
-    "marked_on": "2026-12-01",
-    "marked_notional": 491.87150472275,
+    "mark_close": 77.33999633789062,
+    "marked_on": "2026-12-02",
+    "marked_notional": 502.9262385346374,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": -1.6256990554500022,
-    "net_return_pct": -1.725699055450002
+    "gross_return_pct": 0.5852477069274755,
+    "net_return_pct": 0.48524770692747554
    },
    "LULU": {
     "symbol": "LULU",
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 103.88999938964844,
-    "marked_on": "2026-12-01",
+    "mark_close": 103.91000366210938,
+    "marked_on": "2026-12-02",
+    "marked_notional": 500.0962762,
+    "entry_fee": 0.5,
+    "borrow_cost": 0.0273972602739726,
+    "gross_return_pct": -0.01925523999999541,
+    "net_return_pct": -0.12473469205478993
+   },
+   "GIS": {
+    "symbol": "GIS",
+    "side": "SHORT",
+    "opened_on": "2026-12-02",
+    "entry_close": 33.72999954223633,
+    "mark_close": 33.72999954223633,
+    "marked_on": "2026-12-02",
     "marked_notional": 500.0,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
@@ -1084,41 +1084,7 @@
     "net_return_pct": -0.1
    }
   },
-  "pending": [
-   {
-    "ticker": "AVGO",
-    "symbol": "AVGO",
-    "signal_session": "2026-12-01",
-    "submitted_at": "2026-12-02T05:59:00.577213-05:00",
-    "signal_build": "20261202T105900577213-bb24454c78844e44b6abed06178226cc",
-    "signal_close": 341.8599853515625,
-    "sma36": 331.2402750651042,
-    "sma50": 338.76999938964843,
-    "sma200": 366.35923431396486,
-    "side": "SHORT",
-    "action": "CLOSE",
-    "reason": "Close reversed through SMA36",
-    "status": "PENDING"
-   },
-   {
-    "ticker": "GIS",
-    "symbol": "GIS",
-    "signal_session": "2026-12-01",
-    "submitted_at": "2026-12-02T05:59:00.577213-05:00",
-    "signal_build": "20261202T105900577213-bb24454c78844e44b6abed06178226cc",
-    "signal_close": 33.599998474121094,
-    "sma36": 34.21138885286119,
-    "sma50": 33.729469871521,
-    "sma200": 35.32444630622864,
-    "side": "SHORT",
-    "action": "OPEN",
-    "entry_basis": "TECHNICAL_ONLY",
-    "fundamental_score": null,
-    "quality_score": null,
-    "reason": "Trend and SMA36 crossing",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1274,6 +1240,49 @@
     "execution_close": 103.88999938964844,
     "turnover": 500.0,
     "fee": 0.5
+   },
+   {
+    "ticker": "AVGO",
+    "symbol": "AVGO",
+    "signal_session": "2026-12-01",
+    "submitted_at": "2026-12-02T05:59:00.577213-05:00",
+    "signal_build": "20261202T105900577213-bb24454c78844e44b6abed06178226cc",
+    "signal_close": 341.8599853515625,
+    "sma36": 331.2402750651042,
+    "sma50": 338.76999938964843,
+    "sma200": 366.35923431396486,
+    "side": "SHORT",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "execution_session": "2026-12-02",
+    "status": "FILLED",
+    "price_build": "20261202T214355697292-24a73a4514824cdaabf728818e14f5d9",
+    "execution_close": 340.3599853515625,
+    "turnover": 542.7523498254781,
+    "fee": 0.542752349825478
+   },
+   {
+    "ticker": "GIS",
+    "symbol": "GIS",
+    "signal_session": "2026-12-01",
+    "submitted_at": "2026-12-02T05:59:00.577213-05:00",
+    "signal_build": "20261202T105900577213-bb24454c78844e44b6abed06178226cc",
+    "signal_close": 33.599998474121094,
+    "sma36": 34.21138885286119,
+    "sma50": 33.729469871521,
+    "sma200": 35.32444630622864,
+    "side": "SHORT",
+    "action": "OPEN",
+    "entry_basis": "TECHNICAL_ONLY",
+    "fundamental_score": null,
+    "quality_score": null,
+    "reason": "Trend and SMA36 crossing",
+    "execution_session": "2026-12-02",
+    "status": "FILLED",
+    "price_build": "20261202T214355697292-24a73a4514824cdaabf728818e14f5d9",
+    "execution_close": 33.72999954223633,
+    "turnover": 500.0,
+    "fee": 0.5
    }
   ],
   "daily_equity": [
@@ -1305,6 +1314,11 @@
    {
     "session": "2026-12-01",
     "equity": 9873.801988008481,
+    "missing": []
+   },
+   {
+    "session": "2026-12-02",
+    "equity": 9886.052388208267,
     "missing": []
    }
   ]

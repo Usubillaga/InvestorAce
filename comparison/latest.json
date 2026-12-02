@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-02T20:01:57.942882+00:00",
+ "generated_at": "2026-12-02T21:45:44.340024+00:00",
  "universe_count": 158,
  "rows": [
   {
@@ -9004,8 +9004,8 @@
    "sector": "Industrials",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T21:12:39.801463+00:00",
-   "attempted_at": "2026-11-25T21:12:39.801463+00:00",
+   "retrieved_at": "2026-12-02T21:45:44.340024+00:00",
+   "attempted_at": "2026-12-02T21:45:44.340024+00:00",
    "status": "OK",
    "annual": [
     {
@@ -9016,8 +9016,8 @@
      "operating_income": 182489000.0,
      "net_income": 81845000.0,
      "ebitda": 251426000.0,
-     "shares_diluted": 243802000.0,
-     "shares_basic": 243532000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 703771000.0,
      "cash": 97477000.0,
      "equity": 564317000.0,
@@ -9036,7 +9036,7 @@
      "net_debt_ebitda": 2.4114212531719073,
      "debt_equity": 1.2471199698042057,
      "revenue_growth": 88.53978024078981,
-     "dilution": 5.6116305539148925
+     "dilution": null
     },
     {
      "period_end": "2025-06-30",
@@ -9046,8 +9046,8 @@
      "operating_income": 72237000.0,
      "net_income": 15196000.0,
      "ebitda": 142428000.0,
-     "shares_diluted": 230847681.0,
-     "shares_basic": 230847681.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 630477000.0,
      "cash": 111322000.0,
      "equity": 374534000.0,
@@ -9066,7 +9066,7 @@
      "net_debt_ebitda": 3.6450346841913106,
      "debt_equity": 1.6833638601568883,
      "revenue_growth": 315.41448348133036,
-     "dilution": -0.1290608533134896
+     "dilution": null
     },
     {
      "period_end": "2024-06-30",
@@ -9076,8 +9076,8 @@
      "operating_income": -4755000.0,
      "net_income": -17821000.0,
      "ebitda": 18000000.0,
-     "shares_diluted": 231146000.0,
-     "shares_basic": 231146000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 523374000.0,
      "cash": 186396000.0,
      "equity": 517950000.0,
@@ -9101,9 +9101,9 @@
    ],
    "market": {
     "shares_outstanding": 274527094.0,
-    "float_shares": 190928103.0,
-    "float_pct": 69.54799987792826,
-    "retrieved_at": "2026-11-25T21:12:39.801463+00:00"
+    "float_shares": 190908886.0,
+    "float_pct": 69.5409998402562,
+    "retrieved_at": "2026-12-02T21:45:44.340024+00:00"
    },
    "warnings": [],
    "sources": [
@@ -11985,7 +11985,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-02T20:01:57.942882+00:00",
+   "attempted_at": "2026-12-02T21:45:44.340024+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
