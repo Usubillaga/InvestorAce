@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-02T19:30:27.634350+00:00",
+ "generated_at": "2026-12-02T20:01:57.942882+00:00",
  "universe_count": 158,
  "rows": [
   {
@@ -3939,8 +3939,8 @@
    "sector": "Communication Services",
    "financial_currency": "CNY",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T19:08:11.674416+00:00",
-   "attempted_at": "2026-11-25T19:08:11.674416+00:00",
+   "retrieved_at": "2026-12-02T20:01:57.942882+00:00",
+   "attempted_at": "2026-12-02T20:01:57.942882+00:00",
    "status": "OK",
    "annual": [
     {
@@ -4065,10 +4065,10 @@
     }
    ],
    "market": {
-    "shares_outstanding": 274590806.0,
+    "shares_outstanding": 274522800.0,
     "float_shares": 270506820.0,
-    "float_pct": 98.51270111352527,
-    "retrieved_at": "2026-11-25T19:08:11.674416+00:00"
+    "float_pct": 98.53710511476642,
+    "retrieved_at": "2026-12-02T20:01:57.942882+00:00"
    },
    "warnings": [],
    "sources": [
@@ -11826,8 +11826,8 @@
    "sector": "Consumer Cyclical",
    "financial_currency": "CNY",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T19:08:11.674416+00:00",
-   "attempted_at": "2026-11-25T19:08:11.674416+00:00",
+   "retrieved_at": "2026-12-02T20:01:57.942882+00:00",
+   "attempted_at": "2026-12-02T20:01:57.942882+00:00",
    "status": "OK",
    "annual": [
     {
@@ -11953,9 +11953,9 @@
    ],
    "market": {
     "shares_outstanding": 1350500000.0,
-    "float_shares": 1196871162.0,
-    "float_pct": 88.62429929655683,
-    "retrieved_at": "2026-11-25T19:08:11.674416+00:00"
+    "float_shares": 1196898581.0,
+    "float_pct": 88.62632958163643,
+    "retrieved_at": "2026-12-02T20:01:57.942882+00:00"
    },
    "warnings": [],
    "sources": [
@@ -11985,7 +11985,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T20:01:57.942882+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -22588,8 +22588,8 @@
    "sector": "Platform",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T18:20:28.828717+00:00",
-   "attempted_at": "2026-11-25T18:20:28.828717+00:00",
+   "retrieved_at": "2026-12-02T20:01:57.942882+00:00",
+   "attempted_at": "2026-12-02T20:01:57.942882+00:00",
    "status": "OK",
    "annual": [
     {
@@ -22717,7 +22717,7 @@
     "shares_outstanding": 2041898070.0,
     "float_shares": 2035854052.0,
     "float_pct": 99.70400001406534,
-    "retrieved_at": "2026-11-25T18:20:28.828717+00:00"
+    "retrieved_at": "2026-12-02T20:01:57.942882+00:00"
    },
    "warnings": [],
    "sources": [
@@ -23220,8 +23220,8 @@
    "sector": "REIT",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T18:20:28.828717+00:00",
-   "attempted_at": "2026-11-25T18:20:28.828717+00:00",
+   "retrieved_at": "2026-12-02T20:01:57.942882+00:00",
+   "attempted_at": "2026-12-02T20:01:57.942882+00:00",
    "status": "OK",
    "annual": [
     {
@@ -23349,7 +23349,7 @@
     "shares_outstanding": 1101085584.0,
     "float_shares": 1096439003.0,
     "float_pct": 99.57800001493798,
-    "retrieved_at": "2026-11-25T18:20:28.828717+00:00"
+    "retrieved_at": "2026-12-02T20:01:57.942882+00:00"
    },
    "warnings": [],
    "sources": [
