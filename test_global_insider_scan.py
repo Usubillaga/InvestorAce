@@ -18,6 +18,43 @@ class GlobalInsiderTests(unittest.TestCase):
         self.assertEqual([(x.kind,x.ticker,x.price) for x in rows],[('purchase_venue_unknown','ABC','8')])
         self.assertEqual(g.sec_rows(*args,'4/A',date(2026,12,1))[0].kind,'amendment_review')
 
+    def test_sec_japan_issuer_separate_from_reporting_and_execution_venue(self):
+        def filing(cik, foreign_symbol, header='', code='P'):
+            return f"""<SEC-HEADER>example
+REPORTING-OWNER:
+    OWNER DATA:
+        CENTRAL INDEX KEY: 42
+        STATE OF INCORPORATION: M0
+{header}
+</SEC-HEADER>
+<ownershipDocument>
+<issuer><issuerCik>{cik}</issuerCik><issuerName>Issuer</issuerName>
+<issuerTradingSymbol>ABC</issuerTradingSymbol>
+<issuerForeignTradingSymbol>{foreign_symbol}</issuerForeignTradingSymbol></issuer>
+<reportingOwner><reportingOwnerId><rptOwnerCik>42</rptOwnerCik>
+<rptOwnerName>Owner</rptOwnerName></reportingOwnerId></reportingOwner>
+<nonDerivativeTable><nonDerivativeTransaction>
+<transactionDate><value>2026-06-01</value></transactionDate>
+<transactionCoding><transactionCode>{code}</transactionCode></transactionCoding>
+<transactionAmounts><transactionShares><value>13.159</value></transactionShares>
+<transactionPricePerShare><value>38.22</value></transactionPricePerShare>
+<transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
+</nonDerivativeTransaction></nonDerivativeTable></ownershipDocument>"""
+        def rows(doc):
+            return g.sec_rows(doc, 'edgar/data/42/0000000042-26-000001.txt', '4', date(2026,6,2))
+        header = "ISSUER:\n    COMPANY DATA:\n        CENTRAL INDEX KEY: 0000000099\n        STATE OF INCORPORATION: M0"
+        for doc, cik, symbol in [(filing('0000000099', '7203', header), '99', '7203'),
+                                 (filing('0001070304', 'TSE: 8591'), '1070304', 'TSE: 8591')]:
+            e, = rows(doc)
+            self.assertEqual((e.source, e.market, e.issuer_country, e.issuer_cik,
+                              e.issuer_foreign_symbol, e.kind, e.venue_mic, e.currency),
+                             ('SEC Form 4','JP-ISSUER','JP',cik,symbol,'purchase_venue_unknown',None,None))
+        for bad in (filing('77','TSE: 7203'), filing('88','7203',header)):
+            e, = rows(bad)
+            self.assertEqual(e.market,'SEC')
+            self.assertIsNone(e.issuer_country)
+        self.assertEqual(rows(filing('1094517','7203',code='A')), [])
+
     def test_shanghai_explicit_secondary_purchase_only(self):
         row=dict(COMPANY_CODE='688772',COMPANY_ABBR='Issuer',NAME='Insider',DUTY='Executive',STOCK_TYPE='A股',
                  CURRENCY_TYPE='人民币',CHANGE_NUM='137761',CURRENT_AVG_PRICE='14.525',CHANGE_REASON='二级市场买卖',

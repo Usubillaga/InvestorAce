@@ -1,7 +1,7 @@
 """Read-only global insider disclosure scanner. No InvestorAce score or order changes."""
 import argparse
 import csv
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from html import escape
@@ -19,6 +19,12 @@ import bafin_insider
 import sweden_insider
 
 SEC = 'https://www.sec.gov/Archives/'
+# Verified Form 20-F fallbacks (see GLOBAL-INSIDER-SCANNER.md) where Form 4
+# omits the jurisdiction. Never infer it from a ticker or the owner's address.
+_SEC_JAPAN_CIKS = frozenset({'1094517','1070304'})
+_SEC_HEADER = re.compile(r'<SEC-HEADER>[^\n]*\n(.*?)</SEC-HEADER>', re.S)
+_SEC_ISSUER = re.compile(r'^ISSUER:[ \t]*\r?\n(.*?)(?=^[A-Z][A-Z -]*:[ \t]*\r?$|\Z)', re.M | re.S)
+_SEC_COMPANY = re.compile(r'^[ \t]+COMPANY DATA:[ \t]*\r?\n(.*?)(?=\r?\n[ \t]*\r?\n|\Z)', re.M | re.S)
 # Verified against https://www.sec.gov/submit-filings/filer-support-resources/edgar-calendar .
 SEC_HOLIDAYS = {date.fromisoformat('2026-'+d) for d in (
     '01-01','01-19','02-16','05-25','06-19','07-03','09-07','10-12','11-11','11-26','12-25')}
@@ -62,6 +68,9 @@ class Event:
     execution_venue: str | None = None
     related_party: bool | None = None
     revision_state: str | None = None
+    issuer_cik: str | None = None
+    issuer_foreign_symbol: str | None = None
+    issuer_country: str | None = None
 
 
 def day(raw):
@@ -119,6 +128,23 @@ def parse_index(text, expected_day):
     return list(entries.values())
 
 
+def _sec_issuer_country(text, cik):
+    """Use only the SGML issuer's incorporation field, never an address."""
+    if not cik:
+        return None
+    header = _SEC_HEADER.search(text)
+    issuer = _SEC_ISSUER.search(header[1]) if header else None
+    company = _SEC_COMPANY.search(issuer[1]) if issuer else None
+    if company:
+        header_cik = re.search(r'^[ \t]+CENTRAL INDEX KEY:[ \t]*(\d{1,10})[ \t]*\r?$', company[1], re.M)
+        if not header_cik or header_cik[1].lstrip('0') != cik:
+            return None
+        incorporation = re.search(r'^[ \t]+STATE OF INCORPORATION:[ \t]*([A-Z0-9]{2})[ \t]*\r?$', company[1], re.M)
+        if incorporation:
+            return 'JP' if incorporation[1] == 'M0' else None
+    return 'JP' if cik in _SEC_JAPAN_CIKS else None
+
+
 def sec_rows(text, path, form, filed):
     matched = _XML.search(text)
     if matched is None:
@@ -126,7 +152,11 @@ def sec_rows(text, path, form, filed):
     root = _strip_namespaces(ET.fromstring(matched[0]))
     ticker = root.findtext('issuer/issuerTradingSymbol')
     issuer = root.findtext('issuer/issuerName') or ''
-    cik = (root.findtext('issuer/issuerCik') or '').lstrip('0')
+    cik_raw = (root.findtext('issuer/issuerCik') or '').strip()
+    cik = cik_raw.lstrip('0') if re.fullmatch(r'[0-9]{1,10}',cik_raw) else ''
+    foreign_symbol = (root.findtext('issuer/issuerForeignTradingSymbol') or '').strip() or None
+    country = _sec_issuer_country(text[:matched.start()],cik)
+    market = 'JP-ISSUER' if country=='JP' else 'SEC'
     ids, names, roles = [], [], set()
     for owner in root.findall('reportingOwner'):
         names.append(owner.findtext('reportingOwnerId/rptOwnerName') or '')
@@ -141,13 +171,13 @@ def sec_rows(text, path, form, filed):
     for line, tx in enumerate(root.findall('nonDerivativeTable/nonDerivativeTransaction'), 1):
         if tx.findtext('transactionCoding/transactionCode') != 'P' or _text(tx,'transactionAmounts/transactionAcquiredDisposedCode') != 'A':
             continue
-        event = make('SEC Form 4','US',ticker,issuer,' / '.join(filter(None,names)),', '.join(sorted(roles)),
+        event = make('SEC Form 4',market,ticker,issuer,' / '.join(filter(None,names)),', '.join(sorted(roles)),
                      _text(tx,'transactionDate'),filed,'amendment_review' if form=='4/A' else 'purchase_venue_unknown',
                      number(_text(tx,'transactionAmounts/transactionShares')),
                      number(_text(tx,'transactionAmounts/transactionPricePerShare')),
                      None,'reported',SEC+path,f'{_PATH.fullmatch(path)[2]}:{line}',key)
         if event:
-            result.append(event)
+            result.append(replace(event,issuer_cik=cik or None,issuer_foreign_symbol=foreign_symbol,issuer_country=country))
     return result
 
 
@@ -211,7 +241,7 @@ def sec_filing_days(cutoff, days, now):
 
 
 def sec_scan(cutoff, days, limit, agent, fetch=get, *, now=None):
-    stat = dict(market='US', source='SEC EDGAR daily Form 4 indexes', status='not_configured', checked=0,
+    stat = dict(market='SEC', source='SEC EDGAR daily Form 4 indexes', status='not_configured', checked=0,
                 files_indexed=0, failed=0, missing_dates=[], capped=False, timed_out=False)
     selected = sec_filing_days(cutoff, days, now or datetime.now(timezone.utc))
     stat.update(filing_dates=[d.isoformat() for d in selected], calendar='New York completed weekdays; official 2026 EDGAR holidays excluded; other years weekends only')
@@ -317,29 +347,30 @@ def write_output(data, output):
                              for k,v in row.items()})
     labels = {'market_purchase':'Börsenkauf gemeldet','purchase_venue_unknown':'Kauf gemeldet · Handelsplatz unklar',
               'amendment_review':'Korrekturmeldung · prüfen','manual_market_purchase':'Manuell belegter Börsenkauf'}
-    keys=['market','ticker','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision','venue_mic','execution_venue','related_party','revision_state']
-    names=['Markt','Ticker','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision','MIC','Handelsplatz','Nahestehend','Meldestatus']
+    keys=['market','ticker','issuer_foreign_symbol','issuer_country','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision','venue_mic','execution_venue','related_party','revision_state']
+    names=['Markt / Gruppe','SEC-/Börsenticker','Ausländischer Ticker','Emittentenland','Emittent','Käufer','Rolle','Transaktion','Meldung','Typ','Stück','Preis','Währung','Volumen','Präzision','MIC','Handelsplatz','Nahestehend','Meldestatus']
+    market_labels={'SEC':'SEC-Meldungen','JP-ISSUER':'Japanische Emittenten (SEC)','JP':'Japan (inländische Quellen)'}
     esc=lambda v:escape(str(v if v is not None else '—'),quote=True)
     lines=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>InvestorAce: Insiderkäufe</title><style>body{font:16px system-ui;margin:2rem;color:#132734}table{border-collapse:collapse;min-width:100%}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}section{overflow:auto}select{font:inherit}</style>',
            '<h1>InvestorAce: Insiderkäufe</h1>',
-           f"<p>{esc(data['window_start'])} bis {esc(data['window_end'])}. Keine Kaufempfehlung oder Order. Kein Vollmarktversprechen.</p>",
+           f"<p>{esc(data['window_start'])} bis {esc(data['window_end'])}. Keine Kaufempfehlung oder Order. Kein Vollmarktversprechen. Japanische SEC-Meldungen belegen keinen japanischen Handelsplatz.</p>",
            '<h2>Quellenabdeckung</h2><ul>']
     status_labels = {'not_configured':'SEC-Kontakt nicht konfiguriert','not_connected':'kein automatischer Datenfeed',
                      'manual_only':'nur belegte manuelle Eingaben','unavailable':'Quelle oder Zeitraum nicht verfügbar',
                      'partial':'Teildaten','indexed_dates_checked':'abgerufene EDGAR-Tagesindizes geprüft',
                      'requested_pages_checked':'gemeldete Seiten im Zeitraum geprüft'}
-    lines.extend(f"<li>{esc(s['market'])}: {esc(status_labels.get(s['status'], s['status']))} "
+    lines.extend(f"<li>{esc(market_labels.get(s['market'],s['market']))}: {esc(status_labels.get(s['status'], s['status']))} "
                  f"<small>{esc(' · '.join(f'{k}: {v}' for k,v in s.items() if k not in ('market','source','status')))}</small></li>"
                  for s in data['coverage'])
-    lines.extend(['</ul>','<label>Markt <select id="market"><option value="">Alle Meldungen</option>'+
-                  ''.join(f'<option>{esc(m)}</option>' for m in sorted({r["market"] for r in rows}))+'</select></label> ',
+    lines.extend(['</ul>','<label>Markt / Gruppe <select id="market"><option value="">Alle Meldungen</option>'+
+                  ''.join(f'<option value="{esc(m)}">{esc(market_labels.get(m,m))}</option>' for m in sorted({r["market"] for r in rows}))+'</select></label> ',
                   '<label>Typ <select id="kind"><option value="">Alle Typen</option>'+
                   ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k,v in labels.items())+'</select></label>',
                   '<section><table><thead><tr>'+''.join(f'<th>{x}</th>' for x in names+['Quelle'])+'</tr></thead><tbody>'])
     for row in rows:
         metadata=f"data-market=\"{esc(row['market'])}\" data-kind=\"{esc(row['kind'])}\""
-        cols=''.join(f'<td>{esc(labels.get(row[k],row[k]) if k=="kind" else row[k])}</td>' for k in keys)
+        cols=''.join(f'<td>{esc(labels.get(row[k],row[k]) if k=="kind" else market_labels.get(row[k],row[k]) if k=="market" else row[k])}</td>' for k in keys)
         lines.append(f"<tr {metadata}>{cols}<td><a href=\"{esc(row['source_url'])}\">Original</a></td></tr>")
     lines.append("""</tbody></table></section>
 <script>
@@ -365,8 +396,10 @@ def main():
         parser.error('days 1–30; sec-limit 1–2000; cn-pages 1–40')
     if args.as_of>datetime.now(timezone.utc).date():
         parser.error('as-of cannot be in the future')
-    rows, usa=sec_scan(args.as_of,args.days,args.sec_limit,os.environ.get('SEC_USER_AGENT'))
-    statuses=[usa]
+    rows, sec=sec_scan(args.as_of,args.days,args.sec_limit,os.environ.get('SEC_USER_AGENT'))
+    statuses=[sec,dict(market='JP-ISSUER',source='SEC Form 4',
+                       status='not_connected' if sec['status']=='not_configured' else 'unavailable' if sec['status']=='unavailable' else 'partial',
+                       accepted=sum(r.market=='JP-ISSUER' and r.kind=='purchase_venue_unknown' for r in rows))]
     for market in ('CN-SH','CN-SZ'):
         added,stat=china_scan(market,args.as_of,args.days,args.cn_pages)
         rows.extend(added)
