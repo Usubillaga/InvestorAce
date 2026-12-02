@@ -1,5 +1,5 @@
 """Bounded read-only importer for the German BaFin directors' dealings register."""
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from html.parser import HTMLParser
 import re
@@ -82,7 +82,9 @@ def xml_rows(text):
 def scan(first,last,fetch,limit=20):
     status=dict(market='DE',source='BaFin Directors Dealings', status='unavailable',
                 pages=0,notices=0,failed=0,capped=False)
-    params=dict(zeitraum=3,emittentName='*',zeitraumVon=first.strftime('%d.%m.%Y'),
+    trade_first=first-timedelta(days=14)
+    status['trade_search_start']=trade_first.isoformat()
+    params=dict(zeitraum=3,emittentName='*',zeitraumVon=trade_first.strftime('%d.%m.%Y'),
                 zeitraumBis=last.strftime('%d.%m.%Y'),locale='de_DE')
     pending=[SEARCH+'?'+urlencode(params)]; visits=set(); seen=set(); out=[]
     deadline=time.monotonic()+120
@@ -114,12 +116,16 @@ def scan(first,last,fetch,limit=20):
             q=url_params(notice); ref=q.get('meldungId','')
             if not ref.isdecimal() or ref in seen: continue
             seen.add(ref)
-            try: published=datetime.strptime(row[9][0][:10],'%d.%m.%Y').date()
+            try:
+                published=datetime.strptime(row[9][0][:10],'%d.%m.%Y').date()
+                transacted=datetime.strptime(row[7][0][:10],'%d.%m.%Y').date()
             except ValueError:
                 status['failed']+=1
                 continue
-            if not first<=published<=last:
+            if not trade_first<=transacted<=last:
                 status['failed']+=1
+                continue
+            if not first<=published<=last:
                 continue
             if status['notices']>=limit or time.monotonic()>=deadline:
                 status['capped']=True
