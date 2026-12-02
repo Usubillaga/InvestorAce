@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-01T20:39:00.935306+00:00",
+ "generated_at": "2026-12-02T11:01:17.424186+00:00",
  "universe_count": 158,
  "rows": [
   {
@@ -3623,8 +3623,8 @@
    "sector": "Consumer Cyclical",
    "financial_currency": "CNY",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T00:22:23.347138+00:00",
-   "attempted_at": "2026-11-25T00:22:23.347138+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -3635,8 +3635,8 @@
      "operating_income": 59665000000.0,
      "net_income": 103592000000.0,
      "ebitda": 186298000000.0,
-     "shares_diluted": 2404375000.0,
-     "shares_basic": 2321000000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 281722000000.0,
      "cash": 316894000000.0,
      "equity": 1060886000000.0,
@@ -3655,7 +3655,7 @@
      "net_debt_ebitda": -0.18879429730861308,
      "debt_equity": 0.26555350904809755,
      "revenue_growth": 2.7423176865088106,
-     "dilution": -0.42965110259861605
+     "dilution": null
     },
     {
      "period_end": "2025-03-31",
@@ -3665,8 +3665,8 @@
      "operating_income": 147076000000.0,
      "net_income": 130109000000.0,
      "ebitda": 207510000000.0,
-     "shares_diluted": 2414750000.0,
-     "shares_basic": 2348875000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 248110000000.0,
      "cash": 428093000000.0,
      "equity": 1009858000000.0,
@@ -3685,7 +3685,7 @@
      "net_debt_ebitda": -0.8673461519926751,
      "debt_equity": 0.24568800762087342,
      "revenue_growth": 5.862821515393635,
-     "dilution": -5.1132177415393665
+     "dilution": null
     },
     {
      "period_end": "2024-03-31",
@@ -3695,8 +3695,8 @@
      "operating_income": 123871000000.0,
      "net_income": 80009000000.0,
      "ebitda": 164011000000.0,
-     "shares_diluted": 2544875000.0,
-     "shares_basic": 2522750000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 205614000000.0,
      "cash": 571029000000.0,
      "equity": 986544000000.0,
@@ -3715,7 +3715,7 @@
      "net_debt_ebitda": -2.2279908054947533,
      "debt_equity": 0.20841847905415267,
      "revenue_growth": 8.34374176199253,
-     "dilution": -3.575826465852039
+     "dilution": null
     },
     {
      "period_end": "2023-03-31",
@@ -3725,8 +3725,8 @@
      "operating_income": 103065000000.0,
      "net_income": 72783000000.0,
      "ebitda": 153112000000.0,
-     "shares_diluted": 2639250000.0,
-     "shares_basic": 2622500000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 195569000000.0,
      "cash": 524470000000.0,
      "equity": 989657000000.0,
@@ -3752,7 +3752,7 @@
     "shares_outstanding": 2487744939.0,
     "float_shares": 2275826095.0,
     "float_pct": 91.48148828773479,
-    "retrieved_at": "2026-11-25T00:22:23.347138+00:00"
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [],
    "sources": [
@@ -4255,8 +4255,8 @@
    "sector": "Biotech",
    "financial_currency": "EUR",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T00:22:23.347138+00:00",
-   "attempted_at": "2026-11-25T00:22:23.347138+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -4267,8 +4267,8 @@
      "operating_income": -640700000.0,
      "net_income": -1136100000.0,
      "ebitda": -653800000.0,
-     "shares_diluted": 241700000.0,
-     "shares_basic": 241700000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 267400000.0,
      "cash": 14877200000.0,
      "equity": 19224200000.0,
@@ -4287,7 +4287,7 @@
      "net_debt_ebitda": null,
      "debt_equity": 0.013909551502793355,
      "revenue_growth": 4.318272690923641,
-     "dilution": 0.6326471001466105
+     "dilution": null
     },
     {
      "period_end": "2024-12-31",
@@ -4297,8 +4297,8 @@
      "operating_income": -709400000.0,
      "net_income": -665300000.0,
      "ebitda": -362800000.0,
-     "shares_diluted": 240180505.0,
-     "shares_basic": 240180505.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 254200000.0,
      "cash": 16783600000.0,
      "equity": 19411100000.0,
@@ -4317,7 +4317,7 @@
      "net_debt_ebitda": null,
      "debt_equity": 0.013095599940240378,
      "revenue_growth": -27.962817491489922,
-     "dilution": -1.038110836423567
+     "dilution": null
     },
     {
      "period_end": "2023-12-31",
@@ -4327,8 +4327,8 @@
      "operating_income": 875600000.0,
      "net_income": 930300000.0,
      "ebitda": 1377000000.0,
-     "shares_diluted": 242700000.0,
-     "shares_basic": 240600000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 219100000.0,
      "cash": 16549000000.0,
      "equity": 20245900000.0,
@@ -4347,7 +4347,7 @@
      "net_debt_ebitda": -11.859041394335511,
      "debt_equity": 0.010821944196108841,
      "revenue_growth": -77.9383730199993,
-     "dilution": -2.842273819055241
+     "dilution": null
     },
     {
      "period_end": "2022-12-31",
@@ -4357,8 +4357,8 @@
      "operating_income": 12303800000.0,
      "net_income": 9434400000.0,
      "ebitda": 13096300000.0,
-     "shares_diluted": 249800000.0,
-     "shares_basic": 243300000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 212200000.0,
      "cash": 14064500000.0,
      "equity": 20055600000.0,
@@ -4384,7 +4384,7 @@
     "shares_outstanding": 247928180.0,
     "float_shares": 106001693.0,
     "float_pct": 42.754999855200005,
-    "retrieved_at": "2026-11-25T00:22:23.347138+00:00"
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [],
    "sources": [
@@ -4413,8 +4413,8 @@
    "sector": "MedTech",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T00:22:23.347138+00:00",
-   "attempted_at": "2026-11-25T00:22:23.347138+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -4425,8 +4425,8 @@
      "operating_income": 3971000000.0,
      "net_income": 2898000000.0,
      "ebitda": 5102000000.0,
-     "shares_diluted": 1494500000.0,
-     "shares_basic": 1480400000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 11436000000.0,
      "cash": 1965000000.0,
      "equity": 24232000000.0,
@@ -4445,7 +4445,7 @@
      "net_debt_ebitda": 1.8563308506468053,
      "debt_equity": 0.4719379333113239,
      "revenue_growth": 19.86624470054339,
-     "dilution": 0.5787738071202586
+     "dilution": null
     },
     {
      "period_end": "2024-12-31",
@@ -4455,8 +4455,8 @@
      "operating_income": 3002000000.0,
      "net_income": 1854000000.0,
      "ebitda": 3856000000.0,
-     "shares_diluted": 1485900000.0,
-     "shares_basic": 1471500000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 10746000000.0,
      "cash": 414000000.0,
      "equity": 21770000000.0,
@@ -4475,7 +4475,7 @@
      "net_debt_ebitda": 2.679460580912863,
      "debt_equity": 0.4936150666054203,
      "revenue_growth": 17.605337078651683,
-     "dilution": 1.530577382985987
+     "dilution": null
     },
     {
      "period_end": "2023-12-31",
@@ -4485,8 +4485,8 @@
      "operating_income": 2417000000.0,
      "net_income": 1593000000.0,
      "ebitda": 3446000000.0,
-     "shares_diluted": 1463500000.0,
-     "shares_basic": 1453000000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 9492000000.0,
      "cash": 865000000.0,
      "equity": 19281000000.0,
@@ -4505,7 +4505,7 @@
      "net_debt_ebitda": 2.503482298316889,
      "debt_equity": 0.4922981173175665,
      "revenue_growth": 12.285128528623247,
-     "dilution": 1.6531221782315697
+     "dilution": null
     },
     {
      "period_end": "2022-12-31",
@@ -4515,8 +4515,8 @@
      "operating_income": 2034000000.0,
      "net_income": 698000000.0,
      "ebitda": 2747000000.0,
-     "shares_diluted": 1439700000.0,
-     "shares_basic": 1430500000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 9282000000.0,
      "cash": 928000000.0,
      "equity": 17574000000.0,
@@ -4542,7 +4542,7 @@
     "shares_outstanding": 1449473222.0,
     "float_shares": 1445139297.0,
     "float_pct": 99.70099999543145,
-    "retrieved_at": "2026-11-25T00:22:23.347138+00:00"
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [],
    "sources": [
@@ -11985,7 +11985,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-01T20:39:00.935306+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -18975,8 +18975,8 @@
    "sector": "Automotive",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T00:22:23.347138+00:00",
-   "attempted_at": "2026-11-25T00:22:23.347138+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -18987,8 +18987,8 @@
      "operating_income": -3585000000.0,
      "net_income": -3646000000.0,
      "ebitda": -2562000000.0,
-     "shares_diluted": 1186000000.0,
-     "shares_basic": 1186000000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 5192000000.0,
      "cash": 6082000000.0,
      "equity": 4566000000.0,
@@ -19007,7 +19007,7 @@
      "net_debt_ebitda": null,
      "debt_equity": 1.1371003066141043,
      "revenue_growth": 8.390342052313882,
-     "dilution": 17.07798617966436
+     "dilution": null
     },
     {
      "period_end": "2024-12-31",
@@ -19017,8 +19017,8 @@
      "operating_income": -4689000000.0,
      "net_income": -4747000000.0,
      "ebitda": -3392000000.0,
-     "shares_diluted": 1013000000.0,
-     "shares_basic": 1013000000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 5003000000.0,
      "cash": 7700000000.0,
      "equity": 6558000000.0,
@@ -19037,7 +19037,7 @@
      "net_debt_ebitda": null,
      "debt_equity": 0.7628850259225374,
      "revenue_growth": 12.088407758231835,
-     "dilution": 6.969376979936648
+     "dilution": null
     },
     {
      "period_end": "2023-12-31",
@@ -19047,8 +19047,8 @@
      "operating_income": -5739000000.0,
      "net_income": -5432000000.0,
      "ebitda": -4274000000.0,
-     "shares_diluted": 947000000.0,
-     "shares_basic": 947000000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 5116000000.0,
      "cash": 9368000000.0,
      "equity": 9141000000.0,
@@ -19067,7 +19067,7 @@
      "net_debt_ebitda": null,
      "debt_equity": 0.5596761842249207,
      "revenue_growth": 167.43063932448732,
-     "dilution": 3.723986856516981
+     "dilution": null
     },
     {
      "period_end": "2022-12-31",
@@ -19077,8 +19077,8 @@
      "operating_income": -6856000000.0,
      "net_income": -6752000000.0,
      "ebitda": -5993000000.0,
-     "shares_diluted": 913000000.0,
-     "shares_basic": 913000000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 1812000000.0,
      "cash": 11568000000.0,
      "equity": 13799000000.0,
@@ -19104,7 +19104,7 @@
     "shares_outstanding": 1459886616.0,
     "float_shares": 953022268.0,
     "float_pct": 65.28056751497748,
-    "retrieved_at": "2026-11-25T00:22:23.347138+00:00"
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [],
    "sources": [
@@ -19452,8 +19452,8 @@
    "sector": "Industrials",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T00:22:23.347138+00:00",
-   "attempted_at": "2026-11-25T00:22:23.347138+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -19464,8 +19464,8 @@
      "operating_income": 239803000.0,
      "net_income": 101781000.0,
      "ebitda": 373167000.0,
-     "shares_diluted": 55371061.0,
-     "shares_basic": 54943919.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 1689182000.0,
      "cash": 156062000.0,
      "equity": 911963000.0,
@@ -19484,7 +19484,7 @@
      "net_debt_ebitda": 4.108401868332408,
      "debt_equity": 1.8522483916562404,
      "revenue_growth": 54.19556782238393,
-     "dilution": 5.3192286002209155
+     "dilution": null
     },
     {
      "period_end": "2024-09-30",
@@ -19494,8 +19494,8 @@
      "operating_income": 110647000.0,
      "net_income": 68935000.0,
      "ebitda": 204090000.0,
-     "shares_diluted": 52574503.0,
-     "shares_basic": 51883760.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 553250000.0,
      "cash": 74686000.0,
      "equity": 573740000.0,
@@ -19514,7 +19514,7 @@
      "net_debt_ebitda": 2.344867460434122,
      "debt_equity": 0.9642869592498344,
      "revenue_growth": 16.650656071959414,
-     "dilution": 0.6014078857630167
+     "dilution": null
     },
     {
      "period_end": "2023-09-30",
@@ -19524,8 +19524,8 @@
      "operating_income": 69880000.0,
      "net_income": 49001000.0,
      "ebitda": 161850000.0,
-     "shares_diluted": 52260206.0,
-     "shares_basic": 51827001.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 390727000.0,
      "cash": 48243000.0,
      "equity": 516574000.0,
@@ -19578,10 +19578,10 @@
     }
    ],
    "market": {
-    "shares_outstanding": 48212844.0,
-    "float_shares": 47225106.0,
-    "float_pct": 97.95129696144869,
-    "retrieved_at": "2026-11-25T00:22:23.347138+00:00"
+    "shares_outstanding": 48275597.0,
+    "float_shares": 47258944.0,
+    "float_pct": 97.89406436548056,
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [],
    "sources": [
@@ -20400,8 +20400,8 @@
    "sector": "Technology",
    "financial_currency": "USD",
    "quote_currency": "USD",
-   "retrieved_at": "2026-11-25T06:05:24.094997+00:00",
-   "attempted_at": "2026-11-25T06:05:24.094997+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -20412,8 +20412,8 @@
      "operating_income": 2770486000.0,
      "net_income": 2230453000.0,
      "ebitda": 3074105000.0,
-     "shares_diluted": 697348000.0,
-     "shares_basic": 601806000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 8760913000.0,
      "cash": 7521474000.0,
      "equity": 14479452000.0,
@@ -20432,7 +20432,7 @@
      "net_debt_ebitda": 0.40318694384219145,
      "debt_equity": 0.6050583267930305,
      "revenue_growth": 77.78535103837869,
-     "dilution": 10.971639173649983
+     "dilution": null
     },
     {
      "period_end": "2025-06-30",
@@ -20442,8 +20442,8 @@
      "operating_income": 1252994000.0,
      "net_income": 1048854000.0,
      "ebitda": 1329833000.0,
-     "shares_diluted": 628402000.0,
-     "shares_basic": 593665000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 4778842000.0,
      "cash": 5169911000.0,
      "equity": 6301693000.0,
@@ -20462,7 +20462,7 @@
      "net_debt_ebitda": -0.2940737671572295,
      "debt_equity": 0.7583425596899119,
      "revenue_growth": 46.585323042492256,
-     "dilution": 4.359711035456271
+     "dilution": null
     },
     {
      "period_end": "2024-06-30",
@@ -20472,8 +20472,8 @@
      "operating_income": 1210774000.0,
      "net_income": 1152666000.0,
      "ebitda": 1272184000.0,
-     "shares_diluted": 602150000.0,
-     "shares_basic": 555880000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 2183393000.0,
      "cash": 1669766000.0,
      "equity": 5417206000.0,
@@ -20492,7 +20492,7 @@
      "net_debt_ebitda": 0.4037364091986694,
      "debt_equity": 0.4030478073014022,
      "revenue_growth": 110.42028322665796,
-     "dilution": 7.584420225120603
+     "dilution": null
     },
     {
      "period_end": "2023-06-30",
@@ -20502,8 +20502,8 @@
      "operating_income": 761142000.0,
      "net_income": 639998000.0,
      "ebitda": 799692000.0,
-     "shares_diluted": 559700000.0,
-     "shares_basic": 529250000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 290302000.0,
      "cash": 440459000.0,
      "equity": 1972005000.0,
@@ -20529,7 +20529,7 @@
     "shares_outstanding": 659227367.0,
     "float_shares": 559980687.0,
     "float_pct": 84.9450000154499,
-    "retrieved_at": "2026-11-25T06:05:24.094997+00:00"
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [],
    "sources": [
@@ -23694,8 +23694,8 @@
    "sector": "Consumer Cyclical",
    "financial_currency": "EUR",
    "quote_currency": "EUR",
-   "retrieved_at": "2026-11-25T00:22:23.347138+00:00",
-   "attempted_at": "2026-11-25T00:22:23.347138+00:00",
+   "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
+   "attempted_at": "2026-12-02T11:01:17.424186+00:00",
    "status": "OK",
    "annual": [
     {
@@ -23706,8 +23706,8 @@
      "operating_income": 10794000000.0,
      "net_income": 7323000000.0,
      "ebitda": 49985000000.0,
-     "shares_diluted": 501295263.0,
-     "shares_basic": 501295263.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 196357000000.0,
      "cash": 73857000000.0,
      "equity": 188277000000.0,
@@ -23726,7 +23726,7 @@
      "net_debt_ebitda": 2.4507352205661697,
      "debt_equity": 1.0429154915364065,
      "revenue_growth": -0.8445888712633409,
-     "dilution": 0.0
+     "dilution": null
     },
     {
      "period_end": "2024-12-31",
@@ -23736,8 +23736,8 @@
      "operating_income": 21664000000.0,
      "net_income": 11351000000.0,
      "ebitda": 51599000000.0,
-     "shares_diluted": 501295263.0,
-     "shares_basic": 501295263.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 196520000000.0,
      "cash": 73446000000.0,
      "equity": 182294000000.0,
@@ -23756,7 +23756,7 @@
      "net_debt_ebitda": 2.3852012635903797,
      "debt_equity": 1.078038772532283,
      "revenue_growth": 0.7356865373397303,
-     "dilution": 0.0
+     "dilution": null
     },
     {
      "period_end": "2023-12-31",
@@ -23766,8 +23766,8 @@
      "operating_income": 25699000000.0,
      "net_income": 16532000000.0,
      "ebitda": 54305000000.0,
-     "shares_diluted": 501295263.0,
-     "shares_basic": 501295263.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 193972000000.0,
      "cash": 74913000000.0,
      "equity": 174968000000.0,
@@ -23786,7 +23786,7 @@
      "net_debt_ebitda": 2.1924132216186356,
      "debt_equity": 1.1086141465868045,
      "revenue_growth": 15.49328077405483,
-     "dilution": 0.0
+     "dilution": null
     },
     {
      "period_end": "2022-12-31",
@@ -23796,8 +23796,8 @@
      "operating_income": 18488000000.0,
      "net_income": 15457000000.0,
      "ebitda": 52199000000.0,
-     "shares_diluted": 501295263.0,
-     "shares_basic": 501295263.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 178436000000.0,
      "cash": 70767000000.0,
      "equity": 165376000000.0,
@@ -23823,7 +23823,7 @@
     "shares_outstanding": 206205445.0,
     "float_shares": 284845994.0,
     "float_pct": null,
-    "retrieved_at": "2026-11-25T00:22:23.347138+00:00"
+    "retrieved_at": "2026-12-02T11:01:17.424186+00:00"
    },
    "warnings": [
     "FLOAT_EXCEEDS_SHARES"
