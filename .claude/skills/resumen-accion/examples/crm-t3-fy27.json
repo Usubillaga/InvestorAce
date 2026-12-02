@@ -1,0 +1,47 @@
+{
+  "ticker": "CRM",
+  "sigla": "CRM",
+  "empresa": "Salesforce, Inc.",
+  "periodo": "T3 FY27",
+  "color": "#1F8DD6",
+  "reaccion": {"cambio": "−10,6 %", "tono": "neg", "detalle": "US$ 192,37 → 172,00 fuera de hora"},
+  "titular": "Salesforce T3 FY27: ingresos y márgenes récord,",
+  "giro": "pero la recompra con deuda infla el BPA y cae la caja",
+  "titulo_resultados": "Resultados T3 FY27",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos", "valor": "US$ 11.630 M", "var": "+13%", "tono": "pos"},
+    {"icono": "suscripciones", "nombre": "Sin Informatica", "detalle": "crecimiento orgánico", "valor": "US$ 11.160 M", "var": "+9%", "tono": "neu"},
+    {"icono": "beneficio", "nombre": "Beneficio neto GAAP", "valor": "US$ 2.034 M", "var": "−2%", "tono": "neg"},
+    {"icono": "acciones", "nombre": "BPA ajustado", "detalle": "con 14 % menos acciones", "valor": "US$ 4,14", "var": "+27%", "tono": "pos"},
+    {"icono": "cartera", "nombre": "cRPO", "detalle": "ingresos contratados 12 meses", "valor": "US$ 33.600 M", "var": "+14%", "tono": "pos"},
+    {"icono": "flujo", "nombre": "Flujo libre de caja", "valor": "US$ 1.466 M", "var": "−33%", "tono": "neg"},
+    {"icono": "deuda", "nombre": "Deuda total", "detalle": "31 ene. → 31 oct.", "valor": "US$ 39.300 M", "var": "×2,7", "tono": "neg"}
+  ],
+  "guia": {
+    "titulo": "Guía FY27 y T4",
+    "filas": [
+      {"icono": "ingresos", "nombre": "Ingresos FY27", "valor": "US$ 46.250–46.400 M"},
+      {"icono": "beneficio", "nombre": "BPA ajustado FY27", "valor": "US$ 17,31–17,33"},
+      {"icono": "ingresos", "nombre": "Ingresos T4", "valor": "+8–10 % (orgánico ≈5–6 %)"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ingresos",
+    "unidad": "US$ miles de millones",
+    "barras": [
+      {"etiqueta": "T3 FY26", "valor": 10.26, "texto": "10,3"},
+      {"etiqueta": "T2 FY27", "valor": 11.345, "texto": "11,3"},
+      {"etiqueta": "T3 FY27", "valor": 11.63, "texto": "11,6"}
+    ],
+    "cambio": "+13%",
+    "tono": "pos"
+  },
+  "claves": [
+    {"texto": "Ingresos +13 %, pero solo +9 % sin Informatica; T4 ≈5–6 %", "tono": "neu"},
+    {"texto": "BPA +27 % por la recompra con deuda; beneficio neto −2 %", "tono": "neg"},
+    {"texto": "Flujo libre −33 % e intereses ×7 (US$ 467 M)", "tono": "neg"}
+  ],
+  "investorace": {"etiqueta": "Buy", "nota": "7,08", "umbral": "US$ 200,93", "nota_extra": "datos hasta jul."},
+  "fuentes": "Salesforce, 8-K EX-99.1 (2 dic. 2026); cotización TradingView",
+  "notas": "T2 FY27: comunicado del 26 ago. 2026 (US$ 11.345 M)"
+}
