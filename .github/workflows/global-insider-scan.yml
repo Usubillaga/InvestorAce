@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_global_insider_scan test_bafin_insider
+      - run: python3 -m unittest -v test_global_insider_scan test_bafin_insider test_sweden_insider
       - name: Scan official sources without orders or a site deployment
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
