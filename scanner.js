@@ -407,7 +407,12 @@
     $('selection-status').hidden = true;
     const storedPacket = data.review_packets?.[scope]?.[ticker];
     // The page lists each packet's file; the file is fetched only when it is downloaded.
-    const packetPath = typeof storedPacket === 'string' && /^review-packets\/(?:universe|market)\/[A-Za-z0-9._-]+\.json$/.test(storedPacket) ? storedPacket : null;
+    // Each entry names a content-addressed file and the snapshot hash it must carry (2 Dec 2026): a packet of
+    // another model generation is rejected instead of being downloaded under this page's name.
+    const packetPath = storedPacket && typeof storedPacket.path === 'string'
+      && /^review-packets\/(?:universe|market)\/[A-Za-z0-9._-]+\.[0-9a-f]{16}\.json$/.test(storedPacket.path)
+      && /^[0-9a-f]{64}$/.test(storedPacket.sha256 || '') && storedPacket.path.includes('.' + storedPacket.sha256.slice(0, 16) + '.')
+      ? storedPacket.path : null;
     const packetText = packetPath;
     const packetLabel = `Prüfpaket ${ticker} · ${scope === 'market' ? 'Marktscan' : 'Universum'} ↓`;
     const report=(scope==='market'?candidates:data.rows).find(row=>row.ticker===ticker);
@@ -423,9 +428,18 @@
     if (packetText) $('detail').querySelector('.detail-head').insertAdjacentHTML('afterend',
       `<section aria-label="Gemeinsame Gegenprüfung"><button type="button" id="download-review-packet" class="cta">${esc(packetLabel)}</button>${pdfLinks?'<p class="pdf-downloads">'+pdfLinks+'</p>':''}<p class="small">Daten, Bewertungsannahmen, Quellen und offene Einwände mit drei getrennten Prüfaufträgen als JSON. Das Paket kannst du hier im Chat zur Gegenprüfung hochladen. Der ursprüngliche Datenstand bleibt erhalten; die Gegenprüfung steht noch aus.</p></section>`);
     $('detail').hidden = false; if(!refresh) $('detail').focus();
-    const downloadPacket = () => fetch(packetPath).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(text => download(text, `InvestorAce_Pruefpaket_${scope}_${ticker.replace(/[^a-zA-Z0-9._-]/g,'_')}.json`, 'application/json'))
-      .catch(() => alert('Prüfpaket konnte nicht geladen werden.'));
+    const downloadPacket = () => fetch(packetPath, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(text => {
+        let packet;
+        try { packet = JSON.parse(text); } catch (_) { throw new Error('json'); }
+        if (packet?.snapshot_sha256 !== storedPacket.sha256 || packet?.snapshot?.ticker !== ticker || packet?.snapshot?.scope !== scope)
+          throw new Error('mismatch');
+        // The raw text is downloaded unchanged: re-serializing would alter numbers such as 80.0.
+        download(text, `InvestorAce_Pruefpaket_${scope}_${ticker.replace(/[^a-zA-Z0-9._-]/g,'_')}.json`, 'application/json');
+      })
+      .catch(error => alert(error.message === 'mismatch'
+        ? 'Prüfpaket gehört nicht zu diesem Seitenstand. Bitte die Seite neu laden.'
+        : 'Prüfpaket konnte nicht geladen werden. Bitte die Seite neu laden.'));
     const topButton = $('selected-review-packet');
     topButton.hidden = !packetText;
     topButton.textContent = packetLabel;

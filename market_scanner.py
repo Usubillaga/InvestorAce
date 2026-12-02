@@ -418,13 +418,18 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
 MACRO_BULK = ('input_series', 'path_points', 'pulse', 'crash_monitor', 'economic_series')
 
 
-def packet_path(scope, ticker):
-    return f"review-packets/{scope}/{re.sub(r'[^A-Za-z0-9._-]', '_', ticker)}.json"
+def packet_path(scope, ticker, packet):
+    """Content-addressed: the file name carries the packet's snapshot hash, so a cached older page can never load a
+    packet of a newer model generation (2 Dec 2026 review: a stale page fetched a newer AAPL packet)."""
+    digest = str(packet.get('snapshot_sha256') or '')[:16]
+    if not re.fullmatch(r'[0-9a-f]{16}', digest):
+        raise ValueError(f'review packet {scope}/{ticker} has no snapshot hash')
+    return f"review-packets/{scope}/{re.sub(r'[^A-Za-z0-9._-]', '_', ticker)}.{digest}.json"
 
 
 def packet_pages(scan):
     """One JSON file per review packet, serialized exactly as the download used to be."""
-    return [(Path(packet_path(scope, ticker)), json.dumps(packet, ensure_ascii=False, allow_nan=False, indent=2))
+    return [(Path(packet_path(scope, ticker, packet)), json.dumps(packet, ensure_ascii=False, allow_nan=False, indent=2))
             for scope, packets in scan.get('review_packets', {}).items() for ticker, packet in packets.items()]
 
 
@@ -434,7 +439,9 @@ def render_scan(scan):
     # in JavaScript changes e.g. 50.0 to 50 and invalidates the snapshot hash.
     # Packets are published as their own files (packet_pages) and fetched on click; the page only lists their paths.
     # Embedding all of them made the page tens of megabytes (user report, 1 Dec 2026).
-    page_data = dict(scan, review_packets={scope: {ticker: packet_path(scope, ticker) for ticker in packets}
+    page_data = dict(scan, review_packets={scope: {ticker: dict(path=packet_path(scope, ticker, packet),
+                                                                 sha256=packet['snapshot_sha256'])
+                                                    for ticker, packet in packets.items()}
         for scope, packets in scan.get('review_packets', {}).items()})
     payload = json.dumps(page_data, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c').replace('&', '\\u0026')
     market = scan.get('market') or {}

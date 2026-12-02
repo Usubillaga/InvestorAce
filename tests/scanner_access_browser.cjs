@@ -49,7 +49,7 @@ const after = [];
       const raw = await fs.readFile(await download.path(),'utf8');
       // Compare bytes rather than reserialized JSON: Python floats and the hash
       // of the archived snapshot must survive each download without changes.
-      assert.equal(raw,await fs.readFile(path.join(root, original.review_packets[scope][ticker]),'utf8'));
+      assert.equal(raw,await fs.readFile(path.join(root, original.review_packets[scope][ticker].path),'utf8'));
       const parsed = JSON.parse(raw);
       assert.equal(parsed.snapshot.scope,scope);
       assert.equal(parsed.snapshot.ticker,ticker);
@@ -68,6 +68,23 @@ const after = [];
       assert.ok((await page.locator('#scanner-rows .ticker').allTextContents()).includes(ticker));
     }
 
+    // A packet of another model generation under this page's file name is rejected, never downloaded (2 Dec 2026).
+    {
+      const entry = original.review_packets.universe.ZTS;
+      const other = Object.entries(original.review_packets.universe).find(([t]) => t !== 'ZTS')[1];
+      await page.route('**/' + entry.path, route => route.fulfill({contentType: 'application/json',
+        body: require('node:fs').readFileSync(path.join(root, other.path), 'utf8')}));
+      await go('?view=universe&ticker=ZTS');
+      let downloaded = false;
+      page.once('download', () => { downloaded = true; });
+      const dialog = page.waitForEvent('dialog');
+      await page.click('#selected-review-packet');
+      const message = await dialog;
+      assert.ok(message.message().includes('gehört nicht zu diesem Seitenstand'));
+      await message.dismiss();
+      assert.equal(downloaded, false);
+      await page.unroute('**/' + entry.path);
+    }
     await go('?view=universe&ticker=ZTS');
     await active('universe','ZTS');
     await unrestricted('universe','ZTS');
