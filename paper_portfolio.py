@@ -10,6 +10,7 @@ import json
 import math
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / 'paper_trades'
@@ -94,6 +95,25 @@ def merge_series(snapshots):
                 if when != partial_day:
                     target[when] = value
     return {s: sorted(v.items()) for s, v in merged.items()}
+
+
+def closing_evidence(series, folder):
+    """Fill archive gaps from dated, post-close daily bars. Archived closes take priority."""
+    merged = {symbol: dict(rows) for symbol, rows in series.items()}
+    for path in sorted(folder.glob('*.json')):
+        record = json.loads(path.read_text(encoding='utf-8'))
+        session = date.fromisoformat(record['session'])
+        retrieved = datetime.fromisoformat(record['retrieved_at'])
+        # These US and Amsterdam quotes were collected after the dated session.
+        if path.stem != session.isoformat() or retrieved.tzinfo is None or retrieved.astimezone(timezone.utc).date() <= session:
+            raise ValueError(f'Unconfirmed closing session in {path}')
+        for symbol, bar in record['bars'].items():
+            day = datetime.fromtimestamp(bar['timestamp'], ZoneInfo(bar['timezone'])).date()
+            close = bar['close']
+            if day != session or not bar['source'] or type(close) not in (int, float) or not math.isfinite(close) or close <= 0:
+                raise ValueError(f'Invalid daily close for {symbol} in {path}')
+            merged.setdefault(symbol, {}).setdefault(session.isoformat(), round(close, 6))
+    return {symbol: sorted(rows.items()) for symbol, rows in merged.items()}
 
 
 def _leg(holdings, series, entry, exit_):
@@ -604,7 +624,7 @@ def site_pages(root, build, *, now=None):
         if stamp >= start:
             snapshots.append(json.loads(path.read_text(encoding='utf-8')))
     snapshots.append(build['record'])
-    series = merge_series(snapshots)
+    series = closing_evidence(merge_series(snapshots), Path(root) / 'paper_trades' / 'closing-evidence')
     results = [evaluate(doc, series, now.date()) for doc in docs]
     pages = [(Path(PAGE), render(results, docs, now=now))]
     if ROUND2_FILES.keys() <= {d['_file'] for d in docs}:
@@ -621,7 +641,7 @@ def main(argv=None):
     parser.add_argument('--as-of', help='valuation date (YYYY-MM-DD); default: each exit date')
     args = parser.parse_args(argv)
     snapshots = [json.loads(Path(p).read_text(encoding='utf-8')) for p in sorted(glob.glob(str(ROOT / 'history/runs/*.json')))]
-    series = merge_series(snapshots)
+    series = closing_evidence(merge_series(snapshots), FOLDER / 'closing-evidence')
     for doc in load():
         as_of = date.fromisoformat(args.as_of) if args.as_of else None
         print(report(evaluate(doc, series, as_of)))
