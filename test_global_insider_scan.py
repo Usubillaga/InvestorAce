@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 import global_insider_scan as g
 
 class GlobalInsiderTests(unittest.TestCase):
@@ -41,6 +41,12 @@ class GlobalInsiderTests(unittest.TestCase):
         self.assertEqual(g.manual_row(row).kind,'manual_market_purchase')
         for bad in ({'source_url':'https://www.jpx.co.jp.evil.example/fake'},{'classification':'ownership_increase'},{'reference':''}):
             self.assertIsNone(g.manual_row(row|bad))
+    def test_sec_completed_new_york_days_on_monday_and_utc_rollover(self):
+        monday=datetime(2026,11,30,13,35,tzinfo=timezone.utc)
+        self.assertEqual(g.sec_filing_days(monday.date(),3,monday),[date(2026,11,27),date(2026,11,25),date(2026,11,24)])
+        utc_tuesday=datetime(2026,12,1,1,0,tzinfo=timezone.utc)
+        self.assertEqual(g.sec_filing_days(utc_tuesday.date(),1,utc_tuesday),[date(2026,11,27)])
+
     def test_bad_source_is_not_reported_as_empty_complete(self):
         def down(*args):
             raise OSError('not available')
