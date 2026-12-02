@@ -1,0 +1,27 @@
+name: Global insider disclosures
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 13 * * 1-5'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_global_insider_scan test_bafin_insider test_sweden_insider
+      - name: Scan official sources without orders or a site deployment
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: |
+          python3 global_insider_scan.py --as-of "$(date -u +%F)" --days 3 --sec-limit 800 --cn-pages 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-insider-report
+          path: reports/global-insider/
+          retention-days: 7
+          if-no-files-found: error

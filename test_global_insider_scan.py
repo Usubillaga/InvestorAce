@@ -1,0 +1,96 @@
+import json
+import unittest
+from datetime import date, datetime, timezone
+import global_insider_scan as g
+
+class GlobalInsiderTests(unittest.TestCase):
+    def test_sec_index_valid_dates_and_accessions(self):
+        rows = g.parse_index('CIK|Company Name|Form Type|Date Filed|Filename\n----\n10|C|4|2026-12-01|edgar/data/10/0000000010-26-000001.txt\n10|C|4/A|20261201|edgar/data/11/0000000010-26-000001.txt\n10|C|8-K|2026-12-01|edgar/data/10/0000000010-26-000003.txt', date(2026,12,1))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][1], '4/A')
+
+    def test_sec_purchase_not_claimed_on_exchange(self):
+        def tx(code,side,price='8',tag='nonDerivativeTransaction'):
+            return f'<{tag}><transactionDate><value>2026-12-01</value></transactionDate><transactionCoding><transactionCode>{code}</transactionCode></transactionCoding><transactionAmounts><transactionShares><value>100</value></transactionShares><transactionPricePerShare><value>{price}</value></transactionPricePerShare><transactionAcquiredDisposedCode><value>{side}</value></transactionAcquiredDisposedCode></transactionAmounts></{tag}>'
+        xml='<ownershipDocument><issuer><issuerCik>12</issuerCik><issuerName>Issuer</issuerName><issuerTradingSymbol>ABC</issuerTradingSymbol></issuer><reportingOwner><reportingOwnerId><rptOwnerCik>3</rptOwnerCik><rptOwnerName>Owner</rptOwnerName></reportingOwnerId></reportingOwner><nonDerivativeTable>'+tx('P','A')+tx('P','D')+tx('A','A')+tx('M','A')+tx('P','A','0')+tx('P','A','8','derivativeTransaction')+'</nonDerivativeTable></ownershipDocument>'
+        args=(xml,'edgar/data/12/0000000012-26-000001.txt')
+        rows=g.sec_rows(*args,'4',date(2026,12,1))
+        self.assertEqual([(x.kind,x.ticker,x.price) for x in rows],[('purchase_venue_unknown','ABC','8')])
+        self.assertEqual(g.sec_rows(*args,'4/A',date(2026,12,1))[0].kind,'amendment_review')
+
+    def test_sec_japan_issuer_separate_from_reporting_and_execution_venue(self):
+        def filing(cik, foreign_symbol, header='', code='P'):
+            return f"""<SEC-HEADER>example
+REPORTING-OWNER:
+    OWNER DATA:
+        CENTRAL INDEX KEY: 42
+        STATE OF INCORPORATION: M0
+{header}
+</SEC-HEADER>
+<ownershipDocument>
+<issuer><issuerCik>{cik}</issuerCik><issuerName>Issuer</issuerName>
+<issuerTradingSymbol>ABC</issuerTradingSymbol>
+<issuerForeignTradingSymbol>{foreign_symbol}</issuerForeignTradingSymbol></issuer>
+<reportingOwner><reportingOwnerId><rptOwnerCik>42</rptOwnerCik>
+<rptOwnerName>Owner</rptOwnerName></reportingOwnerId></reportingOwner>
+<nonDerivativeTable><nonDerivativeTransaction>
+<transactionDate><value>2026-06-01</value></transactionDate>
+<transactionCoding><transactionCode>{code}</transactionCode></transactionCoding>
+<transactionAmounts><transactionShares><value>13.159</value></transactionShares>
+<transactionPricePerShare><value>38.22</value></transactionPricePerShare>
+<transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
+</nonDerivativeTransaction></nonDerivativeTable></ownershipDocument>"""
+        def rows(doc):
+            return g.sec_rows(doc, 'edgar/data/42/0000000042-26-000001.txt', '4', date(2026,6,2))
+        header = "ISSUER:\n    COMPANY DATA:\n        CENTRAL INDEX KEY: 0000000099\n        STATE OF INCORPORATION: M0"
+        for doc, cik, symbol in [(filing('0000000099', '7203', header), '99', '7203'),
+                                 (filing('0001070304', 'TSE: 8591'), '1070304', 'TSE: 8591')]:
+            e, = rows(doc)
+            self.assertEqual((e.source, e.market, e.issuer_country, e.issuer_cik,
+                              e.issuer_foreign_symbol, e.kind, e.venue_mic, e.currency),
+                             ('SEC Form 4','JP-ISSUER','JP',cik,symbol,'purchase_venue_unknown',None,None))
+        for bad in (filing('77','TSE: 7203'), filing('88','7203',header)):
+            e, = rows(bad)
+            self.assertEqual(e.market,'SEC')
+            self.assertIsNone(e.issuer_country)
+        self.assertEqual(rows(filing('1094517','7203',code='A')), [])
+
+    def test_shanghai_explicit_secondary_purchase_only(self):
+        row=dict(COMPANY_CODE='688772',COMPANY_ABBR='Issuer',NAME='Insider',DUTY='Executive',STOCK_TYPE='A股',
+                 CURRENCY_TYPE='人民币',CHANGE_NUM='137761',CURRENT_AVG_PRICE='14.525',CHANGE_REASON='二级市场买卖',
+                 CHANGE_DATE='2026-11-30',FORM_DATE='2026-12-02')
+        self.assertEqual(g.sse_row(row).amount,'2000978.525')
+        for change in ({'CHANGE_NUM':'-1'},{'CHANGE_REASON':'股权激励实施'},{'STOCK_TYPE':'B股'},{'CURRENT_AVG_PRICE':'0'}):
+            self.assertIsNone(g.sse_row(row|change))
+
+    def test_shenzhen_ten_thousand_units_and_self_only(self):
+        row=dict(zqdm='002353',zqjc='Issuer',ggxm='Insider',gdxm='Insider',gxlb='本人',zw='Director',
+                 bdgs='1.32',bdjj='75.54',bdyy='竞价交易',jyrq='2026-12-01')
+        a=g.szse_row(row)
+        self.assertEqual((a.shares,a.amount,a.quantity_precision),('13200','997128','rounded_source'))
+        for data in ({'gxlb':'配偶'},{'bdyy':'股权激励'},{'bdgs':'-1'},{'bdjj':'0'},{'zqdm':'200001'}):
+            self.assertIsNone(g.szse_row(row|data))
+
+    def test_manual_requires_official_link_and_no_unclassified(self):
+        row=dict(market='JP',ticker='1234',issuer='Issuer',owner='Director',role='director',transaction_date='2026-12-01',
+                 publication_date='2026-12-02',shares='10',price='12.7',currency='JPY',classification='market_purchase',
+                 source_url='https://www.jpx.co.jp/example',reference='file page 2')
+        self.assertEqual(g.manual_row(row).kind,'manual_market_purchase')
+        for bad in ({'source_url':'https://www.jpx.co.jp.evil.example/fake'},{'classification':'ownership_increase'},{'reference':''}):
+            self.assertIsNone(g.manual_row(row|bad))
+    def test_sec_completed_new_york_days_on_monday_and_utc_rollover(self):
+        monday=datetime(2026,11,30,13,35,tzinfo=timezone.utc)
+        self.assertEqual(g.sec_filing_days(monday.date(),3,monday),[date(2026,11,27),date(2026,11,25),date(2026,11,24)])
+        utc_tuesday=datetime(2026,12,1,1,0,tzinfo=timezone.utc)
+        self.assertEqual(g.sec_filing_days(utc_tuesday.date(),1,utc_tuesday),[date(2026,11,27)])
+
+    def test_bad_source_is_not_reported_as_empty_complete(self):
+        def down(*args):
+            raise OSError('not available')
+        d=date(2026,12,1)
+        self.assertEqual(g.sec_scan(d,1,1,'test',fetch=down)[1]['status'],'unavailable')
+        self.assertEqual(g.china_scan('CN-SH',d,1,1,fetch=down)[1]['status'],'unavailable')
+        payload={'result':[{'CHANGE_DATE':'2026-11-30'}],'pageHelp':{'pageCount':1,'pageNo':1}}
+        self.assertEqual(g.china_scan('CN-SH',d,1,1,fetch=lambda *a:json.dumps(payload))[1]['status'],'unavailable')
+
+if __name__=='__main__': unittest.main()
