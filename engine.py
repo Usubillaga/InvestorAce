@@ -23,6 +23,7 @@ import decision_view as DECISION_VIEW
 import dashboard_view as DASHBOARD_VIEW
 import opportunity as OPPORTUNITY
 import opportunity_view as OPPORTUNITY_VIEW
+import cycle_shadow as CYCLE_SHADOW
 import earnings_view as EARNINGS_VIEW
 import valuation_map as VALUATION_MAP
 import sec_quarters as SEC_QUARTERS
@@ -1139,6 +1140,25 @@ def opportunity(d, *, regime, as_of=None, weights=None):
     return result
 
 
+def cycle_comparison(ticker, row, official, packets, *, regime, weights=None):
+    """Attach the pilot to display packets only. Ranking still uses v18.1."""
+    if ticker not in packets and not row.get('midcycle'):
+        return official
+    spec = dict(affinity=AFF,duration=DUR_W,balance=BS_W,payout=PAY_W,
+                multiplier=REGIME_SECTOR_MULT,clamp=REGIME_DURATION_CLAMP,
+                version=REGIME_MODEL_VERSION)
+    as_of = ASSESSMENT.timestamp(official['as_of'])
+
+    def recalculate(pe):
+        changed = copy.deepcopy(row)
+        changed['dynamic_analysis']['metrics']['valuation_pe'] = pe
+        return OPPORTUNITY.assess(changed,regime=regime,spec=spec,as_of=as_of,weights=weights)
+
+    shadow = CYCLE_SHADOW.compare(packets.get(ticker),official,row,cutoff=as_of.date(),
+                                  recalculate=recalculate)
+    return dict(official,cycle_shadow=shadow)
+
+
 # Frozen fixtures catch coefficient/clamp drift. These examples intentionally include
 # the three names that exposed the v2 regression plus explicit clamp boundaries.
 REGIME_GOLDEN = (
@@ -2083,8 +2103,10 @@ def observation(macro, bundle, captured_at=None):
                    for t, d in DATA.items()}
     current_regime = macro.get('regime') if macro.get('ok') else None
     regime_weights = macro.get('regime_weights') if macro.get('ok') else None
+    packet = CYCLE_SHADOW.load(bundle['sources'].get('cycle_shadow_inputs.json', '{}'))
     rec = {t: dict(price=d.get('price'), ngv=ngv(d), cover=cover(d), cushion=cushion(d),
-                   opportunity=opportunity(d,regime=current_regime,as_of=cutoff,weights=regime_weights),
+                   opportunity=cycle_comparison(t,d,opportunity(d,regime=current_regime,as_of=cutoff,weights=regime_weights),
+                                                packet,regime=current_regime,weights=regime_weights),
                    score=score(d), raw_verdict=legacy_verdict(t,d)[0], risk=risk(d),
                    verdict=verdict(t,d,assessed=assessments[t])[0], assessment=assessments[t],
                    regime=regime_scores(d), weight=d.get('weight'),
@@ -2882,6 +2904,10 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
     cur_reg = M.get('regime') if M.get('ok') else None
     opportunities = {t: opportunity(d,regime=cur_reg,weights=M.get('regime_weights') if M.get('ok') else None)
                      for t,d in DATA.items()}
+    packets = CYCLE_SHADOW.load()
+    opportunities = {t: cycle_comparison(t,DATA[t],idea,packets,regime=cur_reg,
+                        weights=M.get('regime_weights') if M.get('ok') else None)
+                     for t,idea in opportunities.items()}
     rows = []
     ranked = sorted(DATA.items(), key=lambda kv: OPPORTUNITY.rank_order(opportunities[kv[0]], kv[0]))
     for i,(t,d) in enumerate(ranked, 1):
