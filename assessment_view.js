@@ -67,7 +67,7 @@
     if(!Number.isFinite(captured)||captured>at||qstatus!=='DATED'||!fiscalCurrent){
       Object.assign(item,{score:null,label:null,score_lower:null,score_upper:null,uncapped_score:null,
         fundamental_score:null,valuation_score:null,current_fit:null,current_fit_bounds:null,
-        regime_fit:{},regime_fit_bounds:{},implied_growth_pct:null,quote_status:qstatus,status:'PARTIAL',withdrawn:true});
+        regime_fit:{},regime_fit_bounds:{},implied_growth_pct:null,price_thresholds:null,quote_status:qstatus,status:'PARTIAL',withdrawn:true});
       for(const key of ['valuation_pe','reported_pe','fcf_yield_pct','market_cap','cover_pct','earnings_yield_pct','shareholder_yield_pct']) delete item.metrics?.[key];
       if(item.profile) item.profile.tags=item.profile.tags.filter(x=>x!=='VALUE');
       for(const c of item.components||[]) if(['fcfy','pe','expectations','macro','r'].includes(c.key))

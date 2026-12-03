@@ -352,7 +352,7 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
             sources=_safe_sources(source_valuation.get('sources', []) + note.get('sources', [])),
             thesis=note.get('thesis') or '', counterargument=note.get('counterargument') or '',
             next_check=note.get('next_check') or 'Primärquellen, nachhaltigen Cashflow, Aktienzahl und Bewertungsbasis prüfen.',
-            notes_as_of=notes.get('as_of') if note else None,
+            notes_as_of=(note.get('as_of') or notes.get('as_of')) if note else None,
             model_note=raw.get('boot_note') or '', score_components=explanation.get('components', [])))
         rows[-1]['dynamic_analysis'] = copy.deepcopy(raw.get('dynamic_analysis'))
         rows[-1]['opportunity'] = OPPORTUNITY.project(output.get('opportunity'),as_of=as_of)
