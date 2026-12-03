@@ -1,6 +1,6 @@
 """Research-only, matched-universe SEC earnings-yield comparison. No orders."""
 import argparse
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import math

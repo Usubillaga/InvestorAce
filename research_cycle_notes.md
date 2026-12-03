@@ -30,7 +30,7 @@ Die Signaljahre 2022–2025 bilden eine deskriptive Teilprobe, kein Out-of-Sampl
 
 Python 3.10+; keine Drittbibliotheken oder Konto-/Handelszugriffe.
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python -m unittest -v research_cycle_test.py
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_research_cycle.py
 python research_cycle_backtest.py --cache /tmp/cycle-cache \
   --download --sec-user-agent "Organisation analyst@example.org" \
   --out /tmp/cycle-results.json
