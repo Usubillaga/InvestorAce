@@ -51,3 +51,13 @@ test('scanner status vocabulary distinguishes reviewed and unresolved research',
   assert.equal(statusLabel({review_status:'REVIEW_REQUIRED',objections:[{severity:'major',status:'open'}]},'de'),'Einwände offen');
   assert.equal(statusLabel({review_status:'REVIEW_REQUIRED'},'de'),'Ungeprüft');
 });
+test('expired opportunity drops model entry thresholds before any DOM refresh',()=>{
+  const {projectOpportunity} = require('../assessment_view.js');
+  const stored={schema:'opportunity-v18.1',as_of:'2026-10-20T16:15:00Z',
+    price:100,quote_observed_at:'2026-10-20T15:40:00Z',financial_period:'2026-08-31',
+    label:'Buy',score:8,price_thresholds:{buy:120},profile:{tags:['VALUE']},components:[]};
+  const result=projectOpportunity(stored,{now:'2026-10-24T15:40:01Z'});
+  assert.equal(result.label,null);
+  assert.equal(result.price_thresholds,null);
+  assert.equal(stored.price_thresholds.buy,120);
+});

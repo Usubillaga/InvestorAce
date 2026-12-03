@@ -4,11 +4,19 @@
   "entries": {
     "ADBE": {
       "issuer": "Adobe",
-      "thesis": "[Sicher] Q3 FY2026: Umsatz 6,76 Mrd. USD, +13 % berichtet, und operativer Cashflow 2,52 Mrd. USD. [Wahrscheinlich] Wiederkehrende Kreativitäts- und Produktivitätsumsätze machen Adobe zu einer prüfenswerten Cashflow-Idee.",
-      "counterargument": "[Wahrscheinlich] KI-Wettbewerb kann Zahlungsbereitschaft und Wachstum schwächen. Der gespeicherte Score 7,88 ist ein fester Gesamtscore; daraus lässt sich noch keine bestätigte günstige Bewertung ableiten.",
-      "next_check": "Acht Scorekategorien aus dem aktuellen Bericht rekonstruieren; nachhaltigen Cashflow, Aktienvergütung und aktuelle Verwässerung statt älterer Aktienzahlen abstimmen. Umsatzwachstum nicht als Cashflow-Cushion behandeln.",
-      "sources": [{"title": "Adobe Q3 FY2026 earnings release", "published_at": "2026-09-10", "url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01906202/au56y4ter.pdf"}],
-      "objections": []
+      "as_of": "2026-12-03",
+      "thesis": "Q3 FY2026: Umsatz 6,76 Mrd. USD (+13 %), ARR 27,50 Mrd. USD (+11,2 %), operative GAAP-Marge 34,8 % (−1,5 Prozentpunkte). Der TTM-Cashflow von 10,806 Mrd. USD abzüglich 0,214 Mrd. USD Investitionen und 2,071 Mrd. USD Aktienvergütung ergibt 8,521 Mrd. USD vor Akquisitionen. Der 10-Q nennt 389,2 Mio. Aktien zum 18.09.2026.",
+      "counterargument": "Beim archivierten Schlusskurs von 222,81 USD am 02.12. ergab das automatische v18.1-Modell einen Buy (8,31/10); es war kein freigegebener Einstieg. Seine Modellgrenze von 365,74 USD ist kein fairer Wert. Das separate DCF-Szenario der Infografik kam mit 0 % Wachstum in den ersten fünf Jahren, 10,5 % Eigenkapitalkosten und 2 % Terminalwachstum auf rund 241 USD; 205 USD sind die auf volle Dollar abgerundete Grenze mit 15 % Sicherheitspuffer. Der DCF des Scanners nahm 15 % statt 0 % Wachstum an. Die operative Marge sank trotz höherem Umsatz; die Erträge aus KI und der nachhaltige Cashflow sind noch nicht belegt.",
+      "next_check": "Nach dem FY26-Bericht am 09.12. organisches Wachstum, einschließlich der Trennung von Semrush, sowie Aktienvergütung, Margen, Wachstum des Cashflows in vergleichbarer Abgrenzung und Aktienbestand prüfen. Bis dahin bleibt die Bewertung ungeprüft.",
+      "sources": [
+        {"title": "Adobe Q3 FY2026 earnings release", "published_at": "2026-09-10", "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm"},
+        {"title": "Adobe Form 10-Q (Aug. 28, 2026)", "published_at": "2026-09-22", "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"},
+        {"title": "Adobe Q4 FY2025 earnings release", "published_at": "2025-12-10", "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000135/adbeex991q425.htm"},
+        {"title": "Adobe FY2026 earnings date", "published_at": "2026-11-30", "url": "https://www.businesswire.com/news/home/20261130782590/en/"}
+      ],
+      "objections": [
+        {"id": "ADBE-NORM", "severity": "major", "status": "open", "message": "Der aktuelle TTM-Cashflow nach Aktienvergütung ist nachgerechnet, aber noch kein nachhaltiger Cashflow. Gleiches gilt für die extrapolierte historische Wachstumsrate.", "resolution_required": "Saisonale Working-Capital-Effekte, Semrush und bezahlte KI-Monetarisierung abgrenzen; Prognose unabhängig gegenprüfen."}
+      ]
     },
     "NVDA": {
       "issuer": "NVIDIA",
