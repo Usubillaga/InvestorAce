@@ -192,6 +192,44 @@ def decision_context(item):
     return '<p data-opportunity-field="decision-context">'+escape(text)+'</p>'
 
 
+def cycle_shadow(item):
+    shadow=item.get('cycle_shadow')
+    if not shadow:
+        return ''
+    kind=dict(SECULAR='Secular',CYCLICAL='Cyclical',COMMODITY='Existing commodity model',
+              REVIEW='Needs review',UNKNOWN='Insufficient comparable history')[shadow['kind']]
+    bits=['<p class="opportunity-metrics"><b>Cycle comparison (research only)</b> · <span>'+kind+'</span>']
+    if shadow.get('period'):
+        for name,value,unit in (
+                ('Annual operating margin',shadow.get('margin'),'%'),
+                ('Margin standard deviation',shadow.get('dispersion_pp'),' pp'),
+                ('Worst operating profit decline',shadow.get('drawdown_pct'),'%'),
+                ('Normalized operating margin',shadow.get('normal_margin'),'%'),
+                ('Cycle position vs prior decade',shadow.get('position_pp'),' pp')):
+            if value is not None:
+                bits.append(' · <span>'+name+'</span> '+number(value,1)+unit)
+        bits.append(' · '+escape(shadow['window_start'])+' → '+escape(shadow['period']))
+    if shadow['status']=='UNCHANGED':
+        bits.append(' · <span>Official valuation retained</span>')
+    if shadow.get('normalized_pe') is not None and not item.get('withdrawn'):
+        bits.append(' <span data-opportunity-field="cycle-valuation">· <span>Annual P/E / normalized P/E</span> '
+                    +number(shadow['original_pe'],1)+'× / '+number(shadow['normalized_pe'],1)+'×')
+        if shadow['status']=='SENSITIVITY':
+            label=shadow.get('comparison_label')
+            bits.extend([' · <span>Shadow score</span> '+interval(shadow['score'],*shadow['bounds'])])
+            if label:
+                bits.append(' ('+escape(label)+')')
+            if shadow.get('differs'):
+                bits.append(' · <strong>Differs from official label</strong>')
+        else:
+            bits.append(' · <span>No shadow score: unmatched valuation inputs</span>')
+        bits.append('</span>')
+    for i,url in enumerate(shadow.get('sources',[]),1):
+        if url.startswith('https://'):
+            bits.append(' · <a href="'+escape(url,quote=True)+'" rel="noopener noreferrer">Source '+str(i)+'</a>')
+    return ''.join(bits)+'</p>'
+
+
 def detail(ticker,item):
     rows = []
     mix = item.get('regime_weights') or {}
@@ -205,7 +243,7 @@ def detail(ticker,item):
     return ('<details class="opportunity-stock decision-stock" id="opportunity-'+escape(ticker,quote=True)
         +'" data-opportunity="'+escape(ticker,quote=True)+'"><summary><b class="tk">'+escape(ticker)+'</b> '
         +signal(item)+' · '+score(item)+'</summary>'+tags(item)+metrics(item)
-        +conflicts(ticker, item)+decision_context(item)
+        +conflicts(ticker, item)+decision_context(item)+cycle_shadow(item)
         +'<p class="opportunity-metrics">P/E proxy = market capitalization / corresponding net income, '
         'capped at operating income when non-operating gains lift net income above it. '
         'Commodity valuation and growth use cycle averages where available. Financial period: '

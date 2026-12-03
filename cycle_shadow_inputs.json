@@ -1,0 +1,169 @@
+{
+  "MU": {
+    "currency": "USD",
+    "cycle_evidence": true,
+    "sources": [
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+      "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+    ],
+    "years": [
+      {
+        "end": "2016-09-01",
+        "filed": "2016-10-28",
+        "sales": 12399.0,
+        "ebit": 168.0,
+        "accession": "0000723125-16-000269"
+      },
+      {
+        "end": "2017-08-31",
+        "filed": "2017-10-26",
+        "sales": 20322.0,
+        "ebit": 5868.0,
+        "accession": "0000723125-17-000131"
+      },
+      {
+        "end": "2018-08-30",
+        "filed": "2018-10-15",
+        "sales": 30391.0,
+        "ebit": 14994.0,
+        "accession": "0000723125-18-000092"
+      },
+      {
+        "end": "2019-08-29",
+        "filed": "2019-10-17",
+        "sales": 23406.0,
+        "ebit": 7376.0,
+        "accession": "0000723125-19-000094"
+      },
+      {
+        "end": "2020-09-03",
+        "filed": "2020-10-19",
+        "sales": 21435.0,
+        "ebit": 3003.0,
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "end": "2021-09-02",
+        "filed": "2021-10-08",
+        "sales": 27705.0,
+        "ebit": 6283.0,
+        "accession": "0000723125-21-000065"
+      },
+      {
+        "end": "2022-09-01",
+        "filed": "2022-10-07",
+        "sales": 30758.0,
+        "ebit": 9702.0,
+        "accession": "0000723125-22-000048"
+      },
+      {
+        "end": "2023-08-31",
+        "filed": "2023-10-06",
+        "sales": 15540.0,
+        "ebit": -5745.0,
+        "accession": "0000723125-23-000054"
+      },
+      {
+        "end": "2024-08-29",
+        "filed": "2024-10-04",
+        "sales": 25111.0,
+        "ebit": 1304.0,
+        "accession": "0000723125-24-000027"
+      },
+      {
+        "end": "2025-08-28",
+        "filed": "2025-10-03",
+        "sales": 37378.0,
+        "ebit": 9770.0,
+        "accession": "0000723125-25-000028"
+      },
+      {
+        "end": "2026-09-03",
+        "provider_period_alias": "2026-08-31",
+        "filed": "2026-10-09",
+        "sales": 133188.0,
+        "ebit": 99340.0,
+        "accession": "0000723125-26-000023",
+        "pretax": 99671.0,
+        "tax": 14761.0,
+        "net": 84969.0
+      }
+    ]
+  },
+  "WKL": {
+    "currency": "EUR",
+    "cycle_evidence": false,
+    "sources": [
+      "https://assets.contenthub.wolterskluwer.com/api/public/content/cd4b40bb29da4967a34ff3e863148949#page=110",
+      "https://www.wolterskluwer.com/en/investors/financials/5-year-key-figures"
+    ],
+    "years": [
+      {
+        "end": "2016-12-31",
+        "filed": "2021-06-30",
+        "sales": 4286,
+        "ebit": 766
+      },
+      {
+        "end": "2017-12-31",
+        "filed": "2021-06-30",
+        "sales": 4368,
+        "ebit": 830
+      },
+      {
+        "end": "2018-12-31",
+        "filed": "2021-06-30",
+        "sales": 4259,
+        "ebit": 967
+      },
+      {
+        "end": "2019-12-31",
+        "filed": "2021-06-30",
+        "sales": 4612,
+        "ebit": 908
+      },
+      {
+        "end": "2020-12-31",
+        "filed": "2021-06-30",
+        "sales": 4603,
+        "ebit": 972
+      },
+      {
+        "end": "2021-12-31",
+        "filed": "2026-03-31",
+        "sales": 4771,
+        "ebit": 1012
+      },
+      {
+        "end": "2022-12-31",
+        "filed": "2026-03-31",
+        "sales": 5453,
+        "ebit": 1333
+      },
+      {
+        "end": "2023-12-31",
+        "filed": "2026-03-31",
+        "sales": 5584,
+        "ebit": 1323
+      },
+      {
+        "end": "2024-12-31",
+        "filed": "2026-03-31",
+        "sales": 5916,
+        "ebit": 1441
+      },
+      {
+        "end": "2025-12-31",
+        "filed": "2026-03-31",
+        "sales": 6125,
+        "ebit": 1735
+      }
+    ]
+  },
+  "NVDA": {
+    "years": []
+  },
+  "SNDK": {
+    "years": []
+  }
+}

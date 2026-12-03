@@ -44,7 +44,7 @@ def model_bundle(root):
     for p in sorted(Path(root).glob('requirements*.txt')):
         sources[p.name] = p.read_text(encoding='utf-8')
     for name in ('monitoring_status.json', 'source_reviews.json', 'enagas_review.json',
-                 'assessment_reviews.json', 'scanner_notes.json', 'assessment_view.js'):
+                 'assessment_reviews.json', 'scanner_notes.json', 'cycle_shadow_inputs.json', 'assessment_view.js'):
         register = Path(root) / name
         if register.exists():
             sources[register.name] = register.read_text(encoding='utf-8')
