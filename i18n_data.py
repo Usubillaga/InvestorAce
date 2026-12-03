@@ -1526,3 +1526,14 @@ TRANSLATIONS['es'].update({'Colour = InvestorAce model band': 'Color = banda del
 TRANSLATIONS['de'].update({'Cycle comparison (research only)': 'Zyklusvergleich (nur Forschung)', 'Secular': 'Säkular', 'Cyclical': 'Zyklisch', 'Existing commodity model': 'Bestehendes Rohstoffmodell', 'Needs review': 'Prüfung erforderlich', 'Insufficient comparable history': 'Zu wenig vergleichbare Historie', 'Annual operating margin': 'Operative Jahresmarge', 'Margin standard deviation': 'Standardabweichung der Marge', 'Worst operating profit decline': 'Größter operativer Gewinneinbruch', 'Normalized operating margin': 'Normierte operative Marge', 'Cycle position vs prior decade': 'Zyklusposition zum vorherigen Jahrzehnt', 'Official valuation retained': 'Offizielle Bewertung beibehalten', 'Annual P/E / normalized P/E': 'Jahres-KGV / normiertes KGV', 'Shadow score': 'Schattenscore', 'Differs from official label': 'Weicht vom offiziellen Label ab', 'No shadow score: unmatched valuation inputs': 'Kein Schattenscore: Bewertungsgrundlagen nicht abgestimmt'})
 
 TRANSLATIONS['es'].update({'Cycle comparison (research only)': 'Comparación cíclica (solo investigación)', 'Secular': 'Secular', 'Cyclical': 'Cíclica', 'Existing commodity model': 'Modelo de materias primas vigente', 'Needs review': 'Requiere revisión', 'Insufficient comparable history': 'Historial comparable insuficiente', 'Annual operating margin': 'Margen operativo anual', 'Margin standard deviation': 'Desviación estándar del margen', 'Worst operating profit decline': 'Mayor caída del beneficio operativo', 'Normalized operating margin': 'Margen operativo normalizado', 'Cycle position vs prior decade': 'Posición cíclica frente a década anterior', 'Official valuation retained': 'Valoración oficial sin cambios', 'Annual P/E / normalized P/E': 'PER anual / PER normalizado', 'Shadow score': 'Puntuación paralela', 'Differs from official label': 'Difiere de la señal oficial', 'No shadow score: unmatched valuation inputs': 'Sin puntuación paralela: bases de valoración no conciliadas'})
+
+TRANSLATIONS['de'].update({
+ 'Model threshold: Buy': 'Modellgrenze für Buy', 'Model threshold: Strong Buy': 'Modellgrenze für Strong Buy',
+ 'Model band boundary, not a fair value or approved entry. Price inputs and cover-based regime fit are recalculated.':
+ 'Modellgrenze, kein fairer Wert und kein freigegebener Einstieg. Kursabhängige Eingaben und Regime-Eignung werden neu berechnet.',
+})
+TRANSLATIONS['es'].update({
+ 'Model threshold: Buy': 'Límite del modelo para Buy', 'Model threshold: Strong Buy': 'Límite del modelo para Strong Buy',
+ 'Model band boundary, not a fair value or approved entry. Price inputs and cover-based regime fit are recalculated.':
+ 'Límite de la categoría, no valor razonable ni entrada aprobada. Se recalculan los datos ligados al precio y el encaje con el régimen.',
+})

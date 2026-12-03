@@ -1,4 +1,5 @@
 """Compact, reusable rendering for the versioned opportunity signal."""
+from decimal import Decimal, ROUND_FLOOR
 from html import escape
 
 CSS = """
@@ -64,10 +65,11 @@ def entry(item):
             return ''
         limit = (t.get('scan') or [None, None])[1]
         edge = ', scan limit' if limit and value >= price*limit*(1-1e-9) else ''
-        return name+' ≤ '+number(value)+' ('+('%+.0f' % (100*(value/price-1)))+'% vs price'+edge+')'
+        shown = Decimal(str(value)).quantize(Decimal('0.01'), rounding=ROUND_FLOOR)
+        return name+' ≤ '+format(shown, '.2f')+' ('+('%+.0f' % (100*(float(shown)/price-1)))+'% vs price'+edge+')'
     if not t or t.get('basis') is None:
         return '<span class="opportunity-metrics" data-opportunity-field="entry">Buy price unavailable</span>'
-    parts = [x for x in (level('Buy', t.get('buy')), level('Strong Buy', t.get('strong_buy'))) if x]
+    parts = [x for x in (level('Model threshold: Buy', t.get('buy')), level('Model threshold: Strong Buy', t.get('strong_buy'))) if x]
     if not parts:
         return ('<span class="opportunity-metrics" data-opportunity-field="entry">No price reaches Buy: '
                 +escape(t.get('blocker') or '')+'</span>')
@@ -248,8 +250,7 @@ def detail(ticker,item):
         +escape(item.get('financial_period') or 'Unavailable')+' · '+escape(item.get('cash_flow_policy') or '')
         +'. Required growth (reverse DCF): <span data-opportunity-field="growth">'
         +number(item.get('implied_growth_pct'))+'%</span>.</p>'
-        +'<p>'+entry(item)+' <small class="opportunity-metrics">Re-scored at each price; quality, '
-        'balance sheet, growth and regime affinity held at today\'s values.</small></p>'
+        +'<p>'+entry(item)+' <small class="opportunity-metrics">Model band boundary, not a fair value or approved entry. Price inputs and cover-based regime fit are recalculated.</small></p>'
         +'<div class="tw"><table><thead><tr><th>Regime</th><th>Fit /100</th><th>Weight</th></tr></thead><tbody data-opportunity-field="regimes">'
         +''.join(rows)+'</tbody></table></div>'
         +'<div class="tw"><table><thead><tr><th>Component</th><th>Value /10</th><th>Weight</th><th>Contribution</th></tr></thead>'

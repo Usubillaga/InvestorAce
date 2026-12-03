@@ -341,7 +341,7 @@
   }
   function universeDetail(r) {
     const objections = r.objections.filter(x => !['verified','rejected'].includes(x.status));
-    return `<div class="detail-head"><div><p class="eyebrow">ANALYSE & GEGENPRÜFUNG</p><h2 id="detail-title">${esc(r.issuer)} <span class="small">${esc(r.listing)}</span></h2>${badge(r.model_band)} <span class="small">Modellscore ${num(r.model_score)} · ${status(r)}</span></div><button id="close-detail" aria-label="Analyse schließen">Schließen ×</button></div>
+    return `<div class="detail-head"><div><p class="eyebrow">ANALYSE & GEGENPRÜFUNG</p><h2 id="detail-title">${esc(r.issuer)} <span class="small">${esc(r.listing)}</span></h2>${badge(opportunityBand(r))} <span class="small">${r.opportunity ? 'Automatisches Signal · ' + scoreText(r.opportunity) + ' / 10' : 'Altmodell · ' + num(r.model_score)} · ${status(r)}${r.assessment?.new_entry_eligible ? '' : ' · Kein freigegebener Einstieg'}</span></div><button id="close-detail" aria-label="Analyse schließen">Schließen ×</button></div>
       ${r.opportunity_html||''}
       ${dynamicAnalysis(r.dynamic_analysis)}
       <div class="detail-grid"><div><h3>Warum auf die Prüfliste?</h3><p>${esc(r.thesis || 'Der gespeicherte Modellscore setzt diesen Titel auf die Prüfliste. Eine aktuelle, belegte Investmentthese wurde für den Scanner noch nicht erstellt.')}</p><h3>Stärkstes Gegenargument</h3><p>${esc(r.counterargument || 'Noch keine dokumentierte Gegenprüfung. Ein hoher Modellscore belegt weder einen Burggraben noch einen attraktiven Kaufpreis.')}</p><h3>Nächster Nachweis</h3><p>${esc(r.next_check)}</p>${r.notes_as_of ? `<p class="small">Research-Notiz vom ${esc(r.notes_as_of)}</p>` : ''}</div>
