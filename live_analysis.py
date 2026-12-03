@@ -7,7 +7,7 @@ again. Sources, dates and assumptions travel with every result.
 from __future__ import annotations
 
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from urllib.parse import quote as urlquote
 
@@ -543,13 +543,31 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
     if (None in (ocf, capex, fcf) or capex < 0 or abs(ocf-capex-fcf) > 1. or
             positive_number(inputs.get('shares')) is None):
         raise ValueError('Invalid primary OCF/capex/share bridge')
+    aliases = primary.get('fiscal_period_aliases', {})
+    if not isinstance(aliases, dict):
+        raise ValueError('Invalid fiscal period aliases')
+    declared = {primary['financial_period'], *primary.get('period_ends', [])}
+    for key in ('annual_fcf_series', 'annual_net_income_series', 'annual_revenue_series'):
+        declared.update(item['period'] for item in primary.get(key, []))
+    for alias, actual in aliases.items():
+        try:
+            a, b = datetime.fromisoformat(alias).date(), datetime.fromisoformat(actual).date()
+        except (TypeError, ValueError) as exc:
+            raise ValueError('Invalid fiscal period alias') from exc
+        if (alias != a.isoformat() or actual != b.isoformat() or actual not in declared
+                or (a.year, a.month) != (b.year, b.month)
+                or not 1 <= (a-b).days <= 7 or (a+timedelta(days=1)).month == a.month):
+            raise ValueError('Invalid fiscal period alias')
+    provider_period = provider.get('financial_period')
+    provider_period = aliases.get(provider_period, provider_period) or ''
+    use_primary = provider_period <= primary['financial_period']
     result = copy.deepcopy(provider)
-    if (provider.get('financial_period') or '') <= primary['financial_period']:
+    if use_primary:
         market = {k: provider[k] for k in
                   ('beta', 'quote_price', 'quote_observed_at', 'quote_type', 'short_interest', 'earnings') if k in provider}
         result.update(copy.deepcopy(primary))
         result.update(market)
-        same_window = (provider.get('financial_period') == primary['financial_period']
+        same_window = (provider_period == primary['financial_period']
                        and provider.get('basis') == primary.get('basis'))
         if same_window and 'stock_based_compensation' not in inputs:
             # Issuer packets carry no stock-compensation line; the provider's
@@ -559,7 +577,8 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
         result['primary_current'] = True
         result.pop('awaiting_perimeter_packet', None)
     for key in ('annual_fcf_series', 'annual_net_income_series', 'annual_revenue_series'):
-        series = {item['period']: copy.deepcopy(item) for item in provider.get(key, [])}
+        series = {aliases.get(item['period'], item['period']): dict(item, period=aliases.get(item['period'], item['period']))
+                  for item in provider.get(key, [])}
         for item in primary.get(key, []):
             series[item['period']] = copy.deepcopy(item)
         result[key] = sorted(series.values(), key=lambda x: x['period'], reverse=True)
@@ -576,7 +595,8 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
     if provider.get('equity_periods'):
         # Primary corrections win over optional Yahoo rows for the same periods.
         # Never rebuild corrected FCF from a superseded OCF/capex pair.
-        rows = {(r['period'], r['basis']): copy.deepcopy(r) for r in provider['equity_periods']}
+        rows = {(aliases.get(r['period'], r['period']), r['basis']):
+                dict(r, period=aliases.get(r['period'], r['period'])) for r in provider['equity_periods']}
         for key, field in (('annual_fcf_series', 'reported_fcf'),
                            ('annual_net_income_series', 'net_income'),
                            ('annual_revenue_series', 'revenue')):
@@ -591,7 +611,7 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
                     row['net_income_common'] = None
                 if equity_basis.material_discontinued(row) or row.get('scope') == 'CONTINUING':
                     row['scope'] = primary.get('operating_scope', 'UNRESOLVED')
-        if (provider.get('financial_period') or '') <= primary['financial_period']:
+        if use_primary:
             identity = (primary['financial_period'], primary['basis'])
             row = rows.setdefault(identity, dict(period=identity[0], basis=identity[1], scope='REPORTED'))
             row.update({k: inputs.get(k) for k in ('operating_cash_flow', 'capex', 'net_income', 'revenue')})
