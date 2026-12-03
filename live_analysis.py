@@ -576,6 +576,11 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
                 'stock_based_compensation')
         result['primary_current'] = True
         result.pop('awaiting_perimeter_packet', None)
+    elif primary.get('require_issuer_all_class_shares') is True:
+        # A newer calendar window does not validate the provider's denominator.
+        # Keep its financials and quote, but do not use a listed-class-only count.
+        result.update(inputs=dict(result.get('inputs') or {}, shares=None),
+                      shares_basis='ISSUER_ALL_CLASSES_REFRESH_REQUIRED', shares_asof=None)
     for key in ('annual_fcf_series', 'annual_net_income_series', 'annual_revenue_series'):
         series = {aliases.get(item['period'], item['period']): dict(item, period=aliases.get(item['period'], item['period']))
                   for item in provider.get(key, [])}
@@ -592,6 +597,9 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
     result['source_urls'] = list(dict.fromkeys(provider.get('source_urls', []) + primary['source_urls']))
     result['primary_source_published_at'] = primary['published_at']
     result['primary_warnings'] = primary.get('primary_warnings', [])
+    if result.get('shares_basis') == 'ISSUER_ALL_CLASSES_REFRESH_REQUIRED':
+        result['primary_warnings'] = [*result['primary_warnings'],
+            'A new issuer share-count bridge is required before pricing the newer financial window.']
     if provider.get('equity_periods'):
         # Primary corrections win over optional Yahoo rows for the same periods.
         # Never rebuild corrected FCF from a superseded OCF/capex pair.
