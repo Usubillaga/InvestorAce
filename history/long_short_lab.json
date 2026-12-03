@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261203T030802892783-be1a41db7617441796ca6c693e114fa5",
- "as_of": "2026-12-02T22:08:02.892783-05:00",
+ "archive_build": "20261203T100938046281-5f83f9f65d8543b5b84d975dc0cb2e05",
+ "as_of": "2026-12-03T05:09:38.046281-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 196,
+ "verified_builds": 197,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1084,7 +1084,26 @@
     "net_return_pct": -0.1
    }
   },
-  "pending": [],
+  "pending": [
+   {
+    "ticker": "RIVN",
+    "symbol": "RIVN",
+    "signal_session": "2026-12-02",
+    "submitted_at": "2026-12-03T05:09:38.046281-05:00",
+    "signal_build": "20261203T100938046281-5f83f9f65d8543b5b84d975dc0cb2e05",
+    "signal_close": 12.279999732971191,
+    "sma36": 12.386666721767849,
+    "sma50": 13.014800071716309,
+    "sma200": 15.139349989891052,
+    "side": "SHORT",
+    "action": "OPEN",
+    "entry_basis": "TECHNICAL_ONLY",
+    "fundamental_score": null,
+    "quality_score": null,
+    "reason": "Trend and SMA36 crossing",
+    "status": "PENDING"
+   }
+  ],
   "orders": [
    {
     "ticker": "AVGO",
