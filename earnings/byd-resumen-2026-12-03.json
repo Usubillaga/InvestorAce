@@ -1,0 +1,46 @@
+{
+  "ticker": "1211.HK",
+  "sigla": "BYD",
+  "empresa": "BYD Company Limited",
+  "periodo": "T3 2026",
+  "color": "#2E9E6B",
+  "reaccion": {"cambio": "−18,7 %", "tono": "neg", "detalle": "HK$ 68,65 (29 oct.) → 55,80 (3 dic.)"},
+  "titular": "BYD T3 2026: vuelve a crecer y gana un 28 % más,",
+  "giro": "pero el inventario sube un 60 % y la caja cae un 59 %",
+  "titulo_resultados": "Resultados T3 2026",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos", "valor": "RMB 221.488 M", "var": "+13,6%", "tono": "pos"},
+    {"icono": "beneficio", "nombre": "Beneficio neto", "detalle": "atribuible", "valor": "RMB 10.020 M", "var": "+28%", "tono": "pos"},
+    {"icono": "beneficio", "nombre": "Sin extraordinarios", "detalle": "sin valor razonable ni subvenciones", "valor": "RMB 8.630 M", "var": "+25%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Margen bruto 9M", "valor": "18,5 %", "var": "+0,7 pp", "tono": "pos"},
+    {"icono": "flujo", "nombre": "Flujo libre 9M", "detalle": "operativo +33 %, inversión −24 %", "valor": "RMB −32.909 M", "var": "mejora", "tono": "neu"},
+    {"icono": "cartera", "nombre": "Inventario", "detalle": "31 dic. → 30 sep.", "valor": "RMB 221.578 M", "var": "+60%", "tono": "neg"},
+    {"icono": "caja", "nombre": "Caja (fondos monetarios)", "detalle": "31 dic. → 30 sep.", "valor": "RMB 30.988 M", "var": "−59%", "tono": "neg"}
+  ],
+  "guia": {
+    "titulo": "Sin guía · balance a 30 sep.",
+    "filas": [
+      {"icono": "deuda", "nombre": "Efectos a pagar", "valor": "RMB 78.863 M (×3,5)"},
+      {"icono": "clientes", "nombre": "Anticipos de clientes", "valor": "RMB 92.946 M (+81 %)"},
+      {"icono": "deuda", "nombre": "Pérdida financiera 9M", "valor": "RMB 7.368 M (FX)"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ingresos",
+    "unidad": "RMB miles de millones",
+    "barras": [
+      {"etiqueta": "T3 2025", "valor": 194.99, "texto": "195,0"},
+      {"etiqueta": "T2 2026", "valor": 194.59, "texto": "194,6"},
+      {"etiqueta": "T3 2026", "valor": 221.49, "texto": "221,5"}
+    ],
+    "cambio": "+13,6%",
+    "tono": "pos"
+  },
+  "claves": [
+    {"texto": "Vuelve a crecer tras un S1 de −7 %, pero 9M plano y beneficio 9M −4 %", "tono": "neu"},
+    {"texto": "Inventario +83.000 M en 9 meses y deterioro de stock ×1,7", "tono": "neg"},
+    {"texto": "Caja −59 %: proveedores y anticipos financian la expansión exterior", "tono": "neg"}
+  ],
+  "fuentes": "BYD, informe del T3 2026 (HKEX, 29 oct. 2026), informe del T1 y resultados del S1 2026 (HKEX); cotización TradingView",
+  "notas": "Normas chinas (PRC GAAP). T3 2025 derivado de +13,59 %; T2 2026 = S1 (344.815 M) − T1 (150.225 M). Flujo libre = flujo operativo − pagos de inmovilizado (9M)"
+}
