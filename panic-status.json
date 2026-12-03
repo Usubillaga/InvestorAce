@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "status": "unavailable",
+  "status": "observed",
   "weights": {
     "SPX": {
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-02",
       "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
       "rows": [
         {
@@ -14,12 +14,12 @@
         {
           "name": "NVIDIA Corporation",
           "ticker": "NVDA",
-          "pct": 5.94
+          "pct": 5.76
         },
         {
           "name": "Microsoft Corporation",
           "ticker": "MSFT",
-          "pct": 5.53
+          "pct": 5.55
         },
         {
           "name": "Amazon.com Inc.",
@@ -29,12 +29,12 @@
         {
           "name": "Alphabet Inc. Class A",
           "ticker": "GOOGL",
-          "pct": 2.76
+          "pct": 2.68
         },
         {
           "name": "Broadcom Inc.",
           "ticker": "AVGO",
-          "pct": 2.55
+          "pct": 2.54
         }
       ]
     },
@@ -75,13 +75,70 @@
       ]
     }
   },
-  "weights_checked": "2026-12-02",
-  "weights_previous_session": "2026-12-01",
+  "weights_checked": "2026-12-03",
+  "weights_previous_session": "2026-12-02",
   "dashboard": {
-    "status": "unavailable",
-    "reason": "Current S&P 500 or VIX quote unavailable",
-    "checked_at": "2026-12-02T14:42:28.235631+00:00"
+    "status": "observed",
+    "checked_at": "2026-12-03T16:49:17.724470+00:00",
+    "reading": {
+      "indicator": "market-pulse-v1",
+      "heat": 47.4,
+      "as_of": "2026-12-03T16:34:01+00:00",
+      "quotes": {
+        "^GSPC": "2026-12-03T16:49:14+00:00",
+        "^VIX": "2026-12-03T16:34:01+00:00"
+      },
+      "components": 4,
+      "scores": {
+        "vix": {
+          "value": 18.81,
+          "date": "2026-12-03",
+          "score": 70.6
+        },
+        "sp500_ma200": {
+          "value": 0.59,
+          "date": "2026-12-03",
+          "score": 53.0
+        },
+        "sp500_ma50": {
+          "value": -2.12,
+          "date": "2026-12-03",
+          "score": 28.8
+        },
+        "universe_above_ma200": {
+          "value": 37.2,
+          "count": 156,
+          "score": 37.2
+        }
+      },
+      "breadth_count": 156,
+      "universe": 159,
+      "session": "2026-12-03",
+      "close": "2026-12-03T21:00:00+00:00",
+      "previous_close": 47.8,
+      "previous_session": "2026-12-02",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+      "method": "https://github.com/Usubillaga/InvestorAce/blob/main/market_pulse.py",
+      "checked_at": "2026-12-03T16:49:17.724387+00:00"
+    }
   },
-  "reason": "Current S&P 500 or VIX quote unavailable",
-  "checked_at": "2026-12-02T14:42:28.235577+00:00"
+  "checked_at": "2026-12-03T16:49:17.583404+00:00",
+  "reading": {
+    "heat": 50.79186699580479,
+    "as_of": "2026-12-03T16:34:01+00:00",
+    "quotes": {
+      "^GSPC": "2026-12-03T16:49:14+00:00",
+      "^VIX": "2026-12-03T16:34:01+00:00"
+    },
+    "breadth_count": 0,
+    "components": 3,
+    "universe": 159,
+    "session": "2026-12-03",
+    "close": "2026-12-03T21:00:00+00:00",
+    "previous_close": 50.58300061236508,
+    "previous_session": "2026-12-02",
+    "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+    "method": "https://github.com/Usubillaga/InvestorAce/blob/main/panic_backtest.py",
+    "checked_at": "2026-12-03T16:49:17.583309+00:00"
+  }
 }
