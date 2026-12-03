@@ -18,11 +18,26 @@ class CrossBorderAuditPackets(unittest.TestCase):
             basis='TTM', beta=1., inputs=dict(shares=179986706,fcf=2211894000)),
             packet, as_of=NOW)
         self.assertEqual(fact['basis'], 'FY')
-        self.assertEqual(fact['inputs']['shares'], 206_727_171)
+        self.assertEqual(fact['inputs']['shares'], 204_052_739)
         self.assertEqual(fact['inputs']['cash'], 493_857_000)
         result = live.calculate(fact, risk_free=.04, mrp=.05, as_of=NOW)
         self.assertEqual(result['parameters']['currency_factor'], 1.)
         self.assertEqual(result['inputs']['valuation_fcf'], 1_850_638_000)
+
+    def test_new_provider_quarter_cannot_reintroduce_cgi_listed_class_only(self):
+        packet = source_review.load()['entries']['GIB']['valuation']['financial_packet']
+        provider = dict(schema=live.VERSION, symbol='GIB-A.TO', financial_period='2026-12-31',
+                        currency='CAD', financial_currency='CAD', basis='TTM', beta=1.,
+                        shares_basis='YAHOO_CURRENT_SNAPSHOT_UNDATED',
+                        inputs=dict(shares=180_000_000,fcf=2_000_000_000))
+        cutoff = datetime.fromisoformat('2027-02-01T10:00:00+00:00')
+        fact = live.prefer_primary(provider, packet, as_of=cutoff)
+        self.assertEqual(fact['financial_period'], '2026-12-31')
+        self.assertEqual(fact['inputs']['fcf'], 2_000_000_000)
+        self.assertIsNone(fact['inputs']['shares'])
+        self.assertEqual(fact['shares_basis'], 'ISSUER_ALL_CLASSES_REFRESH_REQUIRED')
+        self.assertIsNone(live.calculate(fact, risk_free=.04, mrp=.05,
+                                         as_of=cutoff)['valuation']['ngv_per_share'])
 
     def test_dlo_keeps_reported_facts_but_blocks_invalid_merchant_cash_valuation(self):
         valuation = source_review.load()['entries']['DLO']['valuation']
