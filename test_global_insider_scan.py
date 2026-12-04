@@ -132,4 +132,27 @@ REPORTING-OWNER:
         payload={'result':[{'CHANGE_DATE':'2026-11-30'}],'pageHelp':{'pageCount':1,'pageNo':1}}
         self.assertEqual(g.china_scan('CN-SH',d,1,1,fetch=lambda *a:json.dumps(payload))[1]['status'],'unavailable')
 
+    def test_site_page_from_committed_snapshot_and_nav_label(self):
+        import tempfile
+        from weekly_research import add_research_link
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(g.site_pages(tmp),[])
+            (Path(tmp)/'global-insider').mkdir()
+            row=g.asdict(g.manual_row({'market':'EU','ticker':'ABC','issuer':'<b>Issuer</b>','owner':'O','role':'CEO',
+                'transaction_date':'2026-12-01','publication_date':'2026-12-02','shares':'10','price':'5','currency':'EUR',
+                'classification':'market_purchase','source_url':'https://portal.mvp.bafin.de/x','reference':'r1'}))
+            data=g.report([],[{'market':'EU','source':'manual','status':'manual_only'}],date(2026,12,1),date(2026,12,2))
+            data['events']=[row, dict(row, source_url='javascript:alert(1)', reference='r2')]
+            (Path(tmp)/'global-insider'/'latest.json').write_text(json.dumps(data))
+            [(name, page)]=g.site_pages(tmp)
+            self.assertEqual(str(name),'global-insider.html')
+            self.assertIn('href="index.html"',page)
+            self.assertNotIn('<b>Issuer</b>',page)
+            self.assertNotIn('javascript:',page)
+            (Path(tmp)/'global-insider'/'latest.json').write_text('{"schema":"other"}')
+            self.assertEqual(g.site_pages(tmp),[])
+        html='<!doctype html><html><body><p>x</p></body></html>'
+        self.assertIn('href="global-insider.html"',add_research_link(html,include_global_insider=True))
+        self.assertNotIn('global-insider.html',add_research_link(html))
+
 if __name__=='__main__': unittest.main()

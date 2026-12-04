@@ -564,7 +564,8 @@ def add_research_link(html, include_daily=False, include_claude=False, include_s
                       include_crash=False, include_market=True, include_research=True, include_trade=False,
                       include_backtest=False, include_earnings=False, include_stress=False, include_codex=False,
                       include_swing_experiments=False, include_long_short=False, include_desk=False, include_report=False, include_crash_study=False,
-                      include_index_leaders=False, include_heat_leaders=False, include_valuation_map=False):
+                      include_index_leaders=False, include_heat_leaders=False, include_valuation_map=False,
+                      include_global_insider=False):
     match = re.search(r'<body\b[^>]*>', html, re.IGNORECASE)
     if not match or not re.search(r'</html\s*>', html, re.IGNORECASE):
         raise ValueError('Scoreboard must be a complete HTML document')
@@ -613,6 +614,8 @@ def add_research_link(html, include_daily=False, include_claude=False, include_s
                     if include_index_leaders else '')
     if include_valuation_map:
         leaders_link += '<a href="valuation-map.html" style="color:#c1d98b;font-weight:700">Valuation map ↗</a>'
+    if include_global_insider:
+        leaders_link += '<a href="global-insider.html" style="color:#c1d98b;font-weight:700">Global insider disclosures ↗</a>'
     if include_heat_leaders:
         crash_link += '<a href="heat-leaders.html" style="color:#ff95c8;font-weight:700">Pánico y euforia · Codex ↗</a>'
     if include_crash:
@@ -720,7 +723,7 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     enagas_review_pages = enagas_pages(root, build=committed_build)
     paper_pages, war_pages, crash_pages, trade_pages, backtest_pages, stress_pages = [], [], [], [], [], []
     codex, experiment_pages, long_short_pages, desk_pages, report_pages = [], [], [], [], []
-    crash_pages_ = leaders_pages = valuation_pages = []
+    crash_pages_ = leaders_pages = valuation_pages = insider_pages = []
     if committed_build is not None:
         from paper_portfolio import site_pages as paper_site_pages
         from war_scenario import site_pages as war_site_pages
@@ -755,6 +758,9 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
         from valuation_map import site_pages as valuation_site_pages
         valuation_pages = list(valuation_site_pages(root))
         report_pages += valuation_pages
+        from global_insider_scan import site_pages as insider_site_pages
+        insider_pages = list(insider_site_pages(root))
+        report_pages += insider_pages
     panic = PanicPanel.build(root, refresh=refresh_paper)
     report_pages = [(name, panic.embed(page, 'en', leader_page=True) if str(name) == 'index-leaders.html' else page)
                     for name, page in report_pages]
@@ -771,7 +777,8 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                                    include_stress=bool(stress_pages), include_swing_experiments=bool(experiment_pages),
                                    include_long_short=bool(long_short_pages), include_desk=bool(desk_pages), include_report=bool(report_pages), include_crash_study=bool(crash_pages_),
                                    include_index_leaders=bool(leaders_pages),
-                                   include_valuation_map=bool(valuation_pages))
+                                   include_valuation_map=bool(valuation_pages),
+                                   include_global_insider=bool(insider_pages))
     # The earnings calendar travels in the report as a <template> and is published as its own page (1 Dec 2026).
     scoreboard, calendar = split_earnings_calendar(scoreboard)
     if calendar:

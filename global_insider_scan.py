@@ -345,6 +345,27 @@ def write_output(data, output):
             # Protect spreadsheet users without altering JSON and HTML.
             writer.writerow({k: "'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v
                              for k,v in row.items()})
+    (output/'global-insider.html').write_text(render_html(data),encoding='utf-8')
+
+
+# Published copy for the InvestorAce site (user's request, 4 Dec 2026): the weekday workflow commits the JSON here and
+# the site build renders it as global-insider.html with a link in the research navigation.
+SNAPSHOT = Path('global-insider') / 'latest.json'
+PAGE = 'global-insider.html'
+
+
+def site_pages(root):
+    try:
+        data = json.loads((Path(root) / SNAPSHOT).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    if data.get('schema') != 'investorace-global-insider-v1':
+        return []
+    return [(Path(PAGE), render_html(data, site=True))]
+
+
+def render_html(data, site=False):
+    rows=data['events']
     labels = {'market_purchase':'Börsenkauf gemeldet','purchase_venue_unknown':'Kauf gemeldet · Handelsplatz unklar',
               'amendment_review':'Korrekturmeldung · prüfen','manual_market_purchase':'Manuell belegter Börsenkauf'}
     keys=['market','ticker','issuer_foreign_symbol','issuer_country','issuer','owner','role','transaction_date','publication_date','kind','shares','price','currency','amount','quantity_precision','venue_mic','execution_venue','related_party','revision_state']
@@ -353,7 +374,9 @@ def write_output(data, output):
     esc=lambda v:escape(str(v if v is not None else '—'),quote=True)
     lines=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>InvestorAce: Insiderkäufe</title><style>body{font:16px system-ui;margin:2rem;color:#132734}table{border-collapse:collapse;min-width:100%}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}section{overflow:auto}select{font:inherit}</style>',
+           ('<p><a href="index.html">← InvestorAce</a></p>' if site else ''),
            '<h1>InvestorAce: Insiderkäufe</h1>',
+           f"<p><small>Abgerufen: {esc(data.get('observed_at'))}</small></p>",
            f"<p>{esc(data['window_start'])} bis {esc(data['window_end'])}. Keine Kaufempfehlung oder Order. Kein Vollmarktversprechen. Japanische SEC-Meldungen belegen keinen japanischen Handelsplatz.</p>",
            '<h2>Quellenabdeckung</h2><ul>']
     status_labels = {'not_configured':'SEC-Kontakt nicht konfiguriert','not_connected':'kein automatischer Datenfeed',
@@ -371,7 +394,9 @@ def write_output(data, output):
     for row in rows:
         metadata=f"data-market=\"{esc(row['market'])}\" data-kind=\"{esc(row['kind'])}\""
         cols=''.join(f'<td>{esc(labels.get(row[k],row[k]) if k=="kind" else market_labels.get(row[k],row[k]) if k=="market" else row[k])}</td>' for k in keys)
-        lines.append(f"<tr {metadata}>{cols}<td><a href=\"{esc(row['source_url'])}\">Original</a></td></tr>")
+        url=str(row.get('source_url') or '')
+        link=f'<a href="{esc(url)}" rel="noopener noreferrer">Original</a>' if url.startswith('https://') else '—'
+        lines.append(f"<tr {metadata}>{cols}<td>{link}</td></tr>")
     lines.append("""</tbody></table></section>
 <script>
 for(const f of document.querySelectorAll('select')) f.addEventListener('change',()=>{
@@ -379,7 +404,7 @@ for(const f of document.querySelectorAll('select')) f.addEventListener('change',
  for(const r of document.querySelectorAll('tbody tr')) r.hidden=Boolean((m&&r.dataset.market!==m)||(k&&r.dataset.kind!==k));
 });
 </script>""")
-    (output/'global-insider.html').write_text('\n'.join(lines),encoding='utf-8')
+    return '\n'.join(lines)
 
 
 def main():
