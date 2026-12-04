@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "issue_date": "2026-12-04",
+  "period_start": "2026-10-17",
+  "period_end": "2026-12-04",
+  "summary": "[Sicher] A model can draw on later events even when its prompt names a historical date. A separate study asks how much stock-specific risk a concentrated portfolio retains. Relevance grades: 1 very relevant, 2 relevant, 3 somewhat relevant, 4 low relevance.",
+  "items": [
+    {
+      "title": "Real Time versus Replay: Measuring Lookahead Bias in AI Predictions",
+      "authors": "Darcy Pu and Zefeng Chen",
+      "publication_date": "SSRN, 25 November 2026 (manuscript dated 18 November 2026)",
+      "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7728739",
+      "topics": [
+        "stock_selection"
+      ],
+      "what_changed": "[Sicher] The authors compared daily Russell 1000 forecasts archived since April 2025 with retrospective forecasts from an upgraded model. For the top 20 stocks, annualised Carhart alpha was 18.9% in real time and 75.1% in replay. Some replay ratings cited takeovers before their announcement.",
+      "investorace_implication": "1 very relevant. [Wahrscheinlich] If AI assessments inform selection, replay can overstate what a dated ranking could have earned.",
+      "review": "both",
+      "review_question": "Can a forward test freeze the model version, inputs, ranking and execution time before each observation, then score live and replay rankings separately against the same benchmark after costs?",
+      "limitations": "Working paper. The model changed between runs. The authors attribute 47–83% of the replay advantage to lookahead. Net returns and historical index membership could not be verified from the abstract.",
+      "confidence": "Wahrscheinlich"
+    },
+    {
+      "title": "(I Can't Get No) Diversification: Why Twenty Stocks Are Not Enough",
+      "authors": "David Blitz, Matthias X. Hanauer and Harald Lohre",
+      "publication_date": "Manuscript dated 30 November 2026. Exact SSRN posting date unverified.",
+      "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338",
+      "topics": [
+        "portfolio_construction"
+      ],
+      "what_changed": "[Sicher] Across four decades of developed-market equities, the authors find that total volatility flattens while stock-specific risk continues to decline across hundreds of holdings. In factor portfolios, increasing breadth can dilute the targeted exposure.",
+      "investorace_implication": "2 relevant. [Wahrscheinlich] A 30-stock regime ranking alone tells us little about the residual risk of the positions actually held.",
+      "review": "framework",
+      "review_question": "Using historical eligible universes and fixed sector limits, compare factor-adjusted residual volatility and benchmark tracking error across portfolio sizes in a later holdout period.",
+      "limitations": "Working paper. The result depends on weighting and factor exposure. Delisting treatment, independent holdout tests and trading costs could not be verified from the abstract.",
+      "confidence": "Wahrscheinlich"
+    }
+  ],
+  "priority_review": "[Wahrscheinlich] First priority is Pu and Chen’s test of lookahead in retrospective rankings.",
+  "translations": {
+    "es": {
+      "summary": "[Sicher] Un modelo puede usar hechos posteriores aunque la instrucción indique una fecha histórica. Otro estudio analiza cuánto riesgo específico conserva una cartera concentrada. Escala de relevancia: 1 muy relevante, 2 relevante, 3 algo relevante, 4 poco relevante.",
+      "items": [
+        {
+          "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7728739",
+          "title": "Tiempo real frente a reconstrucción retrospectiva: cómo medir el sesgo de anticipación en las predicciones de IA",
+          "publication_date": "SSRN, 25 de noviembre de 2026 (manuscrito fechado el 18 de noviembre de 2026)",
+          "what_changed": "[Sicher] Los autores compararon pronósticos diarios del Russell 1000 archivados desde abril de 2025 con pronósticos retrospectivos de un modelo actualizado. Para las 20 acciones mejor clasificadas, el alfa anualizado de Carhart fue del 18,9% en tiempo real y del 75,1% en la reconstrucción. Algunas valoraciones retrospectivas citaron adquisiciones antes de su anuncio.",
+          "investorace_implication": "1 muy relevante. [Wahrscheinlich] Si la IA interviene en la selección, una reconstrucción puede exagerar el rendimiento que habría obtenido una clasificación en su fecha.",
+          "review_question": "¿Puede una prueba prospectiva fijar la versión del modelo, los datos, la clasificación y el momento de ejecución antes de cada observación, y evaluar por separado ambas clasificaciones frente al mismo índice después de costes?",
+          "limitations": "Documento de trabajo. El modelo cambió entre las pruebas. Los autores atribuyen al uso de información futura entre el 47 y el 83% de la ventaja retrospectiva. El resumen no permite verificar los rendimientos netos ni la composición histórica del índice."
+        },
+        {
+          "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338",
+          "title": "Por qué veinte acciones no bastan para diversificar",
+          "publication_date": "Manuscrito fechado el 30 de noviembre de 2026. Fecha exacta de publicación en SSRN sin verificar.",
+          "what_changed": "[Sicher] Con cuatro décadas de datos de acciones de mercados desarrollados, los autores observan que la volatilidad total se estabiliza mientras el riesgo específico sigue cayendo al ampliar la cartera a cientos de valores. En carteras factoriales, esa ampliación puede diluir la exposición buscada.",
+          "investorace_implication": "2 relevante. [Wahrscheinlich] Una clasificación de régimen de 30 acciones dice poco por sí sola sobre el riesgo residual de las posiciones efectivas.",
+          "review_question": "Con los universos elegibles históricos y límites sectoriales fijos, comparar la volatilidad residual ajustada por factores y el error de seguimiento frente al índice para distintos tamaños de cartera en un período posterior reservado para validación.",
+          "limitations": "Documento de trabajo. El resultado depende de la ponderación y la exposición factorial. El resumen no permite verificar el tratamiento de las exclusiones de cotización, las pruebas en muestras independientes ni los costes de negociación."
+        }
+      ],
+      "priority_review": "[Wahrscheinlich] La primera prioridad es la prueba de Pu y Chen sobre el uso de información futura en clasificaciones retrospectivas."
+    },
+    "de": {
+      "summary": "[Sicher] Ein Modell kann spätere Ereignisse kennen, obwohl die Anfrage ein historisches Datum vorgibt. Eine zweite Arbeit untersucht, wie viel unternehmensspezifisches Risiko in konzentrierten Portfolios verbleibt. Relevanznoten: 1 sehr relevant, 2 relevant, 3 etwas relevant, 4 wenig relevant.",
+      "items": [
+        {
+          "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7728739",
+          "title": "Echtzeit gegen Rückschau: Zukunftswissen in KI-Prognosen messen",
+          "publication_date": "SSRN, 25. November 2026 (Manuskript vom 18. November 2026)",
+          "what_changed": "[Sicher] Die Autoren verglichen seit April 2025 archivierte Tagesprognosen für den Russell 1000 mit rückwirkenden Prognosen eines neueren Modells. Für die 20 bestplatzierten Aktien betrug das annualisierte Carhart-Alpha in Echtzeit 18,9% und in der Rückschau 75,1%. Einige nachträgliche Bewertungen verwiesen auf Übernahmen vor deren Bekanntgabe.",
+          "investorace_implication": "1 sehr relevant. [Wahrscheinlich] Fließen KI-Bewertungen in die Auswahl ein, kann die Rückschau die damals erzielbare Rendite einer Rangliste überschätzen.",
+          "review_question": "Lassen sich Modellversion, Daten, Rangliste und Ausführungszeitpunkt vor jeder Beobachtung festhalten und Echtzeit- und Rückschau-Ranglisten getrennt nach Kosten gegen dieselbe Benchmark prüfen?",
+          "limitations": "Arbeitspapier. Zwischen den Durchläufen wechselte das Modell. Die Autoren schreiben 47–83% des Rückschauvorteils dem Zukunftswissen zu. Nettorenditen und historische Indexmitgliedschaften ließen sich anhand des Abstracts nicht überprüfen."
+        },
+        {
+          "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338",
+          "title": "Warum zwanzig Aktien zur Diversifikation nicht ausreichen",
+          "publication_date": "Manuskript vom 30. November 2026. Genaues SSRN-Veröffentlichungsdatum ungeprüft.",
+          "what_changed": "[Sicher] Über vier Jahrzehnte mit Aktien aus Industrieländern flachte die Gesamtvolatilität ab, während das unternehmensspezifische Risiko bei einer Ausweitung auf Hunderte Titel weiter sank. In Faktorportfolios kann eine breitere Streuung die angestrebte Faktorausrichtung abschwächen.",
+          "investorace_implication": "2 relevant. [Wahrscheinlich] Eine Regimerangliste mit 30 Aktien sagt allein wenig über das Restrisiko der tatsächlich gehaltenen Positionen aus.",
+          "review_question": "Mit historisch zulässigen Titeln und festen Sektorgrenzen die faktorbereinigte Restvolatilität und den Tracking Error zur Benchmark für verschiedene Portfoliogrößen in einem späteren, zur Prüfung zurückgehaltenen Zeitraum vergleichen.",
+          "limitations": "Arbeitspapier. Das Ergebnis hängt von Gewichtung und Faktorausrichtung ab. Der Umgang mit Börsenabgängen, unabhängige Testzeiträume und Handelskosten ließen sich anhand des Abstracts nicht überprüfen."
+        }
+      ],
+      "priority_review": "[Wahrscheinlich] Erste Priorität hat der Test von Pu und Chen auf Zukunftswissen in rückwirkend erzeugten Ranglisten."
+    }
+  }
+}
