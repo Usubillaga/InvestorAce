@@ -1,0 +1,104 @@
+//@version=6
+// InvestorAce - Calmar diario (hammer + volume confirmation), revised 4 Dec 2026 from the user's two scripts.
+// Research only. backtests/hammer.md (79 assets, daily since 1993) found NO edge for the signal and no exit that
+// beats holding the same bars; this version fixes the mechanics so the result on the chart is honest, it does not
+// make the rule profitable.
+// Changes: one script for backtest and alerts (the strategy's own fills drive the alerts, so they cannot drift);
+// runs on 1D (history since listing) as well as on 30m (session rebuilt from 30-minute bars); optional stop at the
+// hammer's low and a time exit (the original had neither, so a loser was held forever); no leverage (margin 100);
+// the panel shows the open trade's loss, which the TradingView "net profit" leaves out.
+strategy("InvestorAce - Calmar diario", shorttitle="IA Calmar", overlay=true, pyramiding=0, initial_capital=10000,
+     currency=currency.USD, default_qty_type=strategy.percent_of_equity, default_qty_value=100,
+     commission_type=strategy.commission.percent, commission_value=0.1, margin_long=100, process_orders_on_close=false)
+
+int   startDate = input.time(timestamp("02 Jan 1992 00:00 +0000"), "Primera fecha")
+float targetPct = input.float(30.0, "Objetivo %", minval=0, step=1, tooltip="0 = sin objetivo")
+bool  useStop   = input.bool(true, "Stop en el mínimo del martillo")
+int   maxDays   = input.int(60, "Salida por tiempo (sesiones, 0 = nunca)", minval=0)
+bool  showMarks = input.bool(true, "Mostrar marcas")
+
+bool daily   = timeframe.isdaily and timeframe.multiplier == 1
+bool thirty  = timeframe.isminutes and timeframe.multiplier == 30
+bool supported = chart.is_standard and (daily or thirty)
+bool active  = supported and time >= startDate and (daily or session.ismarket)
+
+// ---- one regular session per day: the bar itself on 1D, rebuilt from 30-minute bars otherwise
+int  dayOpen  = time("1D")
+bool firstBar = daily or time == dayOpen
+bool lastBar  = daily or session.islastbar_regular or time_close == time_close("1D")
+var int   previousDay = na
+var int   previousClose = na
+var bool  complete = false
+var float dOpen = na, var float dHigh = na, var float dLow = na, var float dVolume = 0.0
+var int   age = 0
+var int   hammerDay = na
+var float hammerHigh = na, var float hammerLow = na, var float hammerVolume = na
+var array<float> bodies = array.new<float>()
+bool  pattern = false
+float signalStop = na
+if barstate.isconfirmed and active
+    bool validBar = not na(close) and nz(volume) > 0
+    if daily or na(previousDay) or dayOpen != previousDay
+        if not daily and not na(previousDay) and not complete
+            hammerDay := na
+        age += 1
+        dOpen := open, dHigh := high, dLow := low, dVolume := nz(volume)
+        complete := firstBar and validBar
+        previousDay := dayOpen
+    else
+        complete := complete and validBar and time == previousClose
+        dHigh := math.max(dHigh, high), dLow := math.min(dLow, low), dVolume += nz(volume)
+    previousClose := time_close
+    if lastBar
+        if not complete or (not na(hammerDay) and age - hammerDay > 4)
+            hammerDay := na
+        if complete
+            float body = close - dOpen
+            float medianBody = bodies.size() == 20 ? bodies.median() : na
+            bool green = body > 0
+            bool hammer = green and dOpen - dLow >= 2.0 * body and dHigh - close <= body
+            bool impulse = green and not na(medianBody) and body >= 0.60 * (dHigh - dLow) and body >= 1.5 * medianBody
+            if not na(hammerDay) and impulse and close > hammerHigh and dVolume > hammerVolume
+                pattern := true
+                signalStop := hammerLow
+                hammerDay := na
+            if hammer
+                hammerDay := age, hammerHigh := dHigh, hammerLow := dLow, hammerVolume := dVolume
+            bodies.push(math.abs(body))
+            if bodies.size() > 20
+                bodies.shift()
+
+// ---- orders: entry at the next regular open; target, stop and time exit
+var float stopLevel = na
+var int   entryAge = na
+if pattern and strategy.position_size == 0
+    stopLevel := signalStop
+    strategy.entry("Compra", strategy.long,
+         alert_message="COMPRA | " + syminfo.tickerid + " | martillo confirmado | próxima apertura")
+if strategy.position_size > 0
+    if na(entryAge)
+        entryAge := age
+    float avg = strategy.position_avg_price
+    strategy.exit("Salida", "Compra", limit = targetPct > 0 ? avg * (1 + targetPct / 100) : na,
+         stop = useStop ? stopLevel : na,
+         alert_message="VENTA | " + syminfo.tickerid + " | objetivo o stop")
+    if maxDays > 0 and lastBar and age - entryAge >= maxDays
+        strategy.close("Compra", comment="Tiempo",
+             alert_message="VENTA | " + syminfo.tickerid + " | salida por tiempo")
+else
+    entryAge := na
+
+plotshape(showMarks and pattern, "Señal", shape.triangleup, location.belowbar, color.teal, size=size.tiny)
+plot(strategy.position_size > 0 and useStop ? stopLevel : na, "Stop", color.red, style=plot.style_linebr)
+plot(strategy.position_size > 0 and targetPct > 0 ? strategy.position_avg_price * (1 + targetPct / 100) : na,
+     "Objetivo", color.green, style=plot.style_linebr)
+
+var table box = table.new(position.top_right, 1, 1, frame_color=color.silver, frame_width=1)
+if barstate.islast
+    float closedPct = strategy.netprofit / strategy.initial_capital * 100
+    float totalPct = (strategy.equity - strategy.initial_capital) / strategy.initial_capital * 100
+    string msg = not supported ? "Usa velas estándar de 1D o 30 min" :
+         "Cerradas: " + str.tostring(closedPct, "#.#") + " %  ·  con la abierta: " + str.tostring(totalPct, "#.#") + " %" +
+         "\nOperaciones: " + str.tostring(strategy.closedtrades) + (strategy.position_size > 0 ? " + 1 abierta" : "") +
+         "\nSin ventaja en el estudio (backtests/hammer.md)"
+    table.cell(box, 0, 0, "InvestorAce · Calmar diario\n" + msg, text_color=color.white, bgcolor=color.rgb(25, 40, 56))
