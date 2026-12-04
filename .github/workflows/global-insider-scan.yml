@@ -4,17 +4,18 @@ on:
   schedule:
     - cron: '35 13 * * 1-5'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: global-insider-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - run: python3 -m unittest -v test_global_insider_scan test_bafin_insider test_sweden_insider
-      - name: Scan official sources without orders or a site deployment
+      - name: Scan official sources (read-only; no orders or score changes)
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
         run: |
@@ -25,3 +26,21 @@ jobs:
           path: reports/global-insider/
           retention-days: 7
           if-no-files-found: error
+      # The site build (weekly_research.site_pages) publishes this snapshot as global-insider.html.
+      - name: Commit the snapshot for the site
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          mkdir -p global-insider
+          cp reports/global-insider/global-insider.json global-insider/latest.json
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add global-insider/latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "global insider: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true
