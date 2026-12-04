@@ -1,6 +1,6 @@
 {
  "schema": "index-leaders-latest-v1",
- "as_of": "2026-12-03T22:19+00:00",
+ "as_of": "2026-12-04T02:31+00:00",
  "session": "2026-12-03",
  "heat": 51.01,
  "move_excess": 1.21,
@@ -130,104 +130,104 @@
   "SPY": [
    {
     "symbol": "AAPL",
-    "weight": 0.0770069,
+    "weight": 0.0815136,
     "name": "Apple Inc"
    },
    {
     "symbol": "NVDA",
-    "weight": 0.0758232,
+    "weight": 0.0582469,
     "name": "NVIDIA Corp"
    },
    {
     "symbol": "MSFT",
-    "weight": 0.0593322,
+    "weight": 0.0570794,
     "name": "Microsoft Corp"
    },
    {
     "symbol": "AMZN",
-    "weight": 0.0361188,
+    "weight": 0.040069498,
     "name": "Amazon.com Inc"
    },
    {
     "symbol": "GOOGL",
-    "weight": 0.0251408,
+    "weight": 0.0273293,
     "name": "Alphabet Inc Class A"
    },
    {
     "symbol": "AVGO",
-    "weight": 0.0237518,
+    "weight": 0.0243452,
     "name": "Broadcom Inc"
    },
    {
     "symbol": "META",
-    "weight": 0.020762898,
+    "weight": 0.0220411,
     "name": "Meta Platforms Inc Class A"
    },
    {
     "symbol": "GOOG",
-    "weight": 0.020247199,
+    "weight": 0.0218834,
     "name": "Alphabet Inc Class C"
    },
    {
-    "symbol": "LLY",
-    "weight": 0.0173671,
-    "name": "Eli Lilly and Co"
+    "symbol": "TSLA",
+    "weight": 0.0183976,
+    "name": "Tesla Inc"
    },
    {
-    "symbol": "TSLA",
-    "weight": 0.017252099,
-    "name": "Tesla Inc"
+    "symbol": "LLY",
+    "weight": 0.0176034,
+    "name": "Eli Lilly and Co"
    }
   ],
   "QQQ": [
    {
     "symbol": "AAPL",
-    "weight": 0.0815917,
+    "weight": 0.0880378,
     "name": "Apple Inc"
    },
    {
     "symbol": "NVDA",
-    "weight": 0.080005705,
+    "weight": 0.062649205,
     "name": "NVIDIA Corp"
    },
    {
     "symbol": "MSFT",
-    "weight": 0.062867396,
+    "weight": 0.061648402,
     "name": "Microsoft Corp"
    },
    {
-    "symbol": "MU",
-    "weight": 0.0447466,
-    "name": "Micron Technology Inc"
-   },
-   {
     "symbol": "AMZN",
-    "weight": 0.0420532,
+    "weight": 0.0475579,
     "name": "Amazon.com Inc"
    },
    {
-    "symbol": "AMD",
-    "weight": 0.0369033,
-    "name": "Advanced Micro Devices Inc"
-   },
-   {
     "symbol": "TSLA",
-    "weight": 0.0340695,
+    "weight": 0.0370368,
     "name": "Tesla Inc"
    },
    {
+    "symbol": "MU",
+    "weight": 0.0366849,
+    "name": "Micron Technology Inc"
+   },
+   {
+    "symbol": "AMD",
+    "weight": 0.032852698,
+    "name": "Advanced Micro Devices Inc"
+   },
+   {
     "symbol": "META",
-    "weight": 0.029663898,
+    "weight": 0.0320989,
     "name": "Meta Platforms Inc Class A"
    },
    {
     "symbol": "WMT",
-    "weight": 0.026898898,
+    "weight": 0.0297492,
     "name": "Walmart Inc"
    },
    {
     "symbol": "GOOGL",
-    "weight": 0.026636802,
+    "weight": 0.0295144,
     "name": "Alphabet Inc Class A"
    }
   ]
@@ -243,64 +243,64 @@
  },
  "prices": {
   "AAPL": [
-   "2026-12-03",
-   346.85
+   "2026-12-02",
+   350.95
   ],
   "AMZN": [
-   "2026-12-03",
-   258.78
+   "2026-12-02",
+   262.47
   ],
   "ANT": [
-   "2026-12-03",
-   121.04
+   "2026-12-02",
+   111.78
   ],
   "AVGO": [
-   "2026-12-03",
-   344.08
+   "2026-12-02",
+   340.36
   ],
   "EURUSD=X": [
    "2026-12-03",
-   1.0817
+   1.0844
   ],
   "GOOG": [
-   "2026-12-03",
-   287.74
+   "2026-12-02",
+   288.49
   ],
   "GOOGL": [
-   "2026-12-03",
-   291.71
+   "2026-12-02",
+   291.63
   ],
   "LLY": [
-   "2026-12-03",
-   1390.95
+   "2026-12-02",
+   1410.55
   ],
   "META": [
-   "2026-12-03",
-   627.51
+   "2026-12-02",
+   646.3
   ],
   "MSFT": [
-   "2026-12-03",
-   467.11
+   "2026-12-02",
+   476.54
   ],
   "NVDA": [
-   "2026-12-03",
-   150.57
+   "2026-12-02",
+   151.72
   ],
   "RSP": [
-   "2026-12-03",
-   219.94
+   "2026-12-02",
+   219.62
   ],
   "SPCX": [
-   "2026-12-03",
-   138.74
+   "2026-12-02",
+   139.87
   ],
   "SPY": [
-   "2026-12-03",
-   739.18
+   "2026-12-02",
+   738.86
   ],
   "TSLA": [
-   "2026-12-03",
-   424.76
+   "2026-12-02",
+   424.59
   ]
  },
  "morning": {
@@ -332,6 +332,7 @@
   "checked_at": "2026-12-03T20:44+00:00"
  },
  "bench": {
+  "2025-05-01": 558.47,
   "2025-05-02": 566.76,
   "2025-05-05": 563.51,
   "2025-05-06": 558.8,
@@ -730,7 +731,6 @@
   "2026-11-27": 728.32,
   "2026-11-30": 732.92,
   "2026-12-01": 739.05,
-  "2026-12-02": 738.86,
-  "2026-12-03": 739.18
+  "2026-12-02": 738.86
  }
 }
