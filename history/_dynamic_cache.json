@@ -3,7 +3,7 @@
  "entries": {
   "ADBE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ADBE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -158,7 +158,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.383,
+   "beta": 1.394,
    "quote_price": 217.81,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -281,7 +281,7 @@
   },
   "ASML.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ASML.AS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -436,9 +436,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 1.333,
-   "quote_price": 1263.8,
-   "quote_observed_at": "2026-12-03T16:37:50+00:00",
+   "beta": 1.367,
+   "quote_price": 1247.2,
+   "quote_observed_at": "2026-12-04T11:52:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -567,7 +567,7 @@
   },
   "RIVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "RIVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -722,7 +722,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.644,
+   "beta": 1.614,
    "quote_price": 12.21,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -1013,7 +1013,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.932,
+   "beta": 0.984,
    "quote_price": 78.62,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -1447,7 +1447,7 @@
   },
   "NVDA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NVDA",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -1602,7 +1602,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.247,
+   "beta": 2.318,
    "quote_price": 150.57,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -1741,7 +1741,7 @@
   },
   "SPGI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SPGI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -1896,7 +1896,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.033,
+   "beta": 1.024,
    "quote_price": 461.07,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -2035,7 +2035,7 @@
   },
   "SAN.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SAN.PA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2190,9 +2190,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.256,
-   "quote_price": 100.44,
-   "quote_observed_at": "2026-12-03T16:37:21+00:00",
+   "beta": 0.175,
+   "quote_price": 99.98,
+   "quote_observed_at": "2026-12-04T11:52:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -2321,7 +2321,7 @@
   },
   "APP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "APP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2476,7 +2476,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.498,
+   "beta": 2.212,
    "quote_price": 400.83,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -2638,7 +2638,7 @@
    },
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.537,
+   "beta": 0.53,
    "quote_price": 102.11,
    "quote_observed_at": "2026-12-03T21:02:24+00:00",
    "quote_type": "EQUITY",
@@ -2737,7 +2737,7 @@
   },
   "WKL.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "WKL.AS",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -2864,9 +2864,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.2,
-   "quote_price": 88.3,
-   "quote_observed_at": "2026-12-03T16:36:49+00:00",
+   "beta": 0.194,
+   "quote_price": 90.6,
+   "quote_observed_at": "2026-12-04T11:52:19+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -2995,7 +2995,7 @@
   },
   "MC.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MC.PA",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3122,9 +3122,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.896,
-   "quote_price": 398.8,
-   "quote_observed_at": "2026-12-03T16:39:42+00:00",
+   "beta": 0.874,
+   "quote_price": 399.3,
+   "quote_observed_at": "2026-12-04T11:52:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -3253,7 +3253,7 @@
   },
   "UBER": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "UBER",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3408,7 +3408,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.308,
+   "beta": 1.292,
    "quote_price": 65.34,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -3547,7 +3547,7 @@
   },
   "AVGO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AVGO",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -3702,7 +3702,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.508,
+   "beta": 1.503,
    "quote_price": 344.08,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -3825,7 +3825,7 @@
   },
   "ONON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ONON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3980,7 +3980,7 @@
    ],
    "financial_currency": "CHF",
    "currency": "USD",
-   "beta": 2.079,
+   "beta": 2.084,
    "quote_price": 31.47,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -4111,7 +4111,7 @@
   },
   "PFE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PFE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4291,7 +4291,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.297,
+   "beta": 0.312,
    "quote_price": 28.32,
    "quote_observed_at": "2026-12-03T21:02:01+00:00",
    "quote_type": "EQUITY",
@@ -4430,7 +4430,7 @@
   },
   "ROL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ROL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4585,7 +4585,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.72,
+   "beta": 0.684,
    "quote_price": 36.86,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -4724,7 +4724,7 @@
   },
   "LULU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "LULU",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -4879,7 +4879,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.841,
+   "beta": 0.843,
    "quote_price": 103.14,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -5018,7 +5018,7 @@
   },
   "PL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PL",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -5198,7 +5198,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.27,
+   "beta": 2.295,
    "quote_price": 12.19,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -5337,7 +5337,7 @@
   },
   "MSFT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MSFT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5492,7 +5492,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.045,
+   "beta": 1.057,
    "quote_price": 467.11,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -5623,7 +5623,7 @@
   },
   "AAPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AAPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5778,7 +5778,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.089,
+   "beta": 1.071,
    "quote_price": 346.85,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -5939,7 +5939,7 @@
    },
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.269,
+   "beta": 0.262,
    "quote_price": 94.85,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -6034,7 +6034,7 @@
   },
   "CVX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CVX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6189,7 +6189,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.453,
+   "beta": 0.486,
    "quote_price": 212.33,
    "quote_observed_at": "2026-12-03T21:03:03+00:00",
    "quote_type": "EQUITY",
@@ -6320,7 +6320,7 @@
   },
   "AMAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AMAT",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -6475,7 +6475,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.673,
+   "beta": 1.711,
    "quote_price": 344.08,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -6783,12 +6783,12 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.725,
+   "beta": 0.715,
    "quote_price": 10.31,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 6.39,
+    "pct_float": 6.34,
     "days_to_cover": 4.86,
     "shares": 3220836.0,
     "prior_month_shares": 3079317.0,
@@ -6929,7 +6929,7 @@
   },
   "RCAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "RCAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7084,7 +7084,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.675,
+   "beta": 1.844,
    "quote_price": 2.56,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -7359,7 +7359,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.245,
+   "beta": 1.242,
    "quote_price": 237.1,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -7602,7 +7602,7 @@
   },
   "GILD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GILD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7757,7 +7757,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.372,
+   "beta": 0.364,
    "quote_price": 171.8,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -7888,7 +7888,7 @@
   },
   "AG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8043,7 +8043,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.191,
+   "beta": 2.221,
    "quote_price": 12.61,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -8182,7 +8182,7 @@
   },
   "BABA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "BABA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8337,7 +8337,7 @@
    ],
    "financial_currency": "CNY",
    "currency": "USD",
-   "beta": 0.401,
+   "beta": 0.431,
    "quote_price": 87.26,
    "quote_observed_at": "2026-12-03T21:02:27+00:00",
    "quote_type": "EQUITY",
@@ -8468,7 +8468,7 @@
   },
   "BYRN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "BYRN",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -8623,7 +8623,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.785,
+   "beta": 1.847,
    "quote_price": 3.21,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -8746,7 +8746,7 @@
   },
   "FSLR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "FSLR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8901,7 +8901,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.709,
+   "beta": 1.745,
    "quote_price": 153.22,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -9040,7 +9040,7 @@
   },
   "SITE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SITE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9195,7 +9195,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.299,
+   "beta": 1.269,
    "quote_price": 116.36,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -9326,7 +9326,7 @@
   },
   "TSLA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "TSLA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9481,7 +9481,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.743,
+   "beta": 1.713,
    "quote_price": 424.76,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -9620,7 +9620,7 @@
   },
   "PG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9775,7 +9775,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.361,
+   "beta": 0.334,
    "quote_price": 175.15,
    "quote_observed_at": "2026-12-03T21:03:57+00:00",
    "quote_type": "EQUITY",
@@ -9906,7 +9906,7 @@
   },
   "CSGP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CSGP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10061,7 +10061,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.78,
+   "beta": 0.731,
    "quote_price": 32.56,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -10200,7 +10200,7 @@
   },
   "OXY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "OXY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10355,7 +10355,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.149,
+   "beta": 0.201,
    "quote_price": 55.0,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -10494,7 +10494,7 @@
   },
   "SPCX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SPCX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10731,7 +10731,7 @@
   },
   "REP.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "REP.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10886,9 +10886,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": -0.181,
-   "quote_price": 28.97,
-   "quote_observed_at": "2026-12-03T16:40:49+00:00",
+   "beta": -0.147,
+   "quote_price": 29.07,
+   "quote_observed_at": "2026-12-04T11:52:57+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -11009,7 +11009,7 @@
   },
   "AWK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AWK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11164,7 +11164,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.545,
+   "beta": 0.518,
    "quote_price": 155.28,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -11603,7 +11603,7 @@
   },
   "AR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11758,7 +11758,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.481,
+   "beta": 0.52,
    "quote_price": 37.6,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -11897,7 +11897,7 @@
   },
   "DVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "DVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12052,7 +12052,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.477,
+   "beta": 0.528,
    "quote_price": 43.42,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -12191,7 +12191,7 @@
   },
   "CNX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CNX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12346,7 +12346,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.594,
+   "beta": 0.603,
    "quote_price": 36.18,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -12485,7 +12485,7 @@
   },
   "MRNA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MRNA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12640,7 +12640,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.166,
+   "beta": 1.123,
    "quote_price": 245.96,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -12771,7 +12771,7 @@
   },
   "BNTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "BNTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12926,7 +12926,7 @@
    ],
    "financial_currency": "EUR",
    "currency": "USD",
-   "beta": 1.331,
+   "beta": 1.294,
    "quote_price": 97.03,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -13065,7 +13065,7 @@
   },
   "INTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "INTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13220,7 +13220,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.426,
+   "beta": 2.437,
    "quote_price": 63.06,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -13351,7 +13351,7 @@
   },
   "CRWV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CRWV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13629,7 +13629,7 @@
   },
   "NBIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NBIS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13809,7 +13809,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.539,
+   "beta": 1.659,
    "quote_price": 114.85,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -13948,7 +13948,7 @@
   },
   "OPEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "OPEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14103,7 +14103,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 3.784,
+   "beta": 3.864,
    "quote_price": 1.17,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -14264,7 +14264,7 @@
    },
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.331,
+   "beta": 1.315,
    "quote_price": 173.57,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -14357,7 +14357,7 @@
   },
   "TEM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "TEM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14537,7 +14537,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 3.613,
+   "beta": 3.698,
    "quote_price": 64.11,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -14676,7 +14676,7 @@
   },
   "ISRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ISRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14831,7 +14831,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.439,
+   "beta": 1.426,
    "quote_price": 419.0,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -14962,7 +14962,7 @@
   },
   "VST": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "VST",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15117,7 +15117,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.375,
+   "beta": 1.399,
    "quote_price": 133.72,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -15256,7 +15256,7 @@
   },
   "SE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15411,7 +15411,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.563,
+   "beta": 1.557,
    "quote_price": 70.01,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -15542,7 +15542,7 @@
   },
   "UNH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "UNH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15697,7 +15697,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.52,
+   "beta": 0.557,
    "quote_price": 362.97,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -15836,7 +15836,7 @@
   },
   "CMCSA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CMCSA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15991,7 +15991,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.707,
+   "beta": 0.66,
    "quote_price": 24.91,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -16130,7 +16130,7 @@
   },
   "NVO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NVO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16285,7 +16285,7 @@
    ],
    "financial_currency": "DKK",
    "currency": "USD",
-   "beta": 0.368,
+   "beta": 0.345,
    "quote_price": 41.58,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -16416,7 +16416,7 @@
   },
   "META": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "META",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16571,7 +16571,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.279,
+   "beta": 1.258,
    "quote_price": 627.51,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -16862,7 +16862,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.426,
+   "beta": 1.353,
    "quote_price": 129.95,
    "quote_observed_at": "2026-12-03T21:02:55+00:00",
    "quote_type": "EQUITY",
@@ -16989,7 +16989,7 @@
   },
   "PEP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PEP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17144,7 +17144,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.321,
+   "beta": 0.305,
    "quote_price": 139.51,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -17283,7 +17283,7 @@
   },
   "BSX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "BSX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17463,7 +17463,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.585,
+   "beta": 0.556,
    "quote_price": 44.1,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -17602,7 +17602,7 @@
   },
   "WIX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "WIX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17757,7 +17757,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.027,
+   "beta": 1.063,
    "quote_price": 64.21,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -17888,7 +17888,7 @@
   },
   "GRAB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GRAB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18043,7 +18043,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.833,
+   "beta": 0.797,
    "quote_price": 2.83,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -18182,7 +18182,7 @@
   },
   "NOW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NOW",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18337,7 +18337,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.984,
+   "beta": 1.019,
    "quote_price": 87.75,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -18476,7 +18476,7 @@
   },
   "MCD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MCD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18631,7 +18631,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.431,
+   "beta": 0.399,
    "quote_price": 281.0,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -18762,7 +18762,7 @@
   },
   "TTD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "TTD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18917,7 +18917,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.036,
+   "beta": 0.951,
    "quote_price": 14.78,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -19056,7 +19056,7 @@
   },
   "NKE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NKE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -19350,7 +19350,7 @@
   },
   "ZTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ZTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19505,7 +19505,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.678,
+   "beta": 0.658,
    "quote_price": 78.59,
    "quote_observed_at": "2026-12-03T21:04:29+00:00",
    "quote_type": "EQUITY",
@@ -19636,7 +19636,7 @@
   },
   "IBST.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "IBST.L",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -19763,9 +19763,9 @@
    ],
    "financial_currency": "GBP",
    "currency": "GBp",
-   "beta": 0.832,
-   "quote_price": 70.6,
-   "quote_observed_at": "2026-12-03T16:59:47+00:00",
+   "beta": 0.849,
+   "quote_price": 70.0,
+   "quote_observed_at": "2026-12-04T11:53:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -19894,7 +19894,7 @@
   },
   "NFLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NFLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20049,7 +20049,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.606,
+   "beta": 1.59,
    "quote_price": 59.78,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -20188,7 +20188,7 @@
   },
   "AMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20343,7 +20343,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.542,
+   "beta": 2.573,
    "quote_price": 490.43,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -20482,7 +20482,7 @@
   },
   "GOOGL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GOOGL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20637,7 +20637,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.226,
+   "beta": 1.197,
    "quote_price": 291.71,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -20768,7 +20768,7 @@
   },
   "INTU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "INTU",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -20923,7 +20923,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.921,
+   "beta": 0.978,
    "quote_price": 272.51,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -21062,7 +21062,7 @@
   },
   "CLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21217,7 +21217,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.581,
+   "beta": 0.48,
    "quote_price": 111.99,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -21356,7 +21356,7 @@
   },
   "GIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GIS",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -21511,7 +21511,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": -0.012,
+   "beta": -0.015,
    "quote_price": 33.33,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -21642,7 +21642,7 @@
   },
   "O": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "O",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21797,7 +21797,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.649,
+   "beta": 0.624,
    "quote_price": 59.6,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -22103,9 +22103,9 @@
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
    "earnings": {
-    "date": "2026-12-03",
+    "date": "2027-03-11",
     "date_end": null,
-    "estimated": false,
+    "estimated": true,
     "source": "YAHOO"
    },
    "shares_basis": "SEC_COVER_PAGE",
@@ -22235,7 +22235,7 @@
   },
   "BKNG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "BKNG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22390,7 +22390,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.153,
+   "beta": 1.138,
    "quote_price": 147.92,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -22529,7 +22529,7 @@
   },
   "MO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22684,7 +22684,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.463,
+   "beta": 0.469,
    "quote_price": 77.13,
    "quote_observed_at": "2026-12-03T21:02:16+00:00",
    "quote_type": "EQUITY",
@@ -22823,7 +22823,7 @@
   },
   "SMCI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SMCI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22978,7 +22978,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.181,
+   "beta": 2.27,
    "quote_price": 25.93,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -23109,7 +23109,7 @@
   },
   "CEG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CEG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23264,7 +23264,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.127,
+   "beta": 1.154,
    "quote_price": 263.5,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -23403,7 +23403,7 @@
   },
   "CSCO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CSCO",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -23558,7 +23558,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.002,
+   "beta": 1.014,
    "quote_price": 109.06,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -23689,7 +23689,7 @@
   },
   "HIMS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "HIMS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23844,7 +23844,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.502,
+   "beta": 2.639,
    "quote_price": 15.39,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -23983,7 +23983,7 @@
   },
   "MNDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MNDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24138,7 +24138,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.055,
+   "beta": 1.105,
    "quote_price": 70.13,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -24277,7 +24277,7 @@
   },
   "NRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "NRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24432,7 +24432,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.201,
+   "beta": 1.194,
    "quote_price": 102.9,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -24571,7 +24571,7 @@
   },
   "TTWO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "TTWO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24726,7 +24726,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.918,
+   "beta": 0.823,
    "quote_price": 229.2,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -24865,7 +24865,7 @@
   },
   "B": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "B",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25020,7 +25020,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.2,
+   "beta": 1.199,
    "quote_price": 37.04,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -25427,7 +25427,7 @@
   },
   "FNV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "FNV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25582,7 +25582,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.931,
+   "beta": 0.861,
    "quote_price": 262.46,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -25721,7 +25721,7 @@
   },
   "FICO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "FICO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25876,7 +25876,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.338,
+   "beta": 1.329,
    "quote_price": 663.2,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -26015,7 +26015,7 @@
   },
   "GDDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GDDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26170,7 +26170,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.941,
+   "beta": 0.974,
    "quote_price": 98.15,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -26309,7 +26309,7 @@
   },
   "GEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26464,7 +26464,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.237,
+   "beta": 1.213,
    "quote_price": 31.32,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -26603,7 +26603,7 @@
   },
   "MU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MU",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -26897,7 +26897,7 @@
   },
   "TPR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "TPR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27052,7 +27052,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.46,
+   "beta": 1.408,
    "quote_price": 131.94,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -27191,7 +27191,7 @@
   },
   "ALM.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ALM.MC",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -27346,9 +27346,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.081,
-   "quote_price": 10.88,
-   "quote_observed_at": "2026-12-03T16:35:04+00:00",
+   "beta": 0.076,
+   "quote_price": 10.86,
+   "quote_observed_at": "2026-12-04T11:27:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -27469,7 +27469,7 @@
   },
   "ELE.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ELE.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27624,9 +27624,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.499,
-   "quote_price": 44.38,
-   "quote_observed_at": "2026-12-03T16:38:37+00:00",
+   "beta": 0.5,
+   "quote_price": 44.88,
+   "quote_observed_at": "2026-12-04T11:51:15+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -27755,7 +27755,7 @@
   },
   "LMT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "LMT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27910,7 +27910,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.081,
+   "beta": 0.099,
    "quote_price": 618.28,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -28049,7 +28049,7 @@
   },
   "OKLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "OKLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28204,7 +28204,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.313,
+   "beta": 1.363,
    "quote_price": 22.72,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -28343,7 +28343,7 @@
   },
   "TEAM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "TEAM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28498,7 +28498,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.141,
+   "beta": 1.211,
    "quote_price": 142.33,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -28637,7 +28637,7 @@
   },
   "ALC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ALC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28792,7 +28792,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.716,
+   "beta": 0.676,
    "quote_price": 75.3,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -28923,7 +28923,7 @@
   },
   "CAE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CAE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29078,7 +29078,7 @@
    ],
    "financial_currency": "CAD",
    "currency": "USD",
-   "beta": 0.988,
+   "beta": 0.939,
    "quote_price": 28.88,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -29217,7 +29217,7 @@
   },
   "DLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "DLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29372,7 +29372,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.873,
+   "beta": 0.864,
    "quote_price": 12.21,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -29662,7 +29662,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.201,
+   "beta": 1.249,
    "quote_price": 140.3,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -29780,7 +29780,7 @@
   },
   "GIB-A.TO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GIB-A.TO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29935,7 +29935,7 @@
    ],
    "financial_currency": "CAD",
    "currency": "CAD",
-   "beta": 0.17,
+   "beta": 0.151,
    "quote_price": 120.44,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -30066,7 +30066,7 @@
   },
   "INMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "INMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30221,7 +30221,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.963,
+   "beta": 1.94,
    "quote_price": 12.77,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -30638,7 +30638,7 @@
   },
   "CAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30793,7 +30793,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.64,
+   "beta": 1.654,
    "quote_price": 596.11,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -30932,7 +30932,7 @@
   },
   "PAYX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PAYX",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -31087,7 +31087,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.796,
+   "beta": 0.777,
    "quote_price": 115.3,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -31218,7 +31218,7 @@
   },
   "SSD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SSD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31373,7 +31373,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.36,
+   "beta": 1.339,
    "quote_price": 197.3,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -31512,7 +31512,7 @@
   },
   "PTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31667,7 +31667,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.91,
+   "beta": 0.901,
    "quote_price": 196.6,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -31806,7 +31806,7 @@
   },
   "CPAY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CPAY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31986,7 +31986,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.922,
+   "beta": 0.871,
    "quote_price": 463.55,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -32125,7 +32125,7 @@
   },
   "SSNC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SSNC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32280,7 +32280,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.036,
+   "beta": 1.031,
    "quote_price": 76.43,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -32411,7 +32411,7 @@
   },
   "RMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "RMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32566,7 +32566,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.763,
+   "beta": 0.739,
    "quote_price": 235.0,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -33001,7 +33001,7 @@
   },
   "ROK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ROK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33156,7 +33156,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.515,
+   "beta": 1.529,
    "quote_price": 406.93,
    "quote_observed_at": "2026-12-03T21:02:13+00:00",
    "quote_type": "EQUITY",
@@ -33287,7 +33287,7 @@
   },
   "VOW3.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "VOW3.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33467,9 +33467,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.963,
-   "quote_price": 64.6,
-   "quote_observed_at": "2026-12-03T16:35:02+00:00",
+   "beta": 0.95,
+   "quote_price": 64.18,
+   "quote_observed_at": "2026-12-04T11:53:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -33598,7 +33598,7 @@
   },
   "MKC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MKC",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -33753,7 +33753,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.669,
+   "beta": 0.652,
    "quote_price": 48.37,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -33876,7 +33876,7 @@
   },
   "ANT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ANT",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -34072,7 +34072,7 @@
   },
   "MELI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MELI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34252,7 +34252,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.39,
+   "beta": 1.393,
    "quote_price": 1496.49,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -34391,7 +34391,7 @@
   },
   "ADT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ADT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34546,7 +34546,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.969,
+   "beta": 0.958,
    "quote_price": 9.93,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -34685,7 +34685,7 @@
   },
   "ALLE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ALLE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34840,7 +34840,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.824,
+   "beta": 0.808,
    "quote_price": 192.74,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -34979,7 +34979,7 @@
   },
   "VNT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "VNT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35134,7 +35134,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.125,
+   "beta": 1.021,
    "quote_price": 46.13,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -35273,7 +35273,7 @@
   },
   "VIS.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "VIS.MC",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -35401,8 +35401,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.121,
-   "quote_price": 53.7,
-   "quote_observed_at": "2026-12-03T16:40:30+00:00",
+   "quote_price": 54.1,
+   "quote_observed_at": "2026-12-04T11:44:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -35523,7 +35523,7 @@
   },
   "JD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "JD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35678,7 +35678,7 @@
    ],
    "financial_currency": "CNY",
    "currency": "USD",
-   "beta": 0.298,
+   "beta": 0.279,
    "quote_price": 25.3,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -35817,7 +35817,7 @@
   },
   "BIDU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "BIDU",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35972,7 +35972,7 @@
    ],
    "financial_currency": "CNY",
    "currency": "USD",
-   "beta": 0.581,
+   "beta": 0.625,
    "quote_price": 65.54,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -36103,7 +36103,7 @@
   },
   "FPS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "FPS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36340,7 +36340,7 @@
   },
   "ORCL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ORCL",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -36495,7 +36495,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.778,
+   "beta": 1.813,
    "quote_price": 107.69,
    "quote_observed_at": "2026-12-03T21:03:23+00:00",
    "quote_type": "EQUITY",
@@ -36634,7 +36634,7 @@
   },
   "SNDK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SNDK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36912,7 +36912,7 @@
   },
   "APLD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "APLD",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -37092,7 +37092,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 5.535,
+   "beta": 5.569,
    "quote_price": 16.17,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -37231,7 +37231,7 @@
   },
   "COHR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "COHR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37386,7 +37386,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.234,
+   "beta": 2.164,
    "quote_price": 270.04,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -37517,7 +37517,7 @@
   },
   "AMGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AMGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37811,7 +37811,7 @@
   },
   "ASTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "ASTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37966,7 +37966,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.847,
+   "beta": 2.942,
    "quote_price": 30.39,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -38105,7 +38105,7 @@
   },
   "AWR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "AWR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38260,7 +38260,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.536,
+   "beta": 0.519,
    "quote_price": 89.61,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -38391,7 +38391,7 @@
   },
   "CDE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CDE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38546,7 +38546,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.44,
+   "beta": 1.438,
    "quote_price": 13.12,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -38685,7 +38685,7 @@
   },
   "DT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "DT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38840,7 +38840,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.738,
+   "beta": 0.795,
    "quote_price": 50.18,
    "quote_observed_at": "2026-12-03T21:00:03+00:00",
    "quote_type": "EQUITY",
@@ -38979,7 +38979,7 @@
   },
   "GEHC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GEHC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39134,7 +39134,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.769,
+   "beta": 0.682,
    "quote_price": 82.72,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -39273,7 +39273,7 @@
   },
   "INGR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "INGR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39428,7 +39428,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.619,
+   "beta": 0.64,
    "quote_price": 87.97,
    "quote_observed_at": "2026-12-03T21:00:02+00:00",
    "quote_type": "EQUITY",
@@ -39559,7 +39559,7 @@
   },
   "LUNR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "LUNR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39714,7 +39714,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.907,
+   "beta": 1.889,
    "quote_price": 11.24,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -39853,7 +39853,7 @@
   },
   "MP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "MP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40147,7 +40147,7 @@
   },
   "PTON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PTON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40302,7 +40302,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 2.5,
+   "beta": 2.427,
    "quote_price": 5.805,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -40441,7 +40441,7 @@
   },
   "REGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "REGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40596,7 +40596,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.095,
+   "beta": 0.082,
    "quote_price": 1001.37,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -40735,7 +40735,7 @@
   },
   "RHM.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "RHM.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40890,9 +40890,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": 0.449,
-   "quote_price": 765.4,
-   "quote_observed_at": "2026-12-03T16:37:51+00:00",
+   "beta": 0.549,
+   "quote_price": 795.3,
+   "quote_observed_at": "2026-12-04T11:54:49+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -41013,7 +41013,7 @@
   },
   "RKLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "RKLB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41168,7 +41168,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 3.176,
+   "beta": 3.157,
    "quote_price": 60.13,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -41307,7 +41307,7 @@
   },
   "SNAP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SNAP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41462,7 +41462,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.229,
+   "beta": 1.205,
    "quote_price": 5.61,
    "quote_observed_at": "2026-12-03T21:03:45+00:00",
    "quote_type": "EQUITY",
@@ -41593,7 +41593,7 @@
   },
   "SZU.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "SZU.DE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -41773,9 +41773,9 @@
    ],
    "financial_currency": "EUR",
    "currency": "EUR",
-   "beta": -0.245,
-   "quote_price": 10.7,
-   "quote_observed_at": "2026-12-03T16:35:15+00:00",
+   "beta": -0.23,
+   "quote_price": 10.82,
+   "quote_observed_at": "2026-12-04T10:57:48+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -41904,7 +41904,7 @@
   },
   "VG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "VG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42198,7 +42198,7 @@
   },
   "VRTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "VRTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42353,7 +42353,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 0.28,
+   "beta": 0.309,
    "quote_price": 532.75,
    "quote_observed_at": "2026-12-03T21:00:01+00:00",
    "quote_type": "EQUITY",
@@ -42492,7 +42492,7 @@
   },
   "IREN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "IREN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42786,7 +42786,7 @@
   },
   "PYPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "PYPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42941,7 +42941,7 @@
    ],
    "financial_currency": "USD",
    "currency": "USD",
-   "beta": 1.316,
+   "beta": 1.282,
    "quote_price": 58.03,
    "quote_observed_at": "2026-12-03T21:00:00+00:00",
    "quote_type": "EQUITY",
@@ -43072,7 +43072,7 @@
   },
   "CBRS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "CBRS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43350,7 +43350,7 @@
   },
   "GTLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-03T22:44:54.629772+00:00",
+   "fetched_at": "2026-12-04T12:10:24.718747+00:00",
    "symbol": "GTLB",
    "financial_period": "2026-07-31",
    "period_ends": [
