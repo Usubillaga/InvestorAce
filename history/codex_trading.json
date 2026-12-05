@@ -296,36 +296,63 @@
     }
    },
    "entry_policy": "fundamental-and-technical-v1"
+  },
+  {
+   "session": "2026-12-04",
+   "market": "CORRECTION",
+   "at": "2026-12-05T05:26:21.506760+00:00",
+   "run": "20261205T052426386655-d19b0d450ed148049a2db98730a4f9ad",
+   "outcomes": {
+    "timing": {
+     "equity": 9990.729579104267,
+     "cash": 3994.576576,
+     "gaps": [],
+     "new_orders": 2
+    },
+    "opportunity": {
+     "equity": 10000.0,
+     "cash": 10000.0,
+     "gaps": [],
+     "new_orders": 0
+    },
+    "fundamental": {
+     "equity": 10000.0,
+     "cash": 10000.0,
+     "gaps": [],
+     "new_orders": 0
+    }
+   },
+   "entry_policy": "fundamental-and-technical-v1"
   }
  ],
  "accounts": {
   "timing": {
-   "cash": 5195.2,
+   "cash": 3994.576576,
    "holdings": {
     "CNX": {
      "symbol": "CNX",
      "sector": "Energy",
      "currency": "USD",
-     "day": "2026-12-03",
-     "fx_day": "2026-12-03",
-     "local_value": 1298.5608100891113,
-     "fx": 1.0821340084075928
+     "day": "2026-12-04",
+     "fx_day": "2026-12-04",
+     "local_value": 1276.6668664119989,
+     "fx": 1.0813149213790894
     },
     "GEN": {
      "symbol": "GEN",
      "sector": "Technology",
      "currency": "USD",
-     "day": "2026-12-03",
-     "fx_day": "2026-12-03",
-     "local_value": 1298.5608100891113,
-     "fx": 1.0821340084075928
+     "day": "2026-12-04",
+     "fx_day": "2026-12-04",
+     "local_value": 1337.9488615044477,
+     "fx": 1.0813149213790894
     },
     "WKL": {
      "symbol": "WKL.AS",
      "sector": "Info Svcs",
      "currency": "EUR",
      "day": "2026-12-03",
-     "fx_day": "2026-12-03",
+     "fx_day": "2026-12-04",
      "local_value": 1200.0,
      "fx": 1.0
     },
@@ -333,10 +360,19 @@
      "symbol": "CMCSA",
      "sector": "Media",
      "currency": "USD",
-     "day": "2026-12-03",
-     "fx_day": "2026-12-03",
-     "local_value": 1298.5608100891113,
-     "fx": 1.0821340084075928
+     "day": "2026-12-04",
+     "fx_day": "2026-12-04",
+     "local_value": 1274.581011297135,
+     "fx": 1.0813149213790894
+    },
+    "MO": {
+     "symbol": "MO",
+     "sector": "Consumer Defensive",
+     "currency": "USD",
+     "day": "2026-12-04",
+     "fx_day": "2026-12-04",
+     "local_value": 1296.9550682601928,
+     "fx": 1.0813149213790894
     }
    },
    "orders": [
@@ -414,12 +450,39 @@
      "currency": "USD",
      "euros": 1199.424,
      "reason": "Entry score 7.751",
-     "status": "Pending",
-     "entry_policy": "fundamental-and-technical-v1"
+     "status": "Filled",
+     "entry_policy": "fundamental-and-technical-v1",
+     "day": "2026-12-04",
+     "close": 79.27999877929688,
+     "fx": 1.0813149213790894
+    },
+    {
+     "submitted": "2026-12-05T05:26:21.506760+00:00",
+     "expires": "2026-12-12",
+     "side": "Sell",
+     "ticker": "CMCSA",
+     "sector": "Media",
+     "symbol": "CMCSA",
+     "currency": "USD",
+     "euros": null,
+     "reason": "Close below SMA 200",
+     "status": "Pending"
+    },
+    {
+     "submitted": "2026-12-05T05:26:21.506760+00:00",
+     "expires": "2026-12-12",
+     "side": "Sell",
+     "ticker": "CNX",
+     "sector": "Energy",
+     "symbol": "CNX",
+     "currency": "USD",
+     "euros": null,
+     "reason": "Close below SMA 200",
+     "status": "Pending"
     }
    ],
-   "turnover": 4800.0,
-   "fees": 4.8
+   "turnover": 5999.424,
+   "fees": 5.999423999999999
   },
   "opportunity": {
    "cash": 10000.0,
@@ -713,14 +776,36 @@
      "resistance": null,
      "yahoo": "MO",
      "currency": "USD"
+    },
+    {
+     "id": 6,
+     "submitted_at": "2026-12-05T05:26:21.506760+00:00",
+     "ticker": "CMCSA",
+     "side": "SELL",
+     "shares": 55,
+     "reason": "close below the 200-day average",
+     "resistance": null,
+     "yahoo": "CMCSA",
+     "currency": "USD"
+    },
+    {
+     "id": 7,
+     "submitted_at": "2026-12-05T05:26:21.506760+00:00",
+     "ticker": "CNX",
+     "side": "SELL",
+     "shares": 37,
+     "reason": "close below the 200-day average",
+     "resistance": null,
+     "yahoo": "CNX",
+     "currency": "USD"
     }
    ],
    "summary": {
-    "value": 9928.706761126617,
-    "cash": 4996.899878226617,
-    "return_pct": -0.7129323887338224,
-    "fills": 4,
-    "pending": 1
+    "value": 9974.681876392098,
+    "cash": 3724.6642944387886,
+    "return_pct": -0.2531812360790142,
+    "fills": 5,
+    "pending": 2
    },
    "entry_policy": "fundamental-and-technical-v1"
   },
@@ -790,14 +875,36 @@
      "resistance": null,
      "yahoo": "MO",
      "currency": "USD"
+    },
+    {
+     "id": 6,
+     "submitted_at": "2026-12-05T05:26:21.506760+00:00",
+     "ticker": "CMCSA",
+     "side": "SELL",
+     "shares": 55,
+     "reason": "close below the 200-day average",
+     "resistance": null,
+     "yahoo": "CMCSA",
+     "currency": "USD"
+    },
+    {
+     "id": 7,
+     "submitted_at": "2026-12-05T05:26:21.506760+00:00",
+     "ticker": "CNX",
+     "side": "SELL",
+     "shares": 37,
+     "reason": "close below the 200-day average",
+     "resistance": null,
+     "yahoo": "CNX",
+     "currency": "USD"
     }
    ],
    "summary": {
-    "value": 9928.706761126617,
-    "cash": 4996.899878226617,
-    "return_pct": -0.7129323887338224,
-    "fills": 4,
-    "pending": 1
+    "value": 9974.681876392098,
+    "cash": 3724.6642944387886,
+    "return_pct": -0.2531812360790142,
+    "fills": 5,
+    "pending": 2
    },
    "entry_policy": "fundamental-and-technical-v1"
   }
@@ -843,7 +950,8 @@
    "2026-11-30": 7344.72998,
    "2026-12-01": 7404.200195,
    "2026-12-02": 7401.259766,
-   "2026-12-03": 7405.97998
+   "2026-12-03": 7405.97998,
+   "2026-12-04": 7297.069824
   },
   "CNX": {
    "2026-10-20": 35.580002,
@@ -877,7 +985,8 @@
    "2026-11-30": 36.549999,
    "2026-12-01": 37.110001,
    "2026-12-02": 36.93,
-   "2026-12-03": 36.18
+   "2026-12-03": 36.18,
+   "2026-12-04": 35.57
   },
   "GEN": {
    "2026-10-20": 24.08,
@@ -911,7 +1020,8 @@
    "2026-11-30": 30.0,
    "2026-12-01": 30.450001,
    "2026-12-02": 31.450001,
-   "2026-12-03": 31.32
+   "2026-12-03": 31.32,
+   "2026-12-04": 32.27
   },
   "WKL.AS": {
    "2026-10-22": 86.800003,
@@ -944,7 +1054,8 @@
    "2026-11-30": 87.940002,
    "2026-12-01": 87.879997,
    "2026-12-02": 89.559998,
-   "2026-12-03": 88.300003
+   "2026-12-03": 88.300003,
+   "2026-12-04": 91.94
   },
   "CMCSA": {
    "2026-10-20": 22.360001,
@@ -978,7 +1089,8 @@
    "2026-11-30": 25.6,
    "2026-12-01": 25.35,
    "2026-12-02": 25.290001,
-   "2026-12-03": 24.91
+   "2026-12-03": 24.91,
+   "2026-12-04": 24.450001
   },
   "MO": {
    "2026-10-22": 76.07,
@@ -1010,7 +1122,8 @@
    "2026-11-30": 76.43,
    "2026-12-01": 75.639999,
    "2026-12-02": 77.339996,
-   "2026-12-03": 77.129997
+   "2026-12-03": 77.129997,
+   "2026-12-04": 79.279999
   }
  }
 }

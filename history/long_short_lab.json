@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261204T131409832872-b7d745cc9b474485b7407defed2fef79",
- "as_of": "2026-12-04T08:14:09.832872-05:00",
+ "archive_build": "20261205T052426386655-d19b0d450ed148049a2db98730a4f9ad",
+ "as_of": "2026-12-05T00:24:26.386655-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 201,
+ "verified_builds": 202,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 8,
-  "decision_sessions": 8,
+  "sessions": 9,
+  "decision_sessions": 9,
   "first": "2026-11-23",
-  "last": "2026-12-03",
-  "final_equity": 9893.76727621571,
-  "return_pct": -1.0623272378428972,
+  "last": "2026-12-04",
+  "final_equity": 9903.694836261035,
+  "return_pct": -0.9630516373896558,
   "drawdown_pct": -1.4941641369892844,
   "gap_sessions": 0,
   "execution_fees": 5.078053367080111,
-  "borrow_cost": 0.49587375419039037,
-  "borrow_stress_cost": 1.239684385475976,
+  "borrow_cost": 0.5775428504706371,
+  "borrow_stress_cost": 1.443857126176593,
   "by_side": {
    "LONG": {
     "entries": 2,
     "exits": 1,
-    "net_pnl": -16.77503006807016
+    "net_pnl": -2.794008189411251
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": -89.45769371621867
+    "net_pnl": -93.51115554955422
    }
   },
   "fundamental_sides": [
@@ -1049,52 +1049,52 @@
     "side": "LONG",
     "opened_on": "2026-11-27",
     "entry_close": 76.88999938964844,
-    "mark_close": 77.12999725341797,
-    "marked_on": "2026-12-03",
-    "marked_notional": 501.5606572525421,
+    "mark_close": 79.27999877929688,
+    "marked_on": "2026-12-04",
+    "marked_notional": 515.541679131201,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": 0.31213145050842284,
-    "net_return_pct": 0.21213145050842286
+    "gross_return_pct": 3.1083358262402045,
+    "net_return_pct": 3.0083358262402045
    },
    "LULU": {
     "symbol": "LULU",
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 103.13999938964844,
-    "marked_on": "2026-12-03",
-    "marked_notional": 496.390412914504,
+    "mark_close": 102.55999755859375,
+    "marked_on": "2026-12-04",
+    "marked_notional": 493.5989900692061,
     "entry_fee": 0.5,
-    "borrow_cost": 0.05479979595616438,
-    "gross_return_pct": 0.7219174170992005,
-    "net_return_pct": 0.6109574579079676
+    "borrow_cost": 0.08199927063641117,
+    "gross_return_pct": 1.2802019861587837,
+    "net_return_pct": 1.1638021320315015
    },
    "GIS": {
     "symbol": "GIS",
     "side": "SHORT",
     "opened_on": "2026-12-02",
     "entry_close": 33.72999954223633,
-    "mark_close": 33.33000183105469,
-    "marked_on": "2026-12-03",
-    "marked_notional": 494.0705942,
+    "mark_close": 33.5099983215332,
+    "marked_on": "2026-12-04",
+    "marked_notional": 496.7387900823532,
     "entry_fee": 0.5,
-    "borrow_cost": 0.0273972602739726,
-    "gross_return_pct": 1.1858811599999968,
-    "net_return_pct": 1.0804017079452022
+    "borrow_cost": 0.054469621600000004,
+    "gross_return_pct": 0.652241983529359,
+    "net_return_pct": 0.541348059209359
    },
    "RIVN": {
     "symbol": "RIVN",
     "side": "SHORT",
     "opened_on": "2026-12-03",
     "entry_close": 12.210000038146973,
-    "mark_close": 12.210000038146973,
-    "marked_on": "2026-12-03",
-    "marked_notional": 500.0,
+    "mark_close": 12.3100004196167,
+    "marked_on": "2026-12-04",
+    "marked_notional": 504.0950197,
     "entry_fee": 0.5,
-    "borrow_cost": 0.0,
-    "gross_return_pct": -0.0,
-    "net_return_pct": -0.1
+    "borrow_cost": 0.0273972602739726,
+    "gross_return_pct": -0.8190039400000046,
+    "net_return_pct": -0.9244833920547992
    }
   },
   "pending": [],
@@ -1360,6 +1360,11 @@
    {
     "session": "2026-12-03",
     "equity": 9893.76727621571,
+    "missing": []
+   },
+   {
+    "session": "2026-12-04",
+    "equity": 9903.694836261035,
     "missing": []
    }
   ]
