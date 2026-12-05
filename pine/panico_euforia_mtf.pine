@@ -1,0 +1,100 @@
+//@version=6
+//@strategy_alert_message {{strategy.order.alert_message}} | Ejecución {{strategy.order.price}}
+// InvestorAce | Pánico ≤20 / euforia: works on any standard timeframe (revised 4 Dec 2026).
+// The thermometer is always the DAILY one (VIX, S&P 500 vs SMA 200 and SMA 50, % of S&P 500 above SMA 200),
+// computed in the daily context, so 30m, 4h, 1D and 1W read the same values.
+//  - Intraday (30m, 4h, ...): a signal is taken only on the bar that closes the regular session, when the daily
+//    value is final; the order fills at the next bar's open = the next session's open, as on 1D.
+//  - 1D: as before.
+//  - Weekly / monthly: every daily reading inside the bar is checked (a panic on Wednesday is not missed); the order
+//    fills at the next week's (month's) open, so later than on 1D.
+// No look-ahead: lookahead_off everywhere; values of an unfinished session are never used for a signal.
+strategy("InvestorAce | Pánico ≤20 / euforia del mercado", shorttitle="IA P20 EU", overlay=true, scale=scale.none,
+     initial_capital=10000, pyramiding=0, default_qty_type=strategy.percent_of_equity, default_qty_value=100,
+     commission_type=strategy.commission.percent, commission_value=0.1, slippage=0, margin_long=100,
+     calc_on_every_tick=false, calc_on_order_fills=false, process_orders_on_close=false)
+
+float buyThreshold = input.float(20, "Umbral de pánico", minval=0, maxval=50)
+int sellThreshold = input.int(90, "Umbral de euforia", minval=60, maxval=100)
+bool waitForTurn = input.bool(false, "Vender en la primera caída del termómetro tras alcanzar el umbral")
+int startDate = input.time(timestamp("02 Jan 1992 00:00 +0000"), "Primera fecha de señales")
+string spxSymbol = input.symbol("TVC:SPX", "S&P 500")
+string vixSymbol = input.symbol("TVC:VIX", "VIX")
+string breadthSymbol = input.symbol("INDEX:S5TH", "Amplitud S&P 500 sobre SMA200 (%)")
+bool showPanel = input.bool(true, "Mostrar recuadro")
+
+clip(float score) => math.max(0.0, math.min(100.0, score))
+
+// ---- daily thermometer, evaluated on the S&P 500's daily bars
+dailyHeat() =>
+    [vix, vixDay] = request.security(vixSymbol, "1D", [close, time_tradingday], gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+    [breadth, breadthDay] = request.security(breadthSymbol, "1D", [close, time_tradingday], gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+    float ma200 = ta.sma(close, 200)
+    float ma50 = ta.sma(close, 50)
+    float s200 = ma200 > 0 ? clip(50.0 + 500.0 * (close / ma200 - 1.0)) : na
+    float s50 = ma50 > 0 ? clip(50.0 + 1000.0 * (close / ma50 - 1.0)) : na
+    // a value carried over from another session does not count
+    float sVix = vixDay == time_tradingday ? clip((40.0 - vix) * 100.0 / 30.0) : na
+    float sBreadth = breadthDay == time_tradingday ? clip(breadth) : na
+    int n = (na(sVix) ? 0 : 1) + (na(s200) ? 0 : 1) + (na(s50) ? 0 : 1) + (na(sBreadth) ? 0 : 1)
+    float h = n >= 3 ? (nz(sVix) + nz(s200) + nz(s50) + nz(sBreadth)) / n : na
+    [h, n, time_tradingday]
+
+heatOnly() =>
+    [h, n, d] = dailyHeat()
+    h
+
+bool standard = chart.is_standard
+bool intraday = timeframe.isintraday
+bool higher = timeframe.isweekly or timeframe.ismonthly
+bool daily = timeframe.isdaily
+
+// 1D and intraday: the daily value; it only becomes final on the bar that closes the session
+[heatD, countD, dayD] = request.security(spxSymbol, "1D", dailyHeat(), gaps=barmerge.gaps_off,
+     lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true, calc_bars_count=20000)
+// weekly / monthly: every daily reading inside the chart bar
+// request.security_lower_tf needs a timeframe no higher than the chart's: only 1W/1M charts ask for 1D
+array<float> lowerHeats = request.security_lower_tf(spxSymbol, higher ? "1D" : timeframe.period, heatOnly(), ignore_invalid_symbol=true)
+array<float> heats = higher ? lowerHeats : array.new<float>()
+
+bool sessionClose = daily or (intraday and (session.islastbar_regular or time_close == time_close("1D")))
+bool valid = standard and barstate.isconfirmed and time_close >= startDate and (higher ? heats.size() > 0 : sessionClose and not na(heatD))
+float lowHeat  = higher ? (heats.size() > 0 ? heats.min() : na) : heatD
+float highHeat = higher ? (heats.size() > 0 ? heats.max() : na) : heatD
+float lastHeat = higher ? (heats.size() > 0 ? heats.last() : na) : heatD
+
+// ---- one entry per episode while flat; orders fill at the next bar's open
+bool holding = strategy.position_size > 0
+bool buy = valid and not holding and lowHeat <= buyThreshold
+var float peak = na
+if not holding
+    peak := na
+else if valid and highHeat >= sellThreshold
+    peak := na(peak) ? highHeat : math.max(peak, highHeat)
+bool atThreshold = valid and highHeat >= sellThreshold
+bool turned = valid and not na(peak) and lastHeat < peak
+bool sell = holding and (waitForTurn ? turned : atThreshold)
+
+if buy
+    strategy.entry("Largo", strategy.long, comment="Pánico ≤" + str.tostring(buyThreshold),
+         alert_message=syminfo.tickerid + " | COMPRA | Termómetro " + str.tostring(lowHeat, "#.00"))
+if sell
+    string why = waitForTurn ? "Giro tras euforia" : "Euforia alcanzada"
+    strategy.close("Largo", comment=why,
+         alert_message=syminfo.tickerid + " | VENTA | " + why + " | Umbral " + str.tostring(sellThreshold) + " | Termómetro " + str.tostring(highHeat, "#.00"))
+
+plotshape(buy, "Señal de compra", shape.triangleup, location.belowbar, color=color.teal, size=size.small)
+plotshape(sell, "Señal de venta", shape.triangledown, location.abovebar, color=color.red, size=size.small)
+plot(lastHeat, "Termómetro (último diario)", display=display.data_window)
+plot(lowHeat, "Termómetro mínimo de la vela", display=display.data_window)
+plot(higher ? heats.size() : countD, "Lecturas diarias (1W/1M) o componentes válidos", display=display.data_window)
+
+var table box = table.new(position.top_right, 1, 1, frame_color=color.silver, frame_width=1)
+if barstate.islast and showPanel
+    string mode = not standard ? "Usa velas estándar" : intraday ? "Intradía: señal al cierre de la sesión" :
+         higher ? "Semanal/mensual: revisa cada día de la vela; ejecución en la próxima vela" : "Diario"
+    string txt = "InvestorAce · Pánico/euforia\n" + mode +
+         "\nTermómetro diario cerrado: " + (na(heatD) ? "—" : str.tostring(heatD, "#.0")) +
+         "\nCompra ≤ " + str.tostring(buyThreshold) + " · Venta ≥ " + str.tostring(sellThreshold) +
+         (holding ? "\nPosición abierta" : "")
+    table.cell(box, 0, 0, txt, text_color=color.white, bgcolor=not standard ? color.maroon : color.rgb(25, 40, 56))
