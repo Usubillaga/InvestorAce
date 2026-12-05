@@ -1,34 +1,36 @@
 {
  "schema": "oversold-watch-v1",
- "as_of": "2026-12-04T11:17+00:00",
+ "as_of": "2026-12-05T03:51+00:00",
  "level": 30.0,
  "new": [],
  "weekly_below": [
+  "BIDU",
   "ETOR",
+  "OKLO",
   "OPEN"
  ],
  "rows": {
   "AAPL": {
-   "weekly_rsi": 59.1,
-   "daily_rsi": 47.9,
+   "weekly_rsi": 58.6,
+   "daily_rsi": 46.9,
    "weekly": null,
    "daily": null
   },
   "ABT": {
-   "weekly_rsi": 48.4,
-   "daily_rsi": 41.3,
+   "weekly_rsi": 50.1,
+   "daily_rsi": 45.7,
    "weekly": null,
    "daily": null
   },
   "ADBE": {
-   "weekly_rsi": 41.3,
-   "daily_rsi": 35.7,
+   "weekly_rsi": 41.5,
+   "daily_rsi": 36.6,
    "weekly": null,
    "daily": null
   },
   "ADSK": {
-   "weekly_rsi": 49.1,
-   "daily_rsi": 41.5,
+   "weekly_rsi": 50.7,
+   "daily_rsi": 45.2,
    "weekly": null,
    "daily": null
   },
@@ -39,953 +41,965 @@
    "daily": null
   },
   "AG": {
-   "weekly_rsi": 38.2,
-   "daily_rsi": 44.1,
+   "weekly_rsi": 38.3,
+   "daily_rsi": 44.2,
    "weekly": null,
    "daily": null
   },
   "ALC": {
-   "weekly_rsi": 56.9,
-   "daily_rsi": 54.2,
+   "weekly_rsi": 60.7,
+   "daily_rsi": 59.3,
    "weekly": null,
    "daily": null
   },
   "ALLE": {
-   "weekly_rsi": 70.0,
-   "daily_rsi": 63.4,
+   "weekly_rsi": 69.8,
+   "daily_rsi": 62.6,
    "weekly": null,
    "daily": null
   },
   "ALM.MC": {
-   "weekly_rsi": 51.4,
-   "daily_rsi": 56.8,
+   "weekly_rsi": 51.2,
+   "daily_rsi": 56.3,
    "weekly": null,
    "daily": null
   },
   "AMAT": {
-   "weekly_rsi": 41.4,
-   "daily_rsi": 46.4,
-   "weekly": null,
-   "daily": null
-  },
-  "AMD": {
-   "weekly_rsi": 51.1,
-   "daily_rsi": 50.7,
-   "weekly": null,
-   "daily": null
-  },
-  "AMGN": {
-   "weekly_rsi": 65.9,
-   "daily_rsi": 61.2,
-   "weekly": null,
-   "daily": null
-  },
-  "AMZN": {
-   "weekly_rsi": 53.0,
-   "daily_rsi": 51.0,
-   "weekly": null,
-   "daily": null
-  },
-  "APLD": {
-   "weekly_rsi": 38.3,
-   "daily_rsi": 50.9,
-   "weekly": null,
-   "daily": null
-  },
-  "APP": {
-   "weekly_rsi": 53.4,
-   "daily_rsi": 58.7,
-   "weekly": null,
-   "daily": null
-  },
-  "AR": {
-   "weekly_rsi": 51.2,
-   "daily_rsi": 50.3,
-   "weekly": null,
-   "daily": null
-  },
-  "ASML.AS": {
-   "weekly_rsi": 42.0,
-   "daily_rsi": 45.7,
-   "weekly": null,
-   "daily": null
-  },
-  "ASTS": {
-   "weekly_rsi": 35.0,
-   "daily_rsi": 45.4,
-   "weekly": null,
-   "daily": null
-  },
-  "AVGO": {
-   "weekly_rsi": 49.2,
-   "daily_rsi": 54.4,
-   "weekly": null,
-   "daily": null
-  },
-  "AWK": {
-   "weekly_rsi": 72.8,
-   "daily_rsi": 64.9,
-   "weekly": null,
-   "daily": null
-  },
-  "AWR": {
-   "weekly_rsi": 62.7,
-   "daily_rsi": 65.4,
-   "weekly": null,
-   "daily": null
-  },
-  "B": {
-   "weekly_rsi": 46.4,
-   "daily_rsi": 51.0,
-   "weekly": null,
-   "daily": null
-  },
-  "BA": {
-   "weekly_rsi": 38.6,
-   "daily_rsi": 52.4,
-   "weekly": null,
-   "daily": null
-  },
-  "BABA": {
-   "weekly_rsi": 37.7,
-   "daily_rsi": 38.6,
-   "weekly": null,
-   "daily": null
-  },
-  "BATL": {
-   "weekly_rsi": 38.8,
-   "daily_rsi": 39.0,
-   "weekly": null,
-   "daily": null
-  },
-  "BBW": {
-   "weekly_rsi": 30.4,
-   "daily_rsi": 24.5,
-   "weekly": null,
-   "daily": [
-    "2026-12-03",
-    24.5
-   ]
-  },
-  "BIDU": {
-   "weekly_rsi": 31.1,
-   "daily_rsi": 34.1,
-   "weekly": null,
-   "daily": null
-  },
-  "BKNG": {
-   "weekly_rsi": 38.9,
-   "daily_rsi": 40.6,
-   "weekly": null,
-   "daily": null
-  },
-  "BNTX": {
-   "weekly_rsi": 53.4,
-   "daily_rsi": 66.4,
-   "weekly": null,
-   "daily": null
-  },
-  "BSX": {
-   "weekly_rsi": 41.9,
-   "daily_rsi": 50.2,
-   "weekly": null,
-   "daily": null
-  },
-  "BYRN": {
-   "weekly_rsi": 35.5,
-   "daily_rsi": 36.8,
-   "weekly": null,
-   "daily": null
-  },
-  "CAE": {
-   "weekly_rsi": 62.6,
-   "daily_rsi": 69.2,
-   "weekly": null,
-   "daily": null
-  },
-  "CAT": {
-   "weekly_rsi": 37.7,
-   "daily_rsi": 48.5,
-   "weekly": null,
-   "daily": null
-  },
-  "CBRS": {
-   "weekly_rsi": 36.4,
-   "daily_rsi": 60.3,
-   "weekly": null,
-   "daily": null
-  },
-  "CDE": {
-   "weekly_rsi": 41.7,
-   "daily_rsi": 47.5,
-   "weekly": null,
-   "daily": null
-  },
-  "CEG": {
-   "weekly_rsi": 49.0,
-   "daily_rsi": 53.0,
-   "weekly": null,
-   "daily": null
-  },
-  "CLX": {
-   "weekly_rsi": 64.0,
-   "daily_rsi": 68.7,
-   "weekly": null,
-   "daily": null
-  },
-  "CMCSA": {
-   "weekly_rsi": 52.5,
-   "daily_rsi": 53.4,
-   "weekly": null,
-   "daily": null
-  },
-  "CNX": {
-   "weekly_rsi": 52.3,
-   "daily_rsi": 51.7,
-   "weekly": null,
-   "daily": null
-  },
-  "COHR": {
-   "weekly_rsi": 50.5,
-   "daily_rsi": 60.5,
-   "weekly": null,
-   "daily": null
-  },
-  "CPAY": {
-   "weekly_rsi": 66.9,
-   "daily_rsi": 63.0,
-   "weekly": null,
-   "daily": null
-  },
-  "CRM": {
-   "weekly_rsi": 41.9,
-   "daily_rsi": 30.9,
-   "weekly": null,
-   "daily": null
-  },
-  "CRWV": {
-   "weekly_rsi": 41.9,
-   "daily_rsi": 52.4,
-   "weekly": null,
-   "daily": null
-  },
-  "CSCO": {
-   "weekly_rsi": 54.1,
-   "daily_rsi": 62.1,
-   "weekly": null,
-   "daily": null
-  },
-  "CSGP": {
-   "weekly_rsi": 48.6,
-   "daily_rsi": 54.1,
-   "weekly": null,
-   "daily": null
-  },
-  "CTVA": {
-   "weekly_rsi": 31.8,
-   "daily_rsi": 30.9,
-   "weekly": null,
-   "daily": null
-  },
-  "CVX": {
-   "weekly_rsi": 55.3,
-   "daily_rsi": 48.5,
-   "weekly": null,
-   "daily": null
-  },
-  "DIS": {
-   "weekly_rsi": 72.9,
-   "daily_rsi": 71.0,
-   "weekly": null,
-   "daily": null
-  },
-  "DLO": {
-   "weekly_rsi": 42.6,
-   "daily_rsi": 38.6,
-   "weekly": null,
-   "daily": null
-  },
-  "DT": {
-   "weekly_rsi": 50.8,
-   "daily_rsi": 53.5,
-   "weekly": null,
-   "daily": null
-  },
-  "DVN": {
-   "weekly_rsi": 46.3,
-   "daily_rsi": 44.7,
-   "weekly": null,
-   "daily": null
-  },
-  "ELE.MC": {
-   "weekly_rsi": 65.3,
-   "daily_rsi": 60.3,
-   "weekly": null,
-   "daily": null
-  },
-  "ENB.TO": {
-   "weekly_rsi": 51.5,
-   "daily_rsi": 64.2,
-   "weekly": null,
-   "daily": null
-  },
-  "ENG.MC": {
-   "weekly_rsi": 69.4,
-   "daily_rsi": 72.5,
-   "weekly": null,
-   "daily": null
-  },
-  "ENS": {
-   "weekly_rsi": 35.8,
-   "daily_rsi": 45.7,
-   "weekly": null,
-   "daily": null
-  },
-  "ETOR": {
-   "weekly_rsi": 27.5,
-   "daily_rsi": 33.1,
-   "weekly": null,
-   "daily": null
-  },
-  "FICO": {
-   "weekly_rsi": 34.1,
-   "daily_rsi": 36.5,
-   "weekly": null,
-   "daily": null
-  },
-  "FISV": {
-   "weekly_rsi": 49.6,
-   "daily_rsi": 44.5,
-   "weekly": null,
-   "daily": null
-  },
-  "FNV": {
-   "weekly_rsi": 57.0,
-   "daily_rsi": 60.8,
-   "weekly": null,
-   "daily": null
-  },
-  "FPS": {
-   "weekly_rsi": 41.3,
-   "daily_rsi": 51.9,
-   "weekly": null,
-   "daily": null
-  },
-  "FSLR": {
-   "weekly_rsi": 39.1,
+   "weekly_rsi": 38.4,
    "daily_rsi": 41.9,
    "weekly": null,
    "daily": null
   },
-  "GDDY": {
+  "AMD": {
    "weekly_rsi": 47.5,
-   "daily_rsi": 38.3,
+   "daily_rsi": 45.6,
    "weekly": null,
    "daily": null
   },
-  "GEHC": {
-   "weekly_rsi": 63.0,
-   "daily_rsi": 57.6,
+  "AMGN": {
+   "weekly_rsi": 67.1,
+   "daily_rsi": 64.3,
    "weekly": null,
    "daily": null
   },
-  "GEN": {
-   "weekly_rsi": 62.2,
-   "daily_rsi": 63.7,
+  "AMZN": {
+   "weekly_rsi": 51.3,
+   "daily_rsi": 48.0,
    "weekly": null,
    "daily": null
   },
-  "GIB-A.TO": {
-   "weekly_rsi": 66.0,
-   "daily_rsi": 67.4,
+  "APLD": {
+   "weekly_rsi": 34.9,
+   "daily_rsi": 45.2,
    "weekly": null,
    "daily": null
   },
-  "GILD": {
-   "weekly_rsi": 66.9,
-   "daily_rsi": 55.5,
+  "APP": {
+   "weekly_rsi": 52.0,
+   "daily_rsi": 54.8,
    "weekly": null,
    "daily": null
   },
-  "GIS": {
-   "weekly_rsi": 44.0,
-   "daily_rsi": 43.0,
-   "weekly": null,
-   "daily": null
-  },
-  "GOOGL": {
-   "weekly_rsi": 42.1,
-   "daily_rsi": 49.0,
-   "weekly": null,
-   "daily": null
-  },
-  "GRAB": {
-   "weekly_rsi": 41.9,
-   "daily_rsi": 40.4,
-   "weekly": null,
-   "daily": null
-  },
-  "GTLB": {
-   "weekly_rsi": 61.9,
-   "daily_rsi": 67.5,
-   "weekly": null,
-   "daily": null
-  },
-  "HIMS": {
-   "weekly_rsi": 32.5,
-   "daily_rsi": 31.3,
-   "weekly": null,
-   "daily": null
-  },
-  "IBST.L": {
-   "weekly_rsi": 34.0,
-   "daily_rsi": 40.3,
-   "weekly": null,
-   "daily": null
-  },
-  "INGR": {
-   "weekly_rsi": 34.7,
-   "daily_rsi": 35.6,
-   "weekly": null,
-   "daily": null
-  },
-  "INMD": {
-   "weekly_rsi": 34.7,
-   "daily_rsi": 39.4,
-   "weekly": null,
-   "daily": null
-  },
-  "INTC": {
-   "weekly_rsi": 41.1,
-   "daily_rsi": 47.4,
-   "weekly": null,
-   "daily": null
-  },
-  "INTU": {
-   "weekly_rsi": 37.3,
-   "daily_rsi": 32.5,
-   "weekly": null,
-   "daily": null
-  },
-  "IREN": {
-   "weekly_rsi": 34.6,
-   "daily_rsi": 41.8,
-   "weekly": null,
-   "daily": null
-  },
-  "ISRG": {
-   "weekly_rsi": 49.9,
-   "daily_rsi": 45.5,
-   "weekly": null,
-   "daily": null
-  },
-  "JD": {
-   "weekly_rsi": 43.8,
-   "daily_rsi": 42.4,
-   "weekly": null,
-   "daily": null
-  },
-  "JEQE.DE": {
-   "weekly_rsi": 43.4,
-   "daily_rsi": 47.2,
-   "weekly": null,
-   "daily": null
-  },
-  "KO": {
-   "weekly_rsi": 63.4,
-   "daily_rsi": 49.3,
-   "weekly": null,
-   "daily": null
-  },
-  "LMT": {
-   "weekly_rsi": 58.5,
-   "daily_rsi": 61.6,
-   "weekly": null,
-   "daily": null
-  },
-  "LULU": {
-   "weekly_rsi": 41.7,
-   "daily_rsi": 46.9,
-   "weekly": null,
-   "daily": null
-  },
-  "LUNR": {
-   "weekly_rsi": 42.8,
-   "daily_rsi": 51.8,
-   "weekly": null,
-   "daily": null
-  },
-  "MC.PA": {
-   "weekly_rsi": 42.7,
-   "daily_rsi": 55.0,
-   "weekly": null,
-   "daily": null
-  },
-  "MCD": {
-   "weekly_rsi": 59.6,
-   "daily_rsi": 63.2,
-   "weekly": null,
-   "daily": null
-  },
-  "MELI": {
-   "weekly_rsi": 40.0,
-   "daily_rsi": 44.3,
-   "weekly": null,
-   "daily": null
-  },
-  "META": {
-   "weekly_rsi": 49.5,
-   "daily_rsi": 49.2,
-   "weekly": null,
-   "daily": null
-  },
-  "MKC": {
-   "weekly_rsi": 46.8,
-   "daily_rsi": 52.5,
-   "weekly": null,
-   "daily": null
-  },
-  "MNDY": {
-   "weekly_rsi": 40.4,
-   "daily_rsi": 33.6,
-   "weekly": null,
-   "daily": null
-  },
-  "MO": {
-   "weekly_rsi": 60.4,
-   "daily_rsi": 55.9,
-   "weekly": null,
-   "daily": null
-  },
-  "MP": {
-   "weekly_rsi": 45.0,
-   "daily_rsi": 60.5,
-   "weekly": null,
-   "daily": null
-  },
-  "MRNA": {
-   "weekly_rsi": 68.3,
-   "daily_rsi": 57.8,
-   "weekly": null,
-   "daily": null
-  },
-  "MRVL": {
-   "weekly_rsi": 44.1,
-   "daily_rsi": 48.6,
-   "weekly": null,
-   "daily": null
-  },
-  "MSFT": {
-   "weekly_rsi": 46.4,
-   "daily_rsi": 31.9,
-   "weekly": null,
-   "daily": null
-  },
-  "MU": {
-   "weekly_rsi": 47.4,
-   "daily_rsi": 50.8,
-   "weekly": null,
-   "daily": null
-  },
-  "NBIS": {
-   "weekly_rsi": 39.9,
-   "daily_rsi": 46.9,
-   "weekly": null,
-   "daily": null
-  },
-  "NFLX": {
-   "weekly_rsi": 34.5,
-   "daily_rsi": 41.4,
-   "weekly": null,
-   "daily": null
-  },
-  "NKE": {
-   "weekly_rsi": 42.3,
-   "daily_rsi": 49.2,
-   "weekly": null,
-   "daily": null
-  },
-  "NOVO-B.CO": {
-   "weekly_rsi": 52.3,
-   "daily_rsi": 61.8,
-   "weekly": null,
-   "daily": null
-  },
-  "NOW": {
-   "weekly_rsi": 37.7,
-   "daily_rsi": 27.9,
-   "weekly": null,
-   "daily": null
-  },
-  "NRG": {
-   "weekly_rsi": 45.7,
-   "daily_rsi": 58.4,
-   "weekly": null,
-   "daily": null
-  },
-  "NTAP": {
-   "weekly_rsi": 49.5,
-   "daily_rsi": 47.1,
-   "weekly": null,
-   "daily": null
-  },
-  "NVDA": {
-   "weekly_rsi": 35.8,
-   "daily_rsi": 39.3,
-   "weekly": null,
-   "daily": null
-  },
-  "NVO": {
-   "weekly_rsi": 48.2,
-   "daily_rsi": 57.4,
-   "weekly": null,
-   "daily": null
-  },
-  "O": {
-   "weekly_rsi": 53.3,
-   "daily_rsi": 59.4,
-   "weekly": null,
-   "daily": null
-  },
-  "OKLO": {
-   "weekly_rsi": 31.6,
-   "daily_rsi": 46.3,
-   "weekly": null,
-   "daily": null
-  },
-  "ONON": {
-   "weekly_rsi": 45.3,
+  "AR": {
+   "weekly_rsi": 49.1,
    "daily_rsi": 44.9,
    "weekly": null,
    "daily": null
   },
-  "OPEN": {
-   "weekly_rsi": 22.1,
-   "daily_rsi": 35.7,
+  "ASML.AS": {
+   "weekly_rsi": 43.4,
+   "daily_rsi": 47.5,
    "weekly": null,
    "daily": null
   },
-  "ORCL": {
-   "weekly_rsi": 37.3,
-   "daily_rsi": 41.8,
+  "ASTS": {
+   "weekly_rsi": 33.0,
+   "daily_rsi": 41.1,
    "weekly": null,
    "daily": null
   },
-  "OXY": {
-   "weekly_rsi": 46.6,
-   "daily_rsi": 42.6,
+  "AVGO": {
+   "weekly_rsi": 43.9,
+   "daily_rsi": 45.9,
    "weekly": null,
    "daily": null
   },
-  "PAYX": {
-   "weekly_rsi": 54.4,
-   "daily_rsi": 52.2,
+  "AWK": {
+   "weekly_rsi": 74.0,
+   "daily_rsi": 67.3,
    "weekly": null,
    "daily": null
   },
-  "PDD": {
-   "weekly_rsi": 50.2,
-   "daily_rsi": 55.1,
+  "AWR": {
+   "weekly_rsi": 63.2,
+   "daily_rsi": 66.8,
    "weekly": null,
    "daily": null
   },
-  "PEP": {
+  "B": {
+   "weekly_rsi": 47.9,
+   "daily_rsi": 54.2,
+   "weekly": null,
+   "daily": null
+  },
+  "BA": {
+   "weekly_rsi": 36.0,
+   "daily_rsi": 46.6,
+   "weekly": null,
+   "daily": null
+  },
+  "BABA": {
+   "weekly_rsi": 37.0,
+   "daily_rsi": 36.0,
+   "weekly": null,
+   "daily": null
+  },
+  "BATL": {
+   "weekly_rsi": 38.5,
+   "daily_rsi": 36.4,
+   "weekly": null,
+   "daily": null
+  },
+  "BBW": {
+   "weekly_rsi": 31.7,
+   "daily_rsi": 29.6,
+   "weekly": null,
+   "daily": null
+  },
+  "BIDU": {
+   "weekly_rsi": 28.6,
+   "daily_rsi": 29.3,
+   "weekly": null,
+   "daily": [
+    "2026-12-04",
+    29.3
+   ]
+  },
+  "BKNG": {
+   "weekly_rsi": 39.9,
+   "daily_rsi": 45.1,
+   "weekly": null,
+   "daily": null
+  },
+  "BNTX": {
+   "weekly_rsi": 54.1,
+   "daily_rsi": 67.7,
+   "weekly": null,
+   "daily": null
+  },
+  "BSX": {
+   "weekly_rsi": 43.2,
+   "daily_rsi": 54.6,
+   "weekly": null,
+   "daily": null
+  },
+  "BYRN": {
+   "weekly_rsi": 34.6,
+   "daily_rsi": 33.7,
+   "weekly": null,
+   "daily": null
+  },
+  "CAE": {
+   "weekly_rsi": 62.5,
+   "daily_rsi": 68.5,
+   "weekly": null,
+   "daily": null
+  },
+  "CAT": {
+   "weekly_rsi": 36.6,
+   "daily_rsi": 46.2,
+   "weekly": null,
+   "daily": null
+  },
+  "CBRS": {
+   "weekly_rsi": 31.0,
+   "daily_rsi": 48.5,
+   "weekly": null,
+   "daily": null
+  },
+  "CDE": {
+   "weekly_rsi": 42.5,
+   "daily_rsi": 49.5,
+   "weekly": null,
+   "daily": null
+  },
+  "CEG": {
+   "weekly_rsi": 45.7,
+   "daily_rsi": 45.9,
+   "weekly": null,
+   "daily": null
+  },
+  "CLX": {
+   "weekly_rsi": 64.4,
+   "daily_rsi": 69.7,
+   "weekly": null,
+   "daily": null
+  },
+  "CMCSA": {
    "weekly_rsi": 50.6,
    "daily_rsi": 48.2,
    "weekly": null,
    "daily": null
   },
-  "PFE": {
-   "weekly_rsi": 55.8,
-   "daily_rsi": 46.7,
+  "CNX": {
+   "weekly_rsi": 50.5,
+   "daily_rsi": 48.1,
    "weekly": null,
    "daily": null
   },
-  "PG": {
-   "weekly_rsi": 79.4,
-   "daily_rsi": 68.7,
-   "weekly": null,
-   "daily": null
-  },
-  "PHR": {
-   "weekly_rsi": 43.6,
-   "daily_rsi": 33.0,
-   "weekly": null,
-   "daily": null
-  },
-  "PL": {
-   "weekly_rsi": 36.6,
-   "daily_rsi": 46.3,
-   "weekly": null,
-   "daily": null
-  },
-  "PTC": {
-   "weekly_rsi": 69.5,
-   "daily_rsi": 67.8,
-   "weekly": null,
-   "daily": null
-  },
-  "PTON": {
-   "weekly_rsi": 55.0,
-   "daily_rsi": 58.9,
-   "weekly": null,
-   "daily": null
-  },
-  "PYPL": {
-   "weekly_rsi": 55.4,
-   "daily_rsi": 51.3,
-   "weekly": null,
-   "daily": null
-  },
-  "RCAT": {
-   "weekly_rsi": 31.7,
-   "daily_rsi": 39.6,
-   "weekly": null,
-   "daily": null
-  },
-  "REGN": {
-   "weekly_rsi": 70.1,
-   "daily_rsi": 67.2,
-   "weekly": null,
-   "daily": null
-  },
-  "REP.MC": {
-   "weekly_rsi": 57.2,
-   "daily_rsi": 49.9,
-   "weekly": null,
-   "daily": null
-  },
-  "RHM.DE": {
-   "weekly_rsi": 37.4,
-   "daily_rsi": 45.8,
-   "weekly": null,
-   "daily": null
-  },
-  "RIVN": {
-   "weekly_rsi": 42.6,
-   "daily_rsi": 48.2,
-   "weekly": null,
-   "daily": null
-  },
-  "RKLB": {
-   "weekly_rsi": 46.8,
-   "daily_rsi": 56.0,
-   "weekly": null,
-   "daily": null
-  },
-  "RMD": {
-   "weekly_rsi": 53.3,
-   "daily_rsi": 46.1,
-   "weekly": null,
-   "daily": null
-  },
-  "ROAD": {
-   "weekly_rsi": 39.8,
-   "daily_rsi": 49.0,
-   "weekly": null,
-   "daily": null
-  },
-  "ROK": {
-   "weekly_rsi": 47.6,
-   "daily_rsi": 52.2,
-   "weekly": null,
-   "daily": null
-  },
-  "ROL": {
-   "weekly_rsi": 43.7,
-   "daily_rsi": 48.4,
-   "weekly": null,
-   "daily": null
-  },
-  "SAN.PA": {
-   "weekly_rsi": 76.8,
-   "daily_rsi": 78.4,
-   "weekly": null,
-   "daily": null
-  },
-  "SE": {
-   "weekly_rsi": 34.2,
-   "daily_rsi": 42.1,
-   "weekly": null,
-   "daily": null
-  },
-  "SITE": {
-   "weekly_rsi": 57.6,
-   "daily_rsi": 61.7,
-   "weekly": null,
-   "daily": null
-  },
-  "SMCI": {
-   "weekly_rsi": 42.1,
-   "daily_rsi": 45.3,
-   "weekly": null,
-   "daily": null
-  },
-  "SNAP": {
-   "weekly_rsi": 51.6,
+  "COHR": {
+   "weekly_rsi": 47.1,
    "daily_rsi": 53.2,
    "weekly": null,
    "daily": null
   },
-  "SNDK": {
-   "weekly_rsi": 39.7,
-   "daily_rsi": 44.7,
+  "CPAY": {
+   "weekly_rsi": 67.3,
+   "daily_rsi": 63.9,
    "weekly": null,
    "daily": null
   },
-  "SOFI": {
-   "weekly_rsi": 38.1,
-   "daily_rsi": 40.1,
+  "CRM": {
+   "weekly_rsi": 41.3,
+   "daily_rsi": 29.6,
+   "weekly": null,
+   "daily": [
+    "2026-12-04",
+    29.6
+   ]
+  },
+  "CRWV": {
+   "weekly_rsi": 38.4,
+   "daily_rsi": 45.4,
    "weekly": null,
    "daily": null
   },
-  "SPCX": {
-   "weekly_rsi": 66.0,
-   "daily_rsi": 50.2,
+  "CSCO": {
+   "weekly_rsi": 54.3,
+   "daily_rsi": 62.5,
    "weekly": null,
    "daily": null
   },
-  "SPGI": {
-   "weekly_rsi": 57.3,
-   "daily_rsi": 54.3,
+  "CSGP": {
+   "weekly_rsi": 50.3,
+   "daily_rsi": 57.2,
    "weekly": null,
    "daily": null
   },
-  "SSD": {
-   "weekly_rsi": 56.4,
-   "daily_rsi": 54.2,
+  "CTVA": {
+   "weekly_rsi": 31.0,
+   "daily_rsi": 29.9,
    "weekly": null,
-   "daily": null
+   "daily": [
+    "2026-12-04",
+    29.9
+   ]
   },
-  "SSNC": {
-   "weekly_rsi": 49.0,
-   "daily_rsi": 42.2,
-   "weekly": null,
-   "daily": null
-  },
-  "SZU.DE": {
-   "weekly_rsi": 42.8,
-   "daily_rsi": 43.4,
-   "weekly": null,
-   "daily": null
-  },
-  "TEAM": {
-   "weekly_rsi": 47.6,
-   "daily_rsi": 35.8,
-   "weekly": null,
-   "daily": null
-  },
-  "TEM": {
-   "weekly_rsi": 50.5,
+  "CVX": {
+   "weekly_rsi": 55.3,
    "daily_rsi": 48.4,
    "weekly": null,
    "daily": null
   },
-  "TPR": {
-   "weekly_rsi": 52.4,
-   "daily_rsi": 58.1,
+  "DIS": {
+   "weekly_rsi": 72.9,
+   "daily_rsi": 71.1,
    "weekly": null,
    "daily": null
   },
-  "TSLA": {
-   "weekly_rsi": 57.7,
-   "daily_rsi": 62.7,
+  "DLO": {
+   "weekly_rsi": 42.7,
+   "daily_rsi": 39.0,
    "weekly": null,
    "daily": null
   },
-  "TTD": {
-   "weekly_rsi": 44.2,
-   "daily_rsi": 55.9,
+  "DT": {
+   "weekly_rsi": 50.2,
+   "daily_rsi": 51.8,
    "weekly": null,
    "daily": null
   },
-  "TTWO": {
-   "weekly_rsi": 53.6,
-   "daily_rsi": 56.4,
+  "DVN": {
+   "weekly_rsi": 46.6,
+   "daily_rsi": 45.5,
    "weekly": null,
    "daily": null
   },
-  "UBER": {
-   "weekly_rsi": 42.0,
-   "daily_rsi": 42.4,
+  "ELE.MC": {
+   "weekly_rsi": 64.1,
+   "daily_rsi": 57.1,
    "weekly": null,
    "daily": null
   },
-  "UNH": {
-   "weekly_rsi": 45.4,
-   "daily_rsi": 45.2,
+  "ENB.TO": {
+   "weekly_rsi": 51.6,
+   "daily_rsi": 64.5,
    "weekly": null,
    "daily": null
   },
-  "UPST": {
-   "weekly_rsi": 30.7,
+  "ENG.MC": {
+   "weekly_rsi": 67.5,
+   "daily_rsi": 68.1,
+   "weekly": null,
+   "daily": null
+  },
+  "ENS": {
+   "weekly_rsi": 34.0,
+   "daily_rsi": 42.9,
+   "weekly": null,
+   "daily": null
+  },
+  "ETOR": {
+   "weekly_rsi": 27.1,
+   "daily_rsi": 31.6,
+   "weekly": null,
+   "daily": null
+  },
+  "FICO": {
+   "weekly_rsi": 33.8,
    "daily_rsi": 34.7,
    "weekly": null,
    "daily": null
   },
-  "VG": {
-   "weekly_rsi": 48.6,
-   "daily_rsi": 50.5,
+  "FISV": {
+   "weekly_rsi": 48.5,
+   "daily_rsi": 42.0,
    "weekly": null,
    "daily": null
   },
-  "VICI": {
-   "weekly_rsi": 45.5,
-   "daily_rsi": 49.0,
+  "FNV": {
+   "weekly_rsi": 58.6,
+   "daily_rsi": 63.9,
    "weekly": null,
    "daily": null
   },
-  "VIS.MC": {
+  "FPS": {
+   "weekly_rsi": 38.6,
+   "daily_rsi": 46.9,
+   "weekly": null,
+   "daily": null
+  },
+  "FSLR": {
+   "weekly_rsi": 37.9,
+   "daily_rsi": 39.5,
+   "weekly": null,
+   "daily": null
+  },
+  "GDDY": {
    "weekly_rsi": 49.6,
-   "daily_rsi": 54.3,
+   "daily_rsi": 42.8,
    "weekly": null,
    "daily": null
   },
-  "VNT": {
-   "weekly_rsi": 77.2,
-   "daily_rsi": 74.3,
+  "GEHC": {
+   "weekly_rsi": 65.3,
+   "daily_rsi": 61.3,
    "weekly": null,
    "daily": null
   },
-  "VOW3.DE": {
-   "weekly_rsi": 37.1,
-   "daily_rsi": 39.8,
+  "GEN": {
+   "weekly_rsi": 64.1,
+   "daily_rsi": 67.9,
    "weekly": null,
    "daily": null
   },
-  "VRTX": {
-   "weekly_rsi": 55.8,
-   "daily_rsi": 49.5,
+  "GIB-A.TO": {
+   "weekly_rsi": 67.1,
+   "daily_rsi": 70.3,
    "weekly": null,
    "daily": null
   },
-  "VST": {
-   "weekly_rsi": 46.3,
-   "daily_rsi": 52.8,
+  "GILD": {
+   "weekly_rsi": 70.3,
+   "daily_rsi": 60.1,
    "weekly": null,
    "daily": null
   },
-  "WIX": {
-   "weekly_rsi": 44.7,
+  "GIS": {
+   "weekly_rsi": 44.4,
+   "daily_rsi": 44.2,
+   "weekly": null,
+   "daily": null
+  },
+  "GOOGL": {
+   "weekly_rsi": 40.1,
+   "daily_rsi": 45.6,
+   "weekly": null,
+   "daily": null
+  },
+  "GRAB": {
+   "weekly_rsi": 41.4,
+   "daily_rsi": 38.5,
+   "weekly": null,
+   "daily": null
+  },
+  "GTLB": {
+   "weekly_rsi": 61.4,
+   "daily_rsi": 65.0,
+   "weekly": null,
+   "daily": null
+  },
+  "HIMS": {
+   "weekly_rsi": 31.5,
+   "daily_rsi": 29.8,
+   "weekly": null,
+   "daily": [
+    "2026-12-04",
+    29.8
+   ]
+  },
+  "IBST.L": {
+   "weekly_rsi": 34.4,
+   "daily_rsi": 41.4,
+   "weekly": null,
+   "daily": null
+  },
+  "INGR": {
+   "weekly_rsi": 35.6,
+   "daily_rsi": 39.5,
+   "weekly": null,
+   "daily": null
+  },
+  "INMD": {
+   "weekly_rsi": 33.8,
+   "daily_rsi": 37.4,
+   "weekly": null,
+   "daily": null
+  },
+  "INTC": {
+   "weekly_rsi": 38.7,
+   "daily_rsi": 42.7,
+   "weekly": null,
+   "daily": null
+  },
+  "INTU": {
+   "weekly_rsi": 38.4,
+   "daily_rsi": 35.6,
+   "weekly": null,
+   "daily": null
+  },
+  "IREN": {
+   "weekly_rsi": 32.4,
+   "daily_rsi": 37.7,
+   "weekly": null,
+   "daily": null
+  },
+  "ISRG": {
+   "weekly_rsi": 50.4,
+   "daily_rsi": 46.8,
+   "weekly": null,
+   "daily": null
+  },
+  "JD": {
+   "weekly_rsi": 43.4,
+   "daily_rsi": 41.4,
+   "weekly": null,
+   "daily": null
+  },
+  "JEQE.DE": {
+   "weekly_rsi": 46.7,
+   "daily_rsi": 51.0,
+   "weekly": null,
+   "daily": null
+  },
+  "KO": {
+   "weekly_rsi": 65.7,
+   "daily_rsi": 52.9,
+   "weekly": null,
+   "daily": null
+  },
+  "LMT": {
+   "weekly_rsi": 59.5,
+   "daily_rsi": 64.1,
+   "weekly": null,
+   "daily": null
+  },
+  "LULU": {
+   "weekly_rsi": 41.4,
+   "daily_rsi": 46.0,
+   "weekly": null,
+   "daily": null
+  },
+  "LUNR": {
+   "weekly_rsi": 41.0,
+   "daily_rsi": 47.3,
+   "weekly": null,
+   "daily": null
+  },
+  "MC.PA": {
+   "weekly_rsi": 42.8,
+   "daily_rsi": 55.3,
+   "weekly": null,
+   "daily": null
+  },
+  "MCD": {
+   "weekly_rsi": 61.3,
+   "daily_rsi": 66.1,
+   "weekly": null,
+   "daily": null
+  },
+  "MELI": {
+   "weekly_rsi": 39.5,
    "daily_rsi": 42.6,
    "weekly": null,
    "daily": null
   },
+  "META": {
+   "weekly_rsi": 49.3,
+   "daily_rsi": 48.8,
+   "weekly": null,
+   "daily": null
+  },
+  "MKC": {
+   "weekly_rsi": 48.5,
+   "daily_rsi": 55.6,
+   "weekly": null,
+   "daily": null
+  },
+  "MNDY": {
+   "weekly_rsi": 39.9,
+   "daily_rsi": 32.5,
+   "weekly": null,
+   "daily": null
+  },
+  "MO": {
+   "weekly_rsi": 63.1,
+   "daily_rsi": 62.8,
+   "weekly": null,
+   "daily": null
+  },
+  "MP": {
+   "weekly_rsi": 42.4,
+   "daily_rsi": 53.6,
+   "weekly": null,
+   "daily": null
+  },
+  "MRNA": {
+   "weekly_rsi": 69.2,
+   "daily_rsi": 60.0,
+   "weekly": null,
+   "daily": null
+  },
+  "MRVL": {
+   "weekly_rsi": 42.1,
+   "daily_rsi": 44.9,
+   "weekly": null,
+   "daily": null
+  },
+  "MSFT": {
+   "weekly_rsi": 42.9,
+   "daily_rsi": 27.2,
+   "weekly": null,
+   "daily": [
+    "2026-12-04",
+    27.2
+   ]
+  },
+  "MU": {
+   "weekly_rsi": 45.7,
+   "daily_rsi": 47.9,
+   "weekly": null,
+   "daily": null
+  },
+  "NBIS": {
+   "weekly_rsi": 36.9,
+   "daily_rsi": 42.3,
+   "weekly": null,
+   "daily": null
+  },
+  "NFLX": {
+   "weekly_rsi": 33.0,
+   "daily_rsi": 36.4,
+   "weekly": null,
+   "daily": null
+  },
+  "NKE": {
+   "weekly_rsi": 40.0,
+   "daily_rsi": 43.8,
+   "weekly": null,
+   "daily": null
+  },
+  "NOVO-B.CO": {
+   "weekly_rsi": 53.0,
+   "daily_rsi": 64.4,
+   "weekly": null,
+   "daily": null
+  },
+  "NOW": {
+   "weekly_rsi": 36.7,
+   "daily_rsi": 25.4,
+   "weekly": null,
+   "daily": null
+  },
+  "NRG": {
+   "weekly_rsi": 43.9,
+   "daily_rsi": 53.6,
+   "weekly": null,
+   "daily": null
+  },
+  "NTAP": {
+   "weekly_rsi": 48.7,
+   "daily_rsi": 45.6,
+   "weekly": null,
+   "daily": null
+  },
+  "NVDA": {
+   "weekly_rsi": 33.4,
+   "daily_rsi": 34.6,
+   "weekly": null,
+   "daily": null
+  },
+  "NVO": {
+   "weekly_rsi": 47.4,
+   "daily_rsi": 55.0,
+   "weekly": null,
+   "daily": null
+  },
+  "O": {
+   "weekly_rsi": 55.6,
+   "daily_rsi": 63.1,
+   "weekly": null,
+   "daily": null
+  },
+  "OKLO": {
+   "weekly_rsi": 27.8,
+   "daily_rsi": 38.0,
+   "weekly": null,
+   "daily": null
+  },
+  "ONON": {
+   "weekly_rsi": 44.6,
+   "daily_rsi": 42.8,
+   "weekly": null,
+   "daily": null
+  },
+  "OPEN": {
+   "weekly_rsi": 21.7,
+   "daily_rsi": 33.6,
+   "weekly": null,
+   "daily": null
+  },
+  "ORCL": {
+   "weekly_rsi": 34.5,
+   "daily_rsi": 35.2,
+   "weekly": null,
+   "daily": null
+  },
+  "OXY": {
+   "weekly_rsi": 45.9,
+   "daily_rsi": 40.9,
+   "weekly": null,
+   "daily": null
+  },
+  "PAYX": {
+   "weekly_rsi": 55.4,
+   "daily_rsi": 54.3,
+   "weekly": null,
+   "daily": null
+  },
+  "PDD": {
+   "weekly_rsi": 48.7,
+   "daily_rsi": 51.3,
+   "weekly": null,
+   "daily": null
+  },
+  "PEP": {
+   "weekly_rsi": 50.8,
+   "daily_rsi": 48.5,
+   "weekly": null,
+   "daily": null
+  },
+  "PFE": {
+   "weekly_rsi": 58.6,
+   "daily_rsi": 53.3,
+   "weekly": null,
+   "daily": null
+  },
+  "PG": {
+   "weekly_rsi": 79.8,
+   "daily_rsi": 69.8,
+   "weekly": null,
+   "daily": null
+  },
+  "PHR": {
+   "weekly_rsi": 47.1,
+   "daily_rsi": 41.7,
+   "weekly": null,
+   "daily": null
+  },
+  "PL": {
+   "weekly_rsi": 34.3,
+   "daily_rsi": 40.6,
+   "weekly": null,
+   "daily": null
+  },
+  "PTC": {
+   "weekly_rsi": 69.4,
+   "daily_rsi": 67.0,
+   "weekly": null,
+   "daily": null
+  },
+  "PTON": {
+   "weekly_rsi": 56.4,
+   "daily_rsi": 61.6,
+   "weekly": null,
+   "daily": null
+  },
+  "PYPL": {
+   "weekly_rsi": 54.8,
+   "daily_rsi": 49.8,
+   "weekly": null,
+   "daily": null
+  },
+  "RCAT": {
+   "weekly_rsi": 30.5,
+   "daily_rsi": 37.1,
+   "weekly": null,
+   "daily": null
+  },
+  "REGN": {
+   "weekly_rsi": 71.2,
+   "daily_rsi": 69.8,
+   "weekly": null,
+   "daily": null
+  },
+  "REP.MC": {
+   "weekly_rsi": 57.4,
+   "daily_rsi": 50.3,
+   "weekly": null,
+   "daily": null
+  },
+  "RHM.DE": {
+   "weekly_rsi": 36.3,
+   "daily_rsi": 39.4,
+   "weekly": null,
+   "daily": null
+  },
+  "RIVN": {
+   "weekly_rsi": 43.1,
+   "daily_rsi": 49.3,
+   "weekly": null,
+   "daily": null
+  },
+  "RKLB": {
+   "weekly_rsi": 44.6,
+   "daily_rsi": 50.4,
+   "weekly": null,
+   "daily": null
+  },
+  "RMD": {
+   "weekly_rsi": 55.6,
+   "daily_rsi": 51.8,
+   "weekly": null,
+   "daily": null
+  },
+  "ROAD": {
+   "weekly_rsi": 37.4,
+   "daily_rsi": 44.6,
+   "weekly": null,
+   "daily": null
+  },
+  "ROK": {
+   "weekly_rsi": 46.7,
+   "daily_rsi": 50.2,
+   "weekly": null,
+   "daily": null
+  },
+  "ROL": {
+   "weekly_rsi": 44.4,
+   "daily_rsi": 50.6,
+   "weekly": null,
+   "daily": null
+  },
+  "SAN.PA": {
+   "weekly_rsi": 76.9,
+   "daily_rsi": 79.2,
+   "weekly": null,
+   "daily": null
+  },
+  "SE": {
+   "weekly_rsi": 33.3,
+   "daily_rsi": 40.2,
+   "weekly": null,
+   "daily": null
+  },
+  "SITE": {
+   "weekly_rsi": 60.4,
+   "daily_rsi": 67.7,
+   "weekly": null,
+   "daily": null
+  },
+  "SMCI": {
+   "weekly_rsi": 40.1,
+   "daily_rsi": 41.6,
+   "weekly": null,
+   "daily": null
+  },
+  "SNAP": {
+   "weekly_rsi": 49.3,
+   "daily_rsi": 49.2,
+   "weekly": null,
+   "daily": null
+  },
+  "SNDK": {
+   "weekly_rsi": 40.0,
+   "daily_rsi": 45.5,
+   "weekly": null,
+   "daily": null
+  },
+  "SOFI": {
+   "weekly_rsi": 36.3,
+   "daily_rsi": 36.2,
+   "weekly": null,
+   "daily": null
+  },
+  "SPCX": {
+   "weekly_rsi": 64.0,
+   "daily_rsi": 44.5,
+   "weekly": null,
+   "daily": null
+  },
+  "SPGI": {
+   "weekly_rsi": 59.0,
+   "daily_rsi": 59.0,
+   "weekly": null,
+   "daily": null
+  },
+  "SSD": {
+   "weekly_rsi": 57.2,
+   "daily_rsi": 55.7,
+   "weekly": null,
+   "daily": null
+  },
+  "SSNC": {
+   "weekly_rsi": 49.7,
+   "daily_rsi": 44.3,
+   "weekly": null,
+   "daily": null
+  },
+  "SZU.DE": {
+   "weekly_rsi": 41.2,
+   "daily_rsi": 37.7,
+   "weekly": null,
+   "daily": null
+  },
+  "TEAM": {
+   "weekly_rsi": 45.4,
+   "daily_rsi": 30.4,
+   "weekly": null,
+   "daily": null
+  },
+  "TEM": {
+   "weekly_rsi": 50.0,
+   "daily_rsi": 47.1,
+   "weekly": null,
+   "daily": null
+  },
+  "TPR": {
+   "weekly_rsi": 50.7,
+   "daily_rsi": 52.4,
+   "weekly": null,
+   "daily": null
+  },
+  "TSLA": {
+   "weekly_rsi": 55.8,
+   "daily_rsi": 56.6,
+   "weekly": null,
+   "daily": null
+  },
+  "TTD": {
+   "weekly_rsi": 44.9,
+   "daily_rsi": 57.5,
+   "weekly": null,
+   "daily": null
+  },
+  "TTWO": {
+   "weekly_rsi": 54.7,
+   "daily_rsi": 58.2,
+   "weekly": null,
+   "daily": null
+  },
+  "UBER": {
+   "weekly_rsi": 41.2,
+   "daily_rsi": 39.8,
+   "weekly": null,
+   "daily": null
+  },
+  "UNH": {
+   "weekly_rsi": 45.2,
+   "daily_rsi": 44.8,
+   "weekly": null,
+   "daily": null
+  },
+  "UPST": {
+   "weekly_rsi": 30.9,
+   "daily_rsi": 36.0,
+   "weekly": null,
+   "daily": null
+  },
+  "VG": {
+   "weekly_rsi": 47.2,
+   "daily_rsi": 46.4,
+   "weekly": null,
+   "daily": null
+  },
+  "VICI": {
+   "weekly_rsi": 47.1,
+   "daily_rsi": 52.9,
+   "weekly": null,
+   "daily": null
+  },
+  "VIS.MC": {
+   "weekly_rsi": 48.4,
+   "daily_rsi": 51.4,
+   "weekly": null,
+   "daily": null
+  },
+  "VNT": {
+   "weekly_rsi": 76.3,
+   "daily_rsi": 71.2,
+   "weekly": null,
+   "daily": null
+  },
+  "VOW3.DE": {
+   "weekly_rsi": 37.8,
+   "daily_rsi": 41.5,
+   "weekly": null,
+   "daily": null
+  },
+  "VRTX": {
+   "weekly_rsi": 58.8,
+   "daily_rsi": 54.3,
+   "weekly": null,
+   "daily": null
+  },
+  "VST": {
+   "weekly_rsi": 44.2,
+   "daily_rsi": 48.3,
+   "weekly": null,
+   "daily": null
+  },
+  "WIX": {
+   "weekly_rsi": 44.3,
+   "daily_rsi": 41.7,
+   "weekly": null,
+   "daily": null
+  },
   "WKL.AS": {
-   "weekly_rsi": 69.0,
-   "daily_rsi": 60.4,
+   "weekly_rsi": 66.8,
+   "daily_rsi": 55.3,
    "weekly": null,
    "daily": null
   },
   "YETI": {
-   "weekly_rsi": 39.6,
-   "daily_rsi": 39.9,
+   "weekly_rsi": 39.8,
+   "daily_rsi": 40.7,
    "weekly": null,
    "daily": null
   },
   "ZTS": {
-   "weekly_rsi": 45.7,
-   "daily_rsi": 45.0,
+   "weekly_rsi": 49.2,
+   "daily_rsi": 52.3,
    "weekly": null,
    "daily": null
   }
