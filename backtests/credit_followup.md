@@ -1,6 +1,6 @@
 # Credit stress follow-up: hold longer, buy in tranches
 
-S&P 500 price index 1989–2026-12-01; Moody's Baa minus 10-year (FRED BAA10Y) against its 3-year mean on the signal day. Signals: first close at -15% / -20% from the 252-session high (new episode after recovering to -5%). Plans: lump (all at once); time3 (thirds at 0, +21, +42 sessions); dip3 (thirds at 0, -10%, -20% below the first buy, the rest after 126 sessions); dip3_cash (the rest stays in cash). No dividends, no costs. Research only.
+S&P 500 price index 1989–2026-12-04; Moody's Baa minus 10-year (FRED BAA10Y) against its 3-year mean on the signal day. Signals: first close at -15% / -20% from the 252-session high (new episode after recovering to -5%). Plans: lump (all at once); time3 (thirds at 0, +21, +42 sessions); dip3 (thirds at 0, -10%, -20% below the first buy, the rest after 126 sessions); dip3_cash (the rest stays in cash). No dividends, no costs. Research only.
 
 ## Drawdown of 15%
 
@@ -49,21 +49,21 @@ Signals (spread vs 3-year mean, sessions to recover the signal close):
 | Credit | Days | 12 m mean / positive | 24 m mean / positive | 42 m mean / positive |
 |---|---:|---|---|---|
 | wide (> +1.0 pp) | 431 | +7.5% / 59% | +23.1% / 61% | +33.4% / 76% |
-| widening (0 to +1.0 pp) | 3181 | +6.9% / 72% | +15.6% / 73% | +26.4% / 73% |
-| tight (< 0) | 5561 | +12.0% / 86% | +24.2% / 92% | +47.0% / 87% |
+| widening (0 to +1.0 pp) | 3184 | +6.9% / 72% | +15.6% / 73% | +26.4% / 73% |
+| tight (< 0) | 5561 | +12.0% / 86% | +24.2% / 92% | +47.1% / 87% |
 
 Separate wide-spread episodes (> +1.0 pp): 1998-10-05 to 1998-10-29; 2001-09-17 to 2001-09-27; 2002-09-27 to 2002-11-01; 2008-01-17 to 2009-06-04; 2020-03-12 to 2020-05-22
 
-## Today (2026-12-01) and the past sessions that looked like it
+## Today (2026-12-04) and the past sessions that looked like it
 
-S&P 500 7404.2 (-5.3% from its 252-session high); VIX 19.26; Baa minus 10-year 1.56 pp vs 3-year mean 1.62 (-0.06 pp, tight (< 0)); MOVE 90.5 (-0.9 vs 3-year mean).
+S&P 500 7297.07 (-6.7% from its 252-session high); VIX 21.67; Baa minus 10-year 1.52 pp vs 3-year mean 1.62 (-0.10 pp, tight (< 0)); MOVE 90.4 (-0.9 vs 3-year mean).
 
 Sessions since 1989 with the drawdown within 5 pp and the spread excess within 0.5 pp of today:
 
 | Horizon | Sessions | Mean | Positive | Worst |
 |---|---:|---:|---:|---:|
-| 252 | 4468 | +11.4% | 82% | -44.7% |
-| 504 | 4303 | +23.3% | 87% | -51.7% |
-| 882 | 4051 | +41.9% | 82% | -39.6% |
+| 252 | 2798 | +12.0% | 82% | -44.7% |
+| 504 | 2694 | +24.8% | 87% | -51.7% |
+| 882 | 2564 | +44.8% | 83% | -44.5% |
 
-Episodes: 1989-06-29 to 1990-08-16; 1991-02-12 to 1998-08-26; 1999-05-03 to 2001-02-01; 2003-05-30 to 2003-10-24; 2005-09-13 to 2007-11-14; 2009-09-28 to 2010-02-18; 2010-05-27 to 2010-12-02; 2011-10-14 to 2014-03-19; 2014-08-12 to 2015-08-20; 2016-03-22 to 2017-09-08; 2018-05-29 to 2020-03-04; 2020-07-21 to 2022-04-21; 2022-08-16 to 2022-08-16; 2023-02-02 to 2026-09-01
+Episodes: 1989-06-29 to 1990-08-20; 1991-02-26 to 1995-02-01; 1995-05-19 to 1998-08-26; 1999-05-14 to 2001-02-06; 2002-03-06 to 2002-03-19; 2003-05-27 to 2003-11-21; 2004-03-16 to 2004-03-25; 2005-09-01 to 2007-11-07; 2009-09-22 to 2010-02-18; 2010-05-21 to 2010-11-30; 2011-06-27 to 2014-03-14; 2014-08-05 to 2015-08-14; 2016-03-23 to 2016-11-08; 2017-03-21 to 2017-08-24; 2018-05-29 to 2020-03-02; 2020-07-23 to 2022-05-04; 2022-08-12 to 2022-08-18; 2023-02-01 to 2026-09-02
