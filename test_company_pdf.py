@@ -35,7 +35,10 @@ def packet():
                         cash_flow_basis='LEVERED_FCF_PROXY', discount_rate_basis='COST_OF_EQUITY'),
                     valuation=dict(ngv_per_share=117.65, dcf_per_share=130.12,
                         reverse_dcf_growth_pct=1.23, scenarios=[dict(name='bear',
-                            growth_pct=-1, value_per_share=97.25)]),
+                            growth_pct=-1, value_per_share=97.25)],
+                        sensitivity=dict(price_position='INSIDE_RANGE', low_per_share=80.5, high_per_share=190.25,
+                            grid=[dict(rate_pct=r, terminal_pct=t, value_per_share=round(100 + 10 * (8.5 - r) + 5 * t, 2))
+                                  for r in (7.5, 8.5, 9.5) for t in (1.5, 2, 2.5)])),
                     model_score=7, components=dict.fromkeys(weights, 7),
                     score_explanation=dict(components=components),
                     metric_periods=dict(cash_flow=['2026-06-30', '2026-03-31']),
@@ -100,7 +103,9 @@ class CompanyPdfTests(unittest.TestCase):
                          '2026-10-23T20:00:00Z', 'H1 2026', 'TTM', 'USD',
                          'snapshot-hash-123', 'model-hash-456', 'fixture-v1',
                          'Research thesis', 'Primary review reason', 'OBJ-1',
-                         'Annual cash bridge is unresolved', 'Reverse DCF growth (%)']:
+                         'Annual cash bridge is unresolved', 'Reverse DCF growth (%)',
+                         'Sensitivity of the base DCF', '7.5 %', '9.5 %', '2.5 %',
+                         'the verdict depends on these assumptions']:
             self.assertIn(expected, text)
         for key in ('g', 'p', 'c', 'b', 'v', 'pr', 'r', 'd'):
             self.assertIn(f'({key})', text)

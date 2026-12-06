@@ -76,6 +76,18 @@ _WORDS = {
     'scenario': ('Scenario', 'Szenario', 'Escenario'),
     'growth': ('Growth (%)', 'Wachstum (%)', 'Crecimiento (%)'),
     'per_share': ('Value per share', 'Wert je Aktie', 'Valor por acción'),
+    'sensitivity': ('Sensitivity of the base DCF (discount rate ±1 pp, terminal growth ±0.5 pp)',
+                    'Sensitivität des Basis-DCF (Diskontsatz ±1 Pp., Endwachstum ±0,5 Pp.)',
+                    'Sensibilidad del DCF base (tasa de descuento ±1 pp, crecimiento terminal ±0,5 pp)'),
+    'rate_terminal': ('Discount rate ↓ · terminal growth →', 'Diskontsatz ↓ · Endwachstum →',
+                      'Tasa de descuento ↓ · crecimiento terminal →'),
+    'position_BELOW_RANGE': ('The price is below every value in the grid.', 'Der Kurs liegt unter jedem Wert der Tabelle.',
+                             'El precio está por debajo de todos los valores de la tabla.'),
+    'position_ABOVE_RANGE': ('The price is above every value in the grid.', 'Der Kurs liegt über jedem Wert der Tabelle.',
+                             'El precio está por encima de todos los valores de la tabla.'),
+    'position_INSIDE_RANGE': ('The price lies inside the grid: the verdict depends on these assumptions.',
+                              'Der Kurs liegt innerhalb der Tabelle: Das Urteil hängt von diesen Annahmen ab.',
+                              'El precio está dentro de la tabla: el veredicto depende de estos supuestos.'),
     'technical': ('Appendix: calculation provenance', 'Anhang: Berechnungsherkunft', 'Anexo: procedencia del cálculo'),
 }
 _FIELDS = {
@@ -367,7 +379,7 @@ def render_pdf(packet, language='es') -> bytes:
         r.story.append(r.p(r.tr('unavailable')))
     valuation = _mapping(dynamic.get('valuation'))
     if valuation:
-        r.fields({k:v for k,v in valuation.items() if k != 'scenarios'}, r.tr('valuation'))
+        r.fields({k:v for k,v in valuation.items() if k not in ('scenarios', 'sensitivity')}, r.tr('valuation'))
         scenarios = valuation.get('scenarios') or []
         if scenarios:
             names = {'bear': ('Bear', 'Bär', 'Bajista'), 'base': ('Base', 'Basis', 'Base'),
@@ -375,6 +387,20 @@ def render_pdf(packet, language='es') -> bytes:
             r.table([[names.get(s.get('name'), (s.get('name'),)*3)[r.index], s.get('growth_pct'), s.get('value_per_share')]
                      for s in scenarios], [r.tr('scenario'),r.tr('growth'),r.tr('per_share')],
                     [r.width*.34,r.width*.33,r.width*.33])
+        grid = _mapping(valuation.get('sensitivity'))
+        cells = [c for c in grid.get('grid') or [] if isinstance(c, dict)]
+        if cells:
+            rates = list(dict.fromkeys(c.get('rate_pct') for c in cells))
+            terms = list(dict.fromkeys(c.get('terminal_pct') for c in cells))
+            value = {(c.get('rate_pct'), c.get('terminal_pct')): c.get('value_per_share') for c in cells}
+            r.heading(r.tr('sensitivity'))
+            pct = lambda x: f'{x:g} %' if isinstance(x, (int, float)) and not isinstance(x, bool) else '—'
+            r.table([[pct(rt)] + [value.get((rt, t)) for t in terms] for rt in rates],
+                    [r.tr('rate_terminal')] + [pct(t) for t in terms],
+                    [r.width*.31] + [r.width*.23] * len(terms))
+            position = grid.get('price_position')
+            if position:
+                r.story.append(r.p(r.tr('position_' + position), 'small'))
     for key in ('inputs', 'metrics', 'parameters'):
         value = dynamic.get(key)
         if market and key in ('inputs', 'metrics'):
