@@ -23,6 +23,8 @@ class Indicators(unittest.TestCase):
         changed = c.copy()
         changed.iloc[350:] *= 2                                              # a future change
         self.assertAlmostEqual(bt.indicators(changed, h, lo)['sma200'].iloc[349], f['sma200'].iloc[349])
+        below = (f['close'] < f['sma200']).to_numpy()
+        self.assertEqual(list(f['prev_below200'].iloc[1:]), list(below[:-1]))   # yesterday's close, not today's
 
 
 class Runs(unittest.TestCase):

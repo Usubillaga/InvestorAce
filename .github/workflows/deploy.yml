@@ -31,7 +31,14 @@ on:
       - '.github/workflows/deploy.yml'
       - '.github/scripts/deploy-pages.cjs'
   schedule:
-    - cron: '0 23 * * 1-5'      # 23:00 UTC, weekdays
+    # GitHub starts scheduled runs late under load (the 23:00 build of 1-4 Dec 2026 started 5-19 hours late,
+    # so the trading round and the desk audit read a stale close). Off-the-hour times are delayed less; the
+    # later entries are backups that the guard job skips once a build after the last close has succeeded.
+    - cron: '13 23 * * 1-5'     # 23:13 UTC, weekdays
+    - cron: '43 0 * * 2-6'
+    - cron: '13 3 * * 2-6'
+    - cron: '13 6 * * 2-6'
+    - cron: '13 9 * * 2-6'
   workflow_dispatch:
 
 permissions:
@@ -45,7 +52,42 @@ concurrency:
   cancel-in-progress: false     # never cancel a run mid-commit
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$EVENT" != schedule ]; then echo run=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The last regular close: 21:05 UTC of the latest weekday (after 16:00 New York in summer and winter).
+          close=$(python3 -c "from datetime import datetime, timedelta, timezone as z
+          n = datetime.now(z.utc); t = n.replace(hour=21, minute=5, second=0, microsecond=0)
+          t = t - timedelta(days=1) if t > n else t
+          while t.weekday() >= 5: t -= timedelta(days=1)
+          print(t.strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          # Only a run that built counts: a run skipped here has no successful build-and-deploy job.
+          built=0
+          for id in $(gh api "repos/$REPO/actions/workflows/deploy.yml/runs?created=>=$close&status=success&per_page=50" \
+                      --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id"); do
+            n=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "build-and-deploy" and .conclusion == "success")] | length')
+            built=$((built + n))
+          done
+          if [ "$built" -gt 0 ]; then
+            echo "Skip: the site was already built after the close of $close." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo run=false >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo run=true >> "$GITHUB_OUTPUT"
+
   build-and-deploy:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

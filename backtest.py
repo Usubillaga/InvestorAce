@@ -67,6 +67,7 @@ def indicators(close, high, low, volume=None):
     out['mad'] = out['sma21'] / out['sma200']
     above = close > out['res']
     out['prev_above'] = above.shift(1, fill_value=False)
+    out['prev_below200'] = (close < out['sma200']).shift(1, fill_value=False)
     over = (close > out['ema10']) & (close > out['ema20'])
     out['ema_pop'] = over & ~over.shift(1, fill_value=False)        # Kell's wedge pop: back over both EMAs
     return out
@@ -159,6 +160,10 @@ VARIANTS = {
     'buffer_200d_1pct': dict(sell_failed_breakout=True, sma200_buffer=0.01),
     'buffer_200d_2pct': dict(sell_failed_breakout=True, sma200_buffer=0.02),
     'buffer_200d_3pct': dict(sell_failed_breakout=True, sma200_buffer=0.03),
+    # CMCSA, 2-4 Dec 2026: bought 1.4% above the 200-day average, sold two sessions later on one close below it.
+    # Entry buffers above fail (1/3 windows); these test a slower TREND exit instead (audit of 6 Dec 2026).
+    'trend_exit_two_closes': dict(sell_failed_breakout=True, trend_exit_two_closes=True),
+    'trend_exit_1pct_below': dict(sell_failed_breakout=True, trend_exit_buffer=0.01),
     # User's idea (18 Nov 2026): when the S&P 500 closes below its 200-day average, sell everything.
     'sell_all_in_correction': dict(sell_failed_breakout=True, exit_on_correction=True),
     # Breadth: share of the universe above its own 200-day average (live value on 18 Nov 2026: 33%).
@@ -286,7 +291,8 @@ def simulate(frames, spx, sectors, start, end=None, prepared=None, trace=None, p
                 why = 'FAILED_BREAKOUT'
             elif rule.get('ema_crossback') and c < f.ema10 and c < f.ema20:
                 why = 'EMA_CROSSBACK'
-            elif c < f.sma200:
+            elif (c < f.sma200 * (1 - rule.get('trend_exit_buffer', 0.))
+                  and (not rule.get('trend_exit_two_closes') or f.prev_below200)):
                 why = 'TREND'
             elif c < f.sma50 and c < e:
                 why = 'SMA50'

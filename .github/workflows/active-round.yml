@@ -7,7 +7,14 @@ name: active-round
 # owner's, so paper-order.yml never records them a second time. Paper only.
 on:
   schedule:
+    # GitHub starts scheduled runs late or not at all under load (30 Nov-4 Dec 2026: started at 03:12, 11:19,
+    # 15:19 and 21:13 UTC; no round on 30 Nov). The later entries are backups: the guard job runs the round
+    # once per UTC day and never after the 19:30 UTC fill cut-off.
     - cron: '43 12 * * 1-5'     # 12:43 UTC: after the nightly build, before the 19:30 UTC fill cut-off
+    - cron: '13 14 * * 1-5'
+    - cron: '43 15 * * 1-5'
+    - cron: '13 17 * * 1-5'
+    - cron: '43 18 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +27,59 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$EVENT" != schedule ]; then echo run=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          now=$(date -u +%H%M)
+          today=$(date -u +%F)
+          if [ "$now" -ge 1930 ]; then
+            echo "Skip: after the 19:30 UTC fill cut-off; an order now would fill a session late." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo run=false >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # A round that ran today (any trigger) is enough; a failed run, or one whose guard skipped it, is not.
+          # This run's guard is still running, so this run never counts itself.
+          rounds=0
+          for id in $(gh api "repos/$REPO/actions/workflows/active-round.yml/runs?created=$today&status=success&per_page=50" \
+                      --jq ".workflow_runs[] | select(.id != $RUN_ID) | .id"); do
+            ran=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "round" and .conclusion == "success")] | length')
+            rounds=$((rounds + ran))
+          done
+          if [ "$rounds" -gt 0 ]; then
+            echo "Skip: the round already ran today." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo run=false >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Wait for the nightly build of the last close (a later backup retries); from 18:30 UTC the round runs
+          # on the build it has, as before (active_rules refuses builds older than MAX_BUILD_AGE_DAYS).
+          close=$(python3 -c "from datetime import datetime, timedelta, timezone as z
+          n = datetime.now(z.utc); t = n.replace(hour=21, minute=5, second=0, microsecond=0)
+          t = t - timedelta(days=1) if t > n else t
+          while t.weekday() >= 5: t -= timedelta(days=1)
+          print(t.strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          built=0
+          for id in $(gh api "repos/$REPO/actions/workflows/deploy.yml/runs?created=>=$close&status=success&per_page=50" --jq '.workflow_runs[].id'); do
+            n=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "build-and-deploy" and .conclusion == "success")] | length')
+            built=$((built + n))
+          done
+          if [ "$built" -eq 0 ] && [ "$now" -lt 1830 ]; then
+            echo "Skip: no successful build since the close of $close yet; a later backup retries." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo run=false >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo run=true >> "$GITHUB_OUTPUT"
+
   round:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

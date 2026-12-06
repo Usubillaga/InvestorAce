@@ -30,6 +30,22 @@ class Workflow(unittest.TestCase):
         paper = (Path(__file__).parent / '.github/workflows/paper-order.yml').read_text(encoding='utf-8')
         self.assertIn("author_association == 'OWNER'", paper)                         # bot issues not re-recorded
 
+    def test_backup_schedules_run_once_and_before_the_cut_off(self):
+        import re
+        root = Path(__file__).parent / '.github/workflows'
+        text = (root / 'active-round.yml').read_text(encoding='utf-8')
+        times = [(int(h), int(m)) for m, h in re.findall(r"cron: '(\d+) (\d+) \* \* 1-5'", text)]
+        self.assertGreaterEqual(len(times), 3)                                        # GitHub drops or delays runs
+        self.assertTrue(all((h, m) < (19, 30) for h, m in times))
+        self.assertIn("needs.guard.outputs.run == 'true'", text)
+        self.assertIn('-ge 1930', text)
+        self.assertIn('select(.name == "round" and .conclusion == "success")', text)  # a skipped run is no round
+        deploy = (root / 'deploy.yml').read_text(encoding='utf-8')
+        self.assertGreaterEqual(len(re.findall(r"- cron: '", deploy)), 3)
+        self.assertIn("needs.guard.outputs.run == 'true'", deploy)
+        self.assertIn('select(.name == "build-and-deploy" and .conclusion == "success")', deploy)
+        self.assertIn('if [ "$EVENT" != schedule ]', deploy)                          # pushes always build
+
 
 if __name__ == '__main__':
     unittest.main()
