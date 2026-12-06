@@ -751,6 +751,24 @@ def site_pages(root, build=None):
     return [(Path(PAGE), shell('Backtest', intro + _md_to_html(complete_report(result))))]
 
 
+def refill(raw, wanted, fetch):
+    """Download each symbol missing from a threaded panel once more on its own. On 6 Dec 2026 the threaded
+    download lost MELI to "database is locked" in yfinance's own cache, and the run stopped; a symbol that is
+    still missing afterwards keeps that stop."""
+    missing = [s for s in wanted if s not in raw.get('Close', {}) or raw['Close'][s].dropna().empty]
+    for sym in missing:
+        try:
+            one = fetch(sym)
+        except Exception:
+            continue
+        if one is None or one.empty or 'Close' not in one or one['Close'].dropna().empty:
+            continue
+        for field in raw.columns.get_level_values(0).unique():
+            if field in one:
+                raw[(field, sym)] = one[field].reindex(raw.index)
+    return raw
+
+
 def main():
     import yfinance as yf
     import engine
@@ -768,6 +786,9 @@ def main():
     else:
         raw = yf.download(sorted(set(symbols.values())) + ['^GSPC'], period=period, auto_adjust=True,
                           progress=False, threads=True, group_by='column')
+        raw = refill(raw, sorted(set(symbols.values()) | {'^GSPC'}),
+                     lambda sym: yf.download(sym, period=period, auto_adjust=True, progress=False, threads=False,
+                                             multi_level_index=False))
         if cache:
             Path(cache).parent.mkdir(parents=True, exist_ok=True)
             raw.to_pickle(cache)

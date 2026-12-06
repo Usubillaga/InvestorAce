@@ -27,6 +27,25 @@ class Indicators(unittest.TestCase):
         self.assertEqual(list(f['prev_below200'].iloc[1:]), list(below[:-1]))   # yesterday's close, not today's
 
 
+class Download(unittest.TestCase):
+    def test_refill_fetches_a_symbol_lost_by_the_threaded_panel_once(self):
+        idx = pd.bdate_range('2020-01-01', periods=5)
+        raw = pd.DataFrame(1.0, index=idx, columns=pd.MultiIndex.from_product([['Close', 'High'], ['A', 'B']]))
+        raw[('Close', 'B')] = np.nan
+        one = pd.DataFrame({'Close': [2.0] * 5, 'High': [3.0] * 5}, index=idx)
+        calls = []
+
+        def fetch(sym):
+            calls.append(sym)
+            if sym == 'C':
+                raise RuntimeError('database is locked')
+            return one
+        out = bt.refill(raw, ['A', 'B', 'C'], fetch)
+        self.assertEqual(calls, ['B', 'C'])                     # only the missing ones, once each
+        self.assertEqual(out['Close']['B'].tolist(), [2.0] * 5)
+        self.assertNotIn('C', out['Close'])                     # still missing: main() keeps its stop
+
+
 class Runs(unittest.TestCase):
     def setUp(self):
         self.spx = frame(0, drift=0.0005)[0]
