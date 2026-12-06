@@ -1,0 +1,476 @@
+{
+ "schema": "weinstein-v1",
+ "assets": [
+  "AAPL",
+  "ABT",
+  "ADBE",
+  "ADSK",
+  "ADT",
+  "AG",
+  "ALC",
+  "ALLE",
+  "ALM.MC",
+  "AMAT",
+  "AMD",
+  "AMGN",
+  "AMZN",
+  "APLD",
+  "APP",
+  "AR",
+  "ASML.AS",
+  "ASTS",
+  "AVGO",
+  "AWK",
+  "AWR",
+  "B",
+  "BA",
+  "BABA",
+  "BATL",
+  "BBW",
+  "BIDU",
+  "BKNG",
+  "BNTX",
+  "BSX",
+  "BYRN",
+  "CAE",
+  "CAT",
+  "CDE",
+  "CEG",
+  "CELH",
+  "CLX",
+  "CMCSA",
+  "CNX",
+  "COHR",
+  "CPAY",
+  "CRM",
+  "CSCO",
+  "CSGP",
+  "CTVA",
+  "CVX",
+  "DIS",
+  "DLO",
+  "DT",
+  "DVN",
+  "ELE.MC",
+  "ENB.TO",
+  "ENG.MC",
+  "ENS",
+  "FICO",
+  "FISV",
+  "FNV",
+  "FSLR",
+  "GDDY",
+  "GEHC",
+  "GEN",
+  "GIB-A.TO",
+  "GILD",
+  "GIS",
+  "GOOGL",
+  "GRAB",
+  "GTLB",
+  "HIMS",
+  "IBST.L",
+  "INGR",
+  "INMD",
+  "INTC",
+  "INTU",
+  "IREN",
+  "ISRG",
+  "JD",
+  "KO",
+  "LMT",
+  "LULU",
+  "LUNR",
+  "MC.PA",
+  "MCD",
+  "MELI",
+  "META",
+  "MKC",
+  "MNDY",
+  "MO",
+  "MP",
+  "MRNA",
+  "MRVL",
+  "MSFT",
+  "MU",
+  "NBIS",
+  "NBIX",
+  "NET",
+  "NFLX",
+  "NKE",
+  "NOC",
+  "NOVO-B.CO",
+  "NOW",
+  "NRG",
+  "NTAP",
+  "NVDA",
+  "NVO",
+  "O",
+  "OKLO",
+  "ONON",
+  "OPEN",
+  "ORCL",
+  "OXY",
+  "PANW",
+  "PAYX",
+  "PDD",
+  "PEP",
+  "PFE",
+  "PG",
+  "PHR",
+  "PL",
+  "PTC",
+  "PTON",
+  "PYPL",
+  "RCAT",
+  "REGN",
+  "REP.MC",
+  "RHM.DE",
+  "RIVN",
+  "RKLB",
+  "RMD",
+  "ROAD",
+  "ROK",
+  "ROL",
+  "SAN.PA",
+  "SE",
+  "SITE",
+  "SMCI",
+  "SNAP",
+  "SNDK",
+  "SOFI",
+  "SPGI",
+  "SSD",
+  "SSNC",
+  "SZU.DE",
+  "TEAM",
+  "TEM",
+  "TPR",
+  "TSLA",
+  "TTD",
+  "TTWO",
+  "UBER",
+  "UNH",
+  "UPST",
+  "VG",
+  "VICI",
+  "VIS.MC",
+  "VNT",
+  "VOW3.DE",
+  "VRTX",
+  "VST",
+  "WIX",
+  "WKL.AS",
+  "YETI",
+  "ZTS"
+ ],
+ "last_week": "2026-12-04",
+ "signals_last_week": [
+  "AMGN",
+  "AWK",
+  "ENG.MC",
+  "GEN",
+  "NBIX",
+  "NET",
+  "PANW",
+  "REGN"
+ ],
+ "screen": {
+  "PANW": {
+   "week": "2026-12-04",
+   "close": 466.6099853515625,
+   "sma30": 340.66832936604817,
+   "stage2": true,
+   "mrs": 0.7429048980548199,
+   "ext": 0.3696899451142992,
+   "signal": true,
+   "in_trade": false
+  },
+  "NET": {
+   "week": "2026-12-04",
+   "close": 384.010009765625,
+   "sma30": 284.50633443196614,
+   "stage2": true,
+   "mrs": 0.5621870490404877,
+   "ext": 0.3497415111418305,
+   "signal": true,
+   "in_trade": false
+  },
+  "NOC": {
+   "week": "2026-12-04",
+   "close": 586.7999877929688,
+   "sma30": 534.2553131103516,
+   "stage2": false,
+   "mrs": -0.004363675650411958,
+   "ext": 0.09835124404605389,
+   "signal": false,
+   "in_trade": false
+  },
+  "NBIX": {
+   "week": "2026-12-04",
+   "close": 174.66000366210938,
+   "sma30": 158.01700032552083,
+   "stage2": true,
+   "mrs": 0.17224767631778937,
+   "ext": 0.10532413159535592,
+   "signal": true,
+   "in_trade": false
+  },
+  "CELH": {
+   "week": "2026-12-04",
+   "close": 33.84000015258789,
+   "sma30": 29.86266657511393,
+   "stage2": false,
+   "mrs": -0.06817004306112462,
+   "ext": 0.1331874890499054,
+   "signal": false,
+   "in_trade": false
+  },
+  "RAL": null
+ },
+ "primary": {
+  "test": {
+   "4": {
+    "assets": 162,
+    "signals": 7527,
+    "edge": -0.0008217302280601362,
+    "positive": 0.41975308641975306,
+    "t": -0.20353096011697544
+   },
+   "13": {
+    "assets": 161,
+    "signals": 7482,
+    "edge": -0.015400716790139006,
+    "positive": 0.391304347826087,
+    "t": -1.9559746129821998
+   },
+   "26": {
+    "assets": 161,
+    "signals": 7417,
+    "edge": -0.046011020746607956,
+    "positive": 0.38509316770186336,
+    "t": -2.2326430729392563
+   },
+   "passes": false
+  },
+  "design": {
+   "4": {
+    "assets": 96,
+    "signals": 3464,
+    "edge": -0.021785342897850026,
+    "positive": 0.2604166666666667,
+    "t": -2.9548079647493863
+   },
+   "13": {
+    "assets": 96,
+    "signals": 3464,
+    "edge": -0.015038485228428317,
+    "positive": 0.3333333333333333,
+    "t": -2.2924962239926043
+   },
+   "26": {
+    "assets": 96,
+    "signals": 3464,
+    "edge": -0.02756036554804617,
+    "positive": 0.3125,
+    "t": -2.9693021773419885
+   },
+   "passes": false
+  }
+ },
+ "no_rs": {
+  "test": {
+   "4": {
+    "assets": 162,
+    "signals": 8179,
+    "edge": -0.002811967726947888,
+    "positive": 0.3888888888888889,
+    "t": -0.6758591453702176
+   },
+   "13": {
+    "assets": 162,
+    "signals": 8131,
+    "edge": -0.01627180141134404,
+    "positive": 0.38271604938271603,
+    "t": -2.5185655259622446
+   },
+   "26": {
+    "assets": 162,
+    "signals": 8062,
+    "edge": -0.028711948525545046,
+    "positive": 0.35185185185185186,
+    "t": -2.5797299263662823
+   },
+   "passes": false
+  },
+  "design": {
+   "4": {
+    "assets": 97,
+    "signals": 3778,
+    "edge": -0.0187961870409696,
+    "positive": 0.25773195876288657,
+    "t": -2.644133089021727
+   },
+   "13": {
+    "assets": 97,
+    "signals": 3778,
+    "edge": -0.009745692963923374,
+    "positive": 0.36082474226804123,
+    "t": -1.70700780935386
+   },
+   "26": {
+    "assets": 97,
+    "signals": 3778,
+    "edge": -0.016566233249746886,
+    "positive": 0.30927835051546393,
+    "t": -1.8196878920725619
+   },
+   "passes": false
+  }
+ },
+ "volume": {
+  "test": {
+   "4": {
+    "assets": 138,
+    "signals": 566,
+    "edge": -0.0029186438438191043,
+    "positive": 0.5289855072463768,
+    "t": -0.3394664919736775
+   },
+   "13": {
+    "assets": 138,
+    "signals": 565,
+    "edge": -0.004180213388379301,
+    "positive": 0.47101449275362317,
+    "t": -0.3193194792887889
+   },
+   "26": {
+    "assets": 138,
+    "signals": 564,
+    "edge": -0.03180486334285902,
+    "positive": 0.463768115942029,
+    "t": -2.0729626654202824
+   },
+   "passes": false
+  },
+  "design": {
+   "4": {
+    "assets": 86,
+    "signals": 361,
+    "edge": -0.0037000492153104994,
+    "positive": 0.4418604651162791,
+    "t": -0.28931911830761425
+   },
+   "13": {
+    "assets": 86,
+    "signals": 361,
+    "edge": 0.0054521131558979965,
+    "positive": 0.4186046511627907,
+    "t": 0.3064237971769211
+   },
+   "26": {
+    "assets": 86,
+    "signals": 361,
+    "edge": 0.021470357680577676,
+    "positive": 0.45348837209302323,
+    "t": 0.8177451812765711
+   },
+   "passes": false
+  }
+ },
+ "near": {
+  "4": {
+   "assets": 149,
+   "signals": 5499,
+   "edge": 0.0010904334039769268,
+   "positive": 0.4228187919463087,
+   "t": 0.23286537548912464
+  },
+  "13": {
+   "assets": 148,
+   "signals": 5477,
+   "edge": 0.0034583417088952084,
+   "positive": 0.42567567567567566,
+   "t": 0.2739568236831559
+  },
+  "26": {
+   "assets": 147,
+   "signals": 5433,
+   "edge": -0.013728822994360844,
+   "positive": 0.40816326530612246,
+   "t": -1.1622235921097999
+  },
+  "passes": false
+ },
+ "far": {
+  "4": {
+   "assets": 148,
+   "signals": 2028,
+   "edge": -0.012089154259259022,
+   "positive": 0.39864864864864863,
+   "t": -2.097982181465873
+  },
+  "13": {
+   "assets": 146,
+   "signals": 2005,
+   "edge": -0.031447244006756525,
+   "positive": 0.410958904109589,
+   "t": -2.984442022748898
+  },
+  "26": {
+   "assets": 144,
+   "signals": 1984,
+   "edge": -0.06378814246154214,
+   "positive": 0.4027777777777778,
+   "t": -2.572155791010322
+  },
+  "passes": false
+ },
+ "trades": {
+  "test": {
+   "n": 1671,
+   "mean": 0.12810735062019177,
+   "median": -0.015200200556565235,
+   "win": 0.46020347097546377,
+   "worst": -0.7292922192323208,
+   "best": 11.109246368835466,
+   "held": 25.871932974266905,
+   "open": 31
+  },
+  "design": {
+   "n": 917,
+   "mean": 0.12590508736708864,
+   "median": -0.022025447338122173,
+   "win": 0.45910577971646677,
+   "worst": -0.531147311263217,
+   "best": 5.438702659712119,
+   "held": 26.482006543075244,
+   "open": 0
+  }
+ },
+ "equity": {
+  "assets": 160,
+  "strat_cagr": 0.038243310704033195,
+  "strat_dd": -0.44174884999153363,
+  "hold_cagr": 0.12218007933570363,
+  "hold_dd": -0.6457405310580119,
+  "invested": 0.3588019011747825,
+  "mar_better": 0.275,
+  "cagr_better": 0.18125,
+  "passes": false
+ },
+ "verdict": {
+  "signal": false,
+  "exit": false
+ },
+ "missing": [
+  "ANT",
+  "CBRS",
+  "CRWV",
+  "ETOR",
+  "FPS",
+  "JEQE.DE",
+  "RAL",
+  "SPCX"
+ ]
+}

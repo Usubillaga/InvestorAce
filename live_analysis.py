@@ -83,6 +83,32 @@ def dcf_value(cash_flow, shares, discount_rate, growth, terminal_growth, years=5
         return None
 
 
+RATE_STEP, TERMINAL_STEP = .01, .005
+
+
+def sensitivity(cash_flow, shares, discount_rate, growth, terminal_growth, factor=1., price=None, years=5):
+    """Base-growth DCF per share at the discount rate +/-1pp and terminal growth +/-0.5pp (user's request,
+    6 Dec 2026: a Hershey DCF read 'undervalued' at 7% and the opposite at 8%). `position` says whether the
+    price lies below every value (BELOW_RANGE), above every value (ABOVE_RANGE) or inside the grid, where the
+    verdict depends on the assumptions (INSIDE_RANGE). Descriptive only: no score reads it."""
+    if discount_rate is None or terminal_growth is None or factor is None:
+        return None
+    rows = []
+    for dr in (-RATE_STEP, 0., RATE_STEP):
+        for dt in (-TERMINAL_STEP, 0., TERMINAL_STEP):
+            r, t = discount_rate + dr, max(0., terminal_growth + dt)
+            value = dcf_value(cash_flow, shares, r, growth, t, years) if r > 0 and t < r else None
+            rows.append(dict(rate_pct=round(100 * r, 4), terminal_pct=round(100 * t, 4),
+                             value_per_share=value * factor if value is not None else None))
+    values = [x['value_per_share'] for x in rows if x['value_per_share'] is not None]
+    if not values:
+        return None
+    low, high = min(values), max(values)
+    p = positive_number(price)
+    position = None if p is None else 'BELOW_RANGE' if p < low else 'ABOVE_RANGE' if p > high else 'INSIDE_RANGE'
+    return dict(grid=rows, low_per_share=low, high_per_share=high, price_position=position)
+
+
 def reverse_dcf(price, cash_flow, shares, discount_rate, terminal_growth, years=5):
     """Growth required by price under the stated scenario, not a forecast."""
     price = positive_number(price)
@@ -986,7 +1012,9 @@ def calculate(facts, *, quote=None, risk_free, mrp, as_of, cushion_tolerance=.5)
             horizon_years=5),
         valuation=dict(ngv_per_share=ngv, dcf_per_share=scenarios[1]['value_per_share'],
             reverse_dcf_growth_pct=100*reverse if reverse is not None else None,
-            reverse_dcf_bound=reverse_bound, scenarios=scenarios),
+            reverse_dcf_bound=reverse_bound, scenarios=scenarios,
+            sensitivity=(sensitivity(valuation_fcf, shares, rate, growth, terminal, factor, price)
+                         if usable else None)),
         overlay=overlay, score_explanation=dict(schema='score-explanation-v1', status='DECOMPOSED',
             total=score, components=explanation, denominator=1.,
             sum_contributions=score, reconciles=True if complete else None),

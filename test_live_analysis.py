@@ -425,3 +425,34 @@ class StockCompensationTests(unittest.TestCase):
         partial = m.calculate(facts, risk_free=.05, mrp=.05, as_of=ASOF)
         self.assertEqual(partial['inputs']['valuation_fcf'], 100e6)
         self.assertEqual(partial['parameters']['stock_compensation_basis'], 'NOT_REPORTED')
+
+
+class SensitivityTests(unittest.TestCase):
+    def test_grid_brackets_the_base_value_and_places_the_price(self):
+        import live_analysis as m
+        base = m.dcf_value(100., 10., .08, .03, .02, 5)
+        s = m.sensitivity(100., 10., .08, .03, .02, 1., price=base)
+        self.assertEqual(len(s['grid']), 9)
+        middle = [c for c in s['grid'] if c['rate_pct'] == 8 and c['terminal_pct'] == 2][0]
+        self.assertAlmostEqual(middle['value_per_share'], base)
+        self.assertLess(s['low_per_share'], base)
+        self.assertGreater(s['high_per_share'], base)
+        self.assertEqual(s['price_position'], 'INSIDE_RANGE')
+        self.assertEqual(m.sensitivity(100., 10., .08, .03, .02, 1., price=1.)['price_position'], 'BELOW_RANGE')
+        self.assertEqual(m.sensitivity(100., 10., .08, .03, .02, 1., price=1e6)['price_position'], 'ABOVE_RANGE')
+        # the lowest-rate, highest-terminal corner is worth most; terminal growth never goes below zero
+        corner = [c for c in s['grid'] if c['rate_pct'] == 7 and c['terminal_pct'] == 2.5][0]
+        self.assertEqual(corner['value_per_share'], s['high_per_share'])
+        self.assertTrue(all(c['terminal_pct'] >= 0 for c in m.sensitivity(100., 10., .03, 0., 0., 1.)['grid']))
+        self.assertIsNone(m.sensitivity(100., 10., None, .03, .02, 1.))
+        self.assertAlmostEqual(m.sensitivity(100., 10., .08, .03, .02, 2.)['high_per_share'], 2 * s['high_per_share'])
+
+    def test_calculated_valuation_carries_the_grid(self):
+        import live_analysis as m
+        facts = m.extract(ticker_fixture(), 'ZTS', as_of=ASOF)
+        result = m.calculate(facts, risk_free=.05, mrp=.05, as_of=ASOF)
+        grid = result['valuation']['sensitivity']
+        base = [c for c in grid['grid'] if c['rate_pct'] == round(result['parameters']['discount_rate_pct'], 4)
+                and c['terminal_pct'] == round(result['parameters']['terminal_growth_pct'], 4)][0]
+        self.assertAlmostEqual(base['value_per_share'], result['valuation']['dcf_per_share'])
+        self.assertIn(grid['price_position'], ('BELOW_RANGE', 'INSIDE_RANGE', 'ABOVE_RANGE'))
