@@ -1,0 +1,229 @@
+{
+ "schema_version": 1,
+ "issue_date": "2026-12-07",
+ "period_start": "2026-11-30",
+ "period_end": "2026-12-07",
+ "data_cutoff": "2026-12-07T07:45:00+01:00",
+ "summary": "[Sicher] The InvestorAce regime label switched from REFLATION to INFLATION, but the trigger was a model fix on 1 December that brought CPI back into the inflation score, not new price data; after the November jobs report the margin is only 0.05 and STAGFLATION now has the largest weight (41% against 39%). [Sicher] US payrolls fell by 6000 in November and the S&P 500 ended the week flat at 7297.07 while the 10-year yield rose to 5.02%. [Wahrscheinlich] A Fed hike on 9 December stays priced; euro area inflation eased to 3.7%, the euro fell 1.32% against the dollar and Colombia's rescue law passed its first vote.",
+ "priority_review": "1) Which labels changed with the switch to INFLATION, given that it came from a model fix rather than new data? 2) If the next build flips to STAGFLATION on a 0.05 margin, which holdings lose regime fit? 3) Does the 10-year yield above 5% lower DCF values enough to move any name across a label threshold?",
+ "items": [
+  {
+   "section": "regime",
+   "authors": "InvestorAce build (BLS, Yahoo); InvestorAce repository",
+   "source_url": "https://usubillaga.github.io/InvestorAce/",
+   "topics": [
+    "macro_regimes"
+   ],
+   "review": "framework",
+   "confidence": "Sicher",
+   "sources": [
+    {
+     "title": "InvestorAce build of 6 December 2026 (FRED/BLS, Yahoo)",
+     "url": "https://usubillaga.github.io/InvestorAce/",
+     "publication_date": "2026-12-06"
+    }
+   ],
+   "title": "Regime label moves to INFLATION after a CPI fix; STAGFLATION now leads the weights by two points",
+   "publication_date": "30 November – 6 December 2026",
+   "what_changed": "[Sicher] Last week the build read REFLATION with a margin of 0.01. On 1 December two commits bridged the missing October 2025 CPI and carried missing official inputs forward, so CPI counts again: the inflation score rose to 0.65 from 0.01 and the label became INFLATION with a margin of 0.15 in the 2–4 December builds. [Sicher] The 6 December build, the first with November payrolls, cut the payroll component to −0.04 from 1.0; the growth score fell to 0.05 from 0.43 and the margin to 0.05. Weights: STAGFLATION 41%, INFLATION 39%, REFLATION 17%, GOLDILOCKS 2%, RECESSION 1%. [Sicher] Recession score unchanged at 15; the thermometer read 39.5 (Fear) against 37.0; the VIX closed at 21.67 on 4 December against 23.81. The market-only reading is RECESSION. Gold rose 3.13% to 3783.3 USD; WTI was flat at 83.15 USD.",
+   "investorace_implication": "[Sicher] Last week's question was whether the regime would turn GOLDILOCKS; it moved the other way, and mostly because of the fix, so label changes this week should be read as a model correction rather than a market signal. [Wahrscheinlich] With STAGFLATION ahead in the weights and a 0.05 margin, a further flip needs no new data; it would penalise long-duration growth names more than INFLATION does.",
+   "review_question": "Does the next build flip to STAGFLATION, and does December CPI on 10 December confirm the inflation score?",
+   "limitations": "The build uses Yahoo closes and BLS series that can be revised. The thermometer and VIX describe sentiment on 4 December, not a forecast."
+  },
+  {
+   "section": "usa",
+   "authors": "U.S. Bureau of Labor Statistics; ABC News; InvestorAce build (Yahoo)",
+   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "topics": [
+    "macro_regimes"
+   ],
+   "review": "framework",
+   "confidence": "Wahrscheinlich",
+   "sources": [
+    {
+     "title": "The Employment Situation — November 2026",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+     "publication_date": "2026-12-04"
+    },
+    {
+     "title": "US unexpectedly lost jobs in November, report shows",
+     "url": "https://abcnews.com/Business/jobs-report-provide-snapshot-hiring-fed-weighs-interest/story?id=138596982",
+     "publication_date": "2026-12-04"
+    },
+    {
+     "title": "InvestorAce build of 6 December 2026 (FRED/BLS, Yahoo)",
+     "url": "https://usubillaga.github.io/InvestorAce/",
+     "publication_date": "2026-12-06"
+    }
+   ],
+   "title": "Payrolls fall 6000 and the 10-year yield tops 5%, yet a Fed hike on 9 December stays priced",
+   "publication_date": "30 November – 4 December 2026",
+   "what_changed": "[Sicher] BLS reported on 4 December that nonfarm payrolls were essentially unchanged in November (−6000) and the unemployment rate edged down to 4.0% from 4.1%; the build's three-month payroll average is 47 thousand. [Wahrscheinlich] Forecasts had been about 80 to 90 thousand jobs, and reports say September and October were revised down by a combined 78 thousand. [Sicher] Week to 4 December (InvestorAce build, Yahoo): S&P 500 −0.01% at 7297.07, Nasdaq 100 +0.63%, Dow −0.03%, Russell 2000 +0.82%. The 10-year yield rose to 5.02% from 4.94%. [Wahrscheinlich] Futures still price a 25 basis point hike on 9 December with a probability of roughly 93% to 100% depending on source and hour.",
+   "investorace_implication": "[Wahrscheinlich] Weak hiring with inflation still high is the stagflation mix the regime weights now show; the Fed is expected to hike anyway, so long yields above 5% keep pressure on valuations. [Vermutung] A soft November CPI on 10 December would be the first data point that could reduce hike odds for January.",
+   "review_question": "Next: the FOMC decision on 9 December and November CPI on 10 December.",
+   "limitations": "Revision totals and forecasts come from press reports, not checked in the BLS tables. Hike odds were not read directly from CME FedWatch."
+  },
+  {
+   "section": "eu",
+   "authors": "Eurostat; Destatis; InvestorAce build (Yahoo)",
+   "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap",
+   "topics": [
+    "macro_regimes"
+   ],
+   "review": "neither",
+   "confidence": "Wahrscheinlich",
+   "sources": [
+    {
+     "title": "Euro area annual inflation down to 3.7%",
+     "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap",
+     "publication_date": "2026-12-01"
+    },
+    {
+     "title": "Inflation rate of +2.6% expected in November 2026",
+     "url": "https://www.destatis.de/EN/Press/2026/11/PE26_417_611.html",
+     "publication_date": "2026-11-30"
+    },
+    {
+     "title": "InvestorAce build of 6 December 2026 (FRED/BLS, Yahoo)",
+     "url": "https://usubillaga.github.io/InvestorAce/",
+     "publication_date": "2026-12-06"
+    }
+   ],
+   "title": "Euro area inflation eases to 3.7%; the euro falls 1.3% as a December ECB hike stays expected",
+   "publication_date": "30 November – 6 December 2026",
+   "what_changed": "[Sicher] Eurostat's flash estimate of 1 December puts euro area inflation at 3.7% in November against 4.0% in October; energy slowed to 18.1% from 21.0% and services to 3.1% from 3.3%. [Sicher] Destatis put German CPI inflation at 2.6% in November (flash, 30 November), against 2.8% in October; core 2.2%, energy 9.6%. [Sicher] Week to 4 December: Euro Stoxx 50 +1.84%, DAX +1.87%, IBEX +0.41%, ahead of US indices. [Sicher] Yahoo: 1 EUR = 1.0827 USD on 6 December against 1.0972 on 27 November, a 1.32% weaker euro.",
+   "investorace_implication": "[Wahrscheinlich] Lower energy inflation helps European margins, but at 3.7% headline the ECB is still expected to hike on 17 December; the weaker euro cut part of this week's European equity gains for a USD-based reader.",
+   "review_question": "Next: final German CPI on 10 December, the ECB decision and final euro area November HICP on 17 December.",
+   "limitations": "Euro area core inflation of 2.4% appears only in secondary reports and is left out of the figures. ECB hike pricing comes from press reports, not ECB or exchange data."
+  },
+  {
+   "section": "colombia",
+   "authors": "El Tiempo; Infobae (DANE); Banco de la República; Semana; InvestorAce build (Yahoo)",
+   "source_url": "https://www.eltiempo.com/politica/congreso/reforma-tributaria-sigue-en-discusion-en-el-congreso-durante-la-madrugada-de-este-viernes-asi-avanza-el-debate-de-la-ley-de-rescate-economico-3606866",
+   "topics": [
+    "macro_regimes"
+   ],
+   "review": "neither",
+   "confidence": "Wahrscheinlich",
+   "sources": [
+    {
+     "title": "Comisiones Económicas aprueban en primer debate Ley de Rescate Fiscal",
+     "url": "https://www.eltiempo.com/politica/congreso/reforma-tributaria-sigue-en-discusion-en-el-congreso-durante-la-madrugada-de-este-viernes-asi-avanza-el-debate-de-la-ley-de-rescate-economico-3606866",
+     "publication_date": "2026-12-04"
+    },
+    {
+     "title": "Desempleo en Colombia alcanzó el 8,4% en octubre de 2026, según el Dane",
+     "url": "https://www.infobae.com/colombia/2026/11/30/desempleo-en-colombia-alcanzo-el-84-en-octubre-de-2026-segun-el-dane-hay-300-mil-personas-mas-sin-trabajo-comparado-con-octubre-de-2025/",
+     "publication_date": "2026-11-30"
+    },
+    {
+     "title": "Banco de la República: calendario de la Junta Directiva",
+     "url": "https://www.banrep.gov.co/es/calendario-junta-directiva",
+     "publication_date": "2026-12-07"
+    },
+    {
+     "title": "Precio del dólar hoy en Colombia: así se cotiza la divisa este domingo 6 de diciembre de 2026",
+     "url": "https://www.semana.com/economia/macroeconomia/articulo/precio-del-dolar-hoy-en-colombia-asi-se-cotiza-la-divisa-este-domingo-6-de-diciembre-de-2026/202619/",
+     "publication_date": "2026-12-06"
+    },
+    {
+     "title": "InvestorAce build of 6 December 2026 (FRED/BLS, Yahoo)",
+     "url": "https://usubillaga.github.io/InvestorAce/",
+     "publication_date": "2026-12-06"
+    }
+   ],
+   "title": "Rescue law passes its first vote; unemployment rises to 8.4% and the peso is little changed",
+   "publication_date": "30 November – 7 December 2026",
+   "what_changed": "[Wahrscheinlich] The joint economic committees approved the Ley de Rescate in first debate in the early hours of 4 December after a session of about 16 to 19 hours; they rejected the 3% remittance levy and approved spending cuts of about 24 trillion pesos. It now goes to the plenaries, and the ordinary session ends on 16 December. [Wahrscheinlich] DANE put October unemployment at 8.4% against 8.2% a year earlier (published 30 November). [Sicher] The Banco de la República calendar lists the policy rate at 12.25% and the next rate decision on 18 December. [Wahrscheinlich] The TRM for 5–7 December is 3523.12 COP per dollar against 3498.46 for 28–30 November, a peso 0.70% weaker. [Sicher] Yahoo: 1 USD = 3499.80 COP on 7 December against 3473.49 on 29 November. Derived from Yahoo EUR/USD on 6 December and USD/COP on 7 December: 1 EUR = 3789.3 COP against 3811.2, a peso about 0.57% stronger against the euro.",
+   "investorace_implication": "[Wahrscheinlich] Passing the first vote reduces fiscal tail risk, which may explain why the peso held while the dollar gained against the euro; the tight timetable before 16 December is the next test. Rising unemployment with inflation above 6% leaves Banco de la República little room to cut.",
+   "review_question": "Next: November CPI from DANE on 7 December (forecasts about 6.5%), plenary votes before 16 December and the rate decision on 18 December.",
+   "limitations": "The vote count and article totals differ between reports. The TRM comes from press reports, not the Superintendencia Financiera. The EUR/COP figure mixes a 6 December and a 7 December observation."
+  }
+ ],
+ "translations": {
+  "es": {
+   "summary": "[Sicher] La etiqueta de régimen de InvestorAce pasó de REFLACIÓN a INFLACIÓN, pero el detonante fue una corrección del modelo el 1 de diciembre que volvió a incluir el IPC en la puntuación de inflación, no nuevos datos de precios; tras el informe de empleo de noviembre el margen es solo 0,05 y ESTANFLACIÓN tiene ahora el mayor peso (41 % frente a 39 %). [Sicher] Las nóminas de EE. UU. cayeron en 6000 en noviembre y el S&P 500 terminó la semana plano en 7297,07 mientras el bono a 10 años subió a 5,02 %. [Wahrscheinlich] Una subida de la Fed el 9 de diciembre sigue descontada; la inflación de la eurozona bajó a 3,7 %, el euro cayó 1,32 % frente al dólar y la Ley de Rescate de Colombia superó su primer debate.",
+   "priority_review": "1) ¿Qué etiquetas cambiaron con el paso a INFLACIÓN, sabiendo que vino de una corrección del modelo y no de datos nuevos? 2) Si el próximo build pasa a ESTANFLACIÓN con un margen de 0,05, ¿qué posiciones pierden encaje de régimen? 3) ¿Baja el bono a 10 años por encima de 5 % los valores DCF lo suficiente como para mover algún nombre de etiqueta?",
+   "items": [
+    {
+     "source_url": "https://usubillaga.github.io/InvestorAce/",
+     "title": "La etiqueta de régimen pasa a INFLACIÓN tras una corrección del IPC; ESTANFLACIÓN lidera ahora los pesos por dos puntos",
+     "publication_date": "30 de noviembre a 6 de diciembre de 2026",
+     "what_changed": "[Sicher] La semana pasada el build leía REFLACIÓN con un margen de 0,01. El 1 de diciembre dos commits completaron el IPC de octubre de 2025 que faltaba y arrastraron los datos oficiales ausentes, así que el IPC vuelve a contar: la puntuación de inflación subió a 0,65 desde 0,01 y la etiqueta pasó a INFLACIÓN con un margen de 0,15 en los builds del 2 al 4 de diciembre. [Sicher] El build del 6 de diciembre, el primero con las nóminas de noviembre, bajó el componente de nóminas a −0,04 desde 1,0; la puntuación de crecimiento cayó a 0,05 desde 0,43 y el margen a 0,05. Pesos: ESTANFLACIÓN 41 %, INFLACIÓN 39 %, REFLACIÓN 17 %, GOLDILOCKS 2 %, RECESIÓN 1 %. [Sicher] La puntuación de recesión sigue en 15; el termómetro marcó 39,5 (Miedo) frente a 37,0; el VIX cerró en 21,67 el 4 de diciembre frente a 23,81. La lectura solo de mercado es RECESIÓN. El oro subió 3,13 % hasta 3783,3 USD; el WTI quedó plano en 83,15 USD.",
+     "investorace_implication": "[Sicher] La pregunta de la semana pasada era si el régimen pasaría a GOLDILOCKS; se movió en sentido contrario, y sobre todo por la corrección, así que los cambios de etiqueta de esta semana deben leerse como una corrección del modelo y no como una señal de mercado. [Wahrscheinlich] Con ESTANFLACIÓN por delante en los pesos y un margen de 0,05, otro cambio no necesita datos nuevos; penalizaría a los valores de crecimiento de larga duración más que INFLACIÓN.",
+     "review_question": "¿Pasa el próximo build a ESTANFLACIÓN, y confirma el IPC de noviembre del 10 de diciembre la puntuación de inflación?",
+     "limitations": "El build usa cierres de Yahoo y series del BLS que pueden revisarse. El termómetro y el VIX describen el sentimiento del 4 de diciembre, no un pronóstico."
+    },
+    {
+     "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+     "title": "Las nóminas caen 6000 y el bono a 10 años supera el 5 %, pero la subida de la Fed del 9 de diciembre sigue descontada",
+     "publication_date": "30 de noviembre a 4 de diciembre de 2026",
+     "what_changed": "[Sicher] El BLS informó el 4 de diciembre que las nóminas no agrícolas quedaron prácticamente sin cambios en noviembre (−6000) y la tasa de desempleo bajó a 4,0 % desde 4,1 %; la media de tres meses de nóminas del build es de 47 mil. [Wahrscheinlich] Las previsiones eran de unos 80 a 90 mil empleos, y según la prensa septiembre y octubre se revisaron a la baja en 78 mil en conjunto. [Sicher] Semana hasta el 4 de diciembre (build de InvestorAce, Yahoo): S&P 500 −0,01 % en 7297,07, Nasdaq 100 +0,63 %, Dow −0,03 %, Russell 2000 +0,82 %. El bono a 10 años subió a 5,02 % desde 4,94 %. [Wahrscheinlich] Los futuros siguen descontando una subida de 25 puntos básicos el 9 de diciembre con una probabilidad de entre 93 % y 100 % según la fuente y la hora.",
+     "investorace_implication": "[Wahrscheinlich] Contratación débil con inflación aún alta es la mezcla de estanflación que muestran ahora los pesos del régimen; se espera que la Fed suba de todos modos, así que los rendimientos largos por encima de 5 % mantienen la presión sobre las valoraciones. [Vermutung] Un IPC de noviembre suave el 10 de diciembre sería el primer dato capaz de reducir las probabilidades de subida en enero.",
+     "review_question": "Próximo: la decisión del FOMC el 9 de diciembre y el IPC de noviembre el 10 de diciembre.",
+     "limitations": "Las revisiones y las previsiones vienen de la prensa, no se comprobaron en las tablas del BLS. Las probabilidades de subida no se leyeron directamente en CME FedWatch."
+    },
+    {
+     "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap",
+     "title": "La inflación de la eurozona baja a 3,7 %; el euro cae 1,3 % y se sigue esperando una subida del BCE en diciembre",
+     "publication_date": "30 de noviembre a 6 de diciembre de 2026",
+     "what_changed": "[Sicher] La estimación preliminar de Eurostat del 1 de diciembre sitúa la inflación de la eurozona en 3,7 % en noviembre frente a 4,0 % en octubre; la energía se moderó a 18,1 % desde 21,0 % y los servicios a 3,1 % desde 3,3 %. [Sicher] Destatis situó la inflación IPC de Alemania en 2,6 % en noviembre (preliminar, 30 de noviembre), frente a 2,8 % en octubre; subyacente 2,2 %, energía 9,6 %. [Sicher] Semana hasta el 4 de diciembre: Euro Stoxx 50 +1,84 %, DAX +1,87 %, IBEX +0,41 %, por delante de los índices de EE. UU. [Sicher] Yahoo: 1 EUR = 1,0827 USD el 6 de diciembre frente a 1,0972 el 27 de noviembre, un euro 1,32 % más débil.",
+     "investorace_implication": "[Wahrscheinlich] Una inflación energética menor ayuda a los márgenes europeos, pero con la general en 3,7 % se sigue esperando que el BCE suba el 17 de diciembre; el euro más débil restó parte de las ganancias de las bolsas europeas de esta semana para un lector en USD.",
+     "review_question": "Próximo: IPC final de Alemania el 10 de diciembre, la decisión del BCE y el IPCA final de noviembre de la eurozona el 17 de diciembre.",
+     "limitations": "La inflación subyacente de la eurozona de 2,4 % aparece solo en fuentes secundarias y queda fuera de las cifras. Las probabilidades de subida del BCE vienen de la prensa, no de datos del BCE ni de mercado."
+    },
+    {
+     "source_url": "https://www.eltiempo.com/politica/congreso/reforma-tributaria-sigue-en-discusion-en-el-congreso-durante-la-madrugada-de-este-viernes-asi-avanza-el-debate-de-la-ley-de-rescate-economico-3606866",
+     "title": "La Ley de Rescate supera su primer debate; el desempleo sube a 8,4 % y el peso apenas se mueve",
+     "publication_date": "30 de noviembre a 7 de diciembre de 2026",
+     "what_changed": "[Wahrscheinlich] Las comisiones económicas conjuntas aprobaron en primer debate la Ley de Rescate en la madrugada del 4 de diciembre tras una sesión de unas 16 a 19 horas; rechazaron el gravamen de 3 % a las remesas y aprobaron recortes de gasto de unos 24 billones de pesos. Ahora pasa a las plenarias, y el periodo ordinario termina el 16 de diciembre. [Wahrscheinlich] El DANE situó el desempleo de octubre en 8,4 % frente a 8,2 % un año antes (publicado el 30 de noviembre). [Sicher] El calendario del Banco de la República muestra la tasa de política en 12,25 % y la próxima decisión de tasas el 18 de diciembre. [Wahrscheinlich] La TRM del 5 al 7 de diciembre es 3523,12 COP por dólar frente a 3498,46 del 28 al 30 de noviembre, un peso 0,70 % más débil. [Sicher] Yahoo: 1 USD = 3499,80 COP el 7 de diciembre frente a 3473,49 el 29 de noviembre. Derivado del EUR/USD de Yahoo del 6 de diciembre y del USD/COP del 7 de diciembre: 1 EUR = 3789,3 COP frente a 3811,2, un peso cerca de 0,57 % más fuerte frente al euro.",
+     "investorace_implication": "[Wahrscheinlich] Superar el primer debate reduce el riesgo fiscal extremo, lo que podría explicar que el peso aguantara mientras el dólar ganaba frente al euro; el calendario ajustado antes del 16 de diciembre es la próxima prueba. Un desempleo en alza con inflación por encima de 6 % deja al Banco de la República poco margen para bajar tasas.",
+     "review_question": "Próximo: el IPC de noviembre del DANE el 7 de diciembre (previsiones de cerca de 6,5 %), las votaciones en plenarias antes del 16 de diciembre y la decisión de tasas del 18 de diciembre.",
+     "limitations": "El número de votos y de artículos difiere entre reportes. La TRM viene de la prensa, no de la Superintendencia Financiera. La cifra EUR/COP mezcla una observación del 6 y otra del 7 de diciembre."
+    }
+   ]
+  },
+  "de": {
+   "summary": "[Sicher] Das Regime-Label von InvestorAce wechselte von REFLATION zu INFLATION, ausgelöst aber durch eine Modellkorrektur am 1. Dezember, die den VPI wieder in den Inflationswert aufnahm, nicht durch neue Preisdaten; nach dem Arbeitsmarktbericht für November beträgt der Abstand nur noch 0,05 und STAGFLATION hat jetzt das größte Gewicht (41 % gegenüber 39 %). [Sicher] Die US-Beschäftigung sank im November um 6000 Stellen, der S&P 500 schloss die Woche unverändert bei 7297,07 und die 10-jährige Rendite stieg auf 5,02 %. [Wahrscheinlich] Eine Fed-Erhöhung am 9. Dezember bleibt eingepreist; die Inflation im Euroraum sank auf 3,7 %, der Euro verlor 1,32 % zum Dollar und Kolumbiens Rettungsgesetz passierte die erste Abstimmung.",
+   "priority_review": "1) Welche Labels änderten sich mit dem Wechsel zu INFLATION, obwohl er aus einer Modellkorrektur und nicht aus neuen Daten stammt? 2) Wenn der nächste Build bei einem Abstand von 0,05 zu STAGFLATION wechselt, welche Positionen verlieren ihre Regime-Eignung? 3) Senkt die 10-jährige Rendite über 5 % die DCF-Werte so weit, dass ein Titel eine Label-Schwelle überschreitet?",
+   "items": [
+    {
+     "source_url": "https://usubillaga.github.io/InvestorAce/",
+     "title": "Regime-Label wechselt nach einer VPI-Korrektur zu INFLATION; STAGFLATION führt bei den Gewichten jetzt mit zwei Punkten",
+     "publication_date": "30. November – 6. Dezember 2026",
+     "what_changed": "[Sicher] Vergangene Woche las der Build REFLATION mit einem Abstand von 0,01. Am 1. Dezember ergänzten zwei Commits den fehlenden VPI für Oktober 2025 und schrieben fehlende amtliche Daten fort, sodass der VPI wieder zählt: Der Inflationswert stieg auf 0,65 von 0,01, und das Label wurde in den Builds vom 2. bis 4. Dezember INFLATION mit einem Abstand von 0,15. [Sicher] Der Build vom 6. Dezember, der erste mit den Novemberdaten zur Beschäftigung, senkte die Beschäftigungskomponente auf −0,04 von 1,0; der Wachstumswert fiel auf 0,05 von 0,43 und der Abstand auf 0,05. Gewichte: STAGFLATION 41 %, INFLATION 39 %, REFLATION 17 %, GOLDILOCKS 2 %, REZESSION 1 %. [Sicher] Der Rezessionswert blieb bei 15; das Thermometer stand bei 39,5 (Angst) nach 37,0; der VIX schloss am 4. Dezember bei 21,67 nach 23,81. Die reine Marktlesung ist REZESSION. Gold stieg um 3,13 % auf 3783,3 USD; WTI blieb mit 83,15 USD unverändert.",
+     "investorace_implication": "[Sicher] Die Frage der Vorwoche war, ob das Regime zu GOLDILOCKS wechselt; es bewegte sich in die andere Richtung, und zwar vor allem wegen der Korrektur, daher sind Label-Änderungen dieser Woche als Modellkorrektur und nicht als Marktsignal zu lesen. [Wahrscheinlich] Mit STAGFLATION vorn bei den Gewichten und einem Abstand von 0,05 braucht ein weiterer Wechsel keine neuen Daten; er würde langlaufende Wachstumswerte stärker belasten als INFLATION.",
+     "review_question": "Wechselt der nächste Build zu STAGFLATION, und bestätigt der US-VPI für November am 10. Dezember den Inflationswert?",
+     "limitations": "Der Build nutzt Yahoo-Schlusskurse und BLS-Reihen, die revidiert werden können. Thermometer und VIX beschreiben die Stimmung am 4. Dezember, keine Prognose."
+    },
+    {
+     "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+     "title": "Beschäftigung sinkt um 6000 und die 10-jährige Rendite übersteigt 5 %, doch eine Fed-Erhöhung am 9. Dezember bleibt eingepreist",
+     "publication_date": "30. November – 4. Dezember 2026",
+     "what_changed": "[Sicher] Das BLS meldete am 4. Dezember, dass die Beschäftigung außerhalb der Landwirtschaft im November praktisch unverändert war (−6000) und die Arbeitslosenquote auf 4,0 % von 4,1 % sank; der Dreimonatsdurchschnitt im Build liegt bei 47 Tausend. [Wahrscheinlich] Prognosen lagen bei etwa 80 bis 90 Tausend Stellen, und laut Presseberichten wurden September und Oktober zusammen um 78 Tausend nach unten revidiert. [Sicher] Woche bis 4. Dezember (InvestorAce-Build, Yahoo): S&P 500 −0,01 % bei 7297,07, Nasdaq 100 +0,63 %, Dow −0,03 %, Russell 2000 +0,82 %. Die 10-jährige Rendite stieg auf 5,02 % von 4,94 %. [Wahrscheinlich] Futures preisen weiterhin eine Erhöhung um 25 Basispunkte am 9. Dezember mit einer Wahrscheinlichkeit von etwa 93 % bis 100 % ein, je nach Quelle und Uhrzeit.",
+     "investorace_implication": "[Wahrscheinlich] Schwache Einstellungen bei weiterhin hoher Inflation sind die Stagflationsmischung, die die Regime-Gewichte jetzt zeigen; die Fed dürfte trotzdem erhöhen, daher halten lange Renditen über 5 % den Druck auf die Bewertungen. [Vermutung] Ein schwacher November-VPI am 10. Dezember wäre der erste Datenpunkt, der die Erhöhungswahrscheinlichkeit für Januar senken könnte.",
+     "review_question": "Als Nächstes: die FOMC-Entscheidung am 9. Dezember und der November-VPI am 10. Dezember.",
+     "limitations": "Revisionen und Prognosen stammen aus Presseberichten und wurden nicht in den BLS-Tabellen geprüft. Die Erhöhungswahrscheinlichkeiten wurden nicht direkt bei CME FedWatch gelesen."
+    },
+    {
+     "source_url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap",
+     "title": "Inflation im Euroraum sinkt auf 3,7 %; der Euro fällt um 1,3 %, eine EZB-Erhöhung im Dezember bleibt erwartet",
+     "publication_date": "30. November – 6. Dezember 2026",
+     "what_changed": "[Sicher] Die Schnellschätzung von Eurostat vom 1. Dezember beziffert die Inflation im Euroraum im November auf 3,7 % nach 4,0 % im Oktober; Energie verlangsamte sich auf 18,1 % von 21,0 % und Dienstleistungen auf 3,1 % von 3,3 %. [Sicher] Destatis bezifferte die deutsche VPI-Inflation im November auf 2,6 % (vorläufig, 30. November) nach 2,8 % im Oktober; Kernrate 2,2 %, Energie 9,6 %. [Sicher] Woche bis 4. Dezember: Euro Stoxx 50 +1,84 %, DAX +1,87 %, IBEX +0,41 %, vor den US-Indizes. [Sicher] Yahoo: 1 EUR = 1,0827 USD am 6. Dezember nach 1,0972 am 27. November, ein um 1,32 % schwächerer Euro.",
+     "investorace_implication": "[Wahrscheinlich] Geringere Energieinflation hilft den Margen europäischer Unternehmen, doch bei 3,7 % Gesamtinflation wird weiterhin eine EZB-Erhöhung am 17. Dezember erwartet; der schwächere Euro kostete einen USD-basierten Leser einen Teil der europäischen Kursgewinne dieser Woche.",
+     "review_question": "Als Nächstes: endgültiger deutscher VPI am 10. Dezember, die EZB-Entscheidung und der endgültige HVPI für November im Euroraum am 17. Dezember.",
+     "limitations": "Die Kerninflation im Euroraum von 2,4 % erscheint nur in Sekundärquellen und bleibt bei den Zahlen außen vor. Die Erwartungen zur EZB-Erhöhung stammen aus Presseberichten, nicht aus EZB- oder Marktdaten."
+    },
+    {
+     "source_url": "https://www.eltiempo.com/politica/congreso/reforma-tributaria-sigue-en-discusion-en-el-congreso-durante-la-madrugada-de-este-viernes-asi-avanza-el-debate-de-la-ley-de-rescate-economico-3606866",
+     "title": "Rettungsgesetz passiert die erste Abstimmung; Arbeitslosigkeit steigt auf 8,4 % und der Peso bewegt sich kaum",
+     "publication_date": "30. November – 7. Dezember 2026",
+     "what_changed": "[Wahrscheinlich] Die gemeinsamen Wirtschaftsausschüsse billigten die Ley de Rescate in erster Lesung in den frühen Morgenstunden des 4. Dezember nach einer Sitzung von etwa 16 bis 19 Stunden; sie lehnten die 3-%-Abgabe auf Rücküberweisungen ab und billigten Ausgabenkürzungen von etwa 24 Billionen Pesos. Das Gesetz geht nun in die Plenarsitzungen, und die ordentliche Sitzungsperiode endet am 16. Dezember. [Wahrscheinlich] DANE bezifferte die Arbeitslosenquote im Oktober auf 8,4 % nach 8,2 % ein Jahr zuvor (veröffentlicht am 30. November). [Sicher] Der Kalender der Banco de la República nennt einen Leitzins von 12,25 % und die nächste Zinsentscheidung am 18. Dezember. [Wahrscheinlich] Die TRM für 5. bis 7. Dezember beträgt 3523,12 COP je Dollar nach 3498,46 für 28. bis 30. November, ein um 0,70 % schwächerer Peso. [Sicher] Yahoo: 1 USD = 3499,80 COP am 7. Dezember nach 3473,49 am 29. November. Abgeleitet aus Yahoo EUR/USD vom 6. Dezember und USD/COP vom 7. Dezember: 1 EUR = 3789,3 COP nach 3811,2, ein gegenüber dem Euro um etwa 0,57 % stärkerer Peso.",
+     "investorace_implication": "[Wahrscheinlich] Die erste Abstimmung senkt das fiskalische Extremrisiko, was erklären könnte, warum der Peso stabil blieb, während der Dollar gegenüber dem Euro zulegte; der enge Zeitplan bis 16. Dezember ist der nächste Test. Steigende Arbeitslosigkeit bei einer Inflation über 6 % lässt der Banco de la República wenig Spielraum für Senkungen.",
+     "review_question": "Als Nächstes: der November-VPI von DANE am 7. Dezember (Prognosen um 6,5 %), die Plenarabstimmungen vor dem 16. Dezember und die Zinsentscheidung am 18. Dezember.",
+     "limitations": "Stimmenzahl und Artikelzahl unterscheiden sich zwischen den Berichten. Die TRM stammt aus Presseberichten, nicht von der Superintendencia Financiera. Der EUR/COP-Wert kombiniert eine Beobachtung vom 6. und eine vom 7. Dezember."
+    }
+   ]
+  }
+ }
+}
