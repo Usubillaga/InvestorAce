@@ -716,6 +716,7 @@ DATA = {
         'title':'PDD Holdings FY2025 Form 20-F', 'period':'FY2025'
     }],
     boot_note='Nasdaq PDD is the holding company of Pinduoduo and Temu. Each ADS represents four Class A ordinary shares.'),
+'TTMI': dict(yf='TTMI', fcf=14.8, shares=105.38, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 6.0, 'c': 4.0, 'b': 7.0, 'v': None, 'r': 1.0}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=5.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(26.33, 447.66), name='TTM Technologies, Inc.'),
 'UPST': dict(name='Upstart Holdings', yf='UPST', cur='USD',
     fcf=None, shares=None, deliver=None, deliver_basis='UNSPECIFIED', dl='',
     sub=None, pr=None, dil=None, clock=None, ins='NOT CHECKED', held=False,
