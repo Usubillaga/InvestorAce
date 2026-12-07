@@ -1,0 +1,31 @@
+{
+  "ticker": "AAOI", "sigla": "AOI", "empresa": "Applied Optoelectronics, Inc.", "periodo": "T3 2026", "color": "#1C9FB3",
+  "reaccion": {"cambio": "+6,9 %", "tono": "pos", "detalle": "US$ 46,89 → 50,13 en la sesión siguiente (6 nov.); 4 dic.: 39,25"},
+  "titular": "AOI T3 2026: ingresos +128 % y vuelta al beneficio GAAP,",
+  "giro": "pero la guía T4 queda bajo consenso y el crecimiento se paga con acciones nuevas",
+  "titulo_resultados": "Resultados T3 2026",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos", "valor": "US$ 269,9 M", "var": "+128%", "tono": "pos"},
+    {"icono": "ingresos", "nombre": "Centros de datos", "detalle": "transceptores 800G/1,6T", "valor": "US$ 155,6 M", "var": "+254%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Margen bruto ajustado", "detalle": "bajo su propia guía (29–30,5 %)", "valor": "28,7 %", "var": "−2,3 pp", "tono": "neg"},
+    {"icono": "beneficio", "nombre": "Resultado operativo GAAP", "detalle": "el beneficio neto (US$ 6,3 M) viene de intereses y otros", "valor": "US$ −1,4 M", "var": "de −18,2", "tono": "neu"},
+    {"icono": "flujo", "nombre": "Flujo libre 9 meses", "detalle": "capex US$ 702 M", "valor": "US$ −779 M", "var": "×3,1", "tono": "neg"},
+    {"icono": "acciones", "nombre": "Acciones medias", "valor": "85,4 M", "var": "+35%", "tono": "neg"}
+  ],
+  "guia": {"titulo": "Guía T4 2026", "filas": [
+    {"icono": "ingresos", "nombre": "Ingresos", "valor": "US$ 385–420 M"},
+    {"icono": "margen", "nombre": "Margen bruto ajust.", "valor": "29,5–31 %"},
+    {"icono": "beneficio", "nombre": "BPA ajustado", "valor": "US$ 0,48–0,63"}]},
+  "grafico": {"titulo": "Ingresos", "unidad": "US$ millones", "barras": [
+    {"etiqueta": "T3 2025", "valor": 118.6, "texto": "119"},
+    {"etiqueta": "T2 2026", "valor": 191.9, "texto": "192"},
+    {"etiqueta": "T3 2026", "valor": 269.9, "texto": "270"}], "cambio": "+128%", "tono": "pos"},
+  "claves": [
+    {"texto": "Centros de datos +254 % y contrato 1,6T de US$ 1.000–1.500 M", "tono": "pos"},
+    {"texto": "Guía T4 ~6 % bajo consenso*: falta capacidad 1,6T", "tono": "neg"},
+    {"texto": "FCF 9 m US$ −779 M; US$ 2.179 M en acciones nuevas en 2026", "tono": "neg"}
+  ],
+  "investorace": {"etiqueta": "Fuera del universo", "nota": "sin nota", "umbral": "no calculable (FCF < 0)", "nota_extra": "Escenario: compra ≤ US$ 18**"},
+  "fuentes": "AOI, 8-K EX-99.1 y 10-Q (5 nov. 2026); cotización TradingView",
+  "notas": "*Consenso T4 ~US$ 427 M según prensa, no verificado. **Cálculo propio: FCF−SBC = 60 % del BPA ajustado T4 anualizado (US$ 128 M), +20 %/año, descuento 14,5 %, terminal 3 %, −25 % de margen. Acciones nuevas: US$ 1.591 M (9 m) + US$ 588 M (ATM, 1 oct.)."
+}
