@@ -1,8 +1,166 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-06T22:27:31.395298+00:00",
- "universe_count": 159,
+ "generated_at": "2026-12-07T19:44:42.632255+00:00",
+ "universe_count": 161,
  "rows": [
+  {
+   "ticker": "AAOI",
+   "listing": "AAOI",
+   "name": "Applied Optoelectronics, Inc.",
+   "sector": "Technology",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
+   "annual": [
+    {
+     "period_end": "2025-12-31",
+     "basis": "FY",
+     "revenue": 455715000.0,
+     "gross_profit": 136913000.0,
+     "operating_income": -49736000.0,
+     "net_income": -38228000.0,
+     "ebitda": -15511000.0,
+     "shares_diluted": 60183987.0,
+     "shares_basic": 60183987.0,
+     "debt": 248082000.0,
+     "cash": 206140000.0,
+     "equity": 733918000.0,
+     "assets": 1168423000.0,
+     "liabilities": 434505000.0,
+     "ocf": -174428000.0,
+     "capex": 179527000.0,
+     "stock_comp": 11710000.0,
+     "buybacks": null,
+     "fcf": -353955000.0,
+     "net_debt": 41942000.0,
+     "gross_margin": 30.043557925457797,
+     "operating_margin": -10.9138386930428,
+     "net_margin": -8.388576193454242,
+     "fcf_margin": -77.67025443533787,
+     "net_debt_ebitda": null,
+     "debt_equity": 0.33802413893650246,
+     "revenue_growth": 82.75018547109659,
+     "dilution": 44.88549796576711
+    },
+    {
+     "period_end": "2024-12-31",
+     "basis": "FY",
+     "revenue": 249365000.0,
+     "gross_profit": 61800000.0,
+     "operating_income": -70513000.0,
+     "net_income": -186733000.0,
+     "ebitda": -159256000.0,
+     "shares_diluted": 41539000.0,
+     "shares_basic": 41539000.0,
+     "debt": 190860000.0,
+     "cash": 67428000.0,
+     "equity": 229112000.0,
+     "assets": 547032000.0,
+     "liabilities": 317920000.0,
+     "ocf": -69526000.0,
+     "capex": 43912000.0,
+     "stock_comp": 14790000.0,
+     "buybacks": null,
+     "fcf": -113438000.0,
+     "net_debt": 123432000.0,
+     "gross_margin": 24.782948689671766,
+     "operating_margin": -28.27702364004572,
+     "net_margin": -74.88340384576824,
+     "fcf_margin": -45.490746496100094,
+     "net_debt_ebitda": null,
+     "debt_equity": 0.8330423548308251,
+     "revenue_growth": 14.573665493507804,
+     "dilution": 30.036939644377657
+    },
+    {
+     "period_end": "2023-12-31",
+     "basis": "FY",
+     "revenue": 217646000.0,
+     "gross_profit": 58921000.0,
+     "operating_income": -40412000.0,
+     "net_income": -56048000.0,
+     "ebitda": -26184000.0,
+     "shares_diluted": 31944000.0,
+     "shares_basic": 31944000.0,
+     "debt": 121073000.0,
+     "cash": 45366000.0,
+     "equity": 214869000.0,
+     "assets": 389186000.0,
+     "liabilities": 174317000.0,
+     "ocf": -7929000.0,
+     "capex": 9667000.0,
+     "stock_comp": 11884000.0,
+     "buybacks": null,
+     "fcf": -17596000.0,
+     "net_debt": 75707000.0,
+     "gross_margin": 27.071942512152763,
+     "operating_margin": -18.567766005348137,
+     "net_margin": -25.751909063341387,
+     "fcf_margin": -8.084687979563142,
+     "net_debt_ebitda": null,
+     "debt_equity": 0.56347355830762,
+     "revenue_growth": -2.3211769246649694,
+     "dilution": 14.716655893126473
+    },
+    {
+     "period_end": "2022-12-31",
+     "basis": "FY",
+     "revenue": 222818000.0,
+     "gross_profit": 33627000.0,
+     "operating_income": -58838000.0,
+     "net_income": -66397000.0,
+     "ebitda": -36875000.0,
+     "shares_diluted": 27846000.0,
+     "shares_basic": 27846000.0,
+     "debt": 155526000.0,
+     "cash": 24685000.0,
+     "equity": 184670000.0,
+     "assets": 408263000.0,
+     "liabilities": 223593000.0,
+     "ocf": -14022000.0,
+     "capex": 3708000.0,
+     "stock_comp": 9600000.0,
+     "buybacks": null,
+     "fcf": -17730000.0,
+     "net_debt": 130841000.0,
+     "gross_margin": 15.09168918130492,
+     "operating_margin": -26.406304697107057,
+     "net_margin": -29.798759525711567,
+     "fcf_margin": -7.957166835713453,
+     "net_debt_ebitda": null,
+     "debt_equity": 0.8421833540910814,
+     "revenue_growth": null,
+     "dilution": null
+    }
+   ],
+   "market": {
+    "shares_outstanding": 90771506.0,
+    "float_shares": 86772281.0,
+    "float_pct": 95.59418458915951,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
+   },
+   "warnings": [],
+   "sources": [
+    {
+     "label": "Yahoo Finance \u00b7 Income statement",
+     "url": "https://finance.yahoo.com/quote/AAOI/financials/"
+    },
+    {
+     "label": "Yahoo Finance \u00b7 Balance sheet",
+     "url": "https://finance.yahoo.com/quote/AAOI/balance-sheet/"
+    },
+    {
+     "label": "Yahoo Finance \u00b7 Cash flow",
+     "url": "https://finance.yahoo.com/quote/AAOI/cash-flow/"
+    },
+    {
+     "label": "Yahoo Finance \u00b7 Share statistics",
+     "url": "https://finance.yahoo.com/quote/AAOI/key-statistics/"
+    }
+   ]
+  },
   {
    "ticker": "AAPL",
    "listing": "AAPL",
@@ -1744,13 +1902,13 @@
   {
    "ticker": "AMGN",
    "listing": "AMGN",
-   "name": "AMGN",
+   "name": "Amgen Inc.",
    "sector": "Healthcare",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -1874,15 +2032,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 540911490.0,
+    "float_shares": 539445620.0,
+    "float_pct": 99.729000025494,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -2665,13 +2820,13 @@
   {
    "ticker": "ASTS",
    "listing": "ASTS",
-   "name": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
    "sector": "Technology",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -2795,15 +2950,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 311349798.0,
+    "float_shares": 273581424.0,
+    "float_pct": 87.86947213628832,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -3142,13 +3294,13 @@
   {
    "ticker": "AWR",
    "listing": "AWR",
-   "name": "AWR",
+   "name": "American States Water Company",
    "sector": "Utilities",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -3272,15 +3424,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 39640141.0,
+    "float_shares": 39125216.0,
+    "float_pct": 98.70100108877008,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -5199,13 +5348,13 @@
   {
    "ticker": "CDE",
    "listing": "CDE",
-   "name": "CDE",
+   "name": "Coeur Mining, Inc.",
    "sector": "Materials",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -5329,15 +5478,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 1021903475.0,
+    "float_shares": 1011551593.0,
+    "float_pct": 98.98700001974257,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -7572,13 +7718,13 @@
   {
    "ticker": "DT",
    "listing": "DT",
-   "name": "DT",
+   "name": "Dynatrace, Inc.",
    "sector": "Technology",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2026-03-31",
@@ -7702,15 +7848,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 286944133.0,
+    "float_shares": 285067518.0,
+    "float_pct": 99.3459998709923,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -8681,12 +8824,12 @@
   {
    "ticker": "FISV",
    "listing": "FISV",
-   "name": "FISV",
+   "name": "Fiserv, Inc.",
    "sector": "Technology",
    "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
    "status": "PARTIAL",
    "annual": [
     {
@@ -8811,14 +8954,13 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
+    "shares_outstanding": 532047720.0,
     "float_shares": null,
     "float_pct": null,
-    "retrieved_at": null
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
    "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
+    "FINANCIAL_CURRENCY_UNKNOWN"
    ],
    "sources": [
     {
@@ -9444,13 +9586,13 @@
   {
    "ticker": "GEHC",
    "listing": "GEHC",
-   "name": "GEHC",
+   "name": "GE HealthCare Technologies Inc.",
    "sector": "Healthcare",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -9574,15 +9716,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 452137831.0,
+    "float_shares": 450681947.0,
+    "float_pct": 99.67799995926462,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -11029,13 +11168,13 @@
   {
    "ticker": "INGR",
    "listing": "INGR",
-   "name": "INGR",
+   "name": "Ingredion Incorporated",
    "sector": "Consumer Defensive",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -11159,15 +11298,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 62287538.0,
+    "float_shares": 61839068.0,
+    "float_pct": 99.28000043925319,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -12629,13 +12765,13 @@
   {
    "ticker": "LUNR",
    "listing": "LUNR",
-   "name": "LUNR",
+   "name": "Intuitive Machines, Inc.",
    "sector": "Industrials",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -12759,15 +12895,13 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 177394607.0,
+    "float_shares": 135774284.0,
+    "float_pct": 76.53799982769488,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
    "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "SHARE_ACTION_REVIEW",
-    "PROVIDER_REQUEST_PARTIAL"
+    "SHARE_ACTION_REVIEW"
    ],
    "sources": [
     {
@@ -13899,13 +14033,13 @@
   {
    "ticker": "MP",
    "listing": "MP",
-   "name": "MP",
+   "name": "MP Materials Corp.",
    "sector": "Materials",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -14029,15 +14163,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 178267976.0,
+    "float_shares": 144395278.0,
+    "float_pct": 80.99900006717976,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -18170,13 +18301,13 @@
   {
    "ticker": "PTON",
    "listing": "PTON",
-   "name": "PTON",
+   "name": "Peloton Interactive, Inc.",
    "sector": "Consumer Cyclical",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2026-06-30",
@@ -18300,15 +18431,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 430013953.0,
+    "float_shares": 426117087.0,
+    "float_pct": 99.09378149875988,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -18647,13 +18775,13 @@
   {
    "ticker": "REGN",
    "listing": "REGN",
-   "name": "REGN",
+   "name": "Regeneron Pharmaceuticals, Inc.",
    "sector": "Healthcare",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -18777,15 +18905,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 101630713.0,
+    "float_shares": 96282767.0,
+    "float_pct": 94.73786433044114,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -18968,13 +19093,13 @@
   {
    "ticker": "RHM",
    "listing": "RHM.DE",
-   "name": "RHM",
+   "name": "Rheinmetall AG",
    "sector": "Industrials",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "EUR",
+   "quote_currency": "EUR",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -18984,8 +19109,8 @@
      "operating_income": 1702000000.0,
      "net_income": 696000000.0,
      "ebitda": 2189000000.0,
-     "shares_diluted": 46660000.0,
-     "shares_basic": 45240000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 1282000000.0,
      "cash": 1691000000.0,
      "equity": 5011000000.0,
@@ -19004,7 +19129,7 @@
      "net_debt_ebitda": -0.18684330744632252,
      "debt_equity": 0.25583715825184594,
      "revenue_growth": 28.775113415424492,
-     "dilution": 0.0
+     "dilution": null
     },
     {
      "period_end": "2024-12-31",
@@ -19014,8 +19139,8 @@
      "operating_income": 1329000000.0,
      "net_income": 717000000.0,
      "ebitda": 1687000000.0,
-     "shares_diluted": 46660000.0,
-     "shares_basic": 43430000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 2423000000.0,
      "cash": 1265000000.0,
      "equity": 4050000000.0,
@@ -19034,7 +19159,7 @@
      "net_debt_ebitda": 0.6864256075874333,
      "debt_equity": 0.5982716049382716,
      "revenue_growth": 7.511148272017842,
-     "dilution": 0.6905481225722987
+     "dilution": null
     },
     {
      "period_end": "2023-12-31",
@@ -19044,8 +19169,8 @@
      "operating_income": 854000000.0,
      "net_income": 535000000.0,
      "ebitda": 1234000000.0,
-     "shares_diluted": 46340000.0,
-     "shares_basic": 43410000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 1914000000.0,
      "cash": 915000000.0,
      "equity": 3316000000.0,
@@ -19064,7 +19189,7 @@
      "net_debt_ebitda": 0.8095623987034035,
      "debt_equity": 0.5772014475271411,
      "revenue_growth": 11.950078003120135,
-     "dilution": 6.872693726937262
+     "dilution": null
     },
     {
      "period_end": "2022-12-31",
@@ -19074,8 +19199,8 @@
      "operating_income": 754000000.0,
      "net_income": 474000000.0,
      "ebitda": 1000000000.0,
-     "shares_diluted": 43360000.0,
-     "shares_basic": 43360000.0,
+     "shares_diluted": null,
+     "shares_basic": null,
      "debt": 972000000.0,
      "cash": 696000000.0,
      "equity": 2819000000.0,
@@ -19098,15 +19223,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 46668063.0,
+    "float_shares": 46540880.0,
+    "float_pct": 99.72747315439254,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -19287,13 +19409,13 @@
   {
    "ticker": "RKLB",
    "listing": "RKLB",
-   "name": "RKLB",
+   "name": "Rocket Lab Corporation",
    "sector": "Industrials",
-   "financial_currency": null,
-   "quote_currency": null,
-   "retrieved_at": "2026-11-30T10:44:57.301564+00:00",
-   "attempted_at": "2026-11-30T10:44:57.301564+00:00",
-   "status": "PARTIAL",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -19417,15 +19539,12 @@
     }
    ],
    "market": {
-    "shares_outstanding": null,
-    "float_shares": null,
-    "float_pct": null,
-    "retrieved_at": null
+    "shares_outstanding": 632020915.0,
+    "float_shares": 590547703.0,
+    "float_pct": 93.43800006998187,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
    },
-   "warnings": [
-    "FINANCIAL_CURRENCY_UNKNOWN",
-    "PROVIDER_REQUEST_PARTIAL"
-   ],
+   "warnings": [],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -22578,6 +22697,164 @@
     {
      "label": "Yahoo Finance \u00b7 Share statistics",
      "url": "https://finance.yahoo.com/quote/TTD/key-statistics/"
+    }
+   ]
+  },
+  {
+   "ticker": "TTMI",
+   "listing": "TTMI",
+   "name": "TTM Technologies, Inc.",
+   "sector": "Technology",
+   "financial_currency": "USD",
+   "quote_currency": "USD",
+   "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
+   "attempted_at": "2026-12-07T19:44:42.632255+00:00",
+   "status": "OK",
+   "annual": [
+    {
+     "period_end": "2025-12-31",
+     "basis": "FY",
+     "revenue": 2906345000.0,
+     "gross_profit": 601686000.0,
+     "operating_income": 267531000.0,
+     "net_income": 177448000.0,
+     "ebitda": 402842000.0,
+     "shares_diluted": null,
+     "shares_basic": 102598000.0,
+     "debt": 1028413000.0,
+     "cash": 501234000.0,
+     "equity": null,
+     "assets": 3840331000.0,
+     "liabilities": 2078078000.0,
+     "ocf": 291882000.0,
+     "capex": 292565000.0,
+     "stock_comp": 41668000.0,
+     "buybacks": 17875000.0,
+     "fcf": -683000.0,
+     "net_debt": 527179000.0,
+     "gross_margin": 20.702497466749474,
+     "operating_margin": 9.205066845126783,
+     "net_margin": 6.105538055530228,
+     "fcf_margin": -0.02350030708673609,
+     "net_debt_ebitda": 1.3086495449828965,
+     "debt_equity": null,
+     "revenue_growth": 18.978259365560078,
+     "dilution": null
+    },
+    {
+     "period_end": "2024-12-31",
+     "basis": "FY",
+     "revenue": 2442753000.0,
+     "gross_profit": 477375000.0,
+     "operating_income": 159843000.0,
+     "net_income": 56299000.0,
+     "ebitda": 281589000.0,
+     "shares_diluted": null,
+     "shares_basic": 101781000.0,
+     "debt": 1015204000.0,
+     "cash": 503932000.0,
+     "equity": null,
+     "assets": 3472494000.0,
+     "liabilities": 1908670000.0,
+     "ocf": 236894000.0,
+     "capex": 185739000.0,
+     "stock_comp": 29780000.0,
+     "buybacks": 34479000.0,
+     "fcf": 51155000.0,
+     "net_debt": 511272000.0,
+     "gross_margin": 19.542499794289476,
+     "operating_margin": 6.5435596640348,
+     "net_margin": 2.30473568142174,
+     "fcf_margin": 2.094153604560101,
+     "net_debt_ebitda": 1.8156675154214121,
+     "debt_equity": null,
+     "revenue_growth": 9.414543886028959,
+     "dilution": null
+    },
+    {
+     "period_end": "2023-12-31",
+     "basis": "FY",
+     "revenue": 2232567000.0,
+     "gross_profit": 413268000.0,
+     "operating_income": 110768000.0,
+     "net_income": -18718000.0,
+     "ebitda": 209152000.0,
+     "shares_diluted": null,
+     "shares_basic": 102744000.0,
+     "debt": 1019854000.0,
+     "cash": 450208000.0,
+     "equity": null,
+     "assets": 3323663000.0,
+     "liabilities": 1812624000.0,
+     "ocf": 187284000.0,
+     "capex": 160242000.0,
+     "stock_comp": 22887000.0,
+     "buybacks": 24432000.0,
+     "fcf": 27042000.0,
+     "net_debt": 569646000.0,
+     "gross_margin": 18.51088903490914,
+     "operating_margin": 4.961463642524502,
+     "net_margin": -0.8384070892385311,
+     "fcf_margin": 1.2112514428458363,
+     "net_debt_ebitda": 2.72359814871481,
+     "debt_equity": null,
+     "revenue_growth": -10.520006444770956,
+     "dilution": null
+    },
+    {
+     "period_end": "2022-12-31",
+     "basis": "FY",
+     "revenue": 2495046000.0,
+     "gross_profit": 457965000.0,
+     "operating_income": 162698000.0,
+     "net_income": 94583000.0,
+     "ebitda": 362287000.0,
+     "shares_diluted": null,
+     "shares_basic": 102074000.0,
+     "debt": 962603000.0,
+     "cash": 402749000.0,
+     "equity": null,
+     "assets": 3323604000.0,
+     "liabilities": 1788025000.0,
+     "ocf": 272873000.0,
+     "capex": 102884000.0,
+     "stock_comp": 19525000.0,
+     "buybacks": 35424000.0,
+     "fcf": 169989000.0,
+     "net_debt": 559854000.0,
+     "gross_margin": 18.354972212937156,
+     "operating_margin": 6.5208416999125465,
+     "net_margin": 3.7908319125178456,
+     "fcf_margin": 6.813060761204402,
+     "net_debt_ebitda": 1.5453328438503176,
+     "debt_equity": null,
+     "revenue_growth": null,
+     "dilution": null
+    }
+   ],
+   "market": {
+    "shares_outstanding": 105375520.0,
+    "float_shares": 103604158.0,
+    "float_pct": 98.31900046614243,
+    "retrieved_at": "2026-12-07T19:44:42.632255+00:00"
+   },
+   "warnings": [],
+   "sources": [
+    {
+     "label": "Yahoo Finance \u00b7 Income statement",
+     "url": "https://finance.yahoo.com/quote/TTMI/financials/"
+    },
+    {
+     "label": "Yahoo Finance \u00b7 Balance sheet",
+     "url": "https://finance.yahoo.com/quote/TTMI/balance-sheet/"
+    },
+    {
+     "label": "Yahoo Finance \u00b7 Cash flow",
+     "url": "https://finance.yahoo.com/quote/TTMI/cash-flow/"
+    },
+    {
+     "label": "Yahoo Finance \u00b7 Share statistics",
+     "url": "https://finance.yahoo.com/quote/TTMI/key-statistics/"
     }
    ]
   },
