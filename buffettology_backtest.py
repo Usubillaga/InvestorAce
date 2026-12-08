@@ -42,7 +42,6 @@ import os
 import statistics
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 import owner_earnings_backtest as ob
