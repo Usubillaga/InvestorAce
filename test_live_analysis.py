@@ -335,6 +335,24 @@ class DividendZeroTests(unittest.TestCase):
         t2 = ticker_fixture(); t2.cashflow = t2.cashflow.drop(index='Cash Dividends Paid')
         self.assertIsNone(m.extract(t2, 'ZTS', as_of=ASOF)['inputs']['dividends'])
 
+    def test_payer_without_a_dividend_row_uses_the_provider_trailing_rate(self):
+        import live_analysis as m
+        t = ticker_fixture()
+        t.cashflow = t.cashflow.drop(index='Cash Dividends Paid')
+        t.info.update(trailingAnnualDividendRate=0.56)
+        facts = m.extract(t, 'PYPL', as_of=ASOF)
+        self.assertIsNone(facts['inputs']['dividends'])
+        self.assertEqual(facts['cash_dividend_per_listed_share'],
+                         dict(amount=0.56, currency='USD', basis='PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE'))
+        result = m.calculate(facts, risk_free=.05, mrp=.05, as_of=ASOF)
+        price = facts['quote_price']
+        self.assertIsNotNone(result['metrics']['shareholder_yield_pct'])
+        self.assertGreaterEqual(result['metrics']['shareholder_yield_pct'], 100*0.56/price - 1e-9)
+        # A statement row wins, an unknown rate stays unknown, and pence quotes are left out
+        self.assertIsNone(m.extract(ticker_fixture(), 'PYPL', as_of=ASOF)['cash_dividend_per_listed_share'])
+        self.assertIsNone(m.listed_dividend({'currency': 'USD'}))
+        self.assertIsNone(m.listed_dividend({'currency': 'GBp', 'trailingAnnualDividendRate': 12.0}))
+
 
 class CrossCurrencyAndBoundTests(unittest.TestCase):
     def test_adr_quoted_in_usd_is_converted_with_a_dated_fx_rate(self):
