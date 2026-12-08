@@ -693,6 +693,10 @@ def site_pages(root, build, *, now=None):
         from paper_round2 import snapshot
         data = snapshot(docs, series, now, Path(root) / 'paper_trades')
         pages.append((Path('paper-round2.json'), json.dumps(data, ensure_ascii=False, allow_nan=False)))
+    from paper_round3 import page as round3_page
+    round3 = round3_page(results, docs, series)
+    if round3:
+        pages.append((Path('paper-round3.json'), round3))
     return pages
 
 
