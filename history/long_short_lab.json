@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261208T174547700313-9aaff6a6849f40d68c47816b185f2a7a",
- "as_of": "2026-12-08T12:45:47.700313-05:00",
+ "archive_build": "20261208T221316019188-3d2b3cb39b2a4ed79203c438aed6e76e",
+ "as_of": "2026-12-08T17:13:16.019188-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 211,
+ "verified_builds": 212,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 10,
-  "decision_sessions": 10,
+  "sessions": 11,
+  "decision_sessions": 11,
   "first": "2026-11-23",
-  "last": "2026-12-07",
-  "final_equity": 9954.18930351821,
-  "return_pct": -0.4581069648179059,
+  "last": "2026-12-08",
+  "final_equity": 9963.17558319577,
+  "return_pct": -0.36824416804229765,
   "drawdown_pct": -1.4941641369892844,
   "gap_sessions": 0,
   "execution_fees": 5.078053367080111,
-  "borrow_cost": 0.8232030367476059,
-  "borrow_stress_cost": 2.0580075918690146,
+  "borrow_cost": 0.9022881063650527,
+  "borrow_stress_cost": 2.255720265912632,
   "by_side": {
    "LONG": {
     "entries": 2,
     "exits": 1,
-    "net_pnl": -3.184160079115067
+    "net_pnl": -4.939942838502965
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": -42.626536402675974
+    "net_pnl": -31.884473965726986
    }
   },
   "fundamental_sides": [
@@ -1049,39 +1049,39 @@
     "side": "LONG",
     "opened_on": "2026-11-27",
     "entry_close": 76.88999938964844,
-    "mark_close": 79.22000122070312,
-    "marked_on": "2026-12-07",
-    "marked_notional": 515.1515272414972,
+    "mark_close": 78.94999694824219,
+    "marked_on": "2026-12-08",
+    "marked_notional": 513.3957444821093,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": 3.0303054482994414,
-    "net_return_pct": 2.9303054482994413
+    "gross_return_pct": 2.6791488964218617,
+    "net_return_pct": 2.5791488964218616
    },
    "LULU": {
     "symbol": "LULU",
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 96.88999938964844,
-    "marked_on": "2026-12-07",
-    "marked_notional": 466.3105205002819,
+    "mark_close": 96.12000274658203,
+    "marked_on": "2026-12-08",
+    "marked_notional": 462.60469390398265,
     "entry_fee": 0.5,
-    "borrow_cost": 0.1631388306477875,
-    "gross_return_pct": 6.737895899943624,
-    "net_return_pct": 6.605268133814065
+    "borrow_cost": 0.1886900920450632,
+    "gross_return_pct": 7.479061219203469,
+    "net_return_pct": 7.341323200794457
    },
    "GIS": {
     "symbol": "GIS",
     "side": "SHORT",
     "opened_on": "2026-12-02",
     "entry_close": 33.72999954223633,
-    "mark_close": 33.20000076293945,
-    "marked_on": "2026-12-07",
-    "marked_notional": 492.14351045102734,
+    "mark_close": 32.720001220703125,
+    "marked_on": "2026-12-08",
+    "marked_notional": 485.02818954076014,
     "entry_fee": 0.5,
-    "borrow_cost": 0.13612531312038684,
-    "gross_return_pct": 1.571297909794532,
-    "net_return_pct": 1.4440728471704547
+    "borrow_cost": 0.16309208081633353,
+    "gross_return_pct": 2.9943620918479725,
+    "net_return_pct": 2.8617436756847057
    },
    "RIVN": {
     "symbol": "RIVN",
@@ -1089,12 +1089,12 @@
     "opened_on": "2026-12-03",
     "entry_close": 12.210000038146973,
     "mark_close": 11.84000015258789,
-    "marked_on": "2026-12-07",
+    "marked_on": "2026-12-08",
     "marked_notional": 484.8484895670949,
     "entry_fee": 0.5,
-    "borrow_cost": 0.1102621950191781,
+    "borrow_cost": 0.13682923554340248,
     "gross_return_pct": 3.0303020865810253,
-    "net_return_pct": 2.9082496475771897
+    "net_return_pct": 2.902936239472345
    }
   },
   "pending": [],
@@ -1370,6 +1370,11 @@
    {
     "session": "2026-12-07",
     "equity": 9954.18930351821,
+    "missing": []
+   },
+   {
+    "session": "2026-12-08",
+    "equity": 9963.17558319577,
     "missing": []
    }
   ]

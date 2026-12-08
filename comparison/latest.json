@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-08T17:48:05.131847+00:00",
- "universe_count": 170,
+ "generated_at": "2026-12-08T22:15:59.430673+00:00",
+ "universe_count": 171,
  "rows": [
   {
    "ticker": "AAOI",
@@ -4269,7 +4269,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -6658,7 +6658,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -7465,7 +7465,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -8746,7 +8746,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -9510,7 +9510,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -10938,7 +10938,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -13179,6 +13179,23 @@
    ]
   },
   {
+   "ticker": "LYB",
+   "listing": "LYB",
+   "name": "LYB",
+   "sector": "Materials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "MCD",
    "listing": "MCD",
    "name": "McDonald's Corporation",
@@ -14136,7 +14153,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -15735,7 +15752,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -17161,7 +17178,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -20024,7 +20041,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -20658,7 +20675,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -23017,7 +23034,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -23493,8 +23510,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T20:39:00.935306+00:00",
-   "attempted_at": "2026-12-01T20:39:00.935306+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -23623,7 +23640,9 @@
     "float_pct": 85.79899951731223,
     "retrieved_at": "2026-12-01T20:39:00.935306+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -23651,7 +23670,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -25252,7 +25271,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "attempted_at": "2026-12-08T22:15:59.430673+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
