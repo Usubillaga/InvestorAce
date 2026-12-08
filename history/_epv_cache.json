@@ -5727,7 +5727,7 @@
   }
  },
  "NTAP": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -5782,7 +5782,7 @@
   }
  },
  "ROK": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6286,7 +6286,7 @@
   }
  },
  "AMGN": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6341,7 +6341,7 @@
   }
  },
  "ASTS": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6396,7 +6396,7 @@
   }
  },
  "AWR": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6447,7 +6447,7 @@
   }
  },
  "CDE": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6502,7 +6502,7 @@
   }
  },
  "DT": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6557,7 +6557,7 @@
   }
  },
  "FISV": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6608,7 +6608,7 @@
   }
  },
  "GEHC": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6663,7 +6663,7 @@
   }
  },
  "MP": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6718,7 +6718,7 @@
   }
  },
  "PTON": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6773,7 +6773,7 @@
   }
  },
  "REGN": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6828,7 +6828,7 @@
   }
  },
  "SNAP": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6879,7 +6879,7 @@
   }
  },
  "SZU.DE": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6934,7 +6934,7 @@
   }
  },
  "VRTX": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -6989,7 +6989,7 @@
   }
  },
  "IREN": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -7044,7 +7044,7 @@
   }
  },
  "PYPL": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "inputs": {
    "input_schema": "epv-inputs-v2-aligned-known-debt",
    "revenue": [
@@ -7194,6 +7194,116 @@
    "tax_source": "yahoo-latest-effective",
    "net_debt": -229389000.0,
    "shares": 170068000.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "AAOI": {
+  "asof": "2026-12-07",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    455715000.0,
+    249365000.0,
+    217646000.0,
+    222818000.0,
+    null
+   ],
+   "gross_profit": [
+    136913000.0,
+    61800000.0,
+    58921000.0,
+    33627000.0,
+    null
+   ],
+   "rd": [
+    85507000.0,
+    54955000.0,
+    35975000.0,
+    36244000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    106008000.0,
+    77753000.0,
+    64295000.0,
+    56381000.0,
+    null
+   ],
+   "capex": [
+    179527000.0,
+    43912000.0,
+    9667000.0,
+    3708000.0,
+    null
+   ],
+   "dep_amort": [
+    27696000.0,
+    20649000.0,
+    20427000.0,
+    23202000.0,
+    null
+   ],
+   "tax_rate": 0.18148338472079478,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 41942000.0,
+   "shares": 74998000.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "TTMI": {
+  "asof": "2026-12-07",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    2906345000.0,
+    2442753000.0,
+    2232567000.0,
+    2495046000.0,
+    null
+   ],
+   "gross_profit": [
+    601686000.0,
+    477375000.0,
+    413268000.0,
+    457965000.0,
+    null
+   ],
+   "rd": [
+    28992000.0,
+    31845000.0,
+    27272000.0,
+    24808000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    277609000.0,
+    250137000.0,
+    226553000.0,
+    233362000.0,
+    null
+   ],
+   "capex": [
+    292565000.0,
+    185739000.0,
+    160242000.0,
+    102884000.0,
+    null
+   ],
+   "dep_amort": [
+    147171000.0,
+    150125000.0,
+    160731000.0,
+    133907000.0,
+    null
+   ],
+   "tax_rate": 0.15636335975125631,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 527179000.0,
+   "shares": 103379000.0,
    "norm_years_available": 3,
    "capex_years_available": 4
   }
