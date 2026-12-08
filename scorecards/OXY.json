@@ -1,0 +1,117 @@
+{
+ "ticker": "OXY",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Occidental",
+ "headline": "High oil is paying down debt fast. The price assumes it stays high.",
+ "price": 54.42,
+ "price_line": "$54.42 Dec 8 close  •  Q3 reported Nov 9  •  Q3 WTI $85.79/bbl",
+ "score": 5.4,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$6.57B",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Production",
+    "value": "1.43M boe/d",
+    "change": "−2.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Realized oil price",
+    "value": "$85.91/bbl",
+    "change": "vs. $59.22",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income to common",
+    "value": "$1.64B",
+    "change": "vs. $0.66B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.61",
+    "change": "vs. $0.65",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$1.91",
+    "change": "vs. $0.51",
+    "tone": "pos"
+   },
+   {
+    "metric": "Principal debt",
+    "value": "$10.0B",
+    "change": "−$10.4B YTD",
+    "tone": "pos"
+   }
+  ],
+  "note": "Realized oil fell 11% from Q2 ($96.78); Q2 EPS was $2.75."
+ },
+ "valuation": {
+  "title": "MID-CYCLE CASH VALUATION",
+  "shares_m": 1012.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.0,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 3.22,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.0,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Price sits near the Bull case: it needs oil near today's level for years."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q3 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Op. cash flow before WC",
+    "value": 4.101,
+    "text": "$4.10B"
+   },
+   {
+    "label": "Less capex",
+    "value": 2.779,
+    "text": "$2.78B"
+   },
+   {
+    "label": "Less preferred dividend",
+    "value": 2.61,
+    "text": "$2.61B",
+    "highlight": true
+   }
+  ],
+  "note": "Q3 is a high-price quarter (Q3 2025 FCF before WC was $1.48B at $59 oil)."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "Oil  •  Q3 WTI $85.79, Brent $91.62; each quarter at this level cuts debt.",
+   "Preferred  •  $8.29B Berkshire 8% preferred ranks ahead of common.",
+   "Plan  •  +$4.0B annual sustainable cash flow by 2030.",
+   "Dividend  •  $0.28 per quarter (Q3 2025: $0.24)."
+  ]
+ },
+ "footnote": "Value = mid-cycle FCF to common ÷ equity discount rate ÷ 1,012.8M diluted shares; no growth; 101.8M warrants and stock compensation not included. Base 3.22B = InvestorAce mid-cycle FCF $3.9B − $0.68B preferred dividends.",
+ "sources": "Occidental Q3 2026 release (8-K EX-99.1, Nov 9, 2026), NYSE quote feed, InvestorAce build and OXY deep dive (Nov 2, 2026).",
+ "notes": "Independent score 5.4: fast debt reduction, higher dividend and strong execution, against a price that implies ~$5.8B of FCF to common (1.8x the mid-cycle Base), a preferred ahead of common and dependence on an oil price lifted by a war. Release schedules after 6a (cash flow statement, guidance) were truncated in the fetch and not read."
+}

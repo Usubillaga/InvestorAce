@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Intuit scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; NASDAQ: INTU &nbsp;/&nbsp; Q1 FY2027</div>
+<h1>Intuit</h1><div class="head">Profit is accelerating. Revenue guidance just got cut.</div><div class="px">$283.00 Dec 8 close  •  Q1 reported Nov 19  •  Q1 ended Oct 31 (seasonal low)</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">6.6 / 10</div><div class="l">HOLD POSITIVE</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill on">Hold Positive</div><div class="pill">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q1 RESULTS</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Revenue</td><td class="v">$4.35B</td><td class="c pos">+12%</td></tr><tr><td>Online Ecosystem</td><td class="v">$2.4B</td><td class="c pos">+20%</td></tr><tr><td>Credit Karma</td><td class="v">$708M</td><td class="c pos">+9%</td></tr><tr><td>GAAP operating income</td><td class="v">$868M</td><td class="c pos">+63%</td></tr><tr><td>GAAP diluted EPS</td><td class="v">$2.59</td><td class="c pos">+63%</td></tr><tr><td>Operating cash flow</td><td class="v">$1.06B</td><td class="c pos">vs. $637M</td></tr><tr><td>Diluted shares</td><td class="v">268M</td><td class="c pos">−4.6%</td></tr></table>
+<div class="note">Mailchimp to be sold for ~$3.68B ($3.31B cash); close early 2027.</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$6.00B</td><td>10.5%</td><td class="v">$213.22</td></tr><tr class="base"><td>Base</td><td>$7.00B</td><td>9.5%</td><td class="v">$274.94</td></tr><tr class=""><td>Bull</td><td>$8.20B</td><td>9%</td><td class="v">$339.97</td></tr></table>
+<div class="zones"><span>Buy ≤ $219.95</span><span>Strong Buy ≤ $192.45</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="plain">Price implies $7.21B annual FCF at 9.5%, no growth.</div>
+<div class="warn">Price is about the no-growth Base: the cut guide leaves no margin of safety.</div></div>
+<div class="box low"><h3>CASH FLOW QUALITY</h3><div class="sub">Q1 FY2027 cash bridge, USD bn</div><div class="hbars"><div class="hrow"><span>Operating cash flow</span><div class="track"><div class="hbar" style="width:100%"></div></div><b>$1.06B</b></div><div class="hrow"><span>Less capex</span><div class="track"><div class="hbar" style="width:93%"></div></div><b>$0.99B</b></div><div class="hrow"><span>Less stock compensation</span><div class="track"><div class="hbar hi" style="width:46%"></div></div><b>$0.49B</b></div></div>
+<div class="small" style="margin-top:8px;font-size:16px">Stock pay $495M absorbs half of Q1 cash flow; most cash arrives in tax season (Q3).</div></div>
+<div class="box low"><h3>GUIDANCE &amp; WHAT TO WATCH</h3><div class="lines"><div>FY27  •  Revenue cut to $23.08–23.37B (Credit Karma); GAAP EPS $20.12–20.36 kept.</div><div>Q2 guide  •  Revenue $4.93–4.95B (+6–7%); GAAP EPS $2.55–2.60.</div><div>Capital  •  Q1 buybacks $1.47B; dividend $1.38 (+15%); Mailchimp cash to buybacks.</div><div>Watch  •  AI pressure on TurboTax and QuickBooks seats; Credit Karma.</div><div class="model">InvestorAce Dec 8 build: Buy 8.07; review required.</div></div></div>
+</div>
+<footer>Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 268M diluted shares; no growth. Base 7.0B = TTM OCF − capex (~$9.0B, InvestorAce data feed) − Q1 SBC × 4 ($1.98B, derived).<br>Sources: Intuit Q1 FY2027 release (8-K EX-99.1, Nov 19, 2026), Nasdaq quote feed, InvestorAce build.</footer></body></html>

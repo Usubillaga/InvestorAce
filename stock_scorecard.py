@@ -103,11 +103,11 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
 .val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
 .val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
-.zones{display:flex;gap:80px;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
 .cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
 .col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
 .bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
-.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 120px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
 .track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
 .lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
 footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
@@ -118,6 +118,7 @@ def page(f, sig, *, built=None):
     cur = SYMBOL.get(f['currency'], f['currency'] + ' ')
     label = _band(f['score'])
     v = valuation(f['valuation'], f['price'])
+    zstyle = ' style="gap:36px;font-size:26px"' if len(cur.strip()) > 1 else ''
     pills = ''.join(f'<div class="pill{" on" if name == label else ""}">{e(name)}</div>' for name in LABELS)
     rows = ''.join(f'<tr><td>{e(r["metric"])}</td><td class="v">{e(r["value"])}</td>'
                    f'<td class="c {e(r.get("tone", ""))}">{e(r["change"])}</td></tr>' for r in f['results']['rows'])
@@ -134,7 +135,7 @@ def page(f, sig, *, built=None):
 <div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>YEAR OVER YEAR</th></tr>{rows}</table>
 <div class="note">{e(f["results"].get("note", ""))}</div></div>
 <div class="box"><h3>{e(f["valuation"]["title"])}</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>{e(f["currency"])}/share</th></tr>{scen}</table>
-<div class="zones"><span>Buy ≤ {cur}{v["buy"]:,.2f}</span><span>Strong Buy ≤ {cur}{v["strong_buy"]:,.2f}</span></div>
+<div class="zones"{zstyle}><span>Buy ≤ {cur}{v["buy"]:,.2f}</span><span>Strong Buy ≤ {cur}{v["strong_buy"]:,.2f}</span></div>
 <div class="small">20% / 30% below base, rounded down to cents.</div>
 <div class="plain">Price implies {cur}{v["implied_fcf_bn"]:.2f}B annual FCF at {v["rate"] * 100:g}%, no growth.</div>
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>

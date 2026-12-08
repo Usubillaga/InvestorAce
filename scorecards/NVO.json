@@ -1,0 +1,117 @@
+{
+ "ticker": "NOVO B",
+ "exchange": "NASDAQ COPENHAGEN",
+ "currency": "DKK",
+ "tag": "Q3 2026  •  ADR NVO",
+ "name": "Novo Nordisk",
+ "headline": "The pill is working. Pricing pressure is still winning.",
+ "price": 281.8,
+ "price_line": "DKK 281.80 Dec 8 close (ADR $40.74)  •  Q3 reported Nov 4  •  Outlook raised",
+ "score": 5.6,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "DKK 79.2B",
+    "change": "+4% CER",
+    "tone": "pos"
+   },
+   {
+    "metric": "Obesity care",
+    "value": "DKK 26.1B",
+    "change": "+22% CER",
+    "tone": "pos"
+   },
+   {
+    "metric": "Wegovy pill (launched Jan)",
+    "value": "DKK 5.4B",
+    "change": "new",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ozempic injectable",
+    "value": "DKK 29.7B",
+    "change": "−5% CER",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adj. operating profit",
+    "value": "DKK 31.7B",
+    "change": "+27% CER",
+    "tone": "pos"
+   },
+   {
+    "metric": "Reported operating profit",
+    "value": "DKK 23.0B",
+    "change": "−9% CER",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "DKK 3.79",
+    "change": "−16%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q3 reported profit carries DKK 8.7B impairments (ziltivekimab, plants)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 4420.75,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 40.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 65.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 84.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Price is above even the Bull value: it needs 9M-level cash (DKK 84B in nine months) to last."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026, DKK bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Cash from operations",
+    "value": 121.0,
+    "text": "DKK 121.0B"
+   },
+   {
+    "label": "Free cash flow",
+    "value": 83.8,
+    "text": "DKK 83.8B",
+    "highlight": true
+   },
+   {
+    "label": "Dividends + buybacks",
+    "value": 61.9,
+    "text": "DKK 61.9B"
+   }
+  ],
+  "note": "FCF +18%; capex DKK 37.2B (−11%). Stock compensation not stated in the report."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "FY26  •  Adj. sales and adj. op. profit −2% to +2% at CER (raised).",
+   "US  •  Q3 adj. sales +1% CER; International +8%; lower realized prices.",
+   "Pipeline  •  CagriSema US launch expected early 2027 (subject to approval).",
+   "Capital  •  Buyback up to DKK 15B over 12 months from Feb 4."
+  ]
+ },
+ "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 4,420.75M A+B shares ex treasury (Aug 3, 2026; 1 ADR = 1 B share); no growth; stock compensation not deducted. Base 65B = FY26 FCF guide midpoint (secondary summary); 2022–24 FCF averaged DKK 68B.",
+ "sources": "Novo Nordisk Q3 2026 company announcement (6-K, Nov 4, 2026), Nasdaq Copenhagen quote, InvestorAce build.",
+ "notes": "Independent score 5.6: high cash generation, growing obesity franchise and pill launches, against shrinking Ozempic, US price pressure, impairments and a price above even the no-growth Bull value (it implies ~DKK 100B a year). FY26 FCF guide DKK 60-70B and the 9M-2025 comparatives come from a model summary of the 6-K tail, not verbatim text; 9M FCF of DKK 83.8B already exceeds that guide, so Q4 cash is expected to be weak."
+}
