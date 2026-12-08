@@ -63,12 +63,14 @@ EPS = ('EarningsPerShareDiluted',)
 
 
 # ---------------------------------------------------------------- fundamentals
-def collect(get_frame, years):
-    """{(year, q): {cik: {'rev': v, 'eps': v}}}, Q4 derived from the calendar year where missing."""
+def collect(get_frame, years, fields=None):
+    """{(year, q): {cik: {'rev': v, 'eps': v}}}, Q4 derived from the calendar year where missing. `fields` replaces
+    the default (field, tags, unit) list, e.g. to add operating income."""
     out = {}
+    fields = fields or (('rev', REVENUE, 'USD'), ('eps', EPS, 'USD-per-shares'))
     for y in years:
         annual = {}
-        for field, tags, unit in (('rev', REVENUE, 'USD'), ('eps', EPS, 'USD-per-shares')):
+        for field, tags, unit in fields:
             for q in (1, 2, 3, 4):
                 for tag in tags:
                     for cik, v in ob.frame_values(get_frame(tag, unit, f'CY{y}Q{q}')).items():
