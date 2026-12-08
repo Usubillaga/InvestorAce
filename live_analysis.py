@@ -340,6 +340,21 @@ def no_dividend(info):
     return rate == 0 and not paid
 
 
+def listed_dividend(info):
+    """Trailing dividend per listed share when the provider states a positive one.
+
+    Used only when the cash-flow statement has no dividend row (PayPal began
+    paying $0.14 a quarter in March 2026, and its Yahoo statement rows carry
+    no dividend line). London pence quotes are left out: the provider's rate
+    unit is not reliable there.
+    """
+    rate = finite_number(info.get('trailingAnnualDividendRate'))
+    currency = info.get('currency')
+    if rate is None or rate <= 0 or not currency or currency == 'GBp':
+        return None
+    return dict(amount=rate, currency=currency, basis='PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE')
+
+
 def _corpay_requires_cash_components(symbol, as_of):
     # Apply the issuer-definition review from its cutoff; old as-of replays
     # still use the published model's generic provider fallback.
@@ -476,6 +491,7 @@ def extract(ticker, symbol, *, as_of):
         quote_observed_at=quote_time, quote_type=info.get('quoteType'),
         short_interest=short_interest(info),
         dividends_basis=dividends_basis,
+        cash_dividend_per_listed_share=listed_dividend(info) if values['dividends'] is None else None,
         earnings=earnings_event(info),
         shares_basis=share_basis, shares_asof=shares_asof,
         revenue_growth_pct=_annual_growth(income, 'revenue'),
