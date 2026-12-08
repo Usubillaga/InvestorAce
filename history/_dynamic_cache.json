@@ -3,7 +3,7 @@
  "entries": {
   "ADBE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ADBE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -159,8 +159,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.394,
-   "quote_price": 218.94,
-   "quote_observed_at": "2026-12-08T16:30:48+00:00",
+   "quote_price": 218.12,
+   "quote_observed_at": "2026-12-08T17:06:00+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.21,
@@ -172,6 +172,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-09",
     "date_end": null,
@@ -281,7 +282,7 @@
   },
   "ASML.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ASML.AS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -437,11 +438,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 1.367,
-   "quote_price": 1219.0,
-   "quote_observed_at": "2026-12-08T16:15:51+00:00",
+   "quote_price": 1223.0,
+   "quote_observed_at": "2026-12-08T16:37:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -567,7 +569,7 @@
   },
   "RIVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "RIVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -723,8 +725,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.614,
-   "quote_price": 11.615,
-   "quote_observed_at": "2026-12-08T16:30:42+00:00",
+   "quote_price": 11.6601,
+   "quote_observed_at": "2026-12-08T17:05:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 15.52,
@@ -736,6 +738,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -1014,8 +1017,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.984,
-   "quote_price": 73.64,
-   "quote_observed_at": "2026-12-08T16:30:39+00:00",
+   "quote_price": 73.165,
+   "quote_observed_at": "2026-12-08T17:05:49+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.78,
@@ -1304,8 +1307,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.271,
-   "quote_price": 181.59,
-   "quote_observed_at": "2026-12-08T16:30:45+00:00",
+   "quote_price": 181.14,
+   "quote_observed_at": "2026-12-08T17:05:57+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.2300000000000004,
@@ -1447,7 +1450,7 @@
   },
   "NVDA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NVDA",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -1603,8 +1606,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.318,
-   "quote_price": 128.975,
-   "quote_observed_at": "2026-12-08T16:30:56+00:00",
+   "quote_price": 129.9794,
+   "quote_observed_at": "2026-12-08T17:06:05+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.3200001,
@@ -1616,6 +1619,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-24",
     "date_end": null,
@@ -1741,7 +1745,7 @@
   },
   "SPGI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SPGI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -1897,8 +1901,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.024,
-   "quote_price": 472.15,
-   "quote_observed_at": "2026-12-08T16:30:56+00:00",
+   "quote_price": 474.32,
+   "quote_observed_at": "2026-12-08T17:05:41+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.48,
@@ -1910,6 +1914,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-09",
     "date_end": null,
@@ -2035,7 +2040,7 @@
   },
   "SAN.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SAN.PA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2191,11 +2196,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.175,
-   "quote_price": 98.93,
-   "quote_observed_at": "2026-12-08T16:15:57+00:00",
+   "quote_price": 98.83,
+   "quote_observed_at": "2026-12-08T16:39:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -2321,7 +2327,7 @@
   },
   "APP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "APP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2477,8 +2483,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.212,
-   "quote_price": 405.875,
-   "quote_observed_at": "2026-12-08T16:30:57+00:00",
+   "quote_price": 401.85,
+   "quote_observed_at": "2026-12-08T17:06:06+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.44,
@@ -2490,6 +2496,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -2639,8 +2646,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.53,
-   "quote_price": 107.59202,
-   "quote_observed_at": "2026-12-08T16:31:00+00:00",
+   "quote_price": 108.21,
+   "quote_observed_at": "2026-12-08T17:06:05+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.21,
@@ -2737,7 +2744,7 @@
   },
   "WKL.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "WKL.AS",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -2865,11 +2872,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.194,
-   "quote_price": 93.32,
-   "quote_observed_at": "2026-12-08T16:15:58+00:00",
+   "quote_price": 93.3,
+   "quote_observed_at": "2026-12-08T16:38:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-24",
     "date_end": null,
@@ -2995,7 +3003,7 @@
   },
   "MC.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MC.PA",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3123,11 +3131,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.874,
-   "quote_price": 394.65,
-   "quote_observed_at": "2026-12-08T16:15:57+00:00",
+   "quote_price": 395.05,
+   "quote_observed_at": "2026-12-08T16:39:38+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-26",
     "date_end": null,
@@ -3253,7 +3262,7 @@
   },
   "UBER": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "UBER",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3409,8 +3418,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.292,
-   "quote_price": 61.965,
-   "quote_observed_at": "2026-12-08T16:31:04+00:00",
+   "quote_price": 61.895,
+   "quote_observed_at": "2026-12-08T17:06:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.3699999,
@@ -3422,6 +3431,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -3547,7 +3557,7 @@
   },
   "AVGO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AVGO",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -3703,8 +3713,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.503,
-   "quote_price": 306.35,
-   "quote_observed_at": "2026-12-08T16:31:04+00:00",
+   "quote_price": 307.03,
+   "quote_observed_at": "2026-12-08T17:06:10+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.23000005,
@@ -3716,6 +3726,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-09",
     "date_end": null,
@@ -3825,7 +3836,7 @@
   },
   "ONON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ONON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3981,8 +3992,8 @@
    "financial_currency": "CHF",
    "currency": "USD",
    "beta": 2.084,
-   "quote_price": 30.75,
-   "quote_observed_at": "2026-12-08T16:30:39+00:00",
+   "quote_price": 30.56,
+   "quote_observed_at": "2026-12-08T17:05:57+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.8500006,
@@ -3994,6 +4005,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-02",
     "date_end": null,
@@ -4111,7 +4123,7 @@
   },
   "PFE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PFE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4292,8 +4304,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.312,
-   "quote_price": 29.015,
-   "quote_observed_at": "2026-12-08T16:31:07+00:00",
+   "quote_price": 29.05,
+   "quote_observed_at": "2026-12-08T17:06:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.5899999,
@@ -4305,6 +4317,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -4430,7 +4443,7 @@
   },
   "ROL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ROL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4586,8 +4599,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.684,
-   "quote_price": 38.07,
-   "quote_observed_at": "2026-12-08T16:31:10+00:00",
+   "quote_price": 38.2,
+   "quote_observed_at": "2026-12-08T17:06:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.05,
@@ -4599,6 +4612,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -4877,8 +4891,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.843,
-   "quote_price": 97.205,
-   "quote_observed_at": "2026-12-08T16:31:11+00:00",
+   "quote_price": 96.45,
+   "quote_observed_at": "2026-12-08T17:06:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 12.45,
@@ -5023,7 +5037,7 @@
   },
   "PL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PL",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -5204,8 +5218,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.295,
-   "quote_price": 10.54,
-   "quote_observed_at": "2026-12-08T16:31:07+00:00",
+   "quote_price": 10.685,
+   "quote_observed_at": "2026-12-08T17:06:13+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 11.63,
@@ -5217,6 +5231,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-10",
     "date_end": null,
@@ -5342,7 +5357,7 @@
   },
   "MSFT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MSFT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5498,8 +5513,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.057,
-   "quote_price": 467.815,
-   "quote_observed_at": "2026-12-08T16:31:14+00:00",
+   "quote_price": 470.49,
+   "quote_observed_at": "2026-12-08T17:06:15+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.8999999999999999,
@@ -5511,6 +5526,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -5628,7 +5644,7 @@
   },
   "AAPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AAPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5784,8 +5800,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.071,
-   "quote_price": 350.28,
-   "quote_observed_at": "2026-12-08T16:31:15+00:00",
+   "quote_price": 351.87,
+   "quote_observed_at": "2026-12-08T17:06:15+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.9900000000000001,
@@ -5797,6 +5813,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -5945,8 +5962,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.262,
-   "quote_price": 96.535,
-   "quote_observed_at": "2026-12-08T16:31:15+00:00",
+   "quote_price": 96.49,
+   "quote_observed_at": "2026-12-08T17:06:16+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.39999995,
@@ -6039,7 +6056,7 @@
   },
   "CVX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CVX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6195,8 +6212,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.486,
-   "quote_price": 211.71,
-   "quote_observed_at": "2026-12-08T16:31:16+00:00",
+   "quote_price": 212.16,
+   "quote_observed_at": "2026-12-08T17:06:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.1900000000000002,
@@ -6208,6 +6225,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-29",
     "date_end": null,
@@ -6325,7 +6343,7 @@
   },
   "AMAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AMAT",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -6481,8 +6499,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.711,
-   "quote_price": 314.37,
-   "quote_observed_at": "2026-12-08T16:31:14+00:00",
+   "quote_price": 313.05,
+   "quote_observed_at": "2026-12-08T17:06:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.12,
@@ -6494,6 +6512,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -6782,7 +6801,7 @@
    "currency": "USD",
    "beta": 0.715,
    "quote_price": 11.64,
-   "quote_observed_at": "2026-12-08T16:30:15+00:00",
+   "quote_observed_at": "2026-12-08T17:04:19+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.34,
@@ -6926,7 +6945,7 @@
   },
   "RCAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "RCAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7082,8 +7101,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.844,
-   "quote_price": 2.065,
-   "quote_observed_at": "2026-12-08T16:31:20+00:00",
+   "quote_price": 2.085,
+   "quote_observed_at": "2026-12-08T17:06:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 28.970000000000002,
@@ -7095,6 +7114,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-31",
     "date_end": null,
@@ -7357,8 +7377,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.242,
-   "quote_price": 239.56,
-   "quote_observed_at": "2026-12-08T16:31:20+00:00",
+   "quote_price": 239.68,
+   "quote_observed_at": "2026-12-08T17:06:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.0200000000000005,
@@ -7599,7 +7619,7 @@
   },
   "GILD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GILD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7755,8 +7775,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.364,
-   "quote_price": 172.69,
-   "quote_observed_at": "2026-12-08T16:31:21+00:00",
+   "quote_price": 172.26,
+   "quote_observed_at": "2026-12-08T17:06:18+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.6900001000000002,
@@ -7768,6 +7788,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-09",
     "date_end": null,
@@ -7885,7 +7906,7 @@
   },
   "AG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8041,8 +8062,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.221,
-   "quote_price": 12.665,
-   "quote_observed_at": "2026-12-08T16:31:22+00:00",
+   "quote_price": 12.655,
+   "quote_observed_at": "2026-12-08T17:06:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -8054,6 +8075,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-18",
     "date_end": null,
@@ -8179,7 +8201,7 @@
   },
   "BABA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "BABA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8335,8 +8357,8 @@
    "financial_currency": "CNY",
    "currency": "USD",
    "beta": 0.431,
-   "quote_price": 86.43,
-   "quote_observed_at": "2026-12-08T16:31:09+00:00",
+   "quote_price": 86.71,
+   "quote_observed_at": "2026-12-08T17:06:19+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.6400000000000001,
@@ -8348,6 +8370,11 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 7.242,
+    "currency": "USD",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-02-17",
     "date_end": null,
@@ -8465,7 +8492,7 @@
   },
   "BYRN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "BYRN",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -8621,8 +8648,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.847,
-   "quote_price": 2.82,
-   "quote_observed_at": "2026-12-08T16:25:46+00:00",
+   "quote_price": 2.825,
+   "quote_observed_at": "2026-12-08T17:05:21+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 10.13,
@@ -8634,6 +8661,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -8743,7 +8771,7 @@
   },
   "FSLR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "FSLR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8899,8 +8927,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.745,
-   "quote_price": 141.125,
-   "quote_observed_at": "2026-12-08T16:31:21+00:00",
+   "quote_price": 141.7,
+   "quote_observed_at": "2026-12-08T17:06:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 13.77,
@@ -8912,6 +8940,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-23",
     "date_end": null,
@@ -9037,7 +9066,7 @@
   },
   "SITE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SITE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9193,8 +9222,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.269,
-   "quote_price": 117.24,
-   "quote_observed_at": "2026-12-08T16:31:07+00:00",
+   "quote_price": 117.135,
+   "quote_observed_at": "2026-12-08T17:05:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.32,
@@ -9206,6 +9235,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -9323,7 +9353,7 @@
   },
   "TSLA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TSLA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9479,8 +9509,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.713,
-   "quote_price": 356.575,
-   "quote_observed_at": "2026-12-08T16:31:29+00:00",
+   "quote_price": 356.2929,
+   "quote_observed_at": "2026-12-08T17:06:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.96,
@@ -9492,6 +9522,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -9617,7 +9648,7 @@
   },
   "PG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9773,8 +9804,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.334,
-   "quote_price": 177.18,
-   "quote_observed_at": "2026-12-08T16:31:29+00:00",
+   "quote_price": 177.16,
+   "quote_observed_at": "2026-12-08T17:06:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.17999995,
@@ -9786,6 +9817,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-22",
     "date_end": null,
@@ -9903,7 +9935,7 @@
   },
   "CSGP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CSGP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10059,8 +10091,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.731,
-   "quote_price": 34.07,
-   "quote_observed_at": "2026-12-08T16:31:07+00:00",
+   "quote_price": 34.17,
+   "quote_observed_at": "2026-12-08T17:06:15+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.86,
@@ -10072,6 +10104,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-23",
     "date_end": null,
@@ -10197,7 +10230,7 @@
   },
   "OXY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "OXY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10353,8 +10386,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.201,
-   "quote_price": 54.03,
-   "quote_observed_at": "2026-12-08T16:31:34+00:00",
+   "quote_price": 54.15,
+   "quote_observed_at": "2026-12-08T17:06:25+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.01,
@@ -10366,6 +10399,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-17",
     "date_end": null,
@@ -10491,7 +10525,7 @@
   },
   "SPCX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SPCX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10622,8 +10656,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 130.87,
-   "quote_observed_at": "2026-12-08T16:31:34+00:00",
+   "quote_price": 131.39,
+   "quote_observed_at": "2026-12-08T17:06:26+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.0,
@@ -10635,6 +10669,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-09",
     "date_end": null,
@@ -10728,7 +10763,7 @@
   },
   "REP.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "REP.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10884,11 +10919,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": -0.147,
-   "quote_price": 28.57,
-   "quote_observed_at": "2026-12-08T16:15:19+00:00",
+   "quote_price": 28.58,
+   "quote_observed_at": "2026-12-08T16:35:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-18",
     "date_end": null,
@@ -11006,7 +11042,7 @@
   },
   "AWK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AWK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11162,8 +11198,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.518,
-   "quote_price": 158.17,
-   "quote_observed_at": "2026-12-08T16:30:21+00:00",
+   "quote_price": 158.11,
+   "quote_observed_at": "2026-12-08T17:05:56+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 11.84,
@@ -11175,6 +11211,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-17",
     "date_end": null,
@@ -11453,8 +11490,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.396,
-   "quote_price": 144.815,
-   "quote_observed_at": "2026-12-08T16:31:38+00:00",
+   "quote_price": 145.71,
+   "quote_observed_at": "2026-12-08T17:06:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.36,
@@ -11600,7 +11637,7 @@
   },
   "AR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11756,8 +11793,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.52,
-   "quote_price": 36.34,
-   "quote_observed_at": "2026-12-08T16:31:40+00:00",
+   "quote_price": 36.42,
+   "quote_observed_at": "2026-12-08T17:06:00+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.8699999999999997,
@@ -11769,6 +11806,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -11894,7 +11932,7 @@
   },
   "DVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "DVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12050,8 +12088,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.528,
-   "quote_price": 42.975,
-   "quote_observed_at": "2026-12-08T16:31:41+00:00",
+   "quote_price": 43.195,
+   "quote_observed_at": "2026-12-08T17:06:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.3699999,
@@ -12063,6 +12101,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-16",
     "date_end": null,
@@ -12188,7 +12227,7 @@
   },
   "CNX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CNX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12344,8 +12383,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.603,
-   "quote_price": 36.28,
-   "quote_observed_at": "2026-12-08T16:31:40+00:00",
+   "quote_price": 36.23,
+   "quote_observed_at": "2026-12-08T17:05:13+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 17.43,
@@ -12357,6 +12396,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -12482,7 +12522,7 @@
   },
   "MRNA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MRNA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12638,8 +12678,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.123,
-   "quote_price": 249.46,
-   "quote_observed_at": "2026-12-08T16:31:22+00:00",
+   "quote_price": 249.0,
+   "quote_observed_at": "2026-12-08T17:06:13+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.8900005,
@@ -12651,6 +12691,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-12",
     "date_end": null,
@@ -12768,7 +12809,7 @@
   },
   "BNTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "BNTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12924,8 +12965,8 @@
    "financial_currency": "EUR",
    "currency": "USD",
    "beta": 1.294,
-   "quote_price": 95.87,
-   "quote_observed_at": "2026-12-08T16:31:34+00:00",
+   "quote_price": 96.08,
+   "quote_observed_at": "2026-12-08T17:06:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.9300002000000003,
@@ -12937,6 +12978,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-02",
     "date_end": null,
@@ -13062,7 +13104,7 @@
   },
   "INTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "INTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13218,8 +13260,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.437,
-   "quote_price": 54.251,
-   "quote_observed_at": "2026-12-08T16:31:46+00:00",
+   "quote_price": 54.27,
+   "quote_observed_at": "2026-12-08T17:06:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.2,
@@ -13231,6 +13273,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -13348,7 +13391,7 @@
   },
   "CRWV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CRWV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13504,8 +13547,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 44.66,
-   "quote_observed_at": "2026-12-08T16:31:44+00:00",
+   "quote_price": 44.8784,
+   "quote_observed_at": "2026-12-08T17:06:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 27.46,
@@ -13517,6 +13560,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -13626,7 +13670,7 @@
   },
   "NBIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NBIS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13807,8 +13851,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.659,
-   "quote_price": 89.97,
-   "quote_observed_at": "2026-12-08T16:31:47+00:00",
+   "quote_price": 90.55,
+   "quote_observed_at": "2026-12-08T17:06:33+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 21.270001,
@@ -13820,6 +13864,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -13945,7 +13990,7 @@
   },
   "OPEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "OPEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14101,8 +14146,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 3.864,
-   "quote_price": 1.045,
-   "quote_observed_at": "2026-12-08T16:31:45+00:00",
+   "quote_price": 1.0317,
+   "quote_observed_at": "2026-12-08T17:06:33+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 27.68,
@@ -14114,6 +14159,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-18",
     "date_end": null,
@@ -14262,8 +14308,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.315,
-   "quote_price": 162.46,
-   "quote_observed_at": "2026-12-08T16:31:35+00:00",
+   "quote_price": 163.3551,
+   "quote_observed_at": "2026-12-08T17:06:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.02,
@@ -14354,7 +14400,7 @@
   },
   "TEM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TEM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14535,8 +14581,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 3.698,
-   "quote_price": 60.47,
-   "quote_observed_at": "2026-12-08T16:31:48+00:00",
+   "quote_price": 61.05,
+   "quote_observed_at": "2026-12-08T17:06:27+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 23.46,
@@ -14548,6 +14594,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-23",
     "date_end": null,
@@ -14673,7 +14720,7 @@
   },
   "ISRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ISRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14829,8 +14876,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.426,
-   "quote_price": 418.74,
-   "quote_observed_at": "2026-12-08T16:31:42+00:00",
+   "quote_price": 422.99,
+   "quote_observed_at": "2026-12-08T17:05:57+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.0299999,
@@ -14842,6 +14889,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-21",
     "date_end": null,
@@ -14959,7 +15007,7 @@
   },
   "VST": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "VST",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15115,8 +15163,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.399,
-   "quote_price": 127.595,
-   "quote_observed_at": "2026-12-08T16:31:46+00:00",
+   "quote_price": 129.98,
+   "quote_observed_at": "2026-12-08T17:06:11+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.1600002000000003,
@@ -15128,6 +15176,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -15253,7 +15302,7 @@
   },
   "SE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15409,8 +15458,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.557,
-   "quote_price": 71.475,
-   "quote_observed_at": "2026-12-08T16:31:50+00:00",
+   "quote_price": 72.26,
+   "quote_observed_at": "2026-12-08T17:06:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.49,
@@ -15422,6 +15471,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-02",
     "date_end": null,
@@ -15539,7 +15589,7 @@
   },
   "UNH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "UNH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15695,8 +15745,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.557,
-   "quote_price": 360.17,
-   "quote_observed_at": "2026-12-08T16:31:36+00:00",
+   "quote_price": 361.34,
+   "quote_observed_at": "2026-12-08T17:06:36+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.6099999999999999,
@@ -15708,6 +15758,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-12",
     "date_end": null,
@@ -15833,7 +15884,7 @@
   },
   "CMCSA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CMCSA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15989,8 +16040,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.66,
-   "quote_price": 26.945,
-   "quote_observed_at": "2026-12-08T16:31:53+00:00",
+   "quote_price": 26.735,
+   "quote_observed_at": "2026-12-08T17:06:36+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.8900001,
@@ -16002,6 +16053,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -16127,7 +16179,7 @@
   },
   "NVO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NVO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16283,8 +16335,8 @@
    "financial_currency": "DKK",
    "currency": "USD",
    "beta": 0.345,
-   "quote_price": 40.925,
-   "quote_observed_at": "2026-12-08T16:31:55+00:00",
+   "quote_price": 40.995,
+   "quote_observed_at": "2026-12-08T17:06:35+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.28,
@@ -16296,6 +16348,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -16413,7 +16466,7 @@
   },
   "META": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "META",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16569,8 +16622,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.258,
-   "quote_price": 660.6,
-   "quote_observed_at": "2026-12-08T16:31:57+00:00",
+   "quote_price": 664.14,
+   "quote_observed_at": "2026-12-08T17:06:38+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.71,
@@ -16582,6 +16635,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -16861,7 +16915,7 @@
    "currency": "USD",
    "beta": 1.353,
    "quote_price": 133.26,
-   "quote_observed_at": "2026-12-08T16:31:54+00:00",
+   "quote_observed_at": "2026-12-08T17:06:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.28,
@@ -16986,7 +17040,7 @@
   },
   "PEP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PEP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17142,8 +17196,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.305,
-   "quote_price": 137.22,
-   "quote_observed_at": "2026-12-08T16:31:48+00:00",
+   "quote_price": 136.91,
+   "quote_observed_at": "2026-12-08T17:06:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.52,
@@ -17155,6 +17209,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -17461,8 +17516,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.556,
-   "quote_price": 43.6296,
-   "quote_observed_at": "2026-12-08T16:31:56+00:00",
+   "quote_price": 43.83,
+   "quote_observed_at": "2026-12-08T17:06:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.1399999999999997,
@@ -17599,7 +17654,7 @@
   },
   "WIX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "WIX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17755,8 +17810,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.063,
-   "quote_price": 63.23,
-   "quote_observed_at": "2026-12-08T16:31:30+00:00",
+   "quote_price": 63.27,
+   "quote_observed_at": "2026-12-08T17:04:56+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 17.849999999999998,
@@ -17768,6 +17823,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-03",
     "date_end": null,
@@ -17885,7 +17941,7 @@
   },
   "GRAB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GRAB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18041,8 +18097,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.797,
-   "quote_price": 2.76,
-   "quote_observed_at": "2026-12-08T16:32:00+00:00",
+   "quote_price": 2.755,
+   "quote_observed_at": "2026-12-08T17:06:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.8600003,
@@ -18054,6 +18110,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -18179,7 +18236,7 @@
   },
   "NOW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NOW",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18335,8 +18392,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.019,
-   "quote_price": 84.51,
-   "quote_observed_at": "2026-12-08T16:31:55+00:00",
+   "quote_price": 84.0598,
+   "quote_observed_at": "2026-12-08T17:06:41+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.42,
@@ -18348,6 +18405,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -18473,7 +18531,7 @@
   },
   "MCD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MCD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18629,8 +18687,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.399,
-   "quote_price": 282.25,
-   "quote_observed_at": "2026-12-08T16:32:03+00:00",
+   "quote_price": 281.43,
+   "quote_observed_at": "2026-12-08T17:06:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.9,
@@ -18642,6 +18700,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -18759,7 +18818,7 @@
   },
   "TTD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TTD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18915,8 +18974,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.951,
-   "quote_price": 14.6888,
-   "quote_observed_at": "2026-12-08T16:31:54+00:00",
+   "quote_price": 14.635,
+   "quote_observed_at": "2026-12-08T17:06:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 21.180001,
@@ -18928,6 +18987,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -19053,7 +19113,7 @@
   },
   "NKE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NKE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -19209,8 +19269,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.031,
-   "quote_price": 34.035,
-   "quote_observed_at": "2026-12-08T16:32:04+00:00",
+   "quote_price": 33.97,
+   "quote_observed_at": "2026-12-08T17:06:41+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.61,
@@ -19222,6 +19282,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-17",
     "date_end": null,
@@ -19347,7 +19408,7 @@
   },
   "ZTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ZTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19503,8 +19564,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.658,
-   "quote_price": 83.76,
-   "quote_observed_at": "2026-12-08T16:32:02+00:00",
+   "quote_price": 84.07,
+   "quote_observed_at": "2026-12-08T17:06:42+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.25,
@@ -19516,6 +19577,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -19633,7 +19695,7 @@
   },
   "IBST.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "IBST.L",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -19761,11 +19823,12 @@
    "financial_currency": "GBP",
    "currency": "GBp",
    "beta": 0.849,
-   "quote_price": 70.05,
-   "quote_observed_at": "2026-12-08T16:09:41+00:00",
+   "quote_price": 70.0,
+   "quote_observed_at": "2026-12-08T16:36:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-04",
     "date_end": null,
@@ -19891,7 +19954,7 @@
   },
   "NFLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NFLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20047,8 +20110,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.59,
-   "quote_price": 58.99,
-   "quote_observed_at": "2026-12-08T16:32:04+00:00",
+   "quote_price": 59.025,
+   "quote_observed_at": "2026-12-08T17:06:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.21,
@@ -20060,6 +20123,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-19",
     "date_end": null,
@@ -20185,7 +20249,7 @@
   },
   "AMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20341,8 +20405,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.573,
-   "quote_price": 415.2,
-   "quote_observed_at": "2026-12-08T16:32:08+00:00",
+   "quote_price": 417.655,
+   "quote_observed_at": "2026-12-08T17:06:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.97,
@@ -20354,6 +20418,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -20479,7 +20544,7 @@
   },
   "GOOGL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GOOGL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20635,8 +20700,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.197,
-   "quote_price": 284.5925,
-   "quote_observed_at": "2026-12-08T16:32:10+00:00",
+   "quote_price": 286.22,
+   "quote_observed_at": "2026-12-08T17:06:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.34000005,
@@ -20648,6 +20713,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -20765,7 +20831,7 @@
   },
   "INTU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "INTU",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -20921,8 +20987,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.978,
-   "quote_price": 277.77,
-   "quote_observed_at": "2026-12-08T16:32:09+00:00",
+   "quote_price": 277.575,
+   "quote_observed_at": "2026-12-08T17:06:38+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.65,
@@ -20934,6 +21000,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -21059,7 +21126,7 @@
   },
   "CLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21215,8 +21282,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.48,
-   "quote_price": 112.77,
-   "quote_observed_at": "2026-12-08T16:30:13+00:00",
+   "quote_price": 113.076,
+   "quote_observed_at": "2026-12-08T17:06:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.0100005,
@@ -21228,6 +21295,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -21353,7 +21421,7 @@
   },
   "GIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GIS",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -21509,8 +21577,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": -0.015,
-   "quote_price": 32.97,
-   "quote_observed_at": "2026-12-08T16:32:09+00:00",
+   "quote_price": 32.815,
+   "quote_observed_at": "2026-12-08T17:06:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.54,
@@ -21522,6 +21590,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-17",
     "date_end": null,
@@ -21639,7 +21708,7 @@
   },
   "O": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "O",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21795,8 +21864,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.624,
-   "quote_price": 59.565,
-   "quote_observed_at": "2026-12-08T16:31:35+00:00",
+   "quote_price": 59.475,
+   "quote_observed_at": "2026-12-08T17:06:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.46,
@@ -21808,6 +21877,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-23",
     "date_end": null,
@@ -22086,8 +22156,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.073,
-   "quote_price": 19.52,
-   "quote_observed_at": "2026-12-08T16:31:23+00:00",
+   "quote_price": 19.46,
+   "quote_observed_at": "2026-12-08T17:06:38+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 25.129997999999997,
@@ -22232,7 +22302,7 @@
   },
   "BKNG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "BKNG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22388,8 +22458,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.138,
-   "quote_price": 150.25,
-   "quote_observed_at": "2026-12-08T16:32:10+00:00",
+   "quote_price": 149.97,
+   "quote_observed_at": "2026-12-08T17:06:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.11,
@@ -22401,6 +22471,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-24",
     "date_end": null,
@@ -22526,7 +22597,7 @@
   },
   "MO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22682,8 +22753,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.469,
-   "quote_price": 79.185,
-   "quote_observed_at": "2026-12-08T16:32:53+00:00",
+   "quote_price": 79.25,
+   "quote_observed_at": "2026-12-08T17:07:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.3800000000000003,
@@ -22695,6 +22766,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -22820,7 +22892,7 @@
   },
   "SMCI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SMCI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22976,8 +23048,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.27,
-   "quote_price": 21.2321,
-   "quote_observed_at": "2026-12-08T16:33:31+00:00",
+   "quote_price": 21.925,
+   "quote_observed_at": "2026-12-08T17:07:33+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 14.09,
@@ -22989,6 +23061,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -23106,7 +23179,7 @@
   },
   "CEG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CEG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23262,8 +23335,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.154,
-   "quote_price": 237.2,
-   "quote_observed_at": "2026-12-08T16:32:35+00:00",
+   "quote_price": 239.55,
+   "quote_observed_at": "2026-12-08T17:06:51+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.8,
@@ -23275,6 +23348,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-24",
     "date_end": null,
@@ -23400,7 +23474,7 @@
   },
   "CSCO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CSCO",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -23556,8 +23630,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.014,
-   "quote_price": 117.97,
-   "quote_observed_at": "2026-12-08T16:32:36+00:00",
+   "quote_price": 118.7,
+   "quote_observed_at": "2026-12-08T17:07:00+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.68,
@@ -23569,6 +23643,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -23686,7 +23761,7 @@
   },
   "HIMS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "HIMS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23842,8 +23917,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.639,
-   "quote_price": 14.165,
-   "quote_observed_at": "2026-12-08T16:32:47+00:00",
+   "quote_price": 14.2379,
+   "quote_observed_at": "2026-12-08T17:07:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 26.770001999999998,
@@ -23855,6 +23930,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-01",
     "date_end": null,
@@ -23980,7 +24056,7 @@
   },
   "MNDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MNDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24136,8 +24212,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.105,
-   "quote_price": 66.96,
-   "quote_observed_at": "2026-12-08T16:32:53+00:00",
+   "quote_price": 67.0,
+   "quote_observed_at": "2026-12-08T17:07:05+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 12.950000000000001,
@@ -24149,6 +24225,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-08",
     "date_end": null,
@@ -24274,7 +24351,7 @@
   },
   "NRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "NRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24430,8 +24507,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.194,
-   "quote_price": 96.565,
-   "quote_observed_at": "2026-12-08T16:33:07+00:00",
+   "quote_price": 97.785,
+   "quote_observed_at": "2026-12-08T17:07:13+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.81,
@@ -24443,6 +24520,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-24",
     "date_end": null,
@@ -24568,7 +24646,7 @@
   },
   "TTWO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TTWO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24724,8 +24802,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.823,
-   "quote_price": 235.12,
-   "quote_observed_at": "2026-12-08T16:33:27+00:00",
+   "quote_price": 234.885,
+   "quote_observed_at": "2026-12-08T17:06:35+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.06,
@@ -24737,6 +24815,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-09",
     "date_end": null,
@@ -24862,7 +24941,7 @@
   },
   "B": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "B",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25018,8 +25097,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.199,
-   "quote_price": 36.005,
-   "quote_observed_at": "2026-12-08T16:32:23+00:00",
+   "quote_price": 35.93,
+   "quote_observed_at": "2026-12-08T17:06:49+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -25031,6 +25110,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -25308,7 +25388,7 @@
    "currency": "USD",
    "beta": null,
    "quote_price": 7.765,
-   "quote_observed_at": "2026-12-08T16:32:31+00:00",
+   "quote_observed_at": "2026-12-08T17:06:56+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.670000000000001,
@@ -25424,7 +25504,7 @@
   },
   "FNV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "FNV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25580,8 +25660,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.861,
-   "quote_price": 265.905,
-   "quote_observed_at": "2026-12-08T16:32:43+00:00",
+   "quote_price": 265.93,
+   "quote_observed_at": "2026-12-08T17:06:58+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -25593,6 +25673,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-10",
     "date_end": null,
@@ -25718,7 +25799,7 @@
   },
   "FICO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "FICO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25874,8 +25955,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.329,
-   "quote_price": 640.155,
-   "quote_observed_at": "2026-12-08T16:31:30+00:00",
+   "quote_price": 646.6527,
+   "quote_observed_at": "2026-12-08T17:04:53+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 13.520001,
@@ -25887,6 +25968,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -26012,7 +26094,7 @@
   },
   "GDDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GDDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26168,8 +26250,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.974,
-   "quote_price": 100.26,
-   "quote_observed_at": "2026-12-08T16:31:39+00:00",
+   "quote_price": 100.28,
+   "quote_observed_at": "2026-12-08T17:06:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.29,
@@ -26181,6 +26263,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -26306,7 +26389,7 @@
   },
   "GEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26462,8 +26545,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.213,
-   "quote_price": 32.645,
-   "quote_observed_at": "2026-12-08T16:32:35+00:00",
+   "quote_price": 32.92,
+   "quote_observed_at": "2026-12-08T17:07:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.670000399999999,
@@ -26475,6 +26558,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -26600,7 +26684,7 @@
   },
   "MU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MU",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -26756,8 +26840,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.46,
-   "quote_price": 660.5608,
-   "quote_observed_at": "2026-12-08T16:33:06+00:00",
+   "quote_price": 660.61,
+   "quote_observed_at": "2026-12-08T17:07:18+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.12,
@@ -26769,6 +26853,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-17",
     "date_end": null,
@@ -26894,7 +26979,7 @@
   },
   "TPR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TPR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27050,8 +27135,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.408,
-   "quote_price": 123.73,
-   "quote_observed_at": "2026-12-08T16:32:51+00:00",
+   "quote_price": 123.2,
+   "quote_observed_at": "2026-12-08T17:04:59+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.649999999999999,
@@ -27063,6 +27148,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -27188,7 +27274,7 @@
   },
   "ALM.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ALM.MC",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -27344,11 +27430,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.076,
-   "quote_price": 10.8,
-   "quote_observed_at": "2026-12-08T16:15:34+00:00",
+   "quote_price": 10.82,
+   "quote_observed_at": "2026-12-08T16:35:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-22",
     "date_end": null,
@@ -27466,7 +27553,7 @@
   },
   "ELE.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ELE.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27622,11 +27709,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.5,
-   "quote_price": 44.74,
-   "quote_observed_at": "2026-12-08T16:17:22+00:00",
+   "quote_price": 44.63,
+   "quote_observed_at": "2026-12-08T16:35:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-23",
     "date_end": null,
@@ -27752,7 +27840,7 @@
   },
   "LMT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "LMT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27908,8 +27996,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.099,
-   "quote_price": 618.47,
-   "quote_observed_at": "2026-12-08T16:32:36+00:00",
+   "quote_price": 621.77,
+   "quote_observed_at": "2026-12-08T17:06:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.46,
@@ -27921,6 +28009,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-26",
     "date_end": null,
@@ -28046,7 +28135,7 @@
   },
   "OKLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "OKLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28202,8 +28291,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.363,
-   "quote_price": 17.945,
-   "quote_observed_at": "2026-12-08T16:33:07+00:00",
+   "quote_price": 18.2132,
+   "quote_observed_at": "2026-12-08T17:07:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 23.36,
@@ -28215,6 +28304,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-16",
     "date_end": null,
@@ -28340,7 +28430,7 @@
   },
   "TEAM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TEAM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28496,8 +28586,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.211,
-   "quote_price": 137.765,
-   "quote_observed_at": "2026-12-08T16:33:34+00:00",
+   "quote_price": 137.46,
+   "quote_observed_at": "2026-12-08T17:07:27+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.5000000000000004,
@@ -28509,6 +28599,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -28634,7 +28725,7 @@
   },
   "ALC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ALC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28790,8 +28881,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.676,
-   "quote_price": 74.86,
-   "quote_observed_at": "2026-12-08T16:32:04+00:00",
+   "quote_price": 74.85,
+   "quote_observed_at": "2026-12-08T17:06:49+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -28803,6 +28894,11 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 0.353,
+    "currency": "USD",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-02-23",
     "date_end": null,
@@ -28920,7 +29016,7 @@
   },
   "CAE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CAE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29076,8 +29172,8 @@
    "financial_currency": "CAD",
    "currency": "USD",
    "beta": 0.939,
-   "quote_price": 29.22,
-   "quote_observed_at": "2026-12-08T16:30:32+00:00",
+   "quote_price": 29.31,
+   "quote_observed_at": "2026-12-08T17:06:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -29089,6 +29185,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -29214,7 +29311,7 @@
   },
   "DLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "DLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29370,8 +29467,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.864,
-   "quote_price": 12.19,
-   "quote_observed_at": "2026-12-08T16:32:35+00:00",
+   "quote_price": 12.195,
+   "quote_observed_at": "2026-12-08T17:06:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 15.260000000000002,
@@ -29383,6 +29480,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-17",
     "date_end": null,
@@ -29660,8 +29758,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.249,
-   "quote_price": 131.96,
-   "quote_observed_at": "2026-12-08T16:31:47+00:00",
+   "quote_price": 132.58,
+   "quote_observed_at": "2026-12-08T17:04:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.83,
@@ -29777,7 +29875,7 @@
   },
   "GIB-A.TO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GIB-A.TO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29933,8 +30031,8 @@
    "financial_currency": "CAD",
    "currency": "CAD",
    "beta": 0.151,
-   "quote_price": 124.55,
-   "quote_observed_at": "2026-12-08T16:32:37+00:00",
+   "quote_price": 124.72,
+   "quote_observed_at": "2026-12-08T17:07:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -29946,6 +30044,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-27",
     "date_end": null,
@@ -30063,7 +30162,7 @@
   },
   "INMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "INMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30219,8 +30318,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.94,
-   "quote_price": 12.46,
-   "quote_observed_at": "2026-12-08T16:32:11+00:00",
+   "quote_price": 12.465,
+   "quote_observed_at": "2026-12-08T17:05:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.48,
@@ -30232,6 +30331,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-09",
     "date_end": null,
@@ -30510,7 +30610,7 @@
    "currency": "USD",
    "beta": 1.655,
    "quote_price": 36.37,
-   "quote_observed_at": "2026-12-08T16:33:30+00:00",
+   "quote_observed_at": "2026-12-08T17:07:22+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 16.98,
@@ -30635,7 +30735,7 @@
   },
   "CAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30791,8 +30891,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.654,
-   "quote_price": 553.71,
-   "quote_observed_at": "2026-12-08T16:32:16+00:00",
+   "quote_price": 559.3375,
+   "quote_observed_at": "2026-12-08T17:06:48+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.48,
@@ -30804,6 +30904,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -30929,7 +31030,7 @@
   },
   "PAYX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PAYX",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -31085,8 +31186,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.777,
-   "quote_price": 115.83,
-   "quote_observed_at": "2026-12-08T16:32:01+00:00",
+   "quote_price": 115.955,
+   "quote_observed_at": "2026-12-08T17:07:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.3100000000000005,
@@ -31098,6 +31199,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-22",
     "date_end": null,
@@ -31215,7 +31317,7 @@
   },
   "SSD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SSD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31371,8 +31473,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.339,
-   "quote_price": 194.42,
-   "quote_observed_at": "2026-12-08T16:31:36+00:00",
+   "quote_price": 194.565,
+   "quote_observed_at": "2026-12-08T17:03:35+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.17,
@@ -31384,6 +31486,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-08",
     "date_end": null,
@@ -31509,7 +31612,7 @@
   },
   "PTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31665,8 +31768,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.901,
-   "quote_price": 197.01,
-   "quote_observed_at": "2026-12-08T16:33:19+00:00",
+   "quote_price": 197.0,
+   "quote_observed_at": "2026-12-08T17:07:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.75,
@@ -31678,6 +31781,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-09",
     "date_end": null,
@@ -31803,7 +31907,7 @@
   },
   "CPAY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CPAY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31984,8 +32088,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.871,
-   "quote_price": 460.4,
-   "quote_observed_at": "2026-12-08T16:31:41+00:00",
+   "quote_price": 461.5836,
+   "quote_observed_at": "2026-12-08T17:06:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.260000000000001,
@@ -31997,6 +32101,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -32122,7 +32227,7 @@
   },
   "SSNC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SSNC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32278,8 +32383,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.031,
-   "quote_price": 78.31,
-   "quote_observed_at": "2026-12-08T16:32:54+00:00",
+   "quote_price": 78.46,
+   "quote_observed_at": "2026-12-08T17:06:55+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.17,
@@ -32291,6 +32396,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -32408,7 +32514,7 @@
   },
   "RMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "RMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32564,8 +32670,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.739,
-   "quote_price": 238.74,
-   "quote_observed_at": "2026-12-08T16:32:45+00:00",
+   "quote_price": 239.295,
+   "quote_observed_at": "2026-12-08T17:05:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.0299994,
@@ -32577,6 +32683,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -32855,8 +32962,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.551,
-   "quote_price": 173.99,
-   "quote_observed_at": "2026-12-08T16:33:05+00:00",
+   "quote_price": 175.9851,
+   "quote_observed_at": "2026-12-08T17:06:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.37,
@@ -32998,7 +33105,7 @@
   },
   "ROK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ROK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33154,8 +33261,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.529,
-   "quote_price": 390.91,
-   "quote_observed_at": "2026-12-08T16:33:04+00:00",
+   "quote_price": 391.07,
+   "quote_observed_at": "2026-12-08T17:07:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.26,
@@ -33167,6 +33274,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -33284,7 +33392,7 @@
   },
   "VOW3.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "VOW3.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33465,11 +33573,16 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.95,
-   "quote_price": 63.28,
-   "quote_observed_at": "2026-12-08T16:18:22+00:00",
+   "quote_price": 63.58,
+   "quote_observed_at": "2026-12-08T16:35:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 5.26,
+    "currency": "EUR",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-03-09",
     "date_end": null,
@@ -33595,7 +33708,7 @@
   },
   "MKC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MKC",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -33751,8 +33864,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.652,
-   "quote_price": 48.96,
-   "quote_observed_at": "2026-12-08T16:32:52+00:00",
+   "quote_price": 48.83,
+   "quote_observed_at": "2026-12-08T17:06:53+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -33764,6 +33877,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-21",
     "date_end": null,
@@ -33873,7 +33987,7 @@
   },
   "ANT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ANT",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -33976,11 +34090,12 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 113.875,
-   "quote_observed_at": "2026-12-08T16:32:21+00:00",
+   "quote_price": 116.555,
+   "quote_observed_at": "2026-12-08T17:06:51+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": null,
    "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
    "shares_asof": null,
@@ -34069,7 +34184,7 @@
   },
   "MELI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MELI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34250,8 +34365,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.393,
-   "quote_price": 1431.67,
-   "quote_observed_at": "2026-12-08T16:32:53+00:00",
+   "quote_price": 1448.645,
+   "quote_observed_at": "2026-12-08T17:06:59+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.41,
@@ -34263,6 +34378,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -34388,7 +34504,7 @@
   },
   "ADT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ADT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34545,7 +34661,7 @@
    "currency": "USD",
    "beta": 0.958,
    "quote_price": 9.94,
-   "quote_observed_at": "2026-12-08T16:32:11+00:00",
+   "quote_observed_at": "2026-12-08T17:06:21+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.6099999,
@@ -34557,6 +34673,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-01",
     "date_end": null,
@@ -34682,7 +34799,7 @@
   },
   "ALLE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ALLE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34838,8 +34955,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.808,
-   "quote_price": 188.31,
-   "quote_observed_at": "2026-12-08T16:32:06+00:00",
+   "quote_price": 187.8317,
+   "quote_observed_at": "2026-12-08T17:05:26+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.73,
@@ -34851,6 +34968,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-16",
     "date_end": null,
@@ -34976,7 +35094,7 @@
   },
   "VNT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "VNT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35132,8 +35250,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.021,
-   "quote_price": 45.5,
-   "quote_observed_at": "2026-12-08T16:32:42+00:00",
+   "quote_price": 45.32,
+   "quote_observed_at": "2026-12-08T17:07:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.08,
@@ -35145,6 +35263,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -35270,7 +35389,7 @@
   },
   "VIS.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "VIS.MC",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -35398,11 +35517,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.121,
-   "quote_price": 53.7,
-   "quote_observed_at": "2026-12-08T16:10:55+00:00",
+   "quote_price": 53.6,
+   "quote_observed_at": "2026-12-08T16:35:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -35520,7 +35640,7 @@
   },
   "JD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "JD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35676,8 +35796,8 @@
    "financial_currency": "CNY",
    "currency": "USD",
    "beta": 0.279,
-   "quote_price": 26.02,
-   "quote_observed_at": "2026-12-08T16:32:51+00:00",
+   "quote_price": 26.055,
+   "quote_observed_at": "2026-12-08T17:07:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.5800001000000001,
@@ -35689,6 +35809,11 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 6.994,
+    "currency": "USD",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-03-04",
     "date_end": null,
@@ -35814,7 +35939,7 @@
   },
   "BIDU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "BIDU",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35970,8 +36095,8 @@
    "financial_currency": "CNY",
    "currency": "USD",
    "beta": 0.625,
-   "quote_price": 62.435,
-   "quote_observed_at": "2026-12-08T16:33:05+00:00",
+   "quote_price": 62.7,
+   "quote_observed_at": "2026-12-08T17:07:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.88,
@@ -35983,6 +36108,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -36100,7 +36226,7 @@
   },
   "FPS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "FPS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36231,8 +36357,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 19.57,
-   "quote_observed_at": "2026-12-08T16:33:08+00:00",
+   "quote_price": 19.8299,
+   "quote_observed_at": "2026-12-08T17:07:11+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.16,
@@ -36244,6 +36370,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-15",
     "date_end": null,
@@ -36337,7 +36464,7 @@
   },
   "ORCL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ORCL",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -36493,8 +36620,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.813,
-   "quote_price": 94.26,
-   "quote_observed_at": "2026-12-08T16:33:11+00:00",
+   "quote_price": 94.6337,
+   "quote_observed_at": "2026-12-08T17:07:20+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.6800001,
@@ -36506,6 +36633,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2026-12-14",
     "date_end": null,
@@ -36631,7 +36759,7 @@
   },
   "SNDK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SNDK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36787,8 +36915,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 87.065,
-   "quote_observed_at": "2026-12-08T16:33:37+00:00",
+   "quote_price": 86.77,
+   "quote_observed_at": "2026-12-08T17:07:37+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.75,
@@ -36800,6 +36928,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-10",
     "date_end": null,
@@ -36909,7 +37038,7 @@
   },
   "APLD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "APLD",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -37090,8 +37219,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 5.569,
-   "quote_price": 12.295,
-   "quote_observed_at": "2026-12-08T16:32:23+00:00",
+   "quote_price": 12.56,
+   "quote_observed_at": "2026-12-08T17:06:49+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 24.280001000000002,
@@ -37103,6 +37232,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-06",
     "date_end": null,
@@ -37228,7 +37358,7 @@
   },
   "COHR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "COHR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37384,8 +37514,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.164,
-   "quote_price": 231.15,
-   "quote_observed_at": "2026-12-08T16:32:33+00:00",
+   "quote_price": 231.89,
+   "quote_observed_at": "2026-12-08T17:07:00+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.0100004,
@@ -37397,6 +37527,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -37514,7 +37645,7 @@
   },
   "AMGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AMGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37670,8 +37801,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.417,
-   "quote_price": 482.505,
-   "quote_observed_at": "2026-12-08T16:32:20+00:00",
+   "quote_price": 483.37,
+   "quote_observed_at": "2026-12-08T17:05:56+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.48,
@@ -37683,6 +37814,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -37808,7 +37940,7 @@
   },
   "ASTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "ASTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37964,8 +38096,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.942,
-   "quote_price": 25.83,
-   "quote_observed_at": "2026-12-08T16:32:22+00:00",
+   "quote_price": 26.24,
+   "quote_observed_at": "2026-12-08T17:06:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 23.830000000000002,
@@ -37977,6 +38109,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-01",
     "date_end": null,
@@ -38102,7 +38235,7 @@
   },
   "AWR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AWR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38258,8 +38391,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.519,
-   "quote_price": 89.675,
-   "quote_observed_at": "2026-12-08T16:21:32+00:00",
+   "quote_price": 89.81,
+   "quote_observed_at": "2026-12-08T17:02:06+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.1199999999999997,
@@ -38271,6 +38404,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-17",
     "date_end": null,
@@ -38388,7 +38522,7 @@
   },
   "CDE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CDE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38544,8 +38678,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.438,
-   "quote_price": 13.265,
-   "quote_observed_at": "2026-12-08T16:32:34+00:00",
+   "quote_price": 13.2441,
+   "quote_observed_at": "2026-12-08T17:06:57+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.29,
@@ -38557,6 +38691,11 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 0.02,
+    "currency": "USD",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-02-17",
     "date_end": null,
@@ -38682,7 +38821,7 @@
   },
   "DT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "DT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38838,8 +38977,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.795,
-   "quote_price": 49.98,
-   "quote_observed_at": "2026-12-08T16:32:39+00:00",
+   "quote_price": 50.3,
+   "quote_observed_at": "2026-12-08T17:06:59+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.02,
@@ -38851,6 +38990,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-08",
     "date_end": null,
@@ -38976,7 +39116,7 @@
   },
   "GEHC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GEHC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39132,8 +39272,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.682,
-   "quote_price": 83.295,
-   "quote_observed_at": "2026-12-08T16:32:48+00:00",
+   "quote_price": 83.545,
+   "quote_observed_at": "2026-12-08T17:07:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.5,
@@ -39145,6 +39285,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -39270,7 +39411,7 @@
   },
   "INGR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "INGR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39426,8 +39567,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.64,
-   "quote_price": 87.065,
-   "quote_observed_at": "2026-12-08T16:32:07+00:00",
+   "quote_price": 86.89,
+   "quote_observed_at": "2026-12-08T17:06:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.32,
@@ -39439,6 +39580,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -39556,7 +39698,7 @@
   },
   "LUNR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "LUNR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39712,8 +39854,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.889,
-   "quote_price": 9.57,
-   "quote_observed_at": "2026-12-08T16:32:46+00:00",
+   "quote_price": 9.785,
+   "quote_observed_at": "2026-12-08T17:07:13+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 24.75,
@@ -39725,6 +39867,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-25",
     "date_end": null,
@@ -39850,7 +39993,7 @@
   },
   "MP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "MP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40006,8 +40149,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.108,
-   "quote_price": 35.725,
-   "quote_observed_at": "2026-12-08T16:32:56+00:00",
+   "quote_price": 35.92,
+   "quote_observed_at": "2026-12-08T17:07:13+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 22.24,
@@ -40019,6 +40162,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -40144,7 +40288,7 @@
   },
   "PTON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PTON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40300,8 +40444,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.427,
-   "quote_price": 5.52,
-   "quote_observed_at": "2026-12-08T16:33:09+00:00",
+   "quote_price": 5.505,
+   "quote_observed_at": "2026-12-08T17:07:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 14.12,
@@ -40313,6 +40457,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -40438,7 +40583,7 @@
   },
   "REGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "REGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40594,8 +40739,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.082,
-   "quote_price": 1046.39,
-   "quote_observed_at": "2026-12-08T16:33:19+00:00",
+   "quote_price": 1052.165,
+   "quote_observed_at": "2026-12-08T17:07:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.5,
@@ -40607,6 +40752,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-28",
     "date_end": null,
@@ -40732,7 +40878,7 @@
   },
   "RHM.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "RHM.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40888,11 +41034,16 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.549,
-   "quote_price": 771.3,
-   "quote_observed_at": "2026-12-08T16:18:19+00:00",
+   "quote_price": 771.0,
+   "quote_observed_at": "2026-12-08T16:37:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 11.5,
+    "currency": "EUR",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-03-10",
     "date_end": null,
@@ -41010,7 +41161,7 @@
   },
   "RKLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "RKLB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41166,8 +41317,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 3.157,
-   "quote_price": 54.565,
-   "quote_observed_at": "2026-12-08T16:33:21+00:00",
+   "quote_price": 55.9792,
+   "quote_observed_at": "2026-12-08T17:07:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.23,
@@ -41179,6 +41330,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -41304,7 +41456,7 @@
   },
   "SNAP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SNAP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41460,8 +41612,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.205,
-   "quote_price": 5.2453,
-   "quote_observed_at": "2026-12-08T16:33:14+00:00",
+   "quote_price": 5.24,
+   "quote_observed_at": "2026-12-08T17:07:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.06,
@@ -41473,6 +41625,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -41590,7 +41743,7 @@
   },
   "SZU.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "SZU.DE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -41771,11 +41924,12 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": -0.23,
-   "quote_price": 11.04,
-   "quote_observed_at": "2026-12-08T16:14:54+00:00",
+   "quote_price": 11.08,
+   "quote_observed_at": "2026-12-08T16:35:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-01-14",
     "date_end": null,
@@ -41901,7 +42055,7 @@
   },
   "VG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "VG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42057,8 +42211,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 11.485,
-   "quote_observed_at": "2026-12-08T16:33:37+00:00",
+   "quote_price": 11.455,
+   "quote_observed_at": "2026-12-08T17:07:33+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 72.64,
@@ -42070,6 +42224,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-01",
     "date_end": null,
@@ -42195,7 +42350,7 @@
   },
   "VRTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "VRTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42351,8 +42506,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.309,
-   "quote_price": 542.46,
-   "quote_observed_at": "2026-12-08T16:33:39+00:00",
+   "quote_price": 542.32,
+   "quote_observed_at": "2026-12-08T17:07:06+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.5899999,
@@ -42364,6 +42519,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-11",
     "date_end": null,
@@ -42489,7 +42645,7 @@
   },
   "IREN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "IREN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42645,8 +42801,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 4.426,
-   "quote_price": 12.8065,
-   "quote_observed_at": "2026-12-08T16:32:55+00:00",
+   "quote_price": 13.025,
+   "quote_observed_at": "2026-12-08T17:07:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 28.27,
@@ -42658,6 +42814,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-04",
     "date_end": null,
@@ -42783,7 +42940,7 @@
   },
   "PYPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "PYPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42939,8 +43096,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.282,
-   "quote_price": 57.715,
-   "quote_observed_at": "2026-12-08T16:33:16+00:00",
+   "quote_price": 57.49,
+   "quote_observed_at": "2026-12-08T17:07:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.92,
@@ -42952,6 +43109,11 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
+   "cash_dividend_per_listed_share": {
+    "amount": 0.56,
+    "currency": "USD",
+    "basis": "PROVIDER_TRAILING_ANNUAL_DIVIDEND_RATE"
+   },
    "earnings": {
     "date": "2027-02-02",
     "date_end": null,
@@ -43069,7 +43231,7 @@
   },
   "CBRS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "CBRS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43225,8 +43387,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 96.13,
-   "quote_observed_at": "2026-12-08T16:32:19+00:00",
+   "quote_price": 97.715,
+   "quote_observed_at": "2026-12-08T17:06:37+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 15.359998999999998,
@@ -43238,6 +43400,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-18",
     "date_end": null,
@@ -43347,7 +43510,7 @@
   },
   "GTLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "GTLB",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -43503,8 +43666,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.981,
-   "quote_price": 56.56,
-   "quote_observed_at": "2026-12-08T16:32:38+00:00",
+   "quote_price": 57.21,
+   "quote_observed_at": "2026-12-08T17:07:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.6,
@@ -43516,6 +43679,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-03-02",
     "date_end": null,
@@ -43641,7 +43805,7 @@
   },
   "AAOI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "AAOI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43797,8 +43961,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 4.107,
-   "quote_price": 33.7,
-   "quote_observed_at": "2026-12-08T16:32:14+00:00",
+   "quote_price": 34.065,
+   "quote_observed_at": "2026-12-08T17:06:16+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 21.97,
@@ -43810,6 +43974,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-25",
     "date_end": null,
@@ -43935,7 +44100,7 @@
   },
   "TTMI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-08T16:33:46.066987+00:00",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
    "symbol": "TTMI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44091,8 +44256,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.309,
-   "quote_price": 59.4,
-   "quote_observed_at": "2026-12-08T16:32:58+00:00",
+   "quote_price": 59.765,
+   "quote_observed_at": "2026-12-08T17:07:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.85,
@@ -44104,6 +44269,7 @@
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
    "earnings": {
     "date": "2027-02-03",
     "date_end": null,
@@ -44224,6 +44390,2671 @@
     "https://finance.yahoo.com/quote/TTMI/financials/",
     "https://finance.yahoo.com/quote/TTMI/balance-sheet/",
     "https://finance.yahoo.com/quote/TTMI/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "BIRK": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "BIRK",
+   "financial_period": "2026-06-30",
+   "period_ends": [
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31",
+    "2025-09-30"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 2261400000.0,
+    "operating_income": 565147000.0,
+    "net_income": 335890000.0,
+    "ebitda": 699319000.0,
+    "operating_cash_flow": 400342000.0,
+    "capex": 108965000.0,
+    "fcf": 291377000.0,
+    "stock_based_compensation": null,
+    "dividends": 0.0,
+    "depreciation": 128353000.0,
+    "debt": 1924665000.0,
+    "cash": 693635000.0,
+    "liabilities": 2861637000.0,
+    "shares": 165126204.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-06-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 400342000.0,
+     "capex": 108965000.0,
+     "net_income": 335890000.0,
+     "reported_fcf": 291377000.0,
+     "net_income_common": 335890000.0,
+     "revenue": 2261400000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-09-30",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 384300000.0,
+     "capex": 84955000.0,
+     "net_income": 348327000.0,
+     "reported_fcf": 299345000.0,
+     "net_income_common": 348327000.0,
+     "revenue": 2092730000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-09-30",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 428701000.0,
+     "capex": 73900000.0,
+     "net_income": 191602000.0,
+     "reported_fcf": 354801000.0,
+     "net_income_common": 191602000.0,
+     "revenue": 1800408000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-09-30",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 358733000.0,
+     "capex": 102947000.0,
+     "net_income": 75022000.0,
+     "reported_fcf": 255786000.0,
+     "net_income_common": 75022000.0,
+     "revenue": 1486621000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-09-30",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 234136000.0,
+     "capex": 72591000.0,
+     "net_income": 187111000.0,
+     "reported_fcf": 161545000.0,
+     "net_income_common": 187111000.0,
+     "revenue": 1239551000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "EUR",
+   "currency": "USD",
+   "beta": 1.167,
+   "quote_price": 31.645,
+   "quote_observed_at": "2026-12-08T17:06:54+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 13.71,
+    "days_to_cover": 3.47,
+    "shares": 6671014.0,
+    "prior_month_shares": 7590884.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -12.118087959188939,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2026-12-10",
+    "date_end": null,
+    "estimated": false,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 16.23643085345099,
+   "share_change_pct": -2.088677350607071,
+   "annual_fcf_growth_pct": -15.630170151718847,
+   "revenue_growth_periods": [
+    "2025-09-30",
+    "2024-09-30"
+   ],
+   "share_change_periods": [
+    "2025-09-30",
+    "2024-09-30"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2025-09-30",
+     "value": 299345000.0
+    },
+    {
+     "period": "2024-09-30",
+     "value": 354801000.0
+    },
+    {
+     "period": "2023-09-30",
+     "value": 255786000.0
+    },
+    {
+     "period": "2022-09-30",
+     "value": 161545000.0
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-09-30",
+     "value": null
+    },
+    {
+     "period": "2024-09-30",
+     "value": null
+    },
+    {
+     "period": "2023-09-30",
+     "value": null
+    },
+    {
+     "period": "2022-09-30",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-09-30",
+     "value": 348327000.0
+    },
+    {
+     "period": "2024-09-30",
+     "value": 191602000.0
+    },
+    {
+     "period": "2023-09-30",
+     "value": 75022000.0
+    },
+    {
+     "period": "2022-09-30",
+     "value": 187111000.0
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-09-30",
+     "value": 2092730000.0
+    },
+    {
+     "period": "2024-09-30",
+     "value": 1800408000.0
+    },
+    {
+     "period": "2023-09-30",
+     "value": 1486621000.0
+    },
+    {
+     "period": "2022-09-30",
+     "value": 1239551000.0
+    }
+   ],
+   "listed_class_shares": 165126204.0,
+   "implied_shares": 165126204.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2025-09-30",
+    "2024-09-30"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/BIRK/cash-flow/",
+    "https://finance.yahoo.com/quote/BIRK/financials/",
+    "https://finance.yahoo.com/quote/BIRK/balance-sheet/",
+    "https://finance.yahoo.com/quote/BIRK/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "CROX": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "CROX",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 4101148000.0,
+    "operating_income": 924846000.0,
+    "net_income": 664363000.0,
+    "ebitda": 1011025000.0,
+    "operating_cash_flow": 813719000.0,
+    "capex": 59726000.0,
+    "fcf": 753993000.0,
+    "stock_based_compensation": 44685000.0,
+    "dividends": 0.0,
+    "depreciation": 81820000.0,
+    "debt": 1663118000.0,
+    "cash": 163457000.0,
+    "liabilities": 2935664000.0,
+    "shares": 45725039.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 813719000.0,
+     "capex": 59726000.0,
+     "net_income": 664363000.0,
+     "reported_fcf": 753993000.0,
+     "net_income_common": 664363000.0,
+     "revenue": 4101148000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 710431000.0,
+     "capex": 51231000.0,
+     "net_income": -81198000.0,
+     "reported_fcf": 659200000.0,
+     "net_income_common": -81198000.0,
+     "revenue": 4040647000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 992486000.0,
+     "capex": 69347000.0,
+     "net_income": 950071000.0,
+     "reported_fcf": 923139000.0,
+     "net_income_common": 950071000.0,
+     "revenue": 4102108000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 930444000.0,
+     "capex": 115625000.0,
+     "net_income": 792566000.0,
+     "reported_fcf": 814819000.0,
+     "net_income_common": 792566000.0,
+     "revenue": 3962347000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 603142000.0,
+     "capex": 104190000.0,
+     "net_income": 540159000.0,
+     "reported_fcf": 498952000.0,
+     "net_income_common": 540159000.0,
+     "revenue": 3554985000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2021-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": null,
+     "capex": null,
+     "net_income": null,
+     "reported_fcf": null,
+     "net_income_common": null,
+     "revenue": null,
+     "preferred_cash_paid": 0.0,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 1.457,
+   "quote_price": 158.36,
+   "quote_observed_at": "2026-12-08T17:06:19+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 10.459999999999999,
+    "days_to_cover": 2.58,
+    "shares": 3490583.0,
+    "prior_month_shares": 4549664.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -23.27822450185333,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-02-11",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": -1.4982784461062493,
+   "share_change_pct": -11.15044247787611,
+   "annual_fcf_growth_pct": -28.591468890383787,
+   "revenue_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "share_change_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2025-12-31",
+     "value": 659200000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 923139000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 814819000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 498952000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-12-31",
+     "value": 36701000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 33053000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 29072000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 31303000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-12-31",
+     "value": -81198000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 950071000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 792566000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 540159000.0
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-12-31",
+     "value": 4040647000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 4102108000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 3962347000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 3554985000.0
+    }
+   ],
+   "listed_class_shares": 45725039.0,
+   "implied_shares": 45725039.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/CROX/cash-flow/",
+    "https://finance.yahoo.com/quote/CROX/financials/",
+    "https://finance.yahoo.com/quote/CROX/balance-sheet/",
+    "https://finance.yahoo.com/quote/CROX/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "DECK": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "DECK",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 5577003000.0,
+    "operating_income": 1315852000.0,
+    "net_income": 1059823000.0,
+    "ebitda": 1450777000.0,
+    "operating_cash_flow": 1128460000.0,
+    "capex": 75867000.0,
+    "fcf": 1052593000.0,
+    "stock_based_compensation": 46051000.0,
+    "dividends": 0.0,
+    "depreciation": 72638000.0,
+    "debt": 539520000.0,
+    "cash": 1209722000.0,
+    "liabilities": 1626959000.0,
+    "shares": 133479987.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1128460000.0,
+     "capex": 75867000.0,
+     "net_income": 1059823000.0,
+     "reported_fcf": 1052593000.0,
+     "net_income_common": 1059823000.0,
+     "revenue": 5577003000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2026-03-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1181955000.0,
+     "capex": 84623000.0,
+     "net_income": 1024071000.0,
+     "reported_fcf": 1097332000.0,
+     "net_income_common": 1024071000.0,
+     "revenue": 5472296000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-03-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1044523000.0,
+     "capex": 86171000.0,
+     "net_income": 966091000.0,
+     "reported_fcf": 958352000.0,
+     "net_income_common": 966091000.0,
+     "revenue": 4985612000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-03-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1033184000.0,
+     "capex": 89365000.0,
+     "net_income": 759563000.0,
+     "reported_fcf": 943819000.0,
+     "net_income_common": 759563000.0,
+     "revenue": 4287763000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-03-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 537422000.0,
+     "capex": 81025000.0,
+     "net_income": 516822000.0,
+     "reported_fcf": 456397000.0,
+     "net_income_common": 516822000.0,
+     "revenue": 3627286000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 1.089,
+   "quote_price": 75.2649,
+   "quote_observed_at": "2026-12-08T17:06:41+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 8.1099994,
+    "days_to_cover": 2.74,
+    "shares": 9616172.0,
+    "prior_month_shares": 10812778.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -11.066591767629008,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-01-28",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 9.761770470706498,
+   "share_change_pct": -6.806213007902739,
+   "annual_fcf_growth_pct": 14.501978396246894,
+   "revenue_growth_periods": [
+    "2026-03-31",
+    "2025-03-31"
+   ],
+   "share_change_periods": [
+    "2026-03-31",
+    "2025-03-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2026-03-31",
+     "value": 1097332000.0
+    },
+    {
+     "period": "2025-03-31",
+     "value": 958352000.0
+    },
+    {
+     "period": "2024-03-31",
+     "value": 943819000.0
+    },
+    {
+     "period": "2023-03-31",
+     "value": 456397000.0
+    },
+    {
+     "period": "2022-03-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2026-03-31",
+     "value": 44835000.0
+    },
+    {
+     "period": "2025-03-31",
+     "value": 37943000.0
+    },
+    {
+     "period": "2024-03-31",
+     "value": 37288000.0
+    },
+    {
+     "period": "2023-03-31",
+     "value": 26897000.0
+    },
+    {
+     "period": "2022-03-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2026-03-31",
+     "value": 1024071000.0
+    },
+    {
+     "period": "2025-03-31",
+     "value": 966091000.0
+    },
+    {
+     "period": "2024-03-31",
+     "value": 759563000.0
+    },
+    {
+     "period": "2023-03-31",
+     "value": 516822000.0
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2026-03-31",
+     "value": 5472296000.0
+    },
+    {
+     "period": "2025-03-31",
+     "value": 4985612000.0
+    },
+    {
+     "period": "2024-03-31",
+     "value": 4287763000.0
+    },
+    {
+     "period": "2023-03-31",
+     "value": 3627286000.0
+    }
+   ],
+   "listed_class_shares": 133479987.0,
+   "implied_shares": 133479987.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2026-03-31",
+    "2025-03-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/DECK/cash-flow/",
+    "https://finance.yahoo.com/quote/DECK/financials/",
+    "https://finance.yahoo.com/quote/DECK/balance-sheet/",
+    "https://finance.yahoo.com/quote/DECK/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "HCA": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "HCA",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 76217000000.0,
+    "operating_income": 12052000000.0,
+    "net_income": 6776000000.0,
+    "ebitda": 15861000000.0,
+    "operating_cash_flow": 11169000000.0,
+    "capex": 5196000000.0,
+    "fcf": 5973000000.0,
+    "stock_based_compensation": 404000000.0,
+    "dividends": -681000000.0,
+    "depreciation": 3739000000.0,
+    "debt": 52426000000.0,
+    "cash": 908000000.0,
+    "liabilities": 68051000000.0,
+    "shares": 208892500.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 11169000000.0,
+     "capex": 5196000000.0,
+     "net_income": 6776000000.0,
+     "reported_fcf": 5973000000.0,
+     "net_income_common": 6776000000.0,
+     "revenue": 76217000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -681000000.0,
+     "dividends_total": -681000000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 12636000000.0,
+     "capex": 4944000000.0,
+     "net_income": 6784000000.0,
+     "reported_fcf": 7692000000.0,
+     "net_income_common": 6784000000.0,
+     "revenue": 73142000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -679000000.0,
+     "dividends_total": -679000000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 10514000000.0,
+     "capex": 4875000000.0,
+     "net_income": 5760000000.0,
+     "reported_fcf": 5639000000.0,
+     "net_income_common": 5760000000.0,
+     "revenue": 68061000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -690000000.0,
+     "dividends_total": -690000000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 9431000000.0,
+     "capex": 4744000000.0,
+     "net_income": 5242000000.0,
+     "reported_fcf": 4687000000.0,
+     "net_income_common": 5242000000.0,
+     "revenue": 61894000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -661000000.0,
+     "dividends_total": -661000000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 8522000000.0,
+     "capex": 4395000000.0,
+     "net_income": 5643000000.0,
+     "reported_fcf": 4127000000.0,
+     "net_income_common": 5643000000.0,
+     "revenue": 56719000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -653000000.0,
+     "dividends_total": -653000000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 1.08,
+   "quote_price": 464.095,
+   "quote_observed_at": "2026-12-08T17:06:46+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 3.65,
+    "days_to_cover": 3.52,
+    "shares": 4866843.0,
+    "prior_month_shares": 4906014.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -0.7984282148399857,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-01-26",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 7.465361954717098,
+   "share_change_pct": -10.151275254878966,
+   "annual_fcf_growth_pct": 36.40716439084943,
+   "revenue_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "share_change_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2025-12-31",
+     "value": 7692000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 5639000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 4687000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 4127000000.0
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-12-31",
+     "value": 401000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 360000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 262000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 341000000.0
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-12-31",
+     "value": 6784000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 5760000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 5242000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 5643000000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-12-31",
+     "value": 73142000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 68061000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 61894000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 56719000000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "listed_class_shares": 208892500.0,
+   "implied_shares": 208892500.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/HCA/cash-flow/",
+    "https://finance.yahoo.com/quote/HCA/financials/",
+    "https://finance.yahoo.com/quote/HCA/balance-sheet/",
+    "https://finance.yahoo.com/quote/HCA/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "MOH": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "MOH",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 41588000000.0,
+    "operating_income": 265000000.0,
+    "net_income": -48000000.0,
+    "ebitda": 426000000.0,
+    "operating_cash_flow": 331000000.0,
+    "capex": null,
+    "fcf": 238000000.0,
+    "stock_based_compensation": 105000000.0,
+    "dividends": 0.0,
+    "depreciation": 161000000.0,
+    "debt": 3950000000.0,
+    "cash": 4479000000.0,
+    "liabilities": 11497000000.0,
+    "shares": 52200000.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 331000000.0,
+     "capex": null,
+     "net_income": -48000000.0,
+     "reported_fcf": 238000000.0,
+     "net_income_common": -48000000.0,
+     "revenue": 41588000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": -535000000.0,
+     "capex": 101000000.0,
+     "net_income": 472000000.0,
+     "reported_fcf": -636000000.0,
+     "net_income_common": 472000000.0,
+     "revenue": 43052000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 644000000.0,
+     "capex": 100000000.0,
+     "net_income": 1179000000.0,
+     "reported_fcf": 544000000.0,
+     "net_income_common": 1179000000.0,
+     "revenue": 38627000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1662000000.0,
+     "capex": 84000000.0,
+     "net_income": 1091000000.0,
+     "reported_fcf": 1578000000.0,
+     "net_income_common": 1091000000.0,
+     "revenue": 32529000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 773000000.0,
+     "capex": 91000000.0,
+     "net_income": 792000000.0,
+     "reported_fcf": 682000000.0,
+     "net_income_common": 792000000.0,
+     "revenue": 30883000000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 0.728,
+   "quote_price": 210.24,
+   "quote_observed_at": "2026-12-08T17:05:04+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 6.5799996,
+    "days_to_cover": 3.04,
+    "shares": 2952834.0,
+    "prior_month_shares": 2993244.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -1.350040290734733,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-02-02",
+    "date_end": null,
+    "estimated": false,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 11.45571750330081,
+   "share_change_pct": -8.214285714285719,
+   "annual_fcf_growth_pct": -216.91176470588235,
+   "revenue_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "share_change_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "cash_flow_calculation": "YAHOO_REPORTED_FCF",
+   "annual_fcf_series": [
+    {
+     "period": "2025-12-31",
+     "value": -636000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 544000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 1578000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 682000000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-12-31",
+     "value": 47000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 116000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 115000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 103000000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-12-31",
+     "value": 472000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 1179000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 1091000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 792000000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-12-31",
+     "value": 43052000000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 38627000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 32529000000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 30883000000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "listed_class_shares": 52200000.0,
+   "implied_shares": 52200000.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/MOH/cash-flow/",
+    "https://finance.yahoo.com/quote/MOH/financials/",
+    "https://finance.yahoo.com/quote/MOH/balance-sheet/",
+    "https://finance.yahoo.com/quote/MOH/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "PAYC": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "PAYC",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 2191100000.0,
+    "operating_income": 731500000.0,
+    "net_income": 510100000.0,
+    "ebitda": 944800000.0,
+    "operating_cash_flow": 810000000.0,
+    "capex": 155400000.0,
+    "fcf": 654600000.0,
+    "stock_based_compensation": 78900000.0,
+    "dividends": -72900000.0,
+    "depreciation": 201300000.0,
+    "debt": 823500000.0,
+    "cash": 193900000.0,
+    "liabilities": 5381900000.0,
+    "shares": 45034789.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 810000000.0,
+     "capex": 155400000.0,
+     "net_income": 510100000.0,
+     "reported_fcf": 654600000.0,
+     "net_income_common": 510100000.0,
+     "revenue": 2191100000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -72900000.0,
+     "dividends_total": -72900000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 678900000.0,
+     "capex": 275400000.0,
+     "net_income": 453400000.0,
+     "reported_fcf": 403500000.0,
+     "net_income_common": 453400000.0,
+     "revenue": 2051700000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -84800000.0,
+     "dividends_total": -84800000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 533900000.0,
+     "capex": 197300000.0,
+     "net_income": 502000000.0,
+     "reported_fcf": 336600000.0,
+     "net_income_common": 502000000.0,
+     "revenue": 1883200000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -84800000.0,
+     "dividends_total": -84800000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 485000000.0,
+     "capex": 196800000.0,
+     "net_income": 340800000.0,
+     "reported_fcf": 288200000.0,
+     "net_income_common": 340800000.0,
+     "revenue": 1693700000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": -64800000.0,
+     "dividends_total": -64800000.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 365100000.0,
+     "capex": 136800000.0,
+     "net_income": 281400000.0,
+     "reported_fcf": 228300000.0,
+     "net_income_common": 281400000.0,
+     "revenue": 1375200000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": 0.0,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 0.749,
+   "quote_price": 259.44,
+   "quote_observed_at": "2026-12-08T17:04:11+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 4.8499998,
+    "days_to_cover": 2.48,
+    "shares": 1877796.0,
+    "prior_month_shares": 2480096.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -24.285350244506667,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "CASH_FLOW_STATEMENT",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-02-10",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 8.947536108751052,
+   "share_change_pct": -1.836543335090901,
+   "annual_fcf_growth_pct": 19.875222816399287,
+   "revenue_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "share_change_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2025-12-31",
+     "value": 403500000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 336600000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 288200000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 228300000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-12-31",
+     "value": 118700000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": -22900000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 129800000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 94900000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-12-31",
+     "value": 453400000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 502000000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 340800000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 281400000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-12-31",
+     "value": 2051700000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 1883200000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 1693700000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 1375200000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "listed_class_shares": 45034789.0,
+   "implied_shares": 45034789.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/PAYC/cash-flow/",
+    "https://finance.yahoo.com/quote/PAYC/financials/",
+    "https://finance.yahoo.com/quote/PAYC/balance-sheet/",
+    "https://finance.yahoo.com/quote/PAYC/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "SFM": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "SFM",
+   "financial_period": "2026-09-30",
+   "period_ends": [
+    "2026-09-30",
+    "2026-06-30",
+    "2026-03-31",
+    "2025-12-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 9108394000.0,
+    "operating_income": 667986000.0,
+    "net_income": 496165000.0,
+    "ebitda": 1009427000.0,
+    "operating_cash_flow": 693654000.0,
+    "capex": 356396000.0,
+    "fcf": 337258000.0,
+    "stock_based_compensation": 28523000.0,
+    "dividends": 0.0,
+    "depreciation": 339294000.0,
+    "debt": 2235561000.0,
+    "cash": 228664000.0,
+    "liabilities": 2929733000.0,
+    "shares": 92232635.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-09-30",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 693654000.0,
+     "capex": 356396000.0,
+     "net_income": 496165000.0,
+     "reported_fcf": 337258000.0,
+     "net_income_common": 496165000.0,
+     "revenue": 9108394000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 715998000.0,
+     "capex": 248267000.0,
+     "net_income": 523670000.0,
+     "reported_fcf": 467731000.0,
+     "net_income_common": 523670000.0,
+     "revenue": 8806159000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 645214000.0,
+     "capex": 230375000.0,
+     "net_income": 380601000.0,
+     "reported_fcf": 414839000.0,
+     "net_income_common": 380601000.0,
+     "revenue": 7719290000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 465068000.0,
+     "capex": 225310000.0,
+     "net_income": 258856000.0,
+     "reported_fcf": 239758000.0,
+     "net_income_common": 258856000.0,
+     "revenue": 6837384000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-12-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 371329000.0,
+     "capex": 124010000.0,
+     "net_income": 261164000.0,
+     "reported_fcf": 247319000.0,
+     "net_income_common": 261164000.0,
+     "revenue": 6404223000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 0.785,
+   "quote_price": 51.4851,
+   "quote_observed_at": "2026-12-08T17:07:23+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 13.19,
+    "days_to_cover": 2.2,
+    "shares": 9356290.0,
+    "prior_month_shares": 12332481.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -24.13294616063062,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-02-17",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 14.079908903539051,
+   "share_change_pct": -3.353998078243603,
+   "annual_fcf_growth_pct": 12.750006629077792,
+   "revenue_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "share_change_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2025-12-31",
+     "value": 467731000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 414839000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 239758000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 247319000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2025-12-31",
+     "value": 31103000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 28417000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 18898000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 16603000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2025-12-31",
+     "value": 523670000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 380601000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 258856000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 261164000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2025-12-31",
+     "value": 8806159000.0
+    },
+    {
+     "period": "2024-12-31",
+     "value": 7719290000.0
+    },
+    {
+     "period": "2023-12-31",
+     "value": 6837384000.0
+    },
+    {
+     "period": "2022-12-31",
+     "value": 6404223000.0
+    },
+    {
+     "period": "2021-12-31",
+     "value": null
+    }
+   ],
+   "listed_class_shares": 92232635.0,
+   "implied_shares": 92232635.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2025-12-31",
+    "2024-12-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/SFM/cash-flow/",
+    "https://finance.yahoo.com/quote/SFM/financials/",
+    "https://finance.yahoo.com/quote/SFM/balance-sheet/",
+    "https://finance.yahoo.com/quote/SFM/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "VEEV": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "VEEV",
+   "financial_period": "2026-07-31",
+   "period_ends": [
+    "2026-07-31",
+    "2026-04-30",
+    "2026-01-31",
+    "2025-10-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 3458098000.0,
+    "operating_income": 1034859000.0,
+    "net_income": 1014772000.0,
+    "ebitda": 1075341000.0,
+    "operating_cash_flow": 1665459000.0,
+    "capex": null,
+    "fcf": 1665459000.0,
+    "stock_based_compensation": 494589000.0,
+    "dividends": 0.0,
+    "depreciation": 40482000.0,
+    "debt": 151695000.0,
+    "cash": 1812012000.0,
+    "liabilities": 1628774000.0,
+    "shares": 163769007.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-07-31",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1665459000.0,
+     "capex": null,
+     "net_income": 1014772000.0,
+     "reported_fcf": 1665459000.0,
+     "net_income_common": 1014772000.0,
+     "revenue": 3458098000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": 0.0,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2026-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1415225000.0,
+     "capex": null,
+     "net_income": 908906000.0,
+     "reported_fcf": 1415225000.0,
+     "net_income_common": 908906000.0,
+     "revenue": 3195311000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1090051000.0,
+     "capex": null,
+     "net_income": 714138000.0,
+     "reported_fcf": 1090051000.0,
+     "net_income_common": 714138000.0,
+     "revenue": 2746619000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 911339000.0,
+     "capex": null,
+     "net_income": 525705000.0,
+     "reported_fcf": 911339000.0,
+     "net_income_common": 525705000.0,
+     "revenue": 2363673000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 780470000.0,
+     "capex": null,
+     "net_income": 487706000.0,
+     "reported_fcf": 780470000.0,
+     "net_income_common": 487706000.0,
+     "revenue": 2155060000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 0.923,
+   "quote_price": 276.46,
+   "quote_observed_at": "2026-12-08T17:07:29+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 2.6400002,
+    "days_to_cover": 2.66,
+    "shares": 3954499.0,
+    "prior_month_shares": 4203799.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -5.930350142811303,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-03-10",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 16.33615729010831,
+   "share_change_pct": 0.7346870234399505,
+   "annual_fcf_growth_pct": 29.831081298031002,
+   "revenue_growth_periods": [
+    "2026-01-31",
+    "2025-01-31"
+   ],
+   "share_change_periods": [
+    "2026-01-31",
+    "2025-01-31"
+   ],
+   "cash_flow_calculation": "YAHOO_REPORTED_FCF",
+   "annual_fcf_series": [
+    {
+     "period": "2026-01-31",
+     "value": 1415225000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 1090051000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 911339000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 780470000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2026-01-31",
+     "value": 472703000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 437350000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 393733000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 351907000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2026-01-31",
+     "value": 908906000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 714138000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 525705000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 487706000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2026-01-31",
+     "value": 3195311000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 2746619000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 2363673000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 2155060000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "listed_class_shares": 163769007.0,
+   "implied_shares": 163769007.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2026-01-31",
+    "2025-01-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/VEEV/cash-flow/",
+    "https://finance.yahoo.com/quote/VEEV/financials/",
+    "https://finance.yahoo.com/quote/VEEV/balance-sheet/",
+    "https://finance.yahoo.com/quote/VEEV/key-statistics/"
+   ],
+   "last_earnings": null
+  },
+  "ZM": {
+   "schema": "dynamic-analysis-v1",
+   "fetched_at": "2026-12-08T17:07:43.444202+00:00",
+   "symbol": "ZM",
+   "financial_period": "2026-07-31",
+   "period_ends": [
+    "2026-07-31",
+    "2026-04-30",
+    "2026-01-31",
+    "2025-10-31"
+   ],
+   "basis": "TTM",
+   "inputs": {
+    "revenue": 4993050000.0,
+    "operating_income": 1185095000.0,
+    "net_income": 3255075000.0,
+    "ebitda": -1389326000.0,
+    "operating_cash_flow": 2000208000.0,
+    "capex": 75075000.0,
+    "fcf": 1925133000.0,
+    "stock_based_compensation": 729245000.0,
+    "dividends": null,
+    "depreciation": 130464000.0,
+    "debt": 60272000.0,
+    "cash": 931992000.0,
+    "liabilities": 2281785000.0,
+    "shares": 261108953.0
+   },
+   "equity_periods": [
+    {
+     "period": "2026-07-31",
+     "basis": "TTM",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 2000208000.0,
+     "capex": 75075000.0,
+     "net_income": 3255075000.0,
+     "reported_fcf": 1925133000.0,
+     "net_income_common": 3255075000.0,
+     "revenue": 4993050000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2026-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1989048000.0,
+     "capex": 65461000.0,
+     "net_income": 1900148000.0,
+     "reported_fcf": 1923587000.0,
+     "net_income_common": 1900148000.0,
+     "revenue": 4868769000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2025-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1945308000.0,
+     "capex": 136560000.0,
+     "net_income": 1010238000.0,
+     "reported_fcf": 1808748000.0,
+     "net_income_common": 1010238000.0,
+     "revenue": 4665433000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": null,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2024-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1598836000.0,
+     "capex": 126953000.0,
+     "net_income": 637462000.0,
+     "reported_fcf": 1471883000.0,
+     "net_income_common": 637462000.0,
+     "revenue": 4527224000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2023-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": 1290262000.0,
+     "capex": 115094000.0,
+     "net_income": 103711000.0,
+     "reported_fcf": 1175168000.0,
+     "net_income_common": 103704000.0,
+     "revenue": 4392960000.0,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    },
+    {
+     "period": "2022-01-31",
+     "basis": "FY",
+     "scope": "REPORTED",
+     "earnings_scope": "REPORTED",
+     "revenue_scope": "REPORTED",
+     "operating_cash_flow": null,
+     "capex": null,
+     "net_income": null,
+     "reported_fcf": null,
+     "net_income_common": null,
+     "revenue": null,
+     "preferred_cash_paid": null,
+     "preferred_earnings_deduction": null,
+     "preferred_outstanding": 0.0,
+     "has_discontinued_operations": false,
+     "discontinued_material": false,
+     "discontinued_net_income": null,
+     "discontinued_operating_cash_flow": null,
+     "discontinued_investing_cash_flow": null,
+     "discontinued_cash_flow": null,
+     "common_dividends_paid": null,
+     "dividends_total": null,
+     "source": "YAHOO_STATEMENT_ROWS"
+    }
+   ],
+   "financial_currency": "USD",
+   "currency": "USD",
+   "beta": 0.998,
+   "quote_price": 94.855,
+   "quote_observed_at": "2026-12-08T17:07:36+00:00",
+   "quote_type": "EQUITY",
+   "short_interest": {
+    "pct_float": 2.35,
+    "days_to_cover": 2.23,
+    "shares": 6115865.0,
+    "prior_month_shares": 6210824.0,
+    "settlement_date": "2026-11-13",
+    "change_pct": -1.5289275625907317,
+    "source": "YAHOO_EXCHANGE_REPORTED"
+   },
+   "dividends_basis": null,
+   "cash_dividend_per_listed_share": null,
+   "earnings": {
+    "date": "2027-02-25",
+    "date_end": null,
+    "estimated": true,
+    "source": "YAHOO"
+   },
+   "shares_basis": "YAHOO_CURRENT_SNAPSHOT_UNDATED",
+   "shares_asof": null,
+   "revenue_growth_pct": 4.358352161524981,
+   "share_change_pct": -3.340559670819798,
+   "annual_fcf_growth_pct": 6.349087877360482,
+   "revenue_growth_periods": [
+    "2026-01-31",
+    "2025-01-31"
+   ],
+   "share_change_periods": [
+    "2026-01-31",
+    "2025-01-31"
+   ],
+   "cash_flow_calculation": "OCF_MINUS_ABS_CAPEX",
+   "annual_fcf_series": [
+    {
+     "period": "2026-01-31",
+     "value": 1923587000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 1808748000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 1471883000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 1175168000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "annual_sbc_series": [
+    {
+     "period": "2026-01-31",
+     "value": 760776000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 931309000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 1057161000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 1285752000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "annual_net_income_series": [
+    {
+     "period": "2026-01-31",
+     "value": 1900148000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 1010238000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 637462000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 103711000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "annual_revenue_series": [
+    {
+     "period": "2026-01-31",
+     "value": 4868769000.0
+    },
+    {
+     "period": "2025-01-31",
+     "value": 4665433000.0
+    },
+    {
+     "period": "2024-01-31",
+     "value": 4527224000.0
+    },
+    {
+     "period": "2023-01-31",
+     "value": 4392960000.0
+    },
+    {
+     "period": "2022-01-31",
+     "value": null
+    }
+   ],
+   "listed_class_shares": 261108953.0,
+   "implied_shares": 289587390.0,
+   "diluted_average_shares": null,
+   "cash_growth_periods": [
+    "2026-01-31",
+    "2025-01-31"
+   ],
+   "source_urls": [
+    "https://finance.yahoo.com/quote/ZM/cash-flow/",
+    "https://finance.yahoo.com/quote/ZM/financials/",
+    "https://finance.yahoo.com/quote/ZM/balance-sheet/",
+    "https://finance.yahoo.com/quote/ZM/key-statistics/"
    ],
    "last_earnings": null
   }

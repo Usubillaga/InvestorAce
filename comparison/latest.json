@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-08T16:41:12.774820+00:00",
- "universe_count": 161,
+ "generated_at": "2026-12-08T17:15:12.834202+00:00",
+ "universe_count": 170,
  "rows": [
   {
    "ticker": "AAOI",
@@ -169,7 +169,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-08T16:41:12.774820+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -329,7 +329,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-08T16:41:12.774820+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -4262,6 +4262,23 @@
    ]
   },
   {
+   "ticker": "BIRK",
+   "listing": "BIRK",
+   "name": "BIRK",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "BKNG",
    "listing": "BKNG",
    "name": "Booking Holdings Inc.",
@@ -6634,6 +6651,23 @@
    ]
   },
   {
+   "ticker": "CROX",
+   "listing": "CROX",
+   "name": "CROX",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "CRWV",
    "listing": "CRWV",
    "name": "CoreWeave, Inc.",
@@ -7422,6 +7456,23 @@
      "url": "https://finance.yahoo.com/quote/CVX/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "DECK",
+   "listing": "DECK",
+   "name": "DECK",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "DIS",
@@ -8695,7 +8746,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-08T14:28:38.698493+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -9459,7 +9510,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-08T14:28:38.698493+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -10878,6 +10929,23 @@
      "url": "https://finance.yahoo.com/quote/GTLB/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "HCA",
+   "listing": "HCA",
+   "name": "HCA",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "HIMS",
@@ -14061,6 +14129,23 @@
    ]
   },
   {
+   "ticker": "MOH",
+   "listing": "MOH",
+   "name": "MOH",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "MP",
    "listing": "MP",
    "name": "MP Materials Corp.",
@@ -15650,7 +15735,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-08T14:28:38.698493+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -17067,6 +17152,23 @@
      "url": "https://finance.yahoo.com/quote/OXY/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "PAYC",
+   "listing": "PAYC",
+   "name": "PAYC",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "PAYX",
@@ -19922,7 +20024,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-08T14:28:38.698493+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -20547,6 +20649,23 @@
      "url": "https://finance.yahoo.com/quote/SE/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "SFM",
+   "listing": "SFM",
+   "name": "SFM",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "SITE",
@@ -22898,7 +23017,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-08T14:28:38.698493+00:00",
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -23523,6 +23642,23 @@
      "url": "https://finance.yahoo.com/quote/UPST/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "VEEV",
+   "listing": "VEEV",
+   "name": "VEEV",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "VG",
@@ -25107,6 +25243,23 @@
      "url": "https://finance.yahoo.com/quote/YETI/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ZM",
+   "listing": "ZM",
+   "name": "ZM",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-08T17:15:12.834202+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ZTS",

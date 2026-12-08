@@ -7307,5 +7307,429 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "BIRK": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    2092730000.0,
+    1800408000.0,
+    1486621000.0,
+    1239551000.0
+   ],
+   "gross_profit": [
+    1239706000.0,
+    1060677000.0,
+    925793000.0,
+    749802000.0
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    607220000.0,
+    540799000.0,
+    558669000.0,
+    366726000.0
+   ],
+   "capex": [
+    84955000.0,
+    73900000.0,
+    102947000.0,
+    72591000.0
+   ],
+   "dep_amort": [
+    113539000.0,
+    101291000.0,
+    83413000.0,
+    81261000.0
+   ],
+   "tax_rate": 0.25884718498659515,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 980357000.0,
+   "shares": 183906056.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "CROX": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    4040647000.0,
+    4102108000.0,
+    3962347000.0,
+    3554985000.0
+   ],
+   "gross_profit": [
+    2357055000.0,
+    2410258000.0,
+    2210010000.0,
+    1860282000.0
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    1435580000.0,
+    1338032000.0,
+    1151064000.0,
+    982706000.0
+   ],
+   "capex": [
+    51231000.0,
+    69347000.0,
+    115625000.0,
+    104190000.0,
+    null
+   ],
+   "dep_amort": [
+    79282000.0,
+    69840000.0,
+    54304000.0,
+    39229000.0,
+    null
+   ],
+   "tax_rate": 0.6,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 1483495000.0,
+   "shares": 50200000.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "DECK": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    5472296000.0,
+    4985612000.0,
+    4287763000.0,
+    3627286000.0
+   ],
+   "gross_profit": [
+    3157726000.0,
+    2885663000.0,
+    2385488000.0,
+    1825370000.0
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    1894823000.0,
+    1706571000.0,
+    1457974000.0,
+    1172619000.0
+   ],
+   "capex": [
+    84623000.0,
+    86171000.0,
+    89365000.0,
+    81025000.0,
+    null
+   ],
+   "dep_amort": [
+    75773000.0,
+    69353000.0,
+    57587000.0,
+    47345000.0,
+    null
+   ],
+   "tax_rate": 0.22790638410803735,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -1532055000.0,
+   "shares": 139978000.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "HCA": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    73142000000.0,
+    68061000000.0,
+    61894000000.0,
+    56719000000.0,
+    null
+   ],
+   "gross_profit": [
+    31374000000.0,
+    28678000000.0,
+    25579000000.0,
+    23177000000.0,
+    null
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    null,
+    31170000000.0,
+    29487000000.0,
+    27685000000.0,
+    26779000000.0
+   ],
+   "capex": [
+    4944000000.0,
+    4875000000.0,
+    4744000000.0,
+    4395000000.0
+   ],
+   "dep_amort": [
+    3523000000.0,
+    3312000000.0,
+    3077000000.0,
+    2969000000.0
+   ],
+   "tax_rate": 0.20850284784377543,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 47657000000.0,
+   "shares": 224605100.0,
+   "norm_years_available": 2,
+   "capex_years_available": 4
+  }
+ },
+ "MOH": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    43052000000.0,
+    38627000000.0,
+    32529000000.0,
+    30883000000.0,
+    null
+   ],
+   "gross_profit": [
+    4075000000.0,
+    4736000000.0,
+    4334000000.0,
+    3926000000.0,
+    null
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    3009000000.0,
+    2743000000.0,
+    2462000000.0,
+    2311000000.0,
+    null
+   ],
+   "capex": [
+    101000000.0,
+    100000000.0,
+    84000000.0,
+    91000000.0,
+    null
+   ],
+   "dep_amort": [
+    195000000.0,
+    186000000.0,
+    171000000.0,
+    176000000.0,
+    null
+   ],
+   "tax_rate": 0.19864176570458403,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -298000000.0,
+   "shares": 51400000.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "PAYC": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    2051700000.0,
+    1883200000.0,
+    1693700000.0,
+    1375200000.0,
+    null
+   ],
+   "gross_profit": [
+    1706300000.0,
+    1548600000.0,
+    1417400000.0,
+    1162500000.0,
+    null
+   ],
+   "rd": [
+    283400000.0,
+    242600000.0,
+    199000000.0,
+    148300000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    761800000.0,
+    593000000.0,
+    705700000.0,
+    585700000.0,
+    null
+   ],
+   "capex": [
+    275400000.0,
+    197300000.0,
+    196800000.0,
+    136800000.0,
+    null
+   ],
+   "dep_amort": [
+    176300000.0,
+    145900000.0,
+    113900000.0,
+    92700000.0,
+    null
+   ],
+   "tax_rate": 0.26800129157248953,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -279700000.0,
+   "shares": 54800000.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "SFM": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    8806159000.0,
+    7719290000.0,
+    6837384000.0,
+    6404223000.0,
+    null
+   ],
+   "gross_profit": [
+    3416389000.0,
+    2941491000.0,
+    2521841000.0,
+    2348564000.0,
+    null
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    2574687000.0,
+    2291350000.0,
+    2000437000.0,
+    1855649000.0,
+    null
+   ],
+   "capex": [
+    248267000.0,
+    230375000.0,
+    225310000.0,
+    124010000.0,
+    null
+   ],
+   "dep_amort": [
+    304321000.0,
+    274087000.0,
+    265019000.0,
+    244382000.0,
+    null
+   ],
+   "tax_rate": 0.23971811191897605,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 1686062000.0,
+   "shares": 95926024.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "ZM": {
+  "asof": "2026-12-08",
+  "inputs": {
+   "input_schema": "epv-inputs-v2-aligned-known-debt",
+   "revenue": [
+    4868769000.0,
+    4665433000.0,
+    4527224000.0,
+    4392960000.0,
+    null
+   ],
+   "gross_profit": [
+    3749733000.0,
+    3535806000.0,
+    3449423000.0,
+    3292509000.0,
+    null
+   ],
+   "rd": [
+    844875000.0,
+    852415000.0,
+    803187000.0,
+    774059000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    1781225000.0,
+    1870096000.0,
+    2120957000.0,
+    2273021000.0,
+    null
+   ],
+   "capex": [
+    65461000.0,
+    136560000.0,
+    126953000.0,
+    115094000.0,
+    null
+   ],
+   "dep_amort": [
+    132831000.0,
+    122632000.0,
+    104451000.0,
+    82321000.0,
+    null
+   ],
+   "tax_rate": 0.21555556014259264,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -1214402000.0,
+   "shares": 295527408.0,
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }
