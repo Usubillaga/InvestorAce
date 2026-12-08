@@ -17,6 +17,15 @@ class ScorecardTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sc.per_share(1, 0, 100)
 
+    def test_euro_listing_uses_the_euro_symbol_everywhere(self):
+        html = sc.page(sc.load('WKL'), None)
+        self.assertIn('€1.325B', html)                     # Base FCF column, not rounded to 1.32
+        self.assertIn('Price implies €1.66B', html)
+        self.assertNotIn('$', html)
+        wkl = sc.valuation(sc.load('WKL')['valuation'], 93.30)
+        self.assertEqual([round(r['value'], 2) for r in wkl['rows']], [63.47, 74.46, 86.91])
+        self.assertEqual((wkl['buy'], wkl['strong_buy']), (59.56, 52.12))
+
     def test_label_always_follows_the_score(self):
         self.assertIn('HOLD POSITIVE', sc.page(sc.load('LULU'), None))        # 5.5 is Hold Positive, not Negative
         html = sc.page(dict(sc.load('LULU'), score=5.47), None)

@@ -48,6 +48,12 @@ def valuation(v, price):
                 implied_fcf_bn=price * v['shares_m'] * 1e6 * base['rate'] / 1e9, rate=base['rate'])
 
 
+def _bn(x):
+    """Billions with two decimals, or three when the input has a third (1.325 stays 1.325, never 1.32)."""
+    t = f'{x:.3f}'
+    return t[:-1] if t.endswith('0') else t
+
+
 def score_text(score):
     """One decimal, or two when rounding would move the score into another label band (5.47 is not 5.5)."""
     return f'{score:.1f}' if _band(round(score, 1)) == _band(score) else f'{score:.2f}'
@@ -115,7 +121,7 @@ def page(f, sig, *, built=None):
     pills = ''.join(f'<div class="pill{" on" if name == label else ""}">{e(name)}</div>' for name in LABELS)
     rows = ''.join(f'<tr><td>{e(r["metric"])}</td><td class="v">{e(r["value"])}</td>'
                    f'<td class="c {e(r.get("tone", ""))}">{e(r["change"])}</td></tr>' for r in f['results']['rows'])
-    scen = ''.join(f'<tr class="{"base" if s["name"] == "Base" else ""}"><td>{e(s["name"])}</td><td>${s["fcf_bn"]:.2f}B</td>'
+    scen = ''.join(f'<tr class="{"base" if s["name"] == "Base" else ""}"><td>{e(s["name"])}</td><td>{cur}{_bn(s["fcf_bn"])}B</td>'
                    f'<td>{s["rate"] * 100:g}%</td><td class="v">{cur}{s["value"]:,.2f}</td></tr>' for s in v['rows'])
     chart = f['chart']
     lines = ''.join(f'<div>{e(line)}</div>' for line in f['watch']['lines'])
@@ -130,7 +136,7 @@ def page(f, sig, *, built=None):
 <div class="box"><h3>{e(f["valuation"]["title"])}</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>{e(f["currency"])}/share</th></tr>{scen}</table>
 <div class="zones"><span>Buy ≤ {cur}{v["buy"]:,.2f}</span><span>Strong Buy ≤ {cur}{v["strong_buy"]:,.2f}</span></div>
 <div class="small">20% / 30% below base, rounded down to cents.</div>
-<div class="plain">Price implies ${v["implied_fcf_bn"]:.2f}B annual FCF at {v["rate"] * 100:g}%, no growth.</div>
+<div class="plain">Price implies {cur}{v["implied_fcf_bn"]:.2f}B annual FCF at {v["rate"] * 100:g}%, no growth.</div>
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>
 <div class="box low"><h3>{e(chart["title"])}</h3><div class="sub">{e(chart["subtitle"])}</div>{_bars(chart)}
 <div class="small" style="margin-top:{40 if chart.get("kind", "columns") == "columns" else 8}px;font-size:16px">{e(chart.get("note", ""))}</div></div>

@@ -1,0 +1,54 @@
+{
+ "ticker": "WKL", "exchange": "EURONEXT AMSTERDAM", "currency": "EUR", "tag": "H1 2026 + 9M UPDATE",
+ "name": "Wolters Kluwer",
+ "headline": "Growth is speeding up again. The price already pays for it.",
+ "price": 93.30,
+ "price_line": "€93.30 Dec 8 (build quote)  •  9M update Nov 4: guidance reaffirmed  •  H1 ended Jun 30",
+ "score": 6.2,
+ "results": {
+  "title": "H1 2026 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "€3.03B", "change": "+5% organic", "tone": "pos"},
+   {"metric": "Recurring share of revenue", "value": "85%", "change": "+7% organic", "tone": "pos"},
+   {"metric": "Adj. operating margin", "value": "29.4%", "change": "+1.0 pp", "tone": "pos"},
+   {"metric": "Adj. operating profit", "value": "€893M", "change": "+10% cc", "tone": "pos"},
+   {"metric": "Diluted adj. EPS", "value": "€2.83", "change": "+5% (+14% cc)", "tone": "pos"},
+   {"metric": "Adjusted FCF¹", "value": "€533M", "change": "FY €1.30–1.35B", "tone": ""},
+   {"metric": "Net debt incl. leases", "value": "€4.02B", "change": "gross €5.55B", "tone": ""}
+  ],
+  "note": "9M update (Nov 4): organic +6%, Q3 faster than H1; cloud software +15% organic."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 222.44,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 1.20, "rate": 0.085},
+   {"name": "Base", "fcf_bn": 1.325, "rate": 0.08},
+   {"name": "Bull", "fcf_bn": 1.45, "rate": 0.075}
+  ],
+  "condition": "Price is above even the no-growth Bull value: it only works if 5–6% organic growth lasts."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY", "subtitle": "H1 2026 cash bridge, EUR bn",
+  "kind": "bars",
+  "items": [
+   {"label": "Operating cash flow", "value": 0.694, "text": "€0.69B"},
+   {"label": "Less net capex", "value": 0.551, "text": "€0.55B"},
+   {"label": "Less lease principal", "value": 0.523, "text": "€0.52B"},
+   {"label": "Adjusted FCF (+€10M deal costs)", "value": 0.533, "text": "€0.53B", "highlight": true}
+  ],
+  "note": "Stock compensation is not deducted here: it was not in the sources read for this card."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  Adj. operating margin ~28%; adj. FCF €1.30–1.35B (cc).",
+   "EPS  •  Diluted adj. EPS high single-digit growth (cc), reaffirmed Nov 4.",
+   "Q4  •  Product development and restructuring costs rise sharply.",
+   "Capital  •  Buyback mandate up to €75M for Jan–Feb 2027."
+  ]
+ },
+ "footnote": "¹ Issuer adjusted FCF = operating cash flow − net capex − lease principal + acquisition/divestment costs; stock compensation not deducted. Value = normalized FCF ÷ equity discount rate ÷ 222.44M shares (outstanding ex treasury, Sep 18, 2026; later buybacks not reconciled); no growth. Base 1.325B = FY26 guidance midpoint.",
+ "sources": "Wolters Kluwer 2026 Half-Year Results (Aug 5, 2026), 2026 Nine-Month Trading Update (Nov 4, 2026), capital reduction release (Sep 18, 2026), InvestorAce build.",
+ "notes": "Independent score 6.2: high recurring share, rising margin and accelerating organic growth, against a price above the no-growth Bull value, net debt ~€4.0B and unknown stock compensation. H1 cash bridge and net debt from source_reviews.json (issuer PDF read Oct 14); H1 P&L lines and 9M figures from search summaries of the issuer releases, because the issuer site and newswires were not reachable in this session. H1 adjusted FCF prior-year comparison not verified."
+}
