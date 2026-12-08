@@ -1,0 +1,117 @@
+{
+ "ticker": "BKNG",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Booking Holdings",
+ "headline": "Bookings still grow 10%. Q4 guidance falls off a cliff.",
+ "price": 151.32,
+ "price_line": "$151.32 Dec 8 close  •  Q3 reported Nov 3  •  25-for-1 split Apr 2, 2026",
+ "score": 6.0,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Room nights",
+    "value": "345M",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross bookings",
+    "value": "$54.5B",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue (after FTC $0.9B)",
+    "value": "$8.89B",
+    "change": "−1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted revenue",
+    "value": "$9.79B",
+    "change": "+9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$4.61B",
+    "change": "+9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$3.61",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "753M",
+    "change": "−7.5%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 free cash flow $1.07B, −22%; October demand hit by the Middle East conflict."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 753,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 7.5,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.64,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 10.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Price is above even the no-growth Bull value: it pays for growth that Q4 guidance pauses."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 8.071,
+    "text": "$8.07B"
+   },
+   {
+    "label": "Less capex",
+    "value": 7.82,
+    "text": "$7.82B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 7.393,
+    "text": "$7.39B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks $9.9B + dividends $0.98B exceed FCF: debt rose to $20.1B."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide  •  Room nights +1–3%; gross bookings +2–4%; adj. EBITDA about flat.",
+   "FY26  •  Gross bookings, adj. revenue and adj. EBITDA up high-single digits.",
+   "FTC  •  $0.9B revenue cut + $0.1B accrual; cash timing not in the release.",
+   "Balance  •  Cash $15.8B vs debt $20.1B; stockholders' deficit $10.4B."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 753M diluted shares; no growth. Base 8.64B = TTM OCF − capex $9.24B (FY25 $9.09B − 9M25 $7.67B + 9M26 $7.82B) less TTM stock compensation (InvestorAce build). FTC payment not deducted.",
+ "sources": "Booking Holdings Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Nasdaq quote feed, InvestorAce data feed and build.",
+ "notes": "Independent score 6.0: 47% EBITDA margin, double-digit bookings growth and a share count shrinking ~7.5% a year, against a price above the no-growth Bull value, a Q4 guide of +1-3% room nights, the $1.0B FTC matter with unknown cash timing, and buybacks funded partly with debt. FY2025 FCF and TTM SBC from the data feed/build, not re-read from the 10-K."
+}

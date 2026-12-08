@@ -1,0 +1,50 @@
+{
+ "ticker": "LYB", "exchange": "NYSE", "currency": "USD", "tag": "CYCLICAL CHEMICALS",
+ "name": "LyondellBasell",
+ "headline": "Earnings rebounded. The price already assumes a recovery.",
+ "price": 53.07,
+ "price_line": "$53.07  •  Dec 8, 2026 close  |  Q3 FY2026 ended Sep 30",
+ "score": 5.3,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$8.50B", "change": "+10.0%", "tone": "pos"},
+   {"metric": "Adjusted EBITDA", "value": "$1.51B", "change": "+81.1%", "tone": "pos"},
+   {"metric": "Adj. EBITDA margin", "value": "17.8%", "change": "+7.0 pp", "tone": "pos"},
+   {"metric": "GAAP diluted EPS", "value": "$2.32", "change": "vs. −$2.77", "tone": "pos"},
+   {"metric": "Adjusted diluted EPS", "value": "$2.54", "change": "+151.5%", "tone": "pos"},
+   {"metric": "FCF after SBC¹", "value": "$1.37B", "change": "vs. $0.56B", "tone": "pos"}
+  ],
+  "note": "Adj. EBITDA fell 29% vs. Q2; cash included a working-capital release."
+ },
+ "valuation": {
+  "title": "CYCLE-NORMALIZED VALUE",
+  "shares_m": 323.2,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.90, "rate": 0.125},
+   {"name": "Base", "fcf_bn": 1.75, "rate": 0.105},
+   {"name": "Bull", "fcf_bn": 2.40, "rate": 0.095}
+  ],
+  "condition": "Entry zones require durable cash flow and falling net debt."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Consolidated cash flows; past asset mix varies.",
+  "kind": "columns",
+  "items": [
+   {"label": "FY23", "value": 3.32}, {"label": "FY24", "value": 1.89}, {"label": "FY25", "value": 0.29},
+   {"label": "TTM Q3’26", "value": 2.31, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  $9.10B net debt (Sep 30); $0.69 quarterly dividend.",
+   "Q4 guide  •  Utilization: N. America 85% / Europe 60% / I&D 75%.",
+   "Catalyst  •  $320.5M Houston sale closed Dec 4; not recurring FCF.",
+   "Watch  •  Polymer spreads, capex rebound and debt reduction."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 323.2M shares; no growth.",
+ "sources": "LYB Q2/Q3 10-Qs, Q3 earnings release, FY25 10-K, Nov 20 dividend, Dec 4 sale release, Nasdaq quote feed, InvestorAce build.",
+ "notes": "Built from the user's LYB scorecard of 2026-12-08. Q3 FCF after SBC corrected from 1.40B: OCF ~1.7B - capex 303M - SBC ~27M = ~1.37B. FY23-25 history and the Dec 4 Houston sale are taken from that card, not re-verified here."
+}

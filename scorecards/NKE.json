@@ -1,0 +1,122 @@
+{
+ "ticker": "NKE",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q1 FY2027",
+ "name": "Nike",
+ "headline": "Margins are holding. Sales are still shrinking.",
+ "price": 34.38,
+ "price_line": "$34.38 Dec 8 close  •  Q1 reported Oct 1  •  Q1 ended Aug 31  •  Q2 report due in December",
+ "score": 4.6,
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$11.21B",
+    "change": "−4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Greater China",
+    "value": "$1.18B",
+    "change": "−22%",
+    "tone": "neg"
+   },
+   {
+    "metric": "NIKE Direct",
+    "value": "$4.14B",
+    "change": "−8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "42.8%",
+    "change": "+0.6 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$712M",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.48",
+    "change": "vs. $0.49",
+    "tone": "neg"
+   },
+   {
+    "metric": "Inventories",
+    "value": "$7.85B",
+    "change": "−3%",
+    "tone": "pos"
+   }
+  ],
+  "note": "North America +2% was the only growing region; Converse −28%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1484.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.2,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "The price already assumes a recovery to the FY23–26 average; nothing is in the price for failure."
+ },
+ "chart": {
+  "title": "WHERE REVENUE IS FALLING",
+  "subtitle": "Q1 FY2027 revenue by region, USD bn (YoY)",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "North America (+2%)",
+    "value": 5.127,
+    "text": "$5.13B"
+   },
+   {
+    "label": "EMEA (−5%)",
+    "value": 3.176,
+    "text": "$3.18B"
+   },
+   {
+    "label": "APLA (−2%)",
+    "value": 1.463,
+    "text": "$1.46B"
+   },
+   {
+    "label": "Greater China (−22%)",
+    "value": 1.18,
+    "text": "$1.18B",
+    "highlight": true
+   }
+  ],
+  "note": "The release has no cash flow statement, so this card shows revenue, not cash."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "FY27  •  Revenue down high-single digits; adj. EPS $1.15–1.35.",
+   "Pace  •  ~$2.5B savings by FY31; ~$1.0B charges, ~$0.3B in FY27.",
+   "Balance  •  Cash + ST inv. $8.37B vs debt $7.89B ($2.0B due within a year).",
+   "Watch Q2  •  China, Direct, inventories and whether the guide holds."
+  ]
+ },
+ "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 1,484M diluted shares (Class A + B); no growth; stock compensation not deducted (not in the release). Base 4.2B = FY23–26 average OCF − capex (InvestorAce data feed); Bear = FY26 $2.18B.",
+ "sources": "Nike Q1 FY2027 release (8-K EX-99.1, Oct 1, 2026), NYSE quote feed, InvestorAce data feed and build.",
+ "notes": "Independent score 4.6: revenue falling, China −22%, guide for a high-single-digit decline and ~$1.25 adjusted EPS (27x at the price), against a stable gross margin, lower inventories and a cost program. Annual FCF from the data feed (pre-SBC), not re-derived. The model uses 1,204M shares (Class B only); the release reports 1,484M diluted."
+}

@@ -1,0 +1,117 @@
+{
+ "ticker": "NVDA",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 FY2027",
+ "name": "NVIDIA",
+ "headline": "Cash doubled in a year. The price needs it to double again.",
+ "price": 129.86,
+ "price_line": "$129.86 Dec 8 close  •  Q3 reported Nov 17  •  Q3 ended Oct 25",
+ "score": 6.4,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$115.84B",
+    "change": "+103%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Data Center revenue",
+    "value": "$107.6B",
+    "change": "+110%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP gross margin",
+    "value": "74.8%",
+    "change": "+1.4 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP operating income",
+    "value": "$77.52B",
+    "change": "+115%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.70",
+    "change": "+108%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FCF after SBC¹",
+    "value": "$41.69B",
+    "change": "vs. $20.43B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "24.19B",
+    "change": "−1.2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q4 guide assumes no Data Center compute revenue from China."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 24186,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 95.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 121.9,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 166.8,
+    "rate": 0.09
+   }
+  ],
+  "condition": "No-growth value is far below the price: buying it is a bet that growth runs for years."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q3 FY2027 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 48.253,
+    "text": "$48.25B"
+   },
+   {
+    "label": "Less capex & principal",
+    "value": 43.777,
+    "text": "$43.78B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 41.689,
+    "text": "$41.69B",
+    "highlight": true
+   }
+  ],
+  "note": "Q3 cash was twice Q2 ($21.3B FCF): part of the jump is timing, so Base uses the Q2+Q3 average."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide  •  Revenue $130B ±3% (one extra week); gross margin 71–72%.",
+   "Capital  •  Q3 buybacks $22.1B + dividends $6.0B; $227B authorization left.",
+   "Balance  •  Debt $32.4B (Jan: $8.5B); marketable equity stakes $44.2B.",
+   "Watch  •  Margin step-down, China, customer capex and the circular stakes."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex, principal payments and stock compensation. Base 121.9B = (Q2 + Q3 FCF) × 2 − Q3 SBC × 4; Bull = Q3 × 4. Value = FCF ÷ equity discount rate ÷ 24,186M diluted shares; no growth.",
+ "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), Nasdaq quote feed, InvestorAce build.",
+ "notes": "Independent score 6.4: exceptional growth, margins and cash, against a price that implies ~$314B of no-growth FCF (2.6x the Base), a guided 3-4 pp gross margin step-down, debt up ~$24B since January and $44B of equity stakes. Q2 FY27 FCF 21,341 from the same release."
+}

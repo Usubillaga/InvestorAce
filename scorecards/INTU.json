@@ -1,0 +1,117 @@
+{
+ "ticker": "INTU",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q1 FY2027",
+ "name": "Intuit",
+ "headline": "Profit is accelerating. Revenue guidance just got cut.",
+ "price": 283.0,
+ "price_line": "$283.00 Dec 8 close  •  Q1 reported Nov 19  •  Q1 ended Oct 31 (seasonal low)",
+ "score": 6.6,
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$4.35B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Online Ecosystem",
+    "value": "$2.4B",
+    "change": "+20%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Credit Karma",
+    "value": "$708M",
+    "change": "+9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP operating income",
+    "value": "$868M",
+    "change": "+63%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.59",
+    "change": "+63%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$1.06B",
+    "change": "vs. $637M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "268M",
+    "change": "−4.6%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Mailchimp to be sold for ~$3.68B ($3.31B cash); close early 2027."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 268,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 6.0,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 7.0,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.2,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Price is about the no-growth Base: the cut guide leaves no margin of safety."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q1 FY2027 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 1.062,
+    "text": "$1.06B"
+   },
+   {
+    "label": "Less capex",
+    "value": 0.987,
+    "text": "$0.99B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.492,
+    "text": "$0.49B",
+    "highlight": true
+   }
+  ],
+  "note": "Stock pay $495M absorbs half of Q1 cash flow; most cash arrives in tax season (Q3)."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "FY27  •  Revenue cut to $23.08–23.37B (Credit Karma); GAAP EPS $20.12–20.36 kept.",
+   "Q2 guide  •  Revenue $4.93–4.95B (+6–7%); GAAP EPS $2.55–2.60.",
+   "Capital  •  Q1 buybacks $1.47B; dividend $1.38 (+15%); Mailchimp cash to buybacks.",
+   "Watch  •  AI pressure on TurboTax and QuickBooks seats; Credit Karma."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 268M diluted shares; no growth. Base 7.0B = TTM OCF − capex (~$9.0B, InvestorAce data feed) − Q1 SBC × 4 ($1.98B, derived).",
+ "sources": "Intuit Q1 FY2027 release (8-K EX-99.1, Nov 19, 2026), Nasdaq quote feed, InvestorAce build.",
+ "notes": "Independent score 6.6: double-digit growth, rising margins and steady share count reduction, against a cut revenue guide, a seasonally light quarter, AI disruption risk to seat-based products and a price at the no-growth Base. TTM FCF from the data feed, not re-derived from four releases; SBC annualized from Q1 (derived)."
+}

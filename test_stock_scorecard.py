@@ -1,0 +1,46 @@
+"""Stock scorecard: valuation arithmetic, label derived from the score, model line from the build."""
+import unittest
+
+import stock_scorecard as sc
+
+
+class ScorecardTests(unittest.TestCase):
+    def test_scenarios_zones_and_implied_fcf_match_the_published_cards(self):
+        lyb = sc.valuation(sc.load('LYB')['valuation'], 53.07)
+        self.assertEqual([round(r['value'], 2) for r in lyb['rows']], [22.28, 51.57, 78.17])
+        self.assertEqual((lyb['buy'], lyb['strong_buy']), (41.25, 36.09))
+        self.assertAlmostEqual(lyb['implied_fcf_bn'], 1.80, places=2)
+        lulu = sc.valuation(sc.load('LULU')['valuation'], 96.06)
+        self.assertEqual([round(r['value'], 2) for r in lulu['rows']], [50.19, 92.66, 138.99])
+        self.assertEqual((lulu['buy'], lulu['strong_buy']), (74.12, 64.86))   # 92.661 x 0.8 = 74.129, rounded down
+        self.assertAlmostEqual(lulu['implied_fcf_bn'], 1.04, places=2)
+        with self.assertRaises(ValueError):
+            sc.per_share(1, 0, 100)
+
+    def test_euro_listing_uses_the_euro_symbol_everywhere(self):
+        html = sc.page(sc.load('WKL'), None)
+        self.assertIn('€1.325B', html)                     # Base FCF column, not rounded to 1.32
+        self.assertIn('Price implies €1.66B', html)
+        self.assertNotIn('$', html)
+        wkl = sc.valuation(sc.load('WKL')['valuation'], 93.30)
+        self.assertEqual([round(r['value'], 2) for r in wkl['rows']], [63.47, 74.46, 86.91])
+        self.assertEqual((wkl['buy'], wkl['strong_buy']), (59.56, 52.12))
+
+    def test_label_always_follows_the_score(self):
+        self.assertIn('HOLD POSITIVE', sc.page(sc.load('LULU'), None))        # 5.5 is Hold Positive, not Negative
+        html = sc.page(dict(sc.load('LULU'), score=5.47), None)
+        self.assertIn('5.47 / 10', html)                                      # never shown as 5.5
+        self.assertIn('HOLD NEGATIVE', html)
+        self.assertEqual(sc.score_text(5.3), '5.3')
+        self.assertEqual(html.count('class="pill on"'), 1)
+
+    def test_model_line_comes_from_the_build(self):
+        built = '2026-12-08T17:45:47+00:00'
+        self.assertEqual(sc.model_line(None, built), 'InvestorAce Dec 8 build: not listed; no official score.')
+        sig = dict(label='Buy', score=7.064, review='REVIEW_REQUIRED')
+        self.assertEqual(sc.model_line(sig, built), 'InvestorAce Dec 8 build: Buy 7.06; review required.')
+        self.assertIn('Buy 7.06; review required', sc.page(sc.load('LULU'), sig, built=built))
+
+
+if __name__ == '__main__':
+    unittest.main()

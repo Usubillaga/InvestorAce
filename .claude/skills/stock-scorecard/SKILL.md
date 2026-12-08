@@ -1,0 +1,35 @@
+---
+name: stock-scorecard
+description: InvestorAce "stock scorecard" (landscape PNG + PDF, English) after a company reports — independent score with its label bar, Q3-style results table, cycle-normalized cash valuation with Bear/Base/Bull, Buy/Strong Buy zones and the FCF the price implies, a cash-flow chart, guidance/watch lines and the InvestorAce model line. Use it when the user asks for a scorecard, sends a scorecard image (LULU, LYB) and asks for another ticker, or wants the post-earnings verdict as an image. For the model-signal-vs-DCF card use stock-snapshot; for the long earnings infographic use the earnings-infographic skill.
+---
+
+# Stock scorecard
+
+`stock_scorecard.py` renders `scorecards/<TICKER>.json` (shape: `scorecards/LYB.json`, `scorecards/LULU.json`).
+You write the facts; the script computes everything that is arithmetic.
+
+## Computed, never typed
+
+- Scenario values: `FCF / rate / economic shares`, no growth.
+- Buy = 20% and Strong Buy = 30% below Base, **rounded down** to cents.
+- "Price implies $X annual FCF" = price × shares × Base rate.
+- The label next to the independent score comes from the score scale (≥8.5 Strong Buy, ≥7 Buy,
+  ≥5.5 Hold Positive, ≥3.5 Hold Negative, else Sell). A score that would round across a boundary
+  is shown with two decimals.
+- The InvestorAce line ("Dec 8 build: Buy 7.06; review required" or "not listed; no official score")
+  comes from the latest build in `history/runs/`.
+
+## Facts you supply (primary sources only)
+
+- `results.rows`: 5–7 rows with YoY change and tone (pos/neg). Derived figures say so.
+- `valuation.scenarios`: Bear/Base/Bull annual equity FCF after stock pay and a rate; `shares_m`
+  economic shares. Cyclicals: normalize over the cycle, not a TTM with working-capital releases.
+- `chart`: `columns` for an FCF history, `bars` for a cash-flow-quality bridge.
+- `watch.lines`, `footnote`, `sources`, and `notes` for anything taken from a user image and not
+  re-verified.
+- `score`: your independent 0–10 score. Say in the reply how you set it.
+
+## Run
+
+`python stock_scorecard.py TICKER` → `earnings/<ticker>-scorecard-<date>.html/.png/.pdf`.
+Look at the PNG before sending it. InvestorAce branding only.

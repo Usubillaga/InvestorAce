@@ -1,0 +1,117 @@
+{
+ "ticker": "0700",
+ "exchange": "HKEX",
+ "currency": "HKD",
+ "tag": "Q3 2026",
+ "name": "Tencent",
+ "headline": "Ads and games still grow. AI spending ate the free cash flow.",
+ "price": 349.4,
+ "price_line": "HKD 349.40 Dec 8 close  •  Q3 reported Nov 18  •  RMB 1 = HKD 1.173",
+ "score": 6.3,
+ "results": {
+  "title": "Q3 RESULTS (RMB)",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "207.3B",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Marketing Services",
+    "value": "43.0B",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Domestic Games",
+    "value": "47.6B",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-IFRS operating profit",
+    "value": "68.1B",
+    "change": "−6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "… excluding new AI products",
+    "value": "83.3B",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-IFRS diluted EPS",
+    "value": "7.23",
+    "change": "−5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Capital expenditures",
+    "value": "81.4B",
+    "change": "vs. 13.0B",
+    "tone": "neg"
+   }
+  ],
+  "note": "Free cash flow −RMB69.1B; +RMB16.9B excluding compute prepayments."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 9125,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 79.8,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 211.1,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 281.5,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Above the Bull cash value; the gap is the stake portfolio (~HKD 116/share), not growth."
+ },
+ "chart": {
+  "title": "AI SPENDING",
+  "subtitle": "Capital expenditures per quarter, RMB bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 12.983,
+    "text": "13.0B"
+   },
+   {
+    "label": "Q2 2026",
+    "value": 52.784,
+    "text": "52.8B"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 81.433,
+    "text": "81.4B",
+    "highlight": true
+   }
+  ],
+  "note": "Net cash RMB102.4B a year ago turned into net debt RMB13.7B."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "Margins  •  Adj. EBITDA margin 41% (Q3 2025: 45%); G&A +29% on AI R&D.",
+   "Stakes  •  Listed investees RMB505.4B fair value; unlisted RMB397.2B book.",
+   "Capital  •  Q3 buyback 15.9M shares (~HKD 7.0B); FY25 dividend HKD 5.30.",
+   "Watch  •  Capex peak, cloud demand and Weixin AI monetization (MAU 1.45B)."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 9,125M diluted shares (Q3 weighted); no growth; RMB converted at 1.173 HKD. Bear = Q3 FCF ex prepayments × 4 (RMB 68B); Base RMB 180B; Bull RMB 240B ≈ 9M non-IFRS profit annualized less SBC. Stakes not included.",
+ "sources": "Tencent results announcement for the three and nine months ended Sep 30, 2026 (HKEX, Nov 18, 2026), HKEX quote feed, FX feed.",
+ "notes": "Independent score 6.3: dominant Weixin platform, ads +19%, games +11%, profit ex AI +8%, against capex up sixfold, negative FCF, a swing to net debt and a falling margin. Base RMB180B is a judgment: owner earnings (~RMB242B = 9M non-IFRS diluted profit 201.6B x 4/3 less SBC 27.0B) haircut for capex running far above depreciation. Investment stakes (RMB505.4B listed fair value + RMB397.2B unlisted book = ~HKD 116/share) are not in the cash value. Not in the InvestorAce universe, so there is no model signal."
+}

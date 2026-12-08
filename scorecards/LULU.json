@@ -1,0 +1,53 @@
+{
+ "ticker": "LULU", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 FY2026",
+ "name": "Lululemon Athletica",
+ "headline": "Beat its own Q3 guide. Holiday sales outlook weakened.",
+ "price": 96.06,
+ "price_line": "$96.06 Dec 8 close  •  $91.08 after hours (4:23 p.m. ET)  •  Q3 ended Nov 1",
+ "score": 5.5,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$2.34B", "change": "−8.7%", "tone": "neg"},
+   {"metric": "Americas comparable sales", "value": "−19%", "change": "Q3 YoY", "tone": "neg"},
+   {"metric": "GAAP operating margin", "value": "11.4%", "change": "−5.6 pp", "tone": "neg"},
+   {"metric": "Operating margin ex refund", "value": "7.7%", "change": "vs. 17.0%", "tone": "neg"},
+   {"metric": "GAAP diluted EPS", "value": "$1.74", "change": "−32.8%", "tone": "neg"},
+   {"metric": "Diluted EPS ex tariff benefit", "value": "$1.18", "change": "vs. $2.59", "tone": "neg"},
+   {"metric": "FCF after SBC¹", "value": "$10.5M", "change": "vs. $65.9M", "tone": "neg"}
+  ],
+  "note": "Q3 included $85.5M of tariff refunds + $3.8M interest."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 107.92,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.65, "rate": 0.12},
+   {"name": "Base", "fcf_bn": 1.00, "rate": 0.10},
+   {"name": "Bull", "fcf_bn": 1.35, "rate": 0.09}
+  ],
+  "condition": "Entry zones require Americas sales and margin to stabilize."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY", "subtitle": "Trailing FCF after SBC¹, USD bn",
+  "kind": "bars",
+  "items": [
+   {"label": "Reported", "value": 1.21, "text": "$1.21B"},
+   {"label": "Less gross refund + interest²", "value": 0.98, "text": "$0.98B"},
+   {"label": "Valuation base assumption", "value": 1.00, "text": "$1.00B", "highlight": true}
+  ],
+  "note": "² Gross-cash sensitivity only; related cash taxes not adjusted. Refunds: $1.43/share net of tax in Q1–Q3 2026."
+ },
+ "watch": {
+  "title": "GUIDANCE & INVESTORACE",
+  "lines": [
+   "Q4 sales: $3.03–3.13B (−14% to −17%); GAAP EPS $3.03–3.29.",
+   "FY sales: $10.26–10.36B; GAAP EPS $9.34–9.59.",
+   "FY EPS ex refunds & footwear: $8.13–8.35 (derived: 9.56–9.78 − 1.43).",
+   "Cash $1.16B; $280M buybacks in Q3; footwear exit in H1 2027."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 107.92M economic shares; no growth.",
+ "sources": "Lululemon Q3 FY2026 release (8-K EX-99.1, Dec 8, 2026), Q2 10-Q, FY2025 10-K, Nasdaq feed, InvestorAce build.",
+ "notes": "Built from the user's LULU scorecard of 2026-12-08; release figures re-checked against EX-99.1. Score 5.5 sits at the Hold Positive boundary, so the label is derived as Hold Positive unless the score is below 5.50."
+}
