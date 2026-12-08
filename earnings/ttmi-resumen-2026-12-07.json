@@ -1,0 +1,31 @@
+{
+  "ticker": "TTMI", "sigla": "TTMI", "empresa": "TTM Technologies, Inc.", "periodo": "T3 2026", "color": "#C9711F",
+  "reaccion": {"cambio": "−27,7 %", "tono": "neg", "detalle": "US$ 102,15 → 73,89 en la sesión del 22 oct.; 4 dic.: 65,43"},
+  "titular": "TTM T3 2026: ventas +60 % y BPA ajustado récord,",
+  "giro": "pero centros de datos 10 % bajo plan y la caja no cubre la SBC",
+  "titulo_resultados": "Resultados T3 2026",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ventas", "valor": "US$ 1.204 M", "var": "+60%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Margen EBITDA ajustado", "valor": "20,1 %", "var": "+4,0 pp", "tono": "pos"},
+    {"icono": "acciones", "nombre": "BPA ajustado", "valor": "US$ 1,46", "var": "+118%", "tono": "pos"},
+    {"icono": "beneficio", "nombre": "Beneficio neto GAAP", "detalle": "tasa fiscal 40 % (14 % hace un año)", "valor": "US$ 84,8 M", "var": "+60%", "tono": "neu"},
+    {"icono": "flujo", "nombre": "Flujo libre 12 meses", "detalle": "SBC 12 meses: US$ 74 M", "valor": "US$ 47 M", "var": "< SBC", "tono": "neg"},
+    {"icono": "deuda", "nombre": "Deuda financiera", "detalle": "29 dic. → 28 sep.", "valor": "US$ 1.644 M", "var": "+79%", "tono": "neg"}
+  ],
+  "guia": {"titulo": "Guía T4 2026 y 2027", "filas": [
+    {"icono": "ingresos", "nombre": "Ventas T4", "valor": "US$ 1.420–1.440 M"},
+    {"icono": "beneficio", "nombre": "BPA ajustado T4", "valor": "US$ 1,77–1,83"},
+    {"icono": "ingresos", "nombre": "Ventas 2027", "valor": "US$ 6.500–6.750 M"}]},
+  "grafico": {"titulo": "Ventas", "unidad": "US$ millones", "barras": [
+    {"etiqueta": "T3 2025", "valor": 752.7, "texto": "753"},
+    {"etiqueta": "T2 2026", "valor": 1004.1, "texto": "1.004"},
+    {"etiqueta": "T3 2026", "valor": 1203.9, "texto": "1.204"}], "cambio": "+60%", "tono": "pos"},
+  "claves": [
+    {"texto": "Ventas +60 % y margen EBITDA > 20 % por primera vez", "tono": "pos"},
+    {"texto": "Centros de datos 10 % bajo plan; guía T4 solo en consenso*", "tono": "neu"},
+    {"texto": "FCF 12 m US$ 47 M < SBC US$ 74 M; deuda +79 %", "tono": "neg"}
+  ],
+  "investorace": {"etiqueta": "Fuera del universo", "nota": "sin nota", "umbral": "no calculable (FCF−SBC < 0)", "nota_extra": "Escenario guía 2027: compra ≤ US$ 57**"},
+  "fuentes": "TTM, 8-K EX-99.1 (22 oct. 2026; T2: jul. 2026; T4 2025: 4 feb. 2026); cotización TradingView",
+  "notas": "*Consenso T4 ~US$ 1.433 M según prensa, no verificado. **Cálculo propio: FCF−SBC 2027 = 50 % del BPA ajustado guiado (US$ 458 M), +8 %/año, descuento 9,7 %, crecimiento terminal 2,5 %, −25 % de margen. FCF 12 m = T4 2025 + 9 m 2026."
+}
