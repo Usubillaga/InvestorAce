@@ -1,0 +1,277 @@
+//@version=6
+indicator("Sector dispersion study", overlay=false)
+W = input.int(21, "Window")
+B = input.int(1260, "Base")
+G = input.int(21, "Gap")
+ZL = input.float(2.0, "Z level")
+SPLIT = timestamp("GMT-5", 2013, 1, 1, 0, 0)
+f(s) => request.security(s, timeframe.period, close, gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+c1 = f("AMEX:XLB")
+c2 = f("AMEX:XLE")
+c3 = f("AMEX:XLF")
+c4 = f("AMEX:XLI")
+c5 = f("AMEX:XLK")
+c6 = f("AMEX:XLP")
+c7 = f("AMEX:XLU")
+c8 = f("AMEX:XLV")
+c9 = f("AMEX:XLY")
+r1 = c1 / c1[1] - 1
+r2 = c2 / c2[1] - 1
+r3 = c3 / c3[1] - 1
+r4 = c4 / c4[1] - 1
+r5 = c5 / c5[1] - 1
+r6 = c6 / c6[1] - 1
+r7 = c7 / c7[1] - 1
+r8 = c8 / c8[1] - 1
+r9 = c9 / c9[1] - 1
+m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9) / 9
+v = (r1 * r1 + r2 * r2 + r3 * r3 + r4 * r4 + r5 * r5 + r6 * r6 + r7 * r7 + r8 * r8 + r9 * r9) / 9 - m * m
+disp = 100 * math.sqrt(ta.sma(v, W))
+zz = (disp - ta.sma(disp, B)) / ta.stdev(disp, B)
+var int lastHi = na
+sig = false
+if not na(zz) and zz >= ZL
+    sig := na(lastHi) or bar_index - lastHi > G
+    lastHi := bar_index
+var float ew = 1.0
+ew := na(m) ? ew : ew * (1 + m)
+p1 = c1 / c1[W] - 1
+p2 = c2 / c2[W] - 1
+p3 = c3 / c3[W] - 1
+p4 = c4 / c4[W] - 1
+p5 = c5 / c5[W] - 1
+p6 = c6 / c6[W] - 1
+p7 = c7 / c7[W] - 1
+p8 = c8 / c8[W] - 1
+p9 = c9 / c9[W] - 1
+worst = 0
+best = 0
+lo = 1e9
+hi = -1e9
+if not na(p1) and p1 < lo
+    lo := p1
+    worst := 1
+if not na(p1) and p1 > hi
+    hi := p1
+    best := 1
+if not na(p2) and p2 < lo
+    lo := p2
+    worst := 2
+if not na(p2) and p2 > hi
+    hi := p2
+    best := 2
+if not na(p3) and p3 < lo
+    lo := p3
+    worst := 3
+if not na(p3) and p3 > hi
+    hi := p3
+    best := 3
+if not na(p4) and p4 < lo
+    lo := p4
+    worst := 4
+if not na(p4) and p4 > hi
+    hi := p4
+    best := 4
+if not na(p5) and p5 < lo
+    lo := p5
+    worst := 5
+if not na(p5) and p5 > hi
+    hi := p5
+    best := 5
+if not na(p6) and p6 < lo
+    lo := p6
+    worst := 6
+if not na(p6) and p6 > hi
+    hi := p6
+    best := 6
+if not na(p7) and p7 < lo
+    lo := p7
+    worst := 7
+if not na(p7) and p7 > hi
+    hi := p7
+    best := 7
+if not na(p8) and p8 < lo
+    lo := p8
+    worst := 8
+if not na(p8) and p8 > hi
+    hi := p8
+    best := 8
+if not na(p9) and p9 < lo
+    lo := p9
+    worst := 9
+if not na(p9) and p9 > hi
+    hi := p9
+    best := 9
+pick(id, a1, a2, a3, a4, a5, a6, a7, a8, a9) =>
+    switch id
+        1 => a1
+        2 => a2
+        3 => a3
+        4 => a4
+        5 => a5
+        6 => a6
+        7 => a7
+        8 => a8
+        9 => a9
+        => na
+rs = close / close[1] - 1
+// accumulators: index = j * 4 + k (j horizon, k hypothesis)
+var sS = array.new_float(12, 0.0)
+var sN = array.new_float(12, 0.0)
+var sES = array.new_float(12, 0.0)
+var sEN = array.new_float(12, 0.0)
+var sLS = array.new_float(12, 0.0)
+var sLN = array.new_float(12, 0.0)
+var aS = array.new_float(12, 0.0)
+var aQ = array.new_float(12, 0.0)
+var aN = array.new_float(12, 0.0)
+var aES = array.new_float(12, 0.0)
+var aEN = array.new_float(12, 0.0)
+var aLS = array.new_float(12, 0.0)
+var aLN = array.new_float(12, 0.0)
+acc(int idx, float x, bool isSig, bool early) =>
+    if not na(x)
+        array.set(aS, idx, array.get(aS, idx) + x)
+        array.set(aQ, idx, array.get(aQ, idx) + x * x)
+        array.set(aN, idx, array.get(aN, idx) + 1)
+        if early
+            array.set(aES, idx, array.get(aES, idx) + x)
+            array.set(aEN, idx, array.get(aEN, idx) + 1)
+        else
+            array.set(aLS, idx, array.get(aLS, idx) + x)
+            array.set(aLN, idx, array.get(aLN, idx) + 1)
+        if isSig
+            array.set(sS, idx, array.get(sS, idx) + x)
+            array.set(sN, idx, array.get(sN, idx) + 1)
+            if early
+                array.set(sES, idx, array.get(sES, idx) + x)
+                array.set(sEN, idx, array.get(sEN, idx) + 1)
+            else
+                array.set(sLS, idx, array.get(sLS, idx) + x)
+                array.set(sLN, idx, array.get(sLN, idx) + 1)
+g1_5 = c1 / c1[5]
+g2_5 = c2 / c2[5]
+g3_5 = c3 / c3[5]
+g4_5 = c4 / c4[5]
+g5_5 = c5 / c5[5]
+g6_5 = c6 / c6[5]
+g7_5 = c7 / c7[5]
+g8_5 = c8 / c8[5]
+g9_5 = c9 / c9[5]
+sd5 = ta.stdev(rs, 5)
+w5 = worst[5]
+b5 = best[5]
+if not na(zz[5])
+    e = time[5] < SPLIT
+    s = sig[5]
+    acc(0, close / close[5] - 1, s, e)
+    acc(1, ew / ew[5] - close / close[5], s, e)
+    acc(2, w5 > 0 and b5 > 0 ? pick(w5, g1_5, g2_5, g3_5, g4_5, g5_5, g6_5, g7_5, g8_5, g9_5) - pick(b5, g1_5, g2_5, g3_5, g4_5, g5_5, g6_5, g7_5, g8_5, g9_5) : na, s, e)
+    acc(3, sd5, s, e)
+g1_21 = c1 / c1[21]
+g2_21 = c2 / c2[21]
+g3_21 = c3 / c3[21]
+g4_21 = c4 / c4[21]
+g5_21 = c5 / c5[21]
+g6_21 = c6 / c6[21]
+g7_21 = c7 / c7[21]
+g8_21 = c8 / c8[21]
+g9_21 = c9 / c9[21]
+sd21 = ta.stdev(rs, 21)
+w21 = worst[21]
+b21 = best[21]
+if not na(zz[21])
+    e = time[21] < SPLIT
+    s = sig[21]
+    acc(4, close / close[21] - 1, s, e)
+    acc(5, ew / ew[21] - close / close[21], s, e)
+    acc(6, w21 > 0 and b21 > 0 ? pick(w21, g1_21, g2_21, g3_21, g4_21, g5_21, g6_21, g7_21, g8_21, g9_21) - pick(b21, g1_21, g2_21, g3_21, g4_21, g5_21, g6_21, g7_21, g8_21, g9_21) : na, s, e)
+    acc(7, sd21, s, e)
+g1_63 = c1 / c1[63]
+g2_63 = c2 / c2[63]
+g3_63 = c3 / c3[63]
+g4_63 = c4 / c4[63]
+g5_63 = c5 / c5[63]
+g6_63 = c6 / c6[63]
+g7_63 = c7 / c7[63]
+g8_63 = c8 / c8[63]
+g9_63 = c9 / c9[63]
+sd63 = ta.stdev(rs, 63)
+w63 = worst[63]
+b63 = best[63]
+if not na(zz[63])
+    e = time[63] < SPLIT
+    s = sig[63]
+    acc(8, close / close[63] - 1, s, e)
+    acc(9, ew / ew[63] - close / close[63], s, e)
+    acc(10, w63 > 0 and b63 > 0 ? pick(w63, g1_63, g2_63, g3_63, g4_63, g5_63, g6_63, g7_63, g8_63, g9_63) - pick(b63, g1_63, g2_63, g3_63, g4_63, g5_63, g6_63, g7_63, g8_63, g9_63) : na, s, e)
+    acc(11, sd63, s, e)
+var int nSig = 0
+if sig
+    nSig += 1
+var float firstT = na
+if na(firstT) and not na(zz)
+    firstT := time
+mean(arr1, arr2, i) => array.get(arr2, i) > 0 ? array.get(arr1, i) / array.get(arr2, i) : na
+diff(i) => mean(sS, sN, i) - mean(aS, aN, i)
+tstat(i) =>
+    ma = mean(aS, aN, i)
+    sd = math.sqrt(math.max(mean(aQ, aN, i) - ma * ma, 0))
+    n = array.get(sN, i)
+    n > 1 and sd > 0 ? diff(i) / (sd / math.sqrt(n)) : na
+de(i) => mean(sES, sEN, i) - mean(aES, aEN, i)
+dl(i) => mean(sLS, sLN, i) - mean(aLS, aLN, i)
+L = barstate.islast
+plot(L ? diff(0) : na, "diff_h5_H1")
+plot(L ? tstat(0) : na, "tstat_h5_H1")
+plot(L ? de(0) : na, "de_h5_H1")
+plot(L ? dl(0) : na, "dl_h5_H1")
+plot(L ? diff(1) : na, "diff_h5_H2")
+plot(L ? tstat(1) : na, "tstat_h5_H2")
+plot(L ? de(1) : na, "de_h5_H2")
+plot(L ? dl(1) : na, "dl_h5_H2")
+plot(L ? diff(2) : na, "diff_h5_H3")
+plot(L ? tstat(2) : na, "tstat_h5_H3")
+plot(L ? de(2) : na, "de_h5_H3")
+plot(L ? dl(2) : na, "dl_h5_H3")
+plot(L ? diff(3) : na, "diff_h5_H4")
+plot(L ? tstat(3) : na, "tstat_h5_H4")
+plot(L ? de(3) : na, "de_h5_H4")
+plot(L ? dl(3) : na, "dl_h5_H4")
+plot(L ? diff(4) : na, "diff_h21_H1")
+plot(L ? tstat(4) : na, "tstat_h21_H1")
+plot(L ? de(4) : na, "de_h21_H1")
+plot(L ? dl(4) : na, "dl_h21_H1")
+plot(L ? diff(5) : na, "diff_h21_H2")
+plot(L ? tstat(5) : na, "tstat_h21_H2")
+plot(L ? de(5) : na, "de_h21_H2")
+plot(L ? dl(5) : na, "dl_h21_H2")
+plot(L ? diff(6) : na, "diff_h21_H3")
+plot(L ? tstat(6) : na, "tstat_h21_H3")
+plot(L ? de(6) : na, "de_h21_H3")
+plot(L ? dl(6) : na, "dl_h21_H3")
+plot(L ? diff(7) : na, "diff_h21_H4")
+plot(L ? tstat(7) : na, "tstat_h21_H4")
+plot(L ? de(7) : na, "de_h21_H4")
+plot(L ? dl(7) : na, "dl_h21_H4")
+plot(L ? diff(8) : na, "diff_h63_H1")
+plot(L ? tstat(8) : na, "tstat_h63_H1")
+plot(L ? de(8) : na, "de_h63_H1")
+plot(L ? dl(8) : na, "dl_h63_H1")
+plot(L ? diff(9) : na, "diff_h63_H2")
+plot(L ? tstat(9) : na, "tstat_h63_H2")
+plot(L ? de(9) : na, "de_h63_H2")
+plot(L ? dl(9) : na, "dl_h63_H2")
+plot(L ? diff(10) : na, "diff_h63_H3")
+plot(L ? tstat(10) : na, "tstat_h63_H3")
+plot(L ? de(10) : na, "de_h63_H3")
+plot(L ? dl(10) : na, "dl_h63_H3")
+plot(L ? diff(11) : na, "diff_h63_H4")
+plot(L ? tstat(11) : na, "tstat_h63_H4")
+plot(L ? de(11) : na, "de_h63_H4")
+plot(L ? dl(11) : na, "dl_h63_H4")
+plot(L ? nSig : na, "signals")
+plot(L ? array.get(sN, 4) : na, "n_sig_h21")
+plot(L ? firstT : na, "first_z_time")
+plot(zz, "z")
+plot(disp, "disp")
