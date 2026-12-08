@@ -1,0 +1,235 @@
+{
+ "schema": "paper-portfolio-v1",
+ "created": "2026-12-08",
+ "signal_snapshot": "20261208T142620710277-f9491cc6eef04639ac6ebf4773eaf767.json",
+ "signal_snapshot_captured": "2026-12-08T14:26:20.710277+00:00",
+ "model": "opportunity-v18.1",
+ "entry_date": "2026-12-09",
+ "exit_date": "2027-03-09",
+ "entry_rule": "Close of 2026-12-09. Holdings frozen from the 8 Dec 2026 build (labels and prices up to the 7 Dec US close, 8 Dec for WKL), so nothing after the decision is used.",
+ "currency_note": "Returns in each listing currency (WKL.AS and MC.PA in EUR); no FX conversion of returns.",
+ "benchmark": {
+  "name": "S&P 500",
+  "yahoo": "^GSPC"
+ },
+ "control_basket": {
+  "name": "Burry valuation ranking, top 20 (equal weight)",
+  "source": "Michael Burry / Cassandra Unchained, 3 Dec 2026, via a third-party tracker image the user posted on 2026-12-08; ranks not verified against the original. TPW (ASX) left out: no AUD rate.",
+  "holdings": [
+   {
+    "ticker": "DECK",
+    "yahoo": "DECK",
+    "burry_rank": 1,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "MSFT",
+    "yahoo": "MSFT",
+    "burry_rank": 2,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "MOH",
+    "yahoo": "MOH",
+    "burry_rank": 3,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "JD",
+    "yahoo": "JD",
+    "burry_rank": 4,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "CROX",
+    "yahoo": "CROX",
+    "burry_rank": 5,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "MELI",
+    "yahoo": "MELI",
+    "burry_rank": 6,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Negative"
+   },
+   {
+    "ticker": "LULU",
+    "yahoo": "LULU",
+    "burry_rank": 7,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "BIRK",
+    "yahoo": "BIRK",
+    "burry_rank": 8,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "ADBE",
+    "yahoo": "ADBE",
+    "burry_rank": 10,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "BBW",
+    "yahoo": "BBW",
+    "burry_rank": 11,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "BKNG",
+    "yahoo": "BKNG",
+    "burry_rank": 12,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "ZTS",
+    "yahoo": "ZTS",
+    "burry_rank": 13,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "LLY",
+    "yahoo": "LLY",
+    "burry_rank": 14,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "LVMH",
+    "yahoo": "MC.PA",
+    "burry_rank": 15,
+    "weight_pct": 5.26,
+    "currency": "EUR",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "SFM",
+    "yahoo": "SFM",
+    "burry_rank": 16,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "PYPL",
+    "yahoo": "PYPL",
+    "burry_rank": 17,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "FISV",
+    "yahoo": "FISV",
+    "burry_rank": 18,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "JPM",
+    "yahoo": "JPM",
+    "burry_rank": 19,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "HCA",
+    "yahoo": "HCA",
+    "burry_rank": 20,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   }
+  ],
+  "short_name": "Burry top 20"
+ },
+ "account_currency": "EUR",
+ "fx": {
+  "USD": 0.921328
+ },
+ "name": "Round 3: model Buy and Burry top 20 overlap, Dec 2026",
+ "short_name": "Round 3 · overlap",
+ "weight_rule": "Only Buys that are also in the Burry top 20, weighted by (score - 6.5).",
+ "capital": 10000.0,
+ "capital_note": "Separate paper account of 10,000 EUR. USD at a fixed 1 USD = 0.921328 EUR.",
+ "holdings": [
+  {
+   "ticker": "ADBE",
+   "yahoo": "ADBE",
+   "label": "Buy",
+   "score": 8.333,
+   "currency": "USD",
+   "signal_price": 214.91,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 366.27,
+   "burry_rank": 10,
+   "weight_pct": 35.28
+  },
+  {
+   "ticker": "BKNG",
+   "yahoo": "BKNG",
+   "label": "Buy",
+   "score": 8.052,
+   "currency": "USD",
+   "signal_price": 148.69,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 203.86,
+   "burry_rank": 12,
+   "weight_pct": 29.87
+  },
+  {
+   "ticker": "ZTS",
+   "yahoo": "ZTS",
+   "label": "Buy",
+   "score": 7.747,
+   "currency": "USD",
+   "signal_price": 83.32,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 119.2,
+   "burry_rank": 13,
+   "weight_pct": 24.0
+  },
+  {
+   "ticker": "LULU",
+   "yahoo": "LULU",
+   "label": "Buy",
+   "score": 7.064,
+   "currency": "USD",
+   "signal_price": 96.89,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 128.25,
+   "burry_rank": 7,
+   "weight_pct": 10.85
+  }
+ ],
+ "hypothesis": "Where two independent valuation views agree, the excess over the S&P 500 and over the Burry list is larger than for all model Buys.",
+ "separate_account": true
+}

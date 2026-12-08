@@ -257,6 +257,11 @@ def _round2_account(doc, result):
                   excess_combined_vs_benchmark_pct=ret - bench if bench is not None else None)
 
 
+def _control_label(doc):
+    """Short name of the control basket; the first rounds used the earnings-IV list."""
+    return (doc.get('control_basket') or {}).get('short_name') or 'Earnings-IV basket'
+
+
 def _evaluate(doc, series, as_of=None):
     """Weighted returns of the holdings, the control basket and the benchmark."""
     exit_ = min(doc['exit_date'], (as_of or date.fromisoformat(doc['exit_date'])).isoformat())
@@ -271,7 +276,7 @@ def _evaluate(doc, series, as_of=None):
                     control=pending((doc.get('control_basket') or {}).get('holdings', [])),
                     benchmark_return_pct=None, excess_vs_benchmark_pct=None, excess_vs_control_pct=None,
                     discretionary_name=pick.get('name'), discretionary=pending(pick.get('holdings', [])),
-                    discretionary_return_pct=None,
+                    discretionary_return_pct=None, control_label=_control_label(doc),
                     discretionary_sleeve_pct=float(pick.get('sleeve_weight_pct') or 0.),
                     combined_return_pct=None, excess_combined_vs_benchmark_pct=None)
     holdings, portfolio, used = _leg(doc['holdings'], series, entry, exit_)
@@ -297,7 +302,7 @@ def _evaluate(doc, series, as_of=None):
                 excess_combined_vs_benchmark_pct=combined - bench if None not in (combined, bench) else None,
                 portfolio_return_pct=portfolio, priced_weight_pct=used, holdings=holdings,
                 control_return_pct=control, control_priced_weight_pct=control_used, control=control_rows,
-                benchmark_return_pct=bench,
+                control_label=_control_label(doc), benchmark_return_pct=bench,
                 excess_vs_benchmark_pct=portfolio - bench if None not in (portfolio, bench) else None,
                 excess_vs_control_pct=portfolio - control if None not in (portfolio, control) else None)
 
@@ -327,13 +332,15 @@ def report(result):
         return '\n'.join(lines)
     if result.get('status') == 'PENDING':
         return f"**{result['name']}** · starts with the close of {result['entry_date']}; nothing held yet."
+    control = result.get('control_label') or 'Earnings-IV basket'
+    legacy = control == 'Earnings-IV basket'
     lines = [f"**{result['name']}** · {result['entry_date']} → {result['valued_to']}"
              + ('' if result['final'] else ' (interim)'),
              f"InvestorAce Buy portfolio {pct(result['portfolio_return_pct'])} · "
              f"S&P 500 {pct(result['benchmark_return_pct'])} · "
-             f"earnings-IV basket {pct(result['control_return_pct'])}",
+             f"{'earnings-IV basket' if legacy else control} {pct(result['control_return_pct'])}",
              f"Excess vs S&P 500 {pct(result['excess_vs_benchmark_pct'])} · "
-             f"vs IV basket {pct(result['excess_vs_control_pct'])}"]
+             f"vs {'IV basket' if legacy else control} {pct(result['excess_vs_control_pct'])}"]
     if result.get('discretionary'):
         picks = ', '.join(f"{h['ticker']} {pct(h.get('return_pct'))}" for h in result['discretionary'])
         sleeve = result['discretionary_sleeve_pct']
@@ -375,7 +382,8 @@ def _price(h, key):
 
 def combine(results, docs):
     """Both portfolios as one view: totals and one position table. Evaluation stays separate per test."""
-    parts = [(r, d) for r, d in zip(results, docs) if r.get('capital') and r.get('comparison_group') != ROUND2]
+    parts = [(r, d) for r, d in zip(results, docs) if r.get('capital') and r.get('comparison_group') != ROUND2
+             and not d.get('separate_account')]
     if len(parts) < 2:
         return None
     rows = []
@@ -416,8 +424,10 @@ def comparison(results, docs):
                          pick=r.get('discretionary_return_pct'), invested=invested, pnl=r.get('pnl'),
                          total=100 * r['pnl'] / invested if invested and r.get('pnl') is not None and r['status'] != 'PENDING'
                          else None,
-                         best=ranked[:3], worst=ranked[::-1][:3] if len(ranked) > 3 else []))
-    pooled = [c for c in cols if c.get('comparison_group') != ROUND2]
+                         best=ranked[:3], worst=ranked[::-1][:3] if len(ranked) > 3 else [],
+                         separate=bool(d.get('separate_account'))))
+    # A separate account (round 3 on) is its own test: never summed into the first round's total.
+    pooled = [c for c in cols if c.get('comparison_group') != ROUND2 and not c.get('separate')]
     priced = [c for c in pooled if c['invested'] and c['total'] is not None]
     if len(pooled) > 1 and priced:
         invested = sum(c['invested'] for c in priced)
@@ -525,13 +535,13 @@ def render(results, docs, *, now):
         tiles = [('InvestorAce Buy portfolio', result['portfolio_return_pct']),
                  ('S&P 500', result['benchmark_return_pct']),
                  ('Excess vs S&P 500', result['excess_vs_benchmark_pct']),
-                 ('Earnings-IV basket (control)', result['control_return_pct'])]
+                 ((result.get('control_label') or 'Earnings-IV basket') + ' (control)', result['control_return_pct'])]
         if result.get('discretionary'):
             tiles += [('Your pick: ' + ', '.join(h['ticker'] for h in result['discretionary']),
                        result['discretionary_return_pct']),
                       (f'Combined {100 - sleeve:.0f}% model + {sleeve:.0f}% pick', result['combined_return_pct'])]
         if not result['control']:
-            tiles = [t for t in tiles if not t[0].startswith('Earnings-IV')]
+            tiles = [t for t in tiles if not t[0].endswith(' (control)')]
         money = lambda v: format(v, ',.0f')
         cur = SYMBOL.get(doc.get('account_currency') or 'USD', '')
         dollars = ''
