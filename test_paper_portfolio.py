@@ -59,10 +59,42 @@ class PaperPortfolioTests(unittest.TestCase):
         self.assertEqual(len(together), 1)
         self.assertAlmostEqual(together[0]['invested'], results[0]['invested'] + results[1]['invested'])
 
+    def test_open_ended_account_sells_only_after_two_deteriorated_builds(self):
+        def build(captured, labels, tracked):
+            snap = {'_evidence': {'captured_at': captured, 'macro': {'pulse': {'tracked': tracked}}}}
+            snap.update({t: {'opportunity': {'label': l}} for t, l in labels.items()})
+            return snap
+        prices = {'A': [['2026-12-09', 100.], ['2026-12-10', 101.], ['2026-12-11', 105.], ['2026-12-14', 120.]],
+                  'B': [['2026-12-09', 50.], ['2026-12-14', 60.]],
+                  '^GSPC': [['2026-12-09', 7000.], ['2026-12-14', 7070.]]}
+        snaps = [build('2026-12-09T14:00:00+00:00', {'A': 'Sell', 'B': 'Buy'}, {}),        # before entry: ignored
+                 build('2026-12-10T14:00:00+00:00', {'A': 'Hold Negative', 'B': None}, {}),
+                 build('2026-12-11T14:00:00+00:00', {'A': 'Sell', 'B': 'Hold Negative'}, {}),   # A: 2nd in a row
+                 build('2026-12-12T22:00:00+00:00', {'A': 'Sell', 'B': 'Hold Positive'}, prices)]  # B resets
+        series = pp.merge_series(snaps)
+        d = dict(doc(), entry_date='2026-12-09', exit_date=None, capital=1000., fx={})
+        d['holdings'] = [dict(h, label='Buy') for h in d['holdings']]
+        self.assertEqual(pp.rule_exit(series, 'A', '2026-12-09', '2026-12-14')['day'], '2026-12-11')
+        self.assertIsNone(pp.rule_exit(series, 'B', '2026-12-09', '2026-12-14'))
+        self.assertIsNone(pp.rule_exit(series, 'A', '2026-12-09', '2026-12-10'))     # not yet decided then
+        r = pp.evaluate(d, series, date(2026, 12, 14))
+        a = next(h for h in r['holdings'] if h['ticker'] == 'A')
+        b = next(h for h in r['holdings'] if h['ticker'] == 'B')
+        self.assertEqual((a['status'], a['exit_close_date'], a['exit_close']), ('SOLD', '2026-12-11', 105.))
+        self.assertEqual((b['status'], b['exit_close_date']), ('PRICED', '2026-12-14'))
+        self.assertAlmostEqual(r['portfolio_return_pct'], 0.75 * 5 + 0.25 * 20)
+        self.assertFalse(r['final'])
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'x.json').write_text(json.dumps(d))
+            self.assertIn('A', pp.tracked_symbols(date(2027, 6, 1), tmp))           # open-ended: still tracked
+        self.assertIn('no end date', pp.render([r], [d], now=__import__('datetime').datetime(2026, 12, 14)))
+
     def test_round3_files_are_frozen_before_entry(self):
         for name in ('2026-12-09-round3-model-v18.json', '2026-12-09-round3-overlap-v18.json'):
             d = json.loads((pp.FOLDER / name).read_text(encoding='utf-8'))
             self.assertTrue(d['separate_account'])
+            self.assertIsNone(d['exit_date'])
+            self.assertIn('Hold Negative or Sell', d['exit_rule'])
             self.assertLess(d['signal_snapshot_captured'][:10], d['entry_date'])
             self.assertAlmostEqual(sum(h['weight_pct'] for h in d['holdings']), 100., delta=0.05)
             self.assertTrue(all(h['label'] == 'Buy' and h['signal_price'] <= h['buy_threshold'] for h in d['holdings']))

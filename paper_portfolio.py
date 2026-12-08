@@ -46,9 +46,13 @@ def tracked_symbols(today, folder=FOLDER):
     """Symbols of portfolios whose window is open (entry - 3 days to exit + 5 days)."""
     out = set()
     for doc in load(folder):
+        for top_up in resolve_top_ups(doc, Path(folder).parent / 'history' / 'runs'):
+            if top_up.get('holdings'):
+                out.update(h['yahoo'] for h in top_up['holdings'])
         start = date.fromisoformat(doc['entry_date']) - timedelta(days=3)
-        end = date.fromisoformat(doc['exit_date']) + timedelta(days=TRACK_DAYS_AFTER_EXIT)
-        if start <= today <= end:
+        end = (date.fromisoformat(doc['exit_date']) + timedelta(days=TRACK_DAYS_AFTER_EXIT)
+               if doc.get('exit_date') else None)          # open-ended: tracked until every holding is sold
+        if start <= today and (end is None or today <= end):
             out.update(_symbols(doc))
     return sorted(out)
 
@@ -74,6 +78,8 @@ def _days(day, n):
     return (date.fromisoformat(day) + timedelta(days=n)).isoformat()
 
 
+LABEL_KEY = '@label:'       # series key for the label history of a ticker (rule-based exits)
+DETERIORATED = ('Hold Negative', 'Sell')
 US_CLOSE_UTC = '21:05'      # NYSE closes at 21:00 UTC in winter; summer is earlier, so this is conservative
 
 
@@ -94,6 +100,12 @@ def merge_series(snapshots):
             for when, value in rows:
                 if when != partial_day:
                     target[when] = value
+        if captured:
+            # Label history for rule-based exits: one observation per build, keyed by its capture time.
+            for ticker, row in (snapshot or {}).items():
+                opportunity = row.get('opportunity') if isinstance(row, dict) and not ticker.startswith('_') else None
+                if isinstance(opportunity, dict):
+                    merged.setdefault(LABEL_KEY + ticker, {})[captured] = opportunity.get('label')
     return {s: sorted(v.items()) for s, v in merged.items()}
 
 
@@ -116,9 +128,122 @@ def closing_evidence(series, folder):
     return {symbol: sorted(rows.items()) for symbol, rows in merged.items()}
 
 
-def _leg(holdings, series, entry, exit_):
+def rule_exit(series, ticker, entry, as_of, confirm=2):
+    """First sale day under the deterioration rule, or None while the holding is kept.
+
+    A holding is sold when `confirm` consecutive builds after the entry close label it Hold Negative or Sell.
+    Builds without a label (missing data) are skipped, not counted either way. The sale is the first close
+    after the confirming build: the same day for a build before the US close, the next day for one after it."""
+    streak = 0
+    for captured, label in series.get(LABEL_KEY + ticker) or []:
+        day, clock = captured[:10], captured[11:16]
+        if day < entry or (day == entry and clock < US_CLOSE_UTC) or label is None:
+            continue
+        streak = streak + 1 if label in DETERIORATED else 0
+        if streak >= confirm:
+            sale = day if clock < US_CLOSE_UTC else _days(day, 1)
+            return dict(day=sale, decided_at=captured, label=label) if sale <= as_of else None
+    return None
+
+
+TOP_UP_LABELS = ('Buy', 'Strong Buy')
+TOP_UP_CURRENCIES = ('USD', 'EUR')
+
+
+def top_up_holdings(snapshot, universe=None):
+    """Buys of one build weighted by (score - 6.5), the round 3 weight rule; other listing currencies left out."""
+    if universe is None:
+        from engine import DATA as universe
+    rows = []
+    for ticker, row in sorted(snapshot.items()):
+        opportunity = row.get('opportunity') if isinstance(row, dict) and not ticker.startswith('_') else None
+        if not isinstance(opportunity, dict) or opportunity.get('label') not in TOP_UP_LABELS:
+            continue
+        spec = universe.get(ticker) or {}
+        currency = spec.get('cur') or 'USD'
+        score = opportunity.get('score')
+        if currency not in TOP_UP_CURRENCIES or not score or score <= 6.5 or not spec:
+            continue
+        rows.append(dict(ticker=ticker, yahoo=spec.get('yf') or ticker, label=opportunity['label'],
+                         score=round(score, 3), currency=currency, signal_price=opportunity.get('price')))
+    total = sum(r['score'] - 6.5 for r in rows)
+    for r in rows:
+        r['weight_pct'] = round(100 * (r['score'] - 6.5) / total, 2)
+    return sorted(rows, key=lambda r: -r['weight_pct'])
+
+
+def _decision_build(runs, day, extra=()):
+    """First build captured on or after `day` and before that day's US close: its labels decide the top-up."""
+    stamp = day.replace('-', '')
+    paths = sorted(p for p in Path(runs).glob('*.json') if p.name[:8] >= stamp) if Path(runs).is_dir() else []
+    # File names start with the capture time, so the files are read in order and only until the first match.
+    snapshots = (json.loads(p.read_text(encoding='utf-8')) for p in paths)
+    for snapshot in list(snapshots_until_match(snapshots, day)) + list(extra):
+        captured = str((snapshot.get('_evidence') or {}).get('captured_at') or '')
+        if captured[:10] >= day and captured[11:16] < US_CLOSE_UTC:
+            return snapshot, captured
+    return None, None
+
+
+def snapshots_until_match(snapshots, day):
+    for snapshot in snapshots:
+        yield snapshot
+        captured = str((snapshot.get('_evidence') or {}).get('captured_at') or '')
+        if captured[:10] >= day and captured[11:16] < US_CLOSE_UTC:
+            return
+
+
+def resolve_top_ups(doc, runs=ROOT / 'history' / 'runs', extra=(), universe=None):
+    """Planned contributions with their holdings: frozen in the file, else taken from the decision build.
+
+    A contribution buys at the close of the day of its decision build, so nothing after the decision is used.
+    Until that build exists the contribution stays pending (holdings None)."""
+    out = []
+    for top_up in doc.get('top_ups') or []:
+        top_up = dict(top_up)
+        if not top_up.get('holdings'):
+            snapshot, captured = _decision_build(runs, top_up['date'], extra)
+            if snapshot:
+                top_up.update(holdings=top_up_holdings(snapshot, universe), signal_snapshot_captured=captured,
+                              entry_date=captured[:10])
+            else:
+                top_up.update(holdings=None, entry_date=top_up['date'])
+        out.append(top_up)
+    return out
+
+
+def _evaluate_top_ups(doc, series, as_of, top_ups):
+    """Each contribution is its own sleeve: own entry, same sale rule, same benchmark and control from its entry."""
+    rows = []
+    for top_up in top_ups:
+        sub = dict(doc, holdings=top_up.get('holdings') or [], entry_date=top_up['entry_date'],
+                   capital=top_up['amount'], top_ups=None)
+        result = _evaluate(sub, series, as_of)
+        if top_up.get('holdings') is None:
+            result.update(status='PENDING', holdings=[])
+        _capital(sub, result)
+        result.update(amount=float(top_up['amount']), date=top_up['date'], note=top_up.get('note'),
+                      signal_snapshot_captured=top_up.get('signal_snapshot_captured'))
+        rows.append(result)
+    return rows
+
+
+def _leg(holdings, series, entry, exit_, exits=None):
     rows, weight_used, total = [], 0., 0.
     for h in holdings:
+        sale = (exits or {}).get(h.get('ticker'))
+        if sale:
+            sold = _close_on_or_after(series.get(h['yahoo']), sale['day'])
+            if sold and sold[0] <= exit_:
+                start = _close_on_or_after(series.get(h['yahoo']), entry)
+                if start and start[0] <= _days(entry, 4) and sold[0] >= start[0]:
+                    change = 100 * (sold[1] / start[1] - 1)
+                    rows.append(dict(h, entry_close=start[1], entry_close_date=start[0], exit_close=sold[1],
+                                     exit_close_date=sold[0], return_pct=change, status='SOLD',
+                                     sold_on_label=sale['label'], sale_decided_at=sale['decided_at']))
+                    weight_used += h['weight_pct']
+                    total += h['weight_pct'] * change
+                    continue
         start = _close_on_or_after(series.get(h['yahoo']), entry)
         if start and (start[0] > _days(entry, 4) or start[0] > exit_):
             start = None                       # no entry close yet, or only a late one
@@ -198,12 +323,20 @@ def signed(value, cur, money):
     return f'<span class="{css}">{"−" if value < 0 else "+"}{cur}{money(abs(value))}</span>'
 
 
-def evaluate(doc, series, as_of=None):
+def evaluate(doc, series, as_of=None, top_ups=None):
     result = _evaluate(doc, series, as_of)
     if doc.get('comparison_group') == ROUND2:
         _round2_account(doc, result)
     else:
         _capital(doc, result)
+    if doc.get('top_ups'):
+        top_ups = resolve_top_ups(doc) if top_ups is None else top_ups
+        day = (as_of or datetime.now(timezone.utc).date()).isoformat()
+        rows = _evaluate_top_ups(doc, series, as_of, top_ups)
+        made = [t for t in rows if t['date'] <= day and t['status'] != 'PENDING']
+        contributed = result['capital'] + sum(t['amount'] for t in made)
+        value = result['value_now'] + sum(t['value_now'] for t in made)
+        result.update(top_ups=rows, contributed=contributed, value_total=value, pnl_total=value - contributed)
     return result
 
 
@@ -264,7 +397,11 @@ def _control_label(doc):
 
 def _evaluate(doc, series, as_of=None):
     """Weighted returns of the holdings, the control basket and the benchmark."""
-    exit_ = min(doc['exit_date'], (as_of or date.fromisoformat(doc['exit_date'])).isoformat())
+    open_ended = not doc.get('exit_date')
+    if open_ended:
+        exit_ = (as_of or datetime.now(timezone.utc).date()).isoformat()
+    else:
+        exit_ = min(doc['exit_date'], (as_of or date.fromisoformat(doc['exit_date'])).isoformat())
     entry = doc['entry_date']
     if exit_ < entry:
         # Before the entry date nothing is held; no return is computed.
@@ -279,7 +416,9 @@ def _evaluate(doc, series, as_of=None):
                     discretionary_return_pct=None, control_label=_control_label(doc),
                     discretionary_sleeve_pct=float(pick.get('sleeve_weight_pct') or 0.),
                     combined_return_pct=None, excess_combined_vs_benchmark_pct=None)
-    holdings, portfolio, used = _leg(doc['holdings'], series, entry, exit_)
+    exits = ({h['ticker']: rule_exit(series, h['ticker'], entry, exit_) for h in doc['holdings']}
+             if open_ended else None)
+    holdings, portfolio, used = _leg(doc['holdings'], series, entry, exit_, exits)
     control_rows, control, control_used = _leg((doc.get('control_basket') or {}).get('holdings', []),
                                                series, entry, exit_)
     bench = None
@@ -293,7 +432,7 @@ def _evaluate(doc, series, as_of=None):
     sleeve = float(pick.get('sleeve_weight_pct') or 0.) if pick_rows else 0.
     combined = ((100 - sleeve) * portfolio + sleeve * pick_return) / 100 \
         if None not in (portfolio, pick_return) and sleeve else None
-    final = exit_ == doc['exit_date']
+    final = exit_ == doc['exit_date'] if not open_ended else False
     return dict(name=doc['name'], entry_date=entry, valued_to=exit_, final=final,
                 **({'benchmark_dates': benchmark_dates} if doc.get('comparison_group') == ROUND2 else {}),
                 status='FINAL' if final else 'RUNNING', discretionary_name=pick.get('name'), discretionary=pick_rows,
@@ -554,8 +693,9 @@ def render(results, docs, *, now):
                        f'<div class="tile"><span>Value now</span><b>{cur}{money(result["value_now"])}</b></div>'
                        f'<div class="tile"><span>Gain / loss</span><b class="{"up" if pnl > 0 else "down" if pnl < 0 else ""}">'
                        f'{"+" if pnl >= 0 else "−"}{cur}{money(abs(pnl))}</b></div></div>')
-        body.append(f'<h2>{escape(doc["name"])}</h2><p><b>{escape(state)}</b> · exit at the close of '
-                    f'{escape(doc["exit_date"])}</p><div class="tiles">'
+        exit_text = (f'exit at the close of {escape(doc["exit_date"])}' if doc.get('exit_date')
+                     else 'no end date: a holding is sold only when the model labels it Hold Negative or Sell')
+        body.append(f'<h2>{escape(doc["name"])}</h2><p><b>{escape(state)}</b> · {exit_text}</p><div class="tiles">'
                     + ''.join(f'<div class="tile"><span>{escape(name)}</span><b>{_pct(value)}</b></div>'
                               for name, value in tiles) + '</div>' + dollars)
         rule = str(doc.get('weight_rule') or '').strip().rstrip('.')
@@ -571,9 +711,14 @@ def render(results, docs, *, now):
         body.append('<div class="note"><b>Rules.</b> Holdings: ' + escape(selection) + ' '
                     f'(model {escape(str(doc.get("model", "")))}, regime {escape(str(doc.get("regime", "")))}). '
                     f'Weights: {escape(rule)}. Entry: first close on or after {escape(doc["entry_date"])}; '
-                    f'exit: last close on or before {escape(doc["exit_date"])}, each in its listing currency. '
-                    'A missing or stale close is shown as not priced, never as 0%. '
-                    + ('Control: the earnings-week implied-volatility list, equal weight. ' if result['control'] else '')
+                    + (f'exit: last close on or before {escape(doc["exit_date"])}, each in its listing currency. '
+                       if doc.get('exit_date') else
+                       'exit: the first close after two consecutive builds label a holding Hold Negative or Sell '
+                       '(builds without a label are skipped); the sale price then stays fixed and the money is cash. ')
+                    + 'A missing or stale close is shown as not priced, never as 0%. '
+                    + (('Control: ' + escape((doc.get('control_basket') or {}).get('name') or
+                                              'the earnings-week implied-volatility list, equal weight') + '. ')
+                       if result['control'] else '')
                     + 'Benchmark: S&P 500 price index.' + escape(sizing) + '</div>')
         rows = []
         for h in sorted(result['holdings'], key=lambda h: -h['weight_pct']):
@@ -635,12 +780,18 @@ def site_pages(root, build, *, now=None):
             snapshots.append(json.loads(path.read_text(encoding='utf-8')))
     snapshots.append(build['record'])
     series = closing_evidence(merge_series(snapshots), Path(root) / 'paper_trades' / 'closing-evidence')
-    results = [evaluate(doc, series, now.date()) for doc in docs]
+    runs = Path(root) / 'history' / 'runs'
+    results = [evaluate(doc, series, now.date(), resolve_top_ups(doc, runs, [build['record']]) if doc.get('top_ups')
+                        else None) for doc in docs]
     pages = [(Path(PAGE), render(results, docs, now=now))]
     if ROUND2_FILES.keys() <= {d['_file'] for d in docs}:
         from paper_round2 import snapshot
         data = snapshot(docs, series, now, Path(root) / 'paper_trades')
         pages.append((Path('paper-round2.json'), json.dumps(data, ensure_ascii=False, allow_nan=False)))
+    from paper_round3 import page as round3_page
+    round3 = round3_page(results, docs, series)
+    if round3:
+        pages.append((Path('paper-round3.json'), round3))
     return pages
 
 

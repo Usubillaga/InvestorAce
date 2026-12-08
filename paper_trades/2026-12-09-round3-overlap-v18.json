@@ -5,7 +5,8 @@
  "signal_snapshot_captured": "2026-12-08T14:26:20.710277+00:00",
  "model": "opportunity-v18.1",
  "entry_date": "2026-12-09",
- "exit_date": "2027-03-09",
+ "exit_date": null,
+ "exit_rule": "No end date (user request 2026-12-08). A holding is sold only when its fundamentals or valuation deteriorate: at the first close after two consecutive nightly builds label it Hold Negative or Sell (score below 5.5). A falling quality score and a price far above value both push the label there; Hold Positive (no longer cheap) is kept. Builds without a label are skipped. Sale proceeds stay cash.",
  "entry_rule": "Close of 2026-12-09. Holdings frozen from the 8 Dec 2026 build (labels and prices up to the 7 Dec US close, 8 Dec for WKL), so nothing after the decision is used.",
  "currency_note": "Returns in each listing currency (WKL.AS and MC.PA in EUR); no FX conversion of returns.",
  "benchmark": {
@@ -231,5 +232,6 @@
   }
  ],
  "hypothesis": "Where two independent valuation views agree, the excess over the S&P 500 and over the Burry list is larger than for all model Buys.",
- "separate_account": true
+ "separate_account": true,
+ "tab": "round3"
 }

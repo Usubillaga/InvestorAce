@@ -793,6 +793,11 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                                  text=True, capture_output=True, check=True)
         round2_panels = json.loads(process.stdout)
         paper_pages.append((Path('round2.css'), (assets / 'round2.css').read_text()))
+    round3_panels = {}
+    round3_data = dict(paper_pages).get(Path('paper-round3.json'))
+    if round3_data is not None:
+        round3_panels = json.loads(round3_data)
+        paper_pages.append((Path('round3.css'), (Path(__file__).parent / 'codex_heat' / 'round3.css').read_text()))
     radar_dir = Path(__file__).parent / 'low_radar'
     record = (committed_build or {}).get('record', {})
     inputs = record.get('_evidence', {}).get('inputs', {})
@@ -812,7 +817,8 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                               else 'href="correction_study/index.html">Atlas de correcciones')
                      .replace('href="swing-experiments.html"', f'href="swing-experiments.{language}.html"'
                               if language != 'en' else 'href="swing-experiments.html"'))
-        scoreboards.append((Path(i18n.homepage(language)), panic.embed(localized, language, round2_html=round2_panels.get(language), radar_html=radar_panels[language])))
+        scoreboards.append((Path(i18n.homepage(language)), panic.embed(localized, language, round2_html=round2_panels.get(language), radar_html=radar_panels[language],
+                                                                       round3_html=round3_panels.get(language))))
     # Validate all content before creating an uploadable site.
     pages = list(enagas_review_pages) + paper_pages + war_pages + crash_pages + trade_pages + backtest_pages
     pages += [(Path('low-radar.json'), radar_json), (Path('low-radar.css'), (radar_dir / 'radar.css').read_text())]
