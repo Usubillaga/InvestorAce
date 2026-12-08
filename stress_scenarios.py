@@ -19,7 +19,7 @@ shows which names the model would rate Buy at the shocked price. No score,
 label, rule or order changes.
 """
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -128,18 +128,23 @@ def paper_positions(root, record, today):
     import paper_portfolio as pp
     root = Path(root)
     snapshots = []
+    # Open-ended accounts need every build since their entry: prices and the label history for sales.
+    entries = [date.fromisoformat(d['entry_date']) for d in pp.load(root / 'paper_trades')
+               if not d.get('exit_date')]
+    first_entry = min(entries) - timedelta(days=7) if entries else today
     for path in sorted((root / 'history' / 'runs').glob('*.json')):
         try:
             stamp = datetime.strptime(path.name[:8], '%Y%m%d').date()
         except ValueError:
             continue
-        if (today - stamp).days <= 60:
+        if (today - stamp).days <= 60 or stamp >= first_entry:
             snapshots.append(json.loads(path.read_text(encoding='utf-8')))
     series = pp.merge_series(snapshots + [record])
     accounts = []
     for doc in pp.load(root / 'paper_trades'):
         result = pp.evaluate(doc, series, today)
-        rows = [h for h in result['holdings'] + (result.get('discretionary') or []) if h.get('value_now')]
+        rows = [h for h in result['holdings'] + (result.get('discretionary') or [])
+                if h.get('value_now') and h.get('status') != 'SOLD']      # a sold holding is cash
         if rows:
             accounts.append((doc.get('short_name') or doc['name'],
                              [(h.get('yahoo') or h['ticker'], h['value_now']) for h in rows]))
