@@ -75,6 +75,23 @@ class GrowthBaseTests(unittest.TestCase):
         self.assertEqual(r['assets'], 8)
         self.assertIn('passes', r['strict'])
         self.assertIn('Verdict', gb.report(r))
+        self.assertIn('Post-hoc', gb.report(r))
+        self.assertIn(13, r['cross_section']['price'])
+
+    def test_cross_section_removes_the_common_week_return(self):
+        idx = pd.DatetimeIndex(pd.date_range('2015-01-02', periods=20, freq='W-FRI'))
+        cache = {}
+        for k in range(40):
+            f = np.full(20, 0.10 + 0.001 * k)                      # every stock earns ~10% in every week
+            sig = np.zeros(20, bool)
+            if k == 0:
+                sig[:] = True                                      # the lowest-return stock signals
+            cache[k] = dict(index=idx, liquid=np.ones(20, bool), fwd={hz: f for hz in gb.HORIZONS},
+                            sig={v: sig for v in gb.VARIANTS})
+        xs = gb.cross_section(cache)
+        self.assertLess(xs['strict'][13]['excess'], 0)
+        self.assertAlmostEqual(xs['strict'][13]['excess'], -0.0195, places=6)
+        self.assertEqual(xs['strict']['by_year'][2015]['n'], 20)
 
 
 if __name__ == '__main__':

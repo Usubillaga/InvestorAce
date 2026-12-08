@@ -184,7 +184,7 @@ def summarize(per, key):
 
 def study(frames, quarters, tickers, today=None):
     cik_of = {s: c for c, s in tickers.items()}
-    per, now = {}, {}
+    per, now, cache = {}, {}, {}
     last_week = None
     for sym, f in frames.items():
         w = wb.weekly(f, today)
@@ -200,15 +200,58 @@ def study(frames, quarters, tickers, today=None):
         if not liquid.any():
             continue
         per[sym] = {v: edges(w['Close'], sig[v], liquid, START) for v in VARIANTS}
+        c = w['Close']
+        keep = (w.index >= pd.Timestamp(START))
+        cache[sym] = dict(index=w.index[keep], liquid=liquid[keep], sig={v: sig[v][keep] for v in VARIANTS},
+                          fwd={hz: (c.shift(-hz) / c - 1).to_numpy()[keep] for hz in HORIZONS})
         week = w.index[-1]
         last_week = max(last_week, week) if last_week is not None else week
         now[sym] = (week, {v: bool(sig[v][-1]) for v in ('original', 'strict')})
-    r = dict(schema='growth-base-v1', assets=len(per), last_week=None if last_week is None else str(last_week.date()))
+    r = dict(schema='growth-base-v2', assets=len(per), last_week=None if last_week is None else str(last_week.date()))
     for v in VARIANTS:
         r[v] = summarize(per, v)
     r['current'] = {v: sorted(s for s, (wk, x) in now.items() if x[v] and wk == last_week) for v in ('original', 'strict')}
     r['verdict'] = {v: r[v]['passes'] for v in ('original', 'strict')}
+    r['cross_section'] = cross_section(cache)
     return r
+
+
+def cross_section(cache):
+    """Post-hoc check (added after the first run, decides nothing): each signal week's forward return minus the mean
+    forward return of every liquid stock in the SAME week, so a signal crowding into one year cannot pass for stock
+    selection. Per variant: mean over stocks of their mean excess, t across stocks, and the 13-week excess by the year
+    of the signal."""
+    sums = {hz: {} for hz in HORIZONS}
+    for x in cache.values():
+        for hz in HORIZONS:
+            f = x['fwd'][hz]
+            ok = x['liquid'] & ~np.isnan(f)
+            for d, v in zip(x['index'][ok], f[ok]):
+                a = sums[hz].setdefault(d, [0.0, 0])
+                a[0] += v
+                a[1] += 1
+    mean = {hz: {d: a[0] / a[1] for d, a in sums[hz].items() if a[1] >= 30} for hz in HORIZONS}
+    out = {}
+    for v in VARIANTS:
+        row, years = {}, {}
+        for hz in HORIZONS:
+            per_stock = []
+            for x in cache.values():
+                f, m = x['fwd'][hz], x['sig'][v]
+                ex = [f[i] - mean[hz][d] for i, d in enumerate(x['index'])
+                      if m[i] and not np.isnan(f[i]) and d in mean[hz]]
+                if ex:
+                    per_stock.append(statistics.fmean(ex))
+                if hz == 13:
+                    for i, d in enumerate(x['index']):
+                        if m[i] and not np.isnan(f[i]) and d in mean[hz]:
+                            years.setdefault(d.year, []).append(f[i] - mean[hz][d])
+            row[hz] = dict(stocks=len(per_stock), excess=statistics.fmean(per_stock) if per_stock else None,
+                           t=wb._t(per_stock))
+        total = sum(len(e) for e in years.values()) or 1
+        row['by_year'] = {y: dict(n=len(e), share=len(e) / total, excess=statistics.fmean(e)) for y, e in sorted(years.items())}
+        out[v] = row
+    return out
 
 
 def report(r):
@@ -232,6 +275,30 @@ def report(r):
                          f"{100 * c['positive']:.0f}% | {t} |")
         lines += ['', f"Passes: **{'yes' if s['passes'] else 'no'}**", '']
     v = r['verdict']
+    xs = r.get('cross_section')
+    if xs:
+        lines += ['## Post-hoc check: excess over all liquid stocks in the same week (decides nothing)', '',
+                  'Added after the first run, because every variant showed a large negative edge. The edge above '
+                  "compares a stock only with its own other weeks, so signals that crowd into one year (for example "
+                  "2021, when year-over-year growth was measured against the 2020 lockdown quarters) mix market timing "
+                  'into the result. Here each signal week is compared with the mean of all liquid stocks that week.', '',
+                  '| Variant | 4 w excess | t | 13 w excess | t | 26 w excess | t |', '|---|---:|---:|---:|---:|---:|---:|']
+        for k in VARIANTS:
+            cells = []
+            for hz in HORIZONS:
+                c = xs[k][hz]
+                cells += [p(c['excess']), '—' if c['t'] is None else f"{c['t']:.1f}"]
+            lines.append(f"| {LABELS[k]} | " + ' | '.join(cells) + ' |')
+        lines += ['', '### 13-week excess by year of the signal', '',
+                  '| Year | Original signals | Share | Original excess | Strict signals | Share | Strict excess |',
+                  '|---|---:|---:|---:|---:|---:|---:|']
+        yrs = sorted(set(xs['original']['by_year']) | set(xs['strict']['by_year']))
+        for y in yrs:
+            a, b = xs['original']['by_year'].get(y), xs['strict']['by_year'].get(y)
+            fa = f"{a['n']} | {100 * a['share']:.0f}% | {p(a['excess'])}" if a else '0 | — | —'
+            fb = f"{b['n']} | {100 * b['share']:.0f}% | {p(b['excess'])}" if b else '0 | — | —'
+            lines.append(f'| {y} | {fa} | {fb} |')
+        lines.append('')
     lines += ['**Verdict:** original screen ' + ('passes' if v['original'] else 'does not pass') + '; strict version '
               + ('passes' if v['strict'] else 'does not pass') + '.', '',
               f"## Stocks passing in the week ending {r['last_week']}", '',
