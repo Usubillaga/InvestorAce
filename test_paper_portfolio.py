@@ -45,6 +45,28 @@ class PaperPortfolioTests(unittest.TestCase):
         self.assertEqual((a['exit_close_date'], a['exit_close']), ('2026-11-20', 108.))
         self.assertEqual(next(h for h in r['holdings'] if h['ticker'] == 'B')['status'], 'NO_PRICE')
 
+    def test_separate_account_keeps_its_own_control_name_and_is_never_pooled(self):
+        first = dict(doc(), capital=1000., fx={})
+        second = dict(doc(), name='T2', capital=1000., fx={})
+        third = dict(doc(), name='R3', capital=1000., fx={}, separate_account=True,
+                     control_basket=dict(doc()['control_basket'], short_name='Burry top 20'))
+        docs = [first, second, third]
+        results = [pp.evaluate(d, self.series()) for d in docs]
+        self.assertIn('Burry top 20 +20.00%', pp.report(results[2]))
+        self.assertIn('earnings-IV basket +20.00%', pp.report(results[0]))
+        self.assertAlmostEqual(pp.combine(results, docs)['capital'], 2000.)
+        together = [c for c in pp.comparison(results, docs) if c['name'] == 'Together']
+        self.assertEqual(len(together), 1)
+        self.assertAlmostEqual(together[0]['invested'], results[0]['invested'] + results[1]['invested'])
+
+    def test_round3_files_are_frozen_before_entry(self):
+        for name in ('2026-12-09-round3-model-v18.json', '2026-12-09-round3-overlap-v18.json'):
+            d = json.loads((pp.FOLDER / name).read_text(encoding='utf-8'))
+            self.assertTrue(d['separate_account'])
+            self.assertLess(d['signal_snapshot_captured'][:10], d['entry_date'])
+            self.assertAlmostEqual(sum(h['weight_pct'] for h in d['holdings']), 100., delta=0.05)
+            self.assertTrue(all(h['label'] == 'Buy' and h['signal_price'] <= h['buy_threshold'] for h in d['holdings']))
+
     def test_user_pick_is_a_separate_sleeve(self):
         d = dict(doc(), discretionary=dict(name='Pick', sleeve_weight_pct=10.,
                                            holdings=[dict(ticker='D', yahoo='D', weight_pct=100.)]))
