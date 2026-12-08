@@ -1,0 +1,53 @@
+{
+ "ticker": "ADBE", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 FY2026",
+ "name": "Adobe",
+ "headline": "Cash machine still growing. The price assumes it stops.",
+ "price": 220.58,
+ "price_line": "$220.58 Dec 8 close  •  Q4 report Dec 9 after close  •  Q3 ended Aug 28",
+ "score": 6.8,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$6.76B", "change": "+12.9%", "tone": "pos"},
+   {"metric": "Total ARR", "value": "$27.50B", "change": "FY exit goal +10.2%", "tone": ""},
+   {"metric": "GAAP operating margin", "value": "34.8%", "change": "−1.5 pp", "tone": "neg"},
+   {"metric": "Non-GAAP operating margin", "value": "44.0%", "change": "−2.3 pp", "tone": "neg"},
+   {"metric": "GAAP diluted EPS", "value": "$4.62", "change": "+10.5%", "tone": "pos"},
+   {"metric": "FCF after SBC¹", "value": "$1.90B", "change": "vs. $1.63B", "tone": "pos"},
+   {"metric": "Diluted shares", "value": "395M", "change": "−6.8%", "tone": "pos"}
+  ],
+  "note": "AI-first ARR grew >150% YoY (no dollar figure in the release)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 389,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 7.0, "rate": 0.12},
+   {"name": "Base", "fcf_bn": 8.6, "rate": 0.105},
+   {"name": "Bull", "fcf_bn": 10.0, "rate": 0.095}
+  ],
+  "condition": "No margin of safety yet: entry zones need a lower price, not better results."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY", "subtitle": "Q3 FY2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {"label": "Operating cash flow", "value": 2.523, "text": "$2.52B"},
+   {"label": "Less capex", "value": 2.438, "text": "$2.44B"},
+   {"label": "Less stock compensation", "value": 1.899, "text": "$1.90B", "highlight": true}
+  ],
+  "note": "Stock pay $539M a quarter is a real cost: it absorbs ~22% of operating cash flow."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide  •  Revenue $6.80–6.85B; GAAP EPS $4.65–4.70.",
+   "FY26  •  Revenue $26.58–26.63B; GAAP EPS $18.12–18.17.",
+   "Balance  •  Cash + ST inv. $5.64B vs debt $6.36B; Q3 buybacks $2.23B.",
+   "Watch Dec 9  •  FY27 guide, AI monetization, CEO handover, margins."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 389M shares (Q4 guide); no growth. Base 8.6B = trailing owner FCF ($21.89/share on the Dec 3 snapshot card).",
+ "sources": "Adobe Q3 FY2026 release (8-K EX-99.1, Sep 10, 2026), Nasdaq quote feed, InvestorAce build.",
+ "notes": "Independent score 6.8: high-quality, growing cash flow and a price that equals the no-growth value (positive), offset by falling GAAP and non-GAAP margins, AI disruption risk to seats, a CEO transition and a Q4 report one day later. Trailing owner FCF taken from the earlier snapshot card, not re-derived from four quarters here."
+}

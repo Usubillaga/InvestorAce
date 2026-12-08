@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Adobe scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 120px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; NASDAQ: ADBE &nbsp;/&nbsp; Q3 FY2026</div>
+<h1>Adobe</h1><div class="head">Cash machine still growing. The price assumes it stops.</div><div class="px">$220.58 Dec 8 close  •  Q4 report Dec 9 after close  •  Q3 ended Aug 28</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">6.8 / 10</div><div class="l">HOLD POSITIVE</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill on">Hold Positive</div><div class="pill">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q3 RESULTS</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Revenue</td><td class="v">$6.76B</td><td class="c pos">+12.9%</td></tr><tr><td>Total ARR</td><td class="v">$27.50B</td><td class="c ">FY exit goal +10.2%</td></tr><tr><td>GAAP operating margin</td><td class="v">34.8%</td><td class="c neg">−1.5 pp</td></tr><tr><td>Non-GAAP operating margin</td><td class="v">44.0%</td><td class="c neg">−2.3 pp</td></tr><tr><td>GAAP diluted EPS</td><td class="v">$4.62</td><td class="c pos">+10.5%</td></tr><tr><td>FCF after SBC¹</td><td class="v">$1.90B</td><td class="c pos">vs. $1.63B</td></tr><tr><td>Diluted shares</td><td class="v">395M</td><td class="c pos">−6.8%</td></tr></table>
+<div class="note">AI-first ARR grew &gt;150% YoY (no dollar figure in the release).</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$7.00B</td><td>12%</td><td class="v">$149.96</td></tr><tr class="base"><td>Base</td><td>$8.60B</td><td>10.5%</td><td class="v">$210.55</td></tr><tr class=""><td>Bull</td><td>$10.00B</td><td>9.5%</td><td class="v">$270.60</td></tr></table>
+<div class="zones"><span>Buy ≤ $168.44</span><span>Strong Buy ≤ $147.38</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="plain">Price implies $9.01B annual FCF at 10.5%, no growth.</div>
+<div class="warn">No margin of safety yet: entry zones need a lower price, not better results.</div></div>
+<div class="box low"><h3>CASH FLOW QUALITY</h3><div class="sub">Q3 FY2026 cash bridge, USD bn</div><div class="hbars"><div class="hrow"><span>Operating cash flow</span><div class="track"><div class="hbar" style="width:100%"></div></div><b>$2.52B</b></div><div class="hrow"><span>Less capex</span><div class="track"><div class="hbar" style="width:97%"></div></div><b>$2.44B</b></div><div class="hrow"><span>Less stock compensation</span><div class="track"><div class="hbar hi" style="width:75%"></div></div><b>$1.90B</b></div></div>
+<div class="small" style="margin-top:8px;font-size:16px">Stock pay $539M a quarter is a real cost: it absorbs ~22% of operating cash flow.</div></div>
+<div class="box low"><h3>GUIDANCE &amp; WHAT TO WATCH</h3><div class="lines"><div>Q4 guide  •  Revenue $6.80–6.85B; GAAP EPS $4.65–4.70.</div><div>FY26  •  Revenue $26.58–26.63B; GAAP EPS $18.12–18.17.</div><div>Balance  •  Cash + ST inv. $5.64B vs debt $6.36B; Q3 buybacks $2.23B.</div><div>Watch Dec 9  •  FY27 guide, AI monetization, CEO handover, margins.</div><div class="model">InvestorAce Dec 8 build: Buy 8.30; review required.</div></div></div>
+</div>
+<footer>¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 389M shares (Q4 guide); no growth. Base 8.6B = trailing owner FCF ($21.89/share on the Dec 3 snapshot card).<br>Sources: Adobe Q3 FY2026 release (8-K EX-99.1, Sep 10, 2026), Nasdaq quote feed, InvestorAce build.</footer></body></html>
