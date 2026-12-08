@@ -9,6 +9,7 @@
 .r3 p{margin:.6rem 0;color:#dccdbd}.r3 .r3-state{color:#ffc68a;font-size:.9rem}.r3 .r3-note{font-size:.88rem;color:#b9a891}
 .r3 a{color:#ffc68a}.r3 :focus-visible{outline:2px solid #ff9f43;outline-offset:2px}
 .r3-account{border-top:1px solid #4a3620;margin-top:1rem}
+.r3 .r3-topup{margin:1.2rem 0 .2rem;padding-left:.6rem;border-left:3px solid #ff9f43;color:#ffb066}
 .r3-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
 .r3-tiles div{padding:10px 12px;background:#2a2016;border-radius:8px;border-left:3px solid #ff9f43}
 .r3-tiles span{display:block;font-size:.8rem;color:#cdb89f}.r3-tiles b{font-size:1.2rem;font-variant-numeric:tabular-nums}

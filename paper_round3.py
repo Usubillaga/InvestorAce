@@ -21,7 +21,12 @@ WORDS = {
         vs_spx='Exceso vs S&P 500', vs_burry='Exceso vs Burry', valued='valorado al {day}', ticker='Valor',
         weight='Peso', shares='Acciones', entry_px='Entrada', last='Último / venta', label_now='Etiqueta actual',
         state='Estado', held='En cartera', sold='Vendida el {day} ({label})', no_price='Sin precio',
-        positions='Posiciones', rule='Regla de venta', cash='Efectivo', note='Solo dinero ficticio. '
+        positions='Posiciones', rule='Regla de venta', cash='Efectivo',
+        top_up='Aporte del {date}: {amount}', top_up_pending='Se compra al cierre del día del primer build anterior '
+        'al cierre de EE. UU. a partir del {date}, con las etiquetas Buy/Strong Buy de ese build y la misma regla de '
+        'venta.', top_up_from='Comprado al cierre del {entry} con el build de las {captured} UTC.',
+        contributed='Aportado en total', total_value='Valor total', total_pnl='Ganancia / pérdida total',
+        note='Solo dinero ficticio. '
         'Investigación, no una recomendación de compra aprobada.', none='—'),
     'de': dict(
         title='Paper-Runde 3', lead='Zwei fiktive Konten, eingefroren mit dem Lauf vom {built}. Einstieg zum '
@@ -33,7 +38,12 @@ WORDS = {
         vs_spx='Mehrrendite vs S&P 500', vs_burry='Mehrrendite vs Burry', valued='bewertet zum {day}',
         ticker='Aktie', weight='Gewicht', shares='Stück', entry_px='Einstieg', last='Letzter / Verkauf',
         label_now='Aktuelles Label', state='Status', held='Im Depot', sold='Verkauft am {day} ({label})',
-        no_price='Ohne Kurs', positions='Positionen', rule='Verkaufsregel', cash='Bar', note='Nur Papiergeld. '
+        no_price='Ohne Kurs', positions='Positionen', rule='Verkaufsregel', cash='Bar',
+        top_up='Einzahlung vom {date}: {amount}', top_up_pending='Gekauft wird zum Schlusskurs des Tages des ersten '
+        'Laufs vor US-Börsenschluss ab dem {date}, mit den Buy/Strong-Buy-Labels dieses Laufs und derselben '
+        'Verkaufsregel.', top_up_from='Gekauft zum Schlusskurs vom {entry} mit dem Lauf von {captured} UTC.',
+        contributed='Eingezahlt gesamt', total_value='Gesamtwert', total_pnl='Gewinn / Verlust gesamt',
+        note='Nur Papiergeld. '
         'Recherche, keine freigegebene Kaufempfehlung.', none='—'),
     'en': dict(
         title='Paper round 3', lead='Two fictitious accounts frozen from the {built} build. Entry at the {entry} '
@@ -44,6 +54,10 @@ WORDS = {
         vs_burry='Excess vs Burry', valued='valued to {day}', ticker='Stock', weight='Weight', shares='Shares',
         entry_px='Entry', last='Latest / sale', label_now='Current label', state='Status', held='Held',
         sold='Sold {day} ({label})', no_price='Not priced', positions='Positions', rule='Sale rule', cash='Cash',
+        top_up='Contribution of {date}: {amount}', top_up_pending='Bought at the close of the day of the first build '
+        'before the US close from {date} on, with that build\'s Buy/Strong Buy labels and the same sale rule.',
+        top_up_from='Bought at the {entry} close with the {captured} UTC build.', contributed='Contributed in total',
+        total_value='Total value', total_pnl='Total gain / loss',
         note='Paper money only. Research, not an approved purchase recommendation.', none='—'),
 }
 
@@ -73,6 +87,41 @@ def current_label(series, ticker):
     return rows[-1] if rows else None
 
 
+def _account(r, d, w, series):
+    parts = []
+    if r['status'] == 'PENDING':
+        parts.append(f'<p class="r3-state">{escape(w["pending"].format(entry=r["entry_date"]))}</p>')
+    else:
+        parts.append(f'<p class="r3-state">{escape(w["valued"].format(day=r["valued_to"]))}</p>')
+    tiles = [(w['capital'], _money(r.get('capital'))), (w['value'], _money(r.get('value_now'))),
+             (w['pnl'], _money(r.get('pnl'))), (w['ret'], _pct(r.get('portfolio_return_pct'))),
+             (w['spx'], _pct(r.get('benchmark_return_pct'))), (w['burry'], _pct(r.get('control_return_pct'))),
+             (w['vs_spx'], _pct(r.get('excess_vs_benchmark_pct'))),
+             (w['vs_burry'], _pct(r.get('excess_vs_control_pct')))]
+    parts.append('<div class="r3-tiles">' + ''.join(
+        f'<div><span>{escape(name)}</span><b>{value}</b></div>' for name, value in tiles) + '</div>')
+    rows = []
+    for h in sorted(r['holdings'], key=lambda h: -h['weight_pct']):
+        if h['status'] == 'SOLD':
+            state = w['sold'].format(day=h['exit_close_date'], label=h.get('sold_on_label') or '')
+        elif h['status'] == 'PRICED':
+            state = w['held']
+        else:
+            state = w['held'] if r['status'] == 'PENDING' else w['no_price']
+        rows.append(f'<tr><th>{escape(h["ticker"])}</th><td>{h["weight_pct"]:.1f}%</td>'
+                    f'<td>{h.get("shares", "—")}</td><td>{_num(h.get("entry_close"))}</td>'
+                    f'<td>{_num(h.get("exit_close"))}</td><td>{_pct(h.get("return_pct"))}</td>'
+                    f'<td class="l">{escape(current_label(series, h["ticker"]) or w["none"])}</td>'
+                    f'<td class="l{" r3-sold" if h["status"] == "SOLD" else ""}">{escape(state)}</td></tr>')
+    parts.append(f'<details open><summary>{escape(w["positions"])}</summary><div class="r3-scroll"><table>'
+                 f'<thead><tr><th>{escape(w["ticker"])}</th><th>{escape(w["weight"])}</th>'
+                 f'<th>{escape(w["shares"])}</th><th>{escape(w["entry_px"])}</th><th>{escape(w["last"])}</th>'
+                 f'<th>{escape(w["ret"])}</th><th class="l">{escape(w["label_now"])}</th>'
+                 f'<th class="l">{escape(w["state"])}</th></tr></thead><tbody>' + ''.join(rows)
+                 + '</tbody></table></div></details>')
+    return ''.join(parts)
+
+
 def panels(results, docs, series):
     """{language: html} for every account marked tab='round3'; {} when there is none."""
     pairs = [(r, d) for r, d in zip(results, docs) if d.get('tab') == TAB]
@@ -87,36 +136,20 @@ def panels(results, docs, series):
         for r, d in pairs:
             name = d.get('short_name') or d['name']
             parts.append(f'<section class="r3-account"><h3>{escape(NAMES[lang].get(name, name))}</h3>')
-            if r['status'] == 'PENDING':
-                parts.append(f'<p class="r3-state">{escape(w["pending"].format(entry=d["entry_date"]))}</p>')
-            else:
-                parts.append(f'<p class="r3-state">{escape(w["valued"].format(day=r["valued_to"]))}</p>')
-            tiles = [(w['capital'], _money(r.get('capital'))), (w['value'], _money(r.get('value_now'))),
-                     (w['pnl'], _money(r.get('pnl'))), (w['ret'], _pct(r.get('portfolio_return_pct'))),
-                     (w['spx'], _pct(r.get('benchmark_return_pct'))), (w['burry'], _pct(r.get('control_return_pct'))),
-                     (w['vs_spx'], _pct(r.get('excess_vs_benchmark_pct'))),
-                     (w['vs_burry'], _pct(r.get('excess_vs_control_pct')))]
-            parts.append('<div class="r3-tiles">' + ''.join(
-                f'<div><span>{escape(name)}</span><b>{value}</b></div>' for name, value in tiles) + '</div>')
-            rows = []
-            for h in sorted(r['holdings'], key=lambda h: -h['weight_pct']):
-                if h['status'] == 'SOLD':
-                    state = w['sold'].format(day=h['exit_close_date'], label=h.get('sold_on_label') or '')
-                elif h['status'] == 'PRICED':
-                    state = w['held']
+            parts.append(_account(r, d, w, series))
+            if r.get('top_ups'):
+                parts.append('<div class="r3-tiles">' + ''.join(
+                    f'<div><span>{escape(name)}</span><b>{value}</b></div>' for name, value in (
+                        (w['contributed'], _money(r['contributed'])), (w['total_value'], _money(r['value_total'])),
+                        (w['total_pnl'], _money(r['pnl_total'])))) + '</div>')
+            for t in r.get('top_ups') or []:
+                parts.append(f'<h4 class="r3-topup">{escape(w["top_up"].format(date=t["date"], amount=_money(t["amount"])))}</h4>')
+                if t.get('signal_snapshot_captured'):
+                    parts.append(f'<p class="r3-state">{escape(w["top_up_from"].format(entry=t["entry_date"], captured=t["signal_snapshot_captured"][:16].replace("T", " ")))}</p>')
+                    parts.append(_account(t, d, w, series))
                 else:
-                    state = w['held'] if r['status'] == 'PENDING' else w['no_price']
-                rows.append(f'<tr><th>{escape(h["ticker"])}</th><td>{h["weight_pct"]:.1f}%</td>'
-                            f'<td>{h.get("shares", "—")}</td><td>{_num(h.get("entry_close"))}</td>'
-                            f'<td>{_num(h.get("exit_close"))}</td><td>{_pct(h.get("return_pct"))}</td>'
-                            f'<td class="l">{escape(current_label(series, h["ticker"]) or w["none"])}</td>'
-                            f'<td class="l{" r3-sold" if h["status"] == "SOLD" else ""}">{escape(state)}</td></tr>')
-            parts.append(f'<details open><summary>{escape(w["positions"])}</summary><div class="r3-scroll"><table>'
-                         f'<thead><tr><th>{escape(w["ticker"])}</th><th>{escape(w["weight"])}</th>'
-                         f'<th>{escape(w["shares"])}</th><th>{escape(w["entry_px"])}</th><th>{escape(w["last"])}</th>'
-                         f'<th>{escape(w["ret"])}</th><th class="l">{escape(w["label_now"])}</th>'
-                         f'<th class="l">{escape(w["state"])}</th></tr></thead><tbody>' + ''.join(rows)
-                         + '</tbody></table></div></details></section>')
+                    parts.append(f'<p class="r3-state">{escape(w["top_up_pending"].format(date=t["date"]))}</p>')
+            parts.append('</section>')
         parts.append(f'<details><summary>{escape(w["rule"])}</summary><p>{escape(first.get("exit_rule") or "")}</p>'
                      '</details>' f'<p class="r3-note">{escape(w["note"])}</p></div>')
         out[lang] = ''.join(parts)

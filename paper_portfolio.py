@@ -46,6 +46,9 @@ def tracked_symbols(today, folder=FOLDER):
     """Symbols of portfolios whose window is open (entry - 3 days to exit + 5 days)."""
     out = set()
     for doc in load(folder):
+        for top_up in resolve_top_ups(doc, Path(folder).parent / 'history' / 'runs'):
+            if top_up.get('holdings'):
+                out.update(h['yahoo'] for h in top_up['holdings'])
         start = date.fromisoformat(doc['entry_date']) - timedelta(days=3)
         end = (date.fromisoformat(doc['exit_date']) + timedelta(days=TRACK_DAYS_AFTER_EXIT)
                if doc.get('exit_date') else None)          # open-ended: tracked until every holding is sold
@@ -143,6 +146,88 @@ def rule_exit(series, ticker, entry, as_of, confirm=2):
     return None
 
 
+TOP_UP_LABELS = ('Buy', 'Strong Buy')
+TOP_UP_CURRENCIES = ('USD', 'EUR')
+
+
+def top_up_holdings(snapshot, universe=None):
+    """Buys of one build weighted by (score - 6.5), the round 3 weight rule; other listing currencies left out."""
+    if universe is None:
+        from engine import DATA as universe
+    rows = []
+    for ticker, row in sorted(snapshot.items()):
+        opportunity = row.get('opportunity') if isinstance(row, dict) and not ticker.startswith('_') else None
+        if not isinstance(opportunity, dict) or opportunity.get('label') not in TOP_UP_LABELS:
+            continue
+        spec = universe.get(ticker) or {}
+        currency = spec.get('cur') or 'USD'
+        score = opportunity.get('score')
+        if currency not in TOP_UP_CURRENCIES or not score or score <= 6.5 or not spec:
+            continue
+        rows.append(dict(ticker=ticker, yahoo=spec.get('yf') or ticker, label=opportunity['label'],
+                         score=round(score, 3), currency=currency, signal_price=opportunity.get('price')))
+    total = sum(r['score'] - 6.5 for r in rows)
+    for r in rows:
+        r['weight_pct'] = round(100 * (r['score'] - 6.5) / total, 2)
+    return sorted(rows, key=lambda r: -r['weight_pct'])
+
+
+def _decision_build(runs, day, extra=()):
+    """First build captured on or after `day` and before that day's US close: its labels decide the top-up."""
+    stamp = day.replace('-', '')
+    paths = sorted(p for p in Path(runs).glob('*.json') if p.name[:8] >= stamp) if Path(runs).is_dir() else []
+    # File names start with the capture time, so the files are read in order and only until the first match.
+    snapshots = (json.loads(p.read_text(encoding='utf-8')) for p in paths)
+    for snapshot in list(snapshots_until_match(snapshots, day)) + list(extra):
+        captured = str((snapshot.get('_evidence') or {}).get('captured_at') or '')
+        if captured[:10] >= day and captured[11:16] < US_CLOSE_UTC:
+            return snapshot, captured
+    return None, None
+
+
+def snapshots_until_match(snapshots, day):
+    for snapshot in snapshots:
+        yield snapshot
+        captured = str((snapshot.get('_evidence') or {}).get('captured_at') or '')
+        if captured[:10] >= day and captured[11:16] < US_CLOSE_UTC:
+            return
+
+
+def resolve_top_ups(doc, runs=ROOT / 'history' / 'runs', extra=(), universe=None):
+    """Planned contributions with their holdings: frozen in the file, else taken from the decision build.
+
+    A contribution buys at the close of the day of its decision build, so nothing after the decision is used.
+    Until that build exists the contribution stays pending (holdings None)."""
+    out = []
+    for top_up in doc.get('top_ups') or []:
+        top_up = dict(top_up)
+        if not top_up.get('holdings'):
+            snapshot, captured = _decision_build(runs, top_up['date'], extra)
+            if snapshot:
+                top_up.update(holdings=top_up_holdings(snapshot, universe), signal_snapshot_captured=captured,
+                              entry_date=captured[:10])
+            else:
+                top_up.update(holdings=None, entry_date=top_up['date'])
+        out.append(top_up)
+    return out
+
+
+def _evaluate_top_ups(doc, series, as_of, top_ups):
+    """Each contribution is its own sleeve: own entry, same sale rule, same benchmark and control from its entry."""
+    rows = []
+    for top_up in top_ups:
+        sub = dict(doc, holdings=top_up.get('holdings') or [], entry_date=top_up['entry_date'],
+                   capital=top_up['amount'], top_ups=None)
+        result = _evaluate(sub, series, as_of)
+        if top_up.get('holdings') is None:
+            result.update(status='PENDING', holdings=[])
+        _capital(sub, result)
+        result.update(amount=float(top_up['amount']), date=top_up['date'], note=top_up.get('note'),
+                      signal_snapshot_captured=top_up.get('signal_snapshot_captured'))
+        rows.append(result)
+    return rows
+
+
 def _leg(holdings, series, entry, exit_, exits=None):
     rows, weight_used, total = [], 0., 0.
     for h in holdings:
@@ -238,12 +323,20 @@ def signed(value, cur, money):
     return f'<span class="{css}">{"−" if value < 0 else "+"}{cur}{money(abs(value))}</span>'
 
 
-def evaluate(doc, series, as_of=None):
+def evaluate(doc, series, as_of=None, top_ups=None):
     result = _evaluate(doc, series, as_of)
     if doc.get('comparison_group') == ROUND2:
         _round2_account(doc, result)
     else:
         _capital(doc, result)
+    if doc.get('top_ups'):
+        top_ups = resolve_top_ups(doc) if top_ups is None else top_ups
+        day = (as_of or datetime.now(timezone.utc).date()).isoformat()
+        rows = _evaluate_top_ups(doc, series, as_of, top_ups)
+        made = [t for t in rows if t['date'] <= day and t['status'] != 'PENDING']
+        contributed = result['capital'] + sum(t['amount'] for t in made)
+        value = result['value_now'] + sum(t['value_now'] for t in made)
+        result.update(top_ups=rows, contributed=contributed, value_total=value, pnl_total=value - contributed)
     return result
 
 
@@ -687,7 +780,9 @@ def site_pages(root, build, *, now=None):
             snapshots.append(json.loads(path.read_text(encoding='utf-8')))
     snapshots.append(build['record'])
     series = closing_evidence(merge_series(snapshots), Path(root) / 'paper_trades' / 'closing-evidence')
-    results = [evaluate(doc, series, now.date()) for doc in docs]
+    runs = Path(root) / 'history' / 'runs'
+    results = [evaluate(doc, series, now.date(), resolve_top_ups(doc, runs, [build['record']]) if doc.get('top_ups')
+                        else None) for doc in docs]
     pages = [(Path(PAGE), render(results, docs, now=now))]
     if ROUND2_FILES.keys() <= {d['_file'] for d in docs}:
         from paper_round2 import snapshot

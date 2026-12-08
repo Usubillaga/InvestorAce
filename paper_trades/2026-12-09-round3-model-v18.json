@@ -389,5 +389,14 @@
  ],
  "hypothesis": "The model Buys beat both the S&P 500 and the raw Burry top 20.",
  "separate_account": true,
- "tab": "round3"
+ "tab": "round3",
+ "top_ups": [
+  {
+   "date": "2027-01-04",
+   "amount": 5000.0,
+   "selection": "Buy and Strong Buy labels of the first build captured on or after 2027-01-04 before the US close (21:05 UTC), weighted by (score - 6.5) as at the start; USD and EUR listings only.",
+   "entry_rule": "Close of the day of that build, so nothing after the decision is used. USD positions sized at the account fixed rate (1 USD = 0.921328 EUR); returns stay in each listing currency.",
+   "note": "User request 2026-12-08: add 5,000 EUR to the model account next quarter (first trading day of Q1 2027), invested in the model ranking of that day. Same sale rule; each contribution is compared with the S&P 500 and the Burry top 20 from its own entry."
+  }
+ ]
 }
