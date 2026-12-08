@@ -178,8 +178,8 @@
  "name": "Round 3: model Buys vs Burry top 20, Dec 2026",
  "short_name": "Round 3 · model",
  "weight_rule": "Every Buy weighted by (score - 6.5), as in round 2 pure model: no trend factor, caps, loss or cash rule. CAD/GBp/other listings left out (none were Buy).",
- "capital": 20000.0,
- "capital_note": "New paper account of 20,000 EUR (user request 2026-12-08). USD positions sized at a fixed 1 USD = 0.921328 EUR (EURUSD 1.08539, 8 Dec 2026).",
+ "capital": 30000.0,
+ "capital_note": "New paper account of 30,000 EUR (user request 2026-12-08: at least 30,000). USD positions sized at a fixed 1 USD = 0.921328 EUR (EURUSD 1.08539, 8 Dec 2026).",
  "holdings": [
   {
    "ticker": "ADBE",
