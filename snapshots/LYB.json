@@ -1,0 +1,43 @@
+{
+ "ticker": "LYB",
+ "name": "LyondellBasell",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "price": 53.38,
+ "price_note": "Dec 7 close",
+ "pending": {
+  "status": "PR #334 PENDING",
+  "detail": "Row added with mid-cycle FCF $1.8B, 10% discount",
+  "note": "First label after the merge and the next nightly build"
+ },
+ "period": "Q3 2026  /  ENDED SEP 30",
+ "rows": [
+  {"metric": "Sales", "value": "$8.50B", "change": "+10% YoY", "tone": "pos"},
+  {"metric": "EBITDA excl. identified items", "value": "$1.51B", "change": "−29% vs Q2", "tone": "neg"},
+  {"metric": "Adjusted diluted EPS", "value": "$2.54", "change": "+151% YoY", "tone": "pos"},
+  {"metric": "GAAP diluted EPS", "value": "$2.32", "change": "vs −$2.77", "tone": "pos"},
+  {"metric": "Free cash flow, 9 months", "value": "$1.36B", "change": "vs −$0.67B", "tone": "pos"},
+  {"metric": "Quarterly dividend", "value": "$0.69", "change": "−50% since Feb", "tone": "neg"}
+ ],
+ "guidance": [
+  "Q4: seasonal demand, ongoing supply uncertainty",
+  "Run rates: NA O&P 85%, EU O&P 60%, I&D 75%; seasonal working-capital release"
+ ],
+ "dcf": {
+  "fcf_share": 5.24,
+  "growth": 0.0,
+  "discount": 0.10,
+  "terminal": 0.02,
+  "basis": "mid-cycle owner FCF (after capex and stock pay)",
+  "derivation": "Mid-cycle FCF 1,800 (9M 2026 OCF 2,199 - capex 842 = 1,357, annualised) less stock pay ~107 (9M 80 annualised), / 323.24M shares = 5.24"
+ },
+ "watch": "WATCH / Q4 report (late Jan 2027, date not yet set): polymer margins after the conflict premium, Europe at 60%, dividend cover. Debt $12.3B, cash $3.2B.",
+ "sources": "LYB: Q3 2026 release (8-K EX-99.1), business results (EX-99.2) and 10-Q, Oct 30, 2026; dividend notice Feb 20, 2026.",
+ "source_urls": [
+  "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000067/a2026q3ex991_pressrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000067/a2026q3ex992_businessresul.htm",
+  "https://www.sec.gov/Archives/edgar/data/0001489393/000148939326000070/lyb-20260930.htm",
+  "https://www.globenewswire.com/news-release/2026/02/20/3241814/0/en/lyondellbasell-recalibrates-quarterly-dividend.html"
+ ],
+ "updated": "2026-12-08"
+}
