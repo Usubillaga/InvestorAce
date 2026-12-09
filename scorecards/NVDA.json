@@ -8,6 +8,7 @@
  "price": 129.86,
  "price_line": "$129.86 Dec 8 close  •  Q3 reported Nov 17  •  Q3 ended Oct 25",
  "score": 6.4,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "¹ Operating cash flow less capex, principal payments and stock compensation. Base 121.9B = (Q2 + Q3 FCF) × 2 − Q3 SBC × 4; Bull = Q3 × 4. Value = FCF ÷ equity discount rate ÷ 24,186M diluted shares; no growth.",
- "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), Nasdaq quote feed, InvestorAce build.",
+ "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), Nasdaq quote feed, InvestorAce build, TradingView FX (Dec 9).",
  "notes": "Independent score 6.4: exceptional growth, margins and cash, against a price that implies ~$314B of no-growth FCF (2.6x the Base), a guided 3-4 pp gross margin step-down, debt up ~$24B since January and $44B of equity stakes. Q2 FY27 FCF 21,341 from the same release."
 }

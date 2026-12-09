@@ -8,6 +8,7 @@
  "price": 34.38,
  "price_line": "$34.38 Dec 8 close  •  Q1 reported Oct 1  •  Q1 ended Aug 31  •  Q2 report due in December",
  "score": 4.6,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q1 RESULTS",
   "rows": [
@@ -117,6 +118,6 @@
   ]
  },
  "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 1,484M diluted shares (Class A + B); no growth; stock compensation not deducted (not in the release). Base 4.2B = FY23–26 average OCF − capex (InvestorAce data feed); Bear = FY26 $2.18B.",
- "sources": "Nike Q1 FY2027 release (8-K EX-99.1, Oct 1, 2026), NYSE quote feed, InvestorAce data feed and build.",
+ "sources": "Nike Q1 FY2027 release (8-K EX-99.1, Oct 1, 2026), NYSE quote feed, InvestorAce data feed and build, TradingView FX (Dec 9).",
  "notes": "Independent score 4.6: revenue falling, China −22%, guide for a high-single-digit decline and ~$1.25 adjusted EPS (27x at the price), against a stable gross margin, lower inventories and a cost program. Annual FCF from the data feed (pre-SBC), not re-derived. The model uses 1,204M shares (Class B only); the release reports 1,484M diluted."
 }

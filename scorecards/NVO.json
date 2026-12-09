@@ -8,6 +8,7 @@
  "price": 281.8,
  "price_line": "DKK 281.80 Dec 8 close (ADR $40.74)  •  Q3 reported Nov 4  •  Outlook raised",
  "score": 5.6,
+ "fx_eur": {"per_eur": 7.4741, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 4,420.75M A+B shares ex treasury (Aug 3, 2026; 1 ADR = 1 B share); no growth; stock compensation not deducted. Base 65B = FY26 FCF guide midpoint (secondary summary); 2022–24 FCF averaged DKK 68B.",
- "sources": "Novo Nordisk Q3 2026 company announcement (6-K, Nov 4, 2026), Nasdaq Copenhagen quote, InvestorAce build.",
+ "sources": "Novo Nordisk Q3 2026 company announcement (6-K, Nov 4, 2026), Nasdaq Copenhagen quote, InvestorAce build, TradingView FX (Dec 9).",
  "notes": "Independent score 5.6: high cash generation, growing obesity franchise and pill launches, against shrinking Ozempic, US price pressure, impairments and a price above even the no-growth Bull value (it implies ~DKK 100B a year). FY26 FCF guide DKK 60-70B and the 9M-2025 comparatives come from a model summary of the 6-K tail, not verbatim text; 9M FCF of DKK 83.8B already exceeds that guide, so Q4 cash is expected to be weak."
 }

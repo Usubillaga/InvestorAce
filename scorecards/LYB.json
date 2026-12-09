@@ -5,6 +5,7 @@
  "price": 53.07,
  "price_line": "$53.07  •  Dec 8, 2026 close  |  Q3 FY2026 ended Sep 30",
  "score": 5.3,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -45,6 +46,6 @@
   ]
  },
  "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 323.2M shares; no growth.",
- "sources": "LYB Q2/Q3 10-Qs, Q3 earnings release, FY25 10-K, Nov 20 dividend, Dec 4 sale release, Nasdaq quote feed, InvestorAce build.",
+ "sources": "LYB Q2/Q3 10-Qs, Q3 earnings release, FY25 10-K, Nov 20 dividend, Dec 4 sale release, Nasdaq quote feed, InvestorAce build, TradingView FX (Dec 9).",
  "notes": "Built from the user's LYB scorecard of 2026-12-08. Q3 FCF after SBC corrected from 1.40B: OCF ~1.7B - capex 303M - SBC ~27M = ~1.37B. FY23-25 history and the Dec 4 Houston sale are taken from that card, not re-verified here."
 }

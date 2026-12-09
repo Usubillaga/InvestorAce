@@ -16,6 +16,8 @@ You write the facts; the script computes everything that is arithmetic.
 - The label next to the independent score comes from the score scale (≥8.5 Strong Buy, ≥7 Buy,
   ≥5.5 Hold Positive, ≥3.5 Hold Negative, else Sell). A score that would round across a boundary
   is shown with two decimals.
+- The euro line (non-EUR listings): Base, Buy, Strong Buy and price divided by `fx_eur.per_eur`
+  (units of the listing currency per euro, with its `asof` date); zones rounded down after conversion.
 - The InvestorAce line ("Dec 8 build: Buy 7.06; review required" or "not listed; no official score")
   comes from the latest build in `history/runs/`.
 
@@ -27,6 +29,7 @@ You write the facts; the script computes everything that is arithmetic.
 - `chart`: `columns` for an FCF history, `bars` for a cash-flow-quality bridge.
 - `watch.lines`, `footnote`, `sources`, and `notes` for anything taken from a user image and not
   re-verified.
+- `fx_eur`: `{"per_eur": 1.08926, "asof": "Dec 9"}` for every non-EUR listing, from a dated FX quote.
 - `score`: your independent 0–10 score. Say in the reply how you set it.
 
 ## Run

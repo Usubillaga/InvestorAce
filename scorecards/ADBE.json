@@ -8,6 +8,7 @@
  "price": 192.18,
  "price_line": "$208.10 Dec 9 close  •  $192.18 after hours (−7.7%)  •  Q4 ended Nov 27",
  "score": 6.0,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q4 RESULTS",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "¹ Operating cash flow less capex and stock pay. Value = normalized FCF ÷ rate ÷ 380M shares (Q1 FY27 guide); no growth; Base ≈ FY26 owner FCF. ² ~$11B OCF target − $0.23B capex − ≈$2.43B stock pay.",
- "sources": "Adobe Q4 FY2026 release (8-K EX-99.1, Dec 9, 2026), Q3 FY2026 10-Q, TradingView quote feed, InvestorAce build.",
+ "sources": "Adobe Q4 FY2026 release (8-K EX-99.1, Dec 9, 2026), Q3 FY2026 10-Q, TradingView quote feed, InvestorAce build, TradingView FX (Dec 9).",
  "notes": "FY figures derived: FY26 owner FCF = (7,646 + 2,802) OCF − (180 + 50) capex − (1,582 + 520) SBC = $8,116M; FY25 = 10,031 − 179 − 1,942 = $7,910M. Q4 FCF after SBC 2,802 − 50 − 520 = 2,232 vs. 3,160 − 34 − 489 = 2,637. Independent score 6.0 (down from 6.8): price now near the no-growth Base value, but the FY27 ARR guide of ~3% and flat Creativity confirm the seat-erosion risk, and Q4 owner FCF fell 15%. After-hours price at 4:15 p.m. ET, not final."
 }
