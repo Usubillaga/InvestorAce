@@ -3,8 +3,8 @@
  "run_at": "2026-12-09T12:47:42.160861+00:00",
  "summary": {
   "G": {
-   "compared": 149,
-   "label_changes": 7,
+   "compared": 106,
+   "label_changes": 6,
    "down": 3,
    "up": 3,
    "median_score_delta": 0.0,
@@ -24,16 +24,13 @@
     "Hold Positive -> Hold Negative": [
      "FSLR"
     ],
-    "None -> Hold Negative": [
-     "ROAD"
-    ],
     "Sell -> Hold Negative": [
      "INTC"
     ]
    }
   },
   "D": {
-   "compared": 143,
+   "compared": 104,
    "label_changes": 2,
    "down": 1,
    "up": 1,
@@ -50,7 +47,7 @@
    }
   },
   "G+D": {
-   "compared": 142,
+   "compared": 104,
    "label_changes": 6,
    "down": 3,
    "up": 3,
@@ -10192,7 +10189,7 @@
  },
  "skipped": {
   "ADT": "comparison not possible (period mismatch in the model row)",
-  "AMAT": "SEC: no quarter revenue or share count for the build period",
+  "AMAT": "SEC: no 10-Q/10-K XBRL for the build period yet (build read the press release)",
   "ANT": "Yahoo quarter 2026-09-30 is not the build period 2025-12-31",
   "BIDU": "no official assessment or symbol in the build",
   "CTVA": "no official assessment or symbol in the build",
@@ -10203,7 +10200,7 @@
   "JD": "no official assessment or symbol in the build",
   "JEQE": "no official assessment or symbol in the build",
   "LVMH": "no quarterly data",
-  "NVDA": "SEC: no quarter revenue or share count for the build period",
+  "NVDA": "SEC: no 10-Q/10-K XBRL for the build period yet (build read the press release)",
   "PDD": "no official assessment or symbol in the build",
   "REP": "missing or nonpositive value",
   "SZU": "no quarter a year earlier",

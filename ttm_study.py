@@ -197,7 +197,7 @@ def sec_from_facts(payload, period, today):
         out.update(share_change_pct=100 * (a['val'] / b['val'] - 1),
                    share_quarters=[a['end'].isoformat(), b['end'].isoformat()], share_change_basis=basis)
     if 'quarter_revenue_growth_pct' not in out and 'share_change_pct' not in out:
-        return None, 'SEC: no quarter revenue or share count for the build period'
+        return None, 'SEC: no 10-Q/10-K XBRL for the build period yet (build read the press release)'
     return out, None
 
 
@@ -258,7 +258,9 @@ def step(a, b):
 def summarize(results, skipped):
     summary = {}
     for name, _ in VARIANTS:
-        rows = [(t, r) for t, r in results.items() if name in r['variants']]
+        # a label change needs a label on both sides (an incomplete official score is not a change)
+        rows = [(t, r) for t, r in results.items() if name in r['variants']
+                and r['official']['label'] and r['variants'][name]['label']]
         moved = [(t, r) for t, r in rows if r['variants'][name]['label'] != r['official']['label']]
         deltas = [r['variants'][name]['score'] - r['official']['score'] for _, r in rows
                   if r['official']['score'] is not None and r['variants'][name]['score'] is not None]
@@ -281,8 +283,10 @@ def summarize(results, skipped):
 
 def report(bundle_path, results, skipped, summary):
     out = ['# Current window vs. last fiscal year: label sensitivity', '',
-           f'Build: `{bundle_path.name}` · stocks in build: {len(results) + len(skipped)} · compared: {len(results)}'
-           f' · skipped: {len(skipped)}', '',
+           f'Build: `{bundle_path.name}` · stocks in build: {len(results) + len(skipped)} · recomputed: {len(results)}'
+           f" (of which {sum(1 for r in results.values() if r['official']['label'])} have a complete official label)"
+           f' · skipped: {len(skipped)}. The study reproduces the build label in '
+           f"{sum(1 for r in results.values() if r['official']['label'] == r['build_label'])} of {len(results)} cases.", '',
            'Research only. G = latest-quarter revenue growth, D = share change over the same year (buybacks into '
            'shareholder yield), G+D = both. One-offs and share classes are not adjusted (issuer checks only). '
            f"Inputs from SEC filings where the build is newer than Yahoo: {sum(1 for r in results.values() if r.get('inputs', {}).get('source') == 'SEC')} stocks, marked (SEC).", '',
@@ -299,18 +303,22 @@ def report(bundle_path, results, skipped, summary):
             '|---|---|---|---|---|---|---|---|---|']
     num = lambda x: '—' if x is None else f'{x:.1f}'
     buy = lambda x: '—' if not x else f'{x:.2f}'
+    sc = lambda x: '—' if x is None else f'{x:.3f}'
     for t, r in sorted(results.items()):
         v = r['variants']
-        if all(x['label'] == r['official']['label'] for x in v.values()):
+        if not r['official']['label'] or all(x['label'] in (r['official']['label'], None) for x in v.values()):
             continue
         last = v.get('G+D') or v.get('G') or v.get('D')
         g = (v.get('G') or {}).get('changes', {}).get('g')
         d = (v.get('D') or {}).get('changes', {}).get('d')
         lab = lambda k: v[k]['label'] if k in v else '—'
         out.append(f"| {t}{' (SEC)' if r.get('inputs', {}).get('source') == 'SEC' else ''} | {r['official']['label']} | {lab('G')} | {lab('D')} | {lab('G+D')} | "
-                   f"{r['official']['score']:.3f} → {last['score']:.3f} | {buy(r['official']['buy'])} → {buy(last['buy'])} | "
+                   f"{sc(r['official']['score'])} → {sc(last['score'])} | {buy(r['official']['buy'])} → {buy(last['buy'])} | "
                    f"{num(g[0]) if g else '—'} → {num(g[1]) if g else '—'} | {num(d[0]) if d else '—'} → {num(d[1]) if d else '—'} |")
     reasons = {}
+    for t, r in results.items():
+        if not r['official']['label']:
+            skipped = dict(skipped, **{t: 'official label incomplete (no comparison)'})
     for t, why in skipped.items():
         reasons.setdefault(why.split(' 20')[0] if why.startswith('Yahoo quarter') else why, []).append(t)
     out += ['', '## Skipped', ''] + [f'- {k}: {len(v)} ({", ".join(sorted(v))})' for k, v in sorted(reasons.items())]
