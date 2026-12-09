@@ -331,6 +331,19 @@ DATA = {
 # RCAT 2026-11-27 Yahoo 52-week range: USD 1.56–18.78; apply the standard 0.5x/2x bounds.
 'RCAT': dict(yf='RCAT', fcf=None, shares=152.71, r=0.08, cur='USD', deliver=None, dl='', sub=(5.0,5.0,5.0,6.0,5.0,1.0), pr=None, dil=0.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Industrials', built='auto', sanity=(0.78,37.56), na='free cash flow -157.7m -- a NEGATIVE fcf was written straight into the row, which makes NGV negative'),
 'ADSK': dict(name='Autodesk', yf='ADSK', fcf=2694.0, shares=211.15, r=0.08, cur='USD', deliver=22.4, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(8.5,7.5,9.5,8.0,5.0,6.0), pr=None, dil=8.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', sanity=(92.75,658.18)),
+'GAW': dict(name='Games Workshop', yf='GAW.L', cur='GBp',
+    fcf=None, shares=None, deliver=None, deliver_basis='UNSPECIFIED', dl='',
+    sub=None, pr=None, dil=None, clock=None, ins='NOT CHECKED', held=False,
+    sector='Consumer Cyclical', built='watch', normalization_status='REVIEW_REQUIRED',
+    sanity=(7000, 40000), fundamentals_refresh='PRIMARY_REVIEW_ONLY', primary_inputs_only=True,
+    cash_flow_basis='ISSUER_CONSOLIDATED_CASH_FLOW',
+    na='Yahoo returns no usable cash flow or share count for GAW.L. Use the dated FY cash-flow statement (52 weeks to 31 May) and EPS share counts from the results RNS.',
+    financial_sources=[{
+        'url':'https://www.investegate.co.uk/announcement/rns/games-workshop-group--gaw/results-for-the-52-week-period-ended-31-may-2026/9689924',
+        'title':'Games Workshop results for the 52 weeks ended 31 May 2026 (RNS)', 'period':'2026-05-31'
+    }],
+    boot_note='2026-12-09 review: FY2026 revenue GBP 659.7m (+6.8%; core +10.9%, licensing 32.9m vs 52.5m), operating profit 275.0m, PBT 275.7m, '
+        'FCF proxy 205.1m after lease principal, no borrowings, cash 182.9m, dividends paid 160.1m. Dec 8 trading update: H1 FY27 core revenue at least 345m (+9%), PBT at least 150m.'),
 'GILD': dict(name='Gilead Sciences', yf='GILD', fcf=12943.0, shares=1239.96, r=0.08, cur='USD', deliver=5.9, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(5.5,9.0,9.5,5.0,5.0,6.0), pr=None, dil=7.0, clock='CLOCK', ins='NOT CHECKED', held=False, sector='Healthcare', built='auto', sanity=(54.23,314.58), boot_note='balance sheet auto-scored 1.5 (net debt/EBITDA >5x); Gilead runs nearer 1.5-2x -- reset to 5.0 until EBITDA is verified'),
 'AG'  : dict(name='First Majestic Silver', yf='AG', fcf=180, fcf_ttm=614, shares=492.91, r=.11, cur='USD', deliver=None, dl='n/a - see note', sub=(9,8,7,9,5,7), pr=None, dil=6.0, clock='DIV', ins='SELLING', held=False, sector='Materials', built='mid-cycle', midcycle=True, sanity=(3,300), boot_note='silver; the most cyclical row in the table | deliver blanked: production growth ignores the price half of a producer cash flow, so the cushion read negative by construction'),
 'BABA': dict(yf='BABA', fcf=None, shares=2485.62, r=0.08, cur='USD', deliver=2.7, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(4.0,4.0,1.5,7.0,5.0,9.0), pr=None, dil=9.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Consumer Cyclical', built='auto', sanity=(45.99,385.34), na='Yahoo returned FCF of -50,724m, not credible for Alibaba. Treated as a bad pull, NOT as evidence of cash burn.'),
