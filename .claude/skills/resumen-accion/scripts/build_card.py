@@ -54,9 +54,12 @@ def bars(chart):
                     f'<div class="bar{last}" style="height:{h}px"></div><div class="bar-lbl">{esc(b["etiqueta"])}</div></div>')
     change = chart.get('cambio')
     tone = chart.get('tono', 'pos')
+    # the arrow follows the change: up for a rise, down for a fall
+    line, head = (('M4 4 C40 8 80 16 112 24', 'M103 19 L114 24 L105 29') if tone == 'neg' else
+                  ('M4 26 C40 22 80 14 112 6', 'M104 2 L114 6 L106 13'))
     arrow = (f'<div class="chg {tone}"><span>{esc(change)}</span>'
-             f'<svg viewBox="0 0 120 30" class="arw"><path d="M4 26 C40 22 80 14 112 6" fill="none" stroke="currentColor" stroke-width="2.2"/>'
-             f'<path d="M104 2 L114 6 L106 13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div>') if change else ''
+             f'<svg viewBox="0 0 120 30" class="arw"><path d="{line}" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+             f'<path d="{head}" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div>') if change else ''
     return (f'<div class="box chart"><div class="chart-head"><div><b>{esc(chart.get("titulo", "Ingresos"))}</b>'
             f'<small>{esc(chart.get("unidad", ""))}</small></div>{arrow}</div><div class="bars">{"".join(cols)}</div></div>')
 
@@ -78,9 +81,13 @@ def build(d):
         f'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{marks.get(k.get("tono", "neu"), marks["neu"])}</svg>'
         f'<div>{esc(k["texto"])}</div></div>' for k in d['claves'][:3])
     ia = d.get('investorace')
-    ia_html = (f'<div class="side ia"><small>InvestorAce</small><b>{esc(ia.get("etiqueta"))} · {esc(ia.get("nota"))}</b>'
-               f'{"<span>Umbral de compra " + esc(ia["umbral"]) + "</span>" if ia.get("umbral") else ""}'
-               f'{"<span>" + esc(ia["nota_extra"]) + "</span>" if ia.get("nota_extra") else ""}</div>') if ia else ''
+    # one model reading, or a list of them shown one above the other (e.g. official vs issuer-checked window)
+    ia_html = ''.join(
+        f'<div class="side ia"><small>{esc(x.get("titulo", "InvestorAce"))}</small>'
+        f'<b>{esc(x.get("etiqueta"))} · {esc(x.get("nota"))}</b>'
+        f'{"<span>Umbral de compra " + esc(x["umbral"]) + "</span>" if x.get("umbral") else ""}'
+        f'{"<span>" + esc(x["nota_extra"]) + "</span>" if x.get("nota_extra") else ""}</div>'
+        for x in (ia if isinstance(ia, list) else [ia] if ia else []))
     r = d.get('reaccion') or {}
     react_html = (f'<div class="side"><small>{esc(r.get("titulo", "Reacción de la acción"))}</small>'
                   f'<b class="{esc(r.get("tono", "neu"))}">{esc(r.get("cambio", ""))}</b><span>{esc(r.get("detalle", ""))}</span></div>'

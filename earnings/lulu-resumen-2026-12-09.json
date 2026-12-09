@@ -1,0 +1,49 @@
+{
+  "ticker": "LULU",
+  "sigla": "LULU",
+  "empresa": "lululemon athletica inc.",
+  "periodo": "T3 FY26",
+  "color": "#C8102E",
+  "reaccion": {"cambio": "−5,9 %", "tono": "neg", "detalle": "US$ 96,12 → 90,48 fuera de hora*"},
+  "titular": "Lululemon T3 FY26: el BPA de US$ 1,74 supera lo esperado,",
+  "giro": "pero sin la devolución de aranceles cae un 54 %",
+  "titulo_resultados": "Resultados T3 FY26",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos", "detalle": "América −16 %, comparables −19 %", "valor": "US$ 2.343 M", "var": "−8,7%", "tono": "neg"},
+    {"icono": "margen", "nombre": "Margen operativo", "detalle": "7,7 % sin la devolución", "valor": "11,4 %", "var": "−5,6 pp", "tono": "neg"},
+    {"icono": "beneficio", "nombre": "Beneficio neto GAAP", "valor": "US$ 191,5 M", "var": "−37,6%", "tono": "neg"},
+    {"icono": "beneficio", "nombre": "BPA sin devolución", "detalle": "US$ 1,74 − 0,56 de aranceles", "valor": "US$ 1,18", "var": "−54,4%", "tono": "neg"},
+    {"icono": "acciones", "nombre": "Acciones diluidas", "detalle": "recompra de US$ 280 M en el T3", "valor": "110,1 M", "var": "−7,1%", "tono": "pos"},
+    {"icono": "caja", "nombre": "Caja", "detalle": "sin deuda financiera", "valor": "US$ 1.160 M", "var": "+12%", "tono": "pos"}
+  ],
+  "guia": {
+    "titulo": "Guía T4 y FY26",
+    "filas": [
+      {"icono": "ingresos", "nombre": "Ingresos T4", "valor": "−14 a −17 %"},
+      {"icono": "ingresos", "nombre": "Ingresos FY26", "valor": "US$ 10.260–10.360 M"},
+      {"icono": "beneficio", "nombre": "BPA ajustado FY26", "valor": "US$ 9,56–9,78"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ingresos",
+    "unidad": "US$ miles de millones",
+    "barras": [
+      {"etiqueta": "T3 FY25", "valor": 2.566, "texto": "2,57"},
+      {"etiqueta": "T2 FY26", "valor": 2.416, "texto": "2,42"},
+      {"etiqueta": "T3 FY26", "valor": 2.343, "texto": "2,34"}
+    ],
+    "cambio": "−8,7%",
+    "tono": "neg"
+  },
+  "claves": [
+    {"texto": "La devolución de aranceles aporta US$ 0,56 del BPA; sin ella, −54 %", "tono": "neg"},
+    {"texto": "Con datos verificados la señal sigue en Buy, pero el umbral baja a US$ 104,47", "tono": "neu"},
+    {"texto": "Guía T4 −14 a −17 %: la caída de América se acelera", "tono": "neg"}
+  ],
+  "investorace": [
+    {"titulo": "InvestorAce · oficial", "etiqueta": "Buy", "nota": "7,06", "umbral": "US$ 123,92", "nota_extra": "último ejercicio, cifras publicadas"},
+    {"titulo": "InvestorAce · ventana actual", "etiqueta": "Buy", "nota": "7,05", "umbral": "US$ 104,47", "nota_extra": "sin devolución, con acciones canjeables"}
+  ],
+  "fuentes": "lululemon, 8-K EX-99.1 y 10-Q (8 dic. 2026); 10-Q T2 (3 sep. 2026)",
+  "notas": "BPA sin devolución y margen sin ella: derivados. Ventana actual: verificación InvestorAce del 9 dic. *Cotización fuera de hora indicativa (investing.com)"
+}
