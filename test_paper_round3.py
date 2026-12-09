@@ -131,5 +131,64 @@ class TopUpTests(unittest.TestCase):
         self.assertIn('Contributed in total', html['en'])
 
 
+class TechnicalAccountTests(unittest.TestCase):
+    """Third round 3 account: the same frozen Buys, only those that pass the active account's stock-level filter."""
+    universe, snap = TopUpTests.universe, TopUpTests.snap
+    doc = json.loads((pp.FOLDER / '2026-12-09-round3-technical-v18.json').read_text(encoding='utf-8'))
+
+    def timed(self, captured, labels, timing):
+        s = self.snap(captured, labels)
+        s['_evidence']['inputs'] = {t: {'timing': tm} for t, tm in timing.items()}
+        return s
+
+    def test_frozen_holdings_are_the_model_buys_that_pass_the_filter_in_the_decision_build(self):
+        import active_rules
+        snapshot = json.loads(next((pp.ROOT / 'history' / 'runs').glob('20261208T142620*.json')).read_text())
+        model = docs()[0]
+        self.assertEqual(self.doc['signal_snapshot'], model['signal_snapshot'])
+        self.assertEqual(self.doc['entry_date'], model['entry_date'])
+        self.assertEqual(self.doc['exit_rule'], model['exit_rule'])
+        self.assertEqual(self.doc['capital'], model['capital'])
+        passing = [h['ticker'] for h in model['holdings']
+                   if active_rules.stock_entry(active_rules._inputs(snapshot, h['ticker']).get('timing') or {})]
+        self.assertEqual(sorted(passing), ['CMCSA', 'GEN', 'MO', 'WKL'])
+        self.assertEqual({h['ticker']: (h['weight_pct'], h['yahoo'], h['currency'])
+                          for h in pp.top_up_holdings(snapshot, technical=True)},
+                         {h['ticker']: (h['weight_pct'], h['yahoo'], h['currency']) for h in self.doc['holdings']})
+        self.assertEqual(active_rules.market(snapshot), 'CORRECTION')     # documented, deliberately not applied
+        self.assertIn('CORRECTION', self.doc['market_filter_note'])
+
+    def test_top_up_applies_the_filter_and_stays_cash_when_nothing_passes(self):
+        up = dict(status='AVAILABLE', trend='ABOVE_SMA200', close=11., sma36=10., sma50=10., sma200=9., extension_atr=1.)
+        extended = dict(up, extension_atr=3.5)
+        below = dict(up, trend='BELOW_SMA200', sma200=12.)
+        snap = self.timed('2027-01-04T14:00:00+00:00', {'AAA': ('Buy', 7.5), 'BBB': ('Buy', 7.5), 'DDD': ('Buy', 8.)},
+                          {'AAA': up, 'BBB': extended, 'DDD': below})
+        self.assertEqual([r['ticker'] for r in pp.top_up_holdings(snap, self.universe, technical=True)], ['AAA'])
+        self.assertEqual(len(pp.top_up_holdings(snap, self.universe)), 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, '20270104T140000-a.json').write_text(json.dumps(snap))
+            top_up, = pp.resolve_top_ups(self.doc, Path(tmp), universe=self.universe)
+            self.assertEqual([h['ticker'] for h in top_up['holdings']], ['AAA'])
+            Path(tmp, '20270104T140000-a.json').write_text(json.dumps(self.timed(
+                '2027-01-04T14:00:00+00:00', {'AAA': ('Buy', 7.5)}, {'AAA': below})))
+            cash_only = pp.resolve_top_ups(self.doc, Path(tmp), universe=self.universe)
+        self.assertEqual(cash_only[0]['holdings'], [])
+        series = pp.merge_series([self.snap('2027-01-08T22:00:00+00:00', {}, {'^GSPC': [['2027-01-04', 7000.],
+                                                                                         ['2027-01-08', 7070.]]})])
+        r = pp.evaluate(self.doc, series, date(2027, 1, 8), cash_only)
+        self.assertEqual(r['contributed'], 35000.0)
+        self.assertAlmostEqual(r['top_ups'][0]['value_now'], 5000.0)
+
+    def test_tab_shows_the_third_account(self):
+        ds = docs() + [self.doc]
+        results = [pp.evaluate(d, {}, date(2026, 12, 8)) for d in ds]
+        panels = r3.panels(results, ds, {})
+        self.assertEqual(panels['de'].count('class="r3-account"'), 3)
+        self.assertIn('Runde 3 · Modell + Technik', panels['de'])
+        self.assertIn('Ronda 3 · modelo + técnico', panels['es'])
+        self.assertIn('Round 3 · model + technical', panels['en'])
+
+
 if __name__ == '__main__':
     unittest.main()

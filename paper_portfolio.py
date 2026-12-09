@@ -150,14 +150,20 @@ TOP_UP_LABELS = ('Buy', 'Strong Buy')
 TOP_UP_CURRENCIES = ('USD', 'EUR')
 
 
-def top_up_holdings(snapshot, universe=None):
-    """Buys of one build weighted by (score - 6.5), the round 3 weight rule; other listing currencies left out."""
+def top_up_holdings(snapshot, universe=None, technical=False):
+    """Buys of one build weighted by (score - 6.5), the round 3 weight rule; other listing currencies left out.
+
+    technical=True keeps only Buys that pass the active account's stock-level entry filter in that build."""
     if universe is None:
         from engine import DATA as universe
+    if technical:
+        from active_rules import _inputs, stock_entry
     rows = []
     for ticker, row in sorted(snapshot.items()):
         opportunity = row.get('opportunity') if isinstance(row, dict) and not ticker.startswith('_') else None
         if not isinstance(opportunity, dict) or opportunity.get('label') not in TOP_UP_LABELS:
+            continue
+        if technical and not stock_entry(_inputs(snapshot, ticker).get('timing') or row.get('timing') or {}):
             continue
         spec = universe.get(ticker) or {}
         currency = spec.get('cur') or 'USD'
@@ -204,7 +210,8 @@ def resolve_top_ups(doc, runs=ROOT / 'history' / 'runs', extra=(), universe=None
         if not top_up.get('holdings'):
             snapshot, captured = _decision_build(runs, top_up['date'], extra)
             if snapshot:
-                top_up.update(holdings=top_up_holdings(snapshot, universe), signal_snapshot_captured=captured,
+                top_up.update(holdings=top_up_holdings(snapshot, universe, top_up.get('filter') == 'technical'),
+                              signal_snapshot_captured=captured,
                               entry_date=captured[:10])
             else:
                 top_up.update(holdings=None, entry_date=top_up['date'])

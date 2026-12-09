@@ -90,7 +90,8 @@ class PaperPortfolioTests(unittest.TestCase):
         self.assertIn('no end date', pp.render([r], [d], now=__import__('datetime').datetime(2026, 12, 14)))
 
     def test_round3_files_are_frozen_before_entry(self):
-        for name in ('2026-12-09-round3-model-v18.json', '2026-12-09-round3-overlap-v18.json'):
+        for name in ('2026-12-09-round3-model-v18.json', '2026-12-09-round3-overlap-v18.json',
+                     '2026-12-09-round3-technical-v18.json'):
             d = json.loads((pp.FOLDER / name).read_text(encoding='utf-8'))
             self.assertTrue(d['separate_account'])
             self.assertIsNone(d['exit_date'])
