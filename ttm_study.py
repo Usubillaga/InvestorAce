@@ -1,0 +1,251 @@
+"""Current window vs. last fiscal year for every stock: how many labels would change? (User's request, 9 Dec 2026,
+after the LULU check: official Buy 7.064, buy up to 123.92; current window Buy 7.046, buy up to 104.47.)
+Research only: no label, score, ranking or trading rule reads this.
+
+The official v18.1 model takes margins, cash flow and valuation from the trailing four quarters, but revenue growth
+and share change from the last two fiscal years. A company whose sales turned since its fiscal year end (LULU: +4.9%
+for the year, -8.7% in Q3) or that bought back a lot of stock since then keeps last year's reading for up to a year.
+
+For every stock of the last build this study reads Yahoo's quarterly statements (the same provider the build
+uses) and recomputes the official model with
+  G     revenue growth of the latest quarter vs. the same quarter a year earlier
+  D     change in shares outstanding (Ordinary Shares Number) over the same year, buybacks into shareholder yield
+  G+D   both
+through current_shadow.adjusted_row, the code the LULU panel uses. Everything else stays as in the build.
+
+Rules fixed before the run:
+- A stock is compared only when Yahoo's latest quarter is the build's financial period (same window), the year-ago
+  quarter is 330-400 days earlier and both values are positive. Fiscal-year packets (semiannual reporters) and
+  other mismatches are counted as skipped, with the reason.
+- Issuer-checked one-offs and share classes (LULU's tariff refund, exchangeable shares) are NOT in this study; they
+  need an issuer check each. So LULU here differs from its panel.
+- This measures sensitivity, not which reading is right. Whether quarterly inputs predict returns better needs
+  point-in-time history and is a separate backtest.
+"""
+import json
+import math
+import statistics
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT_JSON = ROOT / 'backtests' / 'ttm_study.json'
+OUT_MD = ROOT / 'backtests' / 'ttm_study.md'
+VARIANTS = (('G', ('quarter_revenue_growth_pct',)), ('D', ('share_change_pct',)),
+            ('G+D', ('quarter_revenue_growth_pct', 'share_change_pct')))
+ORDER = ('Strong Buy', 'Buy', 'Hold Positive', 'Hold Negative', 'Sell')
+REVENUE_ROWS = ('Total Revenue', 'Operating Revenue')
+SHARE_ROWS = ('Ordinary Shares Number',)
+
+
+def latest_bundle(folder=ROOT / 'history' / 'runs'):
+    for path in sorted(folder.glob('*.json'), reverse=True):
+        doc = json.loads(path.read_text())
+        if (doc.get('_evidence') or {}).get('inputs'):
+            return path, doc
+    raise SystemExit('no build with evidence inputs')
+
+
+def symbol(row):
+    for url in (row.get('dynamic_analysis') or {}).get('source_urls') or []:
+        if '/quote/' in url:
+            return url.split('/quote/')[1].split('/')[0].replace('%5E', '^')
+    return None
+
+
+def _value(frame, names, column):
+    for name in names:
+        if frame is not None and name in frame.index:
+            v = frame.loc[name, column]
+            try:
+                v = float(v)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(v):
+                return v
+    return None
+
+
+def year_ago(columns, latest):
+    near = [c for c in columns if 330 <= (latest - c).days <= 400]
+    return min(near, key=lambda c: abs((latest - c).days - 365)) if near else None
+
+
+def change(frame, names, period):
+    """(pct, latest, year-ago) or (None, reason)."""
+    if frame is None or frame.empty:
+        return None, 'no quarterly data'
+    cols = sorted(frame.columns, reverse=True)
+    latest = cols[0]
+    if latest.date().isoformat() != period:
+        return None, f'Yahoo quarter {latest.date()} is not the build period {period}'
+    prior = year_ago(cols, latest)
+    if prior is None:
+        return None, 'no quarter a year earlier'
+    a, b = _value(frame, names, latest), _value(frame, names, prior)
+    if a is None or b is None or a <= 0 or b <= 0:
+        return None, 'missing or nonpositive value'
+    return (100 * (a / b - 1), latest.date().isoformat(), prior.date().isoformat()), None
+
+
+def fetch(sym, tries=3):
+    import yfinance as yf
+    for attempt in range(tries):
+        try:
+            t = yf.Ticker(sym)
+            return t.quarterly_income_stmt, t.quarterly_balance_sheet
+        except Exception as exc:          # network hiccup: retry, then give up on this stock
+            err = exc
+            time.sleep(2 * (attempt + 1))
+    raise err
+
+
+def quarter_inputs(row, frames):
+    period = (row.get('dynamic_analysis') or {}).get('financial_period')
+    if not period:
+        return None, 'no financial period in the build'
+    income, balance = frames
+    growth, why_g = change(income, REVENUE_ROWS, period)
+    shares, why_d = change(balance, SHARE_ROWS, period)
+    if growth is None and shares is None:
+        return None, why_g
+    out = dict(period_end=period, checked_at=datetime.now(timezone.utc).date().isoformat())
+    if growth:
+        out.update(quarter_revenue_growth_pct=growth[0], growth_quarters=[growth[1], growth[2]])
+    if shares:
+        out.update(share_change_pct=shares[0], share_quarters=[shares[1], shares[2]],
+                   share_change_basis='Yahoo quarterly balance sheet, shares outstanding a year apart')
+    return out, None if growth and shares else (why_g or why_d)
+
+
+def compare(ticker, row, opp, inputs):
+    import engine
+    context = dict(regime=opp['current_regime'], weights=opp['regime_weights'])
+    official = engine.opportunity(row, as_of=engine.ASSESSMENT.timestamp(opp['as_of']), **context)
+    out = dict(official=dict(label=official.get('label'), score=official.get('score'),
+                             buy=(official.get('price_thresholds') or {}).get('buy')),
+               build_label=opp.get('label'), variants={})
+    for name, keys in VARIANTS:
+        if not all(k in inputs for k in keys):
+            continue
+        shadow = {k: v for k, v in inputs.items() if k in keys or k in ('period_end', 'checked_at', 'share_change_basis')}
+        shadow['sources'] = [dict(url=f'https://finance.yahoo.com/quote/{symbol(row)}/financials/', title='Yahoo quarterly')]
+        res = engine.current_comparison(ticker, row, official,
+                                        {'entries': {ticker: {'valuation': {'current_shadow': shadow}}}}, **context)
+        s = res.get('current_shadow') or {}
+        if s.get('status') == 'COMPARED':
+            out['variants'][name] = dict(label=s['label'], score=s['score'], buy=s.get('buy'),
+                                         changes={c['key']: [c['official'], c['shadow']] for c in s['changes']})
+    return out
+
+
+def step(a, b):
+    try:
+        return ORDER.index(b) - ORDER.index(a)      # >0: worse label
+    except ValueError:
+        return None
+
+
+def summarize(results, skipped):
+    lines, summary = [], {}
+    for name, _ in VARIANTS:
+        rows = [(t, r) for t, r in results.items() if name in r['variants']]
+        moved = [(t, r) for t, r in rows if r['variants'][name]['label'] != r['official']['label']]
+        deltas = [r['variants'][name]['score'] - r['official']['score'] for _, r in rows
+                  if r['official']['score'] is not None and r['variants'][name]['score'] is not None]
+        buys = [r['variants'][name]['buy'] / r['official']['buy'] - 1 for _, r in rows
+                if r['official']['buy'] and r['variants'][name]['buy']]
+        transitions = {}
+        for t, r in moved:
+            key = f"{r['official']['label']} -> {r['variants'][name]['label']}"
+            transitions.setdefault(key, []).append(t)
+        summary[name] = dict(
+            compared=len(rows), label_changes=len(moved),
+            down=sum(1 for _, r in moved if (step(r['official']['label'], r['variants'][name]['label']) or 0) > 0),
+            up=sum(1 for _, r in moved if (step(r['official']['label'], r['variants'][name]['label']) or 0) < 0),
+            median_score_delta=statistics.median(deltas) if deltas else None,
+            mean_abs_score_delta=statistics.fmean(abs(d) for d in deltas) if deltas else None,
+            median_buy_change_pct=100 * statistics.median(buys) if buys else None,
+            transitions={k: sorted(v) for k, v in sorted(transitions.items())})
+    return summary
+
+
+def report(bundle_path, results, skipped, summary):
+    out = ['# Current window vs. last fiscal year: label sensitivity', '',
+           f'Build: `{bundle_path.name}` · stocks in build: {len(results) + len(skipped)} · compared: {len(results)}'
+           f' · skipped: {len(skipped)}', '',
+           'Research only. G = latest-quarter revenue growth, D = share change over the same year (buybacks into '
+           'shareholder yield), G+D = both. One-offs and share classes are not adjusted (issuer checks only).', '',
+           '| Variant | Compared | Label changes | Worse | Better | Median score Δ | Mean abs score Δ | Median buy-up-to Δ |',
+           '|---|---|---|---|---|---|---|---|']
+    fmt = lambda v, d=3: '—' if v is None else f'{v:+.{d}f}'
+    for name, s in summary.items():
+        out.append(f"| {name} | {s['compared']} | {s['label_changes']} | {s['down']} | {s['up']} | "
+                   f"{fmt(s['median_score_delta'])} | {fmt(s['mean_abs_score_delta'])} | "
+                   f"{fmt(s['median_buy_change_pct'], 1)}{'%' if s['median_buy_change_pct'] is not None else ''} |")
+    out += ['', '## Stocks whose label changes in any variant', '',
+            '| Ticker | Official | G | D | G+D | Score official → G+D | Buy up to official → G+D '
+            '| Revenue growth FY → Q | Share change FY → YoY |',
+            '|---|---|---|---|---|---|---|---|---|']
+    num = lambda x: '—' if x is None else f'{x:.1f}'
+    buy = lambda x: '—' if not x else f'{x:.2f}'
+    for t, r in sorted(results.items()):
+        v = r['variants']
+        if all(x['label'] == r['official']['label'] for x in v.values()):
+            continue
+        last = v.get('G+D') or v.get('G') or v.get('D')
+        g = (v.get('G') or {}).get('changes', {}).get('g')
+        d = (v.get('D') or {}).get('changes', {}).get('d')
+        lab = lambda k: v[k]['label'] if k in v else '—'
+        out.append(f"| {t} | {r['official']['label']} | {lab('G')} | {lab('D')} | {lab('G+D')} | "
+                   f"{r['official']['score']:.3f} → {last['score']:.3f} | {buy(r['official']['buy'])} → {buy(last['buy'])} | "
+                   f"{num(g[0]) if g else '—'} → {num(g[1]) if g else '—'} | {num(d[0]) if d else '—'} → {num(d[1]) if d else '—'} |")
+    reasons = {}
+    for t, why in skipped.items():
+        reasons.setdefault(why.split(' 20')[0] if why.startswith('Yahoo quarter') else why, []).append(t)
+    out += ['', '## Skipped', ''] + [f'- {k}: {len(v)} ({", ".join(sorted(v))})' for k, v in sorted(reasons.items())]
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    bundle_path, bundle = latest_bundle()
+    inputs = bundle['_evidence']['inputs']
+    results, skipped = {}, {}
+    for ticker, row in sorted(inputs.items()):
+        opp = (bundle.get(ticker) or {}).get('opportunity')
+        sym = symbol(row)
+        if not opp or not opp.get('as_of') or not sym:
+            skipped[ticker] = 'no official assessment or symbol in the build'
+            continue
+        try:
+            frames = fetch(sym)
+        except Exception as exc:
+            skipped[ticker] = f'Yahoo fetch failed: {type(exc).__name__}'
+            continue
+        quarter, why = quarter_inputs(row, frames)
+        if quarter is None:
+            skipped[ticker] = why
+            continue
+        try:
+            res = compare(ticker, row, opp, quarter)
+        except Exception as exc:
+            skipped[ticker] = f'model error: {type(exc).__name__}: {exc}'
+            continue
+        if not res['variants']:
+            skipped[ticker] = 'comparison not possible (period mismatch in the model row)'
+            continue
+        res['inputs'] = quarter
+        results[ticker] = res
+        time.sleep(0.3)
+    summary = summarize(results, skipped)
+    OUT_JSON.parent.mkdir(exist_ok=True)
+    OUT_JSON.write_text(json.dumps(dict(build=bundle_path.name, run_at=datetime.now(timezone.utc).isoformat(),
+                                        summary=summary, results=results, skipped=skipped), indent=1, default=str))
+    text = report(bundle_path, results, skipped, summary)
+    OUT_MD.write_text(text)
+    print(text)
+
+
+if __name__ == '__main__':
+    main()
