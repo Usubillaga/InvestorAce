@@ -1,0 +1,46 @@
+{
+  "ticker": "GAW",
+  "sigla": "GAW",
+  "empresa": "Games Workshop Group PLC",
+  "periodo": "S1 FY27",
+  "color": "#7A1F2B",
+  "reaccion": {"cambio": "−10,6 %", "tono": "neg", "detalle": "16.930 → 15.140 p el 8 dic., día del avance"},
+  "titular": "Games Workshop S1 FY27: ventas core de al menos 345 M£ (+9 %),",
+  "giro": "pero el beneficio crece menos y la acción cae un 11 %",
+  "titulo_resultados": "Avance S1 FY27 (mínimos)",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos core", "detalle": "semestre al 29 nov., estimación mínima", "valor": "≥ 345 M£", "var": "+9,1%", "tono": "pos"},
+    {"icono": "ingresos", "nombre": "Ingresos por licencias", "detalle": "sin nuevo éxito tipo Space Marine 2", "valor": "≥ 16 M£", "var": "0%", "tono": "neu"},
+    {"icono": "beneficio", "nombre": "Beneficio antes de impuestos", "valor": "≥ 150 M£", "var": "+6,5%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Margen BAI", "detalle": "con los mínimos; antes 42,4 %", "valor": "≈ 41,6 %", "var": "−0,8 pp", "tono": "neg"},
+    {"icono": "flujo", "nombre": "Flujo libre FY26", "detalle": "ejercicio a mayo, tras alquileres", "valor": "205 M£", "var": "+5,6%", "tono": "pos"},
+    {"icono": "caja", "nombre": "Caja FY26", "detalle": "sin deuda bancaria", "valor": "183 M£", "var": "+38%", "tono": "pos"}
+  ],
+  "guia": {
+    "titulo": "Próximas citas",
+    "filas": [
+      {"icono": "beneficio", "nombre": "Informe semestral", "valor": "12 ene. 2027"},
+      {"icono": "ingresos", "nombre": "Guía anual", "valor": "no publicada"},
+      {"icono": "dividendo", "nombre": "Dividendo FY26", "valor": "485 p (−7 %)"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ingresos core por semestre",
+    "unidad": "millones de libras",
+    "barras": [
+      {"etiqueta": "S1 FY26", "valor": 316.1, "texto": "316"},
+      {"etiqueta": "S2 FY26", "valor": 310.7, "texto": "311"},
+      {"etiqueta": "S1 FY27", "valor": 345.0, "texto": "≥345"}
+    ],
+    "cambio": "+9,1%",
+    "tono": "pos"
+  },
+  "claves": [
+    {"texto": "El beneficio crece menos que las ventas: +6,5 % frente a +9 %", "tono": "neg"},
+    {"texto": "A 149 £ la acción descuenta ~16 % de crecimiento anual del flujo de caja", "tono": "neg"},
+    {"texto": "Sin deuda, 183 M£ de caja y margen operativo del 42 %", "tono": "pos"}
+  ],
+  "investorace": {"etiqueta": "Aún sin señal", "nota": "—", "umbral": "—", "nota_extra": "Alta en el modelo pendiente (PR #351)"},
+  "fuentes": "Games Workshop, avance del 8 dic. 2026 y resultados FY26 (RNS, 28 jul. 2026)",
+  "notas": "Cifras S1 FY27: mínimos del consejo, no resultados. S2 FY26 = FY26 − S1 FY26; margen BAI y crecimiento implícito (DCF inverso InvestorAce, prueba al 9 dic.): derivados. Cotización: TradingView"
+}
