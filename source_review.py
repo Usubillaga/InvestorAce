@@ -240,6 +240,12 @@ def load(payload=None):
                 if _date(dcf['as_of']) > entry_asof:
                     raise ValueError('DCF review postdates the register')
                 dcf_results(dcf)
+            shadow = entry['valuation'].get('current_shadow')
+            if shadow is not None:
+                import current_shadow
+                # Dated by its own checked_at; bounded by the register cutoff so an
+                # older insider check in the same entry keeps its date.
+                current_shadow.validate(shadow, entry_asof=asof)
             bridge = entry['valuation'].get('common_equity_bridge')
             if bridge is not None:
                 if bridge.get('issuer_key') != ticker:
