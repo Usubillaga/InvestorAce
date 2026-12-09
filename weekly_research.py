@@ -638,31 +638,33 @@ def add_research_link(html, include_daily=False, include_claude=False, include_s
 
 
 def earnings_index(folder):
-    """earnings.html: every report in earnings/, so the dated files are reachable from the site."""
+    """earnings.html: every report and card in earnings/, grouped by stock, each with its downloads."""
     from html import escape
     from war_scenario import shell
+    import stock_files
     folder = Path(folder)
-    reports = sorted(folder.glob('*.html')) if folder.is_dir() else []
-    if not reports:
+    found = stock_files.items(folder)
+    if not found:
         return []
     rows = []
-    for path in reports:
-        text = path.read_text(encoding='utf-8')
-        title = re.search(r'<title>(.*?)</title>', text, re.IGNORECASE | re.DOTALL)
-        note = re.search(r'<div class="sub">(.*?)</div>', text, re.DOTALL)
-        name = re.sub(r'\s+', ' ', title.group(1)).strip() if title else path.stem
-        detail = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', note.group(1))).strip() if note else ''
-        pdf = path.with_suffix('.pdf')
-        links = f'<a href="earnings/{escape(path.name)}">Open</a>'
-        if pdf.exists():
-            links += f' · <a href="earnings/{escape(pdf.name)}">PDF</a>'
-        rows.append('<div style="padding:14px 0;border-bottom:1px solid #2a3040">'
-                    f'<strong>{name}</strong><div style="color:#9aa3b5;margin:4px 0 6px">{detail}</div>'
-                    f'{links}</div>')
-    body = ('<h1>Earnings reports</h1><div class="note">One page per reported quarter, written after the '
-            'results. Figures come from the sources named on each page; the InvestorAce label shown there is '
-            'the automatic model label of that day, not an approved purchase recommendation.</div>'
-            + ''.join(rows))
+    for item in sorted(found, key=lambda i: (i['tickers'][0] if i['tickers'] else '', i['stem'])):
+        name, detail = item['stem'], ''
+        if 'html' in item['formats']:
+            text = (folder / item['formats']['html']).read_text(encoding='utf-8')
+            title = re.search(r'<title>(.*?)</title>', text, re.IGNORECASE | re.DOTALL)
+            note = re.search(r'<div class="sub">(.*?)</div>', text, re.DOTALL)
+            name = re.sub(r'\s+', ' ', title.group(1)).strip() if title else name
+            detail = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', note.group(1))).strip() if note else ''
+        else:
+            name = ' / '.join(item['tickers']) + ' · ' + item['kind'] + (' · ' + item['date'] if item['date'] else '')
+        rows.append('<div style="padding:14px 0;border-bottom:1px solid #2a3040" data-stock="'
+                    + escape(' '.join(item['tickers']), quote=True) + f'"><strong>{name}</strong>'
+                    f'<div style="color:#9aa3b5;margin:4px 0 6px">{detail}</div>'
+                    + stock_files.link_list(item) + '</div>')
+    body = ('<h1>Earnings reports and cards</h1><div class="note">One entry per report or card, grouped by '
+            'stock. PDF and PNG links download the file. Figures come from the sources named on each page; '
+            'the InvestorAce label shown there is the automatic model label of that day, not an approved '
+            'purchase recommendation.</div>' + ''.join(rows))
     return [(Path('earnings.html'), shell('Earnings reports', body))]
 
 
@@ -833,7 +835,7 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     if earnings.is_dir():
         pages.extend((Path('earnings') / path.name, path.read_bytes())
                      for path in sorted(earnings.iterdir())
-                     if path.is_file() and path.suffix in ('.html', '.pdf', '.json'))
+                     if path.is_file() and path.suffix in ('.html', '.pdf', '.json', '.png'))
     if committed_build is not None:
         from market_scanner import site_pages
         pages.extend(site_pages(root, committed_build))
