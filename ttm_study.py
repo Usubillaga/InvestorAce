@@ -148,7 +148,7 @@ def step(a, b):
 
 
 def summarize(results, skipped):
-    lines, summary = [], {}
+    summary = {}
     for name, _ in VARIANTS:
         rows = [(t, r) for t, r in results.items() if name in r['variants']]
         moved = [(t, r) for t, r in rows if r['variants'][name]['label'] != r['official']['label']]
