@@ -1,17 +1,18 @@
 {
  "build": "20261208T232931640407-6c1c4185a1a944e185e9eb5cc49a3518.json",
- "run_at": "2026-12-09T12:34:18.033479+00:00",
+ "run_at": "2026-12-09T12:47:42.160861+00:00",
  "summary": {
   "G": {
-   "compared": 135,
-   "label_changes": 5,
-   "down": 2,
+   "compared": 149,
+   "label_changes": 7,
+   "down": 3,
    "up": 3,
    "median_score_delta": 0.0,
-   "mean_abs_score_delta": 0.1390445284296752,
+   "mean_abs_score_delta": 0.14232636663605042,
    "median_buy_change_pct": 0.0,
    "transitions": {
     "Buy -> Hold Positive": [
+     "LULU",
      "TTD"
     ],
     "Hold Negative -> Hold Positive": [
@@ -23,18 +24,21 @@
     "Hold Positive -> Hold Negative": [
      "FSLR"
     ],
+    "None -> Hold Negative": [
+     "ROAD"
+    ],
     "Sell -> Hold Negative": [
      "INTC"
     ]
    }
   },
   "D": {
-   "compared": 131,
+   "compared": 143,
    "label_changes": 2,
    "down": 1,
    "up": 1,
    "median_score_delta": 0.0,
-   "mean_abs_score_delta": 0.0710793388273468,
+   "mean_abs_score_delta": 0.07169093412100172,
    "median_buy_change_pct": 0.0,
    "transitions": {
     "Buy -> Hold Positive": [
@@ -46,12 +50,12 @@
    }
   },
   "G+D": {
-   "compared": 130,
+   "compared": 142,
    "label_changes": 6,
    "down": 3,
    "up": 3,
    "median_score_delta": 0.0,
-   "mean_abs_score_delta": 0.1657581957498977,
+   "mean_abs_score_delta": 0.16913599020445555,
    "median_buy_change_pct": 0.0,
    "transitions": {
     "Buy -> Hold Positive": [
@@ -354,6 +358,74 @@
      "2025-08-31"
     ],
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
+   }
+  },
+  "ADSK": {
+   "official": {
+    "label": "Hold Positive",
+    "score": 6.070338770858526,
+    "buy": 150.56034795999528
+   },
+   "build_label": "Hold Positive",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.070338770858526,
+     "buy": 150.56034795999528,
+     "changes": {
+      "g": [
+       17.533844397325062,
+       16.567728008634642
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Positive",
+     "score": 6.1993387708585255,
+     "buy": 160.62863158285617,
+     "changes": {
+      "d": [
+       -0.9345794392523366,
+       -1.8867924528301883
+      ],
+      "r": [
+       0.9345794392523366,
+       1.8867924528301883
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Positive",
+     "score": 6.1993387708585255,
+     "buy": 160.62863158285617,
+     "changes": {
+      "g": [
+       17.533844397325062,
+       16.567728008634642
+      ],
+      "d": [
+       -0.9345794392523366,
+       -1.8867924528301883
+      ],
+      "r": [
+       0.9345794392523366,
+       1.8867924528301883
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-31",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 16.567728008634642,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -1.8867924528301883,
+    "share_quarters": [
+     "2026-11-19",
+     "2025-11-20"
+    ],
+    "share_change_basis": "SEC 10-Q/10-K cover common shares outstanding"
    }
   },
   "AG": {
@@ -1538,6 +1610,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "BBW": {
+   "official": {
+    "label": "Hold Positive",
+    "score": 6.819372640731307,
+    "buy": null
+   },
+   "build_label": "Hold Positive",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.469372640731307,
+     "buy": null,
+     "changes": {
+      "g": [
+       6.7340311520455165,
+       -7.208222331323899
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Positive",
+     "score": 6.839372640731307,
+     "buy": null,
+     "changes": {
+      "d": [
+       -3.3806484977782936,
+       -5.2604038114784535
+      ],
+      "r": [
+       7.994683616009299,
+       9.87443892970946
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Positive",
+     "score": 6.4893726407313075,
+     "buy": null,
+     "changes": {
+      "g": [
+       6.7340311520455165,
+       -7.208222331323899
+      ],
+      "d": [
+       -3.3806484977782936,
+       -5.2604038114784535
+      ],
+      "r": [
+       7.994683616009299,
+       9.87443892970946
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-08-01",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": -7.208222331323899,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -5.2604038114784535,
+    "share_quarters": [
+     "2026-08-01",
+     "2025-08-02"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
+   }
+  },
   "BIRK": {
    "official": {
     "label": "Hold Positive",
@@ -2540,6 +2680,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "CRM": {
+   "official": {
+    "label": "Buy",
+    "score": 7.020425259475775,
+    "buy": 185.2388428469896
+   },
+   "build_label": "Buy",
+   "variants": {
+    "G": {
+     "label": "Buy",
+     "score": 7.170425259475775,
+     "buy": 199.97187586927419,
+     "changes": {
+      "g": [
+       9.579100145137875,
+       13.363875621405597
+      ]
+     }
+    },
+    "D": {
+     "label": "Buy",
+     "score": 7.040425259475775,
+     "buy": 187.24157325303557,
+     "changes": {
+      "d": [
+       -3.4303534303534278,
+       -15.04802561366062
+      ],
+      "r": [
+       4.448367483605839,
+       16.06603966691303
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Buy",
+     "score": 7.190425259475775,
+     "buy": 201.92166208934782,
+     "changes": {
+      "g": [
+       9.579100145137875,
+       13.363875621405597
+      ],
+      "d": [
+       -3.4303534303534278,
+       -15.04802561366062
+      ],
+      "r": [
+       4.448367483605839,
+       16.06603966691303
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-31",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 13.363875621405597,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -15.04802561366062,
+    "share_quarters": [
+     "2026-11-27",
+     "2025-11-28"
+    ],
+    "share_change_basis": "SEC 10-Q/10-K cover common shares outstanding"
+   }
+  },
   "CROX": {
    "official": {
     "label": "Buy",
@@ -2960,6 +3168,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "DIS": {
+   "official": {
+    "label": "Hold Negative",
+    "score": 5.053427904089569,
+    "buy": null
+   },
+   "build_label": "Hold Negative",
+   "variants": {
+    "G": {
+     "label": "Hold Negative",
+     "score": 5.353427904089569,
+     "buy": 54.14150423115492,
+     "changes": {
+      "g": [
+       3.353728615054563,
+       15.504807692307686
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Negative",
+     "score": 5.053427904089569,
+     "buy": null,
+     "changes": {
+      "d": [
+       -0.9724373947583298,
+       0.0
+      ],
+      "r": [
+       2.1313220268685558,
+       1.158884632110226
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Negative",
+     "score": 5.353427904089569,
+     "buy": 54.14150423115492,
+     "changes": {
+      "g": [
+       3.353728615054563,
+       15.504807692307686
+      ],
+      "d": [
+       -0.9724373947583298,
+       0.0
+      ],
+      "r": [
+       2.1313220268685558,
+       1.158884632110226
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-03",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 15.504807692307686,
+    "growth_basis": "SEC fiscal year minus 9-month YTD / SEC fiscal year minus 9-month YTD",
+    "share_change_pct": 0.0,
+    "share_quarters": [
+     "2026-10-03",
+     "2025-09-27"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
+   }
+  },
   "DLO": {
    "official": {
     "label": null,
@@ -3198,6 +3474,74 @@
      "2026-09-30",
      "2025-09-30"
     ]
+   }
+  },
+  "ENS": {
+   "official": {
+    "label": "Buy",
+    "score": 7.407010879836251,
+    "buy": 198.22290337264542
+   },
+   "build_label": "Buy",
+   "variants": {
+    "G": {
+     "label": "Buy",
+     "score": 7.207010879836251,
+     "buy": 176.93188989222045,
+     "changes": {
+      "g": [
+       3.6985232388843547,
+       -0.14548726671054224
+      ]
+     }
+    },
+    "D": {
+     "label": "Buy",
+     "score": 7.38701087983625,
+     "buy": 196.19134081721305,
+     "changes": {
+      "d": [
+       -6.965313714938337,
+       -3.7030061757271193
+      ],
+      "r": [
+       7.785428787762451,
+       4.5231212485512335
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Buy",
+     "score": 7.187010879836251,
+     "buy": 174.36863058686254,
+     "changes": {
+      "g": [
+       3.6985232388843547,
+       -0.14548726671054224
+      ],
+      "d": [
+       -6.965313714938337,
+       -3.7030061757271193
+      ],
+      "r": [
+       7.785428787762451,
+       4.5231212485512335
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-04",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": -0.14548726671054224,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -3.7030061757271193,
+    "share_quarters": [
+     "2026-10-04",
+     "2025-09-28"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
    }
   },
   "FICO": {
@@ -4032,6 +4376,34 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "GTLB": {
+   "official": {
+    "label": null,
+    "score": null,
+    "buy": null
+   },
+   "build_label": null,
+   "variants": {
+    "G": {
+     "label": null,
+     "score": null,
+     "buy": null,
+     "changes": {
+      "g": [
+       25.811690236009532,
+       20.15731339496547
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-31",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 20.15731339496547,
+    "growth_basis": "SEC 3-month / SEC 3-month"
+   }
+  },
   "HCA": {
    "official": {
     "label": "Hold Positive",
@@ -4592,6 +4964,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "KO": {
+   "official": {
+    "label": "Hold Positive",
+    "score": 6.408218509059203,
+    "buy": 72.28052859574555
+   },
+   "build_label": "Hold Positive",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.558218509059203,
+     "buy": 72.28052859574555,
+     "changes": {
+      "g": [
+       1.8699135164998548,
+       7.426736250501809
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Positive",
+     "score": 6.408218509059203,
+     "buy": 72.28052859574555,
+     "changes": {
+      "d": [
+       -0.009092398884236186,
+       0.006822796088057359
+      ],
+      "r": [
+       2.698915196003616,
+       2.6898227971193798
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Positive",
+     "score": 6.558218509059203,
+     "buy": 72.28052859574555,
+     "changes": {
+      "g": [
+       1.8699135164998548,
+       7.426736250501809
+      ],
+      "d": [
+       -0.009092398884236186,
+       0.006822796088057359
+      ],
+      "r": [
+       2.698915196003616,
+       2.6898227971193798
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-02",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 7.426736250501809,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": 0.006822796088057359,
+    "share_quarters": [
+     "2026-10-26",
+     "2025-10-21"
+    ],
+    "share_change_basis": "SEC 10-Q/10-K cover common shares outstanding"
+   }
+  },
   "LMT": {
    "official": {
     "label": "Hold Positive",
@@ -4660,6 +5100,74 @@
      "2025-09-30"
     ],
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
+   }
+  },
+  "LULU": {
+   "official": {
+    "label": "Buy",
+    "score": 7.064,
+    "buy": 123.92311947727204
+   },
+   "build_label": "Buy",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.864000000000001,
+     "buy": null,
+     "changes": {
+      "g": [
+       4.858971266492285,
+       -8.672367026251793
+      ]
+     }
+    },
+    "D": {
+     "label": "Buy",
+     "score": 7.513000000000001,
+     "buy": 167.19008751797676,
+     "changes": {
+      "d": [
+       0.27206106932917695,
+       -7.780900619741282
+      ],
+      "r": [
+       0.0,
+       7.780900619741282
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Buy",
+     "score": 7.3130000000000015,
+     "buy": 149.55895593953133,
+     "changes": {
+      "g": [
+       4.858971266492285,
+       -8.672367026251793
+      ],
+      "d": [
+       0.27206106932917695,
+       -7.780900619741282
+      ],
+      "r": [
+       0.0,
+       7.780900619741282
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-11-01",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": -8.672367026251793,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -7.780900619741282,
+    "share_quarters": [
+     "2026-11-01",
+     "2025-11-02"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
    }
   },
   "LUNR": {
@@ -5424,6 +5932,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "MRVL": {
+   "official": {
+    "label": "Hold Negative",
+    "score": 4.903737581249719,
+    "buy": null
+   },
+   "build_label": "Hold Negative",
+   "variants": {
+    "G": {
+     "label": "Hold Negative",
+     "score": 4.903737581249719,
+     "buy": null,
+     "changes": {
+      "g": [
+       42.08728521145078,
+       52.09448059773438
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Negative",
+     "score": 4.70323758124972,
+     "buy": null,
+     "changes": {
+      "d": [
+       -2.163980715935332,
+       3.549109774790704
+      ],
+      "r": [
+       2.328745581810448,
+       0.16476486587511596
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Negative",
+     "score": 4.70323758124972,
+     "buy": null,
+     "changes": {
+      "g": [
+       42.08728521145078,
+       52.09448059773438
+      ],
+      "d": [
+       -2.163980715935332,
+       3.549109774790704
+      ],
+      "r": [
+       2.328745581810448,
+       0.16476486587511596
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-31",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 52.09448059773438,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": 3.549109774790704,
+    "share_quarters": [
+     "2026-11-24",
+     "2025-11-26"
+    ],
+    "share_change_basis": "SEC 10-Q/10-K cover common shares outstanding"
+   }
+  },
   "MSFT": {
    "official": {
     "label": "Hold Positive",
@@ -5912,6 +6488,74 @@
      "2025-09-30"
     ],
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
+   }
+  },
+  "NTAP": {
+   "official": {
+    "label": "Hold Positive",
+    "score": 6.399605179269516,
+    "buy": 124.16140714967248
+   },
+   "build_label": "Hold Positive",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.699605179269516,
+     "buy": 132.82412821412086,
+     "changes": {
+      "g": [
+       5.3712720632988376,
+       36.63624511082138
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Positive",
+     "score": 6.324605179269517,
+     "buy": 119.38237785351276,
+     "changes": {
+      "d": [
+       -2.487562189054726,
+       -1.0101010101010055
+      ],
+      "r": [
+       3.6776408196803767,
+       2.200179640726656
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Positive",
+     "score": 6.624605179269516,
+     "buy": 132.82412821412086,
+     "changes": {
+      "g": [
+       5.3712720632988376,
+       36.63624511082138
+      ],
+      "d": [
+       -2.487562189054726,
+       -1.0101010101010055
+      ],
+      "r": [
+       3.6776408196803767,
+       2.200179640726656
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-30",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 36.63624511082138,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -1.0101010101010055,
+    "share_quarters": [
+     "2026-10-30",
+     "2025-10-24"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
    }
   },
   "NVO": {
@@ -6719,6 +7363,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "PHR": {
+   "official": {
+    "label": "Hold Negative",
+    "score": 5.151306193420318,
+    "buy": null
+   },
+   "build_label": "Hold Negative",
+   "variants": {
+    "G": {
+     "label": "Hold Negative",
+     "score": 5.001306193420318,
+     "buy": null,
+     "changes": {
+      "g": [
+       14.477398270182196,
+       7.252374660317629
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Negative",
+     "score": 5.151306193420318,
+     "buy": null,
+     "changes": {
+      "d": [
+       3.2978016125963183,
+       3.624079637861577
+      ],
+      "r": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Negative",
+     "score": 5.001306193420318,
+     "buy": null,
+     "changes": {
+      "g": [
+       14.477398270182196,
+       7.252374660317629
+      ],
+      "d": [
+       3.2978016125963183,
+       3.624079637861577
+      ],
+      "r": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-31",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 7.252374660317629,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": 3.624079637861577,
+    "share_quarters": [
+     "2026-11-27",
+     "2025-12-02"
+    ],
+    "share_change_basis": "SEC 10-Q/10-K cover common shares outstanding"
+   }
+  },
   "PL": {
    "official": {
     "label": null,
@@ -7417,6 +8129,34 @@
      "2025-09-30"
     ],
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
+   }
+  },
+  "ROAD": {
+   "official": {
+    "label": null,
+    "score": null,
+    "buy": null
+   },
+   "build_label": null,
+   "variants": {
+    "G": {
+     "label": "Hold Negative",
+     "score": 3.9844330815481683,
+     "buy": null,
+     "changes": {
+      "g": [
+       null,
+       21.801435574190787
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-09-30",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 21.801435574190787,
+    "growth_basis": "SEC fiscal year minus 9-month YTD / SEC fiscal year minus 9-month YTD"
    }
   },
   "ROK": {
@@ -9011,6 +9751,74 @@
     "share_change_basis": "Yahoo quarterly balance sheet, shares outstanding a year apart"
    }
   },
+  "VNT": {
+   "official": {
+    "label": "Hold Positive",
+    "score": 6.444952495804653,
+    "buy": 34.83262920713425
+   },
+   "build_label": "Hold Positive",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.244952495804654,
+     "buy": 30.891296362638464,
+     "changes": {
+      "g": [
+       0.28910279575544706,
+       -2.0730897009966776
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Positive",
+     "score": 6.444952495804653,
+     "buy": 34.83262920713425,
+     "changes": {
+      "d": [
+       -8.47691247415574,
+       -7.903780068728528
+      ],
+      "r": [
+       8.708201826386954,
+       8.135069420959743
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Positive",
+     "score": 6.244952495804654,
+     "buy": 30.891296362638464,
+     "changes": {
+      "g": [
+       0.28910279575544706,
+       -2.0730897009966776
+      ],
+      "d": [
+       -8.47691247415574,
+       -7.903780068728528
+      ],
+      "r": [
+       8.708201826386954,
+       8.135069420959743
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-02",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": -2.0730897009966776,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -7.903780068728528,
+    "share_quarters": [
+     "2026-10-02",
+     "2025-09-26"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
+   }
+  },
   "VRTX": {
    "official": {
     "label": "Hold Positive",
@@ -9181,6 +9989,74 @@
     ]
    }
   },
+  "YETI": {
+   "official": {
+    "label": "Hold Positive",
+    "score": 6.563406966344091,
+    "buy": 29.183248762786384
+   },
+   "build_label": "Hold Positive",
+   "variants": {
+    "G": {
+     "label": "Hold Positive",
+     "score": 6.563406966344091,
+     "buy": 29.183248762786384,
+     "changes": {
+      "g": [
+       2.110583630667273,
+       4.438808773059222
+      ]
+     }
+    },
+    "D": {
+     "label": "Hold Positive",
+     "score": 6.563406966344091,
+     "buy": 29.183248762786384,
+     "changes": {
+      "d": [
+       -9.581936425996085,
+       -6.855838906835676
+      ],
+      "r": [
+       9.581936425996085,
+       6.855838906835676
+      ]
+     }
+    },
+    "G+D": {
+     "label": "Hold Positive",
+     "score": 6.563406966344091,
+     "buy": 29.183248762786384,
+     "changes": {
+      "g": [
+       2.110583630667273,
+       4.438808773059222
+      ],
+      "d": [
+       -9.581936425996085,
+       -6.855838906835676
+      ],
+      "r": [
+       9.581936425996085,
+       6.855838906835676
+      ]
+     }
+    }
+   },
+   "inputs": {
+    "period_end": "2026-10-03",
+    "checked_at": "2026-12-09",
+    "source": "SEC",
+    "quarter_revenue_growth_pct": 4.438808773059222,
+    "growth_basis": "SEC 3-month / SEC 3-month",
+    "share_change_pct": -6.855838906835676,
+    "share_quarters": [
+     "2026-10-03",
+     "2025-09-27"
+    ],
+    "share_change_basis": "SEC balance sheet common shares outstanding"
+   }
+  },
   "ZM": {
    "official": {
     "label": "Hold Positive",
@@ -9315,40 +10191,26 @@
   }
  },
  "skipped": {
-  "ADSK": "Yahoo quarter 2026-07-31 is not the build period 2026-10-31",
   "ADT": "comparison not possible (period mismatch in the model row)",
-  "AMAT": "Yahoo quarter 2026-07-31 is not the build period 2026-10-25",
+  "AMAT": "SEC: no quarter revenue or share count for the build period",
   "ANT": "Yahoo quarter 2026-09-30 is not the build period 2025-12-31",
-  "BBW": "Yahoo quarter 2026-07-31 is not the build period 2026-08-01",
   "BIDU": "no official assessment or symbol in the build",
-  "CRM": "Yahoo quarter 2026-07-31 is not the build period 2026-10-31",
   "CTVA": "no official assessment or symbol in the build",
-  "DIS": "Yahoo quarter 2026-09-30 is not the build period 2026-10-03",
   "ENB": "no official assessment or symbol in the build",
   "ENG": "no official assessment or symbol in the build",
-  "ENS": "Yahoo quarter 2026-09-30 is not the build period 2026-10-04",
   "FPS": "no official assessment or symbol in the build",
-  "GTLB": "Yahoo quarter 2026-07-31 is not the build period 2026-10-31",
   "IBST": "no quarterly data",
   "JD": "no official assessment or symbol in the build",
   "JEQE": "no official assessment or symbol in the build",
-  "KO": "Yahoo quarter 2026-09-30 is not the build period 2026-10-02",
-  "LULU": "Yahoo quarter 2026-07-31 is not the build period 2026-11-01",
   "LVMH": "no quarterly data",
-  "MRVL": "Yahoo quarter 2026-07-31 is not the build period 2026-10-31",
-  "NTAP": "Yahoo quarter 2026-07-31 is not the build period 2026-10-30",
-  "NVDA": "Yahoo quarter 2026-07-31 is not the build period 2026-10-25",
+  "NVDA": "SEC: no quarter revenue or share count for the build period",
   "PDD": "no official assessment or symbol in the build",
-  "PHR": "Yahoo quarter 2026-07-31 is not the build period 2026-10-31",
   "REP": "missing or nonpositive value",
-  "ROAD": "Yahoo quarter 2026-06-30 is not the build period 2026-09-30",
   "SZU": "no quarter a year earlier",
   "UPST": "no official assessment or symbol in the build",
   "VICI": "no official assessment or symbol in the build",
   "VIS": "Yahoo quarter 2026-09-30 is not the build period 2025-12-31",
-  "VNT": "Yahoo quarter 2026-09-30 is not the build period 2026-10-02",
   "VOW3": "missing or nonpositive value",
-  "WKL": "no quarterly data",
-  "YETI": "Yahoo quarter 2026-09-30 is not the build period 2026-10-03"
+  "WKL": "no quarterly data"
  }
 }
