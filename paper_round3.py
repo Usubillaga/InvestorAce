@@ -13,7 +13,7 @@ TAB = 'round3'
 
 WORDS = {
     'es': dict(
-        title='Ronda de papel 3', lead='Dos cuentas ficticias congeladas con el build del {built}. Entrada al cierre '
+        title='Ronda de papel 3', lead='Tres cuentas ficticias congeladas con el build del {built}. Entrada al cierre '
         'del {entry}. Sin fecha de salida: una posición solo se vende cuando dos builds seguidos la etiquetan '
         'Hold Negative o Sell (fundamentales o valoración deteriorados). Hold Positive se mantiene.',
         pending='Empieza con el cierre del {entry}; todavía no hay posiciones.', capital='Capital',
@@ -29,7 +29,7 @@ WORDS = {
         note='Solo dinero ficticio. '
         'Investigación, no una recomendación de compra aprobada.', none='—'),
     'de': dict(
-        title='Paper-Runde 3', lead='Zwei fiktive Konten, eingefroren mit dem Lauf vom {built}. Einstieg zum '
+        title='Paper-Runde 3', lead='Drei fiktive Konten, eingefroren mit dem Lauf vom {built}. Einstieg zum '
         'Schlusskurs vom {entry}. Kein Enddatum: Eine Position wird nur verkauft, wenn zwei Läufe hintereinander '
         'sie als Hold Negative oder Sell einstufen (Fundamentaldaten oder Bewertung verschlechtert). Hold Positive '
         'bleibt im Depot.',
@@ -46,7 +46,7 @@ WORDS = {
         note='Nur Papiergeld. '
         'Recherche, keine freigegebene Kaufempfehlung.', none='—'),
     'en': dict(
-        title='Paper round 3', lead='Two fictitious accounts frozen from the {built} build. Entry at the {entry} '
+        title='Paper round 3', lead='Three fictitious accounts frozen from the {built} build. Entry at the {entry} '
         'close. No end date: a holding is sold only when two consecutive builds label it Hold Negative or Sell '
         '(fundamentals or valuation deteriorated). Hold Positive is kept.',
         pending='Starts with the {entry} close; nothing held yet.', capital='Capital', value='Value',
@@ -62,8 +62,10 @@ WORDS = {
 }
 
 
-NAMES = {'es': {'Round 3 · model': 'Ronda 3 · modelo', 'Round 3 · overlap': 'Ronda 3 · coincidencia con Burry'},
-         'de': {'Round 3 · model': 'Runde 3 · Modell', 'Round 3 · overlap': 'Runde 3 · Überschneidung mit Burry'},
+NAMES = {'es': {'Round 3 · model': 'Ronda 3 · modelo', 'Round 3 · overlap': 'Ronda 3 · coincidencia con Burry',
+                'Round 3 · model + technical': 'Ronda 3 · modelo + técnico'},
+         'de': {'Round 3 · model': 'Runde 3 · Modell', 'Round 3 · overlap': 'Runde 3 · Überschneidung mit Burry',
+                'Round 3 · model + technical': 'Runde 3 · Modell + Technik'},
          'en': {'Round 3 · overlap': 'Round 3 · overlap with Burry'}}
 
 

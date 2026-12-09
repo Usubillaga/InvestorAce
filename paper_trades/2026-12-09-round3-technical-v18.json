@@ -1,0 +1,283 @@
+{
+ "schema": "paper-portfolio-v1",
+ "created": "2026-12-09",
+ "signal_snapshot": "20261208T142620710277-f9491cc6eef04639ac6ebf4773eaf767.json",
+ "signal_snapshot_captured": "2026-12-08T14:26:20.710277+00:00",
+ "model": "opportunity-v18.1",
+ "entry_date": "2026-12-09",
+ "exit_date": null,
+ "exit_rule": "No end date (user request 2026-12-08). A holding is sold only when its fundamentals or valuation deteriorate: at the first close after two consecutive nightly builds label it Hold Negative or Sell (score below 5.5). A falling quality score and a price far above value both push the label there; Hold Positive (no longer cheap) is kept. Builds without a label are skipped. Sale proceeds stay cash.",
+ "entry_rule": "Close of 2026-12-09. Holdings frozen from the 8 Dec 2026 build (labels and prices up to the 7 Dec US close, 8 Dec for WKL), so nothing after the decision is used.",
+ "currency_note": "Returns in each listing currency (WKL.AS and MC.PA in EUR); no FX conversion of returns.",
+ "benchmark": {
+  "name": "S&P 500",
+  "yahoo": "^GSPC"
+ },
+ "control_basket": {
+  "name": "Burry valuation ranking, top 20 (equal weight)",
+  "source": "Michael Burry / Cassandra Unchained, 3 Dec 2026, via a third-party tracker image the user posted on 2026-12-08; ranks not verified against the original. TPW (ASX) left out: no AUD rate.",
+  "holdings": [
+   {
+    "ticker": "DECK",
+    "yahoo": "DECK",
+    "burry_rank": 1,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "MSFT",
+    "yahoo": "MSFT",
+    "burry_rank": 2,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "MOH",
+    "yahoo": "MOH",
+    "burry_rank": 3,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "JD",
+    "yahoo": "JD",
+    "burry_rank": 4,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "CROX",
+    "yahoo": "CROX",
+    "burry_rank": 5,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "MELI",
+    "yahoo": "MELI",
+    "burry_rank": 6,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Negative"
+   },
+   {
+    "ticker": "LULU",
+    "yahoo": "LULU",
+    "burry_rank": 7,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "BIRK",
+    "yahoo": "BIRK",
+    "burry_rank": 8,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "ADBE",
+    "yahoo": "ADBE",
+    "burry_rank": 10,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "BBW",
+    "yahoo": "BBW",
+    "burry_rank": 11,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "BKNG",
+    "yahoo": "BKNG",
+    "burry_rank": 12,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "ZTS",
+    "yahoo": "ZTS",
+    "burry_rank": 13,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": "Buy"
+   },
+   {
+    "ticker": "LLY",
+    "yahoo": "LLY",
+    "burry_rank": 14,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "LVMH",
+    "yahoo": "MC.PA",
+    "burry_rank": 15,
+    "weight_pct": 5.26,
+    "currency": "EUR",
+    "investorace_label": "Hold Positive"
+   },
+   {
+    "ticker": "SFM",
+    "yahoo": "SFM",
+    "burry_rank": 16,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "PYPL",
+    "yahoo": "PYPL",
+    "burry_rank": 17,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "FISV",
+    "yahoo": "FISV",
+    "burry_rank": 18,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "JPM",
+    "yahoo": "JPM",
+    "burry_rank": 19,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   },
+   {
+    "ticker": "HCA",
+    "yahoo": "HCA",
+    "burry_rank": 20,
+    "weight_pct": 5.26,
+    "currency": "USD",
+    "investorace_label": null
+   }
+  ],
+  "short_name": "Burry top 20"
+ },
+ "account_currency": "EUR",
+ "fx": {
+  "USD": 0.921328
+ },
+ "name": "Round 3: model Buys with the technical entry filter, Dec 2026",
+ "short_name": "Round 3 · model + technical",
+ "weight_rule": "The 4 passing Buys weighted by (score - 6.5), renormalised to 100%, as in the round 3 model account.",
+ "capital": 30000.0,
+ "capital_note": "Separate paper account of 30,000 EUR, the same capital as the round 3 model account so the two compare directly. USD positions sized at the fixed 1 USD = 0.921328 EUR of round 3.",
+ "holdings": [
+  {
+   "ticker": "GEN",
+   "yahoo": "GEN",
+   "label": "Buy",
+   "score": 7.884,
+   "currency": "USD",
+   "signal_price": 31.55,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 43.89,
+   "burry_rank": null,
+   "weight_pct": 32.1,
+   "timing": {
+    "close": 31.55,
+    "sma36": 28.68,
+    "sma50": 26.97,
+    "sma200": 24.9,
+    "extension_atr": 1.28,
+    "trend": "ABOVE_SMA200"
+   }
+  },
+  {
+   "ticker": "MO",
+   "yahoo": "MO",
+   "label": "Buy",
+   "score": 7.814,
+   "currency": "USD",
+   "signal_price": 79.22,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 112.89,
+   "burry_rank": null,
+   "weight_pct": 30.48,
+   "timing": {
+    "close": 79.22,
+    "sma36": 76.22,
+    "sma50": 74.45,
+    "sma200": 69.21,
+    "extension_atr": 1.53,
+    "trend": "ABOVE_SMA200"
+   }
+  },
+  {
+   "ticker": "WKL",
+   "yahoo": "WKL.AS",
+   "label": "Buy",
+   "score": 7.575,
+   "currency": "EUR",
+   "signal_price": 92.94,
+   "signal_quote_date": "2026-12-08",
+   "buy_threshold": 122.23,
+   "burry_rank": null,
+   "weight_pct": 24.94,
+   "timing": {
+    "close": 92.5,
+    "sma36": 87.68,
+    "sma50": 83.62,
+    "sma200": 68.58,
+    "extension_atr": 1.9,
+    "trend": "ABOVE_SMA200"
+   }
+  },
+  {
+   "ticker": "CMCSA",
+   "yahoo": "CMCSA",
+   "label": "Buy",
+   "score": 7.038,
+   "currency": "USD",
+   "signal_price": 25.16,
+   "signal_quote_date": "2026-12-07",
+   "buy_threshold": 30.35,
+   "burry_rank": null,
+   "weight_pct": 12.48,
+   "timing": {
+    "close": 25.16,
+    "sma36": 24.15,
+    "sma50": 23.31,
+    "sma200": 24.91,
+    "extension_atr": 0.43,
+    "trend": "ABOVE_SMA200"
+   }
+  }
+ ],
+ "hypothesis": "Filtering the model Buys with the technical entry rule beats the unfiltered round 3 model account, the S&P 500 and the Burry top 20.",
+ "separate_account": true,
+ "tab": "round3",
+ "top_ups": [
+  {
+   "date": "2027-01-04",
+   "amount": 5000.0,
+   "selection": "Buy and Strong Buy labels of the first build captured on or after 2027-01-04 before the US close (21:05 UTC) that also pass the same stock-level technical entry filter, weighted by (score - 6.5); USD and EUR listings only. If none passes, the contribution stays cash.",
+   "entry_rule": "Close of the day of that build, so nothing after the decision is used. USD positions sized at the account fixed rate (1 USD = 0.921328 EUR); returns stay in each listing currency.",
+   "note": "Same contribution as the round 3 model account (5,000 EUR on the first trading day of Q1 2027), with the technical filter applied to that build.",
+   "filter": "technical"
+  }
+ ],
+ "selection_note": "Only the model Buys of the frozen 8 Dec 2026 build that also pass the stock-level technical entry filter of the active account (Claude's trading rules v1.2+): timing status AVAILABLE, close above the 200-day average, above the 36-, 50- and 200-day averages, and 0 to 3 ATR above the 21-day EMA. 4 of the 17 round 3 model Buys pass (GEN, MO, WKL, CMCSA).",
+ "market_filter_note": "Not applied: the active account opens no new position while the S&P 500 is below its 200-day average, and on the frozen build it was 1.99% below (CORRECTION, 7 Dec 2026). With that condition this account would hold only cash. The account tests the stock-level filter only; the exit rule is the same as in the other round 3 accounts (no technical stop or trend exit), so only the entry filter differs.",
+ "concentration_note": "Only 4 holdings: one stock moves the result strongly, so a difference to the 17-stock model account is weak evidence on its own.",
+ "requested": "User request 2026-12-09: the model should also use technicals; added as a third account next to the unchanged round 3 accounts."
+}

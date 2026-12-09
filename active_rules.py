@@ -99,6 +99,15 @@ def confirmation(timing):
     return sum(close > level for level in levels)
 
 
+def stock_entry(timing):
+    """Stock-level entry filter: above the 200-day average, above the 36-, 50- and 200-day averages (v1.2) and
+    0 to 3 ATR above the 21-day EMA. The market condition is separate (market)."""
+    ext = timing.get('extension_atr')
+    level = confirmation(timing)
+    return (timing.get('status') == 'AVAILABLE' and timing.get('trend') == 'ABOVE_SMA200'
+            and ext is not None and 0 <= ext <= MAX_EXTENSION_ATR and level in (None, 3))
+
+
 def swing_entry(signal, timing, market_trend):
     """Require an independently supported fundamental score and a confirmed market and stock trend."""
     fundamental = signal.get('fundamental_score')
@@ -228,15 +237,9 @@ def plan(doc, record, series, today, *, decision_at=None, failed_breakout=True, 
         if (opp.get('label') not in BUY_LABELS or opp.get('withdrawn') or not price
                 or (cur != doc['account_currency'] and cur not in doc['fx'])):
             continue
-        if timing.get('status') != 'AVAILABLE' or timing.get('trend') != 'ABOVE_SMA200':
+        if not stock_entry(timing):
             continue
         if confirmed_swings and not swing_entry(opp, timing, regime):
-            continue
-        ext = timing.get('extension_atr')
-        if ext is None or ext < 0 or ext > MAX_EXTENSION_ATR:
-            continue
-        level = confirmation(timing)
-        if level is not None and level != 3:          # v1.2: above the 36-, 50- and 200-day averages
             continue
         e = _earnings(record, ticker, today)
         pead = False
