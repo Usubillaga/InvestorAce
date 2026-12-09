@@ -2,8 +2,11 @@
 from decimal import Decimal, ROUND_FLOOR
 from html import escape
 
+import stock_files
+
 CSS = """
 .opportunity-compare{margin:10px 0;padding:10px 12px;border:1px solid #3a4560;border-radius:8px;font-size:12.5px}.opportunity-compare table{margin-top:6px}.opportunity-compare td.l{text-align:left}
+.opportunity-downloads{margin:8px 0;font-size:12px}.opportunity-downloads ul{margin:4px 0 0;padding-left:18px}.opportunity-downloads li{margin:2px 0}.opportunity-downloads a{margin:0 2px}
 .opportunity-label{display:inline-block;border:1px solid currentColor;border-radius:5px;padding:4px 7px;font-size:11px;white-space:nowrap}
 .opportunity-label.p-buy,.opportunity-label.p-sbuy{color:#66e39c}.opportunity-label.p-hpos{color:#63c6f0}.opportunity-label.p-hneg{color:#e5b45c}.opportunity-label.p-sell{color:#f06a6a}
 .opportunity-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;max-width:210px}
@@ -280,6 +283,7 @@ def detail(ticker,item):
         +'" data-opportunity="'+escape(ticker,quote=True)+'"><summary><b class="tk">'+escape(ticker)+'</b> '
         +signal(item)+' · '+score(item)+'</summary>'+tags(item)+metrics(item)
         +conflicts(ticker, item)+decision_context(item)+current_shadow(item,ticker)+cycle_shadow(item)
+        +stock_files.panel(ticker)
         +'<p class="opportunity-metrics">P/E proxy = market capitalization / corresponding net income, '
         'capped at operating income when non-operating gains lift net income above it. '
         'Commodity valuation and growth use cycle averages where available. Financial period: '
