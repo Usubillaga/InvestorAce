@@ -1556,3 +1556,31 @@ TRANSLATIONS['es'].update({
  'Model band boundary, not a fair value or approved entry. Price inputs and cover-based regime fit are recalculated.':
  'Límite de la categoría, no valor razonable ni entrada aprobada. Se recalculan los datos ligados al precio y el encaje con el régimen.',
 })
+_CURRENT_WINDOW = {
+    'Official model vs. issuer-checked current window': ('Offizielles Modell vs. vom Emittenten geprüftes aktuelles Fenster', 'Modelo oficial vs. ventana actual verificada con el emisor'),
+    '(research only; ranking and label stay official)': ('(nur Forschung; Rangfolge und Label bleiben offiziell)', '(solo investigación; el ranking y la señal siguen siendo los oficiales)'),
+    'Labels differ': ('Labels weichen ab', 'Las señales difieren'),
+    'Label': ('Label', 'Señal'),
+    'Score': ('Score', 'Puntuación'),
+    'Buy up to': ('Kaufen bis', 'Comprar hasta'),
+    'Official (last fiscal year, reported trailing figures)': ('Offiziell (letztes Geschäftsjahr, berichtete Vergangenheitswerte)', 'Oficial (último ejercicio, cifras históricas publicadas)'),
+    'Input': ('Eingangsgröße', 'Dato'),
+    'Official': ('Offiziell', 'Oficial'),
+    'Current window': ('Aktuelles Fenster', 'Ventana actual'),
+    'Why': ('Warum', 'Por qué'),
+    'Shares (m)': ('Aktien (Mio.)', 'Acciones (M)'),
+    'FCF margin %': ('FCF-Marge %', 'Margen FCF %'),
+    'Operating margin %': ('Operative Marge %', 'Margen operativo %'),
+    'FCF yield %': ('FCF-Rendite %', 'Rentabilidad FCF %'),
+    'Revenue growth %': ('Umsatzwachstum %', 'Crecimiento de ingresos %'),
+    'Share change %': ('Veränderung der Aktienzahl %', 'Variación de acciones %'),
+    'Shareholder yield %': ('Aktionärsrendite %', 'Rentabilidad para el accionista %'),
+    'issuer share count': ('Aktienzahl laut Emittent', 'número de acciones según el emisor'),
+    'latest quarter vs. the same quarter a year earlier, instead of the last fiscal year': ('letztes Quartal gegenüber dem Vorjahresquartal statt des letzten Geschäftsjahres', 'último trimestre frente al mismo trimestre del año anterior, en lugar del último ejercicio'),
+    'dividends plus net buybacks over the same window': ('Dividenden plus Netto-Rückkäufe im selben Zeitraum', 'dividendos más recompras netas en el mismo periodo'),
+    'Not shown: the issuer check covers an older financial period than the model now reads.': ('Nicht angezeigt: Die Emittentenprüfung betrifft einen älteren Finanzzeitraum als den, den das Modell jetzt liest.', 'No se muestra: la verificación con el emisor cubre un periodo financiero anterior al que lee ahora el modelo.'),
+    'Current-window check': ('Prüfung aktuelles Fenster', 'Verificación de la ventana actual'),
+}
+for _en, (_de, _es) in _CURRENT_WINDOW.items():
+    TRANSLATIONS['de'].setdefault(_en, _de)
+    TRANSLATIONS['es'].setdefault(_en, _es)

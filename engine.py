@@ -24,6 +24,7 @@ import dashboard_view as DASHBOARD_VIEW
 import opportunity as OPPORTUNITY
 import opportunity_view as OPPORTUNITY_VIEW
 import cycle_shadow as CYCLE_SHADOW
+import current_shadow as CURRENT_SHADOW
 import earnings_view as EARNINGS_VIEW
 import valuation_map as VALUATION_MAP
 import sec_quarters as SEC_QUARTERS
@@ -1219,6 +1220,20 @@ def cycle_comparison(ticker, row, official, packets, *, regime, weights=None):
     return dict(official,cycle_shadow=shadow)
 
 
+def current_comparison(ticker, row, official, reviews, *, regime, weights=None):
+    """Attach the issuer-checked current-window comparison (research only); the official result is unchanged."""
+    entry = ((reviews or {}).get('entries') or {}).get(ticker)
+    if not CURRENT_SHADOW.section(entry) or not official or not official.get('as_of'):
+        return official
+    spec = dict(affinity=AFF,duration=DUR_W,balance=BS_W,payout=PAY_W,
+                multiplier=REGIME_SECTOR_MULT,clamp=REGIME_DURATION_CLAMP,
+                version=REGIME_MODEL_VERSION)
+    as_of = ASSESSMENT.timestamp(official['as_of'])
+    return CURRENT_SHADOW.compare(official, row, entry,
+        assess=lambda r: OPPORTUNITY.assess(r,regime=regime,spec=spec,as_of=as_of,weights=weights),
+        thresholds=lambda r: OPPORTUNITY.price_thresholds(r,regime=regime,spec=spec,as_of=as_of,weights=weights))
+
+
 # Frozen fixtures catch coefficient/clamp drift. These examples intentionally include
 # the three names that exposed the v2 regression plus explicit clamp boundaries.
 REGIME_GOLDEN = (
@@ -2165,8 +2180,10 @@ def observation(macro, bundle, captured_at=None):
     regime_weights = macro.get('regime_weights') if macro.get('ok') else None
     packet = CYCLE_SHADOW.load(bundle['sources'].get('cycle_shadow_inputs.json', '{}'))
     rec = {t: dict(price=d.get('price'), ngv=ngv(d), cover=cover(d), cushion=cushion(d),
-                   opportunity=cycle_comparison(t,d,opportunity(d,regime=current_regime,as_of=cutoff,weights=regime_weights),
+                   opportunity=current_comparison(t,d,cycle_comparison(t,d,opportunity(d,regime=current_regime,as_of=cutoff,
+                                                                                       weights=regime_weights),
                                                 packet,regime=current_regime,weights=regime_weights),
+                                                reviews,regime=current_regime,weights=regime_weights),
                    score=score(d), raw_verdict=legacy_verdict(t,d)[0], risk=risk(d),
                    verdict=verdict(t,d,assessed=assessments[t])[0], assessment=assessments[t],
                    regime=regime_scores(d), weight=d.get('weight'),
@@ -2965,7 +2982,8 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
     opportunities = {t: opportunity(d,regime=cur_reg,weights=M.get('regime_weights') if M.get('ok') else None)
                      for t,d in DATA.items()}
     packets = CYCLE_SHADOW.load()
-    opportunities = {t: cycle_comparison(t,DATA[t],idea,packets,regime=cur_reg,
+    opportunities = {t: current_comparison(t,DATA[t],cycle_comparison(t,DATA[t],idea,packets,regime=cur_reg,
+                        weights=M.get('regime_weights') if M.get('ok') else None),reviews,regime=cur_reg,
                         weights=M.get('regime_weights') if M.get('ok') else None)
                      for t,idea in opportunities.items()}
     rows = []

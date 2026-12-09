@@ -5,6 +5,7 @@ from html import escape
 import stock_files
 
 CSS = """
+.opportunity-compare{margin:10px 0;padding:10px 12px;border:1px solid #3a4560;border-radius:8px;font-size:12.5px}.opportunity-compare table{margin-top:6px}.opportunity-compare td.l{text-align:left}
 .opportunity-downloads{margin:8px 0;font-size:12px}.opportunity-downloads ul{margin:4px 0 0;padding-left:18px}.opportunity-downloads li{margin:2px 0}.opportunity-downloads a{margin:0 2px}
 .opportunity-label{display:inline-block;border:1px solid currentColor;border-radius:5px;padding:4px 7px;font-size:11px;white-space:nowrap}
 .opportunity-label.p-buy,.opportunity-label.p-sbuy{color:#66e39c}.opportunity-label.p-hpos{color:#63c6f0}.opportunity-label.p-hneg{color:#e5b45c}.opportunity-label.p-sell{color:#f06a6a}
@@ -195,6 +196,41 @@ def decision_context(item):
     return '<p data-opportunity-field="decision-context">'+escape(text)+'</p>'
 
 
+def current_shadow(item, ticker=''):
+    """Official label and the issuer-checked current window side by side (research only)."""
+    s = item.get('current_shadow')
+    if not s or item.get('withdrawn'):
+        return ''
+    if s.get('status') != 'COMPARED':
+        return ('<p class="opportunity-metrics" data-opportunity-field="current-shadow"><b>Current-window check</b> · '
+                '<span>Not shown: the issuer check covers an older financial period than the model now reads.</span> '
+                '<small>' + escape(str(s.get('period'))) + '</small></p>')
+    official_buy = (item.get('price_thresholds') or {}).get('buy')
+    def cell(label, score, buy):
+        css = {'Strong Buy':'p-sbuy','Buy':'p-buy','Hold Positive':'p-hpos',
+               'Hold Negative':'p-hneg','Sell':'p-sell'}.get(label,'empty')
+        return ('<td><span class="pill opportunity-label '+css+'">'+escape(label or 'Incomplete')+'</span></td>'
+                '<td>'+number(score,3)+'</td><td>'+(number(buy) if buy else '—')+'</td>')
+    def why(c):
+        # Register wording is a source record: kept verbatim in every language edition.
+        anchor = (' id="review-current-'+escape(ticker+'-'+c['key'],quote=True)+'"') if c.get('sourced') else ''
+        return '<td class="l"'+anchor+'>'+escape(c['reason'])+'</td>'
+    rows = ''.join('<tr><td>'+escape(c['label'])+'</td><td>'+number(c['official'])+'</td><td>'
+                   +number(c['shadow'])+'</td>'+why(c)+'</tr>' for c in s.get('changes', []))
+    links = ''.join(' · <a href="'+escape(url,quote=True)+'" rel="noopener noreferrer">Source '+str(i)+'</a>'
+                    for i,url in enumerate(s.get('sources', []),1) if url.startswith('https://'))
+    return ('<div class="opportunity-compare" data-opportunity-field="current-shadow">'
+            '<b>Official model vs. issuer-checked current window</b> <span>(research only; ranking and label stay official)</span>'
+            + (' · <strong>Labels differ</strong>' if s.get('differs') else '')
+            + '<div class="tw"><table><thead><tr><th></th><th>Label</th><th>Score</th><th>Buy up to</th></tr></thead><tbody>'
+            '<tr><td>Official (last fiscal year, reported trailing figures)</td>' + cell(item.get('label'), item.get('score'), official_buy) + '</tr>'
+            '<tr><td>Current window <small>' + escape(str(s.get('checked_at'))) + '</small></td>'
+            + cell(s.get('label'), s.get('score'), s.get('buy')) + '</tr></tbody></table></div>'
+            '<div class="tw"><table><thead><tr><th>Input</th><th>Official</th><th>Current window</th><th>Why</th></tr></thead>'
+            '<tbody>' + rows + '</tbody></table></div>'
+            '<p class="opportunity-metrics">Financial period: ' + escape(str(s.get('period'))) + links + '</p></div>')
+
+
 def cycle_shadow(item):
     shadow=item.get('cycle_shadow')
     if not shadow:
@@ -246,7 +282,8 @@ def detail(ticker,item):
     return ('<details class="opportunity-stock decision-stock" id="opportunity-'+escape(ticker,quote=True)
         +'" data-opportunity="'+escape(ticker,quote=True)+'"><summary><b class="tk">'+escape(ticker)+'</b> '
         +signal(item)+' · '+score(item)+'</summary>'+tags(item)+metrics(item)
-        +conflicts(ticker, item)+decision_context(item)+cycle_shadow(item)+stock_files.panel(ticker)
+        +conflicts(ticker, item)+decision_context(item)+current_shadow(item,ticker)+cycle_shadow(item)
+        +stock_files.panel(ticker)
         +'<p class="opportunity-metrics">P/E proxy = market capitalization / corresponding net income, '
         'capped at operating income when non-operating gains lift net income above it. '
         'Commodity valuation and growth use cycle averages where available. Financial period: '
