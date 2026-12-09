@@ -1,53 +1,118 @@
 {
- "ticker": "ADBE", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 FY2026",
+ "ticker": "ADBE",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY2026",
  "name": "Adobe",
- "headline": "Cash machine still growing. The price assumes it stops.",
- "price": 220.58,
- "price_line": "$220.58 Dec 8 close  •  Q4 report Dec 9 after close  •  Q3 ended Aug 28",
- "score": 6.8,
+ "headline": "Record year beat its targets. FY27 ARR guide: only ~3% growth.",
+ "price": 192.18,
+ "price_line": "$208.10 Dec 9 close  •  $192.18 after hours (−7.7%)  •  Q4 ended Nov 27",
+ "score": 6.0,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
-  "title": "Q3 RESULTS",
+  "title": "Q4 RESULTS",
   "rows": [
-   {"metric": "Revenue", "value": "$6.76B", "change": "+12.9%", "tone": "pos"},
-   {"metric": "Total ARR", "value": "$27.50B", "change": "FY exit goal +10.2%", "tone": ""},
-   {"metric": "GAAP operating margin", "value": "34.8%", "change": "−1.5 pp", "tone": "neg"},
-   {"metric": "Non-GAAP operating margin", "value": "44.0%", "change": "−2.3 pp", "tone": "neg"},
-   {"metric": "GAAP diluted EPS", "value": "$4.62", "change": "+10.5%", "tone": "pos"},
-   {"metric": "FCF after SBC¹", "value": "$1.90B", "change": "vs. $1.63B", "tone": "pos"},
-   {"metric": "Diluted shares", "value": "395M", "change": "−6.8%", "tone": "pos"}
+   {
+    "metric": "Revenue",
+    "value": "$6.87B",
+    "change": "+10.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Total ARR (FY exit)",
+    "value": "$28.10B",
+    "change": "+9.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Creativity subscription",
+    "value": "$3.01B",
+    "change": "+6%",
+    "tone": ""
+   },
+   {
+    "metric": "GAAP operating margin",
+    "value": "35.2%",
+    "change": "−1.3 pp",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$4.80",
+    "change": "+7.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FCF after SBC¹",
+    "value": "$2.23B",
+    "change": "vs. $2.64B",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "388M",
+    "change": "−7.0%",
+    "tone": "pos"
+   }
   ],
-  "note": "AI-first ARR grew >150% YoY (no dollar figure in the release)."
+  "note": "Q4 deferred revenue added $235M vs. $496M a year ago; $44M restructuring."
  },
  "valuation": {
   "title": "NORMALIZED CASH VALUATION",
-  "shares_m": 389,
+  "shares_m": 380,
   "scenarios": [
-   {"name": "Bear", "fcf_bn": 7.0, "rate": 0.12},
-   {"name": "Base", "fcf_bn": 8.6, "rate": 0.105},
-   {"name": "Bull", "fcf_bn": 10.0, "rate": 0.095}
+   {
+    "name": "Bear",
+    "fcf_bn": 6.5,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.1,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 9.5,
+    "rate": 0.095
+   }
   ],
-  "condition": "No margin of safety yet: entry zones need a lower price, not better results."
+  "condition": "Entry zones need proof that ARR growth stabilizes above the ~3% guide."
  },
  "chart": {
-  "title": "CASH FLOW QUALITY", "subtitle": "Q3 FY2026 cash bridge, USD bn",
-  "kind": "bars",
+  "title": "OWNER CASH FLOW",
+  "subtitle": "FCF after SBC¹, USD bn  •  FY27 derived from targets²",
+  "kind": "columns",
   "items": [
-   {"label": "Operating cash flow", "value": 2.523, "text": "$2.52B"},
-   {"label": "Less capex", "value": 2.438, "text": "$2.44B"},
-   {"label": "Less stock compensation", "value": 1.899, "text": "$1.90B", "highlight": true}
+   {
+    "label": "FY2025",
+    "value": 7.91,
+    "text": "$7.91B"
+   },
+   {
+    "label": "FY2026",
+    "value": 8.12,
+    "text": "$8.12B"
+   },
+   {
+    "label": "FY2027 target²",
+    "value": 8.34,
+    "text": "≈$8.3B",
+    "highlight": true
+   }
   ],
-  "note": "Stock pay $539M a quarter is a real cost: it absorbs ~22% of operating cash flow."
+  "note": ""
  },
  "watch": {
   "title": "GUIDANCE & WHAT TO WATCH",
   "lines": [
-   "Q4 guide  •  Revenue $6.80–6.85B; GAAP EPS $4.65–4.70.",
-   "FY26  •  Revenue $26.58–26.63B; GAAP EPS $18.12–18.17.",
-   "Balance  •  Cash + ST inv. $5.64B vs debt $6.36B; Q3 buybacks $2.23B.",
-   "Watch Dec 9  •  FY27 guide, AI monetization, CEO handover, margins."
+   "FY27  •  Revenue $27.90–28.10B (53 weeks, +$520M); GAAP EPS $21.25–21.45.",
+   "FY27  •  Ending ARR ~+3%; Creativity subscription roughly flat.",
+   "Q1 FY27  •  Revenue $7.30–7.35B; GAAP EPS $5.70–5.75; ~380M shares.",
+   "Watch  •  Creativity seats vs. AI-first revenue (>$450M in FY26)."
   ]
  },
- "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 389M shares (Q4 guide); no growth. Base 8.6B = trailing owner FCF ($21.89/share on the Dec 3 snapshot card).",
- "sources": "Adobe Q3 FY2026 release (8-K EX-99.1, Sep 10, 2026), Nasdaq quote feed, InvestorAce build.",
- "notes": "Independent score 6.8: high-quality, growing cash flow and a price that equals the no-growth value (positive), offset by falling GAAP and non-GAAP margins, AI disruption risk to seats, a CEO transition and a Q4 report one day later. Trailing owner FCF taken from the earlier snapshot card, not re-derived from four quarters here."
+ "footnote": "¹ Operating cash flow less capex and stock pay. Value = normalized FCF ÷ rate ÷ 380M shares (Q1 FY27 guide); no growth; Base ≈ FY26 owner FCF. ² ~$11B OCF target − $0.23B capex − ≈$2.43B stock pay.",
+ "sources": "Adobe Q4 FY2026 release (8-K EX-99.1, Dec 9, 2026), Q3 FY2026 10-Q, TradingView quote feed, InvestorAce build, TradingView FX (Dec 9).",
+ "notes": "FY figures derived: FY26 owner FCF = (7,646 + 2,802) OCF − (180 + 50) capex − (1,582 + 520) SBC = $8,116M; FY25 = 10,031 − 179 − 1,942 = $7,910M. Q4 FCF after SBC 2,802 − 50 − 520 = 2,232 vs. 3,160 − 34 − 489 = 2,637. Independent score 6.0 (down from 6.8): price now near the no-growth Base value, but the FY27 ARR guide of ~3% and flat Creativity confirm the seat-erosion risk, and Q4 owner FCF fell 15%. After-hours price at 4:15 p.m. ET, not final."
 }

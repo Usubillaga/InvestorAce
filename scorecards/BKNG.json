@@ -8,6 +8,7 @@
  "price": 151.32,
  "price_line": "$151.32 Dec 8 close  •  Q3 reported Nov 3  •  25-for-1 split Apr 2, 2026",
  "score": 6.0,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 753M diluted shares; no growth. Base 8.64B = TTM OCF − capex $9.24B (FY25 $9.09B − 9M25 $7.67B + 9M26 $7.82B) less TTM stock compensation (InvestorAce build). FTC payment not deducted.",
- "sources": "Booking Holdings Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Nasdaq quote feed, InvestorAce data feed and build.",
+ "sources": "Booking Holdings Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Nasdaq quote feed, InvestorAce data feed and build, TradingView FX (Dec 9).",
  "notes": "Independent score 6.0: 47% EBITDA margin, double-digit bookings growth and a share count shrinking ~7.5% a year, against a price above the no-growth Bull value, a Q4 guide of +1-3% room nights, the $1.0B FTC matter with unknown cash timing, and buybacks funded partly with debt. FY2025 FCF and TTM SBC from the data feed/build, not re-read from the 10-K."
 }

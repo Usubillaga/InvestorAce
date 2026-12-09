@@ -54,6 +54,19 @@ def _bn(x):
     return t[:-1] if t.endswith('0') else t
 
 
+def euro_line(fx, v, price, currency):
+    """Base, Buy, Strong Buy and price in euros from a dated quote (units of the listing currency per euro).
+    Zones are converted first and then rounded down, so the euro Buy is never above the listing-currency Buy."""
+    if currency == 'EUR' or not fx:
+        return ''
+    r = fx['per_eur']
+    if r <= 0:
+        raise ValueError('per_eur must be positive')
+    return (f'In euros (1 € = {r:.4f} {currency}, {fx["asof"]}): Base €{v["base"] / r:,.2f}  •  '
+            f'Buy ≤ €{floor_cents(v["buy"] / r):,.2f}  •  Strong Buy ≤ €{floor_cents(v["strong_buy"] / r):,.2f}  •  '
+            f'Price €{price / r:,.2f}')
+
+
 def score_text(score):
     """One decimal, or two when rounding would move the score into another label band (5.47 is not 5.5)."""
     return f'{score:.1f}' if _band(round(score, 1)) == _band(score) else f'{score:.2f}'
@@ -103,7 +116,7 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
 .val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
 .val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
-.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
 .cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
 .col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
 .bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
@@ -137,6 +150,7 @@ def page(f, sig, *, built=None):
 <div class="box"><h3>{e(f["valuation"]["title"])}</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>{e(f["currency"])}/share</th></tr>{scen}</table>
 <div class="zones"{zstyle}><span>Buy ≤ {cur}{v["buy"]:,.2f}</span><span>Strong Buy ≤ {cur}{v["strong_buy"]:,.2f}</span></div>
 <div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="eur">{e(euro_line(f.get("fx_eur"), v, f["price"], f["currency"]))}</div>
 <div class="plain">Price implies {cur}{v["implied_fcf_bn"]:.2f}B annual FCF at {v["rate"] * 100:g}%, no growth.</div>
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>
 <div class="box low"><h3>{e(chart["title"])}</h3><div class="sub">{e(chart["subtitle"])}</div>{_bars(chart)}

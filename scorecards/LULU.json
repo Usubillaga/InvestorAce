@@ -5,6 +5,7 @@
  "price": 96.06,
  "price_line": "$96.06 Dec 8 close  •  $91.08 after hours (4:23 p.m. ET)  •  Q3 ended Nov 1",
  "score": 5.5,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -48,6 +49,6 @@
   ]
  },
  "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized levered FCF ÷ equity discount rate ÷ 107.92M economic shares; no growth.",
- "sources": "Lululemon Q3 FY2026 release (8-K EX-99.1, Dec 8, 2026), Q2 10-Q, FY2025 10-K, Nasdaq feed, InvestorAce build.",
+ "sources": "Lululemon Q3 FY2026 release (8-K EX-99.1, Dec 8, 2026), Q2 10-Q, FY2025 10-K, Nasdaq feed, InvestorAce build, TradingView FX (Dec 9).",
  "notes": "Built from the user's LULU scorecard of 2026-12-08; release figures re-checked against EX-99.1. Score 5.5 sits at the Hold Positive boundary, so the label is derived as Hold Positive unless the score is below 5.50."
 }

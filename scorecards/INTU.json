@@ -8,6 +8,7 @@
  "price": 283.0,
  "price_line": "$283.00 Dec 8 close  •  Q1 reported Nov 19  •  Q1 ended Oct 31 (seasonal low)",
  "score": 6.6,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q1 RESULTS",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 268M diluted shares; no growth. Base 7.0B = TTM OCF − capex (~$9.0B, InvestorAce data feed) − Q1 SBC × 4 ($1.98B, derived).",
- "sources": "Intuit Q1 FY2027 release (8-K EX-99.1, Nov 19, 2026), Nasdaq quote feed, InvestorAce build.",
+ "sources": "Intuit Q1 FY2027 release (8-K EX-99.1, Nov 19, 2026), Nasdaq quote feed, InvestorAce build, TradingView FX (Dec 9).",
  "notes": "Independent score 6.6: double-digit growth, rising margins and steady share count reduction, against a cut revenue guide, a seasonally light quarter, AI disruption risk to seat-based products and a price at the no-growth Base. TTM FCF from the data feed, not re-derived from four releases; SBC annualized from Q1 (derived)."
 }
