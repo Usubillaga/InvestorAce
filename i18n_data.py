@@ -1526,6 +1526,25 @@ TRANSLATIONS['es'].update({'Colour = InvestorAce model band': 'Color = banda del
 TRANSLATIONS['de'].update({'Cycle comparison (research only)': 'Zyklusvergleich (nur Forschung)', 'Secular': 'Säkular', 'Cyclical': 'Zyklisch', 'Existing commodity model': 'Bestehendes Rohstoffmodell', 'Needs review': 'Prüfung erforderlich', 'Insufficient comparable history': 'Zu wenig vergleichbare Historie', 'Annual operating margin': 'Operative Jahresmarge', 'Margin standard deviation': 'Standardabweichung der Marge', 'Worst operating profit decline': 'Größter operativer Gewinneinbruch', 'Normalized operating margin': 'Normierte operative Marge', 'Cycle position vs prior decade': 'Zyklusposition zum vorherigen Jahrzehnt', 'Official valuation retained': 'Offizielle Bewertung beibehalten', 'Annual P/E / normalized P/E': 'Jahres-KGV / normiertes KGV', 'Shadow score': 'Schattenscore', 'Differs from official label': 'Weicht vom offiziellen Label ab', 'No shadow score: unmatched valuation inputs': 'Kein Schattenscore: Bewertungsgrundlagen nicht abgestimmt'})
 
 TRANSLATIONS['es'].update({'Cycle comparison (research only)': 'Comparación cíclica (solo investigación)', 'Secular': 'Secular', 'Cyclical': 'Cíclica', 'Existing commodity model': 'Modelo de materias primas vigente', 'Needs review': 'Requiere revisión', 'Insufficient comparable history': 'Historial comparable insuficiente', 'Annual operating margin': 'Margen operativo anual', 'Margin standard deviation': 'Desviación estándar del margen', 'Worst operating profit decline': 'Mayor caída del beneficio operativo', 'Normalized operating margin': 'Margen operativo normalizado', 'Cycle position vs prior decade': 'Posición cíclica frente a década anterior', 'Official valuation retained': 'Valoración oficial sin cambios', 'Annual P/E / normalized P/E': 'PER anual / PER normalizado', 'Shadow score': 'Puntuación paralela', 'Differs from official label': 'Difiere de la señal oficial', 'No shadow score: unmatched valuation inputs': 'Sin puntuación paralela: bases de valoración no conciliadas'})
+_STOCK_FILES = {
+    'Cards and reports': ('Karten und Berichte', 'Tarjetas e informes'),
+    'Open': ('Öffnen', 'Abrir'),
+    'PDF': ('PDF', 'PDF'),
+    'PNG': ('PNG', 'PNG'),
+    'Scorecard': ('Scorecard', 'Scorecard'),
+    'Snapshot': ('Snapshot', 'Snapshot'),
+    'Resumen (ES)': ('Resumen (ES)', 'Resumen (ES)'),
+    'Scoreboard': ('Scoreboard', 'Scoreboard'),
+    'Deep dive': ('Tiefenanalyse', 'Análisis en profundidad'),
+    'Earnings call': ('Telefonkonferenz zu den Ergebnissen', 'Conferencia de resultados'),
+    'Review': ('Prüfung', 'Revisión'),
+    'Earnings infographic': ('Ergebnis-Infografik', 'Infografía de resultados'),
+    'Earnings report': ('Ergebnisbericht', 'Informe de resultados'),
+    'Report': ('Bericht', 'Informe'),
+}
+for _en, (_de, _es) in _STOCK_FILES.items():
+    TRANSLATIONS['de'].setdefault(_en, _de)
+    TRANSLATIONS['es'].setdefault(_en, _es)
 
 TRANSLATIONS['de'].update({
  'Model threshold: Buy': 'Modellgrenze für Buy', 'Model threshold: Strong Buy': 'Modellgrenze für Strong Buy',

@@ -79,7 +79,9 @@ def panel(ticker, folder=FOLDER, catalogue=None, prefix='earnings/'):
     found = for_ticker(ticker, folder, catalogue)
     if not found:
         return ''
-    rows = ''.join('<li><span>' + escape(item['kind']) + (' · ' + escape(item['date']) if item['date'] else '')
-                   + '</span> ' + link_list(item, prefix) + '</li>' for item in found)
+    # kind and date in separate nodes so the kind is translated and the date stays as is
+    rows = ''.join('<li><span>' + escape(item['kind']) + '</span>'
+                   + (' <small>' + escape(item['date']) + '</small>' if item['date'] else '')
+                   + ' · ' + link_list(item, prefix) + '</li>' for item in found)
     return ('<div class="opportunity-downloads" data-opportunity-field="downloads"><b>Cards and reports</b>'
             '<ul>' + rows + '</ul></div>')
