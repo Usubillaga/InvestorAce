@@ -45,15 +45,19 @@
   {
    "date": "2026-12-07",
    "equity": 9891.52
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 9935.68
   }
  ],
  "experimental": true,
  "note": "Failed the 3-period rule (2010-2019 below buy and hold); 20/20 starts and 0% placebo beat it.",
  "start": "2026-11-27",
  "oscillator": {
-  "date": "2026-12-07",
-  "value": 0.1,
+  "date": "2026-12-08",
+  "value": -6.7,
   "level": -88.6
  },
- "updated": "2026-12-08T12:21+00:00"
+ "updated": "2026-12-09T07:05+00:00"
 }
