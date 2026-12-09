@@ -47,3 +47,45 @@ class TtmStudyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def fact(start, end, val, filed='2026-12-05'):
+    return dict(start=start, end=end, val=val, filed=filed, accn='0000000000-26-000001', form='10-Q')
+
+
+def inst(end, val):
+    return dict(end=end, val=val, filed='2026-12-05', accn='0000000000-26-000001', form='10-Q')
+
+
+class SecFallbackTests(unittest.TestCase):
+    def test_tagged_quarter_and_balance_sheet_shares(self):
+        from datetime import date
+        cf = {'facts': {'us-gaap': {
+            'Revenues': {'units': {'USD': [fact('2026-08-03', '2026-11-01', 2343.4e6),
+                                           fact('2025-08-04', '2025-11-02', 2565.9e6)]}},
+            'CommonStockSharesOutstanding': {'units': {'shares': [inst('2026-11-01', 104e6),
+                                                                  inst('2025-11-02', 112.4e6)]}}}}}
+        out, why = s.sec_from_facts(cf, '2026-11-01', date(2026, 12, 9))
+        self.assertIsNone(why)
+        self.assertAlmostEqual(out['quarter_revenue_growth_pct'], 100 * (2343.4 / 2565.9 - 1))
+        self.assertAlmostEqual(out['share_change_pct'], 100 * (104 / 112.4 - 1))
+        self.assertEqual(out['source'], 'SEC')
+        self.assertIn('balance sheet', out['share_change_basis'])
+
+    def test_fourth_quarter_from_year_minus_nine_months_and_cover_shares(self):
+        from datetime import date
+        cf = {'facts': {'us-gaap': {'Revenues': {'units': {'USD': [
+            fact('2025-10-27', '2026-10-25', 400.0), fact('2025-10-27', '2026-07-26', 280.0),
+            fact('2024-10-28', '2025-10-26', 300.0), fact('2024-10-28', '2025-07-27', 220.0)]}}},
+            'dei': {'EntityCommonStockSharesOutstanding': {'units': {'shares': [
+                inst('2026-11-20', 95.0), inst('2025-11-21', 100.0)]}}}}}
+        out, why = s.sec_from_facts(cf, '2026-10-25', date(2026, 12, 9))
+        self.assertIsNone(why)
+        self.assertAlmostEqual(out['quarter_revenue_growth_pct'], 100 * (120 / 80 - 1))
+        self.assertIn('minus 9-month', out['growth_basis'])
+        self.assertAlmostEqual(out['share_change_pct'], -5.0)
+        self.assertIn('cover', out['share_change_basis'])
+
+    def test_only_newer_build_periods_go_to_the_sec(self):
+        self.assertTrue(s.newer_than_yahoo('Yahoo quarter 2026-07-31 is not the build period 2026-11-01'))
+        self.assertFalse(s.newer_than_yahoo('Yahoo quarter 2026-09-30 is not the build period 2025-12-31'))

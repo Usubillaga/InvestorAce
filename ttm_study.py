@@ -15,7 +15,10 @@ through current_shadow.adjusted_row, the code the LULU panel uses. Everything el
 
 Rules fixed before the run:
 - A stock is compared only when Yahoo's latest quarter is the build's financial period (same window), the year-ago
-  quarter is 330-400 days earlier and both values are positive. Fiscal-year packets (semiannual reporters) and
+  quarter is 330-400 days earlier and both values are positive. Where the build caught up from the SEC and Yahoo
+  still shows an older quarter, the same two inputs come from the SEC filings for the build period (3-month
+  revenue, or fiscal year minus 9-month YTD for a fourth quarter; common shares outstanding from the balance sheet,
+  else the cover page, a year apart). US filers only. Fiscal-year packets (semiannual reporters) and
   other mismatches are counted as skipped, with the reason.
 - Issuer-checked one-offs and share classes (LULU's tariff refund, exchangeable shares) are NOT in this study; they
   need an issuer check each. So LULU here differs from its panel.
@@ -24,9 +27,10 @@ Rules fixed before the run:
 """
 import json
 import math
+import os
 import statistics
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -101,6 +105,102 @@ def fetch(sym, tries=3):
     raise err
 
 
+# ---- SEC fallback: the build caught up from the SEC and Yahoo still shows an older quarter (US filers only)
+SEC_SHARES = ('CommonStockSharesOutstanding',)
+
+
+def _near(facts, end, tolerance=7):
+    hits = [f for f in facts if abs((f['end'] - end).days) <= tolerance]
+    return min(hits, key=lambda f: abs((f['end'] - end).days), default=None)
+
+
+def sec_quarter_revenue(companyfacts, end, today):
+    """(value, how) of the quarter ending `end`: tagged 3-month window, else fiscal year minus 9-month YTD."""
+    import market_universe as mu
+    facts = mu._durations(companyfacts, mu.REVENUE, 'USD', today)
+    quarters = [f for f in facts if 60 <= (f['end'] - f['start']).days <= 120]
+    hit = _near(quarters, end)
+    if hit:
+        return hit['val'], 'SEC 3-month'
+    year = _near([f for f in facts if 330 <= (f['end'] - f['start']).days <= 400], end)
+    if year:
+        ytd = [f for f in facts if 250 <= (f['end'] - f['start']).days <= 290
+               and abs((f['start'] - year['start']).days) <= 7]
+        if ytd:
+            nine = max(ytd, key=lambda f: f['end'])
+            return year['val'] - nine['val'], 'SEC fiscal year minus 9-month YTD'
+    return None, None
+
+
+def sec_shares(companyfacts, end, today):
+    """Common shares outstanding at `end` and a year earlier (balance sheet, else cover page)."""
+    import market_universe as mu
+    for tags, taxonomy, lag, basis in ((SEC_SHARES, 'us-gaap', 7, 'SEC balance sheet common shares outstanding'),
+                                       (('EntityCommonStockSharesOutstanding',), 'dei', 75,
+                                        'SEC 10-Q/10-K cover common shares outstanding')):
+        points = list(mu._instants(companyfacts, tags, 'shares', today, taxonomy).values())
+        after = [f for f in points if 0 <= (f['end'] - end).days <= lag] if taxonomy == 'dei' else \
+                [f for f in points if abs((f['end'] - end).days) <= lag]
+        if not after:
+            continue
+        now = min(after, key=lambda f: abs((f['end'] - end).days))
+        prior = _near(points, now['end'] - timedelta(days=365), 25)
+        if prior and now['val'] > 0 and prior['val'] > 0 and 0.5 < now['val'] / prior['val'] < 2:
+            return now, prior, basis
+    return None, None, None
+
+
+class Sec:
+    def __init__(self, agent):
+        import insider
+        import market_universe as mu
+        self.mu, self.client = mu, mu.SecClient(agent, log=print)
+        self.ciks = insider.ciks(self.client.get_json(insider.TICKERS_URL))
+
+    def facts(self, sym, end, today):
+        import sec_quarters
+        cik = self.ciks.get(sym.upper()) or self.ciks.get(sym.upper().replace('-', '.'))
+        if not cik:
+            return None, 'no SEC CIK (not a US filer)'
+        payload = self.client.get_json(self.mu.companyfacts_url(cik)) or {'facts': {}}
+        if sec_quarter_revenue(payload, end, today)[0] is None:
+            # companyfacts can lag a filed report; read that filing's XBRL instance (as the build does)
+            filing = sec_quarters.newer_filing(self.client.get_json(self.mu.submissions_url(cik)),
+                                               end - timedelta(days=8), today)
+            if filing and abs((filing['report'] - end).days) <= 7:
+                extra = sec_quarters.parse_instance(
+                    self.client.get_text(sec_quarters.instance_url(cik, filing)) or '', filing)
+                payload = sec_quarters.merge_facts(payload, extra) if extra else payload
+        return payload, None
+
+
+def sec_inputs(row, sec, sym, today=None):
+    """Same output as quarter_inputs, from SEC filings for the build period."""
+    today = today or date.today()
+    period = (row.get('dynamic_analysis') or {}).get('financial_period')
+    end = date.fromisoformat(period)
+    payload, why = sec.facts(sym, end, today)
+    if payload is None:
+        return None, why
+    return sec_from_facts(payload, period, today)
+
+
+def sec_from_facts(payload, period, today):
+    end = date.fromisoformat(period)
+    out = dict(period_end=period, checked_at=today.isoformat(), source='SEC')
+    now, how = sec_quarter_revenue(payload, end, today)
+    before, how_prior = sec_quarter_revenue(payload, end - timedelta(days=364), today)
+    if now and before and now > 0 and before > 0:
+        out.update(quarter_revenue_growth_pct=100 * (now / before - 1), growth_basis=f'{how} / {how_prior}')
+    a, b, basis = sec_shares(payload, end, today)
+    if a:
+        out.update(share_change_pct=100 * (a['val'] / b['val'] - 1),
+                   share_quarters=[a['end'].isoformat(), b['end'].isoformat()], share_change_basis=basis)
+    if 'quarter_revenue_growth_pct' not in out and 'share_change_pct' not in out:
+        return None, 'SEC: no quarter revenue or share count for the build period'
+    return out, None
+
+
 def quarter_inputs(row, frames):
     period = (row.get('dynamic_analysis') or {}).get('financial_period')
     if not period:
@@ -119,6 +219,12 @@ def quarter_inputs(row, frames):
     return out, None if growth and shares else (why_g or why_d)
 
 
+def newer_than_yahoo(why):
+    """'Yahoo quarter A is not the build period B' with B after A: the build caught up from the SEC."""
+    parts = why.split()
+    return len(parts) >= 9 and parts[8] > parts[2]
+
+
 def compare(ticker, row, opp, inputs):
     import engine
     context = dict(regime=opp['current_regime'], weights=opp['regime_weights'])
@@ -130,7 +236,9 @@ def compare(ticker, row, opp, inputs):
         if not all(k in inputs for k in keys):
             continue
         shadow = {k: v for k, v in inputs.items() if k in keys or k in ('period_end', 'checked_at', 'share_change_basis')}
-        shadow['sources'] = [dict(url=f'https://finance.yahoo.com/quote/{symbol(row)}/financials/', title='Yahoo quarterly')]
+        shadow['sources'] = [dict(url=f'https://finance.yahoo.com/quote/{symbol(row)}/financials/', title='Yahoo quarterly')
+                             if inputs.get('source') != 'SEC' else
+                             dict(url='https://www.sec.gov/cgi-bin/browse-edgar', title='SEC 10-Q/10-K XBRL')]
         res = engine.current_comparison(ticker, row, official,
                                         {'entries': {ticker: {'valuation': {'current_shadow': shadow}}}}, **context)
         s = res.get('current_shadow') or {}
@@ -176,7 +284,8 @@ def report(bundle_path, results, skipped, summary):
            f'Build: `{bundle_path.name}` · stocks in build: {len(results) + len(skipped)} · compared: {len(results)}'
            f' · skipped: {len(skipped)}', '',
            'Research only. G = latest-quarter revenue growth, D = share change over the same year (buybacks into '
-           'shareholder yield), G+D = both. One-offs and share classes are not adjusted (issuer checks only).', '',
+           'shareholder yield), G+D = both. One-offs and share classes are not adjusted (issuer checks only). '
+           f"Inputs from SEC filings where the build is newer than Yahoo: {sum(1 for r in results.values() if r.get('inputs', {}).get('source') == 'SEC')} stocks, marked (SEC).", '',
            '| Variant | Compared | Label changes | Worse | Better | Median score Δ | Mean abs score Δ | Median buy-up-to Δ |',
            '|---|---|---|---|---|---|---|---|']
     fmt = lambda v, d=3: '—' if v is None else f'{v:+.{d}f}'
@@ -198,7 +307,7 @@ def report(bundle_path, results, skipped, summary):
         g = (v.get('G') or {}).get('changes', {}).get('g')
         d = (v.get('D') or {}).get('changes', {}).get('d')
         lab = lambda k: v[k]['label'] if k in v else '—'
-        out.append(f"| {t} | {r['official']['label']} | {lab('G')} | {lab('D')} | {lab('G+D')} | "
+        out.append(f"| {t}{' (SEC)' if r.get('inputs', {}).get('source') == 'SEC' else ''} | {r['official']['label']} | {lab('G')} | {lab('D')} | {lab('G+D')} | "
                    f"{r['official']['score']:.3f} → {last['score']:.3f} | {buy(r['official']['buy'])} → {buy(last['buy'])} | "
                    f"{num(g[0]) if g else '—'} → {num(g[1]) if g else '—'} | {num(d[0]) if d else '—'} → {num(d[1]) if d else '—'} |")
     reasons = {}
@@ -211,7 +320,7 @@ def report(bundle_path, results, skipped, summary):
 def main():
     bundle_path, bundle = latest_bundle()
     inputs = bundle['_evidence']['inputs']
-    results, skipped = {}, {}
+    results, skipped, sec = {}, {}, None
     for ticker, row in sorted(inputs.items()):
         opp = (bundle.get(ticker) or {}).get('opportunity')
         sym = symbol(row)
@@ -224,6 +333,13 @@ def main():
             skipped[ticker] = f'Yahoo fetch failed: {type(exc).__name__}'
             continue
         quarter, why = quarter_inputs(row, frames)
+        if quarter is None and why.startswith('Yahoo quarter') and newer_than_yahoo(why):
+            if sec is None and os.environ.get('SEC_USER_AGENT'):
+                sec = Sec(os.environ['SEC_USER_AGENT'])
+            if sec is not None:
+                quarter, why = sec_inputs(row, sec, sym)
+            else:
+                why += '; SEC fallback needs SEC_USER_AGENT'
         if quarter is None:
             skipped[ticker] = why
             continue
