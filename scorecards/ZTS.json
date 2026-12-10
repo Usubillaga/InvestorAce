@@ -1,0 +1,51 @@
+{
+ "ticker": "ZTS", "exchange": "NYSE", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "name": "Zoetis",
+ "headline": "Revenue is shrinking. The price still assumes a rebound.",
+ "price": 80.93,
+ "price_line": "$80.93  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.3,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$2.39B", "change": "−1.3%", "tone": "neg"},
+   {"metric": "U.S. segment revenue", "value": "$1.25B", "change": "−5.8%", "tone": "neg"},
+   {"metric": "International revenue", "value": "$1.1B", "change": "+4%", "tone": "pos"},
+   {"metric": "Net income", "value": "$591M", "change": "−18%", "tone": "neg"},
+   {"metric": "Diluted EPS", "value": "$1.44", "change": "−12%", "tone": "neg"},
+   {"metric": "Adjusted diluted EPS", "value": "$1.75", "change": "+3%", "tone": "pos"}
+  ],
+  "note": "U.S. companion animal −8%: price sensitivity, dermatology competition and generics."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 411.6,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 1.9, "rate": 0.09},
+   {"name": "Base", "fcf_bn": 2.2, "rate": 0.08},
+   {"name": "Bull", "fcf_bn": 2.5, "rate": 0.075}
+  ],
+  "condition": "Price is above Base: it needs companion-animal sales to grow again."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Operating cash flow less capex and SBC",
+  "kind": "columns",
+  "items": [
+   {"label": "FY23", "value": 1.56}, {"label": "FY24", "value": 2.23}, {"label": "FY25", "value": 2.20},
+   {"label": "TTM Q3’26", "value": 2.16, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  $7.7B net debt (debt $9.05B, cash $1.33B); $750M due within a year.",
+   "FY26 guide  •  Revenue $9.22–9.32B (organic −2% to −1%); adj. EPS $6.25–6.35 (raised).",
+   "Buyback  •  Diluted shares 411.6M vs. 443.2M a year ago (−7%).",
+   "Watch  •  Dermatology share, generic erosion and 2026–27 product approvals."
+  ]
+ },
+ "footnote": "¹ Value = equity FCF ÷ rate ÷ 411.6M Q3 diluted shares; no growth.",
+ "sources": "Zoetis Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 10-Q, FY25 10-K, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived; SBC is small (≈$80M a year)."
+}

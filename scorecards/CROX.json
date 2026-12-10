@@ -1,0 +1,51 @@
+{
+ "ticker": "CROX", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "name": "Crocs",
+ "headline": "HEYDUDE grows again. Tariff refunds flatter the margin.",
+ "price": 152.04,
+ "price_line": "$152.04  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 6.6,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$1.04B", "change": "+4.6%", "tone": "pos"},
+   {"metric": "Crocs Brand revenue", "value": "$873M", "change": "+4.4%", "tone": "pos"},
+   {"metric": "HEYDUDE revenue", "value": "$170M", "change": "+6.1%", "tone": "pos"},
+   {"metric": "Adjusted gross margin", "value": "60.3%", "change": "+1.8 pp", "tone": "pos"},
+   {"metric": "GAAP diluted EPS", "value": "$4.52", "change": "+67.4%", "tone": "pos"},
+   {"metric": "Adjusted diluted EPS", "value": "$3.69", "change": "+26.4%", "tone": "pos"}
+  ],
+  "note": "GAAP gross margin of 66.2% includes tariff refunds; the adjusted 60.3% is the cleaner read."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 47.95,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.65, "rate": 0.105},
+   {"name": "Base", "fcf_bn": 0.80, "rate": 0.095},
+   {"name": "Bull", "fcf_bn": 0.90, "rate": 0.09}
+  ],
+  "condition": "Base sits between FY24 and TTM cash; fashion risk keeps the rate high."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Operating cash flow less capex and SBC",
+  "kind": "columns",
+  "items": [
+   {"label": "FY23", "value": 0.79}, {"label": "FY24", "value": 0.89}, {"label": "FY25", "value": 0.62},
+   {"label": "TTM Q3’26", "value": 0.71, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  Borrowings $1.29B vs. cash $0.16B (Sep 30).",
+   "FY26 guide raised  •  Revenue ≈+3%; adjusted EPS $14.45–14.65; Q4 $3.25–3.45.",
+   "Buyback  •  $250M in Q3 at $123.32; diluted shares −11% YoY.",
+   "Watch  •  HEYDUDE (FY flat), U.S. wholesale and refunds dropping out in 2027."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and share-based compensation. Value = equity FCF ÷ rate ÷ 47.95M Q3 diluted shares; no growth.",
+ "sources": "Crocs Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 10-Q, FY25 10-K, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived."
+}

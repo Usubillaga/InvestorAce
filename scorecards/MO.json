@@ -1,0 +1,51 @@
+{
+ "ticker": "MO", "exchange": "NYSE", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "name": "Altria",
+ "headline": "Steady cash, shrinking volumes. The price already pays for both.",
+ "price": 77.22,
+ "price_line": "$77.22  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenues net of excise taxes", "value": "$5.44B", "change": "+3.6%", "tone": "pos"},
+   {"metric": "Smokeable OCI", "value": "$3.05B", "change": "+3.8%", "tone": "pos"},
+   {"metric": "Cigarette shipment volume", "value": "", "change": "−2.9%", "tone": "neg"},
+   {"metric": "Reported diluted EPS", "value": "$1.51", "change": "+7.1%", "tone": "pos"},
+   {"metric": "Adjusted diluted EPS", "value": "$1.52", "change": "+4.8%", "tone": "pos"},
+   {"metric": "9M operating cash flow", "value": "$6.15B", "change": "+2.2%", "tone": "pos"}
+  ],
+  "note": "Pricing outruns volume: growth comes from price increases, not from more smokers."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1669,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 8.0, "rate": 0.085},
+   {"name": "Base", "fcf_bn": 9.0, "rate": 0.075},
+   {"name": "Bull", "fcf_bn": 9.4, "rate": 0.07}
+  ],
+  "condition": "Excludes the $9.3B ABI stake (≈$5.60/share); zones need pricing power to keep offsetting volume."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW¹", "subtitle": "USD bn  |  Operating cash flow less capex",
+  "kind": "columns",
+  "items": [
+   {"label": "FY23", "value": 9.09}, {"label": "FY24", "value": 8.61}, {"label": "FY25", "value": 9.07},
+   {"label": "TTM Q3’26", "value": 9.07, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  $21.4B net debt (debt $24.1B, cash $2.7B); dividend $5.3B in 9M.",
+   "FY26 guide raised  •  Adjusted EPS $5.66–5.74 (+4.5–6.0%).",
+   "Buyback  •  $735M in 9M; program expanded by $1B to Dec 2027.",
+   "Watch  •  Volume decline rate, on! PLUS share and illicit-vape enforcement."
+  ]
+ },
+ "footnote": "¹ Stock compensation is small and not deducted. Value = equity FCF ÷ rate ÷ 1,669M Q3 diluted shares; no growth.",
+ "sources": "Altria Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 10-Q, FY25 financial statements (8-K, Jan 29, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived. FY24 cash flow came after the ABI share sale; the sale proceeds are not in FCF."
+}

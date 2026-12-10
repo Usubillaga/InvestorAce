@@ -1,0 +1,51 @@
+{
+ "ticker": "ENS", "exchange": "NYSE", "currency": "USD", "tag": "Q2 FY27 UPDATE",
+ "name": "EnerSys",
+ "headline": "Defense and data centers offset forklifts. Tax credits carry half the EPS.",
+ "price": 133.21,
+ "price_line": "$133.21  •  Dec 10, 2026 (InvestorAce build)  |  Q2 FY27 ended Oct 4",
+ "score": 6.2,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q2 FY27 RESULTS",
+  "rows": [
+   {"metric": "Net sales", "value": "$950M", "change": "−0.1%", "tone": "neg"},
+   {"metric": "Gross margin", "value": "29.9%", "change": "+0.8 pp", "tone": "pos"},
+   {"metric": "Gross margin ex IRC 45X", "value": "25.2%", "change": "+0.3 pp", "tone": "pos"},
+   {"metric": "Diluted EPS", "value": "$2.42", "change": "+34%", "tone": "pos"},
+   {"metric": "Adj. diluted EPS ex 45X", "value": "$2.02", "change": "+25%", "tone": "pos"},
+   {"metric": "H1 operating cash flow", "value": "$373M", "change": "+70%", "tone": "pos"}
+  ],
+  "note": "Reported EPS of $2.42 falls to $1.22 without the IRC 45X manufacturing credit."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 36.96,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.38, "rate": 0.105},
+   {"name": "Base", "fcf_bn": 0.48, "rate": 0.095},
+   {"name": "Bull", "fcf_bn": 0.60, "rate": 0.09}
+  ],
+  "condition": "Base removes most 45X cash (≈$180M a year) from the TTM; it is a policy-dependent credit."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Fiscal years end Mar 31",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 0.34}, {"label": "FY25", "value": 0.11}, {"label": "FY26", "value": 0.44},
+   {"label": "TTM Q2 FY27", "value": 0.63, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Net leverage 0.8x EBITDA; cash $276M (Oct 4).",
+   "Q3 guide  •  Net sales $935–975M; adjusted EPS $3.05–3.15; FY capex ≈$70M.",
+   "Deal  •  Ultralife acquisition (defense batteries) expected to close in Q4 FY27.",
+   "Watch  •  Material-handling demand, 45X policy and lithium product ramp."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 36.96M Q2 diluted shares; no growth.",
+ "sources": "EnerSys Q2 FY27 release (8-K EX-99.1, Nov 12, 2026), Q2 FY27 10-Q, FY26 10-K, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY26 + H1 FY27 − H1 FY26, derived. The ≈$180M annual 45X amount is estimated from the Q2 margin gap (4.7 pp × $950M × 4), not reported as cash."
+}
