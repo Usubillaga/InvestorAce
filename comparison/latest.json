@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-10T17:50:48.243153+00:00",
+ "generated_at": "2026-12-10T18:21:47.269274+00:00",
  "universe_count": 174,
  "rows": [
   {
@@ -506,7 +506,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -666,7 +666,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -984,7 +984,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -1622,7 +1622,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -2384,7 +2384,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -2544,7 +2544,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -3020,7 +3020,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -17313,7 +17313,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -20187,7 +20187,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -20823,7 +20823,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -20840,8 +20840,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-03T13:55:54.609483+00:00",
-   "attempted_at": "2026-12-03T13:55:54.609483+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -20970,7 +20970,9 @@
     "float_pct": 91.99200100825523,
     "retrieved_at": "2026-12-03T13:55:54.609483+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -21474,8 +21476,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-03T13:55:54.609483+00:00",
-   "attempted_at": "2026-12-03T13:55:54.609483+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -21574,7 +21576,9 @@
     "float_pct": 52.688631477595074,
     "retrieved_at": "2026-12-03T13:55:54.609483+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -23188,7 +23192,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -23666,7 +23670,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T20:39:00.935306+00:00",
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -23826,7 +23830,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -25435,7 +25439,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-09T14:38:02.044527+00:00",
+   "attempted_at": "2026-12-10T18:21:47.269274+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
