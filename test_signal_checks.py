@@ -34,7 +34,8 @@ class SignalChecksTest(unittest.TestCase):
         self.assertTrue(c['conflict'])
         page = sc.html('ADBE', ITEM, None, 'USD', folder=self.tmp.name)
         self.assertIn('Model: Buy ≤ 367.17 · Strong Buy ≤ 185.25', page)
-        self.assertIn('Scorecard Q4 FY2026: Buy ≤ 162.40', page)
+        self.assertIn('Scorecard buy zone: Buy ≤ 162.40', page)
+        self.assertIn('data-scorecard-period="Q4 FY2026"', page)
         self.assertIn('disagree', page)
 
     def test_no_conflict_inside_the_zone_or_for_hold_or_other_currency(self):
@@ -57,7 +58,7 @@ class SignalChecksTest(unittest.TestCase):
         before = json.dumps(ITEM, sort_keys=True)
         page = sc.html('ADBE', ITEM, trend, 'USD', folder=self.tmp.name)
         self.assertIn('Falling trend', page)
-        self.assertIn('not backtest-confirmed', page)
+        self.assertIn('display only, label unchanged', page)
         self.assertEqual(json.dumps(ITEM, sort_keys=True), before)   # label and thresholds untouched
 
     def test_real_scorecards_load(self):

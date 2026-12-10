@@ -1584,3 +1584,17 @@ _CURRENT_WINDOW = {
 for _en, (_de, _es) in _CURRENT_WINDOW.items():
     TRANSLATIONS['de'].setdefault(_en, _de)
     TRANSLATIONS['es'].setdefault(_en, _es)
+
+# Signal checks next to the automatic signal (signal_checks.py, #364).
+TRANSLATIONS['de'].update({
+    'Scorecard buy zone:': 'Scorecard-Kaufzone:', 'Model:': 'Modell:',
+    'Model and scorecard disagree: price above the scorecard buy zone':
+        'Modell und Scorecard widersprechen sich: Kurs über der Scorecard-Kaufzone',
+    'Falling trend: below a falling 40-week average': 'Fallender Trend: unter fallendem 40-Wochen-Durchschnitt',
+    'display only, label unchanged': 'nur Anzeige, Label unverändert'})
+TRANSLATIONS['es'].update({
+    'Scorecard buy zone:': 'Zona de compra de la scorecard:', 'Model:': 'Modelo:',
+    'Model and scorecard disagree: price above the scorecard buy zone':
+        'Modelo y scorecard no coinciden: precio por encima de la zona de compra de la scorecard',
+    'Falling trend: below a falling 40-week average': 'Tendencia bajista: por debajo de una media de 40 semanas descendente',
+    'display only, label unchanged': 'solo informativo, etiqueta sin cambios'})
