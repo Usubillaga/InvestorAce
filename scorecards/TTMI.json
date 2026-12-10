@@ -1,0 +1,119 @@
+{
+ "ticker": "TTMI",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "TTM Technologies",
+ "headline": "Record AI and defense growth, but expansion capex eats the cash.",
+ "price": 60.58,
+ "price_line": "$60.58  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 28",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0762,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.20B",
+    "change": "+60%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$0.79",
+    "change": "+58%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$1.46",
+    "change": "+118%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "value": "20.1%",
+    "change": "+4.0 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (9M)",
+    "value": "$36M",
+    "change": "vs $6M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock compensation (9M)",
+    "value": "$62M",
+    "change": "+109%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Book-to-bill 2.13; A&D backlog $2.0B. 9M FCF after stock pay was about −$26M (derived)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 107.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.25,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.8,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = FY26 guided non-GAAP profit (≈$5.00 × 107.7M) less stock pay, with capex at depreciation. Not today's cash."
+ },
+ "chart": {
+  "title": "REPORTED FREE CASH FLOW",
+  "subtitle": "USD bn  |  before stock pay; growth capex included",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.027,
+    "text": "$0.03B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.051,
+    "text": "$0.05B"
+   },
+   {
+    "label": "FY25",
+    "value": -0.001,
+    "text": "−$0.00B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 0.036,
+    "text": "$0.04B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Debt $1.64B vs. cash $0.88B (Sep 28); Ophir Optics for $650M adds more.",
+   "Guide  •  FY26 sales $4.47–4.49B; 2027 sales $6.5–6.75B, non-GAAP EPS $8.10–8.90.",
+   "Risk  •  Stock fell from $86 (Oct buyback) to ~$60 on AI pullback, tariffs, a data-center delay.",
+   "Watch  •  Capex vs. depreciation, Data Center share (41% of sales), acquisition debt."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 107.7M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "TTM Q3 2026 release (8-K EX-99.1, Oct 22, 2026), share repurchase 8-K (Oct 27, 2026), Q3 10-Q, StockStory via TradingView (Nov 24), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FY23–FY25 FCF from the build's annual series (issuer statements via provider), not re-read. Base is derived from the FY26 non-GAAP EPS guide midpoint less ≈$85M stock pay; capex at depreciation is an assumption."
+}

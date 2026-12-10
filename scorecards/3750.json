@@ -1,0 +1,113 @@
+{
+ "ticker": "3750",
+ "exchange": "HKEX",
+ "currency": "HKD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "CATL",
+ "headline": "Sales +56%, but cash flow fell as capex jumped 40%.",
+ "price": 291.4,
+ "price_line": "HK$291.40  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "fx_eur": {
+  "per_eur": 8.4302,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "9M 2026 RESULTS (RMB)",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "¥442.1B",
+    "change": "+56.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net profit to shareholders",
+    "value": "¥64.5B",
+    "change": "+31.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "¥61.6B",
+    "change": "−23.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Cash capex",
+    "value": "¥42.2B",
+    "change": "+40%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "¥19.5B",
+    "change": "−62%",
+    "tone": "neg"
+   }
+  ],
+  "note": "H shares trade about 23% above the Shenzhen A line (¥202.12 = HK$237 at 1.1725)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 4598.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 46.9,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 70.35,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 99.66,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = ¥60B (FY23–TTM average ≈¥69B, cut for the 2026 capex step-up) at HK$1.1725 per ¥."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "RMB bn  |  OCF less cash capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 59.2,
+    "text": "¥59.2B"
+   },
+   {
+    "label": "FY24",
+    "value": 65.8,
+    "text": "¥65.8B"
+   },
+   {
+    "label": "FY25",
+    "value": 90.9,
+    "text": "¥90.9B"
+   },
+   {
+    "label": "TTM Q3’26",
+    "value": 59.8,
+    "text": "¥59.8B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Cash  •  TTM FCF still leans on a strong Q4 2025; 9M 2026 FCF fell to ¥19.5B from ¥50.6B.",
+   "Shares  •  4,380.6M A (ex treasury) + 218.3M H = 4,598.9M (Nov 30, 2026).",
+   "Price  •  The H line quotes at a premium; the A line is the cheaper way to own the same company.",
+   "Watch  •  Capex vs. operating cash flow, battery pricing, US/EU tariff exposure."
+  ]
+ },
+ "footnote": "Value = annual equity FCF in HKD ÷ rate ÷ 4,598.9M A+H shares; no growth. Stock pay not deducted (not separately disclosed in the quarterly report).",
+ "sources": "CATL 2026 third quarterly report (HKEX, Oct 20, 2026), FY2025 annual results (HKEX, Mar 10, 2026), monthly return Nov 2026 (HKEX), InvestorAce build Dec 10, TradingView FX and SZSE quote (Dec 10).",
+ "notes": "Figures as verified in the InvestorAce issuer check of Dec 9 (model boot note); FY23–FY25 from the build's annual series. FCF converted at CNYHKD 1.1725 (TradingView, Dec 10)."
+}
