@@ -8,8 +8,18 @@ may inform the reader but not the rule.
   1. entry   the model's own price limits: Buy / Strong Buy up to which price
   2. zone    the scorecard's cash-valuation buy zone where a scorecard exists, and a
              conflict note when the model says Buy above that zone
-  3. trap    "falling trend" hint: weekly close below its 40-week average and that
-             average lower than 4 weeks earlier (flag B of the knife study, t = 1.0)
+  3. trap    falling trend: weekly close below its 40-week average and that average
+             lower than 4 weeks earlier (Weinstein stage 4)
+
+Rule G1 (user's decision, 10 Dec 2026, backtests/trend_gate.md): a Buy or Strong Buy in a
+falling trend is "wait for trend": ranked behind every Buy without it and not opened as a
+new position. Cheap stocks in a falling trend fell 20% or more within 13 weeks in 18.7% of
+cases vs 10.4% (t = 7.1, both halves) at no cost in return; the study's portfolio-drawdown
+check (b) was missed, the user adopted the rule anyway. Label and score are unchanged.
+
+Stages (weekly chart, simplified Weinstein): 2 advancing = close above a rising 40-week
+average; 4 declining = close below a falling one; 1 basing = close above a still-falling
+average; 3 topping = close below a still-rising average.
 """
 
 import json
@@ -20,11 +30,13 @@ import stock_scorecard
 
 SMA_WEEKS, SLOPE_WEEKS = 40, 4
 BUY_LABELS = ('Buy', 'Strong Buy')
+STAGES = {1: 'Stage 1 · basing', 2: 'Stage 2 · advancing', 3: 'Stage 3 · topping', 4: 'Stage 4 · declining'}
 
 CSS = """
 .signal-check{display:block;font-size:11px;line-height:1.55;margin-top:4px;max-width:230px}
 .signal-check.entry{color:var(--mu)}.signal-check.zone{color:#b7cee2}
 .signal-check.conflict{color:#e5b45c;font-weight:600}.signal-check.trap{color:#f06a6a;font-weight:600}
+.signal-check.stage{color:var(--mu)}.pill.trend-wait{color:#e5b45c;border:1px solid currentColor;margin-left:4px}
 """
 
 
@@ -39,7 +51,26 @@ def falling_trend(close):
     sma = weekly.rolling(SMA_WEEKS).mean()
     last, now, before = float(weekly.iloc[-1]), float(sma.iloc[-1]), float(sma.iloc[-1 - SLOPE_WEEKS])
     return dict(close=round(last, 4), sma40=round(now, 4), sma40_4w_ago=round(before, 4),
-                falling=bool(last < now and now < before), week=weekly.index[-1].date().isoformat())
+                falling=bool(last < now and now < before), stage=stage(last, now, before),
+                week=weekly.index[-1].date().isoformat())
+
+
+def stage(close, sma, sma_before):
+    above, rising = close > sma, sma > sma_before
+    return 2 if above and rising else 1 if above else 3 if rising else 4
+
+
+def gate(label, trend):
+    """Rule G1: WAIT for a Buy/Strong Buy in a falling trend; None when no trend is known."""
+    if not trend:
+        return None
+    return dict(rule='G1', status='WAIT' if label in BUY_LABELS and trend.get('falling') else 'OPEN',
+                stage=trend.get('stage'), close=trend.get('close'), sma40=trend.get('sma40'),
+                sma40_4w_ago=trend.get('sma40_4w_ago'), week=trend.get('week'))
+
+
+def waiting(item):
+    return ((item or {}).get('trend_gate') or {}).get('status') == 'WAIT'
 
 
 def scorecard_zone(ticker, folder=None):
@@ -93,5 +124,8 @@ def html(ticker, item, trend, currency, folder=None):
     if c['trap']:
         tr = c['trend']
         out.append('<span class="signal-check trap">▼ Falling trend: below a falling 40-week average'
-                   f' ({_money(tr["sma40"])}) · display only, label unchanged</span>')
+                   f' ({_money(tr["sma40"])})'
+                   + (' · no new entry until the trend turns' if waiting(item) else '') + '</span>')
+    if c['trend'] and c['trend'].get('stage') in STAGES:
+        out.append('<span class="signal-check stage">' + STAGES[c['trend']['stage']] + ' (weekly)</span>')
     return ''.join(out)

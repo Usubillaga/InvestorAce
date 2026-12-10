@@ -1598,3 +1598,12 @@ TRANSLATIONS['es'].update({
         'Modelo y scorecard no coinciden: precio por encima de la zona de compra de la scorecard',
     'Falling trend: below a falling 40-week average': 'Tendencia bajista: por debajo de una media de 40 semanas descendente',
     'display only, label unchanged': 'solo informativo, etiqueta sin cambios'})
+# Rule G1 and weekly stages (signal_checks.py).
+TRANSLATIONS['de'].update({
+    'Wait for trend': 'Auf Trend warten', 'no new entry until the trend turns': 'kein Neukauf, bis der Trend dreht',
+    'Stage 1 · basing': 'Stufe 1 · Bodenbildung', 'Stage 2 · advancing': 'Stufe 2 · Aufwärtstrend',
+    'Stage 3 · topping': 'Stufe 3 · Topbildung', 'Stage 4 · declining': 'Stufe 4 · Abwärtstrend', '(weekly)': '(Wochenchart)'})
+TRANSLATIONS['es'].update({
+    'Wait for trend': 'Esperar tendencia', 'no new entry until the trend turns': 'sin nuevas compras hasta que gire la tendencia',
+    'Stage 1 · basing': 'Fase 1 · base', 'Stage 2 · advancing': 'Fase 2 · tendencia alcista',
+    'Stage 3 · topping': 'Fase 3 · techo', 'Stage 4 · declining': 'Fase 4 · tendencia bajista', '(weekly)': '(semanal)'})

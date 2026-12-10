@@ -1228,6 +1228,10 @@ def opportunity(d, *, regime, as_of=None, weights=None):
         scenario = OPPORTUNITY.cash_scenario(d, regime=regime, spec=spec, as_of=as_of, weights=weights)
         if scenario:
             result['cash_scenario'] = scenario
+    # Rule G1: a Buy in a falling weekly trend waits (rank and new entries), label unchanged.
+    trend_gate = SIGNAL_CHECKS.gate(result.get('label'), d.get('trend_40w'))
+    if trend_gate:
+        result['trend_gate'] = trend_gate
     return result
 
 
