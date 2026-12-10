@@ -1,0 +1,109 @@
+{
+ "ticker": "ROL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Rollins",
+ "headline": "Revenue +6% for a 100th growth quarter, but margins fell and management says it is disappointed.",
+ "price": 36.4,
+ "price_line": "$36.40  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.4,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenues",
+    "value": "$1.1B",
+    "change": "+6.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic revenue growth",
+    "value": "+4.4%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating margin",
+    "value": "20.5%",
+    "change": "−1.4 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$158M",
+    "change": "−3.4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.33",
+    "change": "−2.9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$235M",
+    "change": "+29%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 cash flow included a $63M tax refund timing benefit. Residential customer acquisition stayed weak."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 479,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.45,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.55,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.7,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = ≈$0.65B yearly FCF less the $63M refund timing and ≈$55M stock pay."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 491,
+    "text": "$491M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 513,
+    "text": "$513M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Plan  •  Q3: $120M buybacks, $87M dividends, $27M acquisitions.",
+   "Balance  •  Debt $740M vs. cash $129M; leverage 1.0×.",
+   "Risk  •  Online customer acquisition is changing (AI search); marketing costs.",
+   "Watch  •  Margin recovery, organic growth, acquisitions."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈479M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "Rollins Q3 2026 release (8-K EX-99.1, Oct 21, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $158M ÷ $0.33. Debt adds short-term debt $240M and long-term debt $500M. No outlook in the release."
+}

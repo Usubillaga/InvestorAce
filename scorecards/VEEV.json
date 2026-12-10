@@ -1,0 +1,115 @@
+{
+ "ticker": "VEEV",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY2027 UPDATE",
+ "name": "Veeva Systems",
+ "headline": "Revenue +18% and guidance beaten, but at $272 the price is triple the no-growth value.",
+ "price": 271.7,
+ "price_line": "$271.70  •  Dec 10, 2026 (InvestorAce build)  |  Q3 FY2027 ended Oct 31",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$953.4M",
+    "change": "+18%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Subscription revenues",
+    "value": "$792.2M",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$302.1M",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP operating income",
+    "value": "$435.4M",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.82",
+    "change": "+30%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$2.40",
+    "change": "+18%",
+    "tone": "pos"
+   }
+  ],
+  "note": "28 Vault CRM customers added; 14 of the top 20 biopharmas committed. Results beat guidance on all metrics."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 167.65,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.9,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.15,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.6,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = 9M cash flow ($1.6B; Q4 is seasonally weak) less ≈$0.5B stock pay. Cash ≈$46/share not added."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M FY2027 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 1.603,
+    "text": "$1.60B"
+   },
+   {
+    "label": "Less capex",
+    "value": 1.589,
+    "text": "$1.59B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 1.204,
+    "text": "$1.20B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks $546M; billings peak in Q1, so cash is seasonal."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 revenue $3,714–3,717M; non-GAAP operating income ≈$1,662M; EPS ≈$9.28.",
+   "Balance  •  Cash and short-term investments $7.7B; no debt.",
+   "Watch  •  Vault CRM switches, AI agents (Falcon), data products.",
+   "Risk  •  CRM competition; life-sciences budgets; stock pay ≈$0.5B a year."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 167.65M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Veeva Q3 FY2027 release (8-K EX-99.1, Dec 3, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Capex uses the 'long-term assets' purchases line ($14M). Stock pay ≈$0.5B extrapolated from 9M $385M."
+}

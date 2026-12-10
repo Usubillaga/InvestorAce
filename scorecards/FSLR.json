@@ -1,0 +1,109 @@
+{
+ "ticker": "FSLR",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "First Solar",
+ "headline": "EPS +25% on tax credits, but sales fell 23%, the guide was cut and 9M cash flow is negative.",
+ "price": 141.45,
+ "price_line": "$141.45  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.23B",
+    "change": "−23%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$744M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$571M",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$5.30",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Contracted backlog",
+    "value": "44.0 GW",
+    "change": "Sep 30",
+    "tone": "neu"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "−$403M",
+    "change": "vs +$815M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Government grants receivable rose $1.29B: 45X tax credits earned but not yet paid."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 107.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.6,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.3,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.8,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = ≈$1.8B 2026 earnings, most of it from 45X credits, cut for policy risk and lower volumes."
+ },
+ "chart": {
+  "title": "NET CASH BALANCE",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Dec 2025",
+    "value": 2.4,
+    "text": "$2.4B"
+   },
+   {
+    "label": "Sep 2026",
+    "value": 1.5,
+    "text": "$1.5B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 volume 16.0–17.0 GW and sales $4.6–4.9B (both cut); EBITDA $2.55–2.75B.",
+   "Balance  •  Net cash $1.5B; no long-term debt; $500M buyback authorized.",
+   "Risk  •  Profit depends on $2.07–2.19B of 45X tax credits this year.",
+   "Watch  •  Section 232 tariffs, credit cash receipts, module prices."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 107.7M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "First Solar Q3 2026 release (8-K EX-99.1, Oct 29, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "2026 earnings ≈$1.8B derived from 9M $1.34B plus a Q4 estimate. Higher rates reflect policy dependence."
+}

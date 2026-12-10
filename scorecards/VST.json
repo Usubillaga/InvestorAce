@@ -1,0 +1,109 @@
+{
+ "ticker": "VST",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Vistra",
+ "headline": "EBITDA +50% in a record summer and 2027 guide above 2026, but power prices and hedges set the cash.",
+ "price": 131.97,
+ "price_line": "$131.97  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.8,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net income",
+    "value": "$1,140M",
+    "change": "+75%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA (ongoing)",
+    "value": "$2,378M",
+    "change": "+50%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Texas segment EBITDA",
+    "value": "$1,227M",
+    "change": "+56%",
+    "tone": "pos"
+   },
+   {
+    "metric": "East segment EBITDA",
+    "value": "$979M",
+    "change": "+36%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Retail segment EBITDA",
+    "value": "$98M",
+    "change": "+165%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA (9M)",
+    "value": "$5,639M",
+    "change": "+35%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Net income includes $559M of unrealized hedge gains. Lotus plants added; Martin Lake 1 back in service."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 339,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 3.0,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 4.8,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 2026–27 FCF before growth (≈$4.5–4.7B guide) less stock pay and some growth spending."
+ },
+ "chart": {
+  "title": "FCF BEFORE GROWTH",
+  "subtitle": "USD bn, guidance midpoints",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2026",
+    "value": 4.5,
+    "text": "$4.5B"
+   },
+   {
+    "label": "2027",
+    "value": 4.7,
+    "text": "$4.7B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Adjusted EBITDA 2026 $7.1–7.5B; 2027 $7.7–8.5B.",
+   "Deal  •  Cogentrix (≈5,500 MW gas) closed in Oct; $1.7B of its debt repaid.",
+   "Plan  •  Extra $1.5B buybacks through 2028; ≈339M shares, −30% since 2021.",
+   "Risk  •  Power prices after hedges roll off; debt not shown in the release."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ ≈339M shares outstanding (company figure); no growth. Scenarios are normalized estimates.",
+ "sources": "Vistra Q3 2026 release (8-K EX-99.1, Nov 6, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FCF before growth is a company non-GAAP measure. Pro forma liquidity ≈$5.4B. Balance-sheet debt not in the release text read."
+}
