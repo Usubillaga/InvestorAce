@@ -38,6 +38,7 @@ that date, with t across dates. Drawdowns are measured on 13-week steps, so the 
 drawdown is larger for every book alike.
 
 Runs on GitHub via research-study.yml (Yahoo prices); results in backtests/trend_gate.{json,md}.
+The stage table and sell_stage4_backtest.py run together when both files change in one push.
 """
 import json
 import math

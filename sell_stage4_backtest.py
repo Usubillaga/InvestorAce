@@ -22,7 +22,7 @@ Pass rule per horizon, fixed before the run. The exit rule passes only if all ho
   c  at least 12 dates with >= 10 positions
 Reported as information: share of positions sold, whipsaws (sold, but the stock ended the horizon above the
 exit price), the worst position, and the equal-weight 13-week book (CAGR, max drawdown).
-Runs on GitHub via research-study.yml; results in backtests/sell_stage4.{json,md}.
+Runs on GitHub via research-study.yml (Yahoo prices); results in backtests/sell_stage4.{json,md}.
 """
 import json
 import math
