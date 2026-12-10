@@ -1,0 +1,111 @@
+{
+ "ticker": "ASML",
+ "exchange": "EURONEXT",
+ "currency": "EUR",
+ "tag": "Q3 2026 UPDATE",
+ "name": "ASML",
+ "headline": "Sales +55% and demand above capacity into 2028, but €1,185 already prices in that boom.",
+ "price": 1185.0,
+ "price_line": "€1,185.00  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 27",
+ "score": 5.8,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total net sales",
+    "value": "€11.66B",
+    "change": "+55%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Installed base sales",
+    "value": "€3.29B",
+    "change": "+68%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "57.5%",
+    "change": "+5.9 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "€4.96B",
+    "change": "+133%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "€12.93",
+    "change": "+136%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "€11.80B",
+    "change": "vs €0.56B",
+    "tone": "pos"
+   }
+  ],
+  "note": "Cash flow driven by customer prepayments (long-term contract liabilities €9.3B vs. €3.4B). 113 new systems sold."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 383.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 9.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 14.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 22.0,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 2027 profit after the AI ramp (≈€14B) as cash; prepayments excluded. Bear = a normal chip downcycle."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, EUR bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 11.315,
+    "text": "€11.32B"
+   },
+   {
+    "label": "Less capex and intangibles",
+    "value": 10.059,
+    "text": "€10.06B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 9.896,
+    "text": "€9.90B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks €6.1B; €1.7B of debt repaid."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q4 sales €14.2–15.2B, gross margin ≈57%; 2026 sales €44–45B, margin ≈56%.",
+   "Demand  •  2027 and 2028 supply will not fully meet demand; customers ask to order for 2029–30.",
+   "Balance  •  Cash and short-term investments €12.7B vs. long-term debt €2.0B (Sep 27).",
+   "Risk  •  Orders depend on AI capex; China export rules; stock down 32% from its €1,741 high."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 383.5M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "ASML Q3 2026 release and US GAAP statements (6-K EX-99.1/99.3, Oct 14, 2026), InvestorAce build Dec 10, TradingView quotes (Dec 10).",
+ "notes": "Euronext listing in euros, as in the build. Year-ago net income derived from EPS × shares."
+}
