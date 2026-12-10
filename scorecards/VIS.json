@@ -1,0 +1,105 @@
+{
+ "ticker": "VIS",
+ "exchange": "BME",
+ "currency": "EUR",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Viscofan",
+ "headline": "Record quarterly sales and steady profit, but energy costs force an EBITDA guidance cut.",
+ "price": 52.9,
+ "price_line": "€52.90  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "€335.7M",
+    "change": "+5.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA",
+    "value": "€73.2M",
+    "change": "+0.1%",
+    "tone": "neu"
+   },
+   {
+    "metric": "EBITDA margin",
+    "value": "21.8%",
+    "change": "−1.2 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net profit",
+    "value": "€40.4M",
+    "change": "+4.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue 9M (like-for-like)",
+    "value": "€965.4M",
+    "change": "+4.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA 9M (reported)",
+    "value": "€207.7M",
+    "change": "−4.9%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q3 energy supply costs +21.8%. Currency cut 9M EBITDA growth by 6.2 pts; like-for-like 9M EBITDA +1.6%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 45.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.115,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.145,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.17,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY26 EBITDA €290–295M less tax, interest and ≈€70M normal capex (≈€145M); 2026 capex of €100M includes expansion."
+ },
+ "chart": {
+  "title": "EBITDA",
+  "subtitle": "EUR m, nine months  |  reported",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 218.4,
+    "text": "€218M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 207.7,
+    "text": "€208M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY26 EBITDA €290–295M (cut by €10–15M); revenue and net profit growth reiterated.",
+   "Balance  •  Net bank debt €266.6M (Sep 30) vs. €206.1M in Dec 2025; 9M buybacks €99.7M.",
+   "Payout  •  Interim dividend of at least €1.40 in December (scrip option).",
+   "Risk  •  Spanish energy costs (> €5M hit in Q4), peso and real strength, Brazil–US tariffs."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ ≈45.6M shares (build market cap ÷ price); no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Viscofan Q3 2026 report and slides (Oct 2026) via Quartr summaries on TradingView — not re-verified against the issuer document; InvestorAce build Dec 10.",
+ "notes": "Not re-verified against the issuer document: figures come from TradingView/Quartr summaries. One summary lists net bank debt as €206.1M (the Dec 2025 level); the card uses €266.6M. 9M 2025 EBITDA derived from the −4.9% change."
+}

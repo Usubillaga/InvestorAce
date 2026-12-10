@@ -1,0 +1,115 @@
+{
+ "ticker": "PEP",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "PepsiCo",
+ "headline": "EPS +17% on paper, but core EPS grew 2% and the guide was cut.",
+ "price": 134.03,
+ "price_line": "$134.03  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 5",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenue",
+    "value": "$25.27B",
+    "change": "+5.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic revenue",
+    "value": "3.1%",
+    "change": "growth",
+    "tone": "pos"
+   },
+   {
+    "metric": "Core operating margin",
+    "value": "16.9%",
+    "change": "−0.35 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$2.23",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Core EPS",
+    "value": "$2.34",
+    "change": "+2%",
+    "tone": "neu"
+   },
+   {
+    "metric": "Free cash flow (YTD)",
+    "value": "$5.86B",
+    "change": "+81%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Core profit included a 4-pt benefit from tariff refunds. North America foods still weak on pricing."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1367,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 7.8,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.8,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 9.8,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = core net income ≈$11.3B × ≥80% cash conversion (company target) less ≈$0.33B stock pay."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "YTD 2026 cash bridge (36 weeks), USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 7.95,
+    "text": "$7.95B"
+   },
+   {
+    "label": "Less net capex",
+    "value": 5.857,
+    "text": "$5.86B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 5.617,
+    "text": "$5.62B",
+    "highlight": true
+   }
+  ],
+  "note": "2026 plan: $7.9B dividends + $1.0B buybacks."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 organic revenue ≈+3%, core EPS +2.5–3.5% (cut from low end of +5–7%).",
+   "Balance  •  Debt $51.9B vs. cash and investments $11.2B (Sep 5).",
+   "Plan  •  More cost cuts coming to fund North America investment and offset input inflation.",
+   "Risk  •  Dividend ($7.9B) takes most of the free cash; core margin shrinking."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 1,367M diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "PepsiCo Q3 2026 release (8-K EX-99.1, Oct 8, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Core net income derived as ≈$8.30 core EPS × 1,367M shares; FY25 core EPS is not in this release. YTD FCF uses the company definition (net of PP&E sales)."
+}

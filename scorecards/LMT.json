@@ -1,0 +1,109 @@
+{
+ "ticker": "LMT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Lockheed Martin",
+ "headline": "Record $292B backlog and a raised guide, but F-35 lots 20+ are still not under contract.",
+ "price": 621.86,
+ "price_line": "$621.86  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 27",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Sales",
+    "value": "$20.7B",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Segment operating profit",
+    "value": "$2.23B",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net earnings",
+    "value": "$1.85B",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$7.97",
+    "change": "+15%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$3.00B",
+    "change": "−10%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Backlog",
+    "value": "$292.0B",
+    "change": "+27% vs Q2",
+    "tone": "pos"
+   }
+  ],
+  "note": "Backlog includes $52.5B for PAC-3 MSE interceptors. Pension adjustment adds $421M of non-cash profit."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 231.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 6.5,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 7.6,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 9.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 2026 FCF guide $7.8–8.0B less ≈$0.3B stock pay. Munition ramps could lift it; F-35 losses could cut it."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 4.152,
+    "text": "$4.15B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 5.625,
+    "text": "$5.63B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 sales $80–82B, EPS $30.35–30.75, FCF $7.8–8.0B (raised).",
+   "Balance  •  Long-term debt $20.5B vs. cash $6.0B (Sep 27).",
+   "Risk  •  F-35 lots 20+: costs already exceed contract funding while talks continue.",
+   "Watch  •  Missile ramp margins, defense budget, classified program charges."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈231.5M diluted shares (net earnings ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "Lockheed Martin Q3 2026 release (8-K EX-99.1, Oct 22, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $1,845M ÷ $7.97. Stock pay ≈$0.3B is an estimate; it is not in the release text read."
+}
