@@ -52,6 +52,25 @@ if __name__ == '__main__':
 
 
 class Languages(unittest.TestCase):
+    def test_daily_download_counts_weekday_steps_on_a_string_date_index(self):
+        # Regression: pandas 3 refused astype('datetime64[D]') on the string index.
+        import io, json
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        import swing_experiments as sx
+        days = ['2026-12-03', '2026-12-04', '2026-12-07', '2026-12-09']   # Thu, Fri, Mon, Wed
+        stamps = [int(datetime.fromisoformat(d + 'T15:00').replace(tzinfo=timezone.utc).timestamp()) for d in days]
+        chart = {'chart': {'result': [{'meta': {'exchangeTimezoneName': 'UTC'}, 'timestamp': stamps,
+                 'indicators': {'quote': [{'open': [10, 11, 12, 13], 'close': [10, 11, 12, 13]}],
+                                'adjclose': [{'adjclose': [10, 11, 12, 13]}]}}]}}
+        with patch.object(sx, 'urlopen', return_value=io.BytesIO(json.dumps(chart).encode())):
+            frame = sx.yahoo_daily('TEST', '2026-12-09')
+        gaps = frame['gap']
+        self.assertTrue(pd.isna(gaps.iloc[0]))
+        self.assertAlmostEqual(gaps.loc['2026-12-04'], 11 / 10 - 1)   # Thu -> Fri: one weekday
+        self.assertAlmostEqual(gaps.loc['2026-12-07'], 12 / 11 - 1)   # Fri -> Mon counts as one
+        self.assertTrue(pd.isna(gaps.loc['2026-12-09']))      # Mon -> Wed skips a session
+
     def test_page_in_english_german_and_spanish_with_the_same_numbers(self):
         import json
         import re

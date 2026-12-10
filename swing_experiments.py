@@ -52,8 +52,10 @@ def yahoo_daily(symbol, end):
     df['adjusted_open'] = df['open'] * df['adj'] / df['close']
     gaps = (df['adjusted_open'] / df['adj'].shift(1) - 1).replace([np.inf, -np.inf], np.nan)
     # A provider omission must not turn a multi-session return into an overnight gap.
-    calendar = np.busday_count(df.index.values[:-1].astype('datetime64[D]'),
-                               df.index.values[1:].astype('datetime64[D]'))
+    # The index holds ISO date strings; pandas 3 stores them as its own string
+    # array, whose astype refuses numpy's day unit. Parse them with numpy directly.
+    sessions = np.array(df.index.astype(str).tolist(), dtype='datetime64[D]')
+    calendar = np.busday_count(sessions[:-1], sessions[1:])
     # Older gaps cannot be stitched across several weekdays. Single exchange holidays
     # can also be excluded conservatively. Friday to Monday counts as one weekday.
     gaps.iloc[1:] = gaps.iloc[1:].where(calendar == 1)
