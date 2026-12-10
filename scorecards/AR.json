@@ -1,0 +1,109 @@
+{
+ "ticker": "AR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Antero Resources",
+ "headline": "Record output and costs down 16%, but debt doubled and regional gas prices force curtailments.",
+ "price": 35.99,
+ "price_line": "$35.99  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.4,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.56B",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net production",
+    "value": "4.2 Bcfe/d",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDAX",
+    "value": "$634M",
+    "change": "+99%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.19",
+    "change": "vs $0.24",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$215M",
+    "change": "+137%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cash operating cost",
+    "value": "$2.05/Mcfe",
+    "change": "−16%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Realized gas $2.63/Mcf before hedges ($3.15 after). Adjusted net income $256M. Bought back 1.6M shares ($56M)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION (CYCLE)",
+  "shares_m": 308.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.35,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.8,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.4,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = annual FCF at mid-cycle gas (≈$3.50) on today's volumes and costs. Q3 annualized is ≈$0.86B."
+ },
+ "chart": {
+  "title": "ADJUSTED FREE CASH FLOW",
+  "subtitle": "USD bn per quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 0.0909,
+    "text": "$0.09B"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 0.2153,
+    "text": "$0.22B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Net debt $2.78B vs. $1.31B a year ago after acquisitions; leverage ≈1.0×.",
+   "Guide  •  Q4 production ≈4.3 Bcfe/d with 15–20 Bcfe of curtailments on low regional prices.",
+   "Plan  •  $300M margin program: $140M by mid-2027 (royalty reversion, pipeline optimization).",
+   "Watch  •  Gas price and LNG demand, curtailments, hedge book, buybacks vs. debt."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ 308.6M Q3 diluted shares; no growth. Stock pay ($13M in Q3) is small. Scenarios are cycle estimates.",
+ "sources": "Antero Resources Q3 2026 release (8-K EX-99.1, Oct 28, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Mid-cycle gas price is an assumption. Adjusted free cash flow is the company's non-GAAP measure."
+}

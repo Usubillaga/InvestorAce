@@ -1,0 +1,115 @@
+{
+ "ticker": "SSNC",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "SS&C Technologies",
+ "headline": "Adjusted EPS +15% and debt coming down, but GAAP profit did not grow.",
+ "price": 76.54,
+ "price_line": "$76.54  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 6.1,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.69B",
+    "change": "+7.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic revenue growth",
+    "value": "5.2%",
+    "change": "adjusted",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "value": "39.9%",
+    "change": "+0.4 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$1.78",
+    "change": "+15%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$0.83",
+    "change": "0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "$1.22B",
+    "change": "+10%",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP net income $199M (−5%). 9M stock pay $186M (+7%); amortization of acquired intangibles $491M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 242.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.1,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.3,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.5,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 2026 guided operating cash ≈$1.77B less ≈4.6% of revenue capex and ≈$0.25B stock pay, plus growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 1.2163,
+    "text": "$1.22B"
+   },
+   {
+    "label": "Less capex and software",
+    "value": 0.9891,
+    "text": "$0.99B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.8033,
+    "text": "$0.80B",
+    "highlight": true
+   }
+  ],
+  "note": "Q3: $155M buybacks, $70M dividends, $130M debt repaid."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 adjusted revenue $6.74–6.78B, adjusted EPS $7.11–7.17.",
+   "Balance  •  Gross debt $7.48B vs. cash $0.53B; net leverage 2.63× (Sep 30).",
+   "Risk  •  Fund administration fees depend on market levels; AI may compress service pricing.",
+   "Watch  •  Organic growth above 5%, leverage below 2.5×, buybacks vs. debt paydown."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 242.8M guided diluted shares; no growth. Scenarios are normalized estimates.",
+ "sources": "SS&C Q3 2026 release (8-K EX-99.1, Oct 22, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FY26 stock pay ≈$0.25B extrapolated from 9M. Capex includes capitalized software."
+}
