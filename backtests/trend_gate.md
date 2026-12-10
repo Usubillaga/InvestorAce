@@ -15,6 +15,15 @@
 | G1 exclude falling trend | 38.6% | 10.4% | 18.7% | +3.3% | +2.9% | +6.1% | 7.1 | +7.9% / +4.6% | ✓/✗/✓/✓ | no |
 | G2 uptrend only | 58.1% | 9.2% | 16.8% | +3.1% | +3.1% | +4.6% | 5.1 | +4.4% / +4.7% | ✓/✗/✓/✓ | no |
 
+## By weekly stage (information, no pass rule)
+
+| Stage | Share of cheap stock-dates | Crash rate | 13-week return | Excess vs cheap set | t | Dates |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 basing | 10.0% | 10.1% | +4.9% | +0.48% | 0.6 | 57 |
+| 2 advancing | 41.9% | 9.2% | +3.1% | -0.16% | -0.4 | 59 |
+| 3 topping | 9.5% | 16.2% | +2.3% | -0.44% | -0.5 | 59 |
+| 4 declining | 38.6% | 18.7% | +2.9% | -0.59% | -1.3 | 59 |
+
 Pass rule (fixed before the run): a crash rate higher among excluded names, t ≥ 2.4, both halves; b book max drawdown ≥ 20% smaller; c CAGR at most 1 point/year lower; d ≥ 12 dates with ≥ 3 names per side.
 
 Research only. Survivorship: today's SEC ticker map; delisted companies are missing.
