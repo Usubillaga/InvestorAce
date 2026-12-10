@@ -1,0 +1,51 @@
+{
+ "ticker": "DECK", "exchange": "NYSE", "currency": "USD", "tag": "Q2 FY27 UPDATE",
+ "name": "Deckers Brands",
+ "headline": "Record sales, but stores are weakening. Cash and no debt cushion the price.",
+ "price": 74.62,
+ "price_line": "$74.62  •  Dec 10, 2026 (InvestorAce build)  |  Q2 FY27 ended Sep 30",
+ "score": 6.4,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q2 FY27 RESULTS",
+  "rows": [
+   {"metric": "Net sales", "value": "$1.48B", "change": "+3.5%", "tone": "pos"},
+   {"metric": "HOKA net sales", "value": "$677M", "change": "+6.8%", "tone": "pos"},
+   {"metric": "UGG net sales", "value": "$786M", "change": "+3.5%", "tone": "pos"},
+   {"metric": "DTC comparable sales", "value": "", "change": "−6.4%", "tone": "neg"},
+   {"metric": "Gross margin (incl. refund)", "value": "60.5%", "change": "+4.3 pp", "tone": "pos"},
+   {"metric": "Diluted EPS (incl. $0.28 refund)", "value": "$2.31", "change": "+27%", "tone": "pos"}
+  ],
+  "note": "Without the $46M tariff refund, gross margin would have risen ≈1.2 pp and EPS ≈12%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 135.3,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.80, "rate": 0.10},
+   {"name": "Base", "fcf_bn": 1.00, "rate": 0.09},
+   {"name": "Bull", "fcf_bn": 1.15, "rate": 0.085}
+  ],
+  "condition": "Excludes $1.21B cash and no debt (≈$8.90/share); Base needs HOKA to keep growing."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Fiscal years end Mar 31",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 0.91}, {"label": "FY25", "value": 0.92}, {"label": "FY26", "value": 1.05},
+   {"label": "TTM Q2 FY27", "value": 1.01, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  $1.21B cash, no borrowings (Sep 30).",
+   "FY27 guide raised  •  Diluted EPS $7.80–7.95 incl. ≈$0.52 tariff refunds; op. margin ≈23%.",
+   "Buyback  •  $637M in H1 at $98.77 average; $4.4B authorization left.",
+   "Watch  •  U.S. demand (domestic −0.4%), DTC comps and HOKA wholesale."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 135.3M Q2 diluted shares; no growth.",
+ "sources": "Deckers Q2 FY27 release (8-K EX-99.1, Oct 22, 2026), Q2 FY27 10-Q, FY26 10-K, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY26 + H1 FY27 − H1 FY26, derived; H1 operating cash flow is seasonally low. Ex-refund margin and EPS effects are approximations from the release's 310 bp and $0.28."
+}

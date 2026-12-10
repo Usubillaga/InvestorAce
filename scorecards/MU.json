@@ -1,0 +1,53 @@
+{
+ "ticker": "MU", "exchange": "NASDAQ", "currency": "USD", "tag": "Q4 FY26 UPDATE",
+ "name": "Micron Technology",
+ "headline": "Memory super-cycle at full speed. The price assumes it lasts for years.",
+ "price": 737.86,
+ "price_line": "$737.86  •  Dec 10, 2026 (InvestorAce build)  |  FQ4-26 ended Sep 3; FQ1-27 due mid-Dec",
+ "score": 4.6,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "FISCAL Q4 2026 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$54.23B", "change": "vs. $11.32B", "tone": "pos"},
+   {"metric": "Gross margin", "value": "86.8%", "change": "+42.1 pp", "tone": "pos"},
+   {"metric": "Net income", "value": "$37.70B", "change": "vs. $3.20B", "tone": "pos"},
+   {"metric": "Diluted EPS", "value": "$32.87", "change": "vs. $2.83", "tone": "pos"},
+   {"metric": "Operating cash flow", "value": "$43.97B", "change": "vs. $5.73B", "tone": "pos"},
+   {"metric": "Adjusted free cash flow", "value": "$33.20B", "change": "", "tone": "pos"}
+  ],
+  "note": "FQ1-27 guide: revenue $61.5B ± $1.5B, GAAP EPS $37.84 ± $1.00 — still rising."
+ },
+ "valuation": {
+  "title": "CYCLE-NORMALIZED VALUE",
+  "shares_m": 1147,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 15, "rate": 0.12},
+   {"name": "Base", "fcf_bn": 45, "rate": 0.11},
+   {"name": "Bull", "fcf_bn": 100, "rate": 0.10}
+  ],
+  "condition": "Memory pricing has always mean-reverted; Base averages boom and bust. Net cash ≈$68B (≈$60/share) not added."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Fiscal years end early Sep",
+  "kind": "bars",
+  "items": [
+   {"label": "FY25", "value": 0.70, "text": "$0.70B"},
+   {"label": "FY26", "value": 57.6, "text": "$57.6B", "highlight": true},
+   {"label": "FQ4-26 alone ×4 (run rate)", "value": 128.0, "text": "≈$128B"}
+  ],
+  "note": "Run rate = FQ4 OCF less ≈$11B capex, times four; derived, not guidance."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Cash and investments $73.5B vs. debt $5.2B (Sep 3).",
+   "Contracts  •  Noncurrent customer contract liabilities $12.9B (prepaid supply deals).",
+   "Capex  •  $27.4B net in FY26 and rising; receivables up $25B in a year.",
+   "Watch  •  FQ1-27 report and guide, HBM pricing, and industry capacity additions."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 1,147M FQ4 diluted shares; no growth.",
+ "sources": "Micron FQ4/FY26 release (8-K EX-99.1, Sep 30, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FY25 and FY26 FCF derived from the release's cash flow statement (OCF − PP&E spend − SBC); company 'adjusted FCF' adds government incentives. Card will be stale after the FQ1-27 report."
+}

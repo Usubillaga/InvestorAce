@@ -1,0 +1,51 @@
+{
+ "ticker": "TTD", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "name": "The Trade Desk",
+ "headline": "Growth stalled. After stock pay, little cash is left for owners.",
+ "price": 14.85,
+ "price_line": "$14.85  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 4.2,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$736M", "change": "−0.5%", "tone": "neg"},
+   {"metric": "Adjusted EBITDA", "value": "$266M", "change": "−16%", "tone": "neg"},
+   {"metric": "Adj. EBITDA margin", "value": "36%", "change": "−7 pp", "tone": "neg"},
+   {"metric": "Net income", "value": "$38M", "change": "−67%", "tone": "neg"},
+   {"metric": "GAAP diluted EPS", "value": "$0.08", "change": "vs. $0.23", "tone": "neg"},
+   {"metric": "Non-GAAP diluted EPS", "value": "$0.33", "change": "−27%", "tone": "neg"}
+  ],
+  "note": "Customer retention stayed above 95%; the issue is spend per customer, not churn."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 470.2,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.25, "rate": 0.11},
+   {"name": "Base", "fcf_bn": 0.35, "rate": 0.10},
+   {"name": "Bull", "fcf_bn": 0.60, "rate": 0.09}
+  ],
+  "condition": "Stock pay (≈$560M TTM) eats ≈65% of FCF; Base counts it as a cost. The $1.23B cash is not added."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  FCF before SBC: $0.86B TTM",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 0.14}, {"label": "FY25", "value": 0.30},
+   {"label": "TTM Q3’26", "value": 0.30, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Cash $1.23B, no borrowings (Sep 30).",
+   "Q4 guide  •  Revenue at least $755M; adjusted EBITDA at least $280M.",
+   "Buyback  •  Authorization raised by $731M to $1.0B.",
+   "Watch  •  Revenue growth vs. Amazon DSP, Kokai/Zuma adoption and SBC."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 470.2M Q3 diluted shares; no growth.",
+ "sources": "The Trade Desk Q3 2026 release (8-K EX-99.1, Nov 9, 2026), Q3 2026 10-Q, FY25 10-K, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived; 9M SBC summed from the quarterly equity statement. FY23 omitted (SBC split not read)."
+}

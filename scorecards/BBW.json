@@ -1,0 +1,51 @@
+{
+ "ticker": "BBW", "exchange": "NYSE", "currency": "USD", "tag": "Q3 FY26 UPDATE",
+ "name": "Build-A-Bear Workshop",
+ "headline": "Sales fell and the guide was cut. The price is near a no-growth value.",
+ "price": 21.08,
+ "price_line": "$21.08  •  Dec 10, 2026 (InvestorAce build)  |  Q3 FY26 ended Oct 31",
+ "score": 5.4,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 FY26 RESULTS",
+  "rows": [
+   {"metric": "Total revenues", "value": "$112.5M", "change": "−8.3%", "tone": "neg"},
+   {"metric": "Net retail sales", "value": "$104.6M", "change": "−6.8%", "tone": "neg"},
+   {"metric": "E-commerce demand", "value": "", "change": "−12.1%", "tone": "neg"},
+   {"metric": "Franchise & commercial revenue", "value": "$7.9M", "change": "−24.1%", "tone": "neg"},
+   {"metric": "Pre-tax income", "value": "$4.6M", "change": "−57%", "tone": "neg"},
+   {"metric": "Diluted EPS", "value": "$0.23", "change": "vs. $0.62", "tone": "neg"}
+  ],
+  "note": "Management cites weaker Q4 trends; ≈$3.5M of tariff costs hit the quarter."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 12.25,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.022, "rate": 0.11},
+   {"name": "Base", "fcf_bn": 0.030, "rate": 0.10},
+   {"name": "Bull", "fcf_bn": 0.038, "rate": 0.095}
+  ],
+  "condition": "Small retailer with store leases: Base needs the lower FY26 profit to be the floor."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Fiscal years end late Jan / early Feb",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 0.023}, {"label": "FY25", "value": 0.035},
+   {"label": "TTM Q3 FY26", "value": 0.023, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Cash $9.3M (Oct 31), down from $27.3M; no borrowings, store leases only.",
+   "FY26 guide cut  •  Revenue $475–490M; pre-tax income $45–53M.",
+   "Capital return  •  $33.1M in buybacks and dividends in 9M.",
+   "Watch  •  Holiday quarter, e-commerce and the new Orlando ICON Park store."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and ≈$5M stock compensation. Value = equity FCF ÷ rate ÷ 12.25M Q3 diluted shares; no growth.",
+ "sources": "Build-A-Bear Q3 FY26 release (8-K EX-99.1, Dec 3, 2026), Q3 FY26 10-Q, FY25 10-K and Q4 release, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived; SBC approximated at ≈$5M a year. Q3 is seasonally weak; Q4 carries most of the profit."
+}
