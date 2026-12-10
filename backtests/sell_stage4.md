@@ -1,6 +1,6 @@
 # Sell rule "stage 4" for cheap stocks bought outside stage 4
 
-1604 US stocks, 59 entry dates 2012-02-24 to 2026-08-28. Entries: top fifth by FCF-after-SBC yield, not in a falling weekly trend (rule G1).
+1605 US stocks, 59 entry dates 2012-02-24 to 2026-08-28. Entries: top fifth by FCF-after-SBC yield, not in a falling weekly trend (rule G1).
 
 **NOT CONFIRMED: the sell rule passes for no horizon; the model keeps its rules.**
 
@@ -18,4 +18,4 @@ Pass rule (fixed before the run): a fewer positions ending ≥ 20% down, t ≥ 2
 
 Research only. Survivorship: today's SEC ticker map; delisted companies are missing.
 
-Coverage: {'sec_calls': 577, 'sec_failures': 0, 'symbols_wanted': 2292, 'priced': 2222}
+Coverage: {'sec_calls': 577, 'sec_failures': 0, 'symbols_wanted': 2292, 'priced': 2223}
