@@ -28,6 +28,7 @@ import current_shadow as CURRENT_SHADOW
 import earnings_view as EARNINGS_VIEW
 import valuation_map as VALUATION_MAP
 import sec_quarters as SEC_QUARTERS
+
 import market_pulse as MARKET_PULSE
 import war_scenario as WAR
 from company_reports import pdf_urls
@@ -42,6 +43,10 @@ import epv as EPV
 import live_analysis as LIVE_ANALYSIS
 from forward import run as forward_run, freeze_cohorts
 from macro import sector_performance, SECTOR_TO_ENGINE, read_macro
+
+# US filers: SEC 10-Q/10-K XBRL is the primary source of statement inputs; Yahoo stays for quotes and for
+# non-US listings, and fills in only where the SEC window is older or incomplete (user's request, 10 Dec 2026).
+SEC_PRIMARY = True
 
 CASH_PCT = 50.0      # uninvested, so weights should sum to 100 - this
 
@@ -1768,7 +1773,8 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
     entries = cache.get('entries', {})
     primary_entries = SOURCE_REVIEW.load().get('entries', {})
     dirty = False
-    counts = dict(refreshed=0, retained_newer_period=0, sec_newer_quarter=0, cached=0, unavailable=0, specialized=0)
+    counts = dict(refreshed=0, retained_newer_period=0, sec_newer_quarter=0, sec_primary=0, cached=0, unavailable=0,
+                  specialized=0)
     fx_cache = {}
     for ticker, row in DATA.items():
         if (row.get('fundamentals_refresh') == 'QUOTE_ONLY' or row.get('built') == 'fund'
@@ -1824,14 +1830,16 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             fresh = dict(fresh, last_earnings=LIVE_ANALYSIS.last_earnings(
                 fresh, entries.get(symbol) if isinstance(entries.get(symbol), dict) else None, as_of.date()))
         if valid and sec is not None:
+            was_lagging = SEC_QUARTERS.lagging(fresh, as_of.date())
             try:
-                newer = SEC_QUARTERS.catch_up(fresh, symbol, sec['client'], sec['ciks'], as_of.date(), log=print)
+                newer = SEC_QUARTERS.catch_up(fresh, symbol, sec['client'], sec['ciks'], as_of.date(), log=print,
+                                              prefer=SEC_PRIMARY)
             except Exception as exc:
                 print(f'SEC catch-up {symbol}: failed ({type(exc).__name__}: {str(exc)[:120]})')
                 newer = None
             if newer is not None:
                 fresh = newer
-                counts['sec_newer_quarter'] += 1
+                counts['sec_newer_quarter' if was_lagging else 'sec_primary'] += 1
         facts = fresh if valid else previous or fresh
         cached = not valid and previous is not None
         if not isinstance(facts, dict):
