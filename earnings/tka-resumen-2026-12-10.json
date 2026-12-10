@@ -1,0 +1,46 @@
+{
+  "ticker": "TKA",
+  "sigla": "TKA",
+  "empresa": "thyssenkrupp AG",
+  "periodo": "FY 2025/26",
+  "color": "#5E7A91",
+  "reaccion": {"cambio": "−10,9 %", "tono": "neg", "detalle": "€ 11,17 → 9,95 en Xetra, 8 dic.; hoy € 10,62"},
+  "titular": "thyssenkrupp FY 25/26: EBIT ajustado +26 % y dividendo estable,",
+  "giro": "pero vuelve a quemar caja y la guía 26/27 no promete mejora",
+  "titulo_resultados": "Resultados FY 2025/26 (oct.–sep.)",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ventas", "valor": "€ 32.781 M", "var": "±0%", "tono": "neu"},
+    {"icono": "cartera", "nombre": "Entrada de pedidos", "detalle": "T4 +84 % por fragatas y submarinos", "valor": "€ 38.900 M", "var": "+3%", "tono": "pos"},
+    {"icono": "margen", "nombre": "EBIT ajustado", "detalle": "margen 2,5 % (1,9 %)", "valor": "€ 804 M", "var": "+26%", "tono": "pos"},
+    {"icono": "beneficio", "nombre": "Beneficio neto", "detalle": "BPA atribuible € −0,04", "valor": "€ 28 M", "var": "−95%", "tono": "neg"},
+    {"icono": "flujo", "nombre": "Flujo libre antes de M&A", "detalle": "año anterior € +363 M", "valor": "€ −398 M", "var": "−761 M", "tono": "neg"},
+    {"icono": "caja", "nombre": "Caja neta", "detalle": "30 sep.; hace un año ≈ € 4.900 M", "valor": "€ 4.158 M", "var": "−15%", "tono": "neg"},
+    {"icono": "dividendo", "nombre": "Dividendo propuesto", "valor": "€ 0,15", "var": "=", "tono": "neu"}
+  ],
+  "guia": {
+    "titulo": "Guía FY 2026/27",
+    "filas": [
+      {"icono": "ingresos", "nombre": "Ventas", "valor": "+1 % a +4 %"},
+      {"icono": "margen", "nombre": "EBIT ajustado", "valor": "€ 600–1.000 M"},
+      {"icono": "flujo", "nombre": "Flujo libre antes de M&A", "valor": "€ −700 a −400 M"}
+    ]
+  },
+  "grafico": {
+    "titulo": "EBIT ajustado trimestral",
+    "unidad": "€ millones",
+    "barras": [
+      {"etiqueta": "T4 24/25", "valor": 274, "texto": "274"},
+      {"etiqueta": "T3 25/26", "valor": 183, "texto": "183"},
+      {"etiqueta": "T4 25/26", "valor": 212, "texto": "212"}
+    ],
+    "cambio": "−23%",
+    "tono": "neg"
+  },
+  "claves": [
+    {"texto": "EBIT ajustado +26 %, por encima del consenso* (€ 766 M), gracias a recortes y reestructuración", "tono": "pos"},
+    {"texto": "La guía 26/27 (€ 600–1.000 M) deja el punto medio en el nivel de este año", "tono": "neu"},
+    {"texto": "Segundo año de caja negativa: hasta € 400 M de reestructuración en 26/27", "tono": "neg"}
+  ],
+  "fuentes": "thyssenkrupp, comunicado y presentación FY 2025/26 (8 dic. 2026) y comunicado T3 (13 ago. 2026); cotización TradingView (Xetra)",
+  "notas": "Web de thyssenkrupp bloqueada aquí: cifras FY de los resúmenes Quartr del comunicado y la presentación. T4 24/25 = 212 + 62 M. *Consenso según onvista, no verificado"
+}

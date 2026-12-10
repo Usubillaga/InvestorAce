@@ -1,0 +1,46 @@
+{
+  "ticker": "TKA",
+  "sigla": "TKA",
+  "empresa": "thyssenkrupp AG",
+  "periodo": "GJ 2025/26",
+  "color": "#5E7A91",
+  "reaccion": {"titulo": "Reaktion der Aktie", "cambio": "−10,9 %", "tono": "neg", "detalle": "€ 11,17 → 9,95 auf Xetra, 8. Dez.; heute € 10,62"},
+  "titular": "thyssenkrupp GJ 25/26: bereinigtes EBIT +26 %, Dividende stabil,",
+  "giro": "aber wieder Geldabfluss und keine Besserung im Ausblick 26/27",
+  "titulo_resultados": "Ergebnisse GJ 2025/26 (Okt.–Sep.)",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Umsatz", "valor": "€ 32.781 Mio.", "var": "±0%", "tono": "neu"},
+    {"icono": "cartera", "nombre": "Auftragseingang", "detalle": "Q4 +84 % durch Fregatten und U-Boote", "valor": "€ 38.900 Mio.", "var": "+3%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Bereinigtes EBIT", "detalle": "Marge 2,5 % (1,9 %)", "valor": "€ 804 Mio.", "var": "+26%", "tono": "pos"},
+    {"icono": "beneficio", "nombre": "Jahresüberschuss", "detalle": "Ergebnis je Aktie € −0,04", "valor": "€ 28 Mio.", "var": "−95%", "tono": "neg"},
+    {"icono": "flujo", "nombre": "Free Cashflow vor M&A", "detalle": "Vorjahr € +363 Mio.", "valor": "€ −398 Mio.", "var": "−761 Mio.", "tono": "neg"},
+    {"icono": "caja", "nombre": "Netto-Finanzguthaben", "detalle": "30. Sep.; Vorjahr ≈ € 4.900 Mio.", "valor": "€ 4.158 Mio.", "var": "−15%", "tono": "neg"},
+    {"icono": "dividendo", "nombre": "Dividendenvorschlag", "valor": "€ 0,15", "var": "=", "tono": "neu"}
+  ],
+  "guia": {
+    "titulo": "Prognose GJ 2026/27",
+    "filas": [
+      {"icono": "ingresos", "nombre": "Umsatz", "valor": "+1 % bis +4 %"},
+      {"icono": "margen", "nombre": "Bereinigtes EBIT", "valor": "€ 600–1.000 Mio."},
+      {"icono": "flujo", "nombre": "Free Cashflow vor M&A", "valor": "€ −700 bis −400 Mio."}
+    ]
+  },
+  "grafico": {
+    "titulo": "Bereinigtes EBIT je Quartal",
+    "unidad": "€ Mio.",
+    "barras": [
+      {"etiqueta": "Q4 24/25", "valor": 274, "texto": "274"},
+      {"etiqueta": "Q3 25/26", "valor": 183, "texto": "183"},
+      {"etiqueta": "Q4 25/26", "valor": 212, "texto": "212"}
+    ],
+    "cambio": "−23%",
+    "tono": "neg"
+  },
+  "claves": [
+    {"texto": "Bereinigtes EBIT +26 %, über dem Konsens* (€ 766 Mio.), dank Sparprogramm und Umbau", "tono": "pos"},
+    {"texto": "Die Mitte der Prognose 26/27 (€ 600–1.000 Mio.) liegt auf dem Niveau dieses Jahres", "tono": "neu"},
+    {"texto": "Zweites Jahr mit Geldabfluss: bis zu € 400 Mio. Umbaukosten in 26/27", "tono": "neg"}
+  ],
+  "fuentes": "thyssenkrupp, Pressemitteilung und Präsentation GJ 2025/26 (8. Dez. 2026) und Q3-Mitteilung (13. Aug. 2026); Kurse TradingView (Xetra)",
+  "notas": "thyssenkrupp-Website hier gesperrt: Jahreszahlen aus den Quartr-Zusammenfassungen von Mitteilung und Präsentation. Q4 24/25 = 212 + 62 Mio. *Konsens laut onvista, ungeprüft"
+}
