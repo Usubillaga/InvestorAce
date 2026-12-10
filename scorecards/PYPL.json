@@ -1,20 +1,56 @@
 {
- "ticker": "PYPL", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "ticker": "PYPL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
  "name": "PayPal",
- "headline": "Slow growth, steady cash. Buybacks shrink the share count 12% a year.",
+ "headline": "Cheap on today's cash, but management guides 2027 flat while it reinvests.",
  "price": 54.73,
  "price_line": "$54.73  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
- "score": 7.0,
- "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "score": 6.2,
+ "fx_eur": {
+  "per_eur": 1.07875,
+  "asof": "Dec 10"
+ },
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
-   {"metric": "Net revenues", "value": "$8.58B", "change": "+2%", "tone": "pos"},
-   {"metric": "Transaction margin dollars", "value": "$3.95B", "change": "+2%", "tone": "pos"},
-   {"metric": "Total payment volume", "value": "$487.1B", "change": "+6%", "tone": "pos"},
-   {"metric": "GAAP diluted EPS", "value": "$1.25", "change": "−4%", "tone": "neg"},
-   {"metric": "Non-GAAP diluted EPS", "value": "$1.45", "change": "+8%", "tone": "pos"},
-   {"metric": "Adjusted free cash flow", "value": "$2.05B", "change": "−10%", "tone": "neg"}
+   {
+    "metric": "Net revenues",
+    "value": "$8.58B",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Transaction margin dollars",
+    "value": "$3.95B",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Total payment volume",
+    "value": "$487.1B",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$1.25",
+    "change": "−4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$1.45",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$2.05B",
+    "change": "−10%",
+    "tone": "neg"
+   }
   ],
   "note": "Active accounts +0.6% to 440M; EPS growth comes mainly from 12% fewer diluted shares."
  },
@@ -22,30 +58,54 @@
   "title": "NORMALIZED CASH VALUATION",
   "shares_m": 837,
   "scenarios": [
-   {"name": "Bear", "fcf_bn": 4.5, "rate": 0.10},
-   {"name": "Base", "fcf_bn": 5.4, "rate": 0.09},
-   {"name": "Bull", "fcf_bn": 6.2, "rate": 0.085}
+   {
+    "name": "Bear",
+    "fcf_bn": 4.5,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 5.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.2,
+    "rate": 0.085
+   }
   ],
-  "condition": "Base = FY25 adjusted FCF ($6.41B) less SBC ($1.0B); it needs branded checkout to stop losing share."
+  "condition": "Base = FY24–TTM average FCF after SBC (≈$5.1B), cut to $5.0B because 2027 is guided flat with ≈$300M more reinvestment."
  },
  "chart": {
-  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Reported FCF; BNPL timing not adjusted",
+  "title": "FREE CASH FLOW AFTER SBC¹",
+  "subtitle": "USD bn  |  Reported FCF; BNPL timing not adjusted",
   "kind": "columns",
   "items": [
-   {"label": "FY24", "value": 5.54}, {"label": "FY25", "value": 4.56},
-   {"label": "TTM Q3’26", "value": 5.32, "highlight": true}
+   {
+    "label": "FY24",
+    "value": 5.54
+   },
+   {
+    "label": "FY25",
+    "value": 4.56
+   },
+   {
+    "label": "TTM Q3’26",
+    "value": 5.32,
+    "highlight": true
+   }
   ]
  },
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
   "lines": [
    "Balance  •  Cash and investments $15.1B vs. debt $13.5B (Sep 30).",
-   "FY26 guide raised  •  Non-GAAP EPS ≈$5.60 (was ≈$5.38); GAAP EPS ≈$5.07.",
-   "Buyback  •  $6.0B over 12 months, ≈117M shares; dividend $0.14/quarter.",
-   "Watch  •  Branded checkout growth, TM$ ex-interest (+3%) and GAAP margin (16.3%)."
+   "Outlook  •  FY26 non-GAAP EPS ≈$5.60, TM$ ≈+1.5%; 2027 “broadly similar” (UBS conf., Dec).",
+   "Risks  •  Branded checkout stuck at +1–2%; CFO leaves after Feb 2 call; $1.5B savings mostly reinvested.",
+   "Buyback  •  $6.0B over 12 months, ≈117M shares; dividend $0.14/quarter."
   ]
  },
  "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 837M shares outstanding (Sep 30); no growth.",
- "sources": "PayPal Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q4/FY25 release (Feb 3, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "sources": "PayPal Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q4/FY25 release (Feb 3, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10). UBS Global Technology conference remarks (Dec 2026) and Wells Fargo TMT Summit (Dec 8, 2026) via TradingView news.",
  "notes": "TTM = FY25 + 9M26 − 9M25 on reported FCF, derived; adjusted FCF for 9M is not in the release. Part of the cash is tied to customer balances, so it is not shown as net cash."
 }
