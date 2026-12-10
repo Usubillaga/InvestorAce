@@ -31,6 +31,7 @@ import sec_quarters as SEC_QUARTERS
 
 import market_pulse as MARKET_PULSE
 import war_scenario as WAR
+import signal_checks as SIGNAL_CHECKS
 from company_reports import pdf_urls
 import i18n
 from integrity import (atomic_text, atomic_json, finite_number, positive_number,
@@ -1459,6 +1460,8 @@ def _fetch_momentum(tk, d):
             d['timing'] = TIMING.unavailable('Timing calculation failed: ' + type(exc).__name__)
         if h is None or h.empty or 'Close' not in h: return
         c = h['Close'].dropna()
+        # Display-only trend hint next to the signal (signal_checks.py); never a score input.
+        d['trend_40w'] = SIGNAL_CHECKS.falling_trend(c)
         if len(c) < 60: return
         last = float(c.iloc[-1])
         d['momentum_observed_at'] = c.index[-1].isoformat()
@@ -1628,7 +1631,7 @@ def fetch_prices():
         d['low_radar_quote'] = None
         d['quote_observed_at'], d['quote_time_status'] = None, 'UNKNOWN'
         for field in ('mom_12_1', 'from_high', 'r_wacc', 'beta', 'wacc_inputs', 'wacc_details',
-                      'momentum_observed_at', 'momentum_history_start', 'wacc_note'):
+                      'momentum_observed_at', 'momentum_history_start', 'wacc_note', 'trend_40w'):
             d.pop(field, None)
         if d.get('na') and not d.get('midcycle'):
             # `na` means NGV is structurally unavailable, not that the security has no price.
@@ -3053,6 +3056,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
           + f'<td><span data-assessment-field="model_band" class="pill {bc}">{bn}</span><br><small>Model band only</small></td>'
           + f'<td class="{cls(rk,2.4,3.3,invert=True)}">{fmt(rk,".1f")}</td>'
           + f'<td data-opportunity="{escape(t)}">{OPPORTUNITY_VIEW.signal(idea)}'
+          + SIGNAL_CHECKS.html(t, idea, d.get('trend_40w'), d.get('cur'))
           + (f'<br><small>Cash offer</small> {idea["cash_offer"]["price"]:.2f} {escape(d["cur"])}'
              f'<br><small>Gross spread at archived close</small> {fmt(idea["cash_offer"]["spread_pct"], "+.2f")}%'
              f'<br><small>Offer terms reviewed</small> {escape(idea["cash_offer"]["reviewed"])}'
@@ -3310,7 +3314,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
             'family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">'
             '<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>'
-            '<style>' + CSS + DECISION_VIEW.CSS + DASHBOARD_VIEW.CSS + OPPORTUNITY_VIEW.CSS + EARNINGS_VIEW.CSS + MARKET_PULSE.CSS + EARNINGS_VIEW.row_css(DATA) + '</style></head><body>')
+            '<style>' + CSS + DECISION_VIEW.CSS + DASHBOARD_VIEW.CSS + OPPORTUNITY_VIEW.CSS + SIGNAL_CHECKS.CSS + EARNINGS_VIEW.CSS + MARKET_PULSE.CSS + EARNINGS_VIEW.row_css(DATA) + '</style></head><body>')
     hdr = (f'<div class="kicker">InvestorAce &middot; Live &middot; {stamp}</div>'
            f'<h1>Master Scoreboard</h1>'
            f'<div class="lede">{len(DATA)} tickers &middot; <b>{withngv}</b> with NGV &middot; <b>{sum(1 for d in DATA.values() if epv(d) is not None)}</b> with EPV &middot; <b>{priced}</b> priced this run &middot; '
