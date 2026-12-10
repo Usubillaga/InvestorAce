@@ -1,0 +1,124 @@
+{
+ "schema": "knife-filter-v1",
+ "stocks": 1615,
+ "rows": 46729,
+ "dates": 59,
+ "first": "2012-02-24",
+ "last": "2026-08-28",
+ "cheap_rows": 9367,
+ "cheap_excess": 0.0011093108659031544,
+ "flags": {
+  "A1": {
+   "dates": 59,
+   "names_flagged": 3443,
+   "names_known": 8311,
+   "share_flagged": 0.41427024425460235,
+   "flagged_excess": 0.002002076228257698,
+   "unflagged_excess": 0.0020878196761393744,
+   "spread": 0.0018664850565739027,
+   "t": 0.34945483462143473,
+   "early": 0.0068204096768442165,
+   "late": -0.0026080275036702515,
+   "years_positive": 0.6,
+   "spread_52w": -0.015176282152811065,
+   "split": "2019-01-01",
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": true
+   },
+   "passes": false
+  },
+  "A2": {
+   "dates": 30,
+   "names_flagged": 305,
+   "names_known": 831,
+   "share_flagged": 0.36702767749699156,
+   "flagged_excess": 0.012659176404975875,
+   "unflagged_excess": 0.015050072748858683,
+   "spread": 0.005366972207392328,
+   "t": 0.5159011812826976,
+   "early": -0.01321223311408711,
+   "late": 0.019574599806170722,
+   "years_positive": 0.75,
+   "spread_52w": -0.012658471135555837,
+   "split": "2022-07-01",
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": true
+   },
+   "passes": false
+  },
+  "B": {
+   "dates": 59,
+   "names_flagged": 3583,
+   "names_known": 9294,
+   "share_flagged": 0.38551753819668605,
+   "flagged_excess": -0.0026466659259411075,
+   "unflagged_excess": 0.0034560858711380157,
+   "spread": 0.006245772327857392,
+   "t": 1.0376995342196138,
+   "early": 0.01084026218351039,
+   "late": 0.0020959105227514596,
+   "years_positive": 0.7333333333333333,
+   "spread_52w": 0.018198617803390764,
+   "split": "2019-01-01",
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": true
+   },
+   "passes": false
+  },
+  "A1B": {
+   "dates": 56,
+   "names_flagged": 1565,
+   "names_known": 8308,
+   "share_flagged": 0.18837265286470872,
+   "flagged_excess": -0.003545461628833791,
+   "unflagged_excess": 0.003335828697560201,
+   "spread": 0.016691914704219553,
+   "t": 2.2238889793832426,
+   "early": 0.02480615584846409,
+   "late": 0.009137276397509119,
+   "years_positive": 0.6,
+   "spread_52w": 0.020484015398654964,
+   "split": "2019-01-01",
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true
+   },
+   "passes": true
+  },
+  "A2B": {
+   "dates": 21,
+   "names_flagged": 113,
+   "names_known": 831,
+   "share_flagged": 0.13598074608904934,
+   "flagged_excess": 0.013393136673019595,
+   "unflagged_excess": 0.014295212570147766,
+   "spread": 0.003892973851795372,
+   "t": 0.2585850209638381,
+   "early": -0.003043016973552313,
+   "late": 0.007360969264469215,
+   "years_positive": 0.625,
+   "spread_52w": 0.018512094532053117,
+   "split": "2022-07-01",
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": true
+   },
+   "passes": false
+  }
+ },
+ "passed": [],
+ "coverage": {
+  "sec_calls": 617,
+  "sec_failures": 0,
+  "symbols_wanted": 2292,
+  "priced": 2223
+ }
+}
