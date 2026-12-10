@@ -53,6 +53,26 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(sc.model_line(sig, built), 'InvestorAce Dec 8 build: Buy 7.06; review required.')
         self.assertIn('Buy 7.06; review required', sc.page(sc.load('LULU'), sig, built=built))
 
+    def test_spanish_card_translates_labels_and_uses_decimal_comma(self):
+        es = sc.load('CHWY', lang='es')
+        self.assertEqual(es['lang'], 'es')
+        en = sc.load('CHWY')
+        for k in ('scenarios', 'shares_m'):
+            self.assertEqual(es['valuation'][k], en['valuation'][k])          # same numbers as the English facts
+        self.assertEqual((es['price'], es['score'], es['fx_eur']['per_eur']), (en['price'], en['score'], en['fx_eur']['per_eur']))
+        html = sc.page(es, None, built='2026-12-09T17:00:00+00:00')
+        self.assertIn('4,8 / 10', html)
+        self.assertIn('MANTENER NEGATIVO', html)
+        self.assertIn('Compra ≤ US$ 7,93', html)
+        self.assertIn('Compra fuerte ≤ US$ 6,93', html)
+        self.assertIn('US$ 9,91', html)
+        self.assertNotIn('HOLD NEGATIVE', html)
+        self.assertEqual(sc.num(1234.5, 1, 'es'), '1.234,5')
+        self.assertEqual(sc.pct(0.085, 'es'), '8,5%')
+        self.assertEqual(sc.model_line(None, '2026-12-09T17:00:00+00:00', 'es'),
+                         'Build InvestorAce del 9 dic: no incluida; sin nota oficial.')
+        self.assertIn('HOLD NEGATIVE', sc.page(sc.load('CHWY'), None))          # English unchanged
+
 
 if __name__ == '__main__':
     unittest.main()

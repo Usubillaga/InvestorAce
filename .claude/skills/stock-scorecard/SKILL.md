@@ -35,4 +35,6 @@ You write the facts; the script computes everything that is arithmetic.
 ## Run
 
 `python stock_scorecard.py TICKER` → `earnings/<ticker>-scorecard-<date>.html/.png/.pdf`.
+
+Spanish card: write `scorecards/<TICKER>.es.json` with `"lang": "es"`, the same numbers as the English file and Spanish text (decimal comma, "US$ 3.380M"), then `python stock_scorecard.py TICKER --lang es` → `earnings/<ticker>-scorecard-es-<date>.*`. Labels, column heads, scenario names, euro line and model line are translated by the script.
 Look at the PNG before sending it. InvestorAce branding only.
