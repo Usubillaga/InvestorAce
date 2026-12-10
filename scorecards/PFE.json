@@ -1,0 +1,115 @@
+{
+ "ticker": "PFE",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Pfizer",
+ "headline": "Guide raised and new drugs +32%, but total revenue is flat and the dividend eats the cash.",
+ "price": 28.15,
+ "price_line": "$28.15  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 27",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenues",
+    "value": "$16.6B",
+    "change": "flat",
+    "tone": "neu"
+   },
+   {
+    "metric": "Revenues ex Comirnaty/Paxlovid",
+    "value": "+7%",
+    "change": "operational",
+    "tone": "pos"
+   },
+   {
+    "metric": "Launched & acquired products",
+    "value": "+32%",
+    "change": "operational",
+    "tone": "pos"
+   },
+   {
+    "metric": "Reported EPS",
+    "value": "$0.56",
+    "change": "−9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.87",
+    "change": "flat",
+    "tone": "neu"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "$8.83B",
+    "change": "+39%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Comirnaty −29% and Prevnar −10% operationally. Q3 included a $650M in-licensing charge (Innovent)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 5751,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 8.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 10.5,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 14.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base ≈$10.5B: above the 9M pace (≈$8.5B a year after stock pay), below adjusted income (≈$17B)."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 8.825,
+    "text": "$8.83B"
+   },
+   {
+    "label": "Less capex",
+    "value": 7.283,
+    "text": "$7.28B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 6.4,
+    "text": "$6.40B",
+    "highlight": true
+   }
+  ],
+  "note": "9M dividends were $7.3B; no buybacks planned in 2026."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 revenue $62.0–64.0B and adjusted EPS $2.95–3.05 (both raised).",
+   "Balance  •  Debt $62.7B vs. cash and short-term investments $14.3B (Sep 27).",
+   "Plan  •  De-lever first; buybacks only after that.",
+   "Risk  •  Patent expiries on major drugs later this decade; weaker vaccine demand."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 5,751M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Pfizer Q3 2026 release (8-K EX-99, Nov 3, 2026) and Form 10-Q for the quarter ended Sep 27, 2026, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Cash flow and debt from the 10-Q. Debt adds long-term debt $60.0B and short-term borrowings $2.67B. 9M operating cash excludes the ViiV sale gain of $1.87B."
+}

@@ -1,0 +1,115 @@
+{
+ "ticker": "AMAT",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY2026 UPDATE",
+ "name": "Applied Materials",
+ "headline": "Record quarter with revenue +53%, but the price already assumes the AI boom never cools.",
+ "price": 301.29,
+ "price_line": "$301.29  •  Dec 10, 2026 (InvestorAce build)  |  Q4 FY2026 ended Oct 25",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$10.41B",
+    "change": "+53%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP gross margin",
+    "value": "50.6%",
+    "change": "+2.5 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "value": "35.3%",
+    "change": "+6.7 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$3.40",
+    "change": "+43%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$4.16",
+    "change": "+92%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$2.62B",
+    "change": "+28%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Fiscal 2026: revenue $34.45B (+21%), GAAP EPS $12.62 (+46%), free cash flow $6.20B (+9%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 798,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 5.5,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 11.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base ≈$8B: between FY26 FCF after stock pay ($5.5B) and the Q4 pace (≈$9.8B a year). Chip equipment is cyclical."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Fiscal 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 8.868,
+    "text": "$8.87B"
+   },
+   {
+    "label": "Less capex",
+    "value": 6.196,
+    "text": "$6.20B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 5.477,
+    "text": "$5.48B",
+    "highlight": true
+   }
+  ],
+  "note": "FY26 returned $4.75B: $3.18B buybacks and $1.57B dividends."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q1 FY27 revenue $11.1B ± $0.5B, non-GAAP EPS $4.35 ± $0.20.",
+   "Balance  •  Long-term debt $5.2B vs. cash and investments $14.1B (Oct 25).",
+   "Plan  •  Raising its BE Semiconductor stake to ≈20% (announced Oct 26).",
+   "Risk  •  Equipment cycle after record spending; China export rules."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 798M Q4 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Applied Materials Q4 FY2026 release (8-K EX-99.1, Nov 12, 2026), BESI release (Oct 26, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Cash and investments add cash $7.24B, short-term $2.10B and long-term investments $4.76B. Q4 pace = ($2.62B − $0.17B stock pay) × 4."
+}

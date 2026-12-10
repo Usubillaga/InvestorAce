@@ -1,0 +1,120 @@
+{
+ "ticker": "DVN",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Devon Energy",
+ "headline": "$2.0B free cash in the first full merged quarter, but at $80 oil that pace is not normal.",
+ "price": 43.19,
+ "price_line": "$43.19  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Production (Boe/d)",
+    "value": "1,668k",
+    "change": "in guide",
+    "tone": "neu"
+   },
+   {
+    "metric": "Oil production (bbl/d)",
+    "value": "553k",
+    "change": "in guide",
+    "tone": "neu"
+   },
+   {
+    "metric": "Net earnings",
+    "value": "$1.0B",
+    "change": "$0.88/sh",
+    "tone": "neu"
+   },
+   {
+    "metric": "Core EPS",
+    "value": "$1.42",
+    "change": "adjusted",
+    "tone": "neu"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$2.8B",
+    "change": "merged",
+    "tone": "neu"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$2.0B",
+    "change": "merged",
+    "tone": "pos"
+   }
+  ],
+  "note": "No year-ago comparison: first full quarter after the Coterra merger. Realized oil price incl. hedges $79.54/bbl."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1144,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 3.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.8,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.5,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = Q3 pace ($8B a year at ≈$80 oil) cut by 40% for lower oil prices and stock pay."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q3 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Adjusted operating cash flow",
+    "value": 3.5,
+    "text": "$3.5B"
+   },
+   {
+    "label": "Less capital spending",
+    "value": 2.0,
+    "text": "$2.0B"
+   },
+   {
+    "label": "Less dividend",
+    "value": 1.64,
+    "text": "$1.64B"
+   },
+   {
+    "label": "Less buybacks",
+    "value": 1.22,
+    "text": "$1.22B",
+    "highlight": true
+   }
+  ],
+  "note": "Q4 buybacks planned above $1B; Eagle Ford sale ($4.2B) closes early 2027."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2027 oil +1–3% (≈525 kb/d pro forma), capital ≈$5.3B; 2026 guide kept.",
+   "Balance  •  Debt $10.6B, net $10.2B, 0.9× EBITDAX; target $9B gross debt in early 2027.",
+   "Plan  •  Merger synergies ≈$350M run rate by end-2026, ≥$1.0B by end-2027.",
+   "Risk  •  Oil price: every $10/bbl moves cash flow by billions; Eagle Ford exit lowers volumes."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ ≈1,144M shares (Q3 dividend $366M ÷ $0.32); no growth. Scenarios are normalized estimates.",
+ "sources": "Devon Energy Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Eagle Ford sale release (Oct 8, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived from the dividend. Capital spending $1,496M; bridge values rounded. Base oil price is an assumption, not a forecast from the company."
+}
