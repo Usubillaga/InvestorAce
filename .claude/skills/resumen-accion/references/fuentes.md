@@ -39,3 +39,7 @@ Di siempre hasta qué fecha llegan los datos del modelo (`financial_period`): su
 ## Empresas europeas
 
 Comunicados en la web de relación con inversores de la empresa (PDF). El valor del trimestre, la comparación y la guía se toman de ahí, nunca de agregadores.
+
+## MarketScreener: solo para contrastar a mano
+
+Decisión del usuario (10 dic 2026): MarketScreener sirve para **comprobar a mano** una cifra concreta (consenso, número de acciones, fecha de resultados) cuando la fuente primaria es confusa. Nunca es la fuente de una cifra de la tarjeta, nunca se cita en `fuentes` como origen de un dato y nunca se lee de forma automática (no tiene API y sus condiciones de uso no permiten extraer datos). Si MarketScreener y el comunicado no coinciden, manda el comunicado; anota la diferencia en `notas`.

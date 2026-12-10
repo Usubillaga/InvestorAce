@@ -32,6 +32,10 @@ You write the facts; the script computes everything that is arithmetic.
 - `fx_eur`: `{"per_eur": 1.08926, "asof": "Dec 9"}` for every non-EUR listing, from a dated FX quote.
 - `score`: your independent 0–10 score. Say in the reply how you set it.
 
+## MarketScreener: manual cross-check only
+
+User's decision (10 Dec 2026): MarketScreener may be used to **check one figure by hand** (consensus, share count, report date) when the primary source is unclear. It is never the source of a card figure, never cited in `sources` as the origin of a number, and never read automatically (no API; its terms do not allow scraping). If it disagrees with the filing, the filing wins; note the difference in `notes`.
+
 ## Run
 
 `python stock_scorecard.py TICKER` → `earnings/<ticker>-scorecard-<date>.html/.png/.pdf`.
