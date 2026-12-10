@@ -1,0 +1,114 @@
+{
+ "ticker": "B",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Barrick Mining",
+ "headline": "Gold at $4,243 lifts earnings 41%, but costs rose 24% and project spending ate the cash.",
+ "price": 35.03,
+ "price_line": "$35.03  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.2,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$5.07B",
+    "change": "+22%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gold production",
+    "value": "816 koz",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Realized gold price",
+    "value": "$4,243/oz",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "All-in sustaining cost",
+    "value": "$1,911/oz",
+    "change": "+24%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.82",
+    "change": "+41%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Attributable free cash flow",
+    "value": "$642M",
+    "change": "−44%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Attributable capex $1.16B (+53%). Production +6% excluding sold assets. 9M attributable FCF $2.0B (+12%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION (CYCLE)",
+  "shares_m": 1641,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 3.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 5.0,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = attributable FCF at a lower mid-cycle gold price with growth projects finished. Today's prices are near a peak."
+ },
+ "chart": {
+  "title": "ATTRIBUTABLE FREE CASH FLOW",
+  "subtitle": "USD bn per quarter  |  after project capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 1.154,
+    "text": "$1.15B"
+   },
+   {
+    "label": "Q2 2026",
+    "value": 0.141,
+    "text": "$0.14B"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 0.642,
+    "text": "$0.64B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Net cash $0.9B (debt $4.7B); $761M of buybacks in Q3 under a $3.0B program.",
+   "Guide  •  2026 gold 2.90–3.25 Moz (9M: 2.33 Moz), copper 190–220 kt.",
+   "Risk  •  The value hangs on the gold price; AISC rose with diesel, royalties and lower grades.",
+   "Watch  •  North Mara high grade in Q4, Loulo-Gounkoto ramp-up, project capex."
+  ]
+ },
+ "footnote": "Value = attributable equity FCF ÷ rate ÷ 1,641M Q3 diluted shares; no growth. Stock pay is small for miners and not deducted separately.",
+ "sources": "Barrick Q3 2026 release and MD&A (6-K EX-99.1/99.2, Nov 9, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Scenario FCF is a cycle estimate, not company guidance. Production change is attributable gold vs. Q3 2025 including divested assets."
+}

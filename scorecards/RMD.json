@@ -1,0 +1,115 @@
+{
+ "ticker": "RMD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q1 FY27 UPDATE",
+ "name": "Resmed",
+ "headline": "Steady 7% growth and $1B returned, but free cash flow fell 10%.",
+ "price": 231.8,
+ "price_line": "$231.80  •  Dec 10, 2026 (InvestorAce build)  |  Q1 FY27 ended Sep 30",
+ "score": 5.9,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q1 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.42B",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP gross margin",
+    "value": "62.5%",
+    "change": "+0.5 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "value": "35.8%",
+    "change": "−0.3 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.92",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$2.91",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$374M",
+    "change": "−10%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Core constant-currency growth 7%. GAAP EPS includes a $62M gain on the MatrixCare sale. Stock pay $29M (+39%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 143,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.4,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.65,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.9,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY27 guided non-GAAP profit (≈$12.10 × 143M) converted to cash less ≈$0.12B stock pay."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q1 FY27 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 0.422,
+    "text": "$0.42B"
+   },
+   {
+    "label": "Less capex",
+    "value": 0.374,
+    "text": "$0.37B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.3445,
+    "text": "$0.34B",
+    "highlight": true
+   }
+  ],
+  "note": "Over $1.0B returned in Q1, helped by the MatrixCare sale proceeds."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 revenue $5.75–5.85B, non-GAAP EPS $12.00–12.25.",
+   "Balance  •  Debt $0.41B vs. cash $1.01B (Sep 30): close to net cash.",
+   "Risk  •  Weight-loss drugs could reduce sleep-apnea patients needing CPAP over time.",
+   "Watch  •  Device vs. mask growth, operating margin (−1.4 pts GAAP), inventory $1.02B."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈143M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "Resmed Q1 FY27 release (8-K EX-99.1, Oct 29, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Diluted shares derived as $418M ÷ $2.92. FY27 stock pay ≈$0.12B extrapolated from Q1."
+}

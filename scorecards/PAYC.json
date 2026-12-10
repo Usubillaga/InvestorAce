@@ -1,0 +1,115 @@
+{
+ "ticker": "PAYC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Paycom",
+ "headline": "Margins jumped and buybacks cut the share count 21%, but growth has slowed to 8–10%.",
+ "price": 250.77,
+ "price_line": "$250.77  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.8,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$544M",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Recurring and other revenue",
+    "value": "$519M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "value": "49.3%",
+    "change": "+9.9 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.99",
+    "change": "+53%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$3.37",
+    "change": "+74%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (9M)",
+    "value": "$537M",
+    "change": "+88%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Diluted shares 44.5M vs. 56.4M a year ago. 9M stock pay $52M (−43%); capex fell to $77M from $197M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 44.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.55,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.68,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.85,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 2026 FCF ≈$0.70B (9M $0.54B plus a seasonal Q4) less ≈$0.07B stock pay, plus some growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 0.614,
+    "text": "$0.61B"
+   },
+   {
+    "label": "Less capex",
+    "value": 0.537,
+    "text": "$0.54B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.485,
+    "text": "$0.48B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks $1.39B, partly funded with $900M of new borrowing."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 revenue $2.213–2.218B (≈+8%), adjusted EBITDA $1.069–1.079B (raised).",
+   "Balance  •  Cash $194M (Sep 30); about $750M borrowed net in 2026 (derived from cash flows).",
+   "Risk  •  ≈$107M of interest on client funds falls if rates drop; new-client growth is slowing.",
+   "Watch  •  Revenue growth vs. 2027 guide, buyback pace, capex staying low."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 44.5M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Paycom Q3 2026 release (8-K EX-99.1, Nov 4, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Net borrowing = $900M drawn less $150M repaid in 9M 2026, from the cash-flow statement; the debt balance is not stated in the release text read."
+}
