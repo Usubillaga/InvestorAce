@@ -1,0 +1,79 @@
+{
+ "schema": "stooq-probe-v1",
+ "run": "2026-12-10",
+ "markets": {
+  "ADBE": {
+   "stooq": "adbe.us",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "SAP.DE": {
+   "stooq": "sap.de",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "HSBA.L": {
+   "stooq": "hsba.uk",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "WKL.AS": {
+   "stooq": "wkl.nl",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "MC.PA": {
+   "stooq": "mc.fr",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "ITX.MC": {
+   "stooq": "itx.es",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "SHOP.TO": {
+   "stooq": "shop.ca",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "1211.HK": {
+   "stooq": "1211.hk",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  },
+  "7203.T": {
+   "stooq": "7203.jp",
+   "quote_ok": false,
+   "quote": "HTTPError: HTTP Error 404: Not Found",
+   "history_ok": false,
+   "history": "no rows (<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
+   "passes": false
+  }
+ },
+ "passed": []
+}
