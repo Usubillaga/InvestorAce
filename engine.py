@@ -23,6 +23,7 @@ import decision_view as DECISION_VIEW
 import dashboard_view as DASHBOARD_VIEW
 import opportunity as OPPORTUNITY
 import opportunity_view as OPPORTUNITY_VIEW
+import card_override as CARD_OVERRIDE
 import cycle_shadow as CYCLE_SHADOW
 import current_shadow as CURRENT_SHADOW
 import earnings_view as EARNINGS_VIEW
@@ -3030,6 +3031,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
                         weights=M.get('regime_weights') if M.get('ok') else None)
                      for t,idea in opportunities.items()}
     rows = []
+    card_overrides = CARD_OVERRIDE.load()
     ranked = sorted(DATA.items(), key=lambda kv: OPPORTUNITY.rank_order(opportunities[kv[0]], kv[0]))
     for i,(t,d) in enumerate(ranked, 1):
         checked = assessments[t]
@@ -3061,9 +3063,13 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
           + f'<td class="sc" data-opportunity="{escape(t)}">{OPPORTUNITY_VIEW.score(idea)}'
           + OPPORTUNITY_VIEW.metrics(idea)
           + f'<details class="opportunity-legacy"><summary>Legacy model</summary><span data-assessment-field="model_score">{fmt(s,".2f")}</span>{score_note}</details></td>'
-          + f'<td><span data-assessment-field="model_band" class="pill {bc}">{bn}</span><br><small>Model band only</small></td>'
+          + ('<td>' + CARD_OVERRIDE.pill(card_overrides[t])
+             + CARD_OVERRIDE.wrap_model(f'<span data-assessment-field="model_band" class="pill {bc}">{bn}</span>') + '</td>'
+             if t in card_overrides else
+             f'<td><span data-assessment-field="model_band" class="pill {bc}">{bn}</span><br><small>Model band only</small></td>')
           + f'<td class="{cls(rk,2.4,3.3,invert=True)}">{fmt(rk,".1f")}</td>'
-          + f'<td data-opportunity="{escape(t)}">{OPPORTUNITY_VIEW.signal(idea)}'
+          + f'<td data-opportunity="{escape(t)}">' + (CARD_OVERRIDE.pill(card_overrides[t]) + CARD_OVERRIDE.wrap_model(OPPORTUNITY_VIEW.signal(idea))
+                                                        if t in card_overrides else OPPORTUNITY_VIEW.signal(idea))
           + SIGNAL_CHECKS.html(t, idea, d.get('trend_40w'), d.get('cur'), eurusd=eurusd)
           + (f'<br><small>Cash offer</small> {idea["cash_offer"]["price"]:.2f} {escape(d["cur"])}'
              f'<br><small>Gross spread at archived close</small> {fmt(idea["cash_offer"]["spread_pct"], "+.2f")}%'
@@ -3322,7 +3328,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
             'family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">'
             '<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>'
-            '<style>' + CSS + DECISION_VIEW.CSS + DASHBOARD_VIEW.CSS + OPPORTUNITY_VIEW.CSS + SIGNAL_CHECKS.CSS + EARNINGS_VIEW.CSS + MARKET_PULSE.CSS + EARNINGS_VIEW.row_css(DATA) + '</style></head><body>')
+            '<style>' + CSS + DECISION_VIEW.CSS + DASHBOARD_VIEW.CSS + OPPORTUNITY_VIEW.CSS + CARD_OVERRIDE.CSS + SIGNAL_CHECKS.CSS + EARNINGS_VIEW.CSS + MARKET_PULSE.CSS + EARNINGS_VIEW.row_css(DATA) + '</style></head><body>')
     hdr = (f'<div class="kicker">InvestorAce &middot; Live &middot; {stamp}</div>'
            f'<h1>Master Scoreboard</h1>'
            f'<div class="lede">{len(DATA)} tickers &middot; <b>{withngv}</b> with NGV &middot; <b>{sum(1 for d in DATA.values() if epv(d) is not None)}</b> with EPV &middot; <b>{priced}</b> priced this run &middot; '

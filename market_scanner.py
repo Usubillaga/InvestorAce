@@ -18,6 +18,7 @@ import re
 import assessment as ASSESSMENT
 import opportunity as OPPORTUNITY
 import opportunity_view as OPPORTUNITY_VIEW
+import card_override as CARD_OVERRIDE
 import os
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -277,6 +278,7 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
     reviews = record.get('_source_reviews', {})
     monitoring = record.get('_filing_monitoring', {}).get('entries', {})
     rows = []
+    card_overrides = CARD_OVERRIDE.load(notes=notes)
     for ticker, raw in inputs.items():
         output = record.get(ticker, {})
         note = notes['entries'].get(ticker, {})
@@ -359,6 +361,7 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
         rows[-1]['opportunity_html'] = (OPPORTUNITY_VIEW.detail(ticker,rows[-1]['opportunity'])
                                         if rows[-1]['opportunity'] else '')
         rows[-1]['pdf_urls'] = pdf_urls(ticker)
+        rows[-1]['card_override'] = card_overrides.get(ticker)
     rows.sort(key=lambda row: (-(row['model_score'] if row['model_score'] is not None else -1), row['ticker']))
     scan = dict(schema=VERSION, generated_at=as_of.isoformat(),
         captured_at=captured.isoformat(), run_id=run_id,
@@ -452,7 +455,7 @@ def render_scan(scan):
                         escape(row['model_band'] or 'Ohne Score') + '</td><td>' +
                         escape(str(row['model_score'])) + '</td><td>Universum · ungeprüft</td></tr>'
                         for row in scan['rows'])
-    return template.replace('__STYLE__', (ASSETS / 'scanner.css').read_text(encoding='utf-8')+OPPORTUNITY_VIEW.CSS).replace(
+    return template.replace('__STYLE__', (ASSETS / 'scanner.css').read_text(encoding='utf-8')+OPPORTUNITY_VIEW.CSS+CARD_OVERRIDE.CSS).replace(
         '__DATA__', payload).replace('__FALLBACK__', fallback).replace(
         '__SCRIPT__', (ASSETS / 'assessment_view.js').read_text(encoding='utf-8') + '\n'
         + (ASSETS / 'scanner.js').read_text(encoding='utf-8'))

@@ -25,7 +25,7 @@
   const opportunityRank=r=>r.opportunity?(r.opportunity.score_lower??null):r.model_score;
   // A market candidate's band comes from the preliminary screen, not the v18 model.
   const prelim = band => band ? 'Vorscore-' + band : null;
-  const opportunityBand=r=>r.opportunity?r.opportunity.label:r.model_band;
+  const opportunityBand=r=>r.card_override?r.card_override.label:r.opportunity?r.opportunity.label:r.model_band;
   const scoreText=o=>o.score!==null&&o.score!==undefined?num(o.score):
     o.score_lower!==null&&o.score_lower!==undefined?num(o.score_lower)+'–'+num(o.score_upper):'—';
   const fitText=(o,regime)=>o.regime_fit?.[regime]!==null&&o.regime_fit?.[regime]!==undefined?
@@ -224,7 +224,7 @@
       if (query && !`${r.ticker} ${r.listing} ${r.issuer} ${profileText(r.opportunity)}`.toLocaleLowerCase('de-DE').includes(query)) return false;
       const band = $('band').value;
       const normalized={'Hold positiv':'Hold Positive','Hold negativ':'Hold Negative'}[band]||band;
-      const score=opportunityScore(r);
+      const score=r.card_override?r.card_override.score:opportunityScore(r);
       if (band === 'positive' && !(score !== null && score >= 7)) return false;
       if (!['all','positive'].includes(band) && (r.opportunity?opportunityBand(r)!==normalized:r.model_band!==band)) return false;
       if ($('sector').value !== 'all' && r.sector !== $('sector').value) return false;
@@ -243,7 +243,7 @@
     if(r.opportunity){
       const o=r.opportunity,m=o.metrics||{};
       return `<tr data-opportunity="${esc(r.ticker)}"><td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.sector)} · ${esc(profileText(o))}${r.held_in_snapshot?' · Bestand':''}</span></td>
-        <td><span class="score" data-opportunity-field="score">${scoreText(o)}</span> /10<br><span data-opportunity-field="label">${badge(o.label || (o.valuation_input_conflicts?.length ? 'Bewertung blockiert' : null))}</span><span class="subline">Automatisches Signal · v18</span><span class="subline">Altmodell: ${num(r.model_score)} · ${esc(r.model_band||'—')}</span></td>
+        <td><span class="score" data-opportunity-field="score">${scoreText(o)}</span> /10<br>${r.card_override?`${badge(r.card_override.label)} <b>${num(r.card_override.score,1)}</b><span class="subline">Karte · Eigentümerentscheidung, nicht getestet</span><span class="subline card-overruled">Modell (überstimmt): `:''}<span data-opportunity-field="label">${badge(o.label || (o.valuation_input_conflicts?.length ? 'Bewertung blockiert' : null))}</span>${r.card_override?'</span>':''}<span class="subline">Automatisches Signal · v18</span><span class="subline">Altmodell: ${num(r.model_score)} · ${esc(r.model_band||'—')}</span></td>
         <td>${num(r.price)} ${esc(r.currency)}<span class="subline">${esc(date(r.quote_observed_at))}</span><span class="subline">KGV ${num(m.valuation_pe,1)} · FCF ${pct(m.fcf_yield_pct)}</span></td>
         <td><span class="pending">${status(r)}</span><span class="subline">Operative Marge ${pct(m.operating_margin_pct)} · ${r.issues.length} Prüfpunkte</span></td>
         <td><span class="fit">${fitText(o,$('regime').value)}</span><span class="subline">/100 · ${esc(regimeName[$('regime').value])}<br>Score: gewichtete Eignung ${o.current_fit!==null&&o.current_fit!==undefined?num(o.current_fit,1):(o.current_fit_bounds||[]).map(x=>num(x,1)).join('–')||'—'} (${esc(weightsText(o))}) · 15 %</span></td>
