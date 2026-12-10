@@ -1,0 +1,109 @@
+{
+ "ticker": "SE",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Sea Limited",
+ "headline": "Revenue +43% and record Shopee profit, but credit losses rise faster than the loan book.",
+ "price": 70.13,
+ "price_line": "$70.13  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$8.58B",
+    "change": "+43%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Shopee GMV",
+    "value": "$39.7B",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Core marketplace revenue",
+    "value": "$4.6B",
+    "change": "+51%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$502M",
+    "change": "+34%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$931M",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Provision for credit losses",
+    "value": "$682M",
+    "change": "+82%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Monee loans $12.6B (+60%); 90-day NPL 1.3% vs. 1.1%. Sales and marketing +64%."
+ },
+ "valuation": {
+  "title": "NORMALIZED EARNINGS VALUATION",
+  "shares_m": 633,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.5,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.6,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 4.0,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = 2027 net income ≈$2.6B (9M 2026: $1.40B). Lending flows make reported free cash flow unusable."
+ },
+ "chart": {
+  "title": "NET INCOME",
+  "subtitle": "USD bn  |  nine months; cash flow distorted by lending",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 1.2,
+    "text": "$1.20B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 1.399,
+    "text": "$1.40B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Buyback  •  $997M of the $1B program done; another $1B approved Nov 9.",
+   "Balance  •  Cash $2.9B plus restricted $2.3B (Sep 30); $1.05B of convertible notes settled this year.",
+   "Risk  •  Credit provisions +82% while loans grew 60%; Garena bookings only +6%.",
+   "Watch  •  Shopee margin vs. marketing spend, NPL trend, stock down 53% from its $148 high."
+  ]
+ },
+ "footnote": "Value = annual net income ÷ rate ÷ 633M Q3 diluted shares; no growth. Net income stands in for equity cash flow because of the loan book.",
+ "sources": "Sea Q3 2026 release (6-K EX-99.1, Nov 10, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Base, Bear and Bull are estimates; 2027 net income is not guided. Stock pay ($132M in Q3) is already an expense in net income."
+}

@@ -1,0 +1,115 @@
+{
+ "ticker": "AAPL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY26 UPDATE",
+ "name": "Apple",
+ "headline": "Record year and $136B of free cash, but the price needs three times that cash.",
+ "price": 342.17,
+ "price_line": "$342.17  •  Dec 10, 2026 (InvestorAce build)  |  Q4 FY26 ended Sep 26",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q4 FY26 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$114.5B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Products revenue",
+    "value": "$82.9B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Services revenue",
+    "value": "$31.6B",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "47.9%",
+    "change": "+0.7 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$2.10",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (FY26)",
+    "value": "$145.1B",
+    "change": "+30%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Gross margin and EPS include tariff refunds (≈1 pt and $0.05). FY26 revenue $478.8B (+15%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 14630,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 105,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 125,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 145,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = FY26 FCF $136.1B less $13.8B stock pay ($122.3B), rounded up for one more year of growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "FY26 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 145.097,
+    "text": "$145.1B"
+   },
+   {
+    "label": "Less capex",
+    "value": 136.056,
+    "text": "$136.1B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 122.267,
+    "text": "$122.3B",
+    "highlight": true
+   }
+  ],
+  "note": "Payables +$12.2B helped cash flow; inventory rose to $14.5B from $5.7B."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Debt $80.1B (term debt and commercial paper) vs. cash and current securities $56.7B.",
+   "Cycle  •  iPhone Duo and iPhone 18 Pro, new Siri AI, Touch on Mac: FY27 depends on the upgrade wave.",
+   "Risk  •  Tariff refunds flattered Q4; inventory build of $8.9B in FY26 must sell through.",
+   "Watch  •  Services growth (+10%), gross margin without refunds, buyback pace."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 14,630M Q4 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Apple Q4 FY26 release (8-K EX-99.1, Nov 2, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Q1 FY27 outlook was given on the call and is not in the release, so it is not shown. Non-current marketable securities are not in the cash figure."
+}

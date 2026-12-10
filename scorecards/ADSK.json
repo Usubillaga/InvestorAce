@@ -1,0 +1,115 @@
+{
+ "ticker": "ADSK",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 FY27 UPDATE",
+ "name": "Autodesk",
+ "headline": "14% constant-currency growth and rising cash, but the price already assumes years more of it.",
+ "price": 230.22,
+ "price_line": "$230.22  •  Dec 10, 2026 (InvestorAce build)  |  Q3 FY27 ended Oct 31",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$2.16B",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Billings",
+    "value": "$2.07B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "value": "39%",
+    "change": "+1 pt",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.68",
+    "change": "+68%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$505M",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Current RPO",
+    "value": "$5.30B",
+    "change": "+10%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Constant-currency growth 14%. GAAP EPS includes a ≈$105M tax benefit. 9M stock pay $525M (−14%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 210,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.9,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.3,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.8,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = FY27 FCF guide ≈$2.74B less ≈$0.70B stock pay, plus one year of growth. No growth after that."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M FY27 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 1.986,
+    "text": "$1.99B"
+   },
+   {
+    "label": "Less capex",
+    "value": 1.942,
+    "text": "$1.94B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 1.417,
+    "text": "$1.42B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks $1.25B used most of the cash after stock pay."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 revenue $8.36–8.38B, FCF $2.73–2.75B, non-GAAP EPS $12.70–12.76 (raised midpoints).",
+   "Balance  •  Notes ≈$4.5B vs. cash and securities $1.9B (Oct 31) after the MaintainX purchase.",
+   "Risk  •  RPO only +3%: multi-year discounts wind down; AI could change how design seats are sold.",
+   "Watch  •  Billings vs. revenue, MaintainX integration, stock down 24% from its $304 high."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 210M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Autodesk Q3 FY27 release (8-K EX-99.1, Nov 24, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "FY27 stock pay ≈$0.70B is extrapolated from 9M $525M. Debt adds current notes ($0.99B and $0.50B) and long-term notes ($2.98B) from the release balance sheet."
+}
