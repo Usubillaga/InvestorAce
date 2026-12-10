@@ -657,10 +657,16 @@ def earnings_index(folder):
             detail = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', note.group(1))).strip() if note else ''
         else:
             name = ' / '.join(item['tickers']) + ' · ' + item['kind'] + (' · ' + item['date'] if item['date'] else '')
+        # Cards show as images on the page; lazy loading keeps the ~46 MB of PNGs off the first load (10 Dec 2026).
+        png = item['formats'].get('png')
+        thumb = ('<a href="earnings/' + escape(png, quote=True) + '" style="display:block;margin-top:10px">'
+                 '<img src="earnings/' + escape(png, quote=True) + '" loading="lazy" decoding="async" alt="'
+                 + escape(re.sub(r'<[^>]+>', '', name), quote=True) + '" style="max-width:min(100%,360px);'
+                 'height:auto;border:1px solid #2a3040;border-radius:6px"></a>') if png else ''
         rows.append('<div style="padding:14px 0;border-bottom:1px solid #2a3040" data-stock="'
                     + escape(' '.join(item['tickers']), quote=True) + f'"><strong>{name}</strong>'
                     f'<div style="color:#9aa3b5;margin:4px 0 6px">{detail}</div>'
-                    + stock_files.link_list(item) + '</div>')
+                    + stock_files.link_list(item) + thumb + '</div>')
     body = ('<h1>Earnings reports and cards</h1><div class="note">One entry per report or card, grouped by '
             'stock. PDF and PNG links download the file. Figures come from the sources named on each page; '
             'the InvestorAce label shown there is the automatic model label of that day, not an approved '

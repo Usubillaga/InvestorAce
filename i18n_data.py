@@ -1534,12 +1534,14 @@ _STOCK_FILES = {
     'Scorecard': ('Scorecard', 'Scorecard'),
     'Snapshot': ('Snapshot', 'Snapshot'),
     'Resumen (ES)': ('Resumen (ES)', 'Resumen (ES)'),
+    'Zusammenfassung (DE)': ('Zusammenfassung (DE)', 'Resumen (DE)'),
     'Scoreboard': ('Scoreboard', 'Scoreboard'),
     'Deep dive': ('Tiefenanalyse', 'Análisis en profundidad'),
     'Earnings call': ('Telefonkonferenz zu den Ergebnissen', 'Conferencia de resultados'),
     'Review': ('Prüfung', 'Revisión'),
     'Earnings infographic': ('Ergebnis-Infografik', 'Infografía de resultados'),
     'Earnings report': ('Ergebnisbericht', 'Informe de resultados'),
+    'Earnings reports': ('Ergebnisberichte und Karten', 'Informes y tarjetas'),
     'Report': ('Bericht', 'Informe'),
 }
 for _en, (_de, _es) in _STOCK_FILES.items():
