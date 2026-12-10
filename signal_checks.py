@@ -83,14 +83,15 @@ def html(ticker, item, trend, currency, folder=None):
         out.append('<span class="signal-check entry">Model: ' + escape(' · '.join(limits)) + '</span>')
     if c['zone']:
         z = c['zone']
-        out.append('<span class="signal-check zone">Scorecard ' + escape(z.get('period') or '') + ': Buy ≤ '
-                   + _money(z['buy']) + ' · Strong Buy ≤ ' + _money(z['strong_buy']) + '</span>')
+        # The card period (e.g. "Q4 FY2026") is English source text: keep it out of the translated line.
+        out.append('<span class="signal-check zone" data-scorecard-period="' + escape(z.get('period') or '', quote=True)
+                   + '">Scorecard buy zone: Buy ≤ ' + _money(z['buy']) + ' · Strong Buy ≤ ' + _money(z['strong_buy'])
+                   + '</span>')
     if c['conflict']:
-        out.append('<span class="signal-check conflict" title="' + escape(c['zone'].get('condition') or '', quote=True)
-                   + '">⚠ Model and scorecard disagree: price above the scorecard buy zone</span>')
+        out.append('<span class="signal-check conflict">⚠ Model and scorecard disagree: '
+                   'price above the scorecard buy zone</span>')
     if c['trap']:
         tr = c['trend']
-        out.append('<span class="signal-check trap" title="Flag B of the falling-knife study: not confirmed by the '
-                   'backtest (t = 1.0). Display only; label and rank unchanged.">▼ Falling trend: below a falling '
-                   f'40-week average ({_money(tr["sma40"])}) · not backtest-confirmed</span>')
+        out.append('<span class="signal-check trap">▼ Falling trend: below a falling 40-week average'
+                   f' ({_money(tr["sma40"])}) · display only, label unchanged</span>')
     return ''.join(out)
