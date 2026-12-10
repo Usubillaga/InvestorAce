@@ -2379,6 +2379,9 @@ def run_build():
             print('Market pulse: heat', macro['pulse'].get('heat'), 'from', sorted(macro['pulse'].get('components', {})))
         bundle = EVIDENCE.model_bundle(Path(__file__).parent)
         record = observation(macro, bundle)
+        # Counts of where each company's fundamentals came from this run, kept so
+        # source_health.py can tell a Yahoo outage from one missing stock.
+        record['_source_health'] = dict(fundamentals=dict(dynamic_counts))
         if Path('history/_current.json').exists():
             previous = EVIDENCE.current_build()['record'].get('_filing_monitoring', {})
             validate_filing_transition(record['_filing_monitoring'], previous)

@@ -45,6 +45,7 @@ permissions:
   contents: write               # needed to commit history/
   pages: write
   id-token: write
+  issues: write                 # source_health.py opens/closes the data-source alarm issue
   actions: write               # delete this run's Pages artifact after deploying
 
 concurrency:
@@ -114,6 +115,13 @@ jobs:
           # Same secret as the market scan; used read-only for SEC Form 4 insider purchases.
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
         run: python publish_build.py --output public --attempts 3
+
+      - name: Check data-source health (alarm issue)
+        # Reads history/runs only. A failure here must never block the deploy.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python source_health.py --issue
 
       - uses: actions/configure-pages@v6
       - id: pages_artifact
