@@ -1,0 +1,115 @@
+{
+ "ticker": "SPGI",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "S&P Global",
+ "headline": "Indices +20% and a raised guide, but at $462 you pay for growth the cash does not yet show.",
+ "price": 462.49,
+ "price_line": "$462.49  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS (CONTINUING OPERATIONS)",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$3.68B",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$4.58",
+    "change": "+9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$4.45",
+    "change": "+26%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Indices revenue",
+    "value": "$554M",
+    "change": "+20%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ratings revenue",
+    "value": "$1.27B",
+    "change": "+2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow (9M)",
+    "value": "$3.30B",
+    "change": "+12%",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP EPS lifted by a $386M disposal gain. Adjusted operating margin 53.5% (+0.6 pts). Mobility spun off Jul 1."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 291.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 4.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.5,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 5.3,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = 2026 FCF after minority payouts (≈$4.6–4.7B, extrapolated from 9M $3.30B) less ≈$0.17B stock pay."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 3.661,
+    "text": "$3.66B"
+   },
+   {
+    "label": "Less capex and minority payouts",
+    "value": 3.299,
+    "text": "$3.30B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 3.172,
+    "text": "$3.17B",
+    "highlight": true
+   }
+  ],
+  "note": "Buybacks over $4B year to date; more than $7B planned for 2026."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 revenue +7.4–8.4%, adjusted EPS $17.70–17.95 (raised).",
+   "Balance  •  Debt $13.1B vs. cash $2.4B (Sep 30); buybacks run ahead of free cash flow.",
+   "Change  •  Strategic review, possibly a separation, of Capital IQ and related data businesses.",
+   "Watch  •  Ratings growth (+2% in Q3) as debt issuance cycles; AI pressure on data products."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 291.6M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "S&P Global Q3 2026 release (8-K EX-99, Oct 27, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "2026 FCF and stock pay are extrapolated from nine months. Free cash flow is the company's definition (after distributions to minority holders)."
+}

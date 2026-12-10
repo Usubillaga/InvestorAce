@@ -1,0 +1,115 @@
+{
+ "ticker": "GIB",
+ "exchange": "TSX",
+ "currency": "CAD",
+ "tag": "Q4 FY26 UPDATE",
+ "name": "CGI",
+ "headline": "Steady cash and big buybacks, but growth is only 2% in constant currency.",
+ "price": 123.43,
+ "price_line": "C$123.43 (GIB.A)  •  Dec 10, 2026 (InvestorAce build)  |  Q4 FY26 ended Sep 30",
+ "score": 6.0,
+ "fx_eur": {
+  "per_eur": 1.5499,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q4 FY26 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "C$4.15B",
+    "change": "+3.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBIT margin",
+    "value": "16.4%",
+    "change": "−0.3 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "C$2.24",
+    "change": "+30%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "C$2.31",
+    "change": "+8.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Bookings",
+    "value": "C$4.53B",
+    "change": "B2B 109%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (FY26)",
+    "value": "C$2.48B",
+    "change": "+11%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Constant-currency growth: Q4 +2.5%, FY26 +2.2%. Margin change derived from the release."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 205,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.6,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.9,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.2,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = FY26 FCF after capex, contract costs, intangibles, leases and stock pay (C$1.85B), plus a little growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "FY26 cash bridge, CAD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 2.479,
+    "text": "C$2.48B"
+   },
+   {
+    "label": "Less capex and intangibles",
+    "value": 2.094,
+    "text": "C$2.09B"
+   },
+   {
+    "label": "Less leases and stock pay",
+    "value": 1.851,
+    "text": "C$1.85B",
+    "highlight": true
+   }
+  ],
+  "note": "FY26 buybacks C$1.55B used most of the cash; dividend +8.8%."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Net debt C$3.42B (Sep 30), 24.7% of capital.",
+   "Backlog  •  C$32.1B, 1.9× revenue; trailing book-to-bill 106%.",
+   "Risk  •  AI tools may cut billable hours in IT services faster than new AI work replaces them.",
+   "Watch  •  Organic growth, acquisitions (\"build and buy\"), margin vs. last year's ≈16.6%."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after leases and stock pay ÷ rate ÷ 205M Q4 diluted shares; no growth. Scenarios are normalized estimates.",
+ "sources": "CGI Q4 FY26 release and audited statements (6-K EX-99.2/99.3, Nov 12, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Q4 diluted shares ≈205M from the MD&A table; FY26 average 211.3M. Prior-year Q4 margin derived from reported growth rates."
+}

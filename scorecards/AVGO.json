@@ -1,0 +1,115 @@
+{
+ "ticker": "AVGO",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY26 UPDATE",
+ "name": "Broadcom",
+ "headline": "AI revenue +245% and $45B of free cash, but the price assumes that boom lasts for years.",
+ "price": 326.43,
+ "price_line": "$326.43  •  Dec 10, 2026 (InvestorAce build)  |  Q4 FY26 ended Nov 1",
+ "score": 6.0,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q4 FY26 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$35.4B",
+    "change": "+97%",
+    "tone": "pos"
+   },
+   {
+    "metric": "AI semiconductor revenue",
+    "value": "$22.3B",
+    "change": "+245%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Infrastructure software",
+    "value": "$8.9B",
+    "change": "+28%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$3.91",
+    "change": "+101%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$3.22",
+    "change": "+85%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$13.3B",
+    "change": "+79%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q4 stock pay $2.04B (−7%). FY26 free cash flow $45.3B (+68%), stock pay $8.3B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 4882,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 32,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 45,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 65,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = Q4 run rate: ($13.3B FCF − $2.0B stock pay) × 4 ≈ $45B. Bear assumes AI orders slow."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "FY26 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 47.239,
+    "text": "$47.2B"
+   },
+   {
+    "label": "Less capex",
+    "value": 45.281,
+    "text": "$45.3B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 36.953,
+    "text": "$37.0B",
+    "highlight": true
+   }
+  ],
+  "note": "FY26 buybacks $8.45B; dividend raised 11% to $0.72 a quarter."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q1 FY27 revenue ≈$38.7B (+100%), AI semiconductors ≈$26.0B, non-GAAP operating margin ≈66%.",
+   "Balance  •  Long-term debt $57.2B vs. cash $28.6B (Nov 1); cash up $12.4B in the year.",
+   "Risk  •  AI revenue depends on a few large customers' build-out budgets.",
+   "Watch  •  AI order book, software growth (+17% FY), stock down 35% from its $495 high."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 4,882M Q4 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Broadcom Q4 FY26 release (8-K EX-99.1, Dec 9, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Base annualizes one quarter; it is an estimate, not a guide."
+}
