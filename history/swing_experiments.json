@@ -1,22 +1,22 @@
 {
  "schema": "swing-experiments-v1",
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "first_session": "2026-11-04",
- "session_count": 25,
- "archive_build": "20261210T204843197234-377a5df20e534c69ad50845d4e2f522c",
+ "session_count": 26,
+ "archive_build": "20261210T225318724301-9955281e47a840819e712c5e8204359e",
  "price_source": "Yahoo Finance adjusted daily OHLC",
  "source_hashes": {
-  "AR": "f9a0ee53a05b565e7818296c1a94c2084abda07ee367760ef133ff2dd969e6a7",
-  "CMCSA": "a60c3aa7dc03499d99196f973cd8f44f4ed29fb4feee9ee510869db4d0b4dbbf",
-  "CNX": "78f802c4027fded938fbb1ae84854a920dbfa1ed802f243736a1ff3d61089635",
-  "GDDY": "011a3024562741b328458d862d313e62cb1e5a5dc662e2e3b29e9cbb437135a5",
-  "GEN": "b5e395a6716615d3a520bda47ef5bdae7ef857a351b8f33ddb58f6ac4f2d1268",
-  "MO": "e5d83c1c38cffb974bcfa17e441ef011ac6b497c37191f2d14afa91ea68a76d1",
-  "WKL.AS": "628fbccc96f37de15e3ffd8a8109238cdbfac251a4249eca8328a9e0d94a5ee9"
+  "AR": "88a25dba253ad0b5069c50dc9efbc5d6dc8ef5256d655652ad39bc812b3ffb61",
+  "CMCSA": "b8a840d91529a559f331bafa4ee32c9492723a3fd62fdf8125fce026cff256c3",
+  "CNX": "6b4bda87279cabf612f52eb18e9b2397d9e62cf19d674bfa525d9199eeeb5126",
+  "GDDY": "d02e3169a35687aeaa07977d51c02ba173b3b2461331bd3418e97390ee2dbae0",
+  "GEN": "4916ae5b8ee18b8d59f30d4a343108edec28c2da326b4b338a49b2f4b687aaad",
+  "MO": "227e4889667125001a06a2883617504e1b9513214d283ae92bb246ddf5a94ff8",
+  "WKL.AS": "1a2563f46cbbb0e2e9a7736e65a7958598d28c6df4c7b924750a2c1690cdee17"
  },
  "gap": {
   "control": {
-   "ending_pct": 1.2817,
+   "ending_pct": 0.7148,
    "max_drawdown_pct": -2.1477,
    "incomplete_marks": 0,
    "buys": 7,
@@ -24,10 +24,10 @@
    "sizing_coverage": 7,
    "max_weight_pct": 12.0,
    "worst_observed_open_pct": -0.4654,
-   "observed_opens": 15
+   "observed_opens": 16
   },
   "capped": {
-   "ending_pct": 1.2817,
+   "ending_pct": 0.7148,
    "max_drawdown_pct": -2.1477,
    "incomplete_marks": 0,
    "buys": 7,
@@ -35,7 +35,7 @@
    "sizing_coverage": 7,
    "max_weight_pct": 12.0,
    "worst_observed_open_pct": -0.4654,
-   "observed_opens": 15
+   "observed_opens": 16
   },
   "scenarios": [
    {
@@ -62,14 +62,14 @@
   ],
   "status": "UNSUPPORTED",
   "i1_compatible": true,
-  "as_of": "2026-12-09",
-  "z": 0.7308,
+  "as_of": "2026-12-10",
+  "z": 0.6953,
   "beta": 0.2021,
   "train_p": 0.3071,
-  "recent_p": 0.3554,
+  "recent_p": 0.3635,
   "half_life": 54.47,
   "train_days": 753,
-  "test_days": 486,
+  "test_days": 487,
   "training_end": "2024-12-31",
   "test_start": "2025-01-02",
   "events": null,
