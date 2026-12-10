@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -60,6 +61,9 @@ class PublishBuild(unittest.TestCase):
     def publish(self, build=None, attempts=3):
         return publish_build.publish(self.root, self.output, build=build or self.build,
                                      attempts=attempts)
+
+    def publish_default(self, attempts=3):
+        return publish_build.publish(self.root, self.output, attempts=attempts)
 
     def assert_checkout_preserved(self):
         self.assertEqual(git(self.root, 'rev-parse', 'HEAD'), self.initial)
@@ -136,6 +140,34 @@ class PublishBuild(unittest.TestCase):
         self.assertEqual(git(self.remote, 'rev-parse', 'main'), foreign[-1])
         self.assertFalse(self.output.exists())
         self.assert_checkout_preserved()
+
+    def test_default_build_runs_the_test_suites_only_on_the_first_attempt(self):
+        calls = []
+        def site(worktree, tests=True):
+            calls.append(tests)
+            self.build(worktree)
+            if len(calls) == 1:
+                self.advance('v2')
+        with patch.object(publish_build, 'build_site', side_effect=site):
+            result = self.publish_default()
+        self.assertEqual(calls, [True, False])
+        self.assertEqual(result['attempts'], 2)
+        self.assertEqual((self.output / 'index.html').read_text(), '{"model": "v2"}')
+        self.assert_checkout_preserved()
+
+    def test_build_site_without_tests_skips_only_the_test_commands(self):
+        ran = []
+        with patch.object(publish_build.subprocess, 'run', side_effect=lambda cmd, **kw: ran.append(list(cmd))):
+            publish_build.build_site(self.root, tests=False)
+        self.assertTrue(ran)
+        for command in publish_build.TEST_COMMANDS:
+            self.assertNotIn(list(command), ran)
+        self.assertIn([sys.executable, 'engine.py'], ran)
+        ran.clear()
+        with patch.object(publish_build.subprocess, 'run', side_effect=lambda cmd, **kw: ran.append(list(cmd))):
+            publish_build.build_site(self.root)
+        for command in publish_build.TEST_COMMANDS:
+            self.assertIn(list(command), ran)
 
     def test_build_failure_never_pushes_or_leaves_a_worktree(self):
         def build(worktree):

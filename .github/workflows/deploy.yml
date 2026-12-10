@@ -90,6 +90,10 @@ jobs:
     needs: guard
     if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
+    # One full attempt is about 40 minutes and each retry about 20 (publish_build.py
+    # runs the test suites only once). Without a limit a stuck run held the Pages lock
+    # for GitHub's 6-hour default and every later deploy waited behind it.
+    timeout-minutes: 120
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -36,13 +36,23 @@ def _non_fast_forward(result):
                for line in result.stdout.splitlines())
 
 
-def build_site(root):
-    """Run the existing validation/build pipeline against this attempt's source."""
+TEST_COMMANDS = (
+    (sys.executable, '-m', 'unittest', 'discover', '-p', 'test_*.py', '-v'),
+    ('node', 'tests/comparison_duel.cjs'),
+    ('node', 'tests/assessment_view.cjs'),
+)
+
+
+def build_site(root, tests=True):
+    """Run the existing validation/build pipeline against this attempt's source.
+
+    tests=False skips the offline test suites (about 19 minutes). A retry uses it:
+    every push to main is tested by its own workflow, and a retry that re-ran the
+    suite took about 40 minutes, long enough for the next merge to outrun it again.
+    """
     commands = [
         [sys.executable, '-m', 'pip', 'install', '-r', 'requirements-research.txt'],
-        [sys.executable, '-m', 'unittest', 'discover', '-p', 'test_*.py', '-v'],
-        ['node', 'tests/comparison_duel.cjs'],
-        ['node', 'tests/assessment_view.cjs'],
+        *([list(c) for c in TEST_COMMANDS] if tests else []),
         [sys.executable, 'engine.py'],
         [sys.executable, 'codex_trading.py'],
         [sys.executable, 'stock_compare.py', '--refresh'],
@@ -88,7 +98,7 @@ def publish(root, output, *, build=None, attempts=3):
     if output.exists():
         raise PublicationError('Refusing to replace existing output: ' + str(output))
     output.parent.mkdir(parents=True, exist_ok=True)
-    build = build_site if build is None else build
+    default_build = build is None
     for attempt in range(1, attempts + 1):
         base = _fetch_main(root)
         print(f'Publication attempt {attempt}/{attempts}, main {base}', flush=True)
@@ -96,7 +106,11 @@ def publish(root, output, *, build=None, attempts=3):
             worktree = Path(temporary) / 'checkout'
             _git(root, 'worktree', 'add', '--detach', str(worktree), base)
             try:
-                build(worktree)
+                if default_build:
+                    # The test suites run once, on the first attempt (see build_site).
+                    build_site(worktree, tests=attempt == 1)
+                else:
+                    build(worktree)
                 _check_generated_changes(worktree)
                 artifact = worktree / 'public'
                 if not artifact.is_dir():

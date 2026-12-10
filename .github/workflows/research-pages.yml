@@ -27,13 +27,39 @@ permissions:
   id-token: write
   actions: write               # delete this run's Pages artifact after deploying
 
-# Share the scoreboard's Pages lock, and read main after any earlier deploy.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
+  # GitHub keeps one pending run per concurrency group: a pending run of this
+  # workflow used to replace (cancel) a pending scoreboard deploy, which also
+  # rebuilds these pages. Wait here, outside the lock, until no deploy is running
+  # or queued; only then queue for the lock.
+  wait-for-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const busy = async () => {
+              let n = 0;
+              for (const status of ['queued', 'in_progress', 'pending', 'waiting', 'requested']) {
+                const {data} = await github.rest.actions.listWorkflowRuns(
+                  {owner, repo, workflow_id: 'deploy.yml', status, per_page: 1});
+                n += data.total_count;
+              }
+              return n;
+            };
+            while (await busy()) {
+              core.info('A scoreboard deploy is running or queued; waiting a minute.');
+              await new Promise(resolve => setTimeout(resolve, 60000));
+            }
+
   publish:
+    needs: wait-for-deploy
+    # Share the scoreboard's Pages lock, and read main after any earlier deploy.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
