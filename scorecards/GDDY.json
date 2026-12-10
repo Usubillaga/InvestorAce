@@ -1,0 +1,115 @@
+{
+ "ticker": "GDDY",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "GoDaddy",
+ "headline": "Cash machine at 6% growth. The price is close to the Bear case.",
+ "price": 100.36,
+ "price_line": "$100.36  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 7.2,
+ "fx_eur": {
+  "per_eur": 1.07875,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.34B",
+    "change": "+6.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Apps & Commerce revenue",
+    "value": "$524M",
+    "change": "+9.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Core Platform revenue",
+    "value": "$818M",
+    "change": "+4.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.08",
+    "change": "+37.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$481M",
+    "change": "+9.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FCF after SBC¹",
+    "value": "$414M",
+    "change": "+14.6%",
+    "tone": "pos"
+   }
+  ],
+  "note": "EPS grew faster than profit: diluted shares fell 9.6% YoY after $1.4B of buybacks YTD."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 125.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.25,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.5,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.8,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Zones hold only if bookings keep growing and Airo offsets AI pressure on domains and websites."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹",
+  "subtitle": "USD bn  |  9-month periods and FY26 target",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 1.0,
+    "text": "$1.00B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 1.19,
+    "text": "$1.19B"
+   },
+   {
+    "label": "FY26 target less SBC²",
+    "value": 1.52,
+    "text": "≈$1.52B",
+    "highlight": true
+   }
+  ],
+  "note": "² ≈$1.8B FCF target minus ≈$0.28B SBC (9M SBC $213M annualized); derived."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  $2.69B net debt (Sep 30); buybacks of $1.4B YTD run ahead of FCF.",
+   "FY26 guide  •  Revenue toward top of $5.215–5.255B; FCF ≈$1.8B; NEBITDA margin >33%.",
+   "Catalyst  •  Airo bookings run rate >$100M, doubled in one quarter.",
+   "Watch  •  Core growth (4%), customer adds (+40K) and bookings vs. revenue."
+  ]
+ },
+ "footnote": "¹ Company free cash flow less equity-based compensation. Value = annual equity FCF ÷ discount rate ÷ 125.7M Q3 diluted shares; no growth.",
+ "sources": "GoDaddy Q3 2026 earnings release (8-K EX-99, Oct 29, 2026), Q3 10-Q, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Share count is the Q3 weighted diluted count; buybacks after Sep 30 lower it further. Company FCF adds back cash restructuring payments ($5.0M in Q3). The Dec 1 Investor Night target refresh was not read for this card."
+}
