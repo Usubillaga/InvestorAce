@@ -1609,3 +1609,6 @@ TRANSLATIONS['es'].update({
     'Stage 3 · topping': 'Fase 3 · techo', 'Stage 4 · declining': 'Fase 4 · tendencia bajista', '(weekly)': '(semanal)'})
 TRANSLATIONS['de'].update({'Topping: below a still-rising 40-week average': 'Topbildung: unter noch steigendem 40-Wochen-Durchschnitt'})
 TRANSLATIONS['es'].update({'Topping: below a still-rising 40-week average': 'Techo: por debajo de una media de 40 semanas aún ascendente'})
+# Euro line for US-dollar quotes (signal_checks.eur_line).
+TRANSLATIONS['de'].update({'In EUR:': 'In EUR:'})
+TRANSLATIONS['es'].update({'In EUR:': 'En EUR:'})

@@ -40,7 +40,7 @@ CSS = """
 .signal-check{display:block;font-size:11px;line-height:1.55;margin-top:4px;max-width:230px}
 .signal-check.entry{color:var(--mu)}.signal-check.zone{color:#b7cee2}
 .signal-check.conflict{color:#e5b45c;font-weight:600}.signal-check.trap{color:#f06a6a;font-weight:600}
-.signal-check.stage{color:var(--mu)}.pill.trend-wait{color:#e5b45c;border:1px solid currentColor;margin-left:4px}
+.signal-check.stage{color:var(--mu)}.signal-check.eur{color:#b7cee2}.pill.trend-wait{color:#e5b45c;border:1px solid currentColor;margin-left:4px}
 """
 
 
@@ -110,9 +110,39 @@ def checks(ticker, item, trend, currency, folder=None):
                 zone=zone, conflict=conflict, trap=trap, trend=trend)
 
 
-def html(ticker, item, trend, currency, folder=None):
+def eurusd_from_pulse(pulse):
+    """The build's EUR/USD close (USD per euro) from the market pulse, with its date."""
+    for move in (pulse or {}).get('moves') or []:
+        if move.get('symbol') == 'EURUSD=X' and isinstance(move.get('close'), (int, float)) and move['close'] > 0:
+            return dict(rate=move['close'], date=move.get('date'))
+    return None
+
+
+def eur_line(item, currency, eurusd):
+    """US-dollar price and model limits in euros at the build's dated EUR/USD close.
+
+    Display only: euros = dollars / EURUSD. A German venue's euro quote differs by its
+    own spread and by FX moves since that close.
+    """
+    rate = (eurusd or {}).get('rate')
+    if currency != 'USD' or not rate or rate <= 0:
+        return None
+    t = (item or {}).get('price_thresholds') or {}
+    values = dict(price=t.get('price') or (item or {}).get('price'), buy=t.get('buy'), strong_buy=t.get('strong_buy'))
+    eur = {k: v / rate for k, v in values.items() if isinstance(v, (int, float)) and v > 0}
+    return dict(eur, rate=rate, date=(eurusd or {}).get('date')) if eur.get('price') else None
+
+
+def html(ticker, item, trend, currency, folder=None, eurusd=None):
     c = checks(ticker, item, trend, currency, folder)
     out = []
+    e = eur_line(item, currency, eurusd)
+    if e:
+        parts = [_money(e['price']) + ' €'] + [f'{name} ≤ {_money(e[key])} €' for name, key in
+                                             (('Buy', 'buy'), ('Strong Buy', 'strong_buy')) if key in e]
+        out.append('<span class="signal-check eur" data-eurusd="' + format(e['rate'], '.4f') + '">In EUR: '
+                   + escape(' · '.join(parts)) + '<br><small>EUR/USD ' + format(e['rate'], '.4f')
+                   + (' · ' + escape(str(e['date'])) if e.get('date') else '') + '</small></span>')
     limits = [f'{name} ≤ {_money(value)}' for name, value in (('Buy', c['buy']), ('Strong Buy', c['strong_buy']))
               if value is not None]
     if limits:

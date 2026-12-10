@@ -105,6 +105,26 @@ class SignalChecksTest(unittest.TestCase):
         self.assertIn('no new entry until the trend turns', page)
         self.assertIn('Stage 4 · declining (weekly)', page)
 
+    def test_usd_price_and_limits_in_euros_at_the_build_rate(self):
+        pulse = {'moves': [{'symbol': '^GSPC', 'close': 6000.0, 'date': '2026-12-09'},
+                           {'symbol': 'EURUSD=X', 'close': 1.25, 'date': '2026-12-09'}]}
+        fx = sc.eurusd_from_pulse(pulse)
+        self.assertEqual(fx, {'rate': 1.25, 'date': '2026-12-09'})
+        e = sc.eur_line(ITEM, 'USD', fx)
+        t = ITEM['price_thresholds']
+        self.assertAlmostEqual(e['price'], t['price'] / 1.25)
+        self.assertAlmostEqual(e['buy'], t['buy'] / 1.25)
+        page = sc.html('ADBE', ITEM, None, 'USD', folder=self.tmp.name, eurusd=fx)
+        self.assertIn('In EUR: ' + sc._money(t['price'] / 1.25) + ' €', page)
+        self.assertIn('EUR/USD 1.2500 · 2026-12-09', page)
+
+    def test_no_euro_line_without_a_rate_or_for_other_currencies(self):
+        fx = {'rate': 1.25, 'date': '2026-12-09'}
+        self.assertIsNone(sc.eur_line(ITEM, 'EUR', fx))
+        self.assertIsNone(sc.eur_line(ITEM, 'USD', None))
+        self.assertIsNone(sc.eurusd_from_pulse({'moves': [{'symbol': 'EURUSD=X', 'close': None}]}))
+        self.assertNotIn('In EUR', sc.html('ADBE', ITEM, None, 'USD', folder=self.tmp.name))
+
 
 if __name__ == '__main__':
     unittest.main()

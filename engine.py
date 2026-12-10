@@ -3021,6 +3021,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
                    if assessments is None else assessments)
     M = read_macro() if macro is None else macro
     cur_reg = M.get('regime') if M.get('ok') else None
+    eurusd = SIGNAL_CHECKS.eurusd_from_pulse((M or {}).get('pulse'))
     opportunities = {t: opportunity(d,regime=cur_reg,weights=M.get('regime_weights') if M.get('ok') else None)
                      for t,d in DATA.items()}
     packets = CYCLE_SHADOW.load()
@@ -3063,7 +3064,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
           + f'<td><span data-assessment-field="model_band" class="pill {bc}">{bn}</span><br><small>Model band only</small></td>'
           + f'<td class="{cls(rk,2.4,3.3,invert=True)}">{fmt(rk,".1f")}</td>'
           + f'<td data-opportunity="{escape(t)}">{OPPORTUNITY_VIEW.signal(idea)}'
-          + SIGNAL_CHECKS.html(t, idea, d.get('trend_40w'), d.get('cur'))
+          + SIGNAL_CHECKS.html(t, idea, d.get('trend_40w'), d.get('cur'), eurusd=eurusd)
           + (f'<br><small>Cash offer</small> {idea["cash_offer"]["price"]:.2f} {escape(d["cur"])}'
              f'<br><small>Gross spread at archived close</small> {fmt(idea["cash_offer"]["spread_pct"], "+.2f")}%'
              f'<br><small>Offer terms reviewed</small> {escape(idea["cash_offer"]["reviewed"])}'
