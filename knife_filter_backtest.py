@@ -29,6 +29,7 @@ Pass rule per flag, fixed before the run. A flag would justify a model penalty o
 The 52-week forward spread is reported but not tested (overlapping windows).
 
 Survivorship: today's ticker map (SEC company_tickers_exchange); delisted companies are missing for every flag alike.
+Runs on GitHub via research-study.yml (Yahoo prices); results land in backtests/knife_filter.{json,md}.
 """
 import json
 import math

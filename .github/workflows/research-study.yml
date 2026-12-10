@@ -77,6 +77,10 @@ jobs:
         run: |
           # a manual run names its study; a push runs every study file the push changed
           if [ -z "$SCRIPT" ]; then
+            # the first push of a new branch has no "before" commit (all zeros): compare with main instead
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              BEFORE=$(git merge-base origin/main HEAD 2>/dev/null || true)
+            fi
             SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study|vix_oscillator_study|hammer_backtest|weinstein_backtest|owner_earnings_backtest|buffettology_backtest|growth_base_backtest|growth_persistence_backtest|growth_quality_backtest|growth_value_backtest|panic_growth_backtest|sector_dispersion_study|ttm_study|pit_growth_backtest|knife_filter_backtest)\.py$' || true)
             [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
           fi
