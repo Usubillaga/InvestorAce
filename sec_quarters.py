@@ -5,6 +5,11 @@ ABT, GILD in November 2026). US filers publish the same figures in their
 10-Q/10-K XBRL right away. For a stock whose data lags its last report, the
 build reads SEC companyfacts and, if they carry a newer period, replaces the
 statement inputs on one consistent window. Market data stays from Yahoo.
+
+With prefer=True (the build's SEC_PRIMARY, user's request 10 Dec 2026) the SEC
+window is the primary source for every US filer, not only lagging ones: it
+replaces Yahoo's statement inputs when it is as new as or newer than Yahoo's
+period. An older or incomplete SEC window keeps Yahoo's figures.
 """
 import copy
 import xml.etree.ElementTree as ET
@@ -34,8 +39,10 @@ def lagging(facts, today):
     return (today - period).days > STALE_PERIOD_DAYS
 
 
-def why_not(facts, metrics, today):
-    """Reason the SEC window cannot replace the stored one, or None if it can."""
+def why_not(facts, metrics, today, same_period_ok=False):
+    """Reason the SEC window cannot replace the stored one, or None if it can.
+
+    same_period_ok: the SEC window may also replace a stored window that ends on the same day (SEC primary)."""
     if not metrics:
         return 'no consistent SEC window (revenue/operating/cash-flow tags missing or misaligned)'
     missing = [k for k in ('revenue', 'fcf', 'shares') if not metrics.get(k)]
@@ -44,18 +51,23 @@ def why_not(facts, metrics, today):
     end, period = _day(metrics.get('period_end')), _day(facts.get('financial_period'))
     if end is None or end > today:
         return 'SEC period end unusable: ' + str(metrics.get('period_end'))
-    if period is not None and end <= period:
+    if period is not None and (end < period or (end == period and not same_period_ok)):
         return (f"SEC not newer: {metrics.get('basis')} to {end.isoformat()} vs stored {period.isoformat()}"
                 f" (flags: {','.join(metrics.get('flags') or []) or '-'})")
     return None
 
 
-def newer_packet(facts, metrics, cik, today):
-    """Facts with SEC statement inputs, or None if SEC is not newer or incomplete."""
-    if why_not(facts, metrics, today) is not None:
+def newer_packet(facts, metrics, cik, today, same_period_ok=False):
+    """Facts with SEC statement inputs, or None if SEC is not newer (or, with same_period_ok, as new) or incomplete."""
+    if why_not(facts, metrics, today, same_period_ok) is not None:
         return None
     end = _day(metrics.get('period_end'))
     old = facts.get('inputs') or {}
+    same_window = _day(facts.get('financial_period')) == end
+    sbc = metrics.get('stock_based_compensation')
+    if sbc is None and same_window:
+        # Same window: the provider's amount belongs to it; an older window's never does.
+        sbc = old.get('stock_based_compensation')
     dep, operating = metrics.get('depreciation'), metrics.get('operating_income')
     inputs = dict(old,
         revenue=metrics['revenue'], operating_income=operating, net_income=metrics.get('net_income'),
@@ -65,7 +77,7 @@ def newer_packet(facts, metrics, cik, today):
         operating_cash_flow=metrics.get('operating_cash_flow'), capex=metrics.get('capex'),
         fcf=metrics['fcf'], shares=metrics['shares'],
         # Same SEC window or unknown; never the older Yahoo window's amount.
-        stock_based_compensation=metrics.get('stock_based_compensation'),
+        stock_based_compensation=sbc,
         dividends=-abs(metrics['dividends']) if metrics.get('dividends') is not None else old.get('dividends'),
         debt=metrics['debt'] if metrics.get('debt') is not None else old.get('debt'),
         cash=metrics['cash'] if metrics.get('cash') is not None else old.get('cash'))
@@ -198,12 +210,15 @@ def merge_facts(companyfacts, extra):
     return merged
 
 
-def catch_up(facts, symbol, client, ciks, today, log=None):
-    """Newer SEC packet for a lagging US filer; None when nothing newer is filed.
+def catch_up(facts, symbol, client, ciks, today, log=None, prefer=False):
+    """SEC packet for a US filer; None when SEC has nothing usable.
 
-    Every lagging stock logs its outcome, so a build shows why one did not
-    catch up (no filing yet, misaligned tags, missing shares...)."""
-    if facts.get('financial_currency') not in (None, 'USD') or not lagging(facts, today):
+    Without prefer, only a lagging stock is checked and only a newer SEC window
+    replaces it. With prefer, every USD filer is checked and an SEC window as
+    new as the stored one also replaces it. Every checked stock logs its
+    outcome, so a build shows why one did not use SEC (no CIK, misaligned
+    tags, missing shares, SEC older...)."""
+    if facts.get('financial_currency') not in (None, 'USD') or not (prefer or lagging(facts, today)):
         return None
     note = log or (lambda message: None)
     cik = ciks.get(symbol.upper()) or ciks.get(symbol.upper().replace('-', '.'))
@@ -215,7 +230,7 @@ def catch_up(facts, symbol, client, ciks, today, log=None):
         note(f'SEC catch-up {symbol}: companyfacts unavailable')
         return None
     metrics = market_universe.company_metrics(payload, today)
-    reason = why_not(facts, metrics, today)
+    reason = why_not(facts, metrics, today, prefer)
     if reason and hasattr(client, 'get_text'):
         # The SEC aggregation can miss a filed report (ABT 2026: its Q2 10-Q
         # is on EDGAR but absent from companyfacts). Read that filing itself.
@@ -226,7 +241,7 @@ def catch_up(facts, symbol, client, ciks, today, log=None):
             if extra:
                 payload = merge_facts(payload, extra)
                 metrics = market_universe.company_metrics(payload, today)
-                reason = why_not(facts, metrics, today)
+                reason = why_not(facts, metrics, today, prefer)
                 note(f"SEC catch-up {symbol}: read {filing['form']} {filing['report'].isoformat()} "
                      f"({filing['accession']}) directly; " + (reason or 'usable'))
             else:
@@ -236,5 +251,5 @@ def catch_up(facts, symbol, client, ciks, today, log=None):
         note(f'SEC detail {symbol}: {diagnostics(payload, today)}')
         return None
     note(f"SEC catch-up {symbol}: {facts.get('financial_period')} -> {metrics['period_end']} ({metrics['basis']})")
-    return newer_packet(facts, metrics, cik, today)
+    return newer_packet(facts, metrics, cik, today, same_period_ok=prefer)
 
