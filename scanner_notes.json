@@ -24,7 +24,7 @@
       "counterargument": "[Sicher] Die nächste Quartalsprognose sieht 74 % Bruttomarge gegenüber 75 % im berichteten Quartal vor. [Wahrscheinlich] Hohe KI-Investitionen der Kunden und bereits eingepreistes Wachstum schaffen Enttäuschungsrisiko; historischer Rekord-FCF ist keine nachhaltige Prognose.",
       "next_check": "Aus dem berichteten TTM-FCF eine nachhaltige Eigentümer-Cashflow-Spanne bilden; aktuellen Aktienbestand, Verwässerung und passenden Diskontsatz prüfen. Wachstumseinbruch und Margendruck gemeinsam stressen.",
       "sources": [{"title": "NVIDIA Q2 FY2027 earnings release", "published_at": "2026-08-26", "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/"}],
-      "objections": []
+      "objections": [{"id": "NVDA-SCORECARD", "severity": "major", "status": "open", "message": "Scorecard vom 10.12.2026: 6,4/10 Hold Positive; Basiswert 50,40 USD, Buy ≤ 40,32 USD bei Kurs 129,86 USD. Das Modell-Buy (7,80) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.", "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."}]
     },
     "SAN": {
       "issuer": "Sanofi",
@@ -56,7 +56,7 @@
       "counterargument": "[Sicher] Vom Quartalsumsatz stammen 456 Mio. USD aus Informatica. Die Jahresprognose sieht nur rund 4–5 % FCF-Wachstum vor. [Wahrscheinlich] Akquisitionen, Aktienvergütung und Beteiligungsgewinne können die wahrgenommene operative Dynamik überzeichnen.",
       "next_check": "Organisches Wachstum isolieren; neuen Aktienbestand nach dem beschleunigten Rückkauf und nachhaltigen FCF einschließlich Aktienvergütung abstimmen. 14 % cRPO-Wachstum nicht als Cashflow-Wachstum verwenden.",
       "sources": [{"title": "Salesforce Q2 FY2027 earnings release (SEC Exhibit 99.1)", "published_at": "2026-08-26", "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-q2fy27xexhibit991.htm"}],
-      "objections": []
+      "objections": [{"id": "CRM-SCORECARD", "severity": "major", "status": "open", "message": "Scorecard vom 10.12.2026: 6,2/10 Hold Positive; Basiswert 153,07 USD, Buy ≤ 122,45 USD bei Kurs 169,15 USD. Das Modell-Buy (7,48) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.", "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."}]
     },
     "WKL": {
       "issuer": "Wolters Kluwer",
@@ -278,6 +278,315 @@
           "severity": "minor",
           "status": "open",
           "message": "Leerverkaufsdaten im Snapshot (131.831 Aktien gegenüber 21,6 Mio. im Vormonat, −99,4 %) sind nicht plausibel und kein Signal."
+        }
+      ]
+    },
+    "PYPL": {
+      "issuer": "PayPal",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Q3 2026: Umsatz 8,58 Mrd. USD (+2 %), Transaktionsmarge 3,95 Mrd. USD (+2 %), bereinigter FCF 2,05 Mrd. USD (−10 %). Freier Cashflow nach Aktienvergütung: FY24 5,54, FY25 4,56, TTM 5,32 Mrd. USD; 837 Mio. Aktien zum 30.09.2026. [Wahrscheinlich] Beim Build-Kurs von rund 54,5 USD preist der Markt nur etwa 4,1 Mrd. USD Cashflow pro Jahr bei 9 % ohne Wachstum ein – weniger als in jedem der letzten drei Jahre.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,08 bis 7,40), weil Bewertung (9,0) und eingepreiste Erwartungen (7,5) hoch punkten. Es liest berichtete Zahlen, nicht den Ausblick: Das Management erwartet 2027 „broadly similar“ zu 2026 (Transaktionsmarge etwa +1,5 %), rund 300 Mio. USD zusätzliche Investitionen über die Marge und reinvestiert die 1,5 Mrd. USD Einsparungen größtenteils. Branded Checkout wächst seit einem Jahr nur 1–2 %; der CFO geht nach dem Call am 02.02.2027. Die Scorecard vom 10.12. setzt deshalb 5,0 Mrd. USD Basis-Cashflow an (66,37 USD je Aktie, Buy ≤ 53,09 USD) und vergibt 6,2 Hold Positive. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Q4-Bericht und Ausblick 2027 am 02.02.2027: Prognose für Transaktionsmarge, EPS und freien Cashflow 2027, Branded-Checkout-Wachstum, Aktienvergütung und Rückkäufe prüfen. Bis dahin kein Einstieg aus dem Modell-Buy.",
+      "sources": [
+        {
+          "title": "PayPal Q3 2026 earnings release (8-K EX-99.1)",
+          "published_at": "2026-10-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000086/pypl3q-26earningsrelease.htm"
+        },
+        {
+          "title": "PayPal sees 2027 resembling 2026 (UBS Global Technology conference, MarketBeat)",
+          "published_at": "2026-12-02",
+          "url": "https://www.tradingview.com/news/marketbeat:bfd91904b094b:0-paypal-sees-2027-resembling-2026-as-it-invests-in-checkout-and-cuts-costs/"
+        },
+        {
+          "title": "PayPal at Wells Fargo TMT Summit, Dec. 8 2026 (Quartr summary)",
+          "published_at": "2026-12-08",
+          "url": "https://www.tradingview.com/news/urn:summary_document_transcript:quartr.com:5141110:0-pypl-financial-services-checkout-upgrades-and-reinvested-savings-anchor-the-multi-year-growth-transformation/"
+        }
+      ],
+      "objections": [
+        {
+          "id": "PYPL-OUTLOOK",
+          "severity": "major",
+          "status": "open",
+          "message": "Das Modell-Buy beruht auf berichtetem Cashflow, während das Management für 2027 kein Wachstum und höhere Reinvestitionen ankündigt; der nachhaltige Cashflow nach Aktienvergütung liegt eher bei 5,0 als bei 5,4 Mrd. USD.",
+          "resolution_required": "Ausblick 2027 vom 02.02.2027 auswerten, Cashflow nach Aktienvergütung für 2027 belegen und die Bewertung danach neu prüfen."
+        }
+      ]
+    },
+    "CNX": {
+      "issuer": "CNX Resources",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 5,6/10 (Hold Positive). Basis: 0,46 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 10,0 % ohne Wachstum = 31,17 USD je Aktie; Kurs 35,17 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Strong Buy (8,80). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 24,93 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard CNX, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/cnx-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "CNX-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 5,6/10 Hold Positive; Basiswert 31,17 USD, Buy ≤ 24,93 USD bei Kurs 35,17 USD. Das Modell-Strong Buy (8,80) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "GEN": {
+      "issuer": "Gen Digital",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 5,8/10 (Hold Positive). Basis: 1,60 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 9,5 % ohne Wachstum = 27,93 USD je Aktie; Kurs 32,12 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (8,38). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 22,34 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard GEN, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/gen-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "GEN-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 5,8/10 Hold Positive; Basiswert 27,93 USD, Buy ≤ 22,34 USD bei Kurs 32,12 USD. Das Modell-Buy (8,38) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "INTU": {
+      "issuer": "Intuit",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 6,6/10 (Hold Positive). Basis: 7,00 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 9,5 % ohne Wachstum = 274,94 USD je Aktie; Kurs 283,00 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (8,38). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 219,95 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard INTU, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/intu-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "INTU-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 6,6/10 Hold Positive; Basiswert 274,94 USD, Buy ≤ 219,95 USD bei Kurs 283,00 USD. Das Modell-Buy (8,38) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "BKNG": {
+      "issuer": "Booking Holdings",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 6,0/10 (Hold Positive). Basis: 8,64 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 9,5 % ohne Wachstum = 120,78 USD je Aktie; Kurs 151,32 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (8,30). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 96,62 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard BKNG, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/bkng-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "BKNG-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 6,0/10 Hold Positive; Basiswert 120,78 USD, Buy ≤ 96,62 USD bei Kurs 151,32 USD. Das Modell-Buy (8,30) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "DECK": {
+      "issuer": "Deckers Brands",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 6,4/10 (Hold Positive). Basis: 1,00 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 9,0 % ohne Wachstum = 82,12 USD je Aktie; Kurs 74,62 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (8,12). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 65,69 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard DECK, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/deck-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "DECK-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 6,4/10 Hold Positive; Basiswert 82,12 USD, Buy ≤ 65,69 USD bei Kurs 74,62 USD. Das Modell-Buy (8,12) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "MU": {
+      "issuer": "Micron Technology",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 4,6/10 (Hold Negative). Basis: 45,00 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 11,0 % ohne Wachstum = 356,66 USD je Aktie; Kurs 737,86 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (8,07). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 285,32 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard MU, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/mu-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "MU-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 4,6/10 Hold Negative; Basiswert 356,66 USD, Buy ≤ 285,32 USD bei Kurs 737,86 USD. Das Modell-Buy (8,07) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "TTD": {
+      "issuer": "The Trade Desk",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 4,2/10 (Hold Negative). Basis: 0,35 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 10,0 % ohne Wachstum = 7,44 USD je Aktie; Kurs 14,85 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,75). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 5,95 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard TTD, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/ttd-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "TTD-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 4,2/10 Hold Negative; Basiswert 7,44 USD, Buy ≤ 5,95 USD bei Kurs 14,85 USD. Das Modell-Buy (7,75) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "MO": {
+      "issuer": "Altria",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 5,6/10 (Hold Positive). Basis: 9,00 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 7,5 % ohne Wachstum = 71,90 USD je Aktie; Kurs 77,22 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,72). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 57,51 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard MO, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/mo-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "MO-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 5,6/10 Hold Positive; Basiswert 71,90 USD, Buy ≤ 57,51 USD bei Kurs 77,22 USD. Das Modell-Buy (7,72) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "ENS": {
+      "issuer": "EnerSys",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 6,2/10 (Hold Positive). Basis: 0,48 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 9,5 % ohne Wachstum = 136,71 USD je Aktie; Kurs 133,21 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,23). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 109,36 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard ENS, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/ens-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "ENS-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 6,2/10 Hold Positive; Basiswert 136,71 USD, Buy ≤ 109,36 USD bei Kurs 133,21 USD. Das Modell-Buy (7,23) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "BBW": {
+      "issuer": "Build-A-Bear Workshop",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 5,4/10 (Hold Negative). Basis: 0,03 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 10,0 % ohne Wachstum = 24,49 USD je Aktie; Kurs 21,08 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,18). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 19,59 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard BBW, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/bbw-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "BBW-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 5,4/10 Hold Negative; Basiswert 24,49 USD, Buy ≤ 19,59 USD bei Kurs 21,08 USD. Das Modell-Buy (7,18) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "SSD": {
+      "issuer": "Simpson Manufacturing",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 4,8/10 (Hold Negative). Basis: 0,42 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 8,0 % ohne Wachstum = 128,87 USD je Aktie; Kurs 190,22 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,17). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 103,09 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard SSD, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/ssd-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "SSD-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 4,8/10 Hold Negative; Basiswert 128,87 USD, Buy ≤ 103,09 USD bei Kurs 190,22 USD. Das Modell-Buy (7,17) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
+        }
+      ]
+    },
+    "BIRK": {
+      "issuer": "Birkenstock",
+      "as_of": "2026-12-10",
+      "thesis": "[Sicher] Scorecard vom 10.12.2026: 5,2/10 (Hold Negative). Basis: 0,30 Mrd. USD Eigenkapital-Cashflow nach Aktienvergütung bei 9,0 % ohne Wachstum = 20,20 USD je Aktie; Kurs 25,67 USD.",
+      "counterargument": "[Sicher] Das automatische Modell zeigt Buy (7,10). Die Karte stützt das nicht: Der Kurs liegt über der Buy-Grenze von 16,16 USD. Nicht getestet / manuelle Entscheidung.",
+      "next_check": "Nächsten Quartalsbericht aus der Primärquelle auswerten und die Scorecard neu rechnen.",
+      "sources": [
+        {
+          "title": "InvestorAce scorecard BIRK, Dec 10, 2026",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/Usubillaga/InvestorAce/blob/main/earnings/birk-scorecard-2026-12-10.png"
+        }
+      ],
+      "objections": [
+        {
+          "id": "BIRK-SCORECARD",
+          "severity": "major",
+          "status": "open",
+          "message": "Scorecard vom 10.12.2026: 5,2/10 Hold Negative; Basiswert 20,20 USD, Buy ≤ 16,16 USD bei Kurs 25,67 USD. Das Modell-Buy (7,10) ist durch die Karte nicht gedeckt. Nicht getestet / manuelle Entscheidung vom 10.12.2026.",
+          "resolution_required": "Nach dem nächsten Bericht Karte neu rechnen; Einwand schließen, wenn die Karte mindestens 7,0 ergibt und der Kurs bei oder unter der Buy-Grenze liegt."
         }
       ]
     }

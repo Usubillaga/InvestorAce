@@ -1213,6 +1213,8 @@ TRANSLATIONS['de'].update({
     'category coverage': 'Abdeckung der Kategorien',
     'Category coverage': 'Abdeckung der Kategorien',
     'Model band only': 'Ungeprüfte Modellklasse',
+    'Model (overruled):': 'Modell (überstimmt):',
+    'Scorecard label · owner decision, not tested': 'Label der Scorecard · Entscheidung des Eigentümers, nicht getestet',
     'Score completeness and review': 'Score-Vollständigkeit und Prüfung',
     'Model scores require all eight contributions at their original weights. Coverage measures numeric availability, not source verification. Arithmetic bounds assign missing categories zero to ten; they are not forecasts or confidence intervals.':
         'Modellscores benötigen alle acht Beiträge mit ihren ursprünglichen Gewichten. Die Abdeckung misst die Verfügbarkeit von Zahlen und bestätigt keine Quellenprüfung. Die rechnerischen Grenzen setzen fehlende Kategorien mit null bis zehn an; sie sind keine Prognosen oder Konfidenzintervalle.',
@@ -1240,6 +1242,8 @@ TRANSLATIONS['es'].update({
     'category coverage': 'cobertura de categorías',
     'Category coverage': 'Cobertura de categorías',
     'Model band only': 'Categoría del modelo sin revisar',
+    'Model (overruled):': 'Modelo (anulado):',
+    'Scorecard label · owner decision, not tested': 'Etiqueta de la tarjeta · decisión del propietario, sin probar',
     'Score completeness and review': 'Integridad y revisión del score',
     'Model scores require all eight contributions at their original weights. Coverage measures numeric availability, not source verification. Arithmetic bounds assign missing categories zero to ten; they are not forecasts or confidence intervals.':
         'Los scores requieren las ocho contribuciones con sus pesos originales. La cobertura mide la disponibilidad numérica y no certifica fuentes. Los límites aritméticos asignan de cero a diez a las categorías ausentes; no son pronósticos ni intervalos de confianza.',
