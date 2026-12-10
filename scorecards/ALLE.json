@@ -1,0 +1,109 @@
+{
+ "ticker": "ALLE",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Allegion",
+ "headline": "7% organic growth and a raised guide, but at $183 you pay twice the no-growth value.",
+ "price": 183.12,
+ "price_line": "$183.12  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.8,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.17B",
+    "change": "+9.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic revenue growth",
+    "value": "7.2%",
+    "change": "Americas-led",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted operating margin",
+    "value": "24.7%",
+    "change": "+0.6 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$2.60",
+    "change": "+13%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$2.59",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Available cash flow (9M)",
+    "value": "$539M",
+    "change": "+11%",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP includes $19.9M of tariff refunds. International organic revenue −0.2%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 85.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.6,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.7,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.8,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY26 adjusted net income ≈$0.78B × 90% cash conversion (company target 85–95%)."
+ },
+ "chart": {
+  "title": "AVAILABLE CASH FLOW",
+  "subtitle": "USD m, nine months  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 485.2,
+    "text": "$485M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 539.4,
+    "text": "$539M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 revenue +9.5–10.5%, organic +5–6%, adjusted EPS $9.05–9.10 (raised).",
+   "Balance  •  Long-term debt $2.03B vs. cash $0.39B (Sep 30).",
+   "Returns  •  Q3 buybacks ≈$120M; dividend $0.55 a quarter.",
+   "Watch  •  Non-residential construction cycle, Europe volumes, acquisitions."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ 85.6M guided diluted shares; no growth. Stock pay is not shown separately in the release.",
+ "sources": "Allegion Q3 2026 release (8-K EX-99.1, Oct 22, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Base uses the company's cash-conversion range; stock pay is inside adjusted net income as an expense."
+}

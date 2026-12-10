@@ -1,0 +1,109 @@
+{
+ "ticker": "CVX",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Chevron",
+ "headline": "Brent at $97 nearly triples earnings, but the price needs oil to stay this high.",
+ "price": 210.48,
+ "price_line": "$210.48  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.4,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Earnings",
+    "value": "$9.92B",
+    "change": "+180%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$5.28",
+    "change": "+185%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cash flow from operations",
+    "value": "$16.0B",
+    "change": "+71%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$12.0B",
+    "change": "+143%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Production",
+    "value": "3,980 kboe/d",
+    "change": "−3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Average Brent",
+    "value": "$97/bbl",
+    "change": "+41%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Record US refinery throughput. Production hit by the Middle East conflict and lower entitlements at high prices."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION (CYCLE)",
+  "shares_m": 1961,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 12,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 20,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 30,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = FCF at ≈$70 Brent with Hess included. At today's oil the run rate is far higher; that is the bet."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 11.067,
+    "text": "$11.1B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 28.549,
+    "text": "$28.5B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Net debt down $7.8B in Q3; net debt 0.4× cash flow.",
+   "Returns  •  9M buybacks $8.2B; dividend $1.78 a quarter.",
+   "Growth  •  Venezuela JVs plan $7B over five years; Bakken midstream costs cut ≈50%.",
+   "Risk  •  Oil price normalization, Middle East supply, Venezuela politics."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ ≈1,961M diluted shares (earnings ÷ EPS); no growth. Stock pay is small and not deducted.",
+ "sources": "Chevron Q3 2026 release (8-K EX-99.1, Oct 30, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Mid-cycle oil price is an assumption. Diluted shares derived as $9,924M ÷ $5.06."
+}

@@ -1,0 +1,115 @@
+{
+ "ticker": "MKC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "McCormick",
+ "headline": "Sales +17% from Mexico and margins up, but organic growth is 2% and a giant merger is pending.",
+ "price": 48.06,
+ "price_line": "$48.06  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Aug 31",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2.02B",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic sales growth",
+    "value": "1.9%",
+    "change": "price-led",
+    "tone": "neu"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "39.3%",
+    "change": "+1.9 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.86",
+    "change": "+1%",
+    "tone": "neu"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$0.36",
+    "change": "−57%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "$599M",
+    "change": "+43%",
+    "tone": "pos"
+   }
+  ],
+  "note": "McCormick de Mexico added 14% of sales. GAAP EPS hit by $0.50 of special charges and impairments."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION (STANDALONE)",
+  "shares_m": 269.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.75,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.9,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.05,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = McCormick alone: FY26 adjusted profit ≈$0.83B as cash less ≈$0.05B stock pay. Unilever Foods deal not valued."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M FY26 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 0.5988,
+    "text": "$0.60B"
+   },
+   {
+    "label": "Less capex",
+    "value": 0.4676,
+    "text": "$0.47B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.4331,
+    "text": "$0.43B",
+    "highlight": true
+   }
+  ],
+  "note": "$730M paid for McCormick de Mexico; short-term borrowings +$959M."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  Combination with Unilever Foods (≈$20B revenue together); ≈$600M cost synergies targeted.",
+   "Guide  •  FY26 sales +13–17%, organic +1–3%, adjusted EPS $3.05–3.13 (reaffirmed).",
+   "Balance  •  Debt $5.0B (short-term $2.1B) vs. cash $0.33B (Aug 31).",
+   "Risk  •  Deal terms change share count and debt; volume fell 1% in Consumer."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 269.4M Q3 diluted shares; no growth. Standalone only, before the Unilever Foods deal.",
+ "sources": "McCormick Q3 2026 release (8-K EX-99.1, Oct 1, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "The deal's share and debt terms are not in this release, so the card values McCormick alone. Stock pay from the 9M cash-flow statement."
+}

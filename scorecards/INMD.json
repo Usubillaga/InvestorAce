@@ -1,0 +1,109 @@
+{
+ "ticker": "INMD",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "InMode",
+ "headline": "Half the market value is cash, but sales are flat and margins keep falling.",
+ "price": 12.36,
+ "price_line": "$12.36  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.3,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$92.1M",
+    "change": "−1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Consumables and service",
+    "value": "$19.3M",
+    "change": "−3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "78%",
+    "change": "flat",
+    "tone": "neu"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "value": "22%",
+    "change": "−3 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$0.32",
+    "change": "−6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow (9M)",
+    "value": "$47.2M",
+    "change": "−24%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Gross margin includes ≈1 pt from a one-off US tariff refund. Asia revenue reached a record."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 59,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.04,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.065,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.09,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = ≈$55M FCF after stock pay plus interest on the $513M cash pile. Cash ≈$8.70 per share."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, nine months  |  before stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 62.1,
+    "text": "$62.1M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 47.2,
+    "text": "$47.2M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Cash, deposits and securities $512.7M (Sep 30), no debt.",
+   "Guide  •  2026 revenue $365–375M, non-GAAP EPS $1.29–1.34 (reaffirmed).",
+   "Risk  •  US sales-team restructuring and higher costs weigh on margins \"for the foreseeable future\".",
+   "Watch  •  Morpheus8 Max launch, Special Committee review costs, use of the cash."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈59M diluted shares (net income ÷ EPS); no growth. Cash earns its interest inside FCF.",
+ "sources": "InMode Q3 2026 release (6-K EX-99.1, Nov 12, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "Diluted shares derived as $18.9M ÷ $0.32. The no-growth method values cash only through its interest, which understates a large cash balance."
+}

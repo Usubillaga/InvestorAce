@@ -1,0 +1,115 @@
+{
+ "ticker": "NFLX",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Netflix",
+ "headline": "Margin up 6 points and $12B of free cash, but ads disappoint and growth slows to 12%.",
+ "price": 59.82,
+ "price_line": "$59.82  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.8,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$12.87B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating margin",
+    "value": "34.6%",
+    "change": "+6.4 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$3.66B",
+    "change": "+44%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.87",
+    "change": "+49%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$2.88B",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock compensation",
+    "value": "$134M",
+    "change": "+65%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q3 margin helped by expense timing. 2026 ad revenue now ≈$2.7B vs. ≈$3B expected. Diluted shares 4,195M (−3%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 4195,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 10.5,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 13.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 16.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 2026 FCF forecast ≈$12.0B less ≈$0.55B stock pay, plus one year of growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 10.196,
+    "text": "$10.20B"
+   },
+   {
+    "label": "Less capex",
+    "value": 9.503,
+    "text": "$9.50B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 9.097,
+    "text": "$9.10B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks $10.8B, more than free cash flow."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q4 revenue $13.4B, margin 26.0%; 2026 revenue $51.1B (+13%), margin 31.5%, FCF ≈$12.0B.",
+   "Balance  •  Debt $15.1B vs. cash $8.2B; net debt $7.1B (Sep 30).",
+   "Risk  •  Ad tools roll out slower; Q4 includes ≈120 bp of headcount-cut costs.",
+   "Watch  •  Ad revenue, 2027 margin target, stock down 45% from its $109 high."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 4,195M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Netflix Q3 2026 shareholder letter (8-K EX-99.1, Oct 20, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
+ "notes": "2026 stock pay ≈$0.55B extrapolated from 9M $405M. Prices are after the share split shown in the build."
+}
