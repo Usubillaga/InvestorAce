@@ -1,0 +1,109 @@
+{
+ "ticker": "AMGN",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Amgen",
+ "headline": "Revenue +8% with 17 fast growers, but $54B of debt and biosimilars eat into older drugs.",
+ "price": 471.71,
+ "price_line": "$471.71  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$10.4B",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Repatha sales",
+    "value": "$1,085M",
+    "change": "+37%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Prolia sales",
+    "value": "$632M",
+    "change": "−45%",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$7.08",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$6.45",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$3.65B",
+    "change": "−14%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q3 2025 cash flow benefited from rebate timing. Seventeen products annualize above $1B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 546,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 9.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 11.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 13.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = 9M FCF pace ($11.5B a year) less ≈$0.5B stock pay (estimate). No growth."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 7.139,
+    "text": "$7.14B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 8.62,
+    "text": "$8.62B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 revenue $38.9–39.7B, non-GAAP EPS $22.90–23.70, capex ≈$2.6B.",
+   "Balance  •  Debt $54.0B vs. cash $13.2B (Sep 30); buybacks capped at $3.0B.",
+   "Risk  •  Prolia biosimilars, Medicare price setting (Enbrel), Otezla −18%.",
+   "Watch  •  MariTide obesity data; US Opdivo biosimilar launch agreed for Oct 2028."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 546M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Amgen Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Opdivo biosimilar settlement release (Nov 24, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Stock pay ≈$0.5B is an estimate; it is not in the release text read. FCF = operating cash flow less capital expenditures (company definition)."
+}

@@ -1,0 +1,109 @@
+{
+ "ticker": "INGR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Ingredion",
+ "headline": "Specialty volumes keep growing, but Argo costs cut profit by a fifth and the guide again.",
+ "price": 85.64,
+ "price_line": "$85.64  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1,792M",
+    "change": "−1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted operating income",
+    "value": "$206M",
+    "change": "−19%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Texture & Healthful op. income",
+    "value": "$95M",
+    "change": "−10%",
+    "tone": "neg"
+   },
+   {
+    "metric": "U.S./Canada op. income",
+    "value": "$52M",
+    "change": "−36%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$2.23",
+    "change": "−15%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$2.28",
+    "change": "−17%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Excluding the Pakistan business sold this year, net sales rose 2%. Texture & Healthful volume grew for a 10th straight quarter."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 63.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.3,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.6,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = ≈$605M adjusted net income less ≈$150M capex above depreciation. 2026 FCF is only ≈$0.2–0.3B."
+ },
+ "chart": {
+  "title": "OPERATING CASH FLOW",
+  "subtitle": "USD m, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 539,
+    "text": "$539M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 389,
+    "text": "$389M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 adjusted EPS $9.25–9.70 (cut); cash from operations $650–750M; capex $450–490M.",
+   "Balance  •  Debt $1.78B vs. cash $0.99B (Sep 30); $100M buyback target for 2026.",
+   "Deal  •  Pending acquisition of Tate & Lyle: integration planning under way; adds debt and execution risk.",
+   "Risk  •  Argo plant costs, tapioca prices, softer food and drink demand."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ 63.7M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Ingredion Q3 2026 release (8-K EX-99, Nov 5, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Adjusted net income derived as ≈$9.50 adjusted EPS × 63.7M shares. Debt adds short-term borrowings $533M and long-term debt $1,242M. Tate & Lyle deal terms not valued."
+}
