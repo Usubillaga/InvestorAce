@@ -1,0 +1,114 @@
+{
+ "ticker": "AAOI",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Applied Optoelectronics",
+ "headline": "Sales more than doubled; the build-out is paid with new shares.",
+ "price": 34.95,
+ "price_line": "$34.95  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 3.6,
+ "fx_eur": {
+  "per_eur": 1.0762,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$269.9M",
+    "change": "+128%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Datacenter revenue",
+    "value": "$155.6M",
+    "change": "+254%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$6.3M",
+    "change": "vs −$17.9M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "−$76.7M",
+    "change": "vs −$144.9M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Capex + prepayments (9M)",
+    "value": "$1.11B",
+    "change": "vs $125M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Shares sold (9M, net)",
+    "value": "$1.59B",
+    "change": "vs $343M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q4 guide: revenue $385–420M, non-GAAP EPS $0.48–0.63 on ~96M shares."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 96,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.03,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.15,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.4,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Hypothetical: Base = Q4-guided non-GAAP profit run rate (~$210M) less stock pay and tax, with capex at maintenance."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW (REPORTED)",
+  "subtitle": "USD bn  |  OCF less capex and equipment prepayments",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -0.113,
+    "text": "−$0.11B"
+   },
+   {
+    "label": "FY25",
+    "value": -0.354,
+    "text": "−$0.35B"
+   },
+   {
+    "label": "9M 2026",
+    "value": -1.186,
+    "text": "−$1.19B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Dilution  •  New $550M at-the-market share program (Nov 17) after $1.59B raised in 9M.",
+   "Capacity  •  >500K 800G/1.6T units/month by end-2026; US expansion delayed by power hookups.",
+   "Customer  •  Multi-year Tier 1 hyperscaler agreement; warrants issued to a customer.",
+   "Watch  •  Gross margin (28%), customer concentration, cash burn vs. new share sales."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ~96M shares (Q4 guide); no growth. All scenarios assume a cash-positive steady state not yet reached.",
+ "sources": "AOI Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 10-Q (Nov 5, 2026), equity distribution agreement (8-K, Nov 17, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FY24–FY25 FCF from the build's annual series. 9M FCF = OCF −76.7 − capex 702.1 − equipment prepayments 406.9 (derived)."
+}

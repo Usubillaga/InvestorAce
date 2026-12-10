@@ -1,0 +1,119 @@
+{
+ "ticker": "TEM",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Tempus AI",
+ "headline": "Revenue +23% and EBITDA turned positive, but cash is still burned.",
+ "price": 55.75,
+ "price_line": "$55.75  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 3.4,
+ "fx_eur": {
+  "per_eur": 1.0762,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$411.5M",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Data & Applications",
+    "value": "$108.1M",
+    "change": "+33%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$25.6M",
+    "change": "vs $1.5M",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net loss",
+    "value": "−$14.9M",
+    "change": "vs −$80.0M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "−$71.6M",
+    "change": "vs −$181.3M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Stock compensation (9M)",
+    "value": "$154.9M",
+    "change": "+95%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Net loss includes a $42.8M unrealized gain on securities. 9M FCF after stock pay ≈ −$262M (derived)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 197,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.05,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.15,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.48,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Hypothetical: Base = FY26 revenue $1.6B at ~9% FCF margin after stock pay; Bull = $3.2B at 15%. Today it is negative."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW (REPORTED)",
+  "subtitle": "USD bn  |  before stock pay; all years negative",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": -0.249,
+    "text": "−$0.25B"
+   },
+   {
+    "label": "FY24",
+    "value": -0.211,
+    "text": "−$0.21B"
+   },
+   {
+    "label": "FY25",
+    "value": -0.245,
+    "text": "−$0.25B"
+   },
+   {
+    "label": "9M 2026",
+    "value": -0.108,
+    "text": "−$0.11B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Convertibles $1.17B vs. cash and securities $0.85B (Sep 30), before Personalis.",
+   "Deal  •  Personalis closed Dec 1: ≈$600M cash (new Ares loan) + ≈$900M in new shares.",
+   "Guide  •  FY26 revenue $1.60–1.605B (~25%); adjusted EBITDA ~$65M.",
+   "Watch  •  Positive cash flow after stock pay; dilution from deals and stock pay."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈197M shares; no growth. All three scenarios assume margins Tempus has not reached.",
+ "sources": "Tempus Q3 2026 release (8-K EX-99.1, Nov 2, 2026), Personalis closing (8-K EX-99.1, Dec 1, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares ≈197M = 181.3M Q3 weighted average + ≈15–16M issued for Personalis at ≈$56–60 (derived, not from a filing). FY23–FY25 FCF from the build's annual series. 9M FCF = OCF −71.6 − capex 23.7 − capitalized software 12.3."
+}

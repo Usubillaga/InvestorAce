@@ -1,0 +1,114 @@
+{
+ "ticker": "GAW",
+ "exchange": "LSE",
+ "currency": "GBP",
+ "tag": "H1 FY27 TRADING UPDATE",
+ "name": "Games Workshop",
+ "headline": "Superb cash machine, but the price assumes years of growth.",
+ "price": 147.1,
+ "price_line": "£147.10  •  Dec 10, 2026 (InvestorAce build)  |  FY ended May 31, 2026",
+ "score": 5.2,
+ "fx_eur": {
+  "per_eur": 0.8335,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "FY 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "£659.7M",
+    "change": "+6.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Core operating profit",
+    "value": "£245.1M",
+    "change": "+15.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Licensing revenue",
+    "value": "£32.9M",
+    "change": "−37%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Basic EPS",
+    "value": "624.0p",
+    "change": "+4.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow¹",
+    "value": "£205.8M",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 FY27 core revenue (est.)",
+    "value": "≥£345M",
+    "change": "≥+9%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Dec 8 update: H1 FY27 PBT at least £150M (+6.5%); licensing flat at ≥£16M. No borrowings."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 33.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.18,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.215,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.25,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY26 FCF plus ~5% for the H1 FY27 profit rise. Share pay is small (£1.3M)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW¹",
+  "subtitle": "GBP bn  |  after capex, product development and leases",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.164,
+    "text": "£0.16B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.194,
+    "text": "£0.19B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.206,
+    "text": "£0.21B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Cash £182.9M, no borrowings (May 31, 2026); dividends £160.1M paid.",
+   "Next  •  Half-year report on Jan 12, 2027.",
+   "Risk  •  Licensing fell to £32.9M from £52.5M; US tariffs on goods made in the UK.",
+   "Watch  •  Core growth above ~9% is what the price needs; dividend cut to 485p from 520p."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex, product development and lease payments, plus interest received (derived). Value = FCF ÷ rate ÷ 33.1M shares; no growth.",
+ "sources": "Games Workshop FY2026 results (RNS, Jul 2026) and trading update (RNS, Dec 8, 2026) via Investegate, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FY24–FY25 FCF from the build's annual series; FY26 FCF = 267.7 − 32.4 − 17.0 − 15.0 + 2.5 (derived). Shares = FY26 weighted average 33.0M rounded up for options."
+}
