@@ -1,0 +1,54 @@
+{
+ "ticker": "BIRK", "exchange": "NYSE", "currency": "USD", "tag": "Q4 / FY26 UPDATE",
+ "name": "Birkenstock",
+ "headline": "Growth holds outside the U.S. Little of the profit reaches owners as cash.",
+ "price": 25.67,
+ "price_line": "$25.67  •  Dec 10, 2026 (InvestorAce build)  |  FY26 ended Sep 30, reported Dec 10",
+ "score": 5.2,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q4 & FY26 RESULTS (EUR)",
+  "rows": [
+   {"metric": "Q4 revenue", "value": "€610M", "change": "+16%", "tone": "pos"},
+   {"metric": "Q4 gross margin (incl. refunds)", "value": "59.2%", "change": "+1.1 pp", "tone": "pos"},
+   {"metric": "Q4 adjusted EBITDA", "value": "€181M", "change": "+23%", "tone": "pos"},
+   {"metric": "FY26 revenue", "value": "€2,350M", "change": "+12%", "tone": "pos"},
+   {"metric": "FY26 net profit", "value": "€327M", "change": "−6%", "tone": "neg"},
+   {"metric": "FY26 operating cash flow", "value": "€427M", "change": "+11%", "tone": "pos"}
+  ],
+  "note": "FY27 guide: Americas flat after a U.S. reset (too reliant on the Boston clog); total +5–6% cc."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 165,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.22, "rate": 0.10},
+   {"name": "Base", "fcf_bn": 0.30, "rate": 0.09},
+   {"name": "Bull", "fcf_bn": 0.40, "rate": 0.085}
+  ],
+  "condition": "USD equity FCF after capex, leases and interest; Base assumes inventory stops absorbing cash."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY", "subtitle": "FY26 cash bridge, EUR bn",
+  "kind": "bars",
+  "items": [
+   {"label": "Operating cash flow", "value": 0.427, "text": "€0.43B"},
+   {"label": "Less capex", "value": 0.314, "text": "€0.31B"},
+   {"label": "Less lease principal", "value": 0.261, "text": "€0.26B"},
+   {"label": "Less interest paid", "value": 0.213, "text": "€0.21B", "highlight": true}
+  ],
+  "note": "IFRS: interest and lease payments sit in financing cash flow, so they are deducted here."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  Net leverage 2.2x (1.5x a year ago) after €661M of buybacks; borrowings €1.60B.",
+   "FY27 guide  •  Revenue €2,530–2,560M; adj. EBITDA ≥€790M; adj. EPS €2.15–2.30.",
+   "Buyback  •  Up to $200M in FY27; shares 165M vs. 184M a year ago.",
+   "Watch  •  U.S. allocation reset, APAC growth (+29% cc) and inventory."
+  ]
+ },
+ "footnote": "Value = annual equity FCF in USD ÷ rate ÷ 165M shares outstanding (Sep 30); no growth. Base ≈ €0.28B at 1.0788.",
+ "sources": "Birkenstock Q4/FY26 release (6-K EX-99.1, Dec 10, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Bridge derived from the release's cash flow statement (capex ≈€113M, lease principal €53.2M, interest €48.2M). The €14.6M tax-receivable payment is not deducted. Prior-year capex not read, so no FCF history is shown."
+}

@@ -1,0 +1,51 @@
+{
+ "ticker": "SSD", "exchange": "NYSE", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "name": "Simpson Manufacturing",
+ "headline": "Solid niche, flat quarter. The price needs growth the cash does not show.",
+ "price": 190.22,
+ "price_line": "$190.22  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 4.8,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Net sales", "value": "$638M", "change": "+2.3%", "tone": "pos"},
+   {"metric": "North America net sales", "value": "$502M", "change": "+3.8%", "tone": "pos"},
+   {"metric": "Gross margin", "value": "45.7%", "change": "−0.4 pp", "tone": "neg"},
+   {"metric": "Income from operations", "value": "$141M", "change": "+0.2%", "tone": "pos"},
+   {"metric": "Diluted EPS", "value": "$2.68", "change": "+3.9%", "tone": "pos"},
+   {"metric": "9M operating cash flow", "value": "$422M", "change": "+39%", "tone": "pos"}
+  ],
+  "note": "North America growth came mainly from price increases, not from volume."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 40.74,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.32, "rate": 0.09},
+   {"name": "Base", "fcf_bn": 0.42, "rate": 0.08},
+   {"name": "Bull", "fcf_bn": 0.50, "rate": 0.075}
+  ],
+  "condition": "Price is above even Bull: it pays for growth and a housing recovery in advance."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  FY24–25 carried heavy plant capex",
+  "kind": "columns",
+  "items": [
+   {"label": "FY23", "value": 0.32}, {"label": "FY24", "value": 0.14}, {"label": "FY25", "value": 0.28},
+   {"label": "TTM Q3’26", "value": 0.48, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Balance  •  Cash $491M vs. debt $305M (Sep 30): net cash ≈$186M.",
+   "FY26 guide  •  Operating margin 20.0–20.5% incl. an $11M land-sale gain.",
+   "Capital return  •  $66M bought back in Q3; new $1.0B authorization; $0.30 dividend.",
+   "Watch  •  U.S. housing starts, steel costs and Europe volumes."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and ≈$20M stock compensation. Value = equity FCF ÷ rate ÷ 40.74M Q3 diluted shares; no growth.",
+ "sources": "Simpson Q3 2026 release (8-K EX-99.1, Oct 26, 2026), Q3 2026 10-Q, FY25 10-K, InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived; TTM capex ($81M) is below the 2024–25 build-out level, so Base is set below TTM."
+}
