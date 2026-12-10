@@ -95,7 +95,8 @@ jobs:
         run: |
           git config user.name  "investorace-bot"
           git config user.email "investorace-bot@users.noreply.github.com"
-          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* backtests/breadth_top.* backtests/divergence.* backtests/regime_nowcast.* backtests/vix_oscillator.* backtests/hammer.* backtests/weinstein.* backtests/owner_earnings.* backtests/buffettology.* backtests/growth_base.* backtests/growth_persistence.* backtests/growth_quality.* backtests/growth_value.* backtests/panic_growth.* backtests/sector_dispersion.* backtests/ttm_study.* backtests/pit_growth.* backtests/knife_filter.* backtests/stooq_probe.* backtests/trend_gate.* backtests/sell_stage4.* 2>/dev/null || true
+          # Add the whole folder: a per-study list aborted the add (nothing saved) when one pattern matched no file.
+          git add -A -- backtests/
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "research study: results $(date -u +%F)"
           git push origin "HEAD:refs/heads/${{ github.ref_name }}"

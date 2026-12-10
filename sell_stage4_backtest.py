@@ -208,7 +208,10 @@ def main():
         have = set(raw.columns.get_level_values(0)) if not raw.empty else set()
         for s in part:
             if s in have:
-                fr = raw[s][['Close', 'Adj Close', 'Volume', 'Stock Splits']].dropna(subset=['Close'])
+                cols = [c for c in ('Close', 'Adj Close', 'Volume', 'Stock Splits') if c in raw[s].columns]
+                if not {'Close', 'Volume'} <= set(cols):   # a failed batch can come back without columns
+                    continue
+                fr = raw[s][cols].dropna(subset=['Close'])
                 if len(fr) > 300:
                     frames[s] = fr
     r = study(frames, cash, tickers)
