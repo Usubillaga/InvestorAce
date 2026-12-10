@@ -1,0 +1,51 @@
+{
+ "ticker": "CMCSA", "exchange": "NASDAQ", "currency": "USD", "tag": "Q3 2026 UPDATE",
+ "name": "Comcast",
+ "headline": "Cheap on cash flow. Broadband is still shrinking.",
+ "price": 26.47,
+ "price_line": "$26.47  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 6.3,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue (pro forma +0.5%)", "value": "$29.30B", "change": "−6.1%", "tone": "neg"},
+   {"metric": "Adjusted EBITDA", "value": "$9.11B", "change": "−5.8%", "tone": "neg"},
+   {"metric": "Residential C&P adj. EBITDA", "value": "$6.11B", "change": "−5.8%", "tone": "neg"},
+   {"metric": "Adjusted EPS", "value": "$1.07", "change": "−4.0%", "tone": "neg"},
+   {"metric": "Free cash flow", "value": "$4.21B", "change": "−14.8%", "tone": "neg"},
+   {"metric": "Domestic broadband net adds", "value": "−144K", "change": "vs. −91K", "tone": "neg"}
+  ],
+  "note": "Bright spots: wireless lines +368K, Peacock EBITDA $261M, Business Services +2.7%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 3562,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 9.5, "rate": 0.11},
+   {"name": "Base", "fcf_bn": 12.0, "rate": 0.10},
+   {"name": "Bull", "fcf_bn": 14.0, "rate": 0.09}
+  ],
+  "condition": "Base assumes broadband losses slow; NBCU/Sky spin-off changes the share math in ≈2027."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Includes Versant until Jan 2, 2026",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 11.26}, {"label": "FY25", "value": 17.95},
+   {"label": "TTM Q3’26", "value": 15.68, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  $79.8B net debt (debt $87.4B, cash $7.6B); buybacks paused until the spin-off.",
+   "Catalyst  •  Tax-free spin-off of NBCUniversal and Sky, announced Jun 29; ≈1 year.",
+   "Dividend  •  $1.2B paid in Q3; capex $3.1B, flat YoY.",
+   "Watch  •  Broadband losses, wireless conversion and theme-park softness."
+  ]
+ },
+ "footnote": "¹ Company FCF (OCF less capex and software) less share-based compensation. Value = equity FCF ÷ rate ÷ 3,562M Q3 diluted shares; no growth.",
+ "sources": "Comcast Q3 2026 release (8-K EX-99.1, Oct 22, 2026), Q4 2025 release (Jan 29, 2026), spin-off release (Jun 29, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY25 + 9M26 − 9M25, derived; Q3 SBC not reported separately, 9M SBC used. FY25 FCF was lifted by lower cash taxes and still included Versant and Sky Germany; Base is set well below TTM for that reason."
+}

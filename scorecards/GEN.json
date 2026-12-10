@@ -1,0 +1,51 @@
+{
+ "ticker": "GEN", "exchange": "NASDAQ", "currency": "USD", "tag": "Q2 FY27 UPDATE",
+ "name": "Gen Digital",
+ "headline": "Double-digit growth again. Debt and the price leave little room.",
+ "price": 32.12,
+ "price_line": "$32.12  •  Dec 10, 2026 (InvestorAce build)  |  Q2 FY27 ended Oct 2",
+ "score": 5.8,
+ "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "results": {
+  "title": "Q2 FY27 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$1.37B", "change": "+12.2%", "tone": "pos"},
+   {"metric": "Bookings", "value": "$1.35B", "change": "+10.2%", "tone": "pos"},
+   {"metric": "Trust-Based Solutions revenue", "value": "$511M", "change": "+25.9%", "tone": "pos"},
+   {"metric": "Cyber Safety revenue", "value": "$858M", "change": "+5.4%", "tone": "pos"},
+   {"metric": "GAAP diluted EPS", "value": "$0.48", "change": "vs. $0.21", "tone": "pos"},
+   {"metric": "Non-GAAP diluted EPS", "value": "$0.74", "change": "+19%", "tone": "pos"}
+  ],
+  "note": "YTD FCF +47% flatters: the prior-year Q2 operating cash flow was only $116M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 603,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 1.35, "rate": 0.105},
+   {"name": "Base", "fcf_bn": 1.60, "rate": 0.095},
+   {"name": "Bull", "fcf_bn": 1.85, "rate": 0.085}
+  ],
+  "condition": "Price is above Base: it needs FCF after SBC to keep rising past $1.6B while debt falls."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Fiscal years end early April",
+  "kind": "columns",
+  "items": [
+   {"label": "FY25", "value": 1.07}, {"label": "FY26", "value": 1.29},
+   {"label": "TTM Q2 FY27", "value": 1.54, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  $7.53B net debt (debt $8.12B, cash $0.59B); $1.08B due within a year.",
+   "FY27 guide raised  •  Revenue $5.465–5.515B; non-GAAP EPS $2.93–2.98.",
+   "Q3 guide  •  Revenue $1.365–1.390B; non-GAAP EPS $0.73–0.75.",
+   "Watch  •  MoneyLion lending (Instacash losses $129M in H1) and Cyber Safety growth."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation; MoneyLion note originations net of repayments (−$45M TTM) not deducted. Value = equity FCF ÷ rate ÷ 603M Q2 diluted shares; no growth.",
+ "sources": "Gen Digital Q2 FY27 earnings release (8-K EX-99.01, Oct 28, 2026), Q4 FY26 release (May 7, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "TTM = FY26 + H1 FY27 − H1 FY26, derived. Gen gives no FCF guidance; Base is set from TTM, not from a company target."
+}
