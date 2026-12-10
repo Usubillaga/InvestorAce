@@ -1607,3 +1607,5 @@ TRANSLATIONS['es'].update({
     'Wait for trend': 'Esperar tendencia', 'no new entry until the trend turns': 'sin nuevas compras hasta que gire la tendencia',
     'Stage 1 · basing': 'Fase 1 · base', 'Stage 2 · advancing': 'Fase 2 · tendencia alcista',
     'Stage 3 · topping': 'Fase 3 · techo', 'Stage 4 · declining': 'Fase 4 · tendencia bajista', '(weekly)': '(semanal)'})
+TRANSLATIONS['de'].update({'Topping: below a still-rising 40-week average': 'Topbildung: unter noch steigendem 40-Wochen-Durchschnitt'})
+TRANSLATIONS['es'].update({'Topping: below a still-rising 40-week average': 'Techo: por debajo de una media de 40 semanas aún ascendente'})

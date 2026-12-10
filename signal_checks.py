@@ -16,6 +16,9 @@ falling trend is "wait for trend": ranked behind every Buy without it and not op
 new position. Cheap stocks in a falling trend fell 20% or more within 13 weeks in 18.7% of
 cases vs 10.4% (t = 7.1, both halves) at no cost in return; the study's portfolio-drawdown
 check (b) was missed, the user adopted the rule anyway. Label and score are unchanged.
+Extended to stage 3 (topping: close below a still-rising average) by the user's decision the
+same day, from the study's stage table (information, no pass rule): crash rate stage 1 10.1%,
+2 9.2%, 3 16.2%, 4 18.7%; 13-week excess return differences not significant (|t| < 1.5).
 
 Stages (weekly chart, simplified Weinstein): 2 advancing = close above a rising 40-week
 average; 4 declining = close below a falling one; 1 basing = close above a still-falling
@@ -30,6 +33,7 @@ import stock_scorecard
 
 SMA_WEEKS, SLOPE_WEEKS = 40, 4
 BUY_LABELS = ('Buy', 'Strong Buy')
+WAIT_STAGES = (3, 4)
 STAGES = {1: 'Stage 1 · basing', 2: 'Stage 2 · advancing', 3: 'Stage 3 · topping', 4: 'Stage 4 · declining'}
 
 CSS = """
@@ -61,10 +65,11 @@ def stage(close, sma, sma_before):
 
 
 def gate(label, trend):
-    """Rule G1: WAIT for a Buy/Strong Buy in a falling trend; None when no trend is known."""
+    """Rule G1: WAIT for a Buy/Strong Buy in stage 3 or 4 (weekly); None when no trend is known."""
     if not trend:
         return None
-    return dict(rule='G1', status='WAIT' if label in BUY_LABELS and trend.get('falling') else 'OPEN',
+    below = trend.get('falling') or trend.get('stage') in WAIT_STAGES
+    return dict(rule='G1', status='WAIT' if label in BUY_LABELS and below else 'OPEN',
                 stage=trend.get('stage'), close=trend.get('close'), sma40=trend.get('sma40'),
                 sma40_4w_ago=trend.get('sma40_4w_ago'), week=trend.get('week'))
 
@@ -126,6 +131,9 @@ def html(ticker, item, trend, currency, folder=None):
         out.append('<span class="signal-check trap">▼ Falling trend: below a falling 40-week average'
                    f' ({_money(tr["sma40"])})'
                    + (' · no new entry until the trend turns' if waiting(item) else '') + '</span>')
+    elif c['trend'] and c['trend'].get('stage') == 3 and waiting(item):
+        out.append('<span class="signal-check trap">Topping: below a still-rising 40-week average'
+                   f' ({_money(c["trend"]["sma40"])}) · no new entry until the trend turns</span>')
     if c['trend'] and c['trend'].get('stage') in STAGES:
         out.append('<span class="signal-check stage">' + STAGES[c['trend']['stage']] + ' (weekly)</span>')
     return ''.join(out)
