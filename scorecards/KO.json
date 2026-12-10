@@ -1,0 +1,115 @@
+{
+ "ticker": "KO",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Coca-Cola",
+ "headline": "Volume +5% and a raised guide, but at $95 you pay twice the no-growth value.",
+ "price": 94.94,
+ "price_line": "$94.94  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Oct 2",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenues",
+    "value": "$13.4B",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic revenues",
+    "value": "7%",
+    "change": "growth",
+    "tone": "pos"
+   },
+   {
+    "metric": "Unit case volume",
+    "value": "+5%",
+    "change": "global",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable operating margin",
+    "value": "32.9%",
+    "change": "+1.0 pt",
+    "tone": "pos"
+   },
+   {
+    "metric": "EPS",
+    "value": "$0.93",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable EPS",
+    "value": "$0.91",
+    "change": "+11%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Concentrate shipments ran 2 points ahead of volume (timing). 2-pt currency tailwind to EPS."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 4314,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 11.5,
+    "rate": 0.075
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 13.0,
+    "rate": 0.07
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 14.5,
+    "rate": 0.065
+   }
+  ],
+  "condition": "Base = 2026 FCF guide ≥$13.0B less ≈$0.26B stock pay, plus some growth. No growth after that."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 12.471,
+    "text": "$12.47B"
+   },
+   {
+    "label": "Less capex",
+    "value": 11.408,
+    "text": "$11.41B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 11.214,
+    "text": "$11.21B",
+    "highlight": true
+   }
+  ],
+  "note": "2026 guide: ≥$15.2B operating cash, ≈$2.2B capex."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 organic revenue ≥+5%, comparable EPS ≥+11% (raised), FCF ≥$13.0B.",
+   "Balance  •  Debt $41.6B vs. cash and investments $16.6B (Oct 2).",
+   "Risk  •  Q4 includes ≈4% headwind from divestitures; currency tailwinds can reverse.",
+   "Watch  •  Volume vs. price/mix (only +1%), marketing spend, bottler refranchising."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 4,314M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Coca-Cola Q3 2026 release (8-K EX-99.1, Oct 27, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Debt adds long-term debt $36.6B, current maturities $4.9B and notes payable $0.07B. Stock pay ≈$0.26B extrapolated from 9M."
+}

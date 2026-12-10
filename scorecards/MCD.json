@@ -1,0 +1,109 @@
+{
+ "ticker": "MCD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "McDonald's",
+ "headline": "EPS +10% and 2,500 new restaurants, but US comparable sales slipped and guests are fewer.",
+ "price": 283.36,
+ "price_line": "$283.36  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Systemwide sales",
+    "value": "$38B+",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenues",
+    "value": "$7.16B",
+    "change": "+1%",
+    "tone": "neu"
+   },
+   {
+    "metric": "Global comparable sales",
+    "value": "+1.5%",
+    "change": "vs +3.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "US comparable sales",
+    "value": "−0.2%",
+    "change": "guests down",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$3.60B",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$3.51",
+    "change": "+10%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Adjusted EPS $3.57 (+11%). Dividend raised 4% to $1.93 a quarter."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 708,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 6.6,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 7.6,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.6,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = adjusted net income ≈$9.3B × low-to-mid 80% FCF conversion (company target) less stock pay."
+ },
+ "chart": {
+  "title": "ADJUSTED NET INCOME",
+  "subtitle": "USD bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 6.513,
+    "text": "$6.51B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 6.95,
+    "text": "$6.95B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Plan  •  2026 capex ≈$3.7B; ≈2,500 openings (≈700 in the US and big international markets).",
+   "Guide  •  Interest expense +4–6%; tax rate 21–23%; FCF conversion low-to-mid 80%.",
+   "Risk  •  US value fight: negative guest counts; China comparable sales negative.",
+   "Watch  •  US comps after the value push, franchisee health, debt cost."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈708M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "McDonald's Q3 2026 release and supplement (8-K EX-99.1/99.2, Nov 4, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "The release has no cash-flow statement or debt table; Base uses the company's conversion target. Shares derived as $2,486M ÷ $3.51."
+}

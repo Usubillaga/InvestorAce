@@ -1,0 +1,115 @@
+{
+ "ticker": "UNH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "UnitedHealth Group",
+ "headline": "Earnings recover sharply and the guide rises, but revenue has stopped growing.",
+ "price": 347.85,
+ "price_line": "$347.85  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenues",
+    "value": "$112.7B",
+    "change": "−0.4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Medical care ratio",
+    "value": "88.4%",
+    "change": "−1.5 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cost ratio",
+    "value": "12.8%",
+    "change": "−0.7 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$4.56",
+    "change": "+76%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$4.69",
+    "change": "+61%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "$25.1B",
+    "change": "+35%",
+    "tone": "pos"
+   }
+  ],
+  "note": "MCR helped by $610M of favorable prior-period reserve development. UnitedHealthcare served 48.3M people."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 902,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 12,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 17,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 22,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 2026 adjusted earnings ≥$20.50 × 902M (≈$18.5B) as cash less ≈$1.1B stock pay; 9M cash is lumpy."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 25.087,
+    "text": "$25.1B"
+   },
+   {
+    "label": "Less capex",
+    "value": 22.666,
+    "text": "$22.7B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 21.823,
+    "text": "$21.8B",
+    "highlight": true
+   }
+  ],
+  "note": "9M cash flow was helped by timing; Q3 alone was $5.1B (1.2× net income)."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 EPS ≥$19.50, adjusted EPS ≥$20.50 (raised).",
+   "Balance  •  Long-term debt $68.7B vs. cash $25.8B; debt-to-capital 41.7% (Sep 30).",
+   "Risk  •  Medicare Advantage rates and regulation; one-off reserve releases flatter the MCR.",
+   "Watch  •  2027 pricing, MCR without reserve releases, Optum margins."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 902M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "UnitedHealth Group Q3 2026 release (8-K EX-99.1, Oct 13, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "2026 stock pay ≈$1.1B extrapolated from 9M $843M. Debt shown excludes short-term borrowings and current maturities."
+}
