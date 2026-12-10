@@ -1,0 +1,109 @@
+{
+ "ticker": "REGN",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Regeneron",
+ "headline": "Revenue +36% on Dupixent and Sanofi, but nine-month cash flow fell and old EYLEA keeps shrinking.",
+ "price": 1038.91,
+ "price_line": "$1,038.91  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$5.12B",
+    "change": "+36%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Dupixent (Sanofi books)",
+    "value": "$6.5B",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EYLEA HD + EYLEA (US)",
+    "value": "$1.10B",
+    "change": "−1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Libtayo",
+    "value": "$550M",
+    "change": "+51%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$18.45",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$20.07",
+    "change": "+70%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Sanofi collaboration revenue +68% after the development balance was repaid. $1.0B up-front from Sanofi lands in Q4."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 105.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 4.5,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 6.5,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = Q3 earnings pace (≈$7.8B) less receivable build and higher capex. Net cash ≈$16.9B (≈$160/share) not added."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 3.159,
+    "text": "$3.16B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 2.904,
+    "text": "$2.90B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 capex $1.05–1.10B; non-GAAP tax rate ≈15%.",
+   "Balance  •  Cash and securities $18.9B vs. debt $2.0B; 9M buybacks $2.3B.",
+   "Risk  •  EYLEA (old) −41% in the US; biosimilar pressure.",
+   "Watch  •  Cemdisiran FDA decision; obesity and cancer Phase 3 programs."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈105.6M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "Regeneron Q3 2026 release (8-K EX-99.1, Oct 30, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $1,949M ÷ $18.45. Stock pay guide ≈$0.9B (R&D and SG&A lines). Dupixent sales are recorded by Sanofi."
+}
