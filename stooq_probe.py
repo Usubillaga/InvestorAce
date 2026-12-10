@@ -10,7 +10,6 @@ least 200 rows. Stooq becomes a backup only for markets that pass; nothing is sw
 import csv
 import io
 import json
-import os
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
