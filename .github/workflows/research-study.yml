@@ -27,13 +27,14 @@ on:
       - 'ttm_study.py'
       - 'pit_growth_backtest.py'
       - 'knife_filter_backtest.py'
+      - 'stooq_probe.py'
       - '.github/workflows/research-study.yml'
   workflow_dispatch:
     inputs:
       script:
         description: 'Study to run'
         type: choice
-        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py, breadth_top_study.py, divergence_backtest.py, regime_nowcast_study.py, vix_oscillator_study.py, hammer_backtest.py, weinstein_backtest.py, owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py, panic_growth_backtest.py, sector_dispersion_study.py, ttm_study.py, pit_growth_backtest.py, knife_filter_backtest.py]
+        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py, breadth_top_study.py, divergence_backtest.py, regime_nowcast_study.py, vix_oscillator_study.py, hammer_backtest.py, weinstein_backtest.py, owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py, panic_growth_backtest.py, sector_dispersion_study.py, ttm_study.py, pit_growth_backtest.py, knife_filter_backtest.py, stooq_probe.py]
         default: light_ct_backtest.py
 
 permissions:
@@ -81,7 +82,7 @@ jobs:
             if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
               BEFORE=$(git merge-base origin/main HEAD 2>/dev/null || true)
             fi
-            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study|vix_oscillator_study|hammer_backtest|weinstein_backtest|owner_earnings_backtest|buffettology_backtest|growth_base_backtest|growth_persistence_backtest|growth_quality_backtest|growth_value_backtest|panic_growth_backtest|sector_dispersion_study|ttm_study|pit_growth_backtest|knife_filter_backtest)\.py$' || true)
+            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study|vix_oscillator_study|hammer_backtest|weinstein_backtest|owner_earnings_backtest|buffettology_backtest|growth_base_backtest|growth_persistence_backtest|growth_quality_backtest|growth_value_backtest|panic_growth_backtest|sector_dispersion_study|ttm_study|pit_growth_backtest|knife_filter_backtest|stooq_probe)\.py$' || true)
             [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
           fi
           : > study.md
@@ -92,7 +93,7 @@ jobs:
         run: |
           git config user.name  "investorace-bot"
           git config user.email "investorace-bot@users.noreply.github.com"
-          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* backtests/breadth_top.* backtests/divergence.* backtests/regime_nowcast.* backtests/vix_oscillator.* backtests/hammer.* backtests/weinstein.* backtests/owner_earnings.* backtests/buffettology.* backtests/growth_base.* backtests/growth_persistence.* backtests/growth_quality.* backtests/growth_value.* backtests/panic_growth.* backtests/sector_dispersion.* backtests/ttm_study.* backtests/pit_growth.* backtests/knife_filter.* 2>/dev/null || true
+          git add backtests/light_ct.* backtests/tsmom.* backtests/signal_lab.* backtests/equal_weight.* backtests/entry_time.* backtests/breadth_top.* backtests/divergence.* backtests/regime_nowcast.* backtests/vix_oscillator.* backtests/hammer.* backtests/weinstein.* backtests/owner_earnings.* backtests/buffettology.* backtests/growth_base.* backtests/growth_persistence.* backtests/growth_quality.* backtests/growth_value.* backtests/panic_growth.* backtests/sector_dispersion.* backtests/ttm_study.* backtests/pit_growth.* backtests/knife_filter.* backtests/stooq_probe.* 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "research study: results $(date -u +%F)"
           git push origin "HEAD:refs/heads/${{ github.ref_name }}"
