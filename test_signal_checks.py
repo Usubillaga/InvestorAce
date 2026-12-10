@@ -75,6 +75,12 @@ class SignalChecksTest(unittest.TestCase):
         self.assertEqual(sc.gate('Strong Buy', down)['status'], 'WAIT')
         self.assertEqual(sc.gate('Hold Positive', down)['status'], 'OPEN')
         self.assertEqual(sc.gate('Buy', dict(down, falling=False, stage=2))['status'], 'OPEN')
+        self.assertEqual(sc.gate('Buy', dict(down, falling=False, stage=1))['status'], 'OPEN')
+        topping = dict(down, falling=False, stage=3, close=230.0)
+        self.assertEqual(sc.gate('Buy', topping)['status'], 'WAIT')
+        page = sc.html('ADBE', dict(ITEM, trend_gate=sc.gate('Buy', topping)), topping, 'USD', folder=self.tmp.name)
+        self.assertIn('Topping: below a still-rising 40-week average', page)
+        self.assertIn('Stage 3 · topping (weekly)', page)
         self.assertIsNone(sc.gate('Buy', None))
 
     def test_waiting_buy_ranks_behind_every_open_buy(self):

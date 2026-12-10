@@ -1,0 +1,49 @@
+{
+  "ticker": "TTD",
+  "sigla": "TTD",
+  "empresa": "The Trade Desk, Inc.",
+  "periodo": "T3 2026",
+  "color": "#0B6E99",
+  "reaccion": {"cambio": "+3,3 %", "tono": "pos", "detalle": "US$ 14,93 → 15,42 en la sesión siguiente"},
+  "titular": "Trade Desk T3 2026: los ingresos se mantienen y la caja crece,",
+  "giro": "pero el beneficio cae un 67 % y la guía apunta a −11 %",
+  "titulo_resultados": "Resultados T3 2026",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos", "detalle": "retención de clientes >95 %", "valor": "US$ 736,0 M", "var": "−0,5%", "tono": "neg"},
+    {"icono": "margen", "nombre": "EBITDA ajustado", "detalle": "margen 36 % (43 % hace un año)", "valor": "US$ 266 M", "var": "−16%", "tono": "neg"},
+    {"icono": "beneficio", "nombre": "Beneficio neto GAAP", "detalle": "BPA diluido US$ 0,08", "valor": "US$ 38,1 M", "var": "−67%", "tono": "neg"},
+    {"icono": "beneficio", "nombre": "BPA ajustado", "valor": "US$ 0,33", "var": "−27%", "tono": "neg"},
+    {"icono": "flujo", "nombre": "Flujo libre 9 meses", "detalle": "caja operativa − inversiones", "valor": "US$ 577 M", "var": "+13%", "tono": "pos"},
+    {"icono": "acciones", "nombre": "Acciones A + B", "detalle": "recompras 9M: US$ 241 M (957 M en 2025)", "valor": "472,9 M", "var": "−2,4%", "tono": "pos"}
+  ],
+  "guia": {
+    "titulo": "Guía T4 2026",
+    "filas": [
+      {"icono": "ingresos", "nombre": "Ingresos T4", "valor": "≥ US$ 755 M (−11 %)"},
+      {"icono": "margen", "nombre": "EBITDA ajustado T4", "valor": "≥ US$ 280 M"},
+      {"icono": "acciones", "nombre": "Recompra autorizada", "valor": "US$ 1.000 M"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ingresos",
+    "unidad": "US$ millones",
+    "barras": [
+      {"etiqueta": "T3 2025", "valor": 739.4, "texto": "739"},
+      {"etiqueta": "T2 2026", "valor": 715.1, "texto": "715"},
+      {"etiqueta": "T3 2026", "valor": 736.0, "texto": "736"}
+    ],
+    "cambio": "−0,5%",
+    "tono": "neg"
+  },
+  "claves": [
+    {"texto": "El modelo cuenta solo las acciones A: faltan 43 M de clase B (+10 %)", "tono": "neg"},
+    {"texto": "Con datos verificados pasa de Buy a Hold Positive y el umbral baja a US$ 10,73", "tono": "neg"},
+    {"texto": "El flujo libre crece un 13 % y hay US$ 1.229 M en caja", "tono": "pos"}
+  ],
+  "investorace": [
+    {"titulo": "InvestorAce · oficial", "etiqueta": "Buy", "nota": "7,13", "umbral": "US$ 16,30", "nota_extra": "último ejercicio, solo acciones A"},
+    {"titulo": "InvestorAce · ventana actual", "etiqueta": "Hold Positive", "nota": "6,25", "umbral": "US$ 10,73", "nota_extra": "último trimestre, acciones A + B"}
+  ],
+  "fuentes": "The Trade Desk, 8-K EX-99.1 y 10-Q T3 2026 (9 nov. 2026); 10-Q T3 2025",
+  "notas": "Flujo libre, guía −11 % (T4 2025 = FY25 − 9M25) y acciones A + B: derivados de los informes. Ventana actual: verificación InvestorAce del 9 dic. Cotización: cierre 8 dic. US$ 15,35"
+}
