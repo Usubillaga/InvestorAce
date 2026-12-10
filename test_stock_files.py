@@ -54,6 +54,12 @@ class StockFilesTests(unittest.TestCase):
         self.assertIn('AAOI · Resumen (ES) · 2026-12-07', html)
         self.assertIn('href="earnings/aaoi-resumen-2026-12-07.png" download=', html)
         self.assertIn('href="earnings/lulu-q3-fy2026-call.png" download=', html)
+        # Each card is shown as a lazy-loaded image that opens the full PNG.
+        self.assertIn('<img src="earnings/aaoi-resumen-2026-12-07.png" loading="lazy"', html)
+        self.assertEqual(html.count('<img '), html.count('download="') - html.count('.pdf" download='))
+
+    def test_german_summary_cards_get_their_own_kind(self):
+        self.assertEqual(stock_files._kind('tka-zusammenfassung-2026-12-10'), 'Zusammenfassung (DE)')
 
 
 if __name__ == '__main__':

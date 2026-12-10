@@ -14,7 +14,7 @@ FORMATS = ('html', 'pdf', 'png')
 LABELS = {'html': 'Open', 'pdf': 'PDF', 'png': 'PNG'}
 # Names that do not start with the ticker.
 ALIASES = {'antero': ('AR',), 'viscofan': ('VIS',), 'jd-bidu': ('JD', 'BIDU')}
-KINDS = (('scorecard', 'Scorecard'), ('snapshot', 'Snapshot'), ('resumen', 'Resumen (ES)'),
+KINDS = (('scorecard', 'Scorecard'), ('snapshot', 'Snapshot'), ('resumen', 'Resumen (ES)'), ('zusammenfassung', 'Zusammenfassung (DE)'),
          ('scoreboard', 'Scoreboard'), ('deep-dive', 'Deep dive'), ('-call', 'Earnings call'),
          ('review', 'Review'), ('infographic', 'Earnings infographic'))
 

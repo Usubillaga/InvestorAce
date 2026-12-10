@@ -11,6 +11,10 @@ class DashboardSearchTests(unittest.TestCase):
         self.assertLess(html.index('href="#dashboard-query"'), html.index('id="earnings-alert"'))
         self.assertEqual(html.count('id="dashboard-query"'), 1)
 
+    def test_navigation_links_the_earnings_cards_page(self):
+        html = dashboard_view.render('', '', stats=[], sections=[])
+        self.assertIn('<a href="earnings.html">Earnings reports</a>', html)
+
     def test_every_universe_member_is_searchable_by_company_name(self):
         import json
         import engine

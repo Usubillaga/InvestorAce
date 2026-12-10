@@ -100,7 +100,7 @@ def render(header, table, *, stats, sections, alert=''):
                     for label, value in stats)
     # A section may carry a fifth element: True renders it open by default.
     sections = [tuple(s) + (False,) * (5 - len(s)) for s in sections]
-    nav = '<a href="#dashboard-query">Find a company</a><a href="#universe">My universe</a>' + ''.join(
+    nav = '<a href="#dashboard-query">Find a company</a><a href="#universe">My universe</a><a href="earnings.html">Earnings reports</a>' + ''.join(
         '<a href="#' + escape(key, quote=True) + '">' + escape(title) + '</a>'
         for key, title, _, _, _ in sections)
     groups = ''.join('<details class="dashboard-section" id="' + escape(key, quote=True)
