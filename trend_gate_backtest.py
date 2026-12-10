@@ -28,7 +28,13 @@ Pass rule per variant, fixed before the run. A variant passes only if all hold:
   d  at least 12 dates with >= 3 names on each side
 A passing variant may be proposed as a model rule: a Buy in that trend state is shown as
 "Buy - wait for trend", ranked behind every Buy without it and not opened as a new position.
-A failing one changes nothing. Drawdowns are measured on 13-week steps, so the true intra-quarter
+A failing one changes nothing.
+
+Stages (information, no pass rule): simplified Weinstein stages on the weekly chart, the same
+definition the scoreboard shows: 2 close above a rising 40-week average, 4 below a falling one,
+1 above a still-falling average (basing), 3 below a still-rising one (topping). Reported per
+stage: share of cheap stock-dates, crash rate, mean 13-week return and excess over the cheap set
+that date, with t across dates. Drawdowns are measured on 13-week steps, so the true intra-quarter
 drawdown is larger for every book alike.
 
 Runs on GitHub via research-study.yml (Yahoo prices); results in backtests/trend_gate.{json,md}.
@@ -65,6 +71,27 @@ def trend_states(close):
     return falling, rising
 
 
+def stage_of(close, i):
+    sma = close.rolling(kf.SMA_WEEKS).mean()
+    now, before, last = sma.iloc[i], sma.iloc[i - kf.SLOPE_WEEKS], close.iloc[i]
+    above, rising = last > now, now > before
+    return 2 if above and rising else 1 if above else 3 if rising else 4
+
+
+def stage_table(cheap):
+    """Per stage: share, crash rate, mean return, per-date excess over the cheap set with t."""
+    p = cheap.copy()
+    p['excess'] = p['fwd'] - p.groupby('date')['fwd'].transform('mean')
+    out = {}
+    for st in (1, 2, 3, 4):
+        g = p[p['stage'] == st]
+        per = g.groupby('date')['excess'].mean() if len(g) else pd.Series(dtype=float)
+        out[st] = dict(share=float(len(g) / len(p)) if len(p) else None,
+                       crash=float((g['low'] <= CRASH).mean()) if len(g) else None,
+                       fwd=kf._mean(g['fwd']), excess=kf._mean(per), t=kf._t(per), dates=int(len(per)))
+    return out
+
+
 def forward_low(adj, horizon=kf.HZ):
     """Worst weekly close in the next `horizon` weeks relative to today's close (<= 0 when it fell)."""
     a = adj.to_numpy(dtype=float)
@@ -89,7 +116,7 @@ def stock_rows(sym, w, c_table):
             continue
         rows.append(dict(date=w.index[i], sym=sym, fwd=float(fwd[i]), low=float(low[i]),
                          yld=cf['fcf'] / (w['Raw'].iloc[i] * cf['shares']),
-                         G1=not bool(falling[i]), G2=bool(rising[i])))
+                         G1=not bool(falling[i]), G2=bool(rising[i]), stage=stage_of(c, i)))
     return rows
 
 
@@ -156,7 +183,7 @@ def study(frames, cash, tickers, today=None):
     r = dict(schema='trend-gate-v1', stocks=int(panel['sym'].nunique()), dates=int(panel['date'].nunique()),
              first=str(panel['date'].min().date()), last=str(panel['date'].max().date()),
              cheap_rows=int(len(cheap)), crash_all=float((cheap['low'] <= CRASH).mean()), base=base,
-             gates={g: gate_result(cheap, g, base) for g in GATES})
+             gates={g: gate_result(cheap, g, base) for g in GATES}, stages=stage_table(cheap))
     r['passed'] = [g for g in GATES if r['gates'][g]['passes']]
     return r
 
@@ -193,6 +220,15 @@ def report(r):
         out.append(f"| {LABELS[g]} | {_p(x['share_excluded'])} | {_p(x['crash_kept'])} | {_p(x['crash_excluded'])} | "
                    f"{_pp(x['fwd_kept'])} | {_pp(x['fwd_excluded'])} | {_pp(x['crash_diff'])} | {kf._f(x['t'])} | "
                    f"{_pp(x['early'])} / {_pp(x['late'])} | {ch} | {'yes' if x['passes'] else 'no'} |")
+    if r.get('stages'):
+        names = {1: '1 basing', 2: '2 advancing', 3: '3 topping', 4: '4 declining'}
+        out += ['', '## By weekly stage (information, no pass rule)', '',
+                '| Stage | Share of cheap stock-dates | Crash rate | 13-week return | Excess vs cheap set | t | Dates |',
+                '|---|---:|---:|---:|---:|---:|---:|']
+        for st in (1, 2, 3, 4):
+            x = r['stages'][st] if st in r['stages'] else r['stages'][str(st)]
+            out.append(f"| {names[st]} | {_p(x['share'])} | {_p(x['crash'])} | {_pp(x['fwd'])} | {_pp(x['excess'], 2)} | "
+                       f"{kf._f(x['t'])} | {x['dates']} |")
     out += ['', 'Pass rule (fixed before the run): a crash rate higher among excluded names, t ≥ 2.4, both halves; '
             'b book max drawdown ≥ 20% smaller; c CAGR at most 1 point/year lower; d ≥ 12 dates with ≥ 3 names '
             'per side.', '', "Research only. Survivorship: today's SEC ticker map; delisted companies are missing."]

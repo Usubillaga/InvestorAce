@@ -55,6 +55,16 @@ class TrendGateTest(unittest.TestCase):
         base = tg.book({d: g['fwd'].mean() for d, g in cheap.groupby('date')})
         self.assertFalse(tg.gate_result(cheap, 'G1', base)['passes'])
 
+    def test_stage_of_and_table(self):
+        close = pd.Series(np.r_[np.linspace(100, 200, 50), np.linspace(200, 150, 10)])
+        self.assertEqual(tg.stage_of(close, 49), 2)
+        self.assertEqual(tg.stage_of(close, 59), 3)
+        cheap = pd.DataFrame([dict(date=1, stage=2, low=-0.05, fwd=0.05), dict(date=1, stage=4, low=-0.3, fwd=-0.05)])
+        t = tg.stage_table(cheap)
+        self.assertAlmostEqual(t[2]['excess'], 0.05)
+        self.assertEqual(t[4]['crash'], 1.0)
+        self.assertEqual((t[1]['share'], t[1]['dates']), (0.0, 0))
+
     def test_report_renders(self):
         self.assertIn('No data', tg.report({'stocks': 0}))
 
