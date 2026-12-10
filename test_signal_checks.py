@@ -58,12 +58,46 @@ class SignalChecksTest(unittest.TestCase):
         before = json.dumps(ITEM, sort_keys=True)
         page = sc.html('ADBE', ITEM, trend, 'USD', folder=self.tmp.name)
         self.assertIn('Falling trend', page)
-        self.assertIn('display only, label unchanged', page)
+        self.assertNotIn('no new entry', page)            # without the gate the line stays a hint
         self.assertEqual(json.dumps(ITEM, sort_keys=True), before)   # label and thresholds untouched
 
     def test_real_scorecards_load(self):
         zone = sc.scorecard_zone('ADBE')
         self.assertEqual((zone['buy'], zone['currency']), (162.4, 'USD'))
+
+    def test_stages_follow_price_and_slope(self):
+        self.assertEqual([sc.stage(110, 100, 95), sc.stage(110, 100, 105), sc.stage(90, 100, 95), sc.stage(90, 100, 105)],
+                         [2, 1, 3, 4])
+
+    def test_g1_waits_only_for_buys_in_a_falling_trend(self):
+        down = {'falling': True, 'stage': 4, 'close': 208.1, 'sma40': 241.38, 'sma40_4w_ago': 246.12, 'week': '2026-12-11'}
+        self.assertEqual(sc.gate('Buy', down)['status'], 'WAIT')
+        self.assertEqual(sc.gate('Strong Buy', down)['status'], 'WAIT')
+        self.assertEqual(sc.gate('Hold Positive', down)['status'], 'OPEN')
+        self.assertEqual(sc.gate('Buy', dict(down, falling=False, stage=2))['status'], 'OPEN')
+        self.assertIsNone(sc.gate('Buy', None))
+
+    def test_waiting_buy_ranks_behind_every_open_buy(self):
+        import opportunity
+        def item(score, label, wait=False):
+            r = {'score': score, 'score_lower': score, 'score_upper': score, 'label': label}
+            if wait:
+                r['trend_gate'] = {'status': 'WAIT'}
+            return r
+        rows = {'ADBE': item(8.4, 'Buy', wait=True), 'MSFT': item(7.1, 'Buy'), 'KO': item(6.0, 'Hold Positive'),
+                'XYZ': item(7.5, 'Strong Buy')}
+        order = sorted(rows, key=lambda t: opportunity.rank_order(rows[t], t))
+        self.assertEqual(order[:2], ['XYZ', 'MSFT'])
+        self.assertEqual(order.index('ADBE'), 2)
+
+    def test_wait_pill_and_stage_line_render(self):
+        import opportunity_view
+        trend = sc.falling_trend(daily([400 - i * 0.8 for i in range(280)]))
+        item = dict(ITEM, trend_gate=sc.gate('Buy', trend))
+        self.assertIn('Wait for trend', opportunity_view.signal(item))
+        page = sc.html('ADBE', item, trend, 'USD', folder=self.tmp.name)
+        self.assertIn('no new entry until the trend turns', page)
+        self.assertIn('Stage 4 · declining (weekly)', page)
 
 
 if __name__ == '__main__':

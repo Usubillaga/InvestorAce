@@ -311,9 +311,17 @@ def rank_key(result):
 
 
 def rank_order(result, ticker=''):
-    """Sort key: known lower bound descending; at equal bounds labelled rows first."""
+    """Sort key: known lower bound descending; at equal bounds labelled rows first.
+
+    Rule G1 (signal_checks.py): a Buy waiting for its trend ranks behind every Buy that is not
+    and ahead of the Holds: its sort value is capped just under the Buy floor (score 7)."""
     lower = rank_key(result)
-    return (lower is None, -(lower or 0.), not (result or {}).get('label'), ticker)
+    wait = ((result or {}).get('trend_gate') or {}).get('status') == 'WAIT'
+    shown = min(lower, WAIT_RANK_CAP) if wait and lower is not None else lower
+    return (lower is None, -(shown or 0.), -(lower or 0.), not (result or {}).get('label'), ticker)
+
+
+WAIT_RANK_CAP = 7.0 - 1e-9   # just under the Buy floor in label()
 
 
 PRICE_SCAN = (0.30, 3.0, None)   # price range searched, as fractions of the quote
