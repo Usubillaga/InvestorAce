@@ -8,6 +8,7 @@
  "price": 349.4,
  "price_line": "HKD 349.40 Dec 8 close  •  Q3 reported Nov 18  •  RMB 1 = HKD 1.173",
  "score": 6.3,
+ "fx_eur": {"per_eur": 8.5252, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS (RMB)",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 9,125M diluted shares (Q3 weighted); no growth; RMB converted at 1.173 HKD. Bear = Q3 FCF ex prepayments × 4 (RMB 68B); Base RMB 180B; Bull RMB 240B ≈ 9M non-IFRS profit annualized less SBC. Stakes not included.",
- "sources": "Tencent results announcement for the three and nine months ended Sep 30, 2026 (HKEX, Nov 18, 2026), HKEX quote feed, FX feed.",
+ "sources": "Tencent results announcement for the three and nine months ended Sep 30, 2026 (HKEX, Nov 18, 2026), HKEX quote feed, FX feed, TradingView FX (Dec 9).",
  "notes": "Independent score 6.3: dominant Weixin platform, ads +19%, games +11%, profit ex AI +8%, against capex up sixfold, negative FCF, a swing to net debt and a falling margin. Base RMB180B is a judgment: owner earnings (~RMB242B = 9M non-IFRS diluted profit 201.6B x 4/3 less SBC 27.0B) haircut for capex running far above depreciation. Investment stakes (RMB505.4B listed fair value + RMB397.2B unlisted book = ~HKD 116/share) are not in the cash value. Not in the InvestorAce universe, so there is no model signal."
 }

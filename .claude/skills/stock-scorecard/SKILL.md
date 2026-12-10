@@ -16,6 +16,8 @@ You write the facts; the script computes everything that is arithmetic.
 - The label next to the independent score comes from the score scale (≥8.5 Strong Buy, ≥7 Buy,
   ≥5.5 Hold Positive, ≥3.5 Hold Negative, else Sell). A score that would round across a boundary
   is shown with two decimals.
+- The euro line (non-EUR listings): Base, Buy, Strong Buy and price divided by `fx_eur.per_eur`
+  (units of the listing currency per euro, with its `asof` date); zones rounded down after conversion.
 - The InvestorAce line ("Dec 8 build: Buy 7.06; review required" or "not listed; no official score")
   comes from the latest build in `history/runs/`.
 
@@ -27,9 +29,16 @@ You write the facts; the script computes everything that is arithmetic.
 - `chart`: `columns` for an FCF history, `bars` for a cash-flow-quality bridge.
 - `watch.lines`, `footnote`, `sources`, and `notes` for anything taken from a user image and not
   re-verified.
+- `fx_eur`: `{"per_eur": 1.08926, "asof": "Dec 9"}` for every non-EUR listing, from a dated FX quote.
 - `score`: your independent 0–10 score. Say in the reply how you set it.
+
+## MarketScreener: manual cross-check only
+
+User's decision (10 Dec 2026): MarketScreener may be used to **check one figure by hand** (consensus, share count, report date) when the primary source is unclear. It is never the source of a card figure, never cited in `sources` as the origin of a number, and never read automatically (no API; its terms do not allow scraping). If it disagrees with the filing, the filing wins; note the difference in `notes`.
 
 ## Run
 
 `python stock_scorecard.py TICKER` → `earnings/<ticker>-scorecard-<date>.html/.png/.pdf`.
+
+Spanish card: write `scorecards/<TICKER>.es.json` with `"lang": "es"`, the same numbers as the English file and Spanish text (decimal comma, "US$ 3.380M"), then `python stock_scorecard.py TICKER --lang es` → `earnings/<ticker>-scorecard-es-<date>.*`. Labels, column heads, scenario names, euro line and model line are translated by the script.
 Look at the PNG before sending it. InvestorAce branding only.

@@ -49,7 +49,9 @@ def signal(item):
            'Hold Negative':'p-hneg','Sell':'p-sell'}.get(item['label'],'empty')
     return ('<span data-opportunity-field="label" class="pill opportunity-label '+css+'">'
             +escape(item['label'] or ('Valuation blocked' if item.get('valuation_input_conflicts') else 'Data incomplete'))+'</span>'
-            '<small class="opportunity-metrics">Automatic model signal</small>')
+            +('<span class="pill trend-wait" data-opportunity-field="trend-gate">Wait for trend</span>'
+              if ((item.get('trend_gate') or {}).get('status') == 'WAIT') else '')
+            +'<small class="opportunity-metrics">Automatic model signal</small>')
 
 
 def metrics(item):

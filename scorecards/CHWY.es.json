@@ -1,0 +1,55 @@
+{
+ "lang": "es",
+ "ticker": "CHWY", "exchange": "NYSE", "currency": "USD", "tag": "T3 FY2026",
+ "name": "Chewy",
+ "headline": "Batió y amplió la recompra: +28% en un día. Ahora el precio pide triplicar el flujo de caja.",
+ "price": 26.38,
+ "price_line": "US$ 26,38 cierre 9 dic (+28,2%)  •  resultados antes de la apertura  •  T3 cerrado el 1 nov",
+ "score": 4.8,
+ "fx_eur": {"per_eur": 1.08926, "asof": "9 dic"},
+ "results": {
+  "title": "RESULTADOS T3",
+  "rows": [
+   {"metric": "Ventas netas", "value": "US$ 3.380M", "change": "+8,3%", "tone": "pos"},
+   {"metric": "Ventas sin adquisiciones", "value": "+6,4%", "change": "orgánico", "tone": "pos"},
+   {"metric": "Margen bruto", "value": "30,1%", "change": "+0,3 pp", "tone": "pos"},
+   {"metric": "Beneficio neto GAAP", "value": "US$ 77,4 M", "change": "+30,7%", "tone": "pos"},
+   {"metric": "Margen EBITDA ajustado", "value": "6,8%", "change": "+1,0 pp", "tone": "pos"},
+   {"metric": "Clientes activos", "value": "21,90 M", "change": "+3,5%", "tone": "pos"},
+   {"metric": "FCF tras SBC¹, 9 meses", "value": "US$ 151 M", "change": "vs. US$ 105 M", "tone": "pos"}
+  ],
+  "note": "9 meses: US$ 600 M en recompras + US$ 553 M en compras, en parte con US$ 812 M de deuda nueva."
+ },
+ "valuation": {
+  "title": "VALORACIÓN NORMALIZADA POR CAJA",
+  "shares_m": 392.31,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.25, "rate": 0.10},
+   {"name": "Base", "fcf_bn": 0.35, "rate": 0.09},
+   {"name": "Bull", "fcf_bn": 0.65, "rate": 0.085}
+  ],
+  "condition": "Zona de compra lejos: el precio supone márgenes muy por encima del 7% de EBITDA actual."
+ },
+ "chart": {
+  "title": "CALIDAD DEL FLUJO DE CAJA", "subtitle": "Últimos 12 meses al 1 nov 2026, miles de M US$",
+  "kind": "bars",
+  "items": [
+   {"label": "Flujo de caja operativo", "value": 0.755, "text": "US$ 0,76"},
+   {"label": "Menos inversiones (capex)", "value": 0.610, "text": "US$ 0,61"},
+   {"label": "Menos pagos en acciones", "value": 0.311, "text": "US$ 0,31", "highlight": true}
+  ],
+  "note": "Los pagos en acciones (US$ 299 M en 12 meses) se comen ~40% del flujo operativo."
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Recompra  •  +US$ 1.250 M aprobados el 8 dic, más ~US$ 150 M pendientes (≈13% de la capitalización).",
+   "Acciones  •  392,3 M de clase A + B, un 5,5% menos que el 1 feb.",
+   "Balance  •  Deuda US$ 592 M vs. caja US$ 612 M; inventario +18% desde feb.",
+   "Previsión  •  Elevada en la llamada; los rangos no están en el 8-K, sin verificar."
+  ]
+ },
+ "footnote": "¹ Flujo de caja operativo menos capex y pagos en acciones. Valor = FCF normalizado ÷ tasa ÷ 392,31 M de acciones A+B (1 nov); sin crecimiento. Base US$ 0,35 mil M ≈ FCF del accionista de 12 meses (US$ 0,31 mil M) más el crecimiento del FY26.",
+ "sources": "Comunicado del T3 FY2026 y punto 8.01 del 8-K de Chewy (9 dic 2026), comunicado del T4 FY2025 (25 mar 2026), cotización y tipo de cambio de TradingView (9 dic), build de InvestorAce.",
+ "notes": "Traducción de scorecards/CHWY.json; mismas cifras y derivaciones (ver allí). Nota independiente 4,8 (Mantener negativo)."
+}

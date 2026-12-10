@@ -569,7 +569,8 @@ def prefer_primary(provider, primary, *, as_of, perimeter_since=None):
         return provider
     if (primary.get('symbol') != provider.get('symbol') or
             primary.get('schema') != VERSION or not primary.get('source_urls') or
-            (ads is None and primary.get('financial_currency') != primary.get('currency')) or
+            (ads is None and primary.get('financial_currency') != primary.get('currency')
+             and (primary.get('currency'), primary.get('financial_currency')) != ('GBp', 'GBP')) or
             provider.get('currency') not in (None, primary.get('currency')) or
             provider.get('financial_currency') not in (None, primary.get('financial_currency'))):
         raise ValueError('Primary financial identity/currency/source mismatch')

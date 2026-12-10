@@ -54,12 +54,62 @@ def _bn(x):
     return t[:-1] if t.endswith('0') else t
 
 
+def euro_line(fx, v, price, currency):
+    """Base, Buy, Strong Buy and price in euros from a dated quote (units of the listing currency per euro).
+    Zones are converted first and then rounded down, so the euro Buy is never above the listing-currency Buy."""
+    if currency == 'EUR' or not fx:
+        return ''
+    r = fx['per_eur']
+    if r <= 0:
+        raise ValueError('per_eur must be positive')
+    return (f'In euros (1 € = {r:.4f} {currency}, {fx["asof"]}): Base €{v["base"] / r:,.2f}  •  '
+            f'Buy ≤ €{floor_cents(v["buy"] / r):,.2f}  •  Strong Buy ≤ €{floor_cents(v["strong_buy"] / r):,.2f}  •  '
+            f'Price €{price / r:,.2f}')
+
+
+TEXT = {
+    'en': dict(labels={}, crumb='STOCK SCORECARD', indep='INDEPENDENT SCORE', yoy='YEAR OVER YEAR', scenario='Scenario',
+               fcf='Annual equity FCF', rate='Rate', per_share='{cur}/share', buy='Buy', strong='Strong Buy',
+               zones_note='20% / 30% below base, rounded down to cents.',
+               implies='Price implies {fcf} annual FCF at {rate}, no growth.', sources='Sources', bn='B',
+               scen_names={}, title='scorecard'),
+    'es': dict(labels={'Strong Buy': 'Compra fuerte', 'Buy': 'Compra', 'Hold Positive': 'Mantener positivo',
+                       'Hold Negative': 'Mantener negativo', 'Sell': 'Venta'},
+               crumb='FICHA DE LA ACCIÓN', indep='NOTA INDEPENDIENTE', yoy='INTERANUAL', scenario='Escenario',
+               fcf='FCF anual del accionista', rate='Tasa', per_share='{cur}/acción', buy='Compra', strong='Compra fuerte',
+               zones_note='20% / 30% por debajo del base, redondeado a la baja.',
+               implies='El precio implica {fcf} de FCF anual al {rate}, sin crecimiento.', sources='Fuentes', bn=' mil M',
+               scen_names={'Bear': 'Bajista', 'Base': 'Base', 'Bull': 'Alcista'}, title='ficha'),
+}
+
+
+def num(x, nd=2, lang='en'):
+    """Thousands and decimals in the card's language: 1,234.56 in English, 1.234,56 in Spanish."""
+    t = f'{x:,.{nd}f}'
+    return t.translate(str.maketrans(',.', '.,')) if lang == 'es' else t
+
+
+def pct(rate, lang='en'):
+    t = f'{rate * 100:g}%'
+    return t.replace('.', ',') if lang == 'es' else t
+
+
 def score_text(score):
     """One decimal, or two when rounding would move the score into another label band (5.47 is not 5.5)."""
     return f'{score:.1f}' if _band(round(score, 1)) == _band(score) else f'{score:.2f}'
 
 
-def model_line(sig, built):
+MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+
+
+def model_line(sig, built, lang='en'):
+    if lang == 'es':
+        day = f'{int(built[8:10])} {MONTHS_ES[int(built[5:7]) - 1]}' if built else 'último'
+        if not sig:
+            return f'Build InvestorAce del {day}: no incluida; sin nota oficial.'
+        review = '; revisión pendiente' if sig.get('review') == 'REVIEW_REQUIRED' else ''
+        label = TEXT['es']['labels'].get(sig['label'], sig['label'])
+        return f'Build InvestorAce del {day}: {label} {num(sig["score"], 2, "es")}{review}.'
     day = f'{datetime.fromisoformat(built.replace("Z", "+00:00")):%b} {int(built[8:10])}' if built else 'latest'
     if not sig:
         return f'InvestorAce {day} build: not listed; no official score.'
@@ -103,7 +153,7 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
 .val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
 .val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
-.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
 .cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
 .col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
 .bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
@@ -115,39 +165,54 @@ footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
 
 
 def page(f, sig, *, built=None):
+    lang = f.get('lang', 'en')
+    t = TEXT[lang]
     cur = SYMBOL.get(f['currency'], f['currency'] + ' ')
+    if lang == 'es' and f['currency'] == 'USD':
+        cur = 'US$ '
     label = _band(f['score'])
+    name = lambda x: t['labels'].get(x, x)
     v = valuation(f['valuation'], f['price'])
     zstyle = ' style="gap:36px;font-size:26px"' if len(cur.strip()) > 1 else ''
-    pills = ''.join(f'<div class="pill{" on" if name == label else ""}">{e(name)}</div>' for name in LABELS)
+    pills = ''.join(f'<div class="pill{" on" if lab == label else ""}">{e(name(lab))}</div>' for lab in LABELS)
     rows = ''.join(f'<tr><td>{e(r["metric"])}</td><td class="v">{e(r["value"])}</td>'
                    f'<td class="c {e(r.get("tone", ""))}">{e(r["change"])}</td></tr>' for r in f['results']['rows'])
-    scen = ''.join(f'<tr class="{"base" if s["name"] == "Base" else ""}"><td>{e(s["name"])}</td><td>{cur}{_bn(s["fcf_bn"])}B</td>'
-                   f'<td>{s["rate"] * 100:g}%</td><td class="v">{cur}{s["value"]:,.2f}</td></tr>' for s in v['rows'])
+    scen = ''.join(f'<tr class="{"base" if s["name"] == "Base" else ""}"><td>{e(t["scen_names"].get(s["name"], s["name"]))}</td>'
+                   f'<td>{cur}{_bn(s["fcf_bn"]) if lang == "en" else num(s["fcf_bn"], 2, lang)}{t["bn"]}</td>'
+                   f'<td>{pct(s["rate"], lang)}</td><td class="v">{cur}{num(s["value"], 2, lang)}</td></tr>' for s in v['rows'])
     chart = f['chart']
     lines = ''.join(f'<div>{e(line)}</div>' for line in f['watch']['lines'])
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(f["name"])} scorecard</title><style>{CSS}</style></head><body>
-<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; {e(f["exchange"])}: {e(f["ticker"])} &nbsp;/&nbsp; {e(f["tag"])}</div>
+    score = score_text(f["score"]).replace('.', ',') if lang == 'es' else score_text(f["score"])
+    implied = t['implies'].format(fcf=f'{cur}{num(v["implied_fcf_bn"], 2, lang)}{t["bn"]}', rate=pct(v['rate'], lang))
+    eur = f.get('eur_line') if lang == 'es' else euro_line(f.get("fx_eur"), v, f["price"], f["currency"])
+    if lang == 'es' and f.get('fx_eur') and f['currency'] != 'EUR':
+        r = f['fx_eur']['per_eur']
+        eur = (f'En euros (1 € = {num(r, 4, lang)} {f["currency"]}, {f["fx_eur"]["asof"]}): Base {num(v["base"] / r, 2, lang)} €  •  '
+               f'Compra ≤ {num(floor_cents(v["buy"] / r), 2, lang)} €  •  Compra fuerte ≤ {num(floor_cents(v["strong_buy"] / r), 2, lang)} €  •  '
+               f'Precio {num(f["price"] / r, 2, lang)} €')
+    return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(f["name"])} {t["title"]}</title><style>{CSS}</style></head><body>
+<header><div><div class="crumb">{t["crumb"]} &nbsp;/&nbsp; {e(f["exchange"])}: {e(f["ticker"])} &nbsp;/&nbsp; {e(f["tag"])}</div>
 <h1>{e(f["name"])}</h1><div class="head">{e(f["headline"])}</div><div class="px">{e(f["price_line"])}</div></div>
-<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">{score_text(f["score"])} / 10</div><div class="l">{e(label.upper())}</div></div></header>
+<div class="score"><div class="k">{t["indep"]}</div><div class="n">{score} / 10</div><div class="l">{e(name(label).upper())}</div></div></header>
 <div class="pills">{pills}</div>
 <div class="grid">
-<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>YEAR OVER YEAR</th></tr>{rows}</table>
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>{t["yoy"]}</th></tr>{rows}</table>
 <div class="note">{e(f["results"].get("note", ""))}</div></div>
-<div class="box"><h3>{e(f["valuation"]["title"])}</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>{e(f["currency"])}/share</th></tr>{scen}</table>
-<div class="zones"{zstyle}><span>Buy ≤ {cur}{v["buy"]:,.2f}</span><span>Strong Buy ≤ {cur}{v["strong_buy"]:,.2f}</span></div>
-<div class="small">20% / 30% below base, rounded down to cents.</div>
-<div class="plain">Price implies {cur}{v["implied_fcf_bn"]:.2f}B annual FCF at {v["rate"] * 100:g}%, no growth.</div>
+<div class="box"><h3>{e(f["valuation"]["title"])}</h3><table class="val"><tr><th>{t["scenario"]}</th><th>{t["fcf"]}</th><th>{t["rate"]}</th><th>{e(t["per_share"].format(cur=f["currency"]))}</th></tr>{scen}</table>
+<div class="zones"{zstyle}><span>{t["buy"]} ≤ {cur}{num(v["buy"], 2, lang)}</span><span>{t["strong"]} ≤ {cur}{num(v["strong_buy"], 2, lang)}</span></div>
+<div class="small">{t["zones_note"]}</div>
+<div class="eur">{e(eur or "")}</div>
+<div class="plain">{e(implied)}</div>
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>
 <div class="box low"><h3>{e(chart["title"])}</h3><div class="sub">{e(chart["subtitle"])}</div>{_bars(chart)}
 <div class="small" style="margin-top:{40 if chart.get("kind", "columns") == "columns" else 8}px;font-size:16px">{e(chart.get("note", ""))}</div></div>
-<div class="box low"><h3>{e(f["watch"]["title"])}</h3><div class="lines">{lines}<div class="model">{e(model_line(sig, built))}</div></div></div>
+<div class="box low"><h3>{e(f["watch"]["title"])}</h3><div class="lines">{lines}<div class="model">{e(model_line(sig, built, lang))}</div></div></div>
 </div>
-<footer>{e(f["footnote"])}<br>Sources: {e(f["sources"])}</footer></body></html>'''
+<footer>{e(f["footnote"])}<br>{t["sources"]}: {e(f["sources"])}</footer></body></html>'''
 
 
-def load(ticker, folder=FACTS):
-    path = Path(folder) / f'{ticker.upper()}.json'
+def load(ticker, folder=FACTS, lang='en'):
+    path = Path(folder) / f'{ticker.upper()}{"" if lang == "en" else "." + lang}.json'
     if not path.exists():
         raise SystemExit(f'No facts file {path}: write it from the primary sources first (see the stock-scorecard skill).')
     return json.loads(path.read_text(encoding='utf-8'))
@@ -158,12 +223,14 @@ def main(argv=None):
     parser.add_argument('ticker')
     parser.add_argument('--out', default=str(ROOT / 'earnings'))
     parser.add_argument('--no-render', action='store_true')
+    parser.add_argument('--lang', default='en', choices=sorted(TEXT))
     args = parser.parse_args(argv)
     now = datetime.now(timezone.utc)
     build = latest_build()
-    facts = load(args.ticker)
+    facts = load(args.ticker, lang=args.lang)
+    facts.setdefault('lang', args.lang)
     built = (build.get('_evidence') or {}).get('captured_at')
-    out = Path(args.out) / f'{args.ticker.lower()}-scorecard-{now:%Y-%m-%d}'
+    out = Path(args.out) / f'{args.ticker.lower()}-scorecard{"" if args.lang == "en" else "-" + args.lang}-{now:%Y-%m-%d}'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built), encoding='utf-8')
     print(out.with_suffix('.html'))

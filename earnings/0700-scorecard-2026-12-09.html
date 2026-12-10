@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tencent scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; HKEX: 0700 &nbsp;/&nbsp; Q3 2026</div>
+<h1>Tencent</h1><div class="head">Ads and games still grow. AI spending ate the free cash flow.</div><div class="px">HKD 349.40 Dec 8 close  •  Q3 reported Nov 18  •  RMB 1 = HKD 1.173</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">6.3 / 10</div><div class="l">HOLD POSITIVE</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill on">Hold Positive</div><div class="pill">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q3 RESULTS (RMB)</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Revenue</td><td class="v">207.3B</td><td class="c pos">+8%</td></tr><tr><td>Marketing Services</td><td class="v">43.0B</td><td class="c pos">+19%</td></tr><tr><td>Domestic Games</td><td class="v">47.6B</td><td class="c pos">+11%</td></tr><tr><td>Non-IFRS operating profit</td><td class="v">68.1B</td><td class="c neg">−6%</td></tr><tr><td>… excluding new AI products</td><td class="v">83.3B</td><td class="c pos">+8%</td></tr><tr><td>Non-IFRS diluted EPS</td><td class="v">7.23</td><td class="c neg">−5%</td></tr><tr><td>Capital expenditures</td><td class="v">81.4B</td><td class="c neg">vs. 13.0B</td></tr></table>
+<div class="note">Free cash flow −RMB69.1B; +RMB16.9B excluding compute prepayments.</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>HKD/share</th></tr><tr class=""><td>Bear</td><td>HKD 79.80B</td><td>12%</td><td class="v">HKD 72.88</td></tr><tr class="base"><td>Base</td><td>HKD 211.10B</td><td>10.5%</td><td class="v">HKD 220.33</td></tr><tr class=""><td>Bull</td><td>HKD 281.50B</td><td>9.5%</td><td class="v">HKD 324.73</td></tr></table>
+<div class="zones" style="gap:36px;font-size:26px"><span>Buy ≤ HKD 176.26</span><span>Strong Buy ≤ HKD 154.22</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="eur">In euros (1 € = 8.5252 HKD, Dec 9): Base €25.84  •  Buy ≤ €20.67  •  Strong Buy ≤ €18.08  •  Price €40.98</div>
+<div class="plain">Price implies HKD 334.77B annual FCF at 10.5%, no growth.</div>
+<div class="warn">Above the Bull cash value; the gap is the stake portfolio (~HKD 116/share), not growth.</div></div>
+<div class="box low"><h3>AI SPENDING</h3><div class="sub">Capital expenditures per quarter, RMB bn</div><div class="hbars"><div class="hrow"><span>Q3 2025</span><div class="track"><div class="hbar" style="width:16%"></div></div><b>13.0B</b></div><div class="hrow"><span>Q2 2026</span><div class="track"><div class="hbar" style="width:65%"></div></div><b>52.8B</b></div><div class="hrow"><span>Q3 2026</span><div class="track"><div class="hbar hi" style="width:100%"></div></div><b>81.4B</b></div></div>
+<div class="small" style="margin-top:8px;font-size:16px">Net cash RMB102.4B a year ago turned into net debt RMB13.7B.</div></div>
+<div class="box low"><h3>GUIDANCE &amp; WHAT TO WATCH</h3><div class="lines"><div>Margins  •  Adj. EBITDA margin 41% (Q3 2025: 45%); G&amp;A +29% on AI R&amp;D.</div><div>Stakes  •  Listed investees RMB505.4B fair value; unlisted RMB397.2B book.</div><div>Capital  •  Q3 buyback 15.9M shares (~HKD 7.0B); FY25 dividend HKD 5.30.</div><div>Watch  •  Capex peak, cloud demand and Weixin AI monetization (MAU 1.45B).</div><div class="model">InvestorAce Dec 9 build: not listed; no official score.</div></div></div>
+</div>
+<footer>Value = normalized FCF after stock compensation ÷ equity discount rate ÷ 9,125M diluted shares (Q3 weighted); no growth; RMB converted at 1.173 HKD. Bear = Q3 FCF ex prepayments × 4 (RMB 68B); Base RMB 180B; Bull RMB 240B ≈ 9M non-IFRS profit annualized less SBC. Stakes not included.<br>Sources: Tencent results announcement for the three and nine months ended Sep 30, 2026 (HKEX, Nov 18, 2026), HKEX quote feed, FX feed, TradingView FX (Dec 9).</footer></body></html>

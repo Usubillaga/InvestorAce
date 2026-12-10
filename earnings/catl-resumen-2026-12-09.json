@@ -1,0 +1,46 @@
+{
+  "ticker": "3750",
+  "sigla": "CATL",
+  "empresa": "Contemporary Amperex Technology",
+  "periodo": "T3 2026",
+  "color": "#0E7C66",
+  "reaccion": {"cambio": "−11,4 %", "tono": "neg", "detalle": "HK$ 411,8 → 364,8 en la sesión siguiente (21 oct.)"},
+  "titular": "CATL T3 2026: los ingresos suben un 59 %,",
+  "giro": "pero el beneficio solo un 15 % y el flujo libre se hunde un 62 %",
+  "titulo_resultados": "Resultados T3 2026",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ingresos", "valor": "RMB 165.221 M", "var": "+58,6%", "tono": "pos"},
+    {"icono": "beneficio", "nombre": "Beneficio neto atribuible", "detalle": "sin extraordinarios: RMB 18.862 M (+14,9 %)", "valor": "RMB 21.246 M", "var": "+14,5%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Margen neto", "detalle": "17,8 % hace un año", "valor": "12,9 %", "var": "−4,9 pp", "tono": "neg"},
+    {"icono": "flujo", "nombre": "Flujo libre 9 meses", "detalle": "caja operativa −23,6 %, inversión +40 %", "valor": "RMB 19.458 M", "var": "−61,5%", "tono": "neg"},
+    {"icono": "deuda", "nombre": "Deuda financiera", "detalle": "préstamos + bonos; vs dic. 2025", "valor": "RMB 168.990 M", "var": "+79%", "tono": "neg"},
+    {"icono": "caja", "nombre": "Caja y bancos", "detalle": "vs dic. 2025", "valor": "RMB 369.814 M", "var": "+10,9%", "tono": "pos"}
+  ],
+  "guia": {
+    "titulo": "Capital y próximas citas",
+    "filas": [
+      {"icono": "acciones", "nombre": "Recompra A aprobada", "valor": "RMB 20.000–40.000 M"},
+      {"icono": "acciones", "nombre": "Ejecutado al 30 sep.", "valor": "RMB 3.303 M"},
+      {"icono": "beneficio", "nombre": "Guía", "valor": "no publica"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ingresos",
+    "unidad": "RMB miles de millones",
+    "barras": [
+      {"etiqueta": "T3 2025", "valor": 104.2, "texto": "104"},
+      {"etiqueta": "T2 2026", "valor": 147.8, "texto": "148"},
+      {"etiqueta": "T3 2026", "valor": 165.2, "texto": "165"}
+    ],
+    "cambio": "+58,6%",
+    "tono": "pos"
+  },
+  "claves": [
+    {"texto": "Vende mucho más pero gana menos por unidad: el margen neto cae 4,9 pp", "tono": "neg"},
+    {"texto": "La caja operativa cae un 24 % mientras la inversión sube un 40 %", "tono": "neg"},
+    {"texto": "La H cotiza con prima sobre la A (HK$ 292,6 vs RMB 199,6 el 9 dic.)", "tono": "neu"}
+  ],
+  "investorace": {"etiqueta": "Aún sin señal", "nota": "—", "umbral": "—", "nota_extra": "Alta aprobada (PR #348); nota en el próximo build"},
+  "fuentes": "CATL, informe del T3 2026 y del T1 2026 (HKEX, 20 oct. y 15 abr. 2026); resultados anuales 2025",
+  "notas": "T2 2026 = 9M − T1 − T3; T3 2025 y márgenes derivados del crecimiento publicado. Flujo libre = caja operativa − pagos por activos fijos e intangibles. Cotizaciones: TradingView"
+}

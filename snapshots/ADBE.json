@@ -1,0 +1,41 @@
+{
+ "ticker": "ADBE",
+ "name": "Adobe",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "price": 210.69,
+ "price_note": "Dec 9 intraday",
+ "pending": {
+  "status": "SCORED",
+  "detail": "Signal from the latest build",
+  "note": "Q4 FY26 report Dec 9 after the close"
+ },
+ "period": "Q3 FY2026  /  ENDED AUG 28  •  PRE-Q4 READ",
+ "rows": [
+  {"metric": "Revenue", "value": "$6.76B", "change": "+12.9% YoY", "tone": "pos"},
+  {"metric": "Total ARR", "value": "$27.50B", "change": "FY exit goal +10.2%", "tone": ""},
+  {"metric": "Non-GAAP operating margin", "value": "44.0%", "change": "−2.3 pp YoY", "tone": "neg"},
+  {"metric": "GAAP diluted EPS", "value": "$4.62", "change": "+10.5% YoY", "tone": "pos"},
+  {"metric": "FCF after stock pay", "value": "$1.90B", "change": "vs $1.63B", "tone": "pos"},
+  {"metric": "Diluted shares", "value": "395M", "change": "−6.8% YoY", "tone": "pos"}
+ ],
+ "guidance": [
+  "Q4 guide: revenue $6.80–6.85B; GAAP EPS $4.65–4.70",
+  "FY26 guide: revenue $26.58–26.63B; GAAP EPS $18.12–18.17"
+ ],
+ "dcf": {
+  "fcf_share": 22.11,
+  "growth": 0.0,
+  "discount": 0.105,
+  "terminal": 0.02,
+  "basis": "trailing owner FCF (after capex and stock pay)",
+  "derivation": "Trailing owner FCF $8.6B (operating cash flow less capex and stock compensation, as on the Dec 8 scorecard) / 389M diluted shares (Q4 guide) = 22.11. 10.5% discount for AI disruption risk to seat-based creative software; no growth for 5 years, 2% terminal."
+ },
+ "watch": "WATCH / Q4 tonight: FY27 revenue and ARR guide, AI monetization, margins, first report under CEO Chakravarthy (since Dec 1). Live quote $210.69 (−4.5% today, −40% YTD); the signal uses the build quote.",
+ "sources": "Adobe Q3 FY2026 release (8-K EX-99.1, Sep 10, 2026); CEO transition 8-K/A (Dec 1, 2026); live quote TradingView Dec 9.",
+ "source_urls": [
+  "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm",
+  "https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm"
+ ],
+ "updated": "2026-12-09"
+}

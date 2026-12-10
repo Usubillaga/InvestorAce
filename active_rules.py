@@ -234,6 +234,8 @@ def plan(doc, record, series, today, *, decision_at=None, failed_breakout=True, 
         timing = inp.get('timing') or {}
         cur = inp.get('cur')
         price = opp.get('price')
+        if ((opp.get('trend_gate') or {}).get('status') == 'WAIT'):   # rule G1
+            continue
         if (opp.get('label') not in BUY_LABELS or opp.get('withdrawn') or not price
                 or (cur != doc['account_currency'] and cur not in doc['fx'])):
             continue

@@ -1584,3 +1584,26 @@ _CURRENT_WINDOW = {
 for _en, (_de, _es) in _CURRENT_WINDOW.items():
     TRANSLATIONS['de'].setdefault(_en, _de)
     TRANSLATIONS['es'].setdefault(_en, _es)
+
+# Signal checks next to the automatic signal (signal_checks.py, #364).
+TRANSLATIONS['de'].update({
+    'Scorecard buy zone:': 'Scorecard-Kaufzone:', 'Model:': 'Modell:',
+    'Model and scorecard disagree: price above the scorecard buy zone':
+        'Modell und Scorecard widersprechen sich: Kurs über der Scorecard-Kaufzone',
+    'Falling trend: below a falling 40-week average': 'Fallender Trend: unter fallendem 40-Wochen-Durchschnitt',
+    'display only, label unchanged': 'nur Anzeige, Label unverändert'})
+TRANSLATIONS['es'].update({
+    'Scorecard buy zone:': 'Zona de compra de la scorecard:', 'Model:': 'Modelo:',
+    'Model and scorecard disagree: price above the scorecard buy zone':
+        'Modelo y scorecard no coinciden: precio por encima de la zona de compra de la scorecard',
+    'Falling trend: below a falling 40-week average': 'Tendencia bajista: por debajo de una media de 40 semanas descendente',
+    'display only, label unchanged': 'solo informativo, etiqueta sin cambios'})
+# Rule G1 and weekly stages (signal_checks.py).
+TRANSLATIONS['de'].update({
+    'Wait for trend': 'Auf Trend warten', 'no new entry until the trend turns': 'kein Neukauf, bis der Trend dreht',
+    'Stage 1 · basing': 'Stufe 1 · Bodenbildung', 'Stage 2 · advancing': 'Stufe 2 · Aufwärtstrend',
+    'Stage 3 · topping': 'Stufe 3 · Topbildung', 'Stage 4 · declining': 'Stufe 4 · Abwärtstrend', '(weekly)': '(Wochenchart)'})
+TRANSLATIONS['es'].update({
+    'Wait for trend': 'Esperar tendencia', 'no new entry until the trend turns': 'sin nuevas compras hasta que gire la tendencia',
+    'Stage 1 · basing': 'Fase 1 · base', 'Stage 2 · advancing': 'Fase 2 · tendencia alcista',
+    'Stage 3 · topping': 'Fase 3 · techo', 'Stage 4 · declining': 'Fase 4 · tendencia bajista', '(weekly)': '(semanal)'})

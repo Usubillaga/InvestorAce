@@ -26,6 +26,18 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual([round(r['value'], 2) for r in wkl['rows']], [63.47, 74.46, 86.91])
         self.assertEqual((wkl['buy'], wkl['strong_buy']), (59.56, 52.12))
 
+    def test_euro_line_converts_computed_zones_and_rounds_down(self):
+        v = sc.valuation(sc.load('LULU')['valuation'], 96.06)
+        line = sc.euro_line(dict(per_eur=1.08926, asof='Dec 9'), v, 96.06, 'USD')
+        self.assertIn('1 € = 1.0893 USD, Dec 9', line)
+        self.assertIn('Buy ≤ €68.04', line)            # 74.12 / 1.08926 = 68.047, rounded down
+        self.assertIn('Strong Buy ≤ €59.54', line)     # 64.86 / 1.08926 = 59.545
+        self.assertIn('Price €88.19', line)
+        self.assertEqual(sc.euro_line(dict(per_eur=1.1, asof='x'), v, 96.06, 'EUR'), '')
+        self.assertEqual(sc.euro_line(None, v, 96.06, 'USD'), '')
+        with self.assertRaises(ValueError):
+            sc.euro_line(dict(per_eur=0, asof='x'), v, 96.06, 'USD')
+
     def test_label_always_follows_the_score(self):
         self.assertIn('HOLD POSITIVE', sc.page(sc.load('LULU'), None))        # 5.5 is Hold Positive, not Negative
         html = sc.page(dict(sc.load('LULU'), score=5.47), None)
@@ -40,6 +52,26 @@ class ScorecardTests(unittest.TestCase):
         sig = dict(label='Buy', score=7.064, review='REVIEW_REQUIRED')
         self.assertEqual(sc.model_line(sig, built), 'InvestorAce Dec 8 build: Buy 7.06; review required.')
         self.assertIn('Buy 7.06; review required', sc.page(sc.load('LULU'), sig, built=built))
+
+    def test_spanish_card_translates_labels_and_uses_decimal_comma(self):
+        es = sc.load('CHWY', lang='es')
+        self.assertEqual(es['lang'], 'es')
+        en = sc.load('CHWY')
+        for k in ('scenarios', 'shares_m'):
+            self.assertEqual(es['valuation'][k], en['valuation'][k])          # same numbers as the English facts
+        self.assertEqual((es['price'], es['score'], es['fx_eur']['per_eur']), (en['price'], en['score'], en['fx_eur']['per_eur']))
+        html = sc.page(es, None, built='2026-12-09T17:00:00+00:00')
+        self.assertIn('4,8 / 10', html)
+        self.assertIn('MANTENER NEGATIVO', html)
+        self.assertIn('Compra ≤ US$ 7,93', html)
+        self.assertIn('Compra fuerte ≤ US$ 6,93', html)
+        self.assertIn('US$ 9,91', html)
+        self.assertNotIn('HOLD NEGATIVE', html)
+        self.assertEqual(sc.num(1234.5, 1, 'es'), '1.234,5')
+        self.assertEqual(sc.pct(0.085, 'es'), '8,5%')
+        self.assertEqual(sc.model_line(None, '2026-12-09T17:00:00+00:00', 'es'),
+                         'Build InvestorAce del 9 dic: no incluida; sin nota oficial.')
+        self.assertIn('HOLD NEGATIVE', sc.page(sc.load('CHWY'), None))          # English unchanged
 
 
 if __name__ == '__main__':

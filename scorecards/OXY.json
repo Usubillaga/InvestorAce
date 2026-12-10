@@ -8,6 +8,7 @@
  "price": 54.42,
  "price_line": "$54.42 Dec 8 close  •  Q3 reported Nov 9  •  Q3 WTI $85.79/bbl",
  "score": 5.4,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -112,6 +113,6 @@
   ]
  },
  "footnote": "Value = mid-cycle FCF to common ÷ equity discount rate ÷ 1,012.8M diluted shares; no growth; 101.8M warrants and stock compensation not included. Base 3.22B = InvestorAce mid-cycle FCF $3.9B − $0.68B preferred dividends.",
- "sources": "Occidental Q3 2026 release (8-K EX-99.1, Nov 9, 2026), NYSE quote feed, InvestorAce build and OXY deep dive (Nov 2, 2026).",
+ "sources": "Occidental Q3 2026 release (8-K EX-99.1, Nov 9, 2026), NYSE quote feed, InvestorAce build and OXY deep dive (Nov 2, 2026), TradingView FX (Dec 9).",
  "notes": "Independent score 5.4: fast debt reduction, higher dividend and strong execution, against a price that implies ~$5.8B of FCF to common (1.8x the mid-cycle Base), a preferred ahead of common and dependence on an oil price lifted by a war. Release schedules after 6a (cash flow statement, guidance) were truncated in the fetch and not read."
 }

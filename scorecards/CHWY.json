@@ -1,0 +1,54 @@
+{
+ "ticker": "CHWY", "exchange": "NYSE", "currency": "USD", "tag": "Q3 FY2026",
+ "name": "Chewy",
+ "headline": "A beat and a bigger buyback sent it up 28%. The price now needs triple the cash flow.",
+ "price": 26.38,
+ "price_line": "$26.38 Dec 9 close (+28.2%)  •  results before the open  •  Q3 ended Nov 1",
+ "score": 4.8,
+ "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Net sales", "value": "$3.38B", "change": "+8.3%", "tone": "pos"},
+   {"metric": "Net sales ex acquisitions", "value": "+6.4%", "change": "organic", "tone": "pos"},
+   {"metric": "Gross margin", "value": "30.1%", "change": "+0.3 pp", "tone": "pos"},
+   {"metric": "GAAP net income", "value": "$77.4M", "change": "+30.7%", "tone": "pos"},
+   {"metric": "Adj. EBITDA margin", "value": "6.8%", "change": "+1.0 pp", "tone": "pos"},
+   {"metric": "Active customers", "value": "21.90M", "change": "+3.5%", "tone": "pos"},
+   {"metric": "9M FCF after SBC¹", "value": "$151M", "change": "vs. $105M", "tone": "pos"}
+  ],
+  "note": "9M: $600M buybacks + $553M acquisitions, partly funded by $812M new debt."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 392.31,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.25, "rate": 0.10},
+   {"name": "Base", "fcf_bn": 0.35, "rate": 0.09},
+   {"name": "Bull", "fcf_bn": 0.65, "rate": 0.085}
+  ],
+  "condition": "No entry zone in sight: the price assumes margins far above today's 7% EBITDA."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY", "subtitle": "Trailing 12 months to Nov 1, 2026, USD bn",
+  "kind": "bars",
+  "items": [
+   {"label": "Operating cash flow", "value": 0.755, "text": "$0.76B"},
+   {"label": "Less capex", "value": 0.610, "text": "$0.61B"},
+   {"label": "Less stock compensation", "value": 0.311, "text": "$0.31B", "highlight": true}
+  ],
+  "note": "Stock pay ($299M TTM) absorbs ~40% of operating cash flow."
+ },
+ "watch": {
+  "title": "WHAT TO WATCH",
+  "lines": [
+   "Buyback  •  +$1.25B authorized Dec 8, on top of ~$150M left (≈13% of market cap).",
+   "Shares  •  392.3M Class A + B, down 5.5% since Feb 1.",
+   "Balance  •  Debt $592M vs. cash $612M; inventory +18% since Feb.",
+   "Outlook  •  Raised on the call; ranges not in the 8-K, not verified here."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. Value = normalized FCF ÷ rate ÷ 392.31M A+B shares (Nov 1); no growth. Base $0.35B ≈ TTM owner FCF $0.31B plus growth into FY26.",
+ "sources": "Chewy Q3 FY2026 release and 8-K item 8.01 (Dec 9, 2026), Q4 FY2025 release (Mar 25, 2026), TradingView quote and FX (Dec 9), InvestorAce build.",
+ "notes": "TTM derived: OCF 492.0 + 263.4 = 755.4; capex 114.3 + 31.4 = 145.7; SBC 226.6 + (297.9 − 225.9) = 298.6; owner FCF $311.1M. 9M FCF after SBC 377.7 − 226.6 = 151.1 vs 330.4 − 225.9 = 104.5. Independent score 4.8 (Hold Negative): quality and growth improved (organic +6.4%, EBITDA margin +1 pp, autoship 84.7%), but at $26.38 the owner-FCF yield is ~3% and even the Bull case ($19.49) sits below the price. FY26 guidance raise reported by a call summary, figures not verified."
+}

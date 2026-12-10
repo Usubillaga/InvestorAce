@@ -28,8 +28,10 @@ import current_shadow as CURRENT_SHADOW
 import earnings_view as EARNINGS_VIEW
 import valuation_map as VALUATION_MAP
 import sec_quarters as SEC_QUARTERS
+
 import market_pulse as MARKET_PULSE
 import war_scenario as WAR
+import signal_checks as SIGNAL_CHECKS
 from company_reports import pdf_urls
 import i18n
 from integrity import (atomic_text, atomic_json, finite_number, positive_number,
@@ -42,6 +44,10 @@ import epv as EPV
 import live_analysis as LIVE_ANALYSIS
 from forward import run as forward_run, freeze_cohorts
 from macro import sector_performance, SECTOR_TO_ENGINE, read_macro
+
+# US filers: SEC 10-Q/10-K XBRL is the primary source of statement inputs; Yahoo stays for quotes and for
+# non-US listings, and fills in only where the SEC window is older or incomplete (user's request, 10 Dec 2026).
+SEC_PRIMARY = True
 
 CASH_PCT = 50.0      # uninvested, so weights should sum to 100 - this
 
@@ -331,6 +337,19 @@ DATA = {
 # RCAT 2026-11-27 Yahoo 52-week range: USD 1.56–18.78; apply the standard 0.5x/2x bounds.
 'RCAT': dict(yf='RCAT', fcf=None, shares=152.71, r=0.08, cur='USD', deliver=None, dl='', sub=(5.0,5.0,5.0,6.0,5.0,1.0), pr=None, dil=0.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Industrials', built='auto', sanity=(0.78,37.56), na='free cash flow -157.7m -- a NEGATIVE fcf was written straight into the row, which makes NGV negative'),
 'ADSK': dict(name='Autodesk', yf='ADSK', fcf=2694.0, shares=211.15, r=0.08, cur='USD', deliver=22.4, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(8.5,7.5,9.5,8.0,5.0,6.0), pr=None, dil=8.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', sanity=(92.75,658.18)),
+'GAW': dict(name='Games Workshop', yf='GAW.L', cur='GBp',
+    fcf=None, shares=None, deliver=None, deliver_basis='UNSPECIFIED', dl='',
+    sub=None, pr=None, dil=None, clock=None, ins='NOT CHECKED', held=False,
+    sector='Consumer Cyclical', built='watch', normalization_status='REVIEW_REQUIRED',
+    sanity=(7000, 40000), fundamentals_refresh='PRIMARY_REVIEW_ONLY', primary_inputs_only=True,
+    cash_flow_basis='ISSUER_CONSOLIDATED_CASH_FLOW',
+    na='Yahoo returns no usable cash flow or share count for GAW.L. Use the dated FY cash-flow statement (52 weeks to 31 May) and EPS share counts from the results RNS.',
+    financial_sources=[{
+        'url':'https://www.investegate.co.uk/announcement/rns/games-workshop-group--gaw/results-for-the-52-week-period-ended-31-may-2026/9689924',
+        'title':'Games Workshop results for the 52 weeks ended 31 May 2026 (RNS)', 'period':'2026-05-31'
+    }],
+    boot_note='2026-12-09 review: FY2026 revenue GBP 659.7m (+6.8%; core +10.9%, licensing 32.9m vs 52.5m), operating profit 275.0m, PBT 275.7m, '
+        'FCF proxy 205.1m after lease principal, no borrowings, cash 182.9m, dividends paid 160.1m. Dec 8 trading update: H1 FY27 core revenue at least 345m (+9%), PBT at least 150m.'),
 'GILD': dict(name='Gilead Sciences', yf='GILD', fcf=12943.0, shares=1239.96, r=0.08, cur='USD', deliver=5.9, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(5.5,9.0,9.5,5.0,5.0,6.0), pr=None, dil=7.0, clock='CLOCK', ins='NOT CHECKED', held=False, sector='Healthcare', built='auto', sanity=(54.23,314.58), boot_note='balance sheet auto-scored 1.5 (net debt/EBITDA >5x); Gilead runs nearer 1.5-2x -- reset to 5.0 until EBITDA is verified'),
 'AG'  : dict(name='First Majestic Silver', yf='AG', fcf=180, fcf_ttm=614, shares=492.91, r=.11, cur='USD', deliver=None, dl='n/a - see note', sub=(9,8,7,9,5,7), pr=None, dil=6.0, clock='DIV', ins='SELLING', held=False, sector='Materials', built='mid-cycle', midcycle=True, sanity=(3,300), boot_note='silver; the most cyclical row in the table | deliver blanked: production growth ignores the price half of a producer cash flow, so the cushion read negative by construction'),
 'BABA': dict(yf='BABA', fcf=None, shares=2485.62, r=0.08, cur='USD', deliver=2.7, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(4.0,4.0,1.5,7.0,5.0,9.0), pr=None, dil=9.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Consumer Cyclical', built='auto', sanity=(45.99,385.34), na='Yahoo returned FCF of -50,724m, not credible for Alibaba. Treated as a bad pull, NOT as evidence of cash burn.'),
@@ -552,6 +571,16 @@ DATA = {
 'GIS': dict(name='General Mills', yf='GIS', fcf=1626.3, shares=534.69, r=0.08, cur='USD', deliver=-5.4, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(2.0, 6.0, 6.0, 9.5, 5.0, 9.0), pr=None, dil=8.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Consumer Defensive', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(15.59, 99.42)),
 'O': dict(yf='O', fcf=4166.2, shares=946.22, r=0.08, cur='USD', deliver=13.3, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=(7.0, 9.5, 9.5, 1.5, 5.0, 9.0), pr=None, dil=3.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Real Estate', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(26.58, 135.88)),
 # --- added by add_ticker.py: alphabetical, so parallel additions rarely conflict ---
+'3750': dict(share_count_override=dict(shares=4598930642., asof='2026-11-30', basis='A_AND_H_SHARES_EX_TREASURY'),
+    yf='3750.HK', fcf=59760.8, shares=4598.93, r=0.08, cur='HKD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 6.0, 'c': 6.0, 'b': 9.5, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=5.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Industrials', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(145.7, 1589.0), name='Contemporary Amperex Technology Co., Limited',
+    financial_sources=[{'url':'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102001315.pdf','title':'CATL 2026 third quarterly report','period':'2026-09-30'},
+        {'url':'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf','title':'CATL annual results announcement FY2025','period':'2025-12-31'},
+        {'url':'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202049.pdf','title':'CATL monthly return, November 2026','period':'2026-11-30'}],
+    boot_note='2026-12-09 issuer check: TTM-Sep-2026 FCF RMB 59,760.8m = OCF 114,185.0m (FY25 133,220.0 - 9M25 80,660.4 + 9M26 61,625.5) '
+        '- cash capex 54,424.3m (42,344.6 - 30,087.8 + 42,167.5); matches the Yahoo draft. Statements are RMB, the H line quotes HKD; the build converts at its dated FX rate. '
+        '9M26 OCF fell 23.6% while capex rose 40%: 9M FCF RMB 19.5bn vs 50.6bn, so the TTM still leans on a strong Q4 2025. '
+        '9M26 revenue RMB 442.1bn (+56.2%), net profit to shareholders 64.5bn (+31.6%). Shares: 4,380,630,342 A ex 28,319,044 treasury + 218,300,300 H at 30 Nov 2026 (gross 4,627.25m included treasury). '
+        'H shares trade at a large premium to the A line; the model values the H quote.'),
 'AAOI': dict(yf='AAOI', fcf=None, shares=90.77, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 2.0, 'c': 1.5, 'b': 9.5, 'v': None, 'r': 1.0}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=0.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(13.4, 467.34), name='Applied Optoelectronics, Inc.', na='FCF non-positive (-884.0m from Yahoo); NGV intentionally disabled until a model-appropriate metric is supplied'),
 'ADT': dict(name='ADT Inc. (Thrive takeover watch)', yf='ADT', cur='USD',
     fcf=None, shares=None, deliver=None, deliver_basis='UNSPECIFIED', dl='',
@@ -630,6 +659,7 @@ DATA = {
 'CBRS': dict(yf='CBRS', fcf=None, shares=243.0, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 2.0, 'c': 1.5, 'b': None, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=None, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(38.92, 772.68), name='Cerebras Systems Inc.', na='FCF non-positive (-1,392.4m from Yahoo); NGV intentionally disabled until a model-appropriate metric is supplied'),
 'CDE': dict(yf='CDE', fcf=1207.8, shares=1021.9, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 9.0, 'c': 9.5, 'b': 9.5, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=0.5, clock='CLOCK', ins='NOT CHECKED', held=False, sector='Materials', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(5.2, 55.54), name='Coeur Mining, Inc.', midcycle=True),
 'CEG': dict(name='Constellation Energy', yf='CEG', fcf=309.0, shares=354.31, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 6.0, 'c': 4.0, 'b': 6.0, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30'], 'rev': ['TTM', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30'], 'opinc': ['TTM', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30'], 'ebitda': ['TTM', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30'], 'netdebt': '2026-06-30'}, pr=None, dil=0.5, clock='CLOCK', ins='NOT CHECKED', held=False, sector='Utilities', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(114.32, 761.56)),
+'CHWY': dict(name='Chewy', yf='CHWY', fcf=609.7, shares=392.31, r=0.08, cur='USD', deliver=None, deliver_basis='UNSPECIFIED', dl='', sub=None, pr=None, dil=None, clock=None, ins='NOT CHECKED', held=False, sector='Consumer Cyclical', built='manual', share_count_override=dict(shares=392313154., asof='2026-11-01', basis='A_AND_B_SHARES_OUTSTANDING'), financial_sources=[{'url':'https://www.sec.gov/Archives/edgar/data/1766502/000162828026078019/chwyq32026exhibit991.htm', 'title':'Chewy Q3 FY2026 results (8-K EX-99.1, 9 Dec 2026)', 'period':'2026-11-01'}], boot_note='2026-12-10 manual add (Yahoo blocked in the authoring session): TTM to 1 Nov 2026 OCF 755.4m (492.0 + 263.4) - capex 145.7m = FCF 609.7m; SBC 298.6m (226.6 + 72.0) is deducted by the valuation from provider data. Shares = 215,834,925 A + 176,478,229 B on 1 Nov 2026.'),
 'COHR': dict(yf='COHR', fcf=None, shares=196.96, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 6.0, 'c': 1.5, 'b': 7.0, 'v': None, 'r': 1.0}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=0.5, clock='CONC', ins='BUYING', held=False, sector='Technology', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(78.14, 880.0), name='Coherent Corp.', na='FCF non-positive (-1,840.8m from Yahoo); NGV intentionally disabled until a model-appropriate metric is supplied', boot_note='2026-11-27 insider review (Form 4): open-market purchases by CEO Anderson 5,000 @ $199.48 (9 Nov), director Digirolomo 1,000 @ $222.885 (10 Nov) and director Pagliuca 251,910 shares for $49.87m (20, 23 and 24 Nov 2026; accessions 0000899140-26-001276, -001275, -001411, -001413). The insider-cluster backtest (backtests/insider_clusters.md) found no reliable edge, so this is information, not a buy signal.'),
 'CROX': dict(yf='CROX', fcf=754.0, shares=45.73, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 7.5, 'c': 7.5, 'b': 7.0, 'v': None, 'r': 9.0}, draft_periods={'fcf': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'rev': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'opinc': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'ebitda': ['TTM', '2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'], 'netdebt': '2026-09-30'}, pr=None, dil=9.5, clock='CONC', ins='NOT CHECKED', held=False, sector='Consumer Cyclical', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(37.56, 335.98), name='Crocs, Inc.'),
 'CSCO': dict(name='Cisco Systems', yf='CSCO', fcf=12767.0, shares=3942.59, r=0.08, cur='USD', deliver=None, deliver_basis='REVENUE_PROXY', dl='revenue growth (PROXY)', sub=None, draft_components={'g': None, 'p': 7.5, 'c': 9.0, 'b': 7.0, 'v': None, 'r': None}, draft_periods={'fcf': ['TTM', '2026-07-31', '2026-04-30', '2026-01-31', '2025-10-31'], 'rev': ['TTM', '2026-07-31', '2026-04-30', '2026-01-31', '2025-10-31'], 'opinc': ['TTM', '2026-07-31', '2026-04-30', '2026-01-31', '2025-10-31'], 'ebitda': ['TTM', '2026-07-31', '2026-04-30', '2026-01-31', '2025-10-31'], 'netdebt': '2026-07-31'}, pr=None, dil=7.0, clock='CONC', ins='NOT CHECKED', held=False, sector='Technology', built='auto', normalization_status='REVIEW_REQUIRED', sanity=(35.55, 260.74)),
@@ -1198,6 +1228,10 @@ def opportunity(d, *, regime, as_of=None, weights=None):
         scenario = OPPORTUNITY.cash_scenario(d, regime=regime, spec=spec, as_of=as_of, weights=weights)
         if scenario:
             result['cash_scenario'] = scenario
+    # Rule G1: a Buy in a falling weekly trend waits (rank and new entries), label unchanged.
+    trend_gate = SIGNAL_CHECKS.gate(result.get('label'), d.get('trend_40w'))
+    if trend_gate:
+        result['trend_gate'] = trend_gate
     return result
 
 
@@ -1430,6 +1464,8 @@ def _fetch_momentum(tk, d):
             d['timing'] = TIMING.unavailable('Timing calculation failed: ' + type(exc).__name__)
         if h is None or h.empty or 'Close' not in h: return
         c = h['Close'].dropna()
+        # Display-only trend hint next to the signal (signal_checks.py); never a score input.
+        d['trend_40w'] = SIGNAL_CHECKS.falling_trend(c)
         if len(c) < 60: return
         last = float(c.iloc[-1])
         d['momentum_observed_at'] = c.index[-1].isoformat()
@@ -1599,7 +1635,7 @@ def fetch_prices():
         d['low_radar_quote'] = None
         d['quote_observed_at'], d['quote_time_status'] = None, 'UNKNOWN'
         for field in ('mom_12_1', 'from_high', 'r_wacc', 'beta', 'wacc_inputs', 'wacc_details',
-                      'momentum_observed_at', 'momentum_history_start', 'wacc_note'):
+                      'momentum_observed_at', 'momentum_history_start', 'wacc_note', 'trend_40w'):
             d.pop(field, None)
         if d.get('na') and not d.get('midcycle'):
             # `na` means NGV is structurally unavailable, not that the security has no price.
@@ -1745,7 +1781,8 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
     entries = cache.get('entries', {})
     primary_entries = SOURCE_REVIEW.load().get('entries', {})
     dirty = False
-    counts = dict(refreshed=0, retained_newer_period=0, sec_newer_quarter=0, cached=0, unavailable=0, specialized=0)
+    counts = dict(refreshed=0, retained_newer_period=0, sec_newer_quarter=0, sec_primary=0, cached=0, unavailable=0,
+                  specialized=0)
     fx_cache = {}
     for ticker, row in DATA.items():
         if (row.get('fundamentals_refresh') == 'QUOTE_ONLY' or row.get('built') == 'fund'
@@ -1801,14 +1838,16 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             fresh = dict(fresh, last_earnings=LIVE_ANALYSIS.last_earnings(
                 fresh, entries.get(symbol) if isinstance(entries.get(symbol), dict) else None, as_of.date()))
         if valid and sec is not None:
+            was_lagging = SEC_QUARTERS.lagging(fresh, as_of.date())
             try:
-                newer = SEC_QUARTERS.catch_up(fresh, symbol, sec['client'], sec['ciks'], as_of.date(), log=print)
+                newer = SEC_QUARTERS.catch_up(fresh, symbol, sec['client'], sec['ciks'], as_of.date(), log=print,
+                                              prefer=SEC_PRIMARY)
             except Exception as exc:
                 print(f'SEC catch-up {symbol}: failed ({type(exc).__name__}: {str(exc)[:120]})')
                 newer = None
             if newer is not None:
                 fresh = newer
-                counts['sec_newer_quarter'] += 1
+                counts['sec_newer_quarter' if was_lagging else 'sec_primary'] += 1
         facts = fresh if valid else previous or fresh
         cached = not valid and previous is not None
         if not isinstance(facts, dict):
@@ -2347,6 +2386,9 @@ def run_build():
             print('Market pulse: heat', macro['pulse'].get('heat'), 'from', sorted(macro['pulse'].get('components', {})))
         bundle = EVIDENCE.model_bundle(Path(__file__).parent)
         record = observation(macro, bundle)
+        # Counts of where each company's fundamentals came from this run, kept so
+        # source_health.py can tell a Yahoo outage from one missing stock.
+        record['_source_health'] = dict(fundamentals=dict(dynamic_counts))
         if Path('history/_current.json').exists():
             previous = EVIDENCE.current_build()['record'].get('_filing_monitoring', {})
             validate_filing_transition(record['_filing_monitoring'], previous)
@@ -3021,6 +3063,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
           + f'<td><span data-assessment-field="model_band" class="pill {bc}">{bn}</span><br><small>Model band only</small></td>'
           + f'<td class="{cls(rk,2.4,3.3,invert=True)}">{fmt(rk,".1f")}</td>'
           + f'<td data-opportunity="{escape(t)}">{OPPORTUNITY_VIEW.signal(idea)}'
+          + SIGNAL_CHECKS.html(t, idea, d.get('trend_40w'), d.get('cur'))
           + (f'<br><small>Cash offer</small> {idea["cash_offer"]["price"]:.2f} {escape(d["cur"])}'
              f'<br><small>Gross spread at archived close</small> {fmt(idea["cash_offer"]["spread_pct"], "+.2f")}%'
              f'<br><small>Offer terms reviewed</small> {escape(idea["cash_offer"]["reviewed"])}'
@@ -3278,7 +3321,7 @@ def build_html(macro=None, write=True, monitoring=None, reviews=None, assessment
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
             'family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">'
             '<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>'
-            '<style>' + CSS + DECISION_VIEW.CSS + DASHBOARD_VIEW.CSS + OPPORTUNITY_VIEW.CSS + EARNINGS_VIEW.CSS + MARKET_PULSE.CSS + EARNINGS_VIEW.row_css(DATA) + '</style></head><body>')
+            '<style>' + CSS + DECISION_VIEW.CSS + DASHBOARD_VIEW.CSS + OPPORTUNITY_VIEW.CSS + SIGNAL_CHECKS.CSS + EARNINGS_VIEW.CSS + MARKET_PULSE.CSS + EARNINGS_VIEW.row_css(DATA) + '</style></head><body>')
     hdr = (f'<div class="kicker">InvestorAce &middot; Live &middot; {stamp}</div>'
            f'<h1>Master Scoreboard</h1>'
            f'<div class="lede">{len(DATA)} tickers &middot; <b>{withngv}</b> with NGV &middot; <b>{sum(1 for d in DATA.values() if epv(d) is not None)}</b> with EPV &middot; <b>{priced}</b> priced this run &middot; '

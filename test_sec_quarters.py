@@ -84,6 +84,44 @@ class SecQuarterTests(unittest.TestCase):
         self.assertEqual(row['dynamic_analysis']['financial_period'], '2026-06-30')
         self.assertEqual(cached['financial_source'], 'SEC_COMPANYFACTS')
 
+    def test_sec_primary_replaces_a_current_window_and_keeps_yahoo_when_sec_is_older(self):
+        current = dict(YAHOO, financial_period='2026-06-30', last_earnings='2026-07-25',
+                       inputs=dict(YAHOO['inputs'], stock_based_compensation=4e8))
+        client = Client()
+        self.assertIsNone(sec_quarters.catch_up(current, 'X', client, {'X': 1}, TODAY))      # default: lagging only
+        packet = sec_quarters.catch_up(current, 'X', client, {'X': 1}, TODAY, prefer=True)
+        self.assertEqual(packet['financial_source'], 'SEC_COMPANYFACTS')
+        self.assertEqual(packet['financial_period'], '2026-06-30')
+        self.assertAlmostEqual(packet['inputs']['fcf'], 3300e6 - 550e6)
+        # SEC has no SBC tag in this fixture; the provider's amount is for the same window, so it stays.
+        self.assertAlmostEqual(packet['inputs']['stock_based_compensation'], 4e8)
+        newer_yahoo = dict(current, financial_period='2026-09-30')
+        lines = []
+        self.assertIsNone(sec_quarters.catch_up(newer_yahoo, 'X', Client(), {'X': 1}, TODAY, log=lines.append,
+                                                prefer=True))
+        self.assertTrue(any('SEC not newer' in line for line in lines))
+        self.assertIsNone(sec_quarters.catch_up(dict(current, financial_currency='DKK'), 'X', Client(), {'X': 1},
+                                                TODAY, prefer=True))
+
+    def test_build_counts_sec_primary_for_a_current_stock(self):
+        from test_framework_contract import engine
+        import live_analysis
+        from test_live_analysis import ticker_fixture
+        asof = datetime(2026, 10, 18, 12, tzinfo=timezone.utc)
+        self.assertTrue(engine.SEC_PRIMARY)
+        row = copy.deepcopy(engine.DATA['ZTS']); row.update(price=100., quote_observed_at='2026-10-17T20:00:00Z')
+        with tempfile.TemporaryDirectory() as tmp, patch.object(engine, 'DATA', {'ZTS': row}), \
+                patch.object(engine.SEC_QUARTERS, 'lagging', return_value=False):
+            path = Path(tmp) / 'facts.json'
+            path.write_text(json.dumps(dict(schema=live_analysis.VERSION, entries={})))
+            counts = engine.refresh_dynamic_analysis(cache_path=path, as_of=asof,
+                ticker_factory=lambda s: ticker_fixture(), sec=dict(client=Client(), ciks={'ZTS': 1}))
+            cached = json.loads(path.read_text())['entries']['ZTS']
+        self.assertEqual(counts['sec_primary'], 1)
+        self.assertEqual(counts['sec_newer_quarter'], 0)
+        self.assertEqual(cached['financial_source'], 'SEC_COMPANYFACTS')
+        self.assertEqual(row['dynamic_analysis']['financial_period'], '2026-06-30')
+
 
 if __name__ == '__main__':
     unittest.main()
