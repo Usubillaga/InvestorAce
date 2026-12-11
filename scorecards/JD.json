@@ -1,0 +1,109 @@
+{
+ "ticker": "JD",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "JD.com",
+ "headline": "Profit up 44% and below its no-growth value, but margins are thin and Q3 cash flow was negative.",
+ "price": 26.5,
+ "price_line": "$26.50  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS (RMB)",
+  "rows": [
+   {
+    "metric": "Net revenues",
+    "value": "RMB 310B",
+    "change": "+3.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating margin",
+    "value": "1.7%",
+    "change": "vs −0.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP net income",
+    "value": "RMB 8.3B",
+    "change": "+44%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS per ADS",
+    "value": "RMB 4.59",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "JD Retail operating margin",
+    "value": "5.8%",
+    "change": "−0.1 pts",
+    "tone": "neu"
+   },
+   {
+    "metric": "Free cash flow (9M)",
+    "value": "RMB 18.8B",
+    "change": "+49%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 free cash flow was −RMB 23.9B on working capital. New Businesses losses narrowed."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1408,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.8,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 5.5,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base ≈ RMB 32B non-GAAP net income less ≈RMB 4.5B stock pay (≈$4.0B). Cash not added: much of it funds payables."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "RMB bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 12.6,
+    "text": "12.6"
+   },
+   {
+    "label": "9M 2026",
+    "value": 18.8,
+    "text": "18.8",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  59.8% of CECONOMY for €1.335B; consolidated from Nov 12.",
+   "Balance  •  Cash, restricted cash and short-term investments RMB 214.7B ($32.0B).",
+   "Risk  •  Food delivery losses, China consumer demand, price wars.",
+   "Watch  •  CECONOMY integration; Joybuy in Europe."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 1,408M ADS (2,816M diluted shares ÷ 2); no growth. RMB at 6.7045 per USD (Sep 30).",
+ "sources": "JD.com Q3 2026 release (6-K EX-99.1, Nov 17, 2026), CECONOMY completion release (6-K EX-99.1, Nov 12, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Annual non-GAAP income extrapolated from 9M non-GAAP EPS per ADS RMB 17.28. Higher rate for China and variable-interest-entity risk."
+}
