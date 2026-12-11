@@ -1,0 +1,109 @@
+{
+ "ticker": "META",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Meta Platforms",
+ "headline": "Revenue +26%, but a $9.9B legal charge and $35B of quarterly capex left free cash flow negative.",
+ "price": 647.95,
+ "price_line": "$647.95  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$64.6B",
+    "change": "+26%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$13.0B",
+    "change": "−37%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income ex charge",
+    "value": "$22.9B",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$3.83",
+    "change": "+265%",
+    "tone": "neu"
+   },
+   {
+    "metric": "EPS ex legal charge",
+    "value": "$7.40",
+    "change": "adjusted",
+    "tone": "neu"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "−$2.12B",
+    "change": "vs +$10.6B",
+    "tone": "neg"
+   }
+  ],
+  "note": "EPS growth is distorted: Q3 2025 had an 87% tax rate. Settlement with 52 attorneys general: payments up to $18.59B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 2574,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 20,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 55,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 80,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base assumes capex falls back toward ≈$45B a year. At today's capex, free cash after stock pay is negative."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 29.508,
+    "text": "$29.5B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 11.049,
+    "text": "$11.0B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q4 revenue $73–76B; 2026 capex $135–145B; expenses $175–179B.",
+   "Balance  •  Cash and securities $82.5B vs. long-term debt $80.9B (Sep 30).",
+   "Risk  •  Youth-safety trials and rules; AI capex payback; Reality Labs loss $18–19B.",
+   "Watch  •  9M stock pay $21.1B, more than 9M free cash flow."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈2,574M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "Meta Q3 2026 release (8-K EX-99.1, Oct 21, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $9,860M ÷ $3.83. Capex includes finance-lease principal. Base capex level is an assumption, not company guidance."
+}

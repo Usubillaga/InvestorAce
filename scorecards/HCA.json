@@ -1,0 +1,115 @@
+{
+ "ticker": "HCA",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "HCA Healthcare",
+ "headline": "Admissions +3% and guide in the upper half, but uninsured patients cost $400M and debt is $50B.",
+ "price": 477.07,
+ "price_line": "$477.07  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenues",
+    "value": "$19.85B",
+    "change": "+3.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$3.92B",
+    "change": "+1.2%",
+    "tone": "neu"
+   },
+   {
+    "metric": "Same-facility equiv. admissions",
+    "value": "+3.0%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$1.58B",
+    "change": "−3.9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$7.27",
+    "change": "+4.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$4.46B",
+    "change": "+1%",
+    "tone": "neu"
+   }
+  ],
+  "note": "Patients who lost exchange coverage shifted the payer mix: ≈$400M pre-tax hit. Outpatient surgeries −3.7%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 217.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 5.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 6.5,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = ≈$12.5B operating cash less ≈$5B capex, ≈$0.4B stock pay and payouts to minority partners."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 8.81,
+    "text": "$8.81B"
+   },
+   {
+    "label": "Less capex",
+    "value": 5.103,
+    "text": "$5.10B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 4.799,
+    "text": "$4.80B",
+    "highlight": true
+   }
+  ],
+  "note": "9M tax payments $1.42B vs. $0.23B a year ago."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 results expected in the upper half of the July ranges.",
+   "Balance  •  Total debt $50.5B vs. cash $0.9B; shareholders' equity is negative.",
+   "Plan  •  Q3 buybacks $2.97B ($4.24B left); quarterly dividend $0.78.",
+   "Risk  •  Exchange subsidies and Medicaid policy: more uninsured patients."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈217M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "HCA Healthcare Q3 2026 release (8-K EX-99.1, Oct 27, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $1,579M ÷ $7.27. Minority-partner payouts are estimated; they are not in the text read."
+}
