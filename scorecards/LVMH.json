@@ -1,0 +1,105 @@
+{
+ "ticker": "LVMH",
+ "exchange": "EURONEXT",
+ "currency": "EUR",
+ "tag": "Q3 2026 UPDATE",
+ "name": "LVMH",
+ "headline": "Only 1% organic growth in Q3 as Fashion & Leather Goods fell 5% in China.",
+ "price": 386.7,
+ "price_line": "€386.70  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "results": {
+  "title": "Q3 AND H1 RESULTS",
+  "rows": [
+   {
+    "metric": "Q3 revenue",
+    "value": "€18.50B",
+    "change": "+1% org.",
+    "tone": "neu"
+   },
+   {
+    "metric": "9M revenue",
+    "value": "€57.15B",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "H1 recurring op. profit",
+    "value": "€8.7B",
+    "change": "22.5% margin",
+    "tone": "neu"
+   },
+   {
+    "metric": "H1 net profit",
+    "value": "€5.7B",
+    "change": "stable",
+    "tone": "neu"
+   },
+   {
+    "metric": "H1 operating FCF",
+    "value": "€4.1B",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net financial debt",
+    "value": "€8.2B",
+    "change": "−19%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 organic: Fashion & Leather −5%, Watches & Jewelry +6%, Selective Retailing +8%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 490.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 8.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 9.5,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 11.5,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = ≈€9.5B operating FCF a year (H1 €4.1B; H2 usually stronger). Estimate; no full-year guide."
+ },
+ "chart": {
+  "title": "Q3 REVENUE",
+  "subtitle": "EUR bn, third quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 18.28,
+    "text": "€18.28B"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 18.504,
+    "text": "€18.50B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "China  •  Weaker Chinese demand hit Fashion & Leather Goods in Q3.",
+   "Strength  •  Wines & Spirits +6%, Sephora gaining share.",
+   "Portfolio  •  Marc Jacobs sold (Sep 1); most DFS businesses sold.",
+   "Returns  •  Interim dividend €5.50 paid Dec 3."
+  ]
+ },
+ "footnote": "Value = annual equity FCF ÷ rate ÷ ≈490.6M shares (InvestorAce build); no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "LVMH Q3 2026 revenue and H1 2026 results via Quartr summaries on TradingView — not re-verified against the issuer document; InvestorAce build Dec 10.",
+ "notes": "All figures not re-verified against the issuer document. Q3 is a revenue update; profit figures are H1."
+}
