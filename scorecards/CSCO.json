@@ -1,0 +1,115 @@
+{
+ "ticker": "CSCO",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q1 FY2027 UPDATE",
+ "name": "Cisco Systems",
+ "headline": "Fastest growth in 15 years on AI networking, but at $117 you pay more than twice the no-growth value.",
+ "price": 116.86,
+ "price_line": "$116.86  •  Dec 10, 2026 (InvestorAce build)  |  Q1 FY2027 ended Oct 24",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$18.5B",
+    "change": "+24%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Networking product growth",
+    "value": "+43%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "value": "37.8%",
+    "change": "record",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$1.14",
+    "change": "+58%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$1.40",
+    "change": "+40%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$3.86B",
+    "change": "+33%",
+    "tone": "pos"
+   }
+  ],
+  "note": "AI infrastructure revenue from hyperscalers now expected at $9B in FY27, more than double FY26."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 3978,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 12,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 16,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 20,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY27 non-GAAP EPS ≈$5.50 × 3,978M less ≈$3.6B stock pay, ≈90% cash conversion."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q1 FY2027 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 4.357,
+    "text": "$4.36B"
+   },
+   {
+    "label": "Less capex",
+    "value": 3.855,
+    "text": "$3.86B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 2.944,
+    "text": "$2.94B",
+    "highlight": true
+   }
+  ],
+  "note": "Q1 returned $3.7B: $2.0B buybacks and $1.7B dividends."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 revenue $74.8–75.8B, non-GAAP EPS $5.47–5.53 (raised).",
+   "Balance  •  Debt $29.8B (short-term $10.4B, long-term $19.4B; Oct 24).",
+   "Plan  •  $6.1B buyback authorization left; dividend $0.42 a quarter.",
+   "Risk  •  AI order cycle; security and observability grow only 2–8%."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 3,978M Q1 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Cisco Q1 FY2027 release (8-K EX-99.1, Nov 12, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "FCF = operating cash flow $4,357M less capex $502M. Annual stock pay ≈$3.6B extrapolated from Q1 $911M."
+}

@@ -1,0 +1,109 @@
+{
+ "ticker": "GEHC",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "GE HealthCare",
+ "headline": "Guide raised with margins up 1.8 points, but the price is still twice the no-growth value.",
+ "price": 77.86,
+ "price_line": "$77.86  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenues",
+    "value": "$5.5B",
+    "change": "+7.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic revenue growth",
+    "value": "+6.2%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBIT margin",
+    "value": "16.6%",
+    "change": "+1.8 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.36",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.34",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$793M",
+    "change": "+64%",
+    "tone": "pos"
+   }
+  ],
+  "note": "FCF includes a $55M tariff refund. Book-to-bill 1.03; backlog $23.7B; organic orders +4%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 453,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.1,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.45,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = 2026 FCF guide ($1.6B+) less ≈$0.16B stock pay. No growth."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, third quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 483,
+    "text": "$483M"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 793,
+    "text": "$793M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 organic growth ≈4%, adjusted EPS $4.95–5.05, FCF $1.6B+ (raised).",
+   "Balance  •  Debt $10.0B vs. cash $2.9B (Sep 30).",
+   "Plan  •  SOFIE acquisition announced in October; dividend raised to $0.04.",
+   "Risk  •  China demand, tariffs, hospital capital budgets."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 453M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "GE HealthCare Q3 2026 release (8-K EX-99, Oct 28, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Q3 2025 FCF derived as $793M − $310M. Stock pay ≈$0.16B extrapolated from 9M $116M."
+}

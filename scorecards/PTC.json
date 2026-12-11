@@ -1,0 +1,109 @@
+{
+ "ticker": "PTC",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY2026 UPDATE",
+ "name": "PTC",
+ "headline": "Schneider offers $205 in cash: at $196 the upside is a 4.4% deal spread, the risk a failed deal.",
+ "price": 196.37,
+ "price_line": "$196.37  •  Dec 10, 2026 (InvestorAce build)  |  Q4 FY2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "ARR (ex divested units)",
+    "value": "$2,508M",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue",
+    "value": "$673M",
+    "change": "−25%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$38M",
+    "change": "−63%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$2.03",
+    "change": "−40%",
+    "tone": "neg"
+   },
+   {
+    "metric": "FY26 free cash flow",
+    "value": "$873M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 non-GAAP EPS",
+    "value": "$8.24",
+    "change": "+4%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Revenue swings with license timing (ASC 606). Q4 cash carried ≈$99M of divestiture costs and taxes."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 109.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.55,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.7,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.9,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Standalone value: FY26 FCF ≈$0.93B without one-offs less ≈$0.23B stock pay. The $205 cash offer sets the price while pending."
+ },
+ "chart": {
+  "title": "ARR EX DIVESTED UNITS",
+  "subtitle": "USD m, end of fiscal Q4",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q4 FY25",
+    "value": 2320,
+    "text": "$2,320M"
+   },
+   {
+    "label": "Q4 FY26",
+    "value": 2508,
+    "text": "$2,508M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  Schneider Electric to pay $205 per share in cash (≈$22.6B equity).",
+   "Status  •  Subject to regulatory approvals; price is 4.4% below the offer.",
+   "Risk  •  If the deal fails, the standalone value is far below today's price.",
+   "Note  •  Kepware and ThingWorx were sold in Q2 FY26."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 109.4M Q4 diluted shares; no growth. Standalone estimate, not the deal value.",
+ "sources": "PTC Q4 FY2026 release (8-K EX-99.1, Nov 4, 2026), Schneider–PTC deal release (8-K EX-99.1, Oct 5, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Stock pay ≈$0.23B is an estimate; it is not in the release text read. Closing date not stated in the text read."
+}

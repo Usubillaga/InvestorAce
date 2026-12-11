@@ -1,0 +1,115 @@
+{
+ "ticker": "GIS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q1 FY2027 UPDATE",
+ "name": "General Mills",
+ "headline": "Below its no-growth value at $31.78, but organic sales are flat and adjusted EPS fell 13%.",
+ "price": 31.78,
+ "price_line": "$31.78  •  Dec 10, 2026 (InvestorAce build)  |  Q1 FY2027 ended Aug 30",
+ "score": 5.9,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$4.4B",
+    "change": "−3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic net sales",
+    "value": "flat",
+    "change": "0%",
+    "tone": "neu"
+   },
+   {
+    "metric": "Adjusted gross margin",
+    "value": "33.3%",
+    "change": "−0.9 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted operating profit",
+    "value": "$634M",
+    "change": "−11% cc",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.74",
+    "change": "−67%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.75",
+    "change": "−13% cc",
+    "tone": "neg"
+   }
+  ],
+  "note": "GAAP fell mainly because last year had a $1B gain on the US yogurt sale. Input costs rose."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 537.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.5,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.75,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = adjusted EPS ≈$3.10 × 538M × ≈95% cash conversion (company target) less stock pay."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q1 FY2027 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 0.298,
+    "text": "$0.30B"
+   },
+   {
+    "label": "Less capex",
+    "value": 0.207,
+    "text": "$0.21B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.186,
+    "text": "$0.19B",
+    "highlight": true
+   }
+  ],
+  "note": "Q1 is seasonally weak; full-year target ≈95% FCF conversion."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 adjusted EPS $3.00–3.20; FCF ≈95% of adjusted after-tax earnings.",
+   "Balance  •  Debt ≈$13.6B (long-term, current part and notes; Aug 30).",
+   "People  •  Dana McNabb named CEO (Sep 30); Jeff Harmening becomes executive chair.",
+   "Risk  •  Weak categories, price investments, input costs."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 537.9M Q1 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "General Mills Q1 FY2027 release (8-K EX-99, Sep 23, 2026), CEO release (Sep 30, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Debt adds long-term debt $12.37B, current portion $1.05B and notes payable $0.20B. Base uses the guide midpoint."
+}
