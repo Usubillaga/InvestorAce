@@ -5,8 +5,8 @@
  "tag": "Q3 2026 UPDATE",
  "name": "GoDaddy",
  "headline": "Cash machine at 6% growth. Buybacks now run on new convertible debt.",
- "price": 100.36,
- "price_line": "$100.36  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "price": 99.5,
+ "price_line": "$99.50  •  Dec 10, 2026 (frozen InvestorAce close)  |  Q3 2026 ended Sep 30",
  "score": 7.2,
  "fx_eur": {
   "per_eur": 1.07875,
@@ -74,7 +74,7 @@
     "rate": 0.08
    }
   ],
-  "condition": "Zones hold only if bookings keep growing and Airo offsets AI pressure on domains and websites."
+  "condition": "Pre-financing scenario: no December buyback benefit, refinancing cost or potential conversion dilution is modeled."
  },
  "chart": {
   "title": "FREE CASH FLOW AFTER SBC¹",
@@ -103,13 +103,13 @@
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
   "lines": [
-   "Risk  •  Net debt ≥$3.5B after the $2.2B 0.75% convertibles (Dec 7); $750M of buybacks funded by debt.",
+   "Financing  •  $2.53B of 0.75% convertibles closed Dec 10; ~$750M of shares repurchased.",
    "Targets  •  FY26 FCF ≈$1.8B; FCF/share +15%/yr to 2028 (Investor Night, Dec 2).",
    "2027  •  Slower revenue as Airo discounts new customers; gross margin pressure from AI costs.",
-   "Watch  •  Dilution above ≈$121–126 conversion prices; Airo bookings (>$100M run rate)."
+   "Watch  •  $600M note redemption scheduled; capped calls only partly protect against dilution."
   ]
  },
  "footnote": "¹ Company free cash flow less equity-based compensation. Value = annual equity FCF ÷ discount rate ÷ 125.7M Q3 diluted shares; no growth.",
- "sources": "GoDaddy Q3 2026 earnings release (8-K EX-99, Oct 29, 2026), Q3 10-Q, Investor Night Dec 2, 2026 (Quartr summary, Wedbush note via TradingView), convertible notes pricing (PR Newswire, Dec 8, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
- "notes": "Share count is the Q3 weighted diluted count; the ≈7.46M shares bought with convertible proceeds are not deducted because the debt that paid for them is not in the value. Net debt is derived: $2.69B (Sep 30) + $0.75B buyback + ≈$0.04B fees, before capped-call costs; the $0.60B redemption swaps debt for cash. Company FCF adds back cash restructuring payments ($5.0M in Q3)."
+ "sources": "GoDaddy Q3 2026 10-Q and earnings release (Oct 29), Investor Night (Dec 2), Dec 11 closing 8-K, frozen InvestorAce Dec 10 run, TradingView FX (Dec 10).",
+ "notes": "Quote from frozen run 20261210T225318724301-9955281e47a840819e712c5e8204359e. Historical valuation retains 125.7M Q3 weighted diluted shares and excludes the new financing; not a post-financing entry level. The closed $2.53B principal (net proceeds about $2.48B) is distinct from the original $2.2B pricing. Do not treat the $600M redemption as already completed. Company FCF adds back $5.0M in Q3 cash restructuring. Sources: https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/gddy-20261207.htm"
 }

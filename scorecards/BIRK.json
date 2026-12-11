@@ -1,20 +1,56 @@
 {
- "ticker": "BIRK", "exchange": "NYSE", "currency": "USD", "tag": "Q4 / FY26 UPDATE",
+ "ticker": "BIRK",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 / FY26 UPDATE",
  "name": "Birkenstock",
  "headline": "Growth holds outside the U.S. Little of the profit reaches owners as cash.",
- "price": 25.67,
- "price_line": "$25.67  •  Dec 10, 2026 (InvestorAce build)  |  FY26 ended Sep 30, reported Dec 10",
+ "price": 25.01,
+ "price_line": "$25.01  •  Dec 10, 2026 (frozen InvestorAce close)  |  FY26 ended Sep 30, reported Dec 10",
  "score": 5.2,
- "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "fx_eur": {
+  "per_eur": 1.07875,
+  "asof": "Dec 10"
+ },
  "results": {
   "title": "Q4 & FY26 RESULTS (EUR)",
   "rows": [
-   {"metric": "Q4 revenue", "value": "€610M", "change": "+16%", "tone": "pos"},
-   {"metric": "Q4 gross margin (incl. refunds)", "value": "59.2%", "change": "+1.1 pp", "tone": "pos"},
-   {"metric": "Q4 adjusted EBITDA", "value": "€181M", "change": "+23%", "tone": "pos"},
-   {"metric": "FY26 revenue", "value": "€2,350M", "change": "+12%", "tone": "pos"},
-   {"metric": "FY26 net profit", "value": "€327M", "change": "−6%", "tone": "neg"},
-   {"metric": "FY26 operating cash flow", "value": "€427M", "change": "+11%", "tone": "pos"}
+   {
+    "metric": "Q4 revenue",
+    "value": "€610M",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 gross margin (incl. refunds)",
+    "value": "59.2%",
+    "change": "+1.1 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 adjusted EBITDA",
+    "value": "€181M",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 revenue",
+    "value": "€2,350M",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 net profit",
+    "value": "€327M",
+    "change": "−6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "FY26 operating cash flow",
+    "value": "€427M",
+    "change": "+11%",
+    "tone": "pos"
+   }
   ],
   "note": "FY27 guide: Americas flat after a U.S. reset (too reliant on the Boston clog); total +5–6% cc."
  },
@@ -22,22 +58,52 @@
   "title": "NORMALIZED CASH VALUATION",
   "shares_m": 165,
   "scenarios": [
-   {"name": "Bear", "fcf_bn": 0.22, "rate": 0.10},
-   {"name": "Base", "fcf_bn": 0.30, "rate": 0.09},
-   {"name": "Bull", "fcf_bn": 0.40, "rate": 0.085}
+   {
+    "name": "Bear",
+    "fcf_bn": 0.22,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.3,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.4,
+    "rate": 0.085
+   }
   ],
-  "condition": "USD equity FCF after capex, leases and interest; Base assumes inventory stops absorbing cash."
+  "condition": "USD normalized scenario, not the EUR historical bridge. The Base assumes better inventory conversion."
  },
  "chart": {
-  "title": "CASH FLOW QUALITY", "subtitle": "FY26 cash bridge, EUR bn",
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "FY26 cash bridge, EUR bn",
   "kind": "bars",
   "items": [
-   {"label": "Operating cash flow", "value": 0.427, "text": "€0.43B"},
-   {"label": "Less capex", "value": 0.314, "text": "€0.31B"},
-   {"label": "Less lease principal", "value": 0.261, "text": "€0.26B"},
-   {"label": "Less interest paid", "value": 0.213, "text": "€0.21B", "highlight": true}
+   {
+    "label": "Operating cash flow",
+    "value": 0.426681,
+    "text": "€426.7M"
+   },
+   {
+    "label": "After capex",
+    "value": 0.313259,
+    "text": "€313.3M"
+   },
+   {
+    "label": "After leases, interest & SBC",
+    "value": 0.20184,
+    "text": "€201.8M"
+   },
+   {
+    "label": "After tax agreement (TRA)",
+    "value": 0.187213,
+    "text": "€187.2M",
+    "highlight": true
+   }
   ],
-  "note": "IFRS: interest and lease payments sit in financing cash flow, so they are deducted here."
+  "note": "TRA cash paid was €14.6M in FY26; FY27 has a separate €90.8M undiscounted obligation bucket, not a run rate."
  },
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
@@ -45,10 +111,10 @@
    "Risk  •  Net leverage 2.2x (1.5x a year ago) after €661M of buybacks; borrowings €1.60B.",
    "FY27 guide  •  Revenue €2,530–2,560M; adj. EBITDA ≥€790M; adj. EPS €2.15–2.30.",
    "Buyback  •  Up to $200M in FY27; shares 165M vs. 184M a year ago.",
-   "Watch  •  U.S. allocation reset, APAC growth (+29% cc) and inventory."
+   "Watch  •  U.S. reset, APAC growth, inventory conversion, and timing of FY27 TRA payments."
   ]
  },
  "footnote": "Value = annual equity FCF in USD ÷ rate ÷ 165M shares outstanding (Sep 30); no growth. Base ≈ €0.28B at 1.0788.",
- "sources": "Birkenstock Q4/FY26 release (6-K EX-99.1, Dec 10, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
- "notes": "Bridge derived from the release's cash flow statement (capex ≈€113M, lease principal €53.2M, interest €48.2M). The €14.6M tax-receivable payment is not deducted. Prior-year capex not read, so no FCF history is shown."
+ "sources": "Birkenstock Dec 10 FY26 release and audited 20-F (cash flow and Notes 7, 17, 28); frozen InvestorAce Dec 10 run; TradingView FX (Dec 10).",
+ "notes": "Quote from frozen run 20261210T225318724301-9955281e47a840819e712c5e8204359e. FY26 bridge in EUR millions: 426.681 OCF − 108.926 PP&E − 4.496 intangible capex − 53.230 lease principal − 48.222 cash financing interest − 9.789 cash lease interest − 0.178 economic SBC − 14.627 TRA = 187.213. FY27 has €90.798M contractual undiscounted TRA in the annual bucket, not a run rate. The €373.946M on-demand column presents the non-current portion subject to optional early termination; it is not shown as immediately payable. The unchanged USD case is a separate normalized assumption. Source: https://www.sec.gov/Archives/edgar/data/1977102/000119312526492598/birk-20260930.htm"
 }
