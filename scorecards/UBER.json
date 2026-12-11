@@ -1,0 +1,115 @@
+{
+ "ticker": "UBER",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Uber Technologies",
+ "headline": "Bookings +20% for a fifth quarter and profit up 38%, but stock pay eats a fifth of the cash.",
+ "price": 60.6,
+ "price_line": "$60.60  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Gross bookings",
+    "value": "$59.8B",
+    "change": "+20%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue",
+    "value": "$14.8B",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP operating income",
+    "value": "$2.30B",
+    "change": "+38%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$0.25",
+    "change": "−92%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$0.88",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$2.54B",
+    "change": "+14%",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP EPS fell because Q3 2025 had a $4.9B tax benefit. Trips +16% to 4.1B; 215M monthly active users."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 2050,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 6.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 10.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = 9M FCF pace ($10.2B a year) less ≈$2.2B stock pay. No growth after that."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 7.852,
+    "text": "$7.85B"
+   },
+   {
+    "label": "Less capex",
+    "value": 7.613,
+    "text": "$7.61B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 5.999,
+    "text": "$6.00B",
+    "highlight": true
+   }
+  ],
+  "note": "9M buybacks $4.28B; diluted shares down 3.5% in a year."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q4 bookings $63.25–65.25B (+18–22% cc), non-GAAP EPS $0.95–0.99.",
+   "Balance  •  Long-term debt $15.7B (from $10.5B) vs. cash and short-term investments $10.1B.",
+   "Plan  •  ≈700 driverless vehicles on Uber by year-end, over 2,000 in 2027.",
+   "Risk  •  Robotaxi competition; legal and regulatory reserves ($484M in Q3)."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 2,050M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Uber Q3 2026 release (8-K EX-99.1, Nov 4, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Stock pay ≈$2.2B extrapolated from 9M $1.61B. Equity-investment revaluations ignored in the cash view."
+}

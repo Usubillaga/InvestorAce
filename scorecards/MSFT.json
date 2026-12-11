@@ -1,0 +1,115 @@
+{
+ "ticker": "MSFT",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q1 FY2027 UPDATE",
+ "name": "Microsoft",
+ "headline": "Cloud +30% and Azure +48%, but capex doubled and free cash flow fell 27%.",
+ "price": 442.71,
+ "price_line": "$442.71  •  Dec 10, 2026 (InvestorAce build)  |  Q1 FY2027 ended Sep 30",
+ "score": 5.7,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$92.3B",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$45.9B",
+    "change": "+21%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Microsoft Cloud revenue",
+    "value": "$63.9B",
+    "change": "+30%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Azure revenue growth",
+    "value": "+48%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$4.89",
+    "change": "+18%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$18.6B",
+    "change": "−27%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Capex $39.4B vs. $19.4B. Commercial remaining performance obligation +73% to $677B. Windows OEM and devices −22%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 7446,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 55,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 70,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 100,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base ≈$70B: Q1 FCF pace ($74.5B) less $12.5B stock pay, plus some capex easing. No growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "Q1 FY2027 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 58.0,
+    "text": "$58.0B"
+   },
+   {
+    "label": "Less capex",
+    "value": 18.633,
+    "text": "$18.6B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 15.499,
+    "text": "$15.5B",
+    "highlight": true
+   }
+  ],
+  "note": "Q1 returned $10.2B in dividends and buybacks."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Given on the call only; the release has no outlook.",
+   "Balance  •  Debt $35.5B vs. cash and short-term investments $64.5B (Sep 30).",
+   "Risk  •  AI capex payback; capex now takes two-thirds of operating cash.",
+   "Watch  •  Azure growth vs. capacity spending, OpenAI stake swings."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 7,446M Q1 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Microsoft Q1 FY2027 release and financial statements (8-K EX-99.1, Oct 28, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Free cash flow = operating cash flow less additions to property and equipment; finance leases not deducted. Debt adds long-term debt and current portion."
+}

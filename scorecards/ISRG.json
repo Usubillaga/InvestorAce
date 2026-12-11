@@ -1,0 +1,109 @@
+{
+ "ticker": "ISRG",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Intuitive Surgical",
+ "headline": "Procedures +15% and revenue +22%, but at $396 you pay almost four times the no-growth value.",
+ "price": 396.08,
+ "price_line": "$396.08  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$3.05B",
+    "change": "+22%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Worldwide procedure growth",
+    "value": "+15%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "da Vinci placements",
+    "value": "546",
+    "change": "+28%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Instruments & accessories",
+    "value": "$1.80B",
+    "change": "+18%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$1.49",
+    "change": "−24%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$3.00",
+    "change": "+25%",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP includes a $450M antitrust settlement charge ($0.99 per share). 315 of the placements were da Vinci 5."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 351.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.8,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.8,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = non-GAAP income ≈$4.0B a year less ≈$0.85B stock pay and lease-system capex. Release has no cash-flow table."
+ },
+ "chart": {
+  "title": "NON-GAAP NET INCOME",
+  "subtitle": "USD bn, third quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 0.867,
+    "text": "$0.87B"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 1.05,
+    "text": "$1.05B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 da Vinci procedures +14–15%; non-GAAP gross margin 68.7–69.3%.",
+   "Balance  •  Cash and investments $6.8B, down $1.8B after $2.94B of Q3 buybacks.",
+   "Risk  •  Tariffs on margins; more systems placed on usage-based leases (cash later).",
+   "Watch  •  da Vinci 5 upgrades, Ion growth (+31%), litigation."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 351.6M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Intuitive Q3 2026 release (8-K EX-99.1, Oct 20, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Stock pay ≈$0.85B extrapolated from 9M $632M. Base uses income, not reported cash flow; capex and leases are estimated."
+}
