@@ -1,0 +1,114 @@
+{
+ "ticker": "RIG",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Transocean",
+ "headline": "A director buys at $4.89 and Valaris doubles the fleet, but at $4.80 the price already equals the no-growth value.",
+ "price": 4.8,
+ "price_line": "$4.80  •  Dec 10, 2026 close (TradingView)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Contract drilling revenues",
+    "value": "$937M",
+    "change": "−9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$313M",
+    "change": "−21%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "value": "33.4%",
+    "change": "−5.3 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$26M",
+    "change": "vs −$1,923M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$131M",
+    "change": "−44%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Debt principal",
+    "value": "$4,975M",
+    "change": "−21%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Transocean before Valaris. Last year's loss came from $3.0B of rig impairments. Revenue efficiency 96.8%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 2185,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.6,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.0,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.4,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = ≈$0.68B Transocean FY27 guide cash after interest, tax, capex and stock pay + ≈$0.32B Valaris (estimate). Bull adds $0.2B synergies."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, Transocean standalone",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 235,
+    "text": "$235M"
+   },
+   {
+    "label": "Q2 2026",
+    "value": 212,
+    "text": "$212M"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 131,
+    "text": "$131M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Insider  •  Director F. Mohn (Perestroika) bought 1.0M shares at $4.89 on Dec 4; holds 97.6M.",
+   "Deal  •  Valaris closed Dec 1: 1.058B new shares; EV ≈$16.5B; backlog ≈$12.7B.",
+   "Balance  •  Debt $4.98B (Sep 30) before Valaris; $200M Aquila notes repaid in Oct.",
+   "Risk  •  Dayrate cycle, 28 jackups, integration; combined 2027 guide only in Feb 2027."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈2,185M shares (Q3 diluted 1,127M + 1,058M issued); no growth. Scenarios are normalized estimates.",
+ "sources": "Transocean Q3 2026 release (8-K EX-99.1, Nov 2, 2026), Valaris closing release (8-K EX-99.1, Dec 1, 2026), Form 4 (Dec 8, 2026), TradingView price and FX (Dec 10).",
+ "notes": "Valaris cash contribution is an estimate from the December guide ($220–240M revenue, $175–195M O&M); Valaris debt not in the texts read. Price is not from an InvestorAce build."
+}
