@@ -156,6 +156,11 @@
    "date": "2026-12-09",
    "equity": 9787.16,
    "heat": 39.95
+  },
+  {
+   "date": "2026-12-10",
+   "equity": 9503.74,
+   "heat": 24.58
   }
  ],
  "basket": "half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)",
@@ -164,7 +169,7 @@
  "stop": null,
  "buy_on": "2026-11-30",
  "fill_at": "open30",
- "sessions_held": 7,
+ "sessions_held": 8,
  "pending": null,
  "fx_buy": null,
  "trades_note": "filled at the 10:00 New York one-minute bar (30 minutes after the open)"
