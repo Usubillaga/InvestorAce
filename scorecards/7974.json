@@ -1,0 +1,58 @@
+{
+ "ticker": "7974",
+ "exchange": "TSE",
+ "currency": "JPY",
+ "tag": "H1 FY3/27",
+ "name": "Nintendo",
+ "headline": "Switch 2 sells fewer consoles, more profit per sale. The price assumes the next cycle too.",
+ "price": 8763,
+ "price_line": "¥8,763 Dec 11 close  •  H1 reported Nov 5  •  H1 ended Sep 30",
+ "score": 4.8,
+ "fx_eur": {"per_eur": 174.704, "asof": "Dec 11"},
+ "results": {
+  "title": "H1 FY3/27 RESULTS (JPY)",
+  "rows": [
+   {"metric": "Net sales", "value": "966.0B", "change": "−12%", "tone": "neg"},
+   {"metric": "Gross margin (incl. tariff refund)", "value": "50.4%", "change": "+14.2 pp", "tone": "pos"},
+   {"metric": "Operating profit", "value": "216.5B", "change": "+49%", "tone": "pos"},
+   {"metric": "Net profit", "value": "220.9B", "change": "+11%", "tone": "pos"},
+   {"metric": "Digital sales", "value": "249.6B", "change": "+61%", "tone": "pos"},
+   {"metric": "Switch 2 hardware (units)", "value": "6.49M", "change": "−37%", "tone": "neg"},
+   {"metric": "Inventories (vs. March)", "value": "814.6B", "change": "vs. 539.8B", "tone": "neg"}
+  ],
+  "note": "FY3/27 guide unchanged: sales ¥2,050B (−11%), operating profit ¥370B, net profit ¥310B (−27%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1153,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 200, "rate": 0.09},
+   {"name": "Base", "fcf_bn": 290, "rate": 0.08},
+   {"name": "Bull", "fcf_bn": 400, "rate": 0.075}
+  ],
+  "condition": "Price is ~2.8× the no-growth Base. Cash (~¥1,140/share) and the Pokémon stake are not in it."
+ },
+ "chart": {
+  "title": "PROFIT CYCLE",
+  "subtitle": "Net profit attributable to owners, JPY bn, fiscal years to March",
+  "kind": "bars",
+  "items": [
+   {"label": "FY3/25", "value": 278.8, "text": "279B"},
+   {"label": "FY3/26", "value": 424.1, "text": "424B"},
+   {"label": "FY3/27 guide", "value": 310.0, "text": "310B", "highlight": true}
+  ],
+  "note": "FY3/26 operating cash flow only ¥289.8B: the Switch 2 launch tied cash up in inventory."
+ },
+ "watch": {
+  "title": "GUIDANCE & WHAT TO WATCH",
+  "lines": [
+   "Units  •  FY3/27 guide Switch 2 16.5M (H1 6.49M); Switch 2 software 60M.",
+   "Costs  •  ¥100B memory and tariff cost in the guide; ¥150/$ and ¥175/€ assumed.",
+   "Capital  •  Interim dividend ¥76; FY guide ¥162 vs. ¥219 (60% payout policy).",
+   "Watch  •  Holiday sell-through, inventory ¥815B, Zelda: Ocarina and Pokémon releases."
+  ]
+ },
+ "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 1,153M shares (H1 net profit ÷ EPS ¥191.63); no growth. Base ¥290B ≈ FY3/27 profit guide ¥310B less non-cash equity-method income; Bear ¥200B ≈ a late-cycle year (FY3/25 profit ¥279B, derived); Bull ¥400B ≈ a launch-year peak. Net cash and investee stakes not included.",
+ "sources": "Nintendo H1 FY3/2027 consolidated results and presentation (Nov 5, 2026) and FY3/2026 results (May 2026), via Quartr summaries on TradingView; TSE close Dec 11; TradingView FX EUR/JPY (Dec 11).",
+ "notes": "Figures come from Quartr summaries of Nintendo's own documents and were NOT re-verified against the issuer PDFs (issuer site not reachable). Derived: H1 FY3/26 comparatives from the stated % changes; FY3/25 profit = ¥424.1B ÷ 1.521; share count from H1 profit ÷ EPS. H1 includes ~US$300M of U.S. tariff refunds in cost of sales. Independent score 4.8: debt-free, strong IP and digital mix, against falling sales and hardware units, a 27% profit decline guided, inventory up 51% and a price that needs a strong next cycle. Not in the InvestorAce universe, so there is no model signal."
+}
