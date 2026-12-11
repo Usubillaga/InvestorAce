@@ -1,0 +1,109 @@
+{
+ "ticker": "ONON",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "On Holding",
+ "headline": "Record sales and full-price selling, but at $29.50 the price is nearly twice the no-growth value.",
+ "price": 29.5,
+ "price_line": "$29.50  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS (CHF)",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "CHF 931M",
+    "change": "+17.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Direct-to-consumer growth",
+    "value": "+25.0%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "72.6%",
+    "change": "+6.9 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "CHF 257M",
+    "change": "+42.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "CHF 163M",
+    "change": "+36.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (Class A)",
+    "value": "CHF 0.48",
+    "change": "+33%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Includes CHF 52.6M of US tariff refunds; gross margin 66.9% without them."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 339,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.32,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.65,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base ≈ CHF 0.39B ($0.45B): adjusted EBITDA margin ≈20% less tax, capex, leases and stock pay (estimate)."
+ },
+ "chart": {
+  "title": "FCF AFTER LEASES",
+  "subtitle": "CHF m, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 145.1,
+    "text": "145M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 267.4,
+    "text": "267M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  2026 sales growth low-20% cc; adjusted EBITDA margin 21.0–21.5%.",
+   "Balance  •  Cash CHF 1.34B (Sep 30).",
+   "One-off  •  CHF 52.6M tariff refunds lift Q3; 19.5–20.0% margin without them.",
+   "Risk  •  Promotional market; inventories CHF 496M, +18% since December."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈339M Class A-equivalent (net income ÷ EPS) diluted shares; no growth. Scenarios are normalized estimates, not reported cash. CHF converted at 1 CHF = 1.157 USD.",
+ "sources": "On Holding Q3 2026 release (6-K EX-99.1, Nov 10, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as CHF 162.8M ÷ CHF 0.48. FCF after leases = operating cash less capex and lease payments. Base is an estimate."
+}

@@ -1,0 +1,109 @@
+{
+ "ticker": "APP",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "AppLovin",
+ "headline": "An 84% EBITDA margin and $1.4B of quarterly cash, but at $438 you pay more than twice the no-growth value.",
+ "price": 437.68,
+ "price_line": "$437.68  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$2,185M",
+    "change": "+55%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$1,439M",
+    "change": "+72%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$1,842M",
+    "change": "+59%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "value": "84%",
+    "change": "+2 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$4.30",
+    "change": "+76%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$1,418M",
+    "change": "+35%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 buybacks and withholdings $1.4B (4.1M shares); 331M shares outstanding."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 334.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 4.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 5.5,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 7.5,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = Q3 FCF run-rate ≈$5.7B less ≈$0.34B stock pay. Higher rate for ad-platform concentration."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, third quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 1049,
+    "text": "$1,049M"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 1418,
+    "text": "$1,418M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q4 revenue $2,365–2,395M; adjusted EBITDA $1,995–2,025M.",
+   "Balance  •  Long-term debt $3.52B vs. cash $3.17B (Sep 30).",
+   "Returns  •  Buyback authorization raised to $3.6B (end of October).",
+   "Risk  •  One ad platform drives results; growth is priced in."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈334.7M Q3 (net income ÷ EPS) diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "AppLovin Q3 2026 release (8-K EX-99.1, Nov 4, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $1,439M ÷ $4.30. Stock pay ≈$0.34B a year extrapolated from 9M $253M. Margin change derived from $1,158M ÷ $1,405M."
+}
