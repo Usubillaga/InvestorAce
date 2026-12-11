@@ -1,6 +1,6 @@
 # Stooq probe
 
-Run 2026-12-10: 0 of 9 markets pass. **Stooq NOT usable from GitHub runners.**
+Run 2026-12-11: 0 of 9 markets pass. **Stooq NOT usable from GitHub runners.**
 
 | Yahoo | Stooq | Quote | History | Passes |
 |---|---|---|---|---|

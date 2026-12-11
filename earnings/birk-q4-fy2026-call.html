@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BIRK · Q4 FY2026 Earnings Call</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14100B; --panel:#1F1912; --panel2:#282017; --line:#4A3A28;
+    --text:#F6EFE6; --muted:#BBA88F; --accent:#D39A5B; --gold:#E9B949;
+    --red:#E8695C; --green:#4FBE8E;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:radial-gradient(1100px 480px at 10% -10%, rgba(211,154,91,0.12), transparent 60%),radial-gradient(900px 480px at 100% 0%, rgba(79,190,142,0.07), transparent 55%),var(--bg);color:var(--text);font-family:'Inter','Poppins','Liberation Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:980px;margin:0 auto;padding:36px 22px 60px;}
+  .mono{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;}
+  .disp{font-family:'Playfair Display','Lora','DejaVu Serif',serif;}
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px;flex-wrap:wrap;gap:16px;}
+  .ticker{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px;}
+  h1{font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-size:clamp(28px,4.4vw,44px);font-weight:800;margin:0;line-height:1.08;}
+  .sub{color:var(--muted);font-size:14.5px;margin-top:8px;}
+  .datebox{text-align:right;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:12.5px;color:var(--muted);}
+  .datebox b{color:var(--text);display:block;font-size:14px;margin-bottom:2px;}
+  .verdict{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:30px;background:var(--panel);}
+  .verdict>div{padding:20px 22px;border-left:1px solid var(--line);}
+  .verdict>div:first-child{border-left:none;}
+  .vlabel{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .vmain{font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-weight:700;font-size:21px;}
+  .stamp{display:inline-block;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;margin-top:8px;}
+  .stamp.beat{background:rgba(79,190,142,0.14);color:var(--green);border:1px solid rgba(79,190,142,0.4);}
+  .stamp.inline{background:rgba(211,154,91,0.14);color:var(--accent);border:1px solid rgba(211,154,91,0.4);}
+  .stamp.miss{background:rgba(232,105,92,0.14);color:var(--red);border:1px solid rgba(232,105,92,0.4);}
+  .vsmall{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;color:var(--muted);font-size:12px;margin-top:6px;}
+  .pipeline{margin-bottom:34px;}
+  .pipeline h2{font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-size:15px;margin:0 0 14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;line-height:1.45;}
+  .flow{display:flex;align-items:stretch;}
+  .flow-node{flex:1;background:var(--panel);border:1px solid var(--line);padding:16px 18px;}
+  .flow-node:first-child{border-radius:10px 0 0 10px;}
+  .flow-node:last-child{border-radius:0 10px 10px 0;border-left:none;}
+  .flow-node:not(:first-child){border-left:none;}
+  .flow-node.lo{background:linear-gradient(180deg, rgba(232,105,92,0.12), rgba(232,105,92,0.02));border-color:#6b2f2a;}
+  .fn-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+  .fn-val{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:22px;font-weight:600;margin-top:6px;}
+  .fn-sub{font-size:11.5px;color:var(--muted);margin-top:4px;}
+  .arrow{align-self:center;color:var(--accent);font-size:18px;padding:0 8px;}
+  .section-title{font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-weight:700;font-size:17px;margin:0 0 4px;}
+  .section-note{color:var(--muted);font-size:12.5px;margin-bottom:14px;}
+  table{width:100%;border-collapse:collapse;margin-bottom:34px;font-size:14px;}
+  thead th{text-align:right;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-weight:600;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);}
+  thead th:first-child{text-align:left;}
+  tbody td{padding:10px 12px;border-bottom:1px solid rgba(74,58,40,0.6);text-align:right;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;}
+  tbody td:first-child{text-align:left;font-family:'Inter','Poppins','Liberation Sans',sans-serif;color:var(--text);font-weight:500;}
+  .pos{color:var(--green);} .neg{color:var(--red);} .warn{color:var(--gold);}
+  .hlrow td{background:rgba(211,154,91,0.06);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:34px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;}
+  .card h3{font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-size:14.5px;margin:0 0 12px;color:var(--accent);}
+  .card ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;}
+  .card li{margin-bottom:6px;}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px;}
+  .seg-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .seg-name{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+  .seg-val{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:19px;}
+  .seg-note{font-size:12.5px;line-height:1.5;margin-top:4px;}
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:34px;}
+  .chart svg{width:100%;height:auto;display:block;}
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px;}
+  .swot-card{border-radius:10px;padding:18px 20px;border:1px solid var(--line);}
+  .swot-card h4{margin:0 0 10px;font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;}
+  .swot-card ul{margin:0;padding-left:16px;font-size:13px;line-height:1.55;}
+  .swot-s{background:rgba(79,190,142,0.06);border-color:rgba(79,190,142,0.3);} .swot-s h4{color:var(--green);}
+  .swot-o{background:rgba(211,154,91,0.06);border-color:rgba(211,154,91,0.3);} .swot-o h4{color:var(--accent);}
+  .swot-w{background:rgba(187,168,143,0.08);border-color:rgba(187,168,143,0.3);} .swot-w h4{color:var(--muted);}
+  .swot-t{background:rgba(232,105,92,0.06);border-color:rgba(232,105,92,0.3);} .swot-t h4{color:var(--red);}
+  .ia{background:linear-gradient(180deg, rgba(233,185,73,0.10), rgba(233,185,73,0.02));border:1px solid rgba(233,185,73,0.45);border-radius:10px;padding:20px 22px;margin-bottom:34px;}
+  .ia h3{margin:0 0 12px;color:var(--gold);font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-size:15px;}
+  .ia-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;}
+  .ia-grid div{background:rgba(20,16,11,0.55);border-radius:8px;padding:10px 12px;}
+  .ia-grid small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
+  .ia-grid b{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:18px;}
+  .ia ul,.watch ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;}
+  .watch{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:34px;}
+  .watch h3{margin:0 0 10px;font-family:'Playfair Display','Lora','DejaVu Serif',serif;font-size:15px;color:var(--accent);}
+  .tag{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);}
+  .pagebreak{break-before:page;}
+  .footer{border-top:1px solid var(--line);padding-top:18px;margin-top:10px;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;line-height:1.6;}
+  @media print{.card,.chart,.seg-card,.swot-card,.ia,.watch,.footer,tr{break-inside:avoid;}}
+  @media(max-width:640px){.verdict,.grid2,.seg,.swot,.ia-grid{grid-template-columns:1fr;}.verdict>div{border-left:none;border-top:1px solid var(--line);}.flow{flex-direction:column;}.flow-node{border-radius:0!important;border-left:1px solid var(--line)!important;}.arrow{transform:rotate(90deg);}}
+  .rate{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;}
+  .rate.a{background:rgba(79,190,142,0.14);color:var(--green);border:1px solid rgba(79,190,142,0.4);}
+  .rate.p{background:rgba(233,185,73,0.12);color:var(--gold);border:1px solid rgba(233,185,73,0.4);}
+  .rate.u{background:rgba(232,105,92,0.14);color:var(--red);border:1px solid rgba(232,105,92,0.4);}
+  td.l{text-align:left;font-family:'Inter','Poppins','Liberation Sans',sans-serif;font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="ticker">NYSE: BIRK — Birkenstock Holding plc</div>
+      <h1>Q4 FY2026 Earnings Call</h1>
+      <div class="sub">10 Dec 2026 · CEO Oliver Reichert, CFO Ivica Krolo · what the call adds to the <a href="birk-q4-fy2026.html" style="color:var(--accent);">results report</a></div>
+    </div>
+    <div class="datebox"><b>Transcript</b>Quartr, full<br>not re-verified ‡</div>
+  </div>
+
+  <div class="verdict">
+    <div>
+      <div class="vlabel">What the call added</div>
+      <div class="vmain">The U.S. fix runs through all of FY27, and no date was given for a return to the January growth plan</div>
+      <div class="vsmall">Holiday softer than expected · Q1 Americas down low single digits · production cut</div>
+    </div>
+    <div>
+      <div class="vlabel">Stock reaction</div>
+      <div class="vmain" style="color:var(--red);">−23.0%</div>
+      <span class="stamp miss">10 DEC SESSION · $32.50 → $25.01</span>
+      <div class="vsmall">same figure as the results report</div>
+    </div>
+    <div>
+      <div class="vlabel">Q&amp;A quality</div>
+      <div class="vmain">4 answered · 6 partial · 2 unanswered</div>
+      <span class="stamp miss">GROWTH TIMETABLE UNANSWERED</span>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <h2>Management sells less Boston on purpose to protect full price; the cost is a year of flat Americas and lower factory use, with margins held only by FX</h2>
+    <div class="flow">
+      <div class="flow-node lo"><div class="fn-label">Q1 FY27 Americas</div><div class="fn-val" style="color:var(--red);">down LSD</div><div class="fn-sub">vs. +12% cc in Q4 · holiday "softer than expected"</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-node"><div class="fn-label">H2 FY27</div><div class="fn-val">"moderate acceleration"</div><div class="fn-sub">partner inventories balanced by year-end</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-node"><div class="fn-label">Medium term</div><div class="fn-val">EBITDA margin &gt;30%</div><div class="fn-sub">no growth timetable · APAC to double by FY28</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Guidance detail from the call</div>
+  <div class="section-note">Not in the press release · from the transcript ‡</div>
+  <table>
+    <thead><tr><th>Item</th><th>Call</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr><td>Q1 FY27 by region</td><td class="l">Americas down low single digits against a strong wholesale quarter a year ago; EMEA and APAC in line with the full-year guide</td><td class="neg">U.S. weak from the start</td></tr>
+      <tr><td>Holiday to date</td><td class="l">"Softer start than expected" at wholesale partners and in own channels; consumers "using AI to compare pricing"</td><td class="neg">demand, not supply</td></tr>
+      <tr><td>Reported growth</td><td class="l">FX ~300 bp tailwind: reported revenue growth +8–9%</td><td class="warn">FX does the lifting</td></tr>
+      <tr><td>Margins like-for-like</td><td class="l">Adjusted gross and EBITDA margin "broadly in line" with FY26 excluding FX (~90 bp) and refunds</td><td class="warn">no underlying gain</td></tr>
+      <tr><td>Production</td><td class="l">Output adjusted to the lower outlook; shifts and temporary labour already cut</td><td class="neg">absorption risk</td></tr>
+      <tr><td>Volume vs. price</td><td class="l">FY26: pairs +11%, ASP +4% cc. FY27: both contribute, volume "more moderate"</td><td></td></tr>
+      <tr><td>Inventory</td><td class="l">Inventory/sales 37% vs. 34%; 33.5% like-for-like at cc (tariffs, FX, Australia)</td><td class="warn">company's adjustment</td></tr>
+      <tr><td>Tax rate 30–32%</td><td class="l">FY26 had one-offs (Australia badwill, Portugal credits); holdco interest after refinancing is not deductible</td><td class="neg">structural, not one-off</td></tr>
+      <tr><td>Stores</td><td class="l">134 own stores (+37); about 50 new stores planned for FY27</td><td>DTC push continues</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title pagebreak">Strategy as described on the call</div>
+  <div class="section-note">Verbatim where quoted</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Diagnosis</h3>
+      <ul>
+        <li>The U.S. became "too reliant on this one style"; the Boston grew "too big, too quickly, across too many points of distribution", including price-sensitive ones.</li>
+        <li>Consumers are pulling back on full-price brands; EMEA is just as promotional, but its assortment is broader.</li>
+        <li>Management calls it "a temporary market issue in the U.S."</li>
+        <li>No split of sales or inventory by style was given.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Plan and timing</h3>
+      <ul>
+        <li>"Golden rules" of distribution: door-by-door allocation, controlled replenishment, MAP pricing kept, no broad discounts on core styles.</li>
+        <li>Broader U.S. assortment and price points: Naples (+~400% in FY26), Amsterdam Wrapped ($135), felt Amsterdam under $100.</li>
+        <li>More own retail, where the U.S. is least developed.</li>
+        <li>Boston stock held for the next season rather than marked down — it is a year-round style.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">Analyst questions</div>
+  <div class="section-note">Rated against the transcript ‡</div>
+  <table>
+    <thead><tr><th>Analyst</th><th>Question</th><th>Answer</th><th>Rating</th></tr></thead>
+    <tbody>
+      <tr><td>Matthew Boss, J.P. Morgan</td><td class="l">U.S. headwinds by channel, timeline, Q1 wholesale vs. DTC</td><td class="l">Causes, actions, Q1 Americas down LSD, fix through FY27; no channel split</td><td><span class="rate a">ANSWERED</span></td></tr>
+      <tr><td>Laurent Vasilescu, BNP Paribas</td><td class="l">Size of the Boston; its impact on the guide; risk abroad</td><td class="l">No size given; Boston share higher in the U.S.; other regions more diversified</td><td><span class="rate p">PARTIAL</span></td></tr>
+      <tr><td>Laurent Vasilescu, BNP Paribas</td><td class="l">FY27 units vs. ASP; why tax 30–32%</td><td class="l">Tax explained; units and ASP not guided separately</td><td><span class="rate p">PARTIAL</span></td></tr>
+      <tr><td>Simeon Siegel, Guggenheim</td><td class="l">Mix of flat Americas next year; proof U.S. buyers want other styles</td><td class="l">Newer styles' share is "significant", Naples data; no U.S. proof points</td><td><span class="rate p">PARTIAL</span></td></tr>
+      <tr><td>Simeon Siegel, Guggenheim</td><td class="l">Cost of lower output; new factories</td><td class="l">Shifts and temp labour cut, capex kept; no cost figure</td><td><span class="rate p">PARTIAL</span></td></tr>
+      <tr><td>Noah Helfstein for Anna Andreeva, Piper Sandler</td><td class="l">Supply chain for newness, U.S. timeline</td><td class="l">Production adjusted; no timeline for new U.S. product</td><td><span class="rate p">PARTIAL</span></td></tr>
+      <tr><td>Noah Helfstein, Piper Sandler</td><td class="l">Americas improvement from Q2 or H2?</td><td class="l">No Q2 guide; "moderate acceleration in the back half"</td><td><span class="rate a">ANSWERED</span></td></tr>
+      <tr><td>Mark Altschwager, Baird</td><td class="l">FY28 back to the January growth plan?</td><td class="l">No timetable; margin &gt;30% and APAC doubling by FY28 reaffirmed</td><td><span class="rate u">UNANSWERED</span></td></tr>
+      <tr><td>Mark Altschwager, Baird</td><td class="l">Price increases vs. price-sensitive U.S. consumer</td><td class="l">Pricing is bottom-up, style by style; tension not addressed</td><td><span class="rate u">UNANSWERED</span></td></tr>
+      <tr><td>Michael Binetti, Evercore ISI</td><td class="l">FY27 gross margin components</td><td class="l">FX ~90 bp, like-for-like flat, pricing, absorption, mix</td><td><span class="rate a">ANSWERED</span></td></tr>
+      <tr><td>Michael Binetti, Evercore ISI</td><td class="l">Q1 EMEA and APAC</td><td class="l">In line with the full-year guide</td><td><span class="rate a">ANSWERED</span></td></tr>
+      <tr><td>Adrien Duverger, Goldman Sachs</td><td class="l">Volume reallocation; is mid-single-digit growth the new normal?</td><td class="l">Less U.S. volume eases supply elsewhere; long-term potential "unchanged", no number</td><td><span class="rate p">PARTIAL</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Risks named</h3>
+      <ul>
+        <li>U.S. consumer pullback and a promotional market, in EMEA too.</li>
+        <li>Partner inventories of the Boston; the holiday is still under way.</li>
+        <li>Lower factory utilisation and fixed-cost absorption.</li>
+        <li>Higher tax and interest after the refinancing (€900m 4.5% notes).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Catalysts and dates</h3>
+      <ul>
+        <li>Q1 FY27 results (Feb 2027): first read on the U.S. holiday and partner sell-through.</li>
+        <li>H2 FY27: the guided "moderate acceleration".</li>
+        <li>APAC (+29% cc) and China (~+40%); ~50 new own stores.</li>
+        <li>Buybacks of up to $200m at a lower share price.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="watch">
+    <h3>Still unanswered</h3>
+    <ul>
+      <li>How big the Boston is in U.S. and group revenue, and how much the reset takes off the U.S. guide.</li>
+      <li>When the Americas return to growth, and whether FY28 returns to the January plan.</li>
+      <li>What lower output costs in gross margin, beyond "like-for-like flat".</li>
+      <li>How price increases fit with a more price-sensitive U.S. buyer.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    ‡ Source: Q4 FY2026 earnings call transcript of 10 Dec 2026 and its summary via TradingView (Quartr documents); not re-verified against the issuer's own recording or document. One CFO remark is transcribed as revenue growth of "more than 50%"; the release states +15% cc. Release figures: 6-K EX-99.1, 10 Dec 2026. Stock reaction: NYSE closes of 9 and 10 Dec, the same as in the results report; the 10 Dec close of $25.01 matches the InvestorAce build of 10 Dec 22:53 UTC. Q1 FY27 report date (Feb 2027) is an estimate from the usual calendar.<br>
+    Not financial advice.
+  </div>
+
+</div>
+</body>
+</html>
