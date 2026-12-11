@@ -1,0 +1,109 @@
+{
+ "ticker": "ZM",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 FY2027 UPDATE",
+ "name": "Zoom Communications",
+ "headline": "Enterprise growth is the best in 13 quarters, but total revenue grows 5% and cash flow fell.",
+ "price": 88.37,
+ "price_line": "$88.37  •  Dec 10, 2026 (InvestorAce build)  |  Q3 FY2027 ended Oct 31",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1,290.6M",
+    "change": "+4.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Enterprise revenue",
+    "value": "$805.4M",
+    "change": "+8.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Online revenue",
+    "value": "$485.3M",
+    "change": "−0.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP operating margin",
+    "value": "41.6%",
+    "change": "+0.4 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$1.05",
+    "change": "−48%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$558.1M",
+    "change": "−9%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Enterprise net dollar expansion rose to 100% from 98%. First quarterly dividend: $0.25."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 297.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.8,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.1,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.5,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY27 FCF guide ≈$1.8B less ≈$0.7B stock pay. Cash ≈$24.5/share not added."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, third fiscal quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 FY26",
+    "value": 614.3,
+    "text": "$614M"
+   },
+   {
+    "label": "Q3 FY27",
+    "value": 558.1,
+    "text": "$558M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 revenue $5.100–5.105B; FCF $1.78–1.82B.",
+   "Balance  •  Cash and securities $7.3B; no debt.",
+   "Plan  •  $0.9B buybacks left; 48.1M shares bought under the plan.",
+   "Risk  •  Online customers shrinking; stock pay ≈$0.7B a year."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈297.5M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
+ "sources": "Zoom Q3 FY2027 release (8-K EX-99.1, Nov 23, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Shares derived as $312.4M ÷ $1.05. Non-GAAP margin a year ago derived as $507.0M ÷ $1,230M."
+}

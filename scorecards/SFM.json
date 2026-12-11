@@ -1,0 +1,109 @@
+{
+ "ticker": "SFM",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Sprouts Farmers Market",
+ "headline": "Record 15 openings and below its no-growth value, but comparable sales turned negative.",
+ "price": 50.22,
+ "price_line": "$50.22  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 27",
+ "score": 5.9,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2.3B",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable store sales",
+    "value": "−0.9%",
+    "change": "y/y",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.21",
+    "change": "−1%",
+    "tone": "neu"
+   },
+   {
+    "metric": "New stores opened",
+    "value": "15",
+    "change": "504 total",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "$555M",
+    "change": "−4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Capex (9M)",
+    "value": "$284M",
+    "change": "+61%",
+    "tone": "neu"
+   }
+  ],
+  "note": "Cyclospora disruption and a tough consumer hit traffic. More price investment ahead."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 93.67,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.33,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.55,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = ≈$0.70B operating cash less ≈$0.23B capex for existing stores and stock pay. New stores excluded."
+ },
+ "chart": {
+  "title": "DILUTED EPS",
+  "subtitle": "USD, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 4.38,
+    "text": "$4.38"
+   },
+   {
+    "label": "9M 2026",
+    "value": 4.3,
+    "text": "$4.30",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Q4 comps −2% to −4%; FY26 EPS ≈$4.80, EBIT ≈$605M, 42 net new stores.",
+   "Balance  •  Cash $229M; $600M revolver undrawn; 9M buybacks $299M.",
+   "Risk  •  Falling traffic; price investments squeeze margins.",
+   "Watch  •  Comparable sales in 2027, new-store returns."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 93.67M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Sprouts Q3 2026 release (8-K EX-99.1, Oct 28, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Maintenance capex ≈$0.23B is an estimate; 2026 capex (≈$310M net) mostly funds new stores. FY26 has 53 weeks."
+}
