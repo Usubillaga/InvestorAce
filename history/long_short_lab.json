@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261210T225318724301-9955281e47a840819e712c5e8204359e",
- "as_of": "2026-12-10T17:53:18.724301-05:00",
+ "archive_build": "20261211T234347633637-e57f011dc3b24bf5a23bab4f01256d45",
+ "as_of": "2026-12-11T18:43:47.633637-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 226,
+ "verified_builds": 227,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 13,
+  "sessions": 14,
   "decision_sessions": 13,
   "first": "2026-11-23",
-  "last": "2026-12-10",
-  "final_equity": 10007.753462944787,
-  "return_pct": 0.07753462944788403,
+  "last": "2026-12-11",
+  "final_equity": 9953.80171798571,
+  "return_pct": -0.46198282014289216,
   "drawdown_pct": -1.4941641369892844,
   "gap_sessions": 0,
   "execution_fees": 5.078053367080111,
-  "borrow_cost": 1.0573452763998896,
-  "borrow_stress_cost": 2.643363190999724,
+  "borrow_cost": 1.1328054898811053,
+  "borrow_stress_cost": 2.8320137247027635,
   "by_side": {
    "LONG": {
     "entries": 2,
     "exits": 1,
-    "net_pnl": -15.539482899100541
+    "net_pnl": -27.959797943244816
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": 23.29294584388799
+    "net_pnl": -18.238484071044407
    }
   },
   "fundamental_sides": [
@@ -1049,52 +1049,52 @@
     "side": "LONG",
     "opened_on": "2026-11-27",
     "entry_close": 76.88999938964844,
-    "mark_close": 77.31999969482422,
-    "marked_on": "2026-12-10",
-    "marked_notional": 502.79620442151173,
+    "mark_close": 75.41000366210938,
+    "marked_on": "2026-12-11",
+    "marked_notional": 490.37588937736746,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": 0.5592408843023463,
-    "net_return_pct": 0.45924088430234633
+    "gross_return_pct": -1.9248221245265085,
+    "net_return_pct": -2.0248221245265086
    },
    "LULU": {
     "symbol": "LULU",
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 94.18000030517578,
-    "marked_on": "2026-12-10",
-    "marked_notional": 453.2678835805608,
+    "mark_close": 95.68000030517578,
+    "marked_on": "2026-12-11",
+    "marked_notional": 460.4870577283988,
     "entry_fee": 0.5,
-    "borrow_cost": 0.240314769691129,
-    "gross_return_pct": 9.346423283887837,
-    "net_return_pct": 9.198360329949612
+    "borrow_cost": 0.2651513660517077,
+    "gross_return_pct": 7.902588454320243,
+    "net_return_pct": 7.749558181109902
    },
    "GIS": {
     "symbol": "GIS",
     "side": "SHORT",
     "opened_on": "2026-12-02",
     "entry_close": 33.72999954223633,
-    "mark_close": 31.90999984741211,
-    "marked_on": "2026-12-10",
-    "marked_notional": 473.02105367529674,
+    "mark_close": 31.540000915527344,
+    "marked_on": "2026-12-11",
+    "marked_notional": 467.5363377568937,
     "entry_fee": 0.5,
-    "borrow_cost": 0.21570164454710153,
-    "gross_return_pct": 5.395789264940651,
-    "net_return_pct": 5.252648936031231
+    "borrow_cost": 0.24162060639232327,
+    "gross_return_pct": 6.492732448621257,
+    "net_return_pct": 6.3444083273427925
    },
    "RIVN": {
     "symbol": "RIVN",
     "side": "SHORT",
     "opened_on": "2026-12-03",
     "entry_close": 12.210000038146973,
-    "mark_close": 11.010000228881836,
-    "marked_on": "2026-12-10",
-    "marked_notional": 450.8599587763303,
+    "mark_close": 11.979999542236328,
+    "marked_on": "2026-12-11",
+    "marked_notional": 490.58147024834653,
     "entry_fee": 0.5,
-    "borrow_cost": 0.1876521642014053,
-    "gross_return_pct": 9.828008244733939,
-    "net_return_pct": 9.69047781189366
+    "borrow_cost": 0.21235681947682064,
+    "gross_return_pct": 1.8837059503306932,
+    "net_return_pct": 1.7412345864353291
    }
   },
   "pending": [],
@@ -1385,6 +1385,11 @@
    {
     "session": "2026-12-10",
     "equity": 10007.753462944787,
+    "missing": []
+   },
+   {
+    "session": "2026-12-11",
+    "equity": 9953.80171798571,
     "missing": []
    }
   ]
