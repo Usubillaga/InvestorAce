@@ -5,12 +5,12 @@
  "tag": "Q3 2026 UPDATE",
  "name": "GoDaddy",
  "headline": "Cash machine at 6% growth. Buybacks now run on new convertible debt.",
- "price": 100.36,
- "price_line": "$100.36  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "price": 99.5,
+ "price_line": "$99.50  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
  "score": 7.2,
  "fx_eur": {
-  "per_eur": 1.07875,
-  "asof": "Dec 10"
+  "per_eur": 1.082,
+  "asof": "Dec 11"
  },
  "results": {
   "title": "Q3 RESULTS",
@@ -56,25 +56,25 @@
  },
  "valuation": {
   "title": "NORMALIZED CASH VALUATION",
-  "shares_m": 125.7,
+  "shares_m": 118.231,
   "scenarios": [
    {
     "name": "Bear",
     "fcf_bn": 1.25,
-    "rate": 0.1
+    "rate": 0.11
    },
    {
     "name": "Base",
-    "fcf_bn": 1.5,
-    "rate": 0.09
+    "fcf_bn": 1.4345,
+    "rate": 0.1
    },
    {
     "name": "Bull",
-    "fcf_bn": 1.8,
-    "rate": 0.08
+    "fcf_bn": 1.725,
+    "rate": 0.1
    }
   ],
-  "condition": "Zones hold only if bookings keep growing and Airo offsets AI pressure on domains and websites."
+  "condition": "Owner decision (Dec 11): 10% rate, 118.231M share proxy after the Dec 10 buyback; cost of new notes deducted from cash."
  },
  "chart": {
   "title": "FREE CASH FLOW AFTER SBC¹",
@@ -103,13 +103,13 @@
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
   "lines": [
-   "Risk  •  Net debt ≥$3.5B after the $2.2B 0.75% convertibles (Dec 7); $750M of buybacks funded by debt.",
+   "Risk  •  $2.53B 0.75% convertibles closed Dec 10 (2032/2033); $750M buyback of 7.46M shares and $368M capped calls from proceeds.",
    "Targets  •  FY26 FCF ≈$1.8B; FCF/share +15%/yr to 2028 (Investor Night, Dec 2).",
    "2027  •  Slower revenue as Airo discounts new customers; gross margin pressure from AI costs.",
    "Watch  •  Dilution above ≈$121–126 conversion prices; Airo bookings (>$100M run rate)."
   ]
  },
- "footnote": "¹ Company free cash flow less equity-based compensation. Value = annual equity FCF ÷ discount rate ÷ 125.7M Q3 diluted shares; no growth.",
- "sources": "GoDaddy Q3 2026 earnings release (8-K EX-99, Oct 29, 2026), Q3 10-Q, Investor Night Dec 2, 2026 (Quartr summary, Wedbush note via TradingView), convertible notes pricing (PR Newswire, Dec 8, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
- "notes": "Share count is the Q3 weighted diluted count; the ≈7.46M shares bought with convertible proceeds are not deducted because the debt that paid for them is not in the value. Net debt is derived: $2.69B (Sep 30) + $0.75B buyback + ≈$0.04B fees, before capped-call costs; the $0.60B redemption swaps debt for cash. Company FCF adds back cash restructuring payments ($5.0M in Q3)."
+ "footnote": "¹ Company free cash flow less equity-based compensation. Value = annual equity FCF ÷ discount rate ÷ 118.231M shares (125.696M Q3 diluted − 7.465M repurchased Dec 10); no growth.",
+ "sources": "GoDaddy Q3 2026 earnings release (8-K EX-99, Oct 29, 2026), Q3 10-Q, Investor Night Dec 2, 2026 (Quartr summary, Wedbush note via TradingView), 8-K filed Dec 11, 2026 (notes closing, capped calls, share repurchase), InvestorAce build Dec 10, ECB FX (Dec 11).",
+ "notes": "Binding GDDY basis = owner's card of Dec 11 ('Buyback settled. Buy price reset.'): TTM equity cash $1,772.3M OCF − $28.5M capex − $289.6M stock pay = $1,454.2M, less ≈$20M/yr after-tax cost of the 0.75% notes and assumed 5% refinancing = $1,434.5M; 10% rate (not 9%). Replaces the Dec 10 card (125.7M shares, 9%, Buy $106.10), and the basic-share variant (113.81M, Buy €93.18). Bull $1,745.0M from the owner's card less the same note cost. Not tested / manual decision. Verified in the Dec 11 8-K: $1,610M 2032 + $920M 2033 notes, net proceeds $2,480.3M, capped calls $368.1M, 7,464,840 shares repurchased for ≈$750M. TTM cash inputs and the 125.696M diluted count are from the owner's card, not re-verified here. Earlier notes: net debt derived $2.69B (Sep 30) + $0.75B buyback + ≈$0.04B fees; company FCF adds back cash restructuring ($5.0M in Q3)."
 }
