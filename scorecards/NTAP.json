@@ -1,0 +1,109 @@
+{
+ "ticker": "NTAP",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q2 FY2027 UPDATE",
+ "name": "NetApp",
+ "headline": "Record quarter with revenue up 35% on AI storage demand, but the price needs that boom to last.",
+ "price": 173.98,
+ "price_line": "$173.98  •  Dec 10, 2026 (InvestorAce build)  |  Q2 FY2027 ended Oct 30",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenues",
+    "value": "$2,300M",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "All-flash array revenue",
+    "value": "$1.48B",
+    "change": "+45%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Billings",
+    "value": "$2,292M",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$2.27",
+    "change": "+50%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$2.84",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$347M",
+    "change": "+345%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Public Cloud grew 19% to $204M. Non-GAAP operating margin 31.0%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 200,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.3,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.8,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.3,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY27 non-GAAP EPS ≈$11.25 × 200M less ≈$0.45B stock pay. Bear assumes the AI upgrade cycle fades."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD m, first half of fiscal year",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "H1 FY26",
+    "value": 698,
+    "text": "$698M"
+   },
+   {
+    "label": "H1 FY27",
+    "value": 748,
+    "text": "$748M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY27 revenue $8.925–9.175B, non-GAAP EPS $11.10–11.40 (raised).",
+   "Balance  •  Long-term debt $1.94B vs. cash and investments $3.40B (Oct 30).",
+   "Returns  •  H1 buybacks $447M; dividend $0.52 a quarter.",
+   "Risk  •  Inventories $469M vs. $198M in April; AI hardware cycle."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 200M Q2 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "NetApp Q2 FY2027 release (8-K EX-99.1, Dec 1, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Annual stock pay ≈$0.45B extrapolated from H1 $222M. H1 FCF = operating cash flow less capex."
+}

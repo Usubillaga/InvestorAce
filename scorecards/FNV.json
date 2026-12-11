@@ -1,0 +1,109 @@
+{
+ "ticker": "FNV",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Franco-Nevada",
+ "headline": "Record cash flow on gold and oil prices and no debt, but at $258 the price assumes high gold for good.",
+ "price": 257.62,
+ "price_line": "$257.62  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.5,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$549.3M",
+    "change": "+13%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GEOs sold",
+    "value": "130,435",
+    "change": "−6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$429.2M",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$493.9M",
+    "change": "+15%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$395.5M",
+    "change": "+38%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted net income",
+    "value": "$364.5M",
+    "change": "+33%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Precious metal deliveries were slightly below plan; oil revenue rose 61%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 193.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.075
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.6,
+    "rate": 0.07
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.0,
+    "rate": 0.065
+   }
+  ],
+  "condition": "Base = operating cash ≈$1.9B run-rate cut for lower gold prices. New deals are growth and excluded."
+ },
+ "chart": {
+  "title": "OPERATING CASH FLOW",
+  "subtitle": "USD m, nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": 1067.2,
+    "text": "$1,067M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 1432.1,
+    "text": "$1,432M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  Tracking toward the mid-range of 2026 guidance.",
+   "Balance  •  No debt; $4.8B available capital (Sep 30).",
+   "Option  •  Panama to start formal talks on Cobre Panamá (Nov 17); not in base.",
+   "Risk  •  Gold and oil prices; delivery shortfalls at partner mines."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 193.3M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Franco-Nevada Q3 2026 release (6-K EX-99.1, Nov 11, 2026), Cobre Panamá update (6-K EX-99.1, Nov 17, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Royalty model: no sustaining capex; stream and royalty purchases are treated as growth. Guidance figures are not in the release text read."
+}

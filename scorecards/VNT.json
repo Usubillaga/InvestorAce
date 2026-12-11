@@ -1,0 +1,109 @@
+{
+ "ticker": "VNT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Vontier",
+ "headline": "Margins up 3 points and guide raised; at $43 the price sits just above the no-growth value.",
+ "price": 43.22,
+ "price_line": "$43.22  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Oct 2",
+ "score": 5.6,
+ "fx_eur": {
+  "per_eur": 1.0756,
+  "asof": "Dec 10"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Sales",
+    "value": "$736.9M",
+    "change": "−2.1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Core sales growth",
+    "value": "+5.7%",
+    "change": "y/y",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted operating margin",
+    "value": "24.3%",
+    "change": "+3.0 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$0.73",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$133.1M",
+    "change": "107% conv.",
+    "tone": "pos"
+   },
+   {
+    "metric": "Repair Solutions profit",
+    "value": "$26.8M",
+    "change": "−9.5%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Reported sales fell because Teletrac Navman was sold. Fueling core sales +13.1%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 135.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.36,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.52,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY26 adjusted EPS ≈$3.62 × 135.4M at ≈95% cash conversion less stock pay."
+ },
+ "chart": {
+  "title": "ADJUSTED OPERATING PROFIT",
+  "subtitle": "USD m, third quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 159.9,
+    "text": "$160M"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 179.3,
+    "text": "$179M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY26 adjusted EPS $3.60–3.64 (raised); Q4 $0.99–1.03.",
+   "Balance  •  Long-term debt $1.60B vs. cash $0.26B; net leverage 2.3x.",
+   "Returns  •  8.8M shares bought for $280M year to date; shares −8% y/y.",
+   "Risk  •  Repair Solutions weak; fueling demand is cyclical."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 135.4M Q3 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
+ "sources": "Vontier Q3 2026 release (8-K EX-99.1, Nov 5, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
+ "notes": "Q3 2025 adjusted operating profit derived as $179.3M ÷ 1.121. Stock pay ≈$37M a year extrapolated from 9M $28.1M."
+}
