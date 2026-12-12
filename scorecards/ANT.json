@@ -1,0 +1,129 @@
+{
+ "ticker": "ANT",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026 (IPO prospectus)",
+ "name": "Anthropic",
+ "headline": "Revenue up elevenfold and cash-positive operations. At $1.6 trillion, the price assumes it becomes one of the most profitable companies ever.",
+ "price": 121.64,
+ "price_line": "$121.64  •  Dec 11, 2026 (InvestorAce build)  |  IPO at $83.00 (Nov 19, 2026)",
+ "score": 4.8,
+ "stage": {
+  "value": null,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 / 9M RESULTS",
+  "rows": [
+   {
+    "metric": "Q3 revenue",
+    "value": "$17.0B",
+    "change": "+1,127%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M revenue",
+    "value": "$33.2B",
+    "change": "vs $2.5B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q3 operating loss",
+    "value": "−$567M",
+    "change": "Q2: +$974M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Q3 adj. operating income",
+    "value": "$2.5B",
+    "change": "margin 15%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$6.6B",
+    "change": "vs −$2.0B",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M stock pay",
+    "value": "$3.3B",
+    "change": "vs $0.6B",
+    "tone": "neg"
+   },
+   {
+    "metric": "Cash & investments",
+    "value": "$232B",
+    "change": "pro forma",
+    "tone": "pos"
+   }
+  ],
+  "note": "9M net loss −$104.0B, mostly fair-value changes on convertible notes and SAFEs. $5.0B of costly short-term compute in Q3."
+ },
+ "valuation": {
+  "title": "HYPOTHETICAL CASH VALUATION",
+  "shares_m": 13220,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.0,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 15.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 40.0,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Hypothetical: 9M FCF after stock pay is $0.39B. Base = Q3 revenue ×4 ($68B) at a 22% FCF margin after stock pay; post-IPO stock pay is set to rise ($24.1B unrecognized RSU cost over ~2 years)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex and lease/equipment prepayments",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY 25",
+    "value": -2.822,
+    "text": "−$2.82B"
+   },
+   {
+    "label": "9M 25",
+    "value": -2.186,
+    "text": "−$2.19B"
+   },
+   {
+    "label": "9M 26",
+    "value": 3.689,
+    "text": "$3.69B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.389,
+    "text": "$0.39B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "First report as a listed company  •  Q4 2026, the first full quarter of post-IPO stock pay.",
+   "Customers  •  top five ~21% of Q3 revenue (64%→79% outside them since Q1); none above 10%.",
+   "Supply  •  lock-ups release in stages from day 13 after the FY26 earnings report.",
+   "Index  •  Fast entry into the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = hypothetical FCF after stock pay ÷ equity discount rate ÷ 13,220M shares (7,583M Class A + 5,637M Class N after the offering, per the prospectus); no growth. Stage: not recorded, only 4 weekly bars since the IPO (40 needed). Conflict of interest: this card was written by Claude, a product of Anthropic; all figures are from the 424B4 prospectus.",
+ "sources": "Anthropic PBC prospectus (424B4, Nov 19, 2026), InvestorAce build of Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: the fastest revenue growth in the universe, positive operating cash and $232B of pro forma cash, against a price that implies ~$177B of yearly FCF, heavy post-IPO stock pay, customer concentration and large compute commitments. The Base is hypothetical."
+}

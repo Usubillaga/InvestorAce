@@ -132,11 +132,11 @@ def _bars(chart):
     if chart.get('kind', 'columns') == 'columns':
         cols = ''.join(
             f'<div class="col"><b>{e(_txt(i))}</b>'
-            f'<div class="bar{" hi" if i.get("highlight") else ""}" style="height:{max(4, 80 * abs(i["value"]) / top):.0f}px"></div>'
+            f'<div class="bar{" hi" if i.get("highlight") else ""}{" ng" if i["value"] < 0 else ""}" style="height:{max(4, 80 * abs(i["value"]) / top):.0f}px"></div>'
             f'<span>{e(i["label"])}</span></div>' for i in items)
         return f'<div class="cols">{cols}</div>'
     rows = ''.join(
-        f'<div class="hrow"><span>{e(i["label"])}</span><div class="track"><div class="hbar{" hi" if i.get("highlight") else ""}" '
+        f'<div class="hrow"><span>{e(i["label"])}</span><div class="track"><div class="hbar{" hi" if i.get("highlight") else ""}{" ng" if i["value"] < 0 else ""}" '
         f'style="width:{100 * abs(i["value"]) / top:.0f}%"></div></div><b>{e(_txt(i))}</b></div>'
         for i in items)
     return f'<div class="hbars">{rows}</div>'
@@ -161,7 +161,7 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
 .cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
 .col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
-.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
 .hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
 .track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
 .lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}

@@ -88,6 +88,15 @@ class IndexLineTest(unittest.TestCase):
 
 
 
+class NegativeBarTest(unittest.TestCase):
+    def test_negative_values_are_drawn_red(self):
+        import stock_scorecard as sc
+        html = sc._bars({'items': [{'label': 'A', 'value': -2.0, 'text': '−$2B'}, {'label': 'B', 'value': 1.0, 'text': '$1B'}]})
+        self.assertIn('class="bar ng"', html)
+        self.assertIn('class="bar"', html)
+
+
+
 if __name__ == '__main__':
     unittest.main()
 
