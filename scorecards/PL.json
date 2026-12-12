@@ -1,0 +1,115 @@
+{
+ "ticker": "PL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY27 UPDATE",
+ "name": "Planet Labs",
+ "headline": "Revenue +32% and a record €450M deal. Cash flow is still negative.",
+ "price": 11.85,
+ "price_line": "$11.85  •  Dec 11, 2026 (InvestorAce build)  |  Q3 FY27 ended Oct 31",
+ "score": 3.8,
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$107.1M",
+    "change": "+32%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP gross margin",
+    "value": "58%",
+    "change": "+1 pt",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net loss (incl. warrant revaluation)",
+    "value": "−$16.8M",
+    "change": "from −$59.2M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$9.3M",
+    "change": "+65%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (9M)",
+    "value": "−$50.8M",
+    "change": "from +$55.2M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Stock-based compensation (9M)",
+    "value": "$49.5M",
+    "change": "+25%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q4 guide: revenue $113–118M, adj. EBITDA $1–6M. FY27: revenue $430–435M, capex $100–115M. Backlog $778M excludes the €450M deal."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 429.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.01,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.043,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.1,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Hypothetical: Base = FY27 revenue guide ~$432M at 10% FCF margin after stock pay; Bull = ~$650M at 15%. Today FCF is negative."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M FY27 cash bridge, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 0.0271,
+    "text": "$27M"
+   },
+   {
+    "label": "Less capex and software",
+    "value": 0.0508,
+    "text": "−$51M"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 0.1003,
+    "text": "−$100M",
+    "highlight": true
+   }
+  ],
+  "note": "9M FY26 OCF of $114M included $97M of deferred revenue inflows."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Cash  •  $785M cash and short-term investments; convertible notes $449M (Oct 31).",
+   "Backlog  •  $778M (49% within 12 months); €450M defence expansion signed in November comes on top.",
+   "Dilution  •  365M basic vs 429M non-GAAP diluted shares; warrant revaluation $106M (9M).",
+   "Watch  •  Capex $100–115M this year for new satellites; litigation payments $16M (9M)."
+  ]
+ },
+ "footnote": "FCF = operating cash flow − capex − capitalized software (company definition); 9M FY27 −$50.8M, adjusted for litigation payments −$34.7M. Values are hypothetical: FCF ÷ rate ÷ 429.3M non-GAAP diluted shares; no growth.",
+ "sources": "Planet Labs Q3 FY2027 results release (8-K EX-99.1, Dec 10, 2026), InvestorAce build Dec 11 (no official score), ECB FX Dec 11.",
+ "notes": "No positive TTM FCF exists, so scenarios are hypothetical margins on the revenue guide, following the TEM/AAOI precedent. The €450M contract value is in euros as stated by the company."
+}

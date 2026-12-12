@@ -1,0 +1,57 @@
+{
+ "ticker": "ALC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Alcon",
+ "headline": "Steady 5% grower. The price needs 16% cash growth a year.",
+ "price": 72.21,
+ "price_line": "$72.21  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 4.5,
+ "fx_eur": {"per_eur": 1.082, "asof": "Dec 11"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Net sales (cc +5%)", "value": "$2.72B", "change": "+5%", "tone": "pos"},
+   {"metric": "Surgical sales", "value": "$1.48B", "change": "+4%", "tone": "pos"},
+   {"metric": "Implantables (IOLs)", "value": "$422M", "change": "−2%", "tone": "neg"},
+   {"metric": "Vision Care sales", "value": "$1.24B", "change": "+6%", "tone": "pos"},
+   {"metric": "Core diluted EPS", "value": "$0.91", "change": "+15%", "tone": "pos"},
+   {"metric": "IFRS diluted EPS", "value": "$0.54", "change": "+13%", "tone": "pos"},
+   {"metric": "Free cash flow (9M)", "value": "$1.35B", "change": "+8%", "tone": "pos"}
+  ],
+  "note": "Core margin 21.8% includes tariff refunds. FY26 outlook: sales +~6% cc, core EPS +12–14%. 9M IFRS EPS −40% (PowerVision charge)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 483.3,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 1.50, "rate": 0.10},
+   {"name": "Base", "fcf_bn": 1.67, "rate": 0.09},
+   {"name": "Bull", "fcf_bn": 1.85, "rate": 0.085}
+  ],
+  "condition": "Base = TTM FCF $1.834B − $0.165B stock pay. Bear also deducts ~$0.17B intangible purchases (TTM)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW¹",
+  "subtitle": "USD bn  |  Alcon definition, before stock pay; TTM derived",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 1.604},
+   {"label": "FY25", "value": 1.733},
+   {"label": "TTM Q3’26", "value": 1.834, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Debt  •  Financial debts $4.77B, cash $1.71B (Sep 30); net debt is not deducted from the value.",
+   "Deals  •  Neurotech closed Oct 20 for $550M plus milestones; 9M impairment $505M (PowerVision).",
+   "Buyback  •  $210M in Q3; ~$1.0B of the $1.5B program left.",
+   "Watch  •  Implantables −2%, and whether margin gains hold without tariff refunds."
+  ]
+ },
+ "footnote": "¹ TTM = FY25 $1,733M − 9M25 $1,244M + 9M26 $1,345M. Stock pay TTM = FY25 $162M − 9M25 $118M + 9M26 $121M (cash-flow add-back). Value = FCF ÷ rate ÷ 483.3M Q3 diluted shares; no growth.",
+ "sources": "Alcon Q3 2026 results release and interim financial report (6-K, Nov 10, 2026), Q4/FY2025 results release and interim financial report (6-K, 2026), InvestorAce build Dec 10, ECB FX Dec 11.",
+ "notes": "Intangible purchases TTM = FY25 $120M − 9M25 $88M + 9M26 $136M = $168M; Alcon's FCF excludes them. The 203-matrix archive DCF ($87.23 / €80.62, 14.3% growth) is retired as a research Buy ceiling: the company's own outlook (sales +~6% cc, core EPS +12–14%) does not support it."
+}

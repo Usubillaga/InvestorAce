@@ -9,8 +9,8 @@
  "price_line": "$99.50  •  Dec 10, 2026 (frozen InvestorAce close)  |  Q3 2026 ended Sep 30",
  "score": 7.2,
  "fx_eur": {
-  "per_eur": 1.07875,
-  "asof": "Dec 10"
+  "per_eur": 1.082,
+  "asof": "Dec 11"
  },
  "results": {
   "title": "Q3 RESULTS",
@@ -56,25 +56,25 @@
  },
  "valuation": {
   "title": "NORMALIZED CASH VALUATION",
-  "shares_m": 125.7,
+  "shares_m": 113.81,
   "scenarios": [
    {
     "name": "Bear",
     "fcf_bn": 1.25,
-    "rate": 0.1
+    "rate": 0.11
    },
    {
     "name": "Base",
-    "fcf_bn": 1.5,
-    "rate": 0.09
+    "fcf_bn": 1.43444,
+    "rate": 0.1
    },
    {
     "name": "Bull",
-    "fcf_bn": 1.8,
-    "rate": 0.08
+    "fcf_bn": 1.725,
+    "rate": 0.1
    }
   ],
-  "condition": "Pre-financing scenario: no December buyback benefit, refinancing cost or potential conversion dilution is modeled."
+  "condition": "Owner decision (Dec 11): 10% rate, ~113.81M basic share proxy after the Dec 10 buyback. Diluted 118.231M → Buy €89.70."
  },
  "chart": {
   "title": "FREE CASH FLOW AFTER SBC¹",
@@ -103,13 +103,13 @@
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
   "lines": [
-   "Financing  •  $2.53B of 0.75% convertibles closed Dec 10; ~$750M of shares repurchased.",
+   "Risk  •  $2.53B 0.75% convertibles closed Dec 10 (2032/2033); $750M buyback of 7.46M shares and $368M capped calls from proceeds.",
    "Targets  •  FY26 FCF ≈$1.8B; FCF/share +15%/yr to 2028 (Investor Night, Dec 2).",
    "2027  •  Slower revenue as Airo discounts new customers; gross margin pressure from AI costs.",
    "Watch  •  $600M note redemption scheduled; capped calls only partly protect against dilution."
   ]
  },
- "footnote": "¹ Company free cash flow less equity-based compensation. Value = annual equity FCF ÷ discount rate ÷ 125.7M Q3 diluted shares; no growth.",
- "sources": "GoDaddy Q3 2026 10-Q and earnings release (Oct 29), Investor Night (Dec 2), Dec 11 closing 8-K, frozen InvestorAce Dec 10 run, TradingView FX (Dec 10).",
- "notes": "Quote from frozen run 20261210T225318724301-9955281e47a840819e712c5e8204359e. Historical valuation retains 125.7M Q3 weighted diluted shares and excludes the new financing; not a post-financing entry level. The closed $2.53B principal (net proceeds about $2.48B) is distinct from the original $2.2B pricing. Do not treat the $600M redemption as already completed. Company FCF adds back $5.0M in Q3 cash restructuring. Sources: https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/gddy-20261207.htm"
+ "footnote": "¹ Company free cash flow less equity-based compensation. Value = annual equity FCF ÷ discount rate ÷ ~113.81M shares (Oct 23 basic count less the 7.465M settled Dec 10 buyback; a proxy, not a reported count); no growth.",
+ "sources": "GoDaddy Q3 2026 earnings release (8-K EX-99, Oct 29, 2026), Q3 10-Q, Investor Night Dec 2, 2026 (Quartr summary, Wedbush note via TradingView), 8-K filed Dec 11, 2026 (notes closing, capped calls, share repurchase), InvestorAce build Dec 10, ECB FX (Dec 11).",
+ "notes": "Binding GDDY basis = owner decision of Dec 11 (main value on basic shares; not tested / manual decision), inputs from the owner's Dec 11 cards: TTM equity cash $1,772.3M OCF − $28.5M capex − $289.6M stock pay = $1,454.2M, less ≈$20M/yr after-tax cost of the 0.75% notes and assumed 5% refinancing = $1,434.5M; 10% rate (not 9%). Shares: ~113.81M basic proxy (owner's choice). Diluted sensitivity (125.696M Q3 diluted − 7.465M = 118.231M): Buy €89.70. Replaces the Dec 10 card (125.7M shares, 9%, Buy $106.10). Bull $1,745.0M from the owner's card less the same note cost. Not tested / manual decision. Verified in the Dec 11 8-K: $1,610M 2032 + $920M 2033 notes, net proceeds $2,480.3M, capped calls $368.1M, 7,464,840 shares repurchased for ≈$750M. TTM cash inputs and the 125.696M diluted count are from the owner's card, not re-verified here. Earlier notes: net debt derived $2.69B (Sep 30) + $0.75B buyback + ≈$0.04B fees; company FCF adds back cash restructuring ($5.0M in Q3). Quote from frozen run 20261210T225318724301-9955281e47a840819e712c5e8204359e. Do not treat the $600M note redemption as already completed. Dec 11 closing 8-K: https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/gddy-20261207.htm"
 }

@@ -1,0 +1,107 @@
+{
+ "ticker": "SAN",
+ "exchange": "Euronext Paris",
+ "currency": "EUR",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Sanofi",
+ "headline": "Dupixent carries the quarter. The price already pays for the growth.",
+ "price": 97.3,
+ "price_line": "€97.30  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 6.0,
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales (CER; reported +16.2%)",
+    "value": "€14.44B",
+    "change": "+14.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Dupixent sales",
+    "value": "€5.7B",
+    "change": "+34.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Vaccines sales",
+    "value": "€3.19B",
+    "change": "−6.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Business EPS (CER)",
+    "value": "€3.55",
+    "change": "+19.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "IFRS EPS",
+    "value": "€2.52",
+    "change": "+9.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Issuer free cash flow",
+    "value": "€3.27B",
+    "change": "+9.2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Dupixent is 39% of Q3 sales. FY26 guidance raised: low-teens sales and mid-teens business EPS growth at CER."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1200.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 7.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 9.5,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Pre-Insmed. Base = TTM issuer FCF €9.63B − €1.16B working-capital release − €0.31B stock pay (FY25 20-F)."
+ },
+ "chart": {
+  "title": "ISSUER FREE CASH FLOW¹",
+  "subtitle": "EUR bn  |  Sanofi definition, before stock pay; TTM derived",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 5.96
+   },
+   {
+    "label": "FY25",
+    "value": 8.09
+   },
+   {
+    "label": "TTM Q3’26",
+    "value": 9.63,
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Risk  •  Net debt €12.2B (Sep 30); Insmed deal financed mainly by debt, closing assumed H1 2027.",
+   "2027  •  Business EPS expected slightly down (financing cost), then up each year 2028–2030.",
+   "Concentration  •  Dupixent €5.7B of €14.4B Q3 sales; US biosimilar entry possible from 2031.",
+   "Watch  •  Vaccines (−6.6%), launch sales (+31.4%, €1.4B) and the post-deal cash bridge."
+  ]
+ },
+ "footnote": "¹ Sanofi FCF adds back share-based expense (€313M FY25) and excludes deals above €500M. TTM = FY25 €8,089M − 9M25 €5,452M + 9M26 €6,993M. Value = equity FCF ÷ rate ÷ 1,200.0M Q3 average shares; no growth.",
+ "sources": "Sanofi Q3 2026 results release (6-K EX-99.1, Oct 30, 2026), FY2025 results release (6-K EX-99.1, Jan 29, 2026), FY2025 Form 20-F (cash-flow statement), strategy release Dec 9, 2026 (6-K EX-99.1), InvestorAce build Dec 10.",
+ "notes": "Stock pay = FY2025 20-F cash-flow add-back 'Cost of employee benefits (stock options and share-based payments)' €313M; TTM amount not reported. Working-capital effect TTM = FY25 +€2,095M − 9M25 +€136M + 9M26 −€801M = +€1,158M. Deals above €500M (Blueprint €8.4B, Dynavax €1.6B) are outside issuer FCF. Owner's EV-DCF card of Dec 11 (Base €78.26, Bull €121.89, includes Insmed: €37.6B deal price, €15B 2030 FCF ambition) is a cross-check, not re-verified; that deal price and ambition are not in the Dec 9 release. The old 203-matrix archive DCF (€214.69: 15% growth, 7.2–7.8% rate) is retired as a research Buy ceiling."
+}

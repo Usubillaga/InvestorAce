@@ -1,0 +1,117 @@
+{
+ "ticker": "PHR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY27 UPDATE",
+ "name": "Phreesia",
+ "headline": "Cash flow nearly doubles. After stock pay, almost nothing is left.",
+ "price": 11.09,
+ "price_line": "$11.09  •  Dec 11, 2026 (InvestorAce build)  |  Q3 FY27 ended Oct 31",
+ "score": 4.0,
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$129.1M",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Network solutions (pharma)",
+    "value": "$40.3M",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Payment solutions (incl. AccessOne)",
+    "value": "$36.5M",
+    "change": "+33%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Subscription & related",
+    "value": "$52.3M",
+    "change": "−6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$34.2M",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$16.3M",
+    "change": "+85%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$4.5M",
+    "change": "+5%",
+    "tone": "pos"
+   }
+  ],
+  "note": "FY27 guide narrowed: revenue $518–520M (incl. ~$37M AccessOne), adj. EBITDA $129–131M. Clients (AHSCs) 4,761, +5%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 62.86,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.005,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.0158,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.045,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = TTM FCF $75.0M − $59.2M stock pay. Bull assumes FCF after stock pay of ~$45M if adj. EBITDA converts better."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW¹",
+  "subtitle": "USD M  |  Phreesia definition, before stock pay; TTM derived",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 8.3
+   },
+   {
+    "label": "FY26",
+    "value": 54.4
+   },
+   {
+    "label": "TTM Q3 FY27",
+    "value": 75.0,
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Debt  •  $46M drawn on the Capital One facility; cash incl. restricted $80.8M (Oct 31).",
+   "Quality  •  AccessOne card-receivable collections ($55.6M, 9M) sit in investing, outside FCF.",
+   "Mix  •  Subscription revenue −6% while pharma network and payments carry the growth.",
+   "Watch  •  Stock pay $59M TTM vs FCF $75M; diluted shares 62.9M, +2% YoY."
+  ]
+ },
+ "footnote": "¹ FY = Jan year-end. TTM FCF = FY26 $54.4M − 9M FY26 $25.9M + 9M FY27 $46.5M. Stock pay TTM = $67.5M − $49.4M + $41.2M. Value = FCF ÷ rate ÷ 62.86M Q3 diluted shares; no growth.",
+ "sources": "Phreesia Q3 FY2027 results release (8-K EX-99.1, Dec 2, 2026), Q4 FY2026 results release (8-K EX-99.1, Mar 30, 2026), InvestorAce build Dec 11, ECB FX Dec 11.",
+ "notes": "Free cash flow = operating cash flow − capitalized software − capex (company definition). The Bull case is an assumption, not company guidance."
+}
