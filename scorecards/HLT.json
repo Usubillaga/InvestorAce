@@ -1,0 +1,124 @@
+{
+ "ticker": "HLT",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Hilton Worldwide",
+ "headline": "Fee machine with 6% unit growth. The price already pays for more than three times today's cash.",
+ "price": 365.18,
+ "price_line": "$365.18  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$3.33B",
+    "change": "+6.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable RevPAR",
+    "value": "+5.8%",
+    "change": "currency neutral",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$536M",
+    "change": "+27%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$2.37",
+    "change": "vs $1.78",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net unit growth",
+    "value": "6.0%",
+    "change": "vs Sep 25",
+    "tone": "pos"
+   },
+   {
+    "metric": "Pipeline",
+    "value": "543,100 rooms",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$1.81B",
+    "change": "−6%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Adjusted EBITDA $1,058M. Debt $13.5B at 5.09%. 2.6M shares bought back for $845M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 226,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.6,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.6,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 9M operating cash $1.811B − $0.123B capex − $0.165B stock pay = $1.52B, annualized $2.03B. Contract acquisition costs are already in operating cash."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex (incl. capitalized software)",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 1.793,
+    "text": "$1.79B"
+   },
+   {
+    "label": "9M 26",
+    "value": 1.688,
+    "text": "$1.69B",
+    "highlight": true
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 1.523,
+    "text": "$1.52B"
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  RevPAR +4.0–4.5%; diluted EPS $8.38–8.44; capital return ~$3.5B.",
+   "Q4 guide  •  RevPAR +3.0–3.5%; diluted EPS $2.25–2.31.",
+   "Balance sheet  •  $13.5B debt; buybacks exceed free cash, so leverage keeps rising.",
+   "Index  •  Moved its listing to Nasdaq on Nov 5; joins the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 226M diluted shares (Q3 weighted average); no growth. Same window: 9M 2026 cash flow and 9M stock pay ($165M), both annualized ×4/3. TTM stock pay in the release: $200M. Chart: Quarterly cash flow is not reported in the release; the 10-Q gives nine-month totals.",
+ "sources": "Hilton Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q3 2026 Form 10-Q, TradingView weekly close Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: asset-light fees, 6% unit growth and a 5% larger pipeline, against a price that implies ~$7.0B of yearly FCF (3.5x the Base), lower 9M operating cash and rising debt from buybacks."
+}

@@ -25,6 +25,7 @@ from pathlib import Path
 from stock_snapshot import RENDER, ROOT, SYMBOL, _band, latest_build, signal
 
 FACTS = ROOT / 'scorecards'
+INDEX_EVENTS = ROOT / 'index-events'
 LABELS = ['Strong Buy', 'Buy', 'Hold Positive', 'Hold Negative', 'Sell']
 BUY_DISCOUNT, STRONG_DISCOUNT = 0.20, 0.30
 
@@ -164,6 +165,7 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
 .track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
 .lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.idx{margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.03em;color:#f2c46b}
 .stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
 footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
 '''
@@ -185,7 +187,31 @@ def stage_text(stage, lang='en'):
     return f'{word} {stage["value"]}  •  {STAGES[lang][stage["value"]]}{asof}'
 
 
-def page(f, sig, *, built=None, blocker=None):
+def index_events(ticker, folder=INDEX_EVENTS):
+    """Dated index adds/removes for one ticker from index-events/*.json (newest effective date first)."""
+    found = []
+    for path in sorted(Path(folder).glob('*.json')) if Path(folder).is_dir() else []:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for ev in data.get('events', []):
+            if ev.get('ticker', '').upper() == ticker.upper():
+                found.append(dict(ev, index=data.get('index', path.stem)))
+    return sorted(found, key=lambda ev: ev.get('effective', ''), reverse=True)
+
+
+def index_text(events, lang='en'):
+    """One line per card: the latest index event, or '' when the ticker has none."""
+    if not events:
+        return ''
+    ev = events[0]
+    fmt = lambda d: datetime.strptime(d, '%Y-%m-%d').strftime('%b %-d, %Y') if d else '?'
+    if lang == 'es':
+        verb = 'entra' if ev['action'] == 'add' else 'sale'
+        return f'{ev["index"]}: {verb} el {ev.get("effective", "?")} (anunciado {ev.get("announced", "?")})'
+    verb = 'joins' if ev['action'] == 'add' else 'leaves'
+    return f'{ev["index"].upper()}: {verb} {fmt(ev.get("effective"))} (announced {fmt(ev.get("announced"))})'
+
+
+def page(f, sig, *, built=None, blocker=None, index=None):
     lang = f.get('lang', 'en')
     t = TEXT[lang]
     cur = SYMBOL.get(f['currency'], f['currency'] + ' ')
@@ -215,7 +241,7 @@ def page(f, sig, *, built=None, blocker=None):
 <header><div><div class="crumb">{t["crumb"]} &nbsp;/&nbsp; {e(f["exchange"])}: {e(f["ticker"])} &nbsp;/&nbsp; {e(f["tag"])}</div>
 <h1>{e(f["name"])}</h1><div class="head">{e(f["headline"])}</div><div class="px">{e(f["price_line"])}</div></div>
 <div class="score"><div class="k">{t["indep"]}</div><div class="n">{score} / 10</div><div class="l">{e(name(label).upper())}</div>
-<div class="stg s{(f.get("stage") or {}).get("value", 0)}">{e(stage_text(f.get("stage"), lang))}</div></div></header>
+<div class="stg s{(f.get("stage") or {}).get("value", 0)}">{e(stage_text(f.get("stage"), lang))}</div>{f'<div class="idx">{e(index)}</div>' if index else ''}</div></header>
 <div class="pills">{pills}</div>
 <div class="grid">
 <div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>{t["yoy"]}</th></tr>{rows}</table>
@@ -257,7 +283,8 @@ def main(argv=None):
     row = build.get(args.ticker.upper())
     blocker = (((row or {}).get('opportunity') or {}).get('price_thresholds') or {}).get('blocker') \
         if isinstance(row, dict) else None
-    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built, blocker=blocker),
+    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built, blocker=blocker,
+                                                    index=index_text(index_events(args.ticker), args.lang)),
                                         encoding='utf-8')
     print(out.with_suffix('.html'))
     if not args.no_render:

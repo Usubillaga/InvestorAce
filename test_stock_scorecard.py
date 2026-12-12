@@ -76,6 +76,18 @@ class ScorecardTests(unittest.TestCase):
         self.assertIn('HOLD NEGATIVE', sc.page(sc.load('CHWY'), None))          # English unchanged
 
 
+class IndexLineTest(unittest.TestCase):
+    def test_new_nasdaq_member_gets_a_dated_line(self):
+        from stock_scorecard import index_events, index_text
+        self.assertEqual(index_text(index_events('GM')), 'NASDAQ-100: joins Dec 21, 2026 (announced Dec 11, 2026)')
+        self.assertTrue(index_text(index_events('CRWV')).startswith('NASDAQ-100: leaves'))
+
+    def test_no_event_no_line(self):
+        from stock_scorecard import index_events, index_text
+        self.assertEqual(index_text(index_events('NVDA')), '')
+
+
+
 if __name__ == '__main__':
     unittest.main()
 
@@ -87,4 +99,3 @@ class StageLineTest(unittest.TestCase):
         html = sc.page(dict(card, stage={'value': 4, 'asof': 'Dec 11'}), None)
         self.assertIn('STAGE 4  •  below a falling 40-week average (Dec 11)', html)
         self.assertEqual(sc.stage_text({'value': 2}, 'es'), 'FASE 2  •  sobre una media de 40 semanas alcista')
-
