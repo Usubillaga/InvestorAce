@@ -1,0 +1,56 @@
+{
+ "ticker": "RDDT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 UPDATE",
+ "name": "Reddit",
+ "headline": "Revenue +53%, cash flow doubles. A third of it is paid out in stock.",
+ "price": 95.76,
+ "price_line": "$95.76 (= €88.50 close, Dec 11 ÷ 1.082)  |  Q3 2026 ended Sep 30",
+ "score": 6.5,
+ "fx_eur": {"per_eur": 1.082, "asof": "Dec 11"},
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {"metric": "Revenue", "value": "$895M", "change": "+53%", "tone": "pos"},
+   {"metric": "Net income", "value": "$283M", "change": "+75%", "tone": "pos"},
+   {"metric": "Diluted EPS", "value": "$1.40", "change": "+75%", "tone": "pos"},
+   {"metric": "Free cash flow", "value": "$363M", "change": "+98%", "tone": "pos"},
+   {"metric": "Stock pay (9M)", "value": "$301M", "change": "+17%", "tone": "neg"},
+   {"metric": "Daily active uniques", "value": "130.3M", "change": "+12%", "tone": "pos"}
+  ],
+  "note": "Users +12%, revenue +53%: growth comes from monetization. Q4 guide: revenue $1.00–1.03B, adj. EBITDA $480–510M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 206.3,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.70, "rate": 0.11},
+   {"name": "Base", "fcf_bn": 0.812, "rate": 0.10},
+   {"name": "Bull", "fcf_bn": 1.00, "rate": 0.10}
+  ],
+  "condition": "Base = TTM FCF $1.198B − $0.386B stock pay. Net cash $3.03B (~$14.70/share) not included."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW¹",
+  "subtitle": "USD bn  |  Reddit definition, before stock pay; TTM derived",
+  "kind": "columns",
+  "items": [
+   {"label": "FY24", "value": 0.216},
+   {"label": "FY25", "value": 0.684},
+   {"label": "TTM Q3’26", "value": 1.198, "highlight": true}
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Cash  •  $3.03B cash and securities, no financial debt (Sep 30).",
+   "Dilution  •  206.3M fully diluted vs 193.1M Class A + B outstanding.",
+   "Buyback  •  Q3: 670K shares for $100M at $149.81 average, ~56% above today’s price.",
+   "Control  •  Class B shares carry the vote; users grow +12% while ad pricing does the rest."
+  ]
+ },
+ "footnote": "¹ FY24 = FY25 $684M − $468M improvement. TTM = FY25 $684.2M − 9M25 $420.5M + 9M26 $934.5M. Stock pay TTM = $343.2M − $258.0M + $300.6M. Value = FCF ÷ rate ÷ 206.3M fully diluted shares; no growth.",
+ "sources": "Reddit Q3 2026 results release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, Q4/FY2025 results release (8-K EX-99.1), ECB FX Dec 11.",
+ "notes": "Price: €88.50 close on Dec 11 given by the owner, converted at 1.082 USD/EUR; not re-verified against a US quote. Reddit is not in the InvestorAce universe (no build row)."
+}
