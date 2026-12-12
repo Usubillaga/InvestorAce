@@ -49,6 +49,8 @@ class ScorecardTests(unittest.TestCase):
     def test_model_line_comes_from_the_build(self):
         built = '2026-12-08T17:45:47+00:00'
         self.assertEqual(sc.model_line(None, built), 'InvestorAce Dec 8 build: not listed; no official score.')
+        self.assertEqual(sc.model_line(None, built, blocker='valuation cash flow is not positive'),
+                         'InvestorAce Dec 8 build: scored, no label (valuation cash flow is not positive).')
         sig = dict(label='Buy', score=7.064, review='REVIEW_REQUIRED')
         self.assertEqual(sc.model_line(sig, built), 'InvestorAce Dec 8 build: Buy 7.06; review required.')
         self.assertIn('Buy 7.06; review required', sc.page(sc.load('LULU'), sig, built=built))
@@ -76,3 +78,13 @@ class ScorecardTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class StageLineTest(unittest.TestCase):
+    def test_every_card_shows_the_stage_or_says_it_is_missing(self):
+        card = sc.load('LULU')
+        self.assertIn('STAGE — not recorded', sc.page(dict(card, stage=None), None))
+        html = sc.page(dict(card, stage={'value': 4, 'asof': 'Dec 11'}), None)
+        self.assertIn('STAGE 4  •  below a falling 40-week average (Dec 11)', html)
+        self.assertEqual(sc.stage_text({'value': 2}, 'es'), 'FASE 2  •  sobre una media de 40 semanas alcista')
+

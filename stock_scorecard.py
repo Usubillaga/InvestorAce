@@ -102,15 +102,19 @@ def score_text(score):
 MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
 
-def model_line(sig, built, lang='en'):
+def model_line(sig, built, lang='en', blocker=None):
     if lang == 'es':
         day = f'{int(built[8:10])} {MONTHS_ES[int(built[5:7]) - 1]}' if built else 'último'
+        if not sig and blocker:
+            return f'Build InvestorAce del {day}: incluida sin etiqueta ({blocker}).'
         if not sig:
             return f'Build InvestorAce del {day}: no incluida; sin nota oficial.'
         review = '; revisión pendiente' if sig.get('review') == 'REVIEW_REQUIRED' else ''
         label = TEXT['es']['labels'].get(sig['label'], sig['label'])
         return f'Build InvestorAce del {day}: {label} {num(sig["score"], 2, "es")}{review}.'
     day = f'{datetime.fromisoformat(built.replace("Z", "+00:00")):%b} {int(built[8:10])}' if built else 'latest'
+    if not sig and blocker:
+        return f'InvestorAce {day} build: scored, no label ({blocker}).'
     if not sig:
         return f'InvestorAce {day} build: not listed; no official score.'
     review = '; review required' if sig.get('review') == 'REVIEW_REQUIRED' else ''
@@ -160,11 +164,28 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
 .track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
 .lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
 footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
 '''
 
+STAGES = {
+    'en': {1: 'above a falling 40-week average', 2: 'above a rising 40-week average',
+           3: 'below a rising 40-week average', 4: 'below a falling 40-week average'},
+    'es': {1: 'sobre una media de 40 semanas bajista', 2: 'sobre una media de 40 semanas alcista',
+           3: 'bajo una media de 40 semanas alcista', 4: 'bajo una media de 40 semanas bajista'},
+}
 
-def page(f, sig, *, built=None):
+
+def stage_text(stage, lang='en'):
+    """Weinstein stage line on every card (user's rule, Dec 12). A missing stage stays unknown, never guessed."""
+    word = 'FASE' if lang == 'es' else 'STAGE'
+    if not stage or stage.get('value') not in (1, 2, 3, 4):
+        return word + (' — sin dato' if lang == 'es' else ' — not recorded')
+    asof = f' ({stage["asof"]})' if stage.get('asof') else ''
+    return f'{word} {stage["value"]}  •  {STAGES[lang][stage["value"]]}{asof}'
+
+
+def page(f, sig, *, built=None, blocker=None):
     lang = f.get('lang', 'en')
     t = TEXT[lang]
     cur = SYMBOL.get(f['currency'], f['currency'] + ' ')
@@ -193,7 +214,8 @@ def page(f, sig, *, built=None):
     return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(f["name"])} {t["title"]}</title><style>{CSS}</style></head><body>
 <header><div><div class="crumb">{t["crumb"]} &nbsp;/&nbsp; {e(f["exchange"])}: {e(f["ticker"])} &nbsp;/&nbsp; {e(f["tag"])}</div>
 <h1>{e(f["name"])}</h1><div class="head">{e(f["headline"])}</div><div class="px">{e(f["price_line"])}</div></div>
-<div class="score"><div class="k">{t["indep"]}</div><div class="n">{score} / 10</div><div class="l">{e(name(label).upper())}</div></div></header>
+<div class="score"><div class="k">{t["indep"]}</div><div class="n">{score} / 10</div><div class="l">{e(name(label).upper())}</div>
+<div class="stg s{(f.get("stage") or {}).get("value", 0)}">{e(stage_text(f.get("stage"), lang))}</div></div></header>
 <div class="pills">{pills}</div>
 <div class="grid">
 <div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>{t["yoy"]}</th></tr>{rows}</table>
@@ -206,7 +228,7 @@ def page(f, sig, *, built=None):
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>
 <div class="box low"><h3>{e(chart["title"])}</h3><div class="sub">{e(chart["subtitle"])}</div>{_bars(chart)}
 <div class="small" style="margin-top:{40 if chart.get("kind", "columns") == "columns" else 8}px;font-size:16px">{e(chart.get("note", ""))}</div></div>
-<div class="box low"><h3>{e(f["watch"]["title"])}</h3><div class="lines">{lines}<div class="model">{e(model_line(sig, built, lang))}</div></div></div>
+<div class="box low"><h3>{e(f["watch"]["title"])}</h3><div class="lines">{lines}<div class="model">{e(model_line(sig, built, lang, blocker))}</div></div></div>
 </div>
 <footer>{e(f["footnote"])}<br>{t["sources"]}: {e(f["sources"])}</footer></body></html>'''
 
@@ -232,7 +254,11 @@ def main(argv=None):
     built = (build.get('_evidence') or {}).get('captured_at')
     out = Path(args.out) / f'{args.ticker.lower()}-scorecard{"" if args.lang == "en" else "-" + args.lang}-{now:%Y-%m-%d}'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built), encoding='utf-8')
+    row = build.get(args.ticker.upper())
+    blocker = (((row or {}).get('opportunity') or {}).get('price_thresholds') or {}).get('blocker') \
+        if isinstance(row, dict) else None
+    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built, blocker=blocker),
+                                        encoding='utf-8')
     print(out.with_suffix('.html'))
     if not args.no_render:
         subprocess.run(['node', str(RENDER), str(out.with_suffix('.html')), str(out)], check=True)

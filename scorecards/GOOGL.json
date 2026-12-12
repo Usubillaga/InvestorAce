@@ -1,0 +1,126 @@
+{
+ "ticker": "GOOGL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Alphabet",
+ "headline": "Cloud doubles, but the AI build-out now eats all the cash and new shares pay for it.",
+ "price": 268.85,
+ "price_line": "$268.85  •  Dec 11, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 5.2,
+ "stage": {"value": 4, "asof": "Dec 11"},
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$127.6B",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Google Cloud",
+    "value": "$30.7B",
+    "change": "+103%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Search & other",
+    "value": "$63.4B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$40.6B",
+    "change": "+30%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$2.12",
+    "change": "vs $2.87",
+    "tone": "neg"
+   },
+   {
+    "metric": "Capex",
+    "value": "$51.4B",
+    "change": "vs $24.0B",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "−$9.1B",
+    "change": "vs $24.5B",
+    "tone": "neg"
+   }
+  ],
+  "note": "EPS includes an $8.7B equity-securities loss (−$0.55). No buybacks in Q3 (Q3 2025: $11.5B)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 12440,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 35.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 87.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 115.0,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = TTM operating cash $179.6B − $30.4B stock pay − ~$62B steady-state capex (PP&E $373B ÷ 6 years). Bear keeps capex near $115B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW (REPORTED)",
+  "subtitle": "USD bn  |  operating cash flow less capex, before stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q4 25",
+    "value": 24.551,
+    "text": "$24.6B"
+   },
+   {
+    "label": "Q1 26",
+    "value": 10.116,
+    "text": "$10.1B"
+   },
+   {
+    "label": "Q2 26",
+    "value": -5.855,
+    "text": "−$5.9B"
+   },
+   {
+    "label": "Q3 26",
+    "value": -9.065,
+    "text": "−$9.1B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "FUNDING & WHAT TO WATCH",
+  "lines": [
+   "Capex  •  $132.0B in 9M 2026 vs $63.6B; PP&E now $373B.",
+   "Funding  •  $42.9B of new shares (ATM) and $85.2B of new debt in 9M; buybacks stopped.",
+   "Preferred  •  $19B 6.25% mandatory convertible ranks ahead of common.",
+   "Watch  •  Cloud margin (36% in Q3) once the new data centers start depreciating."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 12,440M economic shares (12,368M diluted + ~70M for the $19B convertible preferred at ~$270); no growth. TTM stock pay $30.4B = 9M $23.3B + Q4 2025 $7.1B.",
+ "sources": "Alphabet Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q4 2025 release (8-K EX-99.1, Feb 4, 2026), InvestorAce build of Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: Cloud +103% with a 36% margin and Search growth at a five-year high, against negative FCF after stock pay (−$10.7B TTM), first-ever share issuance, debt up to $125B and a price that implies ~$301B of yearly FCF (3.5x the Base). Steady-state capex is an InvestorAce assumption, not company guidance."
+}

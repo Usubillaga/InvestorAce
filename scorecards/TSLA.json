@@ -1,0 +1,131 @@
+{
+ "ticker": "TSLA",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Tesla",
+ "headline": "Sales flat, profit down by half. The price pays for robotaxis that do not earn yet.",
+ "price": 349.17,
+ "price_line": "$349.17  •  Dec 11, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 3.2,
+ "stage": {"value": 4, "asof": "Dec 11"},
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$28.05B",
+    "change": "−0.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Deliveries",
+    "value": "486,532",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Energy revenue",
+    "value": "$2.88B",
+    "change": "−16%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$718M",
+    "change": "−56%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.22",
+    "change": "vs $0.39",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$1.53B",
+    "change": "vs $3.99B",
+    "tone": "neg"
+   },
+   {
+    "metric": "Cash & investments",
+    "value": "$45.4B",
+    "change": "+9%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Operating margin 2.6% (−322 bp). Regulatory credits $113M vs $417M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 3541,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.5,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.4,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 7.7,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = TTM operating cash $18.7B − $4.3B stock pay − ~$10B capex (pre-2026 pace). Bull: capex at depreciation ($6.7B)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW (REPORTED)",
+  "subtitle": "USD bn  |  operating cash flow less capex, before stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 25",
+    "value": 3.99,
+    "text": "$3.99B"
+   },
+   {
+    "label": "Q4 25",
+    "value": 1.42,
+    "text": "$1.42B"
+   },
+   {
+    "label": "Q1 26",
+    "value": 1.444,
+    "text": "$1.44B"
+   },
+   {
+    "label": "Q2 26",
+    "value": -1.092,
+    "text": "−$1.09B"
+   },
+   {
+    "label": "Q3 26",
+    "value": 1.531,
+    "text": "$1.53B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Capex  •  $10.5B in Q2–Q3 2026 vs $4.6B in Q3–Q4 2025.",
+   "Robotaxi  •  Cybercab in the Austin fleet since Sep 3; unsupervised miles up 8x q/q.",
+   "Supply  •  Batteries limited auto volumes; vehicle backlog at a four-year high.",
+   "Outlook  •  No volume guidance; focus on factory utilization and liquidity."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 3,541M diluted shares (Q3 weighted average); no growth. TTM stock pay $4.30B and depreciation $6.70B = sum of the last four quarters.",
+ "sources": "Tesla Q3 2026 update (8-K EX-99.1, Oct 21, 2026), InvestorAce build of Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 3.2: strong balance sheet ($45.4B cash) and robotaxi/energy optionality, against flat revenue, a 2.6% operating margin, negative FCF after stock pay (−$1.0B TTM) and a price that implies ~$124B of yearly FCF (28x the Base). Capex levels are InvestorAce assumptions."
+}
