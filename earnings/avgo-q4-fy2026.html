@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AVGO · Q4 FY2026 Results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B1114; --panel:#121B20; --panel2:#18242A; --line:#2B3E47; --text:#EAF3F6; --muted:#9DB3BC; --accent:#4CC3D9; --gold:#E9B949; --red:#E8695C; --green:#4FBE8E;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:radial-gradient(1100px 480px at 10% -10%, rgba(76,195,217,0.12), transparent 60%),radial-gradient(900px 480px at 100% 0%, rgba(79,190,142,0.07), transparent 55%),var(--bg);color:var(--text);font-family:'Inter','Poppins','Liberation Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:980px;margin:0 auto;padding:36px 22px 60px;}
+  .mono{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;}
+  .disp{font-family:'Plus Jakarta Sans','Poppins',sans-serif;}
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px;flex-wrap:wrap;gap:16px;}
+  .ticker{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px;}
+  h1{font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-size:clamp(28px,4.4vw,44px);font-weight:800;margin:0;line-height:1.08;}
+  .sub{color:var(--muted);font-size:14.5px;margin-top:8px;}
+  .datebox{text-align:right;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:12.5px;color:var(--muted);}
+  .datebox b{color:var(--text);display:block;font-size:14px;margin-bottom:2px;}
+  .verdict{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:30px;background:var(--panel);}
+  .verdict>div{padding:20px 22px;border-left:1px solid var(--line);}
+  .verdict>div:first-child{border-left:none;}
+  .vlabel{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .vmain{font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-weight:700;font-size:21px;}
+  .stamp{display:inline-block;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;margin-top:8px;}
+  .stamp.beat{background:rgba(79,190,142,0.14);color:var(--green);border:1px solid rgba(79,190,142,0.4);}
+  .stamp.inline{background:rgba(211,154,91,0.14);color:var(--accent);border:1px solid rgba(211,154,91,0.4);}
+  .stamp.miss{background:rgba(232,105,92,0.14);color:var(--red);border:1px solid rgba(232,105,92,0.4);}
+  .vsmall{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;color:var(--muted);font-size:12px;margin-top:6px;}
+  .pipeline{margin-bottom:34px;}
+  .pipeline h2{font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-size:15px;margin:0 0 14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;line-height:1.45;}
+  .flow{display:flex;align-items:stretch;}
+  .flow-node{flex:1;background:var(--panel);border:1px solid var(--line);padding:16px 18px;}
+  .flow-node:first-child{border-radius:10px 0 0 10px;}
+  .flow-node:last-child{border-radius:0 10px 10px 0;border-left:none;}
+  .flow-node:not(:first-child){border-left:none;}
+  .flow-node.lo{background:linear-gradient(180deg, rgba(232,105,92,0.12), rgba(232,105,92,0.02));border-color:#6b2f2a;}
+  .fn-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+  .fn-val{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:22px;font-weight:600;margin-top:6px;}
+  .fn-sub{font-size:11.5px;color:var(--muted);margin-top:4px;}
+  .arrow{align-self:center;color:var(--accent);font-size:18px;padding:0 8px;}
+  .section-title{font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-weight:700;font-size:17px;margin:0 0 4px;}
+  .section-note{color:var(--muted);font-size:12.5px;margin-bottom:14px;}
+  table{width:100%;border-collapse:collapse;margin-bottom:34px;font-size:14px;}
+  thead th{text-align:right;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-weight:600;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);}
+  thead th:first-child{text-align:left;}
+  tbody td{padding:10px 12px;border-bottom:1px solid rgba(74,58,40,0.6);text-align:right;font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:13px;}
+  tbody td:first-child{text-align:left;font-family:'Inter','Poppins','Liberation Sans',sans-serif;color:var(--text);font-weight:500;}
+  .pos{color:var(--green);} .neg{color:var(--red);} .warn{color:var(--gold);}
+  .hlrow td{background:rgba(211,154,91,0.06);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:34px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;}
+  .card h3{font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-size:14.5px;margin:0 0 12px;color:var(--accent);}
+  .card ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;}
+  .card li{margin-bottom:6px;}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px;}
+  .seg-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .seg-name{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+  .seg-val{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:19px;}
+  .seg-note{font-size:12.5px;line-height:1.5;margin-top:4px;}
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:34px;}
+  .chart svg{width:100%;height:auto;display:block;}
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px;}
+  .swot-card{border-radius:10px;padding:18px 20px;border:1px solid var(--line);}
+  .swot-card h4{margin:0 0 10px;font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;}
+  .swot-card ul{margin:0;padding-left:16px;font-size:13px;line-height:1.55;}
+  .swot-s{background:rgba(79,190,142,0.06);border-color:rgba(79,190,142,0.3);} .swot-s h4{color:var(--green);}
+  .swot-o{background:rgba(211,154,91,0.06);border-color:rgba(211,154,91,0.3);} .swot-o h4{color:var(--accent);}
+  .swot-w{background:rgba(187,168,143,0.08);border-color:rgba(187,168,143,0.3);} .swot-w h4{color:var(--muted);}
+  .swot-t{background:rgba(232,105,92,0.06);border-color:rgba(232,105,92,0.3);} .swot-t h4{color:var(--red);}
+  .ia{background:linear-gradient(180deg, rgba(233,185,73,0.10), rgba(233,185,73,0.02));border:1px solid rgba(233,185,73,0.45);border-radius:10px;padding:20px 22px;margin-bottom:34px;}
+  .ia h3{margin:0 0 12px;color:var(--gold);font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-size:15px;}
+  .ia-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;}
+  .ia-grid div{background:rgba(20,16,11,0.55);border-radius:8px;padding:10px 12px;}
+  .ia-grid small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
+  .ia-grid b{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:18px;}
+  .ia ul,.watch ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;}
+  .watch{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:34px;}
+  .watch h3{margin:0 0 10px;font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-size:15px;color:var(--accent);}
+  .tag{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);}
+  .pagebreak{break-before:page;}
+  .footer{border-top:1px solid var(--line);padding-top:18px;margin-top:10px;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;line-height:1.6;}
+  @media print{.card,.chart,.seg-card,.swot-card,.ia,.watch,.footer,tr{break-inside:avoid;}}
+  @media(max-width:640px){.verdict,.grid2,.seg,.swot,.ia-grid{grid-template-columns:1fr;}.verdict>div{border-left:none;border-top:1px solid var(--line);}.flow{flex-direction:column;}.flow-node{border-radius:0!important;border-left:1px solid var(--line)!important;}.arrow{transform:rotate(90deg);}}
+  .rate{font-family:'IBM Plex Mono','DejaVu Sans Mono','Liberation Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;}
+  .rate.a{background:rgba(79,190,142,0.14);color:var(--green);border:1px solid rgba(79,190,142,0.4);}
+  .rate.p{background:rgba(233,185,73,0.12);color:var(--gold);border:1px solid rgba(233,185,73,0.4);}
+  .rate.u{background:rgba(232,105,92,0.14);color:var(--red);border:1px solid rgba(232,105,92,0.4);}
+  td.l{text-align:left;font-family:'Inter','Poppins','Liberation Sans',sans-serif;font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="ticker">NASDAQ: AVGO — Broadcom Inc.</div>
+      <h1>Q4 &amp; Fiscal 2026 Results</h1>
+      <div class="sub">Quarter and year ended 1 Nov 2026 · reported 9 Dec 2026 after the U.S. close · USD</div>
+    </div>
+    <div class="datebox"><b>Quarter</b>Aug–Oct 2026<br>vs. Q4 FY2025</div>
+  </div>
+
+  <div class="verdict">
+    <div>
+      <div class="vlabel">Verdict</div>
+      <div class="vmain">AI chips tripled again; FY27 AI guide raised to $125bn, paid for with a lower gross margin</div>
+      <div class="vsmall">Revenue +97% · AI +245% · non-GAAP gross margin 72.6% vs. 77.9%</div>
+    </div>
+    <div>
+      <div class="vlabel">Stock reaction</div>
+      <div class="vmain" style="color:var(--green);">+2.0%</div>
+      <span class="stamp beat">10 DEC SESSION · $316.37 → $322.66</span>
+      <div class="vsmall">then $350.80 on 11 Dec (+8.7%; cause not established)</div>
+    </div>
+    <div>
+      <div class="vlabel">vs. company guidance</div>
+      <div class="vmain">$35.4bn <span style="color:var(--muted);font-size:14px;">/ $34.8bn guide ‡</span></div>
+      <span class="stamp beat">REVENUE ABOVE</span> <span class="stamp beat">Q1 GUIDE +100%</span> <span class="stamp inline">GM DOWN</span>
+      <div class="vsmall">no sourced consensus used</div>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <h2>Growth is no longer the question; the margin mix is. Each new custom chip carries more memory, so gross margin falls while operating margin holds at 66%</h2>
+    <div class="flow">
+      <div class="flow-node"><div class="fn-label">AI semiconductor revenue</div><div class="fn-val">$22.3bn</div><div class="fn-sub">+245% · 63% of revenue</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-node lo"><div class="fn-label">Non-GAAP gross margin</div><div class="fn-val" style="color:var(--red);">72.6%</div><div class="fn-sub">77.9% a year ago · Q1 guide ~71% ‡</div></div>
+      <div class="arrow">→</div>
+      <div class="flow-node"><div class="fn-label">Non-GAAP operating margin</div><div class="fn-val">66.4%</div><div class="fn-sub">+20 bp YoY · Q1 guide ~66%</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">What the headline leaves out</div>
+  <div class="section-note">Release figures; call points are in the companion call report</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>What is working</h3>
+      <ul>
+        <li>Q4 revenue $35.4bn, +97% YoY and +20% on Q3 ($29.6bn, derived).</li>
+        <li>Semiconductors $26.5bn (+140%); infrastructure software $8.9bn (+28%).</li>
+        <li>Q4 free cash flow $13.3bn (38% of revenue); FY26 $45.3bn, +68%.</li>
+        <li>Q1 FY27 guide $38.7bn (+100%), AI $26.0bn (+209%); FY27 AI guide $125bn from $115bn ‡.</li>
+        <li>Dividend +11% to $0.72; $20bn buyback authorized through 2027.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What to weigh</h3>
+      <ul>
+        <li>Gross margin is falling with the AI mix: GAAP 67.7% vs. 68.0%, non-GAAP 72.6% vs. 77.9%.</li>
+        <li>Stock pay $8.3bn in FY26 (+10%); FCF after stock pay $37.0bn (derived).</li>
+        <li>Long-term debt $57.2bn against $28.6bn of cash.</li>
+        <li>Inventory $5.7bn, +$1.2bn in the quarter ‡.</li>
+        <li>Vendor financing: residual value guarantees for two AI customers; exposure described as contingent ‡.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title pagebreak">Key figures</div>
+  <div class="section-note">USD millions except EPS and margins · source: 8-K EX-99.1, 9 Dec 2026</div>
+  <table>
+    <thead><tr><th>Metric</th><th>Q4 FY25</th><th>Q4 FY26</th><th>YoY Δ</th><th>FY26</th><th>YoY Δ</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>18,015</td><td>35,442</td><td class="pos">+97%</td><td>106,531</td><td class="pos">+67%</td></tr>
+      <tr><td>Semiconductor solutions</td><td>11,072</td><td>26,534</td><td class="pos">+140%</td><td>74,897</td><td class="pos">+103%</td></tr>
+      <tr><td>Infrastructure software</td><td>6,943</td><td>8,908</td><td class="pos">+28%</td><td>31,634</td><td class="pos">+17%</td></tr>
+      <tr><td>Gross margin GAAP (non-GAAP)</td><td>68.0% (77.9%)</td><td>67.7% (72.6%)</td><td class="neg">−30 bp (−530 bp)</td><td>68.5% (75.0%)</td><td class="warn">mix</td></tr>
+      <tr class="hlrow"><td>Operating income GAAP (non-GAAP)</td><td>7,508 (11,921)</td><td>19,436 (23,551)</td><td class="pos">+159% (+98%)</td><td>54,742 (71,400)</td><td class="pos">+115% (+70%)</td></tr>
+      <tr><td>Net income GAAP</td><td>8,518</td><td>15,719</td><td class="pos">+85%</td><td>45,466</td><td class="pos">+97%</td></tr>
+      <tr class="hlrow"><td>Diluted EPS GAAP (non-GAAP)</td><td>$1.74 ($1.95)</td><td>$3.22 ($3.91)</td><td class="pos">+85% (+101%)</td><td>$9.31 ($11.72)</td><td class="pos">+95% (+72%)</td></tr>
+      <tr><td>Free cash flow</td><td>7,466</td><td>13,344</td><td class="pos">+79%</td><td>45,281</td><td class="pos">+68%</td></tr>
+      <tr><td>Stock-based compensation</td><td>2,195</td><td>2,041</td><td class="pos">−7%</td><td>8,328</td><td class="neg">+10%</td></tr>
+      <tr><td>Diluted shares (m)</td><td>4,889</td><td>4,882</td><td class="pos">flat</td><td>4,883</td><td></td></tr>
+      <tr><td>Cash / long-term debt (1 Nov)</td><td></td><td>28.6bn / 57.2bn</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Revenue by segment</div>
+  <div class="section-note">Q4 FY26 vs. Q4 FY25 · AI split from the release quote and the call ‡</div>
+  <div class="seg">
+    <div class="seg-card"><div class="seg-name">AI semiconductors</div><div class="seg-val pos">+245%</div><div class="seg-note">$22.3bn · custom XPUs ~75% of AI ‡</div></div>
+    <div class="seg-card"><div class="seg-name">Non-AI semiconductors</div><div class="seg-val">$4.3bn</div><div class="seg-note">+3% QoQ ‡ · Q1 guided flat YoY at $4.1bn</div></div>
+    <div class="seg-card"><div class="seg-name">Infrastructure software</div><div class="seg-val pos">+28%</div><div class="seg-note">$8.9bn · 94% gross margin ‡ · Q1 $8.6bn</div></div>
+  </div>
+
+  <div class="section-title pagebreak">Guidance: Q1 fiscal 2027 (quarter ending 31 Jan 2027)</div>
+  <div class="section-note">Release, with call detail marked ‡ · no third-party consensus used</div>
+  <table>
+    <thead><tr><th>Metric</th><th>Q4 FY26 actual</th><th>Q1 FY27 guide</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>$35.4bn</td><td>~$38.7bn (+100% YoY)</td><td class="pos">+9% QoQ</td></tr>
+      <tr><td>AI semiconductor revenue</td><td>$22.3bn</td><td>$26.0bn (+209%)</td><td class="pos">FY27 AI $125bn ‡</td></tr>
+      <tr><td>Non-GAAP operating margin</td><td>66.4%</td><td>~66%</td><td>held</td></tr>
+      <tr><td>Non-GAAP gross margin ‡</td><td>~73%</td><td>~71%</td><td class="neg">memory content in XPUs</td></tr>
+      <tr><td>Tax rate / diluted shares ‡</td><td>16%</td><td>16% / ~4.93bn</td><td></td></tr>
+      <tr><td>Capex ‡</td><td>$0.9bn</td><td>$1.4bn</td><td class="warn">+48%</td></tr>
+      <tr><td>Capital return FY27 ‡</td><td>$22.7bn in FY26</td><td>~$34bn ($14bn dividends + $20bn buybacks)</td><td class="pos">more buybacks</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ia">
+    <h3>InvestorAce read</h3>
+    <div class="ia-grid">
+      <div><small>Label</small><b>Hold Pos.</b></div>
+      <div><small>Score</small><b>5.89</b></div>
+      <div><small>Buy-up-to</small><b>none</b></div>
+      <div><small>Regime</small><b>STAGFLATION</b></div>
+    </div>
+    <ul>
+      <li>Build of 11 Dec 2026, 23:43 UTC, priced at $350.80. The model's statements still end on 2 Aug 2026 (Q3 FY26); this quarter is not in it yet.</li>
+      <li>No Buy threshold: blocked because the current-regime fit (33) is below 35. The price implies ~48% annual cash-flow growth in the model's reverse DCF.</li>
+      <li>Adding Q4 lifts trailing FCF, but after stock pay the FCF yield is ~2.2% at this price (derived: $37.0bn ÷ ~$1.71tn). The label is <b>unlikely to move</b> while the regime blocker holds.</li>
+    </ul>
+  </div>
+
+  <div class="watch">
+    <h3>Earnings call</h3>
+    <ul>
+      <li>Companion report: <a href="avgo-q4-fy2026-call.html" style="color:var(--accent);">avgo-q4-fy2026-call.html</a>: XPU roadmap, 2028 sites, margin answers, Q&amp;A ratings.</li>
+      <li>Built from a full transcript via TradingView (Quartr), not re-verified against the issuer document.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Sources: Broadcom Inc. Q4 and fiscal 2026 press release (8-K EX-99.1, accession 0001730168-26-000089, 9 Dec 2026, SEC EDGAR). Prices: Nasdaq closes of 9 Dec ($316.37), 10 Dec ($322.66) and 11 Dec ($350.80) from InvestorAce builds of 9 Dec 21:37, 10 Dec 22:53 and 11 Dec 23:43 UTC.<br>
+    Derived: Q3 FY26 revenue = gross profit $20,456m + cost of revenue $9,135m; non-GAAP gross margins = non-GAAP gross profit ÷ revenue; FY stock pay = $901m + $5,550m + $1,877m; FCF after stock pay = $45,281m − $8,328m; market value = $350.80 × 4,882m diluted shares.<br>
+    ‡ From the earnings call transcript of 9 Dec 2026 via TradingView (Quartr), not re-verified against the issuer document. No analyst consensus is shown because none could be sourced from a primary source.<br>
+    Not financial advice.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+ "ticker": "MRVL",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 FY27 UPDATE",
+ "name": "Marvell Technology",
+ "headline": "Data center +75%. Stock pay doubles and eats half the cash flow.",
+ "price": 148.86,
+ "price_line": "$148.86  •  Dec 11, 2026 (InvestorAce build)  |  Q3 FY27 ended Oct 31",
+ "score": 4.5,
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenue",
+    "value": "$3.16B",
+    "change": "+52%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Data center revenue",
+    "value": "$2.65B",
+    "change": "+75%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Communications & other",
+    "value": "$505M",
+    "change": "−9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP diluted EPS (Q3’26 incl. sale gain)",
+    "value": "$0.75",
+    "change": "−66%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow (OCF − capex)",
+    "value": "$594M",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock-based compensation",
+    "value": "$299M",
+    "change": "+97%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q4 guide: revenue $3.90B ±5%, non-GAAP EPS $1.47 ±$0.09, data center more than doubling. Non-GAAP Q3 EPS $1.11."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 922.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.7,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.84,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = TTM FCF $1.815B − $0.976B stock pay. Bull = Q3 run rate ($594M − $299M) × 4. Lumentum shares not included."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW¹",
+  "subtitle": "USD bn  |  OCF − capex, before stock pay; TTM derived",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 1.397
+   },
+   {
+    "label": "FY26",
+    "value": 1.396
+   },
+   {
+    "label": "TTM Q3 FY27",
+    "value": 1.815,
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Debt  •  Long-term debt $4.96B, cash $3.92B (Oct 31).",
+   "Deal  •  Lumentum all-stock acquisition (agreed Nov 1); close targeted by end of calendar 2027.",
+   "Target  •  Company targets combined non-GAAP EPS above $35 by FY2031 (stand-alone above $30).",
+   "Watch  •  Stock pay TTM $976M vs FY26 $591M; Comms & other −9%; capex 2.5× last year."
+  ]
+ },
+ "footnote": "¹ FY = Jan year-end. TTM FCF = FY26 $1,396.4M − 9M FY26 $1,137.0M + 9M FY27 $1,555.9M. Stock pay TTM = $590.8M − $447.8M + $833.2M. Value = FCF ÷ rate ÷ 922.3M Q3 diluted shares; no growth.",
+ "sources": "Marvell Q3 FY2027 results release (8-K EX-99.1, Dec 1, 2026), Q4 FY2026 results release (8-K EX-99.1, Mar 5, 2026), InvestorAce build Dec 11, ECB FX Dec 11.",
+ "notes": "FCF excludes technology-license purchases ($12.2M 9M) and acquisitions ($1.36B net cash, 9M FY27). Q3 FY26 GAAP EPS $2.20 included the gain on the business sold that quarter ($2.48B proceeds). The FY2031 EPS targets are company targets, not forecasts."
+}
