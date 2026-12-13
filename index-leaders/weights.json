@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T12:38:34+00:00",
+ "generated_at": "2026-12-13T14:14:09+00:00",
  "as_of": "2026-12-11",
  "source": "Yahoo fund top holdings (ETF per index) and adjusted daily closes",
  "method": "Weinstein stage from signal_checks.falling_trend: 40-week average, slope over 4 weeks",
@@ -1090,8 +1090,8 @@
      "tradingview": "KRX:005930",
      "trend": {
       "close": 175900.0,
-      "sma40": 243817.152,
-      "sma40_4w_ago": 244653.709,
+      "sma40": 243817.1559,
+      "sma40_4w_ago": 244653.7129,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1124,8 +1124,8 @@
      "tradingview": "KRX:105560",
      "trend": {
       "close": 143400.0,
-      "sma40": 159650.7129,
-      "sma40_4w_ago": 160552.066,
+      "sma40": 159650.7125,
+      "sma40_4w_ago": 160552.0668,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1175,7 +1175,7 @@
      "tradingview": "KRX:055550",
      "trend": {
       "close": 85300.0,
-      "sma40": 97669.5795,
+      "sma40": 97669.5797,
       "sma40_4w_ago": 98688.7145,
       "falling": true,
       "stage": 4,
@@ -1192,8 +1192,8 @@
      "tradingview": "KRX:005380",
      "trend": {
       "close": 271500.0,
-      "sma40": 434645.6762,
-      "sma40_4w_ago": 462760.432,
+      "sma40": 434645.6793,
+      "sma40_4w_ago": 462760.4367,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1210,7 +1210,7 @@
      "trend": {
       "close": 114000.0,
       "sma40": 122032.4438,
-      "sma40_4w_ago": 121905.8191,
+      "sma40_4w_ago": 121905.8189,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
