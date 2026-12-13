@@ -1,0 +1,124 @@
+{
+ "ticker": "DIS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY2026",
+ "name": "Disney",
+ "headline": "Adjusted EPS up 18% and $11.6B returned to holders. Free cash flow rose only 5%, and the price is 2.2x the Base.",
+ "price": 131.7,
+ "price_line": "$131.70  •  Dec 11, 2026 (weekly close)  |  FY2026 ended Oct 3 (53 weeks)",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue (FY)",
+    "value": "$102.3B",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 revenue",
+    "value": "$25.9B",
+    "change": "+16% (53rd week)",
+    "tone": "pos"
+   },
+   {
+    "metric": "Total segment operating income",
+    "value": "$19.7B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP, FY)",
+    "value": "$5.63",
+    "change": "vs $6.85",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS (FY)",
+    "value": "$7.02",
+    "change": "+18%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (FY)",
+    "value": "$10.57B",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares (FY)",
+    "value": "1,759M",
+    "change": "−3%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Borrowings $44.5B. $9.0B of buybacks in FY26. The 53rd week added ~$0.17 to adjusted EPS."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1759,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 7.5,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 9.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 11.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = FY26 operating cash $19.27B − $8.70B parks and other capex − $1.65B stock pay = $8.93B, rounded to $9.0B; FY27 capex guide ~$9B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, FISCAL YEAR",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 10.077,
+    "text": "$10.08B"
+   },
+   {
+    "label": "FY26",
+    "value": 10.572,
+    "text": "$10.57B"
+   },
+   {
+    "label": "FY26 after stock pay",
+    "value": 8.927,
+    "text": "$8.93B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  double-digit adjusted EPS growth and ~8% segment operating income growth, ex 53rd week.",
+   "Spending  •  capex ~$9B and cash content spend ~$26B (+9%).",
+   "Parks  •  Hong Kong and Shanghai attendance weaker; Disneyland Paris strong.",
+   "Phasing  •  most FY27 growth falls in the first half."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 1,759M diluted shares (FY26 weighted average); no growth. Same window: FY26 cash flow and FY26 stock pay ($1,645M).",
+ "sources": "Disney Q4 FY2026 release (8-K EX-99.1, Nov 17, 2026), FY2026 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: earnings momentum, buybacks and Stage 2, against slow cash-flow growth, rising capex and content spend, and a price ~2.2x the Base."
+}

@@ -1,0 +1,124 @@
+{
+ "ticker": "WMG",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY2026",
+ "name": "Warner Music Group",
+ "headline": "Record revenue, streaming growth of 13% and free cash flow up 42%. The price is still 2.1x the Base.",
+ "price": 33.71,
+ "price_line": "$33.71  •  Dec 11, 2026 (weekly close)  |  FY2026 ended Sep 30",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue (FY)",
+    "value": "$7.44B",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 revenue",
+    "value": "$2.00B",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Streaming revenue (FY)",
+    "value": "",
+    "change": "+13%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (FY)",
+    "value": "$735M",
+    "change": "vs $370M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted OIBDA (FY)",
+    "value": "$1.77B",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (FY)",
+    "value": "$766M",
+    "change": "+42%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares (A+B)",
+    "value": "524.7M",
+    "change": "",
+    "tone": ""
+   }
+  ],
+  "note": "Net debt $4.12B (total debt $4.70B, cash $0.59B). Q4 operating cash fell 32% to $158M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 524.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.55,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.7,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.9,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = FY26 operating cash $0.866B − $0.100B capex − $0.065B stock pay = $0.70B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, FISCAL YEAR",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.539,
+    "text": "$0.54B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.766,
+    "text": "$0.77B"
+   },
+   {
+    "label": "FY26 after stock pay",
+    "value": 0.701,
+    "text": "$0.70B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2027  •  no numeric guide in the release; drivers are subscription price increases and AI licensing.",
+   "Streaming  •  Q4 subscription streaming +15%; BMG distribution loss weighs on reported growth.",
+   "Margins  •  FY26 margin expansion beat the 150–200 bp target.",
+   "Watch  •  Q4 operating cash fell 32% to $158M; check that Q1 recovers."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 524.7M diluted Class A + Class B shares (FY26 weighted average); no growth. Same window: FY26 cash flow and FY26 stock pay ($65M).",
+ "sources": "Warner Music Group Q4 FY2026 release (8-K EX-99.1, Nov 19, 2026), FY2026 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: streaming growth, rising margins and cash flow, Stage 2, against $4.1B of net debt and a price ~2.1x the Base."
+}

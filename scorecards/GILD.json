@@ -1,0 +1,124 @@
+{
+ "ticker": "GILD",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Gilead Sciences",
+ "headline": "Sales excluding Veklury grew 16% and guidance went up. $11.3B of deals drained the cash, and the price is 1.6x the Base.",
+ "price": 166.23,
+ "price_line": "$166.23  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$8.30B",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Product sales ex Veklury",
+    "value": "$8.2B",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "HIV sales",
+    "value": "$6.2B",
+    "change": "+18%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.94",
+    "change": "vs $2.43",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$2.55",
+    "change": "vs $2.47",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$11.15B",
+    "change": "+67%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "1,251M",
+    "change": "0%",
+    "tone": ""
+   }
+  ],
+  "note": "Cash and securities $6.4B (from $10.6B) after $11.3B of acquisitions and $2.8B of debt repaid. GAAP EPS hit by equity-security losses."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1251,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 9.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 11.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 13.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 9M operating cash $11.15B − $0.49B capex − $0.68B stock pay = $9.97B, annualized $13.3B, cut to $11B: 9M cash flow carries favorable inventory timing and deals cost cash every year."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 6.334,
+    "text": "$6.33B"
+   },
+   {
+    "label": "9M 26",
+    "value": 10.658,
+    "text": "$10.66B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 9.974,
+    "text": "$9.97B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  product sales $31.0–31.3B (raised); GAAP loss per share $(4.40)–(4.05) from $12.4B of acquired R&D.",
+   "HIV  •  Biktarvy +10%, Descovy +49%; twice-yearly lenacapavir and the new Bixlenvo approval.",
+   "Deals  •  Arcellx, Tubulis, Ouro and PepStar; acquired R&D will keep recurring.",
+   "Capital  •  $1.0B dividends and $370M buybacks in Q3."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 1,251M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($684M), annualized ×4/3.",
+ "sources": "Gilead Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.6: strong HIV growth, raised guidance and Stage 2, against heavy deal spending and a price ~1.6x the Base."
+}

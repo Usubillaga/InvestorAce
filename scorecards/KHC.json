@@ -1,0 +1,124 @@
+{
+ "ticker": "KHC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Kraft Heinz",
+ "headline": "Sales down 2% and operating income down 15%. The cash flow still covers the dividend, and the price sits below the Base.",
+ "price": 24.57,
+ "price_line": "$24.57  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 26",
+ "score": 5.3,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$6.12B",
+    "change": "−2.0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic net sales",
+    "value": "",
+    "change": "−1.1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Emerging Markets sales",
+    "value": "$720M",
+    "change": "+13.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$875M",
+    "change": "−14.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.46",
+    "change": "vs $0.52",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$2.36B",
+    "change": "−5.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "1,192M",
+    "change": "+0.5%",
+    "tone": ""
+   }
+  ],
+  "note": "Long-term debt $17.1B plus $0.9B current. 9M GAAP loss reflects $2.5B of goodwill impairments."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1192,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.4,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.9,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.3,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 9M operating cash $2.960B − $0.599B capex − $0.076B stock pay = $2.29B, annualized $3.05B, cut to $2.9B for the guided 16–18% drop in operating income."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 2.49,
+    "text": "$2.49B"
+   },
+   {
+    "label": "9M 26",
+    "value": 2.361,
+    "text": "$2.36B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 2.285,
+    "text": "$2.29B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  organic sales −0.5% to −1.25%; adj. operating income −16% to −18% (constant currency).",
+   "EPS guide  •  adjusted EPS $2.07–2.13; interest expense ~$890M.",
+   "Mix  •  North America −3.4% vs Emerging Markets +13.8%; SNAP cuts cost ~1 pt of sales.",
+   "Capital  •  $1.4B returned year to date, all dividends."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 1,192M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($76M), annualized ×4/3.",
+ "sources": "Kraft Heinz Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.3: cheap on cash (price ~0.86x Base) and Stage 2, against shrinking sales, a double-digit profit decline and $18B of debt."
+}

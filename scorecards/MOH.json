@@ -1,0 +1,124 @@
+{
+ "ticker": "MOH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Molina Healthcare",
+ "headline": "Earnings fell by half on a 92.9% medical cost ratio. The stock trades on a recovery the guidance does not show yet.",
+ "price": 209.83,
+ "price_line": "$209.83  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$11.08B",
+    "change": "−3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Premium revenue",
+    "value": "$10.46B",
+    "change": "−4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Medical care ratio",
+    "value": "92.9%",
+    "change": "+30 bp",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$38M",
+    "change": "−52%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.73",
+    "change": "vs $1.51",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$629M",
+    "change": "vs −$237M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "51.5M",
+    "change": "−2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Adjusted EPS $0.89 (−53%). Medicaid MCR 93.0%, in line with company expectations."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 51.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.27,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.6,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = 9M operating cash $0.629B − $0.094B capex − $0.085B stock pay = $0.45B, annualized $0.60B. Bear = 2026 guide (≥$5.25 × 51.4M). Bull assumes ~2.4% margin on $42B premiums (estimate)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": -0.339,
+    "text": "−$0.34B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.535,
+    "text": "$0.54B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.45,
+    "text": "$0.45B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  premium revenue ~$42B; adjusted EPS of at least $5.25 (reaffirmed).",
+   "Costs  •  CEO sees medical cost trend plateauing; MCR is the single number to watch.",
+   "Medicare  •  exiting MAPD to focus on dual-eligible members.",
+   "Cash  •  managed-care cash flow swings with claims timing; 9M 2025 was negative."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 51.5M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($85M), annualized ×4/3.",
+ "sources": "Molina Q3 2026 release (8-K EX-99.1, Oct 21, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: Stage 2 and a possible cost-trend turn, against halved earnings, shrinking revenue and a price ~1.7x the Base."
+}

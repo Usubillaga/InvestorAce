@@ -1,0 +1,124 @@
+{
+ "ticker": "AMG",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "AMG",
+ "headline": "Economic EPS up 56% on record assets and inflows. Buybacks did the rest, and the price already sits above the Base.",
+ "price": 397.15,
+ "price_line": "$397.15  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Assets under management",
+    "value": "$974B",
+    "change": "+21%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net client cash flows",
+    "value": "$20.7B",
+    "change": "vs $8.9B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Aggregate fees",
+    "value": "$1.76B",
+    "change": "+31%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (controlling)",
+    "value": "$173M",
+    "change": "−18%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Economic EPS",
+    "value": "$9.50",
+    "change": "+56%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$6.64",
+    "change": "vs $6.87",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "26.1M",
+    "change": "−21%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Repurchased $400M in Q3 and $775M year to date. Economic EPS is the company's non-GAAP cash-earnings measure."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 26.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.7,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.92,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.1,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = Q3 economic net income $0.248B ×4 − ~$0.05B stock pay = $0.94B, rounded to $0.92B. Consolidated operating cash is not used: it includes partners' minority shares."
+ },
+ "chart": {
+  "title": "ECONOMIC NET INCOME, NINE MONTHS",
+  "subtitle": "USD bn  |  controlling interest",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.498,
+    "text": "$0.50B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.694,
+    "text": "$0.69B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.666,
+    "text": "$0.67B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Flows  •  record alternative inflows of more than $31B in Q3; liquid strategies still see outflows.",
+   "Capital  •  $775M of buybacks year to date; diluted shares −21%.",
+   "Markets  •  fees follow asset prices; a market drawdown hits earnings directly.",
+   "Mix  •  growth now comes from private markets and liquid alternatives."
+  ]
+ },
+ "footnote": "Value = normalized economic earnings after stock pay ÷ equity discount rate ÷ 26.1M diluted shares (Q3 weighted average); no growth. Same window: Q3 economic net income and stock pay ($12.5M) ×4.",
+ "sources": "AMG Q3 2026 release (8-K EX-99.1, Nov 9, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.8: record inflows, fast-rising cash earnings and big buybacks against market sensitivity and a price ~1.07x the Base."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "TTWO",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q2 FY2027",
+ "name": "Take-Two Interactive",
+ "headline": "Bookings fell 18% before the GTA VI launch set for Nov 19. The year guide of $8.0–8.2B holds, and the price already assumes a hit.",
+ "price": 231.96,
+ "price_line": "$231.96  •  Dec 11, 2026 (weekly close)  |  Q2 FY2027 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Net bookings",
+    "value": "$1.60B",
+    "change": "−18%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Recurrent consumer spending",
+    "value": "81% of bookings",
+    "change": "−9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP net revenue",
+    "value": "$1.50B",
+    "change": "−15%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net loss",
+    "value": "−$54.0M",
+    "change": "vs −$133.9M",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 operating cash flow",
+    "value": "−$173.5M",
+    "change": "vs +$83.7M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares (mgmt.)",
+    "value": "188.0M",
+    "change": "",
+    "tone": ""
+   }
+  ],
+  "note": "Long-term debt $1.89B (from $2.49B). GTA VI launch was set for Nov 19, 2026, after the quarter."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 188,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.6,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.5,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base and Bull are estimates of post-launch owner cash after stock pay, not reported cash: H1 FY27 was −$0.51B after $0.16B capex and $0.18B stock pay."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, FIRST HALF",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "H1 FY26",
+    "value": 0.027,
+    "text": "$0.03B"
+   },
+   {
+    "label": "H1 FY27",
+    "value": -0.337,
+    "text": "−$0.34B"
+   },
+   {
+    "label": "H1 FY27 after stock pay",
+    "value": -0.513,
+    "text": "−$0.51B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  net bookings $8.0–8.2B; GAAP net income $250–276M; diluted EPS $1.30–1.44.",
+   "Q3 guide  •  net bookings $3.35–3.50B with the GTA VI launch.",
+   "Launch  •  sales data after Nov 19 decide the year; none are in this card.",
+   "Capex  •  H1 capex $163M vs $57M."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 188.0M management diluted shares; no growth. Scenarios are estimates. Stock pay: H1 $176.0M.",
+ "sources": "Take-Two Q2 FY2027 release (8-K EX-99.1, Nov 9, 2026), Q2 FY2027 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: a major launch and Stage 2, against weak pre-launch numbers, unknown launch results and a price ~3.3x the Base."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "ENTG",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Entegris",
+ "headline": "Sales up 25% and operating income up 88% as the capex cycle ends. The price is 3.3x the no-growth Base.",
+ "price": 141.39,
+ "price_line": "$141.39  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 26",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.006B",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "49.7%",
+    "change": "+620 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$231M",
+    "change": "+88%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.03",
+    "change": "vs $0.46",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$482M",
+    "change": "+84%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "153.9M",
+    "change": "+1%",
+    "tone": ""
+   }
+  ],
+  "note": "Long-term debt $3.26B after $450M repaid in 9M. 9M capex fell to $124M from $241M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 153.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.45,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.6,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.85,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 9M operating cash $0.606B − $0.124B capex − $0.055B stock pay = $0.43B, annualized $0.57B, lifted to $0.6B for the Q3 margin step-up."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.262,
+    "text": "$0.26B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.482,
+    "text": "$0.48B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.427,
+    "text": "$0.43B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide  •  sales $1,025–1,055M; GAAP net income $168–181M.",
+   "Cycle  •  growth tracks wafer starts and advanced-node materials intensity.",
+   "Capex  •  capex now half of last year; the question is how long it stays low.",
+   "Debt  •  $3.26B long-term debt; repayment continues."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 153.9M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($54.8M), annualized ×4/3.",
+ "sources": "Entegris Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: strong cyclical recovery and Stage 2, against a price that already pays for years of growth (~3.3x the Base) and $3.3B of debt."
+}

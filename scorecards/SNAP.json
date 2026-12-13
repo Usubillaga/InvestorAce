@@ -1,0 +1,124 @@
+{
+ "ticker": "SNAP",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Snap",
+ "headline": "Revenue up 14% and a first GAAP profit in the quarter. After $768M of nine-month stock pay, owners still get no cash.",
+ "price": 5.41,
+ "price_line": "$5.41  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.72B",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Daily active users",
+    "value": "495M",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$56M",
+    "change": "vs −$104M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$383M",
+    "change": "vs $182M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$164M",
+    "change": "+76%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M stock pay",
+    "value": "$768M",
+    "change": "+1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "1,700M",
+    "change": "0%",
+    "tone": ""
+   }
+  ],
+  "note": "Common shares outstanding 1,718M. Snap moves to global MAU as its main audience metric from Q1 2027."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1700,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": -0.3,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.1,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base = 9M operating cash $0.713B − $0.142B capex − $0.768B stock pay = −$0.20B; Base $0.1B assumes stock pay stays flat while revenue grows (estimate)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.232,
+    "text": "$0.23B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.571,
+    "text": "$0.57B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": -0.197,
+    "text": "−$0.20B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Q4  •  outlook given only on the call and in the investor letter, not in the release.",
+   "Users  •  DAU 495M (+4%); metric changes to global MAU in 2027.",
+   "Stock pay  •  flat at ~$255M a quarter; the key to owner cash.",
+   "Margins  •  adjusted EBITDA doubled year over year."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 1,700M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($768M).",
+ "sources": "Snap Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.0: faster growth and rising margins, Stage 2, against negative owner cash after stock pay and a price far above the Base."
+}

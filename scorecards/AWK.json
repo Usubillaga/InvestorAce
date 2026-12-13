@@ -1,0 +1,124 @@
+{
+ "ticker": "AWK",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "American Water Works",
+ "headline": "EPS guidance narrowed to the top half and 2027 calls for 8% growth. Capex runs ahead of cash, and the merger with Essential is still pending.",
+ "price": 157.89,
+ "price_line": "$157.89  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Operating revenues",
+    "value": "$1.51B",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income to common",
+    "value": "$387M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (Q3)",
+    "value": "$1.94",
+    "change": "flat",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (9M)",
+    "value": "$4.56",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$1.64B",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M capital expenditures",
+    "value": "$2.41B",
+    "change": "+16%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "199M",
+    "change": "+2%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Long-term debt $14.0B plus $0.9B current. Capex exceeds operating cash by $0.77B in 9M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 199,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.1,
+    "rate": 0.07
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.065
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.3,
+    "rate": 0.06
+   }
+  ],
+  "condition": "Base = 2026 EPS guide $6.07–6.12 × 199M ≈ $1.21B, rounded to $1.2B. Utility capex is rate-base investment funded by debt and equity, so earnings are the owner yield; net income already deducts stock pay."
+ },
+ "chart": {
+  "title": "NET INCOME TO COMMON",
+  "subtitle": "USD bn  |  GAAP",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.873,
+    "text": "$0.87B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.898,
+    "text": "$0.90B"
+   },
+   {
+    "label": "FY26 guide",
+    "value": 1.213,
+    "text": "$1.21B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  EPS $6.07–6.12 (narrowed to top half); capital plan $3.7B.",
+   "2027 guide  •  standalone EPS $6.53–6.63, about +8%.",
+   "Merger  •  Essential Utilities deal targeted to close by end of Q1 2027; three states approved.",
+   "Rates  •  a long-duration stock: bond yields move the price."
+  ]
+ },
+ "footnote": "Value = normalized net income ÷ equity discount rate ÷ 199M diluted shares (Q3 weighted average); no growth. Window: 2026 EPS guidance midpoint; stock pay is already expensed in net income.",
+ "sources": "American Water Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: dependable regulated growth near 8% and Stage 2, against negative free cash, rising debt and a price ~1.7x the no-growth value."
+}
