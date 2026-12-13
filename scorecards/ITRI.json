@@ -1,0 +1,118 @@
+{
+ "ticker": "ITRI",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Itron",
+ "headline": "Record adjusted EBITDA and recurring revenue +25%, but total revenue grows slowly. The price is ~1.5x Base.",
+ "price": 100.84,
+ "price_line": "$100.84  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$599M",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Annual recurring revenue",
+    "value": "$423M",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.61",
+    "change": "vs $1.41",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$1.94",
+    "change": "vs $1.54",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$115M",
+    "change": "+18%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (company)",
+    "value": "$96M",
+    "change": "vs $113M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Device −2% and Networked −1%; Outcomes +9%. Backlog $4.3B. Q3 acquisitions (Urbint, Locusview) cost ~$515M in cash."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 44.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.2,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.28,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.36,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.28B: FY25 ($0.32B) and TTM ($0.31B) cash after capex and stock pay, trimmed for lower 2026 revenue."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.07,
+    "text": "$0.07B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.164,
+    "text": "$0.16B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.321,
+    "text": "$0.32B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  revenue $2.37–2.385B; non-GAAP EPS $6.72–6.82.",
+   "Q4 guide  •  revenue $621–636M; non-GAAP EPS $1.70–1.80.",
+   "Watch  •  utility project timing in Networked Solutions.",
+   "Watch  •  return on the ~$515M of acquisitions."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 44.1 diluted shares; no growth. Shares from Q3 net income ÷ diluted EPS. FY25: operating cash $406.0M, capex $22.9M, stock pay $62.4M.",
+ "sources": "Itron Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: rising margins and recurring revenue, against flat sales and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

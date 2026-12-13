@@ -1,0 +1,118 @@
+{
+ "ticker": "UPS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "UPS",
+ "headline": "Revenue +6.7% and the year guide raised, but the $5.4B dividend is about what the business earns in cash. The price is ~1.6x Base.",
+ "price": 109.63,
+ "price_line": "$109.63  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Consolidated revenue",
+    "value": "$22.9B",
+    "change": "+6.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "U.S. Domestic revenue",
+    "value": "$14,865M",
+    "change": "+4.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "International revenue",
+    "value": "$5,007M",
+    "change": "+7.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Supply Chain Solutions rev.",
+    "value": "$2,981M",
+    "change": "+18.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.37",
+    "change": "vs $1.55",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adj. diluted EPS",
+    "value": "$1.69",
+    "change": "vs $1.74",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q3 GAAP includes a $182M goodwill impairment in Supply Chain Solutions. Q3 2025 adjusted EPS included a $0.30 sale-leaseback gain."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 849,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 4.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 5.3,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.3,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base $5.3B: FY23–25 cash after capex, asset sales and stock pay averaged $5.9B, incl. one-off asset and business sales."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex + disposals − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 5.053,
+    "text": "$5.05B"
+   },
+   {
+    "label": "FY24",
+    "value": 7.304,
+    "text": "$7.30B"
+   },
+   {
+    "label": "FY25",
+    "value": 5.392,
+    "text": "$5.39B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  revenue ~$92.6B; adj. EPS ~$7.28; adj. FCF ~$6.1B.",
+   "FY26  •  capex ~$3.0B; dividends ~$5.4B; pension contributions $1.3B.",
+   "Watch  •  dividend cover by free cash.",
+   "Watch  •  Supply Chain Solutions margin (3.1% GAAP in Q3)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 849 diluted shares; no growth. Shares from Q3 net income ÷ diluted EPS. FY25: operating cash $8,450M, capex $3,685M, disposals $700M, stock pay $73M.",
+ "sources": "UPS Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.2: strong network and higher guidance, against a dividend near free cash and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

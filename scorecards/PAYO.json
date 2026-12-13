@@ -1,0 +1,118 @@
+{
+ "ticker": "PAYO",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Payoneer",
+ "headline": "Nuvei is buying Payoneer for $7.40 cash a share; the price is $7.20. On its own cash the stock is far above Base.",
+ "price": 7.2,
+ "price_line": "$7.20  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$276.9M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue ex. interest",
+    "value": "$222.2M",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Interest income",
+    "value": "$54.7M",
+    "change": "-8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$14.9M",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$68.3M",
+    "change": "-4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Volume",
+    "value": "$25.3B",
+    "change": "+13%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Shareholders approved the merger on Sep 14, 2026; closing targeted for mid-2027 pending regulatory approvals."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 345,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.04,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.065,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.09,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.065B: FY23–25 cash after capex, capitalized software and stock pay ($0.05–0.07B); TTM $0.06B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  after capex, capitalized software and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.046,
+    "text": "$0.05B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.052,
+    "text": "$0.05B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.073,
+    "text": "$0.07B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  $7.40 cash per share; ~2.8% above the price.",
+   "Timing  •  close targeted for mid-2027.",
+   "Watch  •  regulatory approvals.",
+   "Watch  •  lower rates on $7.5B of customer funds."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 345 diluted shares; no growth. Shares ≈ 341M outstanding plus awards. FY25: operating cash $233.5M, capex $26.9M, software $60.9M, stock pay $73.1M.",
+ "sources": "Payoneer Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.0: the cash deal sets the price; standalone cash after stock pay is thin. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

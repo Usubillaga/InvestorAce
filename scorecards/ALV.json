@@ -1,0 +1,118 @@
+{
+ "ticker": "ALV",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Autoliv",
+ "headline": "Organic sales −1.1% in a weak car market, but margins hold and diluted shares fell 5%. The price is ~1.4x Base.",
+ "price": 122.53,
+ "price_line": "$122.53  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2,693M",
+    "change": "-0.5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic sales",
+    "value": "",
+    "change": "-1.1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating margin",
+    "value": "9.4%",
+    "change": "adj. 9.7%",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$2.13",
+    "change": "-6.8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$239M",
+    "change": "vs $258M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "72.9M",
+    "change": "-5.0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Organic sales beat global light-vehicle production (−1.9%) by 0.8 points. Q3 2025 included a supplier settlement."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 72.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.45,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.62,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.75,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.62B: FY26 operating cash guide ~$1.2B − capex <5% of sales − stock pay; FY25 was $0.72B, FY23–24 $0.40–0.49B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex + asset sales − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.402,
+    "text": "$0.40B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.486,
+    "text": "$0.49B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.723,
+    "text": "$0.72B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  ~0% organic sales; ~10.5% adj. operating margin.",
+   "FY26  •  operating cash flow ~$1.2B.",
+   "Watch  •  vehicle production in Europe and the Americas.",
+   "Watch  •  tax rate (higher taxes cut Q3 EPS by $0.16)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 72.9 diluted shares; no growth. FY25: operating cash $1,157M, capex $441M, asset sales $18M, stock pay $11M.",
+ "sources": "Autoliv Q3 2026 financial report (8-K EX-99.1, Oct 23, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: market-leading margins and buybacks, against a flat auto market and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "SVV",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY26",
+ "name": "Savers Value Village",
+ "headline": "Sales +8.5% and U.S. comps +5.9%, but new stores use nearly all the cash. The price is ~2.2x Base.",
+ "price": 9.5,
+ "price_line": "$9.50  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Oct 3, 2026",
+ "score": 3.8,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$463.1M",
+    "change": "+8.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable store sales",
+    "value": "",
+    "change": "+4.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "U.S. comps",
+    "value": "",
+    "change": "+5.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Canada comps",
+    "value": "",
+    "change": "+1.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$23.4M",
+    "change": "$0.15/share",
+    "tone": ""
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$75.9M",
+    "change": "16.4% margin",
+    "tone": "pos"
+   }
+  ],
+  "note": "Opened 9 stores in Q3 (384 in total). Total debt $674.4M; $51.9M of the term loan repaid in Q3."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 156,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.03,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.07,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.12,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.07B: FY23–25 cash after capex, stock pay and finance leases was ~$0; TTM $0.09B as capex peaks pass."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay − finance leases",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.009,
+    "text": "$0.01B"
+   },
+   {
+    "label": "FY24",
+    "value": -0.035,
+    "text": "−$0.03B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.006,
+    "text": "$0.01B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  net sales $1.77–1.78B; comps +3.5–4.0%.",
+   "FY26 guide  •  adj. EBITDA $270–275M; ~25 new stores.",
+   "Watch  •  Canada recovery.",
+   "Watch  •  debt paydown vs. new-store spending."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 156 diluted shares; no growth. Shares from Q3 net income ÷ diluted EPS. TTM = FY25 + 9M FY26 − 9M FY25.",
+ "sources": "Savers Value Village Q3 FY26 release (8-K EX-99.1, Nov 5, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 3.8: growing sales, against near-zero free cash, debt and a price far above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

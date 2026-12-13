@@ -1,0 +1,118 @@
+{
+ "ticker": "TNL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Travel + Leisure",
+ "headline": "Gross timeshare sales +6% and adjusted EPS +23%, but cash after loan funding fell. The price is ~1.4x Base.",
+ "price": 82.76,
+ "price_line": "$82.76  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenues",
+    "value": "$1,101M",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross VOI sales",
+    "value": "$720M",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$108M",
+    "change": "-3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.73",
+    "change": "vs $1.67",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$283M",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Travel & Membership rev.",
+    "value": "$150M",
+    "change": "-11%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Adjusted free cash flow 9M: $254M vs $326M (company). About $350M spent on two acquisitions this year."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 62.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.28,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.4,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.40B: FY23–25 cash after capex, net securitized loan funding and stock pay averaged $0.40B; TTM $0.35B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  incl. net non-recourse timeshare debt",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.341,
+    "text": "$0.34B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.404,
+    "text": "$0.40B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.458,
+    "text": "$0.46B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised midpoint)  •  adj. EBITDA $1.070–1.085B.",
+   "Returns  •  $250M buybacks and $114M dividends year to date.",
+   "Watch  •  loan loss provisions on timeshare receivables.",
+   "Watch  •  Exchange transaction decline."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 62.6 diluted shares; no growth. FY25: operating cash $640M, capex $117M, non-recourse debt raised $1,707M and repaid $1,715M, stock pay $57M.",
+ "sources": "Travel + Leisure Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: strong sales and buybacks, against consumer credit risk, high debt and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
