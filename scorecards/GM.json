@@ -1,0 +1,130 @@
+{
+ "ticker": "GM",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "General Motors",
+ "headline": "Record cash and a shrinking share count. The cash measure still adds back $4.2B of EV write-down cash.",
+ "price": 84.13,
+ "price_line": "$84.13  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 6.1,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$50.0B",
+    "change": "+2.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBIT-adjusted",
+    "value": "$4.11B",
+    "change": "+22%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$3.34B",
+    "change": "vs $1.33B",
+    "tone": "pos"
+   },
+   {
+    "metric": "EPS-diluted-adjusted",
+    "value": "$3.70",
+    "change": "+32%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. automotive FCF",
+    "value": "$5.88B",
+    "change": "+40%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GM International EBIT-adj.",
+    "value": "$28M",
+    "change": "−88%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Shares outstanding",
+    "value": "849M",
+    "change": "−6% YTD",
+    "tone": "pos"
+   }
+  ],
+  "note": "GM Financial EBT-adjusted $668M (−17%). New $20B buyback approved; $6B program finished."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 849,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 5.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 9.0,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 12.0,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = 9M auto operating cash $13.65B − $5.76B capex = $7.9B (no add-backs), ~$10.5B a year, cut to $9B for the cycle. Stock pay: not reported, nothing deducted."
+ },
+ "chart": {
+  "title": "AUTOMOTIVE FREE CASH FLOW",
+  "subtitle": "USD bn  |  auto operating cash less capex (GAAP lines, no add-backs)",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 25",
+    "value": 3.957,
+    "text": "$3.96B"
+   },
+   {
+    "label": "Q3 26",
+    "value": 5.716,
+    "text": "$5.72B",
+    "highlight": true
+   },
+   {
+    "label": "9M 25",
+    "value": 7.073,
+    "text": "$7.07B"
+   },
+   {
+    "label": "9M 26",
+    "value": 7.895,
+    "text": "$7.90B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  EBIT-adj. $14.5–15.5B; adj. auto FCF $11.5–12.5B (raised from $9.5–11.5B).",
+   "Capital return  •  $20B buyback; shares −6% since Dec 2025.",
+   "Weak spots  •  GMI EBIT-adj. $28M, China equity income $32M, GM Financial −17%.",
+   "Index  •  Joins the Nasdaq-100 on Dec 21 after its listing move."
+  ]
+ },
+ "footnote": "Value = normalized auto FCF ÷ equity discount rate ÷ 849M shares outstanding (Sep 30); no growth. GM does not report stock-pay expense in the Q3 release or 10-Q cash flow: nothing is deducted (InvestorAce rule). GM Financial is valued only through the cash it sends to the auto business. Chart: GM's adjusted measure adds back EV realignment cash ($4.24B in 9M 2026): $12.18B.",
+ "sources": "GM Q3 2026 release (8-K EX-99.1, Oct 20, 2026), Q3 2026 Form 10-Q, TradingView weekly close Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.1: ~$9B normalized auto cash against a $71B market value, buybacks and a raised guide; against cyclical autos, tariff exposure, weak International and China, and the EV realignment cash GM excludes from its own FCF."
+}

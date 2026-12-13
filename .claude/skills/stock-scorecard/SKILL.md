@@ -31,6 +31,9 @@ You write the facts; the script computes everything that is arithmetic.
   re-verified.
 - `fx_eur`: `{"per_eur": 1.08926, "asof": "Dec 9"}` for every non-EUR listing, from a dated FX quote.
 - `score`: your independent 0–10 score. Say in the reply how you set it.
+- `stage`: **always** (user's rule, 12 Dec 2026), e.g. `{"value": 4, "asof": "Dec 11"}` — Weinstein stage
+  (1 above a falling 40W SMA, 2 above a rising, 3 below a rising, 4 below a falling) from the latest buy-zone map or
+  completed weekly closes. If it cannot be determined, leave it out: the card then shows "STAGE — not recorded".
 
 ## MarketScreener: manual cross-check only
 

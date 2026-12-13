@@ -49,6 +49,8 @@ class ScorecardTests(unittest.TestCase):
     def test_model_line_comes_from_the_build(self):
         built = '2026-12-08T17:45:47+00:00'
         self.assertEqual(sc.model_line(None, built), 'InvestorAce Dec 8 build: not listed; no official score.')
+        self.assertEqual(sc.model_line(None, built, blocker='valuation cash flow is not positive'),
+                         'InvestorAce Dec 8 build: scored, no label (valuation cash flow is not positive).')
         sig = dict(label='Buy', score=7.064, review='REVIEW_REQUIRED')
         self.assertEqual(sc.model_line(sig, built), 'InvestorAce Dec 8 build: Buy 7.06; review required.')
         self.assertIn('Buy 7.06; review required', sc.page(sc.load('LULU'), sig, built=built))
@@ -74,5 +76,35 @@ class ScorecardTests(unittest.TestCase):
         self.assertIn('HOLD NEGATIVE', sc.page(sc.load('CHWY'), None))          # English unchanged
 
 
+class IndexLineTest(unittest.TestCase):
+    def test_new_nasdaq_member_gets_a_dated_line(self):
+        from stock_scorecard import index_events, index_text
+        self.assertEqual(index_text(index_events('GM')), 'NASDAQ-100: joins Dec 21, 2026 (announced Dec 11, 2026)')
+        self.assertTrue(index_text(index_events('CRWV')).startswith('NASDAQ-100: leaves'))
+
+    def test_no_event_no_line(self):
+        from stock_scorecard import index_events, index_text
+        self.assertEqual(index_text(index_events('NVDA')), '')
+
+
+
+class NegativeBarTest(unittest.TestCase):
+    def test_negative_values_are_drawn_red(self):
+        import stock_scorecard as sc
+        html = sc._bars({'items': [{'label': 'A', 'value': -2.0, 'text': '−$2B'}, {'label': 'B', 'value': 1.0, 'text': '$1B'}]})
+        self.assertIn('class="bar ng"', html)
+        self.assertIn('class="bar"', html)
+
+
+
 if __name__ == '__main__':
     unittest.main()
+
+
+class StageLineTest(unittest.TestCase):
+    def test_every_card_shows_the_stage_or_says_it_is_missing(self):
+        card = sc.load('LULU')
+        self.assertIn('STAGE — not recorded', sc.page(dict(card, stage=None), None))
+        html = sc.page(dict(card, stage={'value': 4, 'asof': 'Dec 11'}), None)
+        self.assertIn('STAGE 4  •  below a falling 40-week average (Dec 11)', html)
+        self.assertEqual(sc.stage_text({'value': 2}, 'es'), 'FASE 2  •  sobre una media de 40 semanas alcista')

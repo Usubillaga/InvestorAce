@@ -1,0 +1,129 @@
+{
+ "ticker": "CRWV",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "CoreWeave",
+ "headline": "Revenue +168% and a $132.5B backlog. Every quarter burns more cash, and interest now eats the operating profit.",
+ "price": 40.75,
+ "price_line": "$40.75  •  Dec 11, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "score": 3.4,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$3.66B",
+    "change": "+168%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. operating income",
+    "value": "$379M",
+    "change": "+75%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Interest expense, net",
+    "value": "$846M",
+    "change": "vs $310M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net loss",
+    "value": "−$709M",
+    "change": "vs −$110M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$1.98B",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Capex",
+    "value": "$9.44B",
+    "change": "vs $3.28B",
+    "tone": "neg"
+   },
+   {
+    "metric": "Revenue backlog",
+    "value": "$132.5B",
+    "change": "Sep 30",
+    "tone": "pos"
+   }
+  ],
+  "note": "Debt $46.9B (recourse $41.6B) vs $21.4B at Dec 25. Q3 cash includes $2.1B of customer prepayments."
+ },
+ "valuation": {
+  "title": "HYPOTHETICAL CASH VALUATION",
+  "shares_m": 559,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.0,
+    "rate": 0.13
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.0,
+    "rate": 0.12
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 4.0,
+    "rate": 0.11
+   }
+  ],
+  "condition": "Hypothetical: 9M FCF is −$17.9B. Even at today's scale, Q3 adj. EBITDA ×4 ($9.0B) − depreciation ×4 ($7.6B) − interest ×4 ($3.4B) is negative. Base needs the backlog to convert profitably."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW (REPORTED)",
+  "subtitle": "USD bn  |  operating cash less capex, before stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 25",
+    "value": -1.59,
+    "text": "−$1.59B"
+   },
+   {
+    "label": "Q1 26",
+    "value": -4.711,
+    "text": "−$4.71B"
+   },
+   {
+    "label": "Q2 26",
+    "value": -5.743,
+    "text": "−$5.74B"
+   },
+   {
+    "label": "Q3 26",
+    "value": -7.466,
+    "text": "−$7.47B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  revenue $13.0–13.3B; adj. operating income $1.275–1.375B; capex $37–39B.",
+   "Interest  •  Q4 guide $1.05–1.15B, more than the adjusted operating income.",
+   "Funding  •  $4.2B convertible notes and a 35M-share at-the-market program in Q3.",
+   "Index  •  Leaves the Nasdaq-100 on Dec 21 (passive selling)."
+  ]
+ },
+ "footnote": "Value = hypothetical FCF after stock pay ÷ equity discount rate ÷ 559M diluted shares (Q3 weighted average; convertibles and ATM shares not included); no growth. 9M stock pay $478M. Chart: Q1 = H1 minus Q2 (OCF $2.98B, capex $7.70B); Q4 2025 not shown.",
+ "sources": "CoreWeave Q3 2026 release (8-K EX-99.1, Nov 10, 2026), Q2 2026 release (Aug 11, 2026), Q3 2026 Form 10-Q, InvestorAce build of Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 3.4: fastest-growing AI cloud with a large backlog, against deeply negative FCF, $46.9B of debt, interest above operating profit, new shares and convertibles, and Stage 4 with removal from the Nasdaq-100."
+}

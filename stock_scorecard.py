@@ -25,6 +25,7 @@ from pathlib import Path
 from stock_snapshot import RENDER, ROOT, SYMBOL, _band, latest_build, signal
 
 FACTS = ROOT / 'scorecards'
+INDEX_EVENTS = ROOT / 'index-events'
 LABELS = ['Strong Buy', 'Buy', 'Hold Positive', 'Hold Negative', 'Sell']
 BUY_DISCOUNT, STRONG_DISCOUNT = 0.20, 0.30
 
@@ -102,15 +103,19 @@ def score_text(score):
 MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
 
-def model_line(sig, built, lang='en'):
+def model_line(sig, built, lang='en', blocker=None):
     if lang == 'es':
         day = f'{int(built[8:10])} {MONTHS_ES[int(built[5:7]) - 1]}' if built else 'último'
+        if not sig and blocker:
+            return f'Build InvestorAce del {day}: incluida sin etiqueta ({blocker}).'
         if not sig:
             return f'Build InvestorAce del {day}: no incluida; sin nota oficial.'
         review = '; revisión pendiente' if sig.get('review') == 'REVIEW_REQUIRED' else ''
         label = TEXT['es']['labels'].get(sig['label'], sig['label'])
         return f'Build InvestorAce del {day}: {label} {num(sig["score"], 2, "es")}{review}.'
     day = f'{datetime.fromisoformat(built.replace("Z", "+00:00")):%b} {int(built[8:10])}' if built else 'latest'
+    if not sig and blocker:
+        return f'InvestorAce {day} build: scored, no label ({blocker}).'
     if not sig:
         return f'InvestorAce {day} build: not listed; no official score.'
     review = '; review required' if sig.get('review') == 'REVIEW_REQUIRED' else ''
@@ -127,11 +132,11 @@ def _bars(chart):
     if chart.get('kind', 'columns') == 'columns':
         cols = ''.join(
             f'<div class="col"><b>{e(_txt(i))}</b>'
-            f'<div class="bar{" hi" if i.get("highlight") else ""}" style="height:{max(4, 80 * abs(i["value"]) / top):.0f}px"></div>'
+            f'<div class="bar{" hi" if i.get("highlight") else ""}{" ng" if i["value"] < 0 else ""}" style="height:{max(4, 80 * abs(i["value"]) / top):.0f}px"></div>'
             f'<span>{e(i["label"])}</span></div>' for i in items)
         return f'<div class="cols">{cols}</div>'
     rows = ''.join(
-        f'<div class="hrow"><span>{e(i["label"])}</span><div class="track"><div class="hbar{" hi" if i.get("highlight") else ""}" '
+        f'<div class="hrow"><span>{e(i["label"])}</span><div class="track"><div class="hbar{" hi" if i.get("highlight") else ""}{" ng" if i["value"] < 0 else ""}" '
         f'style="width:{100 * abs(i["value"]) / top:.0f}%"></div></div><b>{e(_txt(i))}</b></div>'
         for i in items)
     return f'<div class="hbars">{rows}</div>'
@@ -156,15 +161,57 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
 .cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
 .col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
-.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
 .hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
 .track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
 .lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.idx{margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.03em;color:#f2c46b}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
 footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
 '''
 
+STAGES = {
+    'en': {1: 'above a falling 40-week average', 2: 'above a rising 40-week average',
+           3: 'below a rising 40-week average', 4: 'below a falling 40-week average'},
+    'es': {1: 'sobre una media de 40 semanas bajista', 2: 'sobre una media de 40 semanas alcista',
+           3: 'bajo una media de 40 semanas alcista', 4: 'bajo una media de 40 semanas bajista'},
+}
 
-def page(f, sig, *, built=None):
+
+def stage_text(stage, lang='en'):
+    """Weinstein stage line on every card (user's rule, Dec 12). A missing stage stays unknown, never guessed."""
+    word = 'FASE' if lang == 'es' else 'STAGE'
+    if not stage or stage.get('value') not in (1, 2, 3, 4):
+        return word + (' — sin dato' if lang == 'es' else ' — not recorded')
+    asof = f' ({stage["asof"]})' if stage.get('asof') else ''
+    return f'{word} {stage["value"]}  •  {STAGES[lang][stage["value"]]}{asof}'
+
+
+def index_events(ticker, folder=INDEX_EVENTS):
+    """Dated index adds/removes for one ticker from index-events/*.json (newest effective date first)."""
+    found = []
+    for path in sorted(Path(folder).glob('*.json')) if Path(folder).is_dir() else []:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for ev in data.get('events', []):
+            if ev.get('ticker', '').upper() == ticker.upper():
+                found.append(dict(ev, index=data.get('index', path.stem)))
+    return sorted(found, key=lambda ev: ev.get('effective', ''), reverse=True)
+
+
+def index_text(events, lang='en'):
+    """One line per card: the latest index event, or '' when the ticker has none."""
+    if not events:
+        return ''
+    ev = events[0]
+    fmt = lambda d: datetime.strptime(d, '%Y-%m-%d').strftime('%b %-d, %Y') if d else '?'
+    if lang == 'es':
+        verb = 'entra' if ev['action'] == 'add' else 'sale'
+        return f'{ev["index"]}: {verb} el {ev.get("effective", "?")} (anunciado {ev.get("announced", "?")})'
+    verb = 'joins' if ev['action'] == 'add' else 'leaves'
+    return f'{ev["index"].upper()}: {verb} {fmt(ev.get("effective"))} (announced {fmt(ev.get("announced"))})'
+
+
+def page(f, sig, *, built=None, blocker=None, index=None):
     lang = f.get('lang', 'en')
     t = TEXT[lang]
     cur = SYMBOL.get(f['currency'], f['currency'] + ' ')
@@ -193,7 +240,8 @@ def page(f, sig, *, built=None):
     return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(f["name"])} {t["title"]}</title><style>{CSS}</style></head><body>
 <header><div><div class="crumb">{t["crumb"]} &nbsp;/&nbsp; {e(f["exchange"])}: {e(f["ticker"])} &nbsp;/&nbsp; {e(f["tag"])}</div>
 <h1>{e(f["name"])}</h1><div class="head">{e(f["headline"])}</div><div class="px">{e(f["price_line"])}</div></div>
-<div class="score"><div class="k">{t["indep"]}</div><div class="n">{score} / 10</div><div class="l">{e(name(label).upper())}</div></div></header>
+<div class="score"><div class="k">{t["indep"]}</div><div class="n">{score} / 10</div><div class="l">{e(name(label).upper())}</div>
+<div class="stg s{(f.get("stage") or {}).get("value", 0)}">{e(stage_text(f.get("stage"), lang))}</div>{f'<div class="idx">{e(index)}</div>' if index else ''}</div></header>
 <div class="pills">{pills}</div>
 <div class="grid">
 <div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>{t["yoy"]}</th></tr>{rows}</table>
@@ -206,7 +254,7 @@ def page(f, sig, *, built=None):
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>
 <div class="box low"><h3>{e(chart["title"])}</h3><div class="sub">{e(chart["subtitle"])}</div>{_bars(chart)}
 <div class="small" style="margin-top:{40 if chart.get("kind", "columns") == "columns" else 8}px;font-size:16px">{e(chart.get("note", ""))}</div></div>
-<div class="box low"><h3>{e(f["watch"]["title"])}</h3><div class="lines">{lines}<div class="model">{e(model_line(sig, built, lang))}</div></div></div>
+<div class="box low"><h3>{e(f["watch"]["title"])}</h3><div class="lines">{lines}<div class="model">{e(model_line(sig, built, lang, blocker))}</div></div></div>
 </div>
 <footer>{e(f["footnote"])}<br>{t["sources"]}: {e(f["sources"])}</footer></body></html>'''
 
@@ -232,7 +280,12 @@ def main(argv=None):
     built = (build.get('_evidence') or {}).get('captured_at')
     out = Path(args.out) / f'{args.ticker.lower()}-scorecard{"" if args.lang == "en" else "-" + args.lang}-{now:%Y-%m-%d}'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built), encoding='utf-8')
+    row = build.get(args.ticker.upper())
+    blocker = (((row or {}).get('opportunity') or {}).get('price_thresholds') or {}).get('blocker') \
+        if isinstance(row, dict) else None
+    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built, blocker=blocker,
+                                                    index=index_text(index_events(args.ticker), args.lang)),
+                                        encoding='utf-8')
     print(out.with_suffix('.html'))
     if not args.no_render:
         subprocess.run(['node', str(RENDER), str(out.with_suffix('.html')), str(out)], check=True)

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tesla scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; NASDAQ: TSLA &nbsp;/&nbsp; Q3 2026</div>
+<h1>Tesla</h1><div class="head">Sales flat, profit down by half. The price pays for robotaxis that do not earn yet.</div><div class="px">$349.17  •  Dec 11, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">3.2 / 10</div><div class="l">SELL</div>
+<div class="stg s4">STAGE 4  •  below a falling 40-week average (Dec 11)</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill">Hold Positive</div><div class="pill">Hold Negative</div><div class="pill on">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q3 RESULTS</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Revenue</td><td class="v">$28.05B</td><td class="c neg">−0.2%</td></tr><tr><td>Deliveries</td><td class="v">486,532</td><td class="c neg">−2%</td></tr><tr><td>Energy revenue</td><td class="v">$2.88B</td><td class="c neg">−16%</td></tr><tr><td>Operating income</td><td class="v">$718M</td><td class="c neg">−56%</td></tr><tr><td>Diluted EPS (GAAP)</td><td class="v">$0.22</td><td class="c neg">vs $0.39</td></tr><tr><td>Free cash flow</td><td class="v">$1.53B</td><td class="c neg">vs $3.99B</td></tr><tr><td>Cash &amp; investments</td><td class="v">$45.4B</td><td class="c pos">+9%</td></tr></table>
+<div class="note">Operating margin 2.6% (−322 bp). Regulatory credits $113M vs $417M.</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$0.50B</td><td>11%</td><td class="v">$1.28</td></tr><tr class="base"><td>Base</td><td>$4.40B</td><td>10%</td><td class="v">$12.43</td></tr><tr class=""><td>Bull</td><td>$7.70B</td><td>9%</td><td class="v">$24.16</td></tr></table>
+<div class="zones"><span>Buy ≤ $9.94</span><span>Strong Buy ≤ $8.69</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="eur">In euros (1 € = 1.0820 USD, Dec 11): Base €11.48  •  Buy ≤ €9.18  •  Strong Buy ≤ €8.03  •  Price €322.71</div>
+<div class="plain">Price implies $123.64B annual FCF at 10%, no growth.</div>
+<div class="warn">Base = TTM operating cash $18.7B − $4.3B stock pay − ~$10B capex (pre-2026 pace). Bull: capex at depreciation ($6.7B).</div></div>
+<div class="box low"><h3>FREE CASH FLOW (REPORTED)</h3><div class="sub">USD bn  |  operating cash flow less capex, before stock pay</div><div class="cols"><div class="col"><b>$3.99B</b><div class="bar" style="height:80px"></div><span>Q3 25</span></div><div class="col"><b>$1.42B</b><div class="bar" style="height:28px"></div><span>Q4 25</span></div><div class="col"><b>$1.44B</b><div class="bar" style="height:29px"></div><span>Q1 26</span></div><div class="col"><b>−$1.09B</b><div class="bar" style="height:22px"></div><span>Q2 26</span></div><div class="col"><b>$1.53B</b><div class="bar hi" style="height:31px"></div><span>Q3 26</span></div></div>
+<div class="small" style="margin-top:40px;font-size:16px"></div></div>
+<div class="box low"><h3>OUTLOOK &amp; WHAT TO WATCH</h3><div class="lines"><div>Capex  •  $10.5B in Q2–Q3 2026 vs $4.6B in Q3–Q4 2025.</div><div>Robotaxi  •  Cybercab in the Austin fleet since Sep 3; unsupervised miles up 8x q/q.</div><div>Supply  •  Batteries limited auto volumes; vehicle backlog at a four-year high.</div><div>Outlook  •  No volume guidance; focus on factory utilization and liquidity.</div><div class="model">InvestorAce Dec 11 build: scored, no label (valuation cash flow is not positive).</div></div></div>
+</div>
+<footer>Value = normalized FCF after stock pay ÷ equity discount rate ÷ 3,541M diluted shares (Q3 weighted average); no growth. TTM stock pay $4.30B and depreciation $6.70B = sum of the last four quarters.<br>Sources: Tesla Q3 2026 update (8-K EX-99.1, Oct 21, 2026), InvestorAce build of Dec 11, ECB FX (Dec 11).</footer></body></html>

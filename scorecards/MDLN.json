@@ -1,0 +1,124 @@
+{
+ "ticker": "MDLN",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Medline",
+ "headline": "Sales +10%, profit flat. Cash looks strong because of one-off tariff refunds, and sponsors are selling.",
+ "price": 40.2,
+ "price_line": "$40.20  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 26",
+ "score": 4.8,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$7.9B",
+    "change": "+10.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic sales",
+    "value": "+10.5%",
+    "change": "",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$318M",
+    "change": "−1.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$960M",
+    "change": "+11.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.22",
+    "change": "adj. $0.44",
+    "tone": ""
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$1.80B",
+    "change": "+50%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Tariff refunds (9M, net)",
+    "value": "$324M",
+    "change": "one-off",
+    "tone": "neg"
+   }
+  ],
+  "note": "Tracy distribution-center fire: $316M net loss in 9M. Nov 17: sponsors sold 60M shares at $35.50; Medline got nothing."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1318.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.9,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.6,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 9M FCF $1.80B − $0.32B net tariff refunds − $0.08B stock pay = $1.40B, annualized $1.87B. Bull: margins recover after the fire and tariffs."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less net capex, before stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 1.206,
+    "text": "$1.21B"
+   },
+   {
+    "label": "9M 26",
+    "value": 1.804,
+    "text": "$1.80B"
+   },
+   {
+    "label": "9M 26 ex refunds",
+    "value": 1.48,
+    "text": "$1.48B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  organic sales +10.0–10.5% (raised); adj. EBITDA $3.3–3.4B, excluding refunds.",
+   "Supply  •  Blackstone, Carlyle, H&F and others still hold most of the company.",
+   "Capital  •  $1B buyback; $750M of 2033 debt prepaid.",
+   "Index  •  Joins the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 1,318.6M adjusted diluted shares (Q3; assumes all partnership units exchanged); no growth. Same window: 9M FCF and 9M stock pay ($81M), both annualized ×4/3. TTM stock pay in the release: $108M. Chart: Quarterly FCF is not given in the release. Refunds: $324M net of customer repayments.",
+ "sources": "Medline Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Medline secondary offering release (Nov 17, 2026), TradingView weekly close Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: steady double-digit organic growth and a defensive end market, against a flat net profit, one-off refunds in the cash, sponsor selling and a price of ~2.5x the Base."
+}

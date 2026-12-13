@@ -1,0 +1,16 @@
+{
+ "index": "Nasdaq-100",
+ "note": "Dated index membership changes. Source: the reconstitution notice the owner shared on Dec 12, 2026; not re-checked against Nasdaq (its sites are blocked here). Historical membership before these events is not in the repo, so backtests cannot use this file yet.",
+ "events": [
+  {"ticker": "ANT", "action": "add", "announced": "2026-12-03", "effective": "2026-12-21", "kind": "fast entry"},
+  {"ticker": "GM", "action": "add", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "HLT", "action": "add", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "KMB", "action": "add", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "MDLN", "action": "add", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "ALNY", "action": "remove", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "CRWV", "action": "remove", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "DXCM", "action": "remove", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "MCHP", "action": "remove", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"},
+  {"ticker": "ODFL", "action": "remove", "announced": "2026-12-11", "effective": "2026-12-21", "kind": "annual reconstitution"}
+ ]
+}
