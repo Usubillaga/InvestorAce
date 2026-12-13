@@ -96,6 +96,34 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(rows[1]['regime_fit']['GOLDILOCKS'], 100)
         self.assertEqual(self.scan(record)['universe_count'], 2)
 
+    def test_stage_1_and_2_below_base_rank_first_without_changing_scores(self):
+        record = observation()
+        inputs = record['_evidence']['inputs']
+        for ticker, score, stage, ngv in (('HI', 9.0, 2, 90), ('S2', 6.0, 2, 150), ('S1', 5.0, 1, 130),
+                                          ('S3', 8.5, 3, 200), ('S4', 8.0, 4, 200)):
+            inputs[ticker] = copy.deepcopy(inputs['EX'])
+            inputs[ticker]['trend_40w'] = dict(stage=stage)
+            record[ticker] = copy.deepcopy(record['EX'])
+            record[ticker].update(score=score, ngv=ngv)
+        rows = self.scan(record)['rows']
+        self.assertEqual([r['ticker'] for r in rows[:2]], ['S1', 'S2'])
+        self.assertEqual([r['priority'] for r in rows], [True, True, False, False, False, False])
+        by = {r['ticker']: r for r in rows}
+        self.assertTrue(by['S2']['priority'] and by['S2']['below_base'])
+        self.assertEqual(by['S2']['base_gap_pct'], -33.3)
+        self.assertFalse(by['HI']['below_base'])       # price 100 above base 90
+        self.assertTrue(by['S3']['below_base'] and not by['S3']['priority'])
+        self.assertIsNone(by['EX']['stage'])            # no trend data -> no stage, no priority
+        self.assertEqual(by['S2']['raw_score'], 6.0)
+
+    def test_undated_quote_cannot_claim_below_base(self):
+        record = observation()
+        record['_evidence']['inputs']['EX'].update(trend_40w=dict(stage=2), quote_observed_at=None)
+        record['EX']['ngv'] = 200
+        row = self.scan(record)['rows'][0]
+        self.assertEqual(row['stage'], 2)
+        self.assertFalse(row['priority'])
+
     def test_fixed_total_and_recorded_objections_stay_visible(self):
         record = observation()
         record['EX']['score_explanation']['status'] = 'PUBLISHED_TOTAL'

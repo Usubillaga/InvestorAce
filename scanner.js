@@ -51,7 +51,7 @@
   const regimes = data.regimes || Object.keys(regimeName);
   const currentRegime = data.current_regime;
   const candidates = market.candidates || [];
-  const universeControls = ['query','band','sector','currency','holdings','minimum','review','regime'];
+  const universeControls = ['query','band','sector','currency','holdings','minimum','review','stage','regime'];
   const marketControls = ['m-query','m-band','m-sector','m-quality','m-holdings','m-cap','m-minimum','m-regime'];
   let view = candidates.length ? 'market' : 'universe';
   let selected = [];
@@ -225,8 +225,13 @@
       const band = $('band').value;
       const normalized={'Hold positiv':'Hold Positive','Hold negativ':'Hold Negative'}[band]||band;
       const score=r.card_override?r.card_override.score:opportunityScore(r);
-      if (band === 'positive' && !(score !== null && score >= 7)) return false;
-      if (!['all','positive'].includes(band) && (r.opportunity?opportunityBand(r)!==normalized:r.model_band!==band)) return false;
+      const stage = $('stage').value;
+      if (stage === 'priority' && !r.priority) return false;
+      if (stage === '12' && ![1,2].includes(r.stage)) return false;
+      if (stage !== 'priority') {
+        if (band === 'positive' && !(score !== null && score >= 7)) return false;
+        if (!['all','positive'].includes(band) && (r.opportunity?opportunityBand(r)!==normalized:r.model_band!==band)) return false;
+      }
       if ($('sector').value !== 'all' && r.sector !== $('sector').value) return false;
       if ($('currency').value !== 'all' && r.currency !== $('currency').value) return false;
       if ($('holdings').value === 'new' && r.held_in_snapshot) return false;
@@ -235,14 +240,19 @@
       if ($('review').value === 'issues' && !r.issues.length) return false;
       if ($('review').value === 'notes' && !r.thesis) return false;
       return true;
-    }).sort((a,b)=>(opportunityRank(b)??-1)-(opportunityRank(a)??-1)||
+    }).sort((a,b)=>(!!b.priority)-(!!a.priority)||(opportunityRank(b)??-1)-(opportunityRank(a)??-1)||
       (!a.opportunity?.label)-(!b.opportunity?.label)||a.ticker.localeCompare(b.ticker));
+  }
+  function stageText(r) {
+    if(!r.stage&&!r.below_base) return '';
+    const st=r.stage?`Weinstein Stufe ${r.stage}`:'Stufe unbekannt';
+    return `<span class="subline${r.priority?' priority':''}">${r.priority?'★ ':''}${esc(st)}${r.below_base?' · '+pct(Math.abs(r.base_gap_pct))+' unter Basiswert':''}</span>`;
   }
   function universeRow(r) {
     const fresh = candidates.find(c => c.universe_key === r.ticker);
     if(r.opportunity){
       const o=r.opportunity,m=o.metrics||{};
-      return `<tr data-opportunity="${esc(r.ticker)}"><td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.sector)} · ${esc(profileText(o))}${r.held_in_snapshot?' · Bestand':''}</span></td>
+      return `<tr data-opportunity="${esc(r.ticker)}"><td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.sector)} · ${esc(profileText(o))}${r.held_in_snapshot?' · Bestand':''}</span>${stageText(r)}</td>
         <td><span class="score" data-opportunity-field="score">${scoreText(o)}</span> /10<br>${r.card_override?`${badge(r.card_override.label)} <b>${num(r.card_override.score,1)}</b><span class="subline">Karte · Eigentümerentscheidung, nicht getestet</span><span class="subline card-overruled">Modell (überstimmt): `:''}<span data-opportunity-field="label">${badge(o.label || (o.valuation_input_conflicts?.length ? 'Bewertung blockiert' : null))}</span>${r.card_override?'</span>':''}<span class="subline">Automatisches Signal · v18</span><span class="subline">Altmodell: ${num(r.model_score)} · ${esc(r.model_band||'—')}</span></td>
         <td>${num(r.price)} ${esc(r.currency)}<span class="subline">${esc(date(r.quote_observed_at))}</span><span class="subline">KGV ${num(m.valuation_pe,1)} · FCF ${pct(m.fcf_yield_pct)}</span></td>
         <td><span class="pending">${status(r)}</span><span class="subline">Operative Marge ${pct(m.operating_margin_pct)} · ${r.issues.length} Prüfpunkte</span></td>
@@ -250,7 +260,7 @@
         <td><button class="open-detail" data-ticker="${esc(r.ticker)}">Analyse ↗</button></td></tr>`;
     }
     return `<tr>
-      <td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.listing)} · ${esc(r.sector)}${r.held_in_snapshot ? ' · Bestand im Datensatz' : ''}</span></td>
+      <td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.listing)} · ${esc(r.sector)}${r.held_in_snapshot ? ' · Bestand im Datensatz' : ''}</span>${stageText(r)}</td>
       <td><span class="score">${num(r.model_score)}</span> / 10<br>${badge(r.model_band)}<span class="subline">${r.rating ? 'Prüfstatus separat beachten' : 'Modell · ungeprüft'}</span>${r.raw_score !== null && r.raw_score !== undefined ? '<span class="subline">Archivierter Rechenwert: ' + num(r.raw_score) + '</span>' : ''}${fresh ? '<span class="subline">Neuer Marktscreen: ' + (fresh.score === null ? 'Datenprüfung offen' : num(fresh.score) + ' · andere Methode') + '</span>' : ''}</td>
       <td>${num(r.price)} ${esc(r.currency)}<span class="subline">${r.quote_status === 'DATED' ? esc(date(r.quote_observed_at)) : 'Kursdatum: ' + esc({TIME_UNKNOWN:'unbekannt',STALE:'veraltet',MISSING:'fehlend',FUTURE:'ungültig'}[r.quote_status])}</span></td>
       <td><span class="pending">${status(r)}</span><span class="subline">${r.issues.length} offene Prüfpunkte</span><span class="subline">Quelle: ${r.source_status === 'SOURCE_CHECKED' ? 'geprüft, Bewertung offen' : 'Prüfung unvollständig'}</span></td>
@@ -505,8 +515,8 @@
     } else {
       header = ['Ticker','Listing','Unternehmen','Modellscore','Modellband ungeprüft','Aktuelle Einstufung','Währung','Sektor','Prüfstatus','Offene Prüfpunkte','Datenaufnahme'];
       rows = selected.map(r => [r.ticker,r.listing,r.issuer,r.opportunity?scoreText(r.opportunity):r.model_score,opportunityBand(r),r.rating||'ungeprüft',r.currency,r.sector,r.review_status,r.issues.map(x => x.message).join(' | '),data.captured_at,
-        profileText(r.opportunity),r.opportunity?.current_regime,r.opportunity?fitText(r.opportunity,r.opportunity.current_regime):'',r.opportunity?.schema]);
-      header.push('Aktientyp','Aktuelles Regime','Regime-Fit /100','Chancenmodell');
+        profileText(r.opportunity),r.opportunity?.current_regime,r.opportunity?fitText(r.opportunity,r.opportunity.current_regime):'',r.opportunity?.schema,r.stage??'',r.below_base?'ja':'nein',r.priority?'ja':'nein']);
+      header.push('Aktientyp','Aktuelles Regime','Regime-Fit /100','Chancenmodell','Weinstein-Stufe','Unter Basiswert','Priorität');
       name = 'InvestorAce_Aktienideen.csv';
     }
     download('﻿' + [header,...rows].map(row => row.map(csv).join(';')).join('\r\n'), name, 'text/csv;charset=utf-8;');
