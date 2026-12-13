@@ -1,0 +1,118 @@
+{
+ "ticker": "ENR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "Energizer Holdings",
+ "headline": "Margins restored and free cash tripled, but sales are flat and debt is heavy. The price is ~1.0x Base.",
+ "price": 26.58,
+ "price_line": "$26.58  •  Dec 11, 2026 (weekly close)  |  Q4 FY26 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "Q4 net sales",
+    "value": "$793.2M",
+    "change": "-4.8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Q4 organic sales",
+    "value": "-0.6%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Q4 adj. gross margin",
+    "value": "42.5%",
+    "change": "+400 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 adjusted EPS",
+    "value": "$1.37",
+    "change": "+30.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 net sales",
+    "value": "$2.95B",
+    "change": "-0.1%",
+    "tone": ""
+   },
+   {
+    "metric": "FY26 free cash flow",
+    "value": "$229M",
+    "change": "3x FY25",
+    "tone": "pos"
+   }
+  ],
+  "note": "FY26 debt reduction $168M; dividends $85M. Auto Care fell 9.2% organic in Q4 after a strong Q3."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 69.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.24,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.20B: FY26 free cash $229M − ~$27M stock pay."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  company definition",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.076,
+    "text": "~$0.08B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.229,
+    "text": "$0.23B"
+   },
+   {
+    "label": "Base after stock pay",
+    "value": 0.2,
+    "text": "$0.20B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27  •  debt repayment of $150–200M expected; capex $55–65M.",
+   "FY26 adjusted EPS  •  $3.37, in line with outlook.",
+   "Watch  •  battery volumes at retailers.",
+   "Watch  •  tariff recoveries and cost inflation."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 69.2 diluted shares; no growth. FY25 free cash is about one third of FY26 (company: \"3x FY25\"). Stock pay: 9M FY26 $20.4M, about $27M a year.",
+ "sources": "Energizer Q4 FY26 slides (8-K EX-99.2, Nov 17, 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: restored margins and debt paydown, against flat sales, high leverage and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

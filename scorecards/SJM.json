@@ -1,0 +1,118 @@
+{
+ "ticker": "SJM",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q2 FY27",
+ "name": "J.M. Smucker",
+ "headline": "Adjusted EPS up 52% and the outlook raised, but sales shrink. On guided free cash the price is ~1.15x Base.",
+ "price": 130.23,
+ "price_line": "$130.23  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Oct 31, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2.28B",
+    "change": "-2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$2.32",
+    "change": "Q2",
+    "tone": ""
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$3.20",
+    "change": "+52%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (Q2)",
+    "value": "$203.8M",
+    "change": "vs $280.2M",
+    "tone": "neg"
+   },
+   {
+    "metric": "H1 operating cash",
+    "value": "$719.5M",
+    "change": "vs $335.9M",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 capex",
+    "value": "$178.4M",
+    "change": "vs $150.6M",
+    "tone": ""
+   }
+  ],
+  "note": "Adjusted EPS includes a $0.22 benefit; see the release."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 107.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.95,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.1,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.2,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = FY27 free cash guide ~$1.1B. Stock pay was not found in the sources read, so nothing is deducted."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 1.229,
+    "text": "$1.23B"
+   },
+   {
+    "label": "FY25",
+    "value": 1.21,
+    "text": "$1.21B"
+   },
+   {
+    "label": "FY26",
+    "value": 1.474,
+    "text": "$1.47B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  adjusted EPS $10.80–11.20 (raised); net sales −1% to −2%.",
+   "FY27 guide  •  free cash ~$1.1B; capex $325M.",
+   "Watch  •  coffee costs and Hostess snacks.",
+   "Watch  •  debt from the Hostess deal."
+  ]
+ },
+ "footnote": "Value = FCF ÷ equity discount rate ÷ 107.3M diluted shares; no growth. Stock pay was not found in the filings read, so no deduction is made and the card says so.",
+ "sources": "Smucker Q2 FY27 release (8-K EX-99.1, Nov 24, 2026), Q2 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: raised earnings outlook, against shrinking sales, Hostess debt and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

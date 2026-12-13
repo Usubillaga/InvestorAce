@@ -1,0 +1,118 @@
+{
+ "ticker": "CRTO",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Criteo",
+ "headline": "Revenue −11%, EBITDA −39%, free cash ~zero this year. The price is ~1.7x Base.",
+ "price": 24.59,
+ "price_line": "$24.59  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$416M",
+    "change": "-11%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Contribution ex-TAC",
+    "value": "$240M",
+    "change": "-17%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$65M",
+    "change": "-39%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$6.1M",
+    "change": "-85%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.11",
+    "change": "vs $0.70",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$0M",
+    "change": "vs $76M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Retail media and ad-tech; capex runs at ~9% of revenue. Buybacks $65.4M in 9M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 50.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.05,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.08,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.11,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.08B: TTM company free cash ~$0.13B − ~$0.05B stock pay."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  company definition",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.211,
+    "text": "$0.21B"
+   },
+   {
+    "label": "9M 2025",
+    "value": 0.076,
+    "text": "$0.08B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 0.0,
+    "text": "$0.00B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Watch  •  whether Contribution ex-TAC stops falling.",
+   "Watch  •  ad-tech pricing and AI agents in shopping.",
+   "Buybacks  •  authorisation raised in Feb 2026.",
+   "Data note  •  French company (S.A.); shares trade on Nasdaq."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 50.4 diluted shares; no growth. TTM free cash = FY25 ($311M operating − $101M capex) + 9M $0M − 9M $76M ≈ $134M; stock pay ~$50M.",
+ "sources": "Criteo Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.0: falling revenue and cash at a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

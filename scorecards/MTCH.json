@@ -1,0 +1,118 @@
+{
+ "ticker": "MTCH",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Match Group",
+ "headline": "Hinge grows 19%, Tinder shrinks. After $0.24B of stock pay the price is ~1.1x Base.",
+ "price": 43.48,
+ "price_line": "$43.48  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$891M",
+    "change": "-3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Tinder revenue",
+    "value": "$480M",
+    "change": "-2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Hinge revenue",
+    "value": "$221M",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Payers",
+    "value": "13.8M",
+    "change": "-5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$344M",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$886M",
+    "change": "vs $758M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Buybacks keep shrinking the share count (227.5M outstanding)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 227.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.7,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.85,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = TTM operating cash $1.21B − capex $0.07B − stock pay $0.24B ≈ $0.90B, trimmed to $0.85B for falling payers."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.933,
+    "text": "$0.93B"
+   },
+   {
+    "label": "FY25",
+    "value": 1.08,
+    "text": "$1.08B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 1.209,
+    "text": "$1.21B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Capex  •  FY26 plan $55–65M.",
+   "Watch  •  Tinder payers (-5%) vs. product changes.",
+   "Watch  •  stock pay ($0.24B TTM) vs. buybacks.",
+   "Watch  •  app-store fee changes."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 227.5 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $1,209M, capex $69M, stock pay $241M.",
+ "sources": "Match Group Q3 2026 shareholder letter (8-K EX-99.2, Nov 2, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: strong cash and Hinge growth, against shrinking Tinder, heavy stock pay and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

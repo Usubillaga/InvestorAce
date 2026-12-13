@@ -1,0 +1,118 @@
+{
+ "ticker": "SWK",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Stanley Black & Decker",
+ "headline": "Free cash is booming on tariff refunds and inventory cuts. On normal cash after stock pay the price is ~2x Base.",
+ "price": 101.71,
+ "price_line": "$101.71  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 27, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$3.73B",
+    "change": "-0.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.83",
+    "change": "vs $0.34",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$4.54",
+    "change": "vs $1.61",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q3 free cash flow",
+    "value": "$585M",
+    "change": "vs $155M",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$836M",
+    "change": "vs $(195)M",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M net sales",
+    "value": "$11.54B",
+    "change": "+0.8%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 operating cash includes IEEPA tariff refunds and working-capital release. The CAM aerospace business was sold in April 2026."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 148.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.55,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.7,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.85,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.70B: FY24–FY25 average free cash ~$0.72B − ~$0.10B stock pay, plus some margin recovery. TTM $1.72B is not repeatable."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capital and software",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.753,
+    "text": "$0.75B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.688,
+    "text": "$0.69B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 1.719,
+    "text": "$1.72B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  GAAP EPS $5.45–5.85; excludes future tariff refunds.",
+   "Watch  •  how much of 2026 cash was one-off refunds and inventory.",
+   "Watch  •  tool demand in housing and DIY.",
+   "Watch  •  debt and dividend cover."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 148.6 diluted shares; no growth. Stock pay: 9M $75.0M vs $82.8M, about $0.10B a year. TTM free cash = FY25 $688M + 9M $836M − 9M $(195)M.",
+ "sources": "Stanley Black & Decker Q3 2026 financials (8-K EX-99.2, Nov 4, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: one-off cash and a raised guide, against flat sales and a price about twice normal cash value. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
