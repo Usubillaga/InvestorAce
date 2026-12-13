@@ -1,0 +1,118 @@
+{
+ "ticker": "COKE",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Coca-Cola Consolidated",
+ "headline": "A strong bottler, but the scan used pre-split shares. On 66.6M diluted shares the price is about 2x Base.",
+ "price": 208.21,
+ "price_line": "$208.21  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 26, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.99B",
+    "change": "+5.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross profit",
+    "value": "$771.6M",
+    "change": "+3.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Income from operations",
+    "value": "$271.6M",
+    "change": "+10.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$175.9M",
+    "change": "+23.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$2.64",
+    "change": "vs $1.64",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$2.63",
+    "change": "vs $2.06",
+    "tone": "pos"
+   }
+  ],
+  "note": "Diluted share count fell from 86.7M to 66.6M after a large repurchase, so EPS grew far faster than profit."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 66.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.48,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.55,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.62,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = TTM operating cash $0.87B − capex $0.32B ≈ $0.55B. No stock pay is reported, so nothing is deducted."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "TTM operating cash",
+    "value": 0.874,
+    "text": "$0.87B"
+   },
+   {
+    "label": "TTM capex",
+    "value": 0.322,
+    "text": "$0.32B"
+   },
+   {
+    "label": "Base FCF",
+    "value": 0.55,
+    "text": "$0.55B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Debt  •  $2.51B total debt after the buyback.",
+   "Data note  •  the scan used 7.1M shares (pre-split); the gap it showed is an artefact.",
+   "Watch  •  price increases vs. volume as sugar and aluminium costs move.",
+   "Watch  •  capex stays high (~$0.3B/yr) for new plants."
+  ]
+ },
+ "footnote": "Value = FCF ÷ equity discount rate ÷ 66.6M diluted shares (Q3 weighted average); no growth. The company reports no stock-pay line, so no deduction is made and the card says so.",
+ "sources": "Coca-Cola Consolidated Q3 2026 release (8-K EX-99.1), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: high-quality, growing business, but the price is about twice the cash value even without growth discounts. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

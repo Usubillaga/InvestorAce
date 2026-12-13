@@ -1,0 +1,118 @@
+{
+ "ticker": "EMBC",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "Embecta",
+ "headline": "A good FY26 finish, but FY27 guidance cuts adjusted EPS by about a quarter and net debt is $1.24B.",
+ "price": 7.91,
+ "price_line": "$7.91  •  Dec 11, 2026 (weekly close)  |  Q4 FY26 ended Sep 30, 2026",
+ "score": 6.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "Net income",
+    "value": "$66.0M",
+    "change": "vs $26.4M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.17",
+    "change": "vs $0.45",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.72",
+    "change": "vs $0.50",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 diluted EPS",
+    "value": "$2.15",
+    "change": "GAAP",
+    "tone": ""
+   },
+   {
+    "metric": "FY26 adjusted EPS",
+    "value": "$2.23",
+    "change": "vs $2.95",
+    "tone": "neg"
+   },
+   {
+    "metric": "FY26 free cash flow",
+    "value": "~$113M",
+    "change": "FY",
+    "tone": ""
+   }
+  ],
+  "note": "Embecta sells insulin syringes and pen needles; the business shrinks slowly as patients move to pumps and new drugs."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 56.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.055,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.075,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.09,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base = FY26 FCF $113M − $21M stock pay ≈ $92M, cut to $75M for the lower FY27 earnings guide."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  FY26",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Operating cash",
+    "value": 0.126,
+    "text": "$0.13B"
+   },
+   {
+    "label": "FCF",
+    "value": 0.113,
+    "text": "$0.11B"
+   },
+   {
+    "label": "Base after stock pay",
+    "value": 0.075,
+    "text": "$0.08B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  adjusted EPS $1.60–1.90 (FY26: $2.23).",
+   "Debt  •  net debt ~$1.24B, about 13x Base FCF.",
+   "Watch  •  pace of volume decline in pen needles and syringes.",
+   "Watch  •  debt paydown vs. dividend."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 56.7 diluted shares; no growth. FY26: operating cash $126M, capex $13M, stock pay $21M.",
+ "sources": "Embecta Q4 FY26 release (8-K EX-99.1, Nov 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.0: price well under Base, against a shrinking product line, a weaker FY27 guide and high debt. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

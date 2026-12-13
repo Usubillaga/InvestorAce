@@ -1,0 +1,118 @@
+{
+ "ticker": "BGS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "B&G Foods",
+ "headline": "Sales grew again, but debt is about 7x adjusted EBITDA, so the cheap price mostly reflects equity risk.",
+ "price": 4.24,
+ "price_line": "$4.24  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 27, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$459.8M",
+    "change": "+4.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Base business sales",
+    "value": "$404.6M",
+    "change": "+5.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Volume",
+    "value": "+6.1%",
+    "change": "of base sales",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net pricing and mix",
+    "value": "-0.9%",
+    "change": "of base sales",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M net loss",
+    "value": "$(69.0)M",
+    "change": "9M",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$29.6M",
+    "change": "vs $6.0M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 includes College Inn and Kitchen Basics and a co-manufacturing agreement."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 81.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.05,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.08,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.1,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base ≈ $0.08B: TTM operating cash $125M − capex $26M − ~$13M stock pay ≈ $86M."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.101,
+    "text": "$0.10B"
+   },
+   {
+    "label": "9M 2025",
+    "value": 0.006,
+    "text": "$0.01B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 0.03,
+    "text": "$0.03B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  net sales $1.760–1.800B; adjusted EBITDA $280–290M; adjusted EPS $0.575–0.675.",
+   "Debt  •  net debt ~$1.98B, ~7x guided EBITDA.",
+   "Watch  •  refinancing terms; interest absorbs most of EBITDA.",
+   "Watch  •  dividend vs. debt paydown."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 81.2 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $125M, capex $26M. Stock pay: 9M $10.0M annualised to ~$13M (FY figure not used).",
+ "sources": "B&G Foods Q3 2026 release (8-K EX-99.1, Nov 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: price far under Base and volume growth, but ~7x leverage makes the equity a thin slice. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
