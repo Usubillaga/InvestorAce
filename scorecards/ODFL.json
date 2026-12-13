@@ -1,0 +1,119 @@
+{
+ "ticker": "ODFL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Old Dominion Freight Line",
+ "headline": "Price per shipment +13%, volume flat. Best margins in trucking, and the price already pays for them more than twice.",
+ "price": 169.13,
+ "price_line": "$169.13  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 4.6,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1.59B",
+    "change": "+13.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "LTL revenue per cwt",
+    "value": "",
+    "change": "+13.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "LTL tons per day",
+    "value": "",
+    "change": "−0.1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating ratio",
+    "value": "71.5%",
+    "change": "vs 74.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.65",
+    "change": "+28.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$950M",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "208.1M",
+    "change": "−1.3%",
+    "tone": "pos"
+   }
+  ],
+  "note": "LTL shipments per day −2.0%; tons per day turned positive year over year in September. 99% on-time service."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 208.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.8,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.1,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.6,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 9M FCF $0.95B annualized ($1.27B) with capex back near its usual level (2026: only ~$380M). Stock pay: not reported separately, nothing deducted."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less net capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.7015,
+    "text": "$0.70B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.95,
+    "text": "$0.95B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Capex  •  2026 ~$380M: $180M real estate, $155M equipment, $45M IT.",
+   "Demand  •  improved in Q3; tons per day positive year over year in September.",
+   "Capital return  •  $400.6M buybacks and $180.7M dividends in nine months.",
+   "Index  •  Leaves the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 208.1M diluted shares (Q3 weighted average); no growth. Stock pay is not reported as a cash-flow line (equity statement: 'share-based compensation and share issuances' $12.1M in 9M); nothing is deducted (InvestorAce rule).",
+ "sources": "Old Dominion Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: industry-best operating ratio, pricing power, no net debt and buybacks, against flat freight volume, unusually low 2026 capex, Stage 4 and a price ~2.7x the Base."
+}

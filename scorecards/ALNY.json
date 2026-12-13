@@ -1,0 +1,124 @@
+{
+ "ticker": "ALNY",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Alnylam Pharmaceuticals",
+ "headline": "TTR sales +59%, yet operating profit fell. The stock lost a quarter of its value in the week of the report.",
+ "price": 170.96,
+ "price_line": "$170.96  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net product revenues",
+    "value": "$1.29B",
+    "change": "+52%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Total TTR revenues",
+    "value": "$1.15B",
+    "change": "+59%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Total revenues",
+    "value": "$1.46B",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$346M",
+    "change": "−6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$2.17B",
+    "change": "incl. $1.87B tax benefit",
+    "tone": ""
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$738M",
+    "change": "vs $306M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cash & securities",
+    "value": "$3.6B",
+    "change": "vs $2.9B (Dec 25)",
+    "tone": "pos"
+   }
+  ],
+  "note": "Collaboration revenue fell to $71M from $352M. TRITON-CM (nucresiran) enlarged to ~2,250 patients; launch still guided by 2030."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 138.04,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.5,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.5,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = Q3 GAAP operating income ×4 ($1.38B, after stock pay) − ~$0.17B capex. Bear = 9M FCF after stock pay ($0.38B), annualized. Bull: TTR growth carries on."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.271,
+    "text": "$0.27B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.612,
+    "text": "$0.61B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.376,
+    "text": "$0.38B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  TTR $4.2–4.5B; total product revenues $4.7–5.1B (+57–71%).",
+   "Pipeline  •  nucresiran ATTR-CM launch by 2030; brezosiran pivotal study in 2027.",
+   "Liabilities  •  $1.0B convertibles plus royalty-sale liabilities that cost cash interest.",
+   "Index  •  Leaves the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 138.0M diluted shares (Q3 weighted average); no growth. 9M stock pay $236M (10-Q). The Q3 net income includes a one-off $1.87B deferred-tax benefit.",
+ "sources": "Alnylam Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: a fast-growing TTR franchise and positive cash, against falling collaboration income, a longer nucresiran study, Stage 4 and a price ~1.8x the Base."
+}

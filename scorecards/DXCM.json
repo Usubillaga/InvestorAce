@@ -1,0 +1,124 @@
+{
+ "ticker": "DXCM",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Dexcom",
+ "headline": "Growth of 11% with margins rising four points. Free cash flow barely grew, and the price is twice the cash value.",
+ "price": 77.64,
+ "price_line": "$77.64  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.344B",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "U.S. revenue",
+    "value": "",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "International revenue",
+    "value": "",
+    "change": "+5%",
+    "tone": ""
+   },
+   {
+    "metric": "GAAP operating income",
+    "value": "$327M",
+    "change": "margin 24.3% (+420 bp)",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.72",
+    "change": "vs $0.70",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$906M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "383.5M",
+    "change": "−6%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Cash & securities $1.82B; revolver undrawn. New $1.0B buyback authorization."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 383.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.8,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.8,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 9M operating cash $1.120B − $0.214B capex − $0.119B stock pay = $0.79B, annualized $1.05B, lifted to $1.2B for the higher Q3 margin."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.885,
+    "text": "$0.89B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.906,
+    "text": "$0.91B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.787,
+    "text": "$0.79B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  revenue $5.20–5.25B (+12–13%); non-GAAP operating margin ~24%.",
+   "Products  •  G7 15 Day rollout; CONNECT trial in NEJM for type 2 not on insulin.",
+   "Capital  •  $1.0B buyback; diluted shares already −6% year over year.",
+   "Index  •  Leaves the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 383.5M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($119M), annualized ×4/3.",
+ "sources": "Dexcom Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.6: double-digit growth, rising margins, buybacks and Stage 2, against weak international growth, flat FCF and a price ~2.2x the Base."
+}
