@@ -1,0 +1,118 @@
+{
+ "ticker": "KMX",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q2 FY27",
+ "name": "CarMax",
+ "headline": "Unit sales up 13%, but after auto-loan funding and capex the business burned cash. The price is ~2x a generous Base.",
+ "price": 51.83,
+ "price_line": "$51.83  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Aug 31, 2026",
+ "score": 4.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$7.88B",
+    "change": "+19.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable used units",
+    "value": "+13.0%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross profit per used unit",
+    "value": "$2,105",
+    "change": "-$111",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.16",
+    "change": "vs $0.64",
+    "tone": "pos"
+   },
+   {
+    "metric": "CarMax Auto Finance income",
+    "value": "$135.6M",
+    "change": "+32%",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 operating cash",
+    "value": "$900.5M",
+    "change": "vs $1,085M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Operating cash includes auto-loan originations and loan sales; the card nets in the non-recourse notes that fund them."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 142.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.2,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.35,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.35B is earnings-based: TTM cash after loan funding, capex and stock pay is about −$0.29B."
+ },
+ "chart": {
+  "title": "CASH AFTER LOAN FUNDING",
+  "subtitle": "USD bn  |  operating cash + net non-recourse notes",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY26",
+    "value": 0.492,
+    "text": "$0.49B"
+   },
+   {
+    "label": "H1 FY26",
+    "value": 1.022,
+    "text": "$1.02B"
+   },
+   {
+    "label": "H1 FY27",
+    "value": 0.794,
+    "text": "$0.79B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Capex  •  FY26 $0.54B; H1 FY27 $0.18B vs $0.27B.",
+   "Buybacks  •  H1 FY27 $3M vs $385M a year ago.",
+   "Watch  •  loan losses at CarMax Auto Finance.",
+   "Watch  •  per-unit gross profit under price pressure."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 142.4 diluted shares; no growth. TTM: operating cash $1.60B + net non-recourse notes −$1.33B ≈ $0.26B; capex $0.45B; stock pay $0.10B ⇒ about −$0.29B. Base uses normalised earnings because reported cash is negative.",
+ "sources": "CarMax Q2 FY27 release (8-K EX-99.1, Sep 29, 2026), Q2 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.2: strong unit growth, but no free cash after loan funding and a price about twice a generous Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

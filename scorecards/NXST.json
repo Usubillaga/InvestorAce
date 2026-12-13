@@ -1,0 +1,118 @@
+{
+ "ticker": "NXST",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Nexstar Media Group",
+ "headline": "Record quarter after the TEGNA deal and an election year. Normalised, after the new debt, the price is ~0.7x Base.",
+ "price": 203.3,
+ "price_line": "$203.30  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 6.2,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenue",
+    "value": "$2.13B",
+    "change": "+78%",
+    "tone": "pos"
+   },
+   {
+    "metric": "TEGNA revenue added",
+    "value": "$765M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Political advertising",
+    "value": "$317M",
+    "change": "record Q3",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$756M",
+    "change": "+111%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$250M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$443M",
+    "change": "Q3",
+    "tone": ""
+   }
+  ],
+  "note": "TEGNA closed on Mar 19, 2026, paid in cash; shares stayed at ~31M. Even-year political money inflates 2026 cash."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 31.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.7,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.95,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.15,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.95B: two-year average of Nexstar plus TEGNA cash, after interest on the deal debt and ~$0.10B stock pay. Rough."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  reported (TEGNA from Mar 19, 2026)",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 1.25,
+    "text": "$1.25B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.891,
+    "text": "$0.89B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 1.457,
+    "text": "$1.46B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Leverage  •  total net leverage 4.04x; first-lien 3.03x vs 4.75x covenant.",
+   "Cash use  •  debt cut by $786M so far in 2026; $171M dividends.",
+   "Watch  •  2027 is an off year: political ads fall away.",
+   "Watch  •  retransmission fees as cord-cutting continues."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 31.0 diluted shares; no growth. TTM operating cash $1.46B (FY25 $0.89B + 9M $1.27B − 9M $0.70B), capex $0.17B, software obligations $13M, stock pay $0.10B. Base averages an election and a non-election year.",
+ "sources": "Nexstar Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.2: price under Base and TEGNA synergies, against 4x leverage, a weak 2027 political calendar and secular TV decline. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

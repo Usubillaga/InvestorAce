@@ -1,0 +1,118 @@
+{
+ "ticker": "PVH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "PVH Corp.",
+ "headline": "Revenue slightly down and $439M of impairments this year. On mid-cycle cash the price is ~0.87x Base.",
+ "price": 94.23,
+ "price_line": "$94.23  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Nov 1, 2026",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$2.272B",
+    "change": "-1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "EMEA revenue",
+    "value": "$1.051B",
+    "change": "-6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.34",
+    "change": "vs $0.09",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$1.00",
+    "change": "vs $3.72",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$263.5M",
+    "change": "vs $97.2M",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M impairments",
+    "value": "$439M",
+    "change": "goodwill/brands",
+    "tone": "neg"
+   }
+  ],
+  "note": "Tommy Hilfiger and Calvin Klein; the 9M EPS falls on goodwill and brand impairments, not on cash."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 46.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.38,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.5,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.6,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.50B: three-year average operating cash ~$0.80B − capex ~$0.18B − stock pay ~$0.05B, trimmed for tariffs."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.969,
+    "text": "$0.97B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.741,
+    "text": "$0.74B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.68,
+    "text": "$0.68B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Debt  •  $2.19B long-term debt.",
+   "Buybacks  •  diluted shares down to 46.0M from 47.9M a year ago.",
+   "Watch  •  EMEA weakness (-6%) and tariff costs.",
+   "Data note  •  no Q3 earnings release was found via SEC search; figures are from the 10-Q."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 46.0 diluted shares; no growth. TTM: operating cash $0.85B (FY25 $0.68B + 9M $0.26B − 9M $0.10B), capex $0.18B, stock pay $45M. Base uses the three-year average, not the TTM.",
+ "sources": "PVH Q3 2026 Form 10-Q (Dec 4, 2026), FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.8: price below Base and buybacks, against shrinking revenue, impairments and tariff risk. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

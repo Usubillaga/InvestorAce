@@ -1,0 +1,118 @@
+{
+ "ticker": "SIRI",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Sirius XM Holdings",
+ "headline": "Guidance raised twice and free cash ~$1.4B, but revenue is flat. After stock pay the price is ~1.0x Base.",
+ "price": 31.86,
+ "price_line": "$31.86  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1.60B",
+    "change": "~flat",
+    "tone": ""
+   },
+   {
+    "metric": "Subscriber revenue",
+    "value": "$1.50B",
+    "change": "slightly up",
+    "tone": "pos"
+   },
+   {
+    "metric": "Self-pay net adds",
+    "value": "~5,000",
+    "change": "+45,000 YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.78",
+    "change": "vs $0.84",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$1.45B",
+    "change": "vs $1.22B",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M capex",
+    "value": "$401M",
+    "change": "vs $509M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Pandora and Premium: ~5.5M self-pay subscribers, 38.8M monthly active users."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 363,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.4,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $1.20B: FY26 free cash guide ~$1.40B − ~$0.19B stock pay."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 1.015,
+    "text": "$1.02B"
+   },
+   {
+    "label": "FY25",
+    "value": 1.256,
+    "text": "$1.26B"
+   },
+   {
+    "label": "FY26 guide",
+    "value": 1.4,
+    "text": "~$1.40B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  revenue ~$8.55B; adjusted EBITDA ~$2.65B; free cash ~$1.40B.",
+   "Satellites  •  capex falls as the satellite build ends.",
+   "Watch  •  self-pay subscriber trend in cars.",
+   "Watch  •  debt load and buybacks vs. dividend."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 363 diluted shares; no growth. Stock pay: 9M $140M annualised to ~$0.19B. TTM operating cash $2.13B (FY25 $1.90B + 9M $1.45B − 9M $1.22B), capex $0.55B.",
+ "sources": "SiriusXM Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: strong cash and raised guidance, against flat revenue, high debt and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

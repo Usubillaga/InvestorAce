@@ -1,0 +1,118 @@
+{
+ "ticker": "PRG",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "PROG Holdings",
+ "headline": "GMV up 59% on Four and Purchasing Power, but the outlook was cut. After loan funding and stock pay the price is ~1.0x Base.",
+ "price": 44.76,
+ "price_line": "$44.76  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$725.8M",
+    "change": "+25.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Consolidated GMV",
+    "value": "$912.0M",
+    "change": "+58.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Progressive Leasing GMV",
+    "value": "$420.4M",
+    "change": "+2.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Four GMV",
+    "value": "$330.4M",
+    "change": "+102.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (cont. ops)",
+    "value": "$0.92",
+    "change": "vs $0.80",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$386.2M",
+    "change": "vs $389.9M",
+    "tone": ""
+   }
+  ],
+  "note": "Purchasing Power was acquired on Jan 2, 2026. Four’s pay-in-4 loans are funded in investing cash; the card treats them as operating."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 40.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.25,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.20B: TTM cash $0.33B − capex ~$0.02B − net loan funding ~$0.04B − stock pay $0.03B ≈ $0.25B, trimmed for credit risk."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.139,
+    "text": "$0.14B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.335,
+    "text": "$0.34B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.331,
+    "text": "$0.33B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 outlook  •  revenue and earnings ranges reduced (Oct 28).",
+   "Buyback  •  planned $100M accelerated repurchase in Q4.",
+   "Watch  •  credit losses at Four as it doubles in size.",
+   "Watch  •  lease-to-own demand from a pressured consumer."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 40.6 diluted shares; no growth. TTM operating cash $331M (FY25 $335M + 9M $386M − 9M $390M); 9M net funding of loans and other receivables $28M, annualised; stock pay $32M (FY25 $28.5M + 9M $25.0M − 9M $21.6M); capex estimated from 9M $13M.",
+ "sources": "PROG Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: fast GMV growth and buybacks, against a lowered outlook, rising credit exposure and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
