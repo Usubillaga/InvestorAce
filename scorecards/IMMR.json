@@ -1,0 +1,112 @@
+{
+ "ticker": "IMMR",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q1 FY27",
+ "name": "Immersion",
+ "headline": "Most reported cash flow belongs to Barnes & Noble Education, of which Immersion owns only 32.3%.",
+ "price": 6.88,
+ "price_line": "$6.88  •  Dec 11, 2026 (weekly close)  |  Q1 FY27 ended Jul 31, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$294.4M",
+    "change": "+0.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q1 operating cash",
+    "value": "$(43.6)M",
+    "change": "vs $(61.7)M",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 operating cash",
+    "value": "$59.1M",
+    "change": "FY",
+    "tone": ""
+   },
+   {
+    "metric": "Stock pay (Q1)",
+    "value": "$2.0M",
+    "change": "vs $4.4M",
+    "tone": "pos"
+   },
+   {
+    "metric": "BNED stake",
+    "value": "32.3%",
+    "change": "11.2M shares",
+    "tone": ""
+   }
+  ],
+  "note": "Q1 is BNED’s seasonal low; textbook cash comes in Q2. The 67.7% non-controlling interest is not Immersion’s."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 33.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.01,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.02,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.035,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base ≈ $0.02B: consolidated FY26 cash after capex and stock pay, mostly BNED’s, scaled down to Immersion’s economic share. Rough."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  consolidated",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY26",
+    "value": 0.059,
+    "text": "$0.06B"
+   },
+   {
+    "label": "Q1 FY26",
+    "value": -0.062,
+    "text": "$(0.06)B"
+   },
+   {
+    "label": "Q1 FY27",
+    "value": -0.044,
+    "text": "$(0.04)B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "No release  •  Q2 FY27 (Oct quarter) not yet filed when this card was made.",
+   "Data note  •  the scan used consolidated cash incl. the 67.7% minority; that gap is an artefact.",
+   "Watch  •  Immersion stand-alone cash and investments vs. BNED.",
+   "Watch  •  BNED’s back-to-school quarter."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 33.2 diluted shares; no growth. FY26 consolidated operating cash $59M, PP&E capex $16M; Base keeps about a third (Immersion’s share). Licensing cash and investments held at the parent are not valued separately.",
+ "sources": "Immersion Q1 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: the price is above a rough Base and the reported figures mostly belong to another company. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

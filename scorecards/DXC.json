@@ -1,0 +1,118 @@
+{
+ "ticker": "DXC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q2 FY27",
+ "name": "DXC Technology",
+ "headline": "Revenue still shrinking 4% a year, but after stock pay and asset financing the cash supports ~1.6x the price.",
+ "price": 14.58,
+ "price_line": "$14.58  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Sep 30, 2026",
+ "score": 6.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$3.03B",
+    "change": "-4.0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic revenue",
+    "value": "-4.0%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.15",
+    "change": "GAAP",
+    "tone": ""
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$0.67",
+    "change": "-20.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "H1 free cash flow",
+    "value": "$405M",
+    "change": "vs $337M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Bookings",
+    "value": "$2.4B",
+    "change": "TTM book-to-bill 1.0x",
+    "tone": ""
+   }
+  ],
+  "note": "Q2 operating cash fell 46.9% to $217M; Q2 free cash $91M vs $240M. The H1 gain came from Q1."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 162,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.28,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.38,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = TTM FCF $0.78B − $0.07B stock pay − ~$0.15B asset financing ≈ $0.56B, cut by a third for the 4% yearly decline ⇒ $0.38B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex, software and transition costs",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY26",
+    "value": 0.713,
+    "text": "$0.71B"
+   },
+   {
+    "label": "TTM Q2 FY27",
+    "value": 0.781,
+    "text": "$0.78B"
+   },
+   {
+    "label": "Base after deductions",
+    "value": 0.38,
+    "text": "$0.38B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  revenue $11.91–11.98B; non-GAAP EPS $2.25–2.50; free cash ~$0.6B.",
+   "Debt  •  $3.06B total debt.",
+   "Watch  •  whether bookings hold a 1.0x book-to-bill while revenue shrinks.",
+   "Watch  •  Q2 operating cash fell by almost half; Q3 must show it was timing."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 162 diluted shares; no growth. TTM = FY26 + H1 FY27 − H1 FY26: operating cash $1.29B, capex incl. software and transition costs $0.51B, stock pay $73M. Asset-financing and finance-lease repayments (~$146M/yr) are treated as capex.",
+ "sources": "DXC Q2 FY27 release (8-K EX-99.1, Oct 2026), Q2 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.4: price well under Base and an above-SMA trend, against shrinking revenue, a 20% fall in adjusted EPS and $3.1B debt. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

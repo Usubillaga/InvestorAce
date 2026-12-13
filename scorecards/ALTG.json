@@ -1,0 +1,118 @@
+{
+ "ticker": "ALTG",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Alta Equipment Group",
+ "headline": "Still loss-making, but EBITDA is rising and material-handling bookings jumped 67%. Cash flow is mostly working capital.",
+ "price": 6.83,
+ "price_line": "$6.83  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$417.4M",
+    "change": "-1.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic revenue",
+    "value": "-0.7%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Construction segment",
+    "value": "$253.8M",
+    "change": "+5.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net loss to common",
+    "value": "$(12.2)M",
+    "change": "Q3",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$(0.37)",
+    "change": "Q3",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$44.9M",
+    "change": "+7.7%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Material-handling bookings +67% YoY with a growing backlog. Adjusted net debt and floor-plan payables fell ~$20M in Q3."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 32.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.015,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.03,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.05,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.03B: TTM cash after rental and PP&E capex and stock pay is ~$0.06B, but much of it is fleet and inventory run-off."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  9M vs prior 9M and FY25",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.033,
+    "text": "$0.03B"
+   },
+   {
+    "label": "9M 2025",
+    "value": -0.001,
+    "text": "$(0.00)B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 0.059,
+    "text": "$0.06B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  adjusted EBITDA $165–170M (revised).",
+   "Rental fleet  •  rental capex 9M $13M vs $35M; the fleet shrank by ~$45M.",
+   "Watch  •  whether material-handling bookings turn into revenue in 2027.",
+   "Watch  •  floor-plan and debt load while net income stays negative."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 32.8 diluted shares; no growth. TTM operating cash $93M (FY25 $33M + 9M $59M − 9M $(1)M), rental capex $20M, PP&E capex ~$10M, stock pay $3M. Base halves that because fleet run-off cannot repeat.",
+ "sources": "Alta Q3 2026 release (8-K EX-99.1), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: price below Base and better bookings, against losses, heavy floor-plan debt and cash that comes from shrinking the fleet. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "PAGP",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Plains GP Holdings",
+ "headline": "The market scan showed an 82% gap from consolidated PAA cash. Valued on its own payout, PAGP trades above Base.",
+ "price": 25.19,
+ "price_line": "$25.19  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Adj. EBITDA (PAA)",
+    "value": "$847M",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. EBITDA attrib. to PAA",
+    "value": "$711M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Net income attrib. to PAA",
+    "value": "$363M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Operating cash (PAA)",
+    "value": "$669M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Distribution per unit",
+    "value": "$0.4175",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$2.04B",
+    "change": "-5%",
+    "tone": "neg"
+   }
+  ],
+  "note": "PAGP owns an interest in PAA and consolidates it; PAA cash is not PAGP shareholder cash. 198.1M Class A shares at Oct 30."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 198.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.3,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.331,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.36,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = $1.67 annualised payout × 198.1M Class A shares ≈ $0.33B, the cash a PAGP holder actually receives."
+ },
+ "chart": {
+  "title": "PAYOUT PER SHARE (ANNUALISED)",
+  "subtitle": "USD  |  quarterly distribution × 4",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025",
+    "value": 1.52,
+    "text": "$1.52"
+   },
+   {
+    "label": "Q3 2026",
+    "value": 1.67,
+    "text": "$1.67"
+   },
+   {
+    "label": "Base payout",
+    "value": 1.67,
+    "text": "$1.67",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  Adj. EBITDA attributable to PAA $2.88B ± $0.05B (on track).",
+   "Payout  •  $0.4175 per quarter, +10% YoY; ~7% yield on PAA units.",
+   "Data note  •  the scan used consolidated PAA cash flow; that gap is an artefact.",
+   "Watch  •  payout growth; Base assumes none."
+  ]
+ },
+ "footnote": "Value = annualised payout ÷ equity discount rate; no growth. No stock-pay deduction: the payout is already cash after all costs. 9M operating cash $2,042M vs $2,147M (PAA consolidated).",
+ "sources": "Plains Q3 2026 release (8-K EX-99.1), PAGP Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: steady 10% payout growth, but at $25.19 the stock prices in growth the Base does not assume. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

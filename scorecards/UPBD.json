@@ -1,0 +1,118 @@
+{
+ "ticker": "UPBD",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Upbound Group",
+ "headline": "Free cash doubled, but partly because Acima wrote 11% less business. Mid-cycle, the price is about at Base.",
+ "price": 31.78,
+ "price_line": "$31.78  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1,146M",
+    "change": "-1.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Acima revenue",
+    "value": "$584.7M",
+    "change": "-6.5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Acima GMV",
+    "value": "-11%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.58",
+    "change": "vs $0.22",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$1.01",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$120M",
+    "change": "> 2x YoY",
+    "tone": "pos"
+   }
+  ],
+  "note": "Brigit revenue grew ~37%; Rent-A-Center same-store sales +1.8%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 58.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.14,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.27,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.20B: TTM cash after capex, Brigit advances and stock pay is ~$0.30B, but lower lease buying inflates it."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.306,
+    "text": "$0.31B"
+   },
+   {
+    "label": "9M 2025",
+    "value": 0.264,
+    "text": "$0.26B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 0.457,
+    "text": "$0.46B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (narrowed)  •  revenue $4.68–4.78B; Q4 revenue $1.15–1.25B.",
+   "Watch  •  Acima GMV; growth would turn cash back into lease merchandise.",
+   "Watch  •  Brigit advances (9M $69M vs $48M) are treated as operating cost.",
+   "Watch  •  credit losses as rates and jobs change."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 58.8 diluted shares; no growth. TTM operating cash $499M, property capex $65M, Brigit cash advances ~$92M (9M $69M annualised), stock pay $46M.",
+ "sources": "Upbound Q3 2026 release (8-K EX-99.1, Oct 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: rising trend and strong cash, but cash comes partly from writing less business; the price is near Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
