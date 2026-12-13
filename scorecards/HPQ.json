@@ -1,0 +1,118 @@
+{
+ "ticker": "HPQ",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "HP Inc.",
+ "headline": "Revenue up 9.5% and $3.3B free cash, but the FY27 guide is cautious. After stock pay the price is ~1.0x Base.",
+ "price": 28.39,
+ "price_line": "$28.39  •  Dec 11, 2026 (weekly close)  |  Q4 FY26 ended Oct 31, 2026",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "FY26 net revenue",
+    "value": "$60.5B",
+    "change": "+9.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 net revenue",
+    "value": "$16.0B",
+    "change": "+9.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 diluted EPS (GAAP)",
+    "value": "$2.62",
+    "change": "-1.1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "FY26 non-GAAP EPS",
+    "value": "$3.33",
+    "change": "vs $3.12",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 free cash flow",
+    "value": "$3.33B",
+    "change": "+13.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 free cash flow",
+    "value": "$0.80B",
+    "change": "-45.9%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Both EPS figures include $0.26 of tariff refunds."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 919,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.55,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.9,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $2.55B: FY27 free cash guide $2.9–3.1B − ~$0.45B stock pay."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  company definition",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 2.93,
+    "text": "$2.93B"
+   },
+   {
+    "label": "FY26",
+    "value": 3.33,
+    "text": "$3.33B"
+   },
+   {
+    "label": "FY27 guide mid",
+    "value": 3.0,
+    "text": "~$3.0B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  non-GAAP EPS $3.15–3.45; free cash $2.9–3.1B.",
+   "Q1 FY27 guide  •  non-GAAP EPS $0.66–0.76.",
+   "Watch  •  “continued cost and demand pressures” (CFO, FY27 outlook).",
+   "Watch  •  print decline and the dividend (~$1.1B/yr)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 919 diluted shares; no growth. Stock pay: FY25 $474M; FY26 about $0.43B (9M $389M vs $432M). FY26 operating cash $4.0B.",
+ "sources": "HP Q4 FY26 release (8-K EX-99.1, Nov 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: high cash yield and buybacks, against cost pressure, a flat FY27 guide and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

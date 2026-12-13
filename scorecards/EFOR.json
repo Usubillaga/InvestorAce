@@ -1,0 +1,118 @@
+{
+ "ticker": "EFOR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Everforth (formerly ASGN)",
+ "headline": "Earnings and cash are down sharply, but even mid-cycle cash after stock pay puts the price at ~0.7x Base.",
+ "price": 37.18,
+ "price_line": "$37.18  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 6.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.031B",
+    "change": "+2.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross profit",
+    "value": "$291.6M",
+    "change": "-1.8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$23.1M",
+    "change": "vs $38.1M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.56",
+    "change": "vs $0.87",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$129.4M",
+    "change": "vs $225.6M",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M acquisitions",
+    "value": "$283.6M",
+    "change": "cash",
+    "tone": ""
+   }
+  ],
+  "note": "ASGN renamed itself Everforth on Apr 24, 2026. IT staffing and consulting; buybacks fell to $50.5M from $105.9M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 41.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.22,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.28,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.22B: four-year average operating cash ~$0.35B − capex ~$0.04B − stock pay ~$0.05B, trimmed for weak demand."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.4,
+    "text": "$0.40B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.328,
+    "text": "$0.33B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.232,
+    "text": "$0.23B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Debt  •  acquisition paid in cash; debt repayments $283M in 9M.",
+   "Watch  •  IT-staffing demand and AI substitution.",
+   "Watch  •  whether operating cash recovers from the 9M drop.",
+   "Data note  •  no Q3 earnings release was found via SEC search; figures are from the 10-Q."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 41.1 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $232M, capex $36M, stock pay $53M ⇒ ~$0.14B. Base uses the multi-year average.",
+ "sources": "Everforth Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.0: price well under Base, against falling earnings, weak cash this year and a stage-1 trend. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

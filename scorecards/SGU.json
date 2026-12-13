@@ -1,0 +1,118 @@
+{
+ "ticker": "SGU",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "FY26",
+ "name": "Star Group, L.P.",
+ "headline": "A cold winter lifted volume and EBITDA. Distributable cash supports a value near the price, ~0.95x Base.",
+ "price": 12.84,
+ "price_line": "$12.84  •  Dec 11, 2026 (weekly close)  |  FY26 ended Sep 30, 2026",
+ "score": 5.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "FY26 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$2.0B",
+    "change": "+9.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 revenue",
+    "value": "$293.5M",
+    "change": "+18.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Oil and propane volume",
+    "value": "+2.7%",
+    "change": "FY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": ">$152M",
+    "change": "+~12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$112.7M",
+    "change": "+$39.2M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash",
+    "value": "$69.1M",
+    "change": "vs $71.0M",
+    "tone": ""
+   }
+  ],
+  "note": "Net income includes a $43.0M gain on derivative fair values. Results depend heavily on winter temperatures."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 32.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.035,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.045,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.055,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.045B: FY26 operating cash $69M − capex $18M ≈ $52M, trimmed for weather. No stock-pay line found: nothing deducted."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.071,
+    "text": "$0.07B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.069,
+    "text": "$0.07B"
+   },
+   {
+    "label": "Base FCF",
+    "value": 0.045,
+    "text": "$0.05B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27  •  maintenance capex ~$12.9M planned.",
+   "Units  •  32.8M common units at Nov 30, 2026.",
+   "Watch  •  winter temperatures in the Northeast.",
+   "Watch  •  customer attrition as homes switch from oil heat."
+  ]
+ },
+ "footnote": "Value = FCF ÷ equity discount rate ÷ 32.8M units; no growth. No stock-pay line was found, so no deduction is made and the card says so. FY26 capex $17.5M.",
+ "sources": "Star Group FY26 release (8-K EX-99.1, Dec 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.6: weather-helped year and a price near Base, against a slowly shrinking heating-oil customer base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

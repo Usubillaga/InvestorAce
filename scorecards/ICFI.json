@@ -1,0 +1,118 @@
+{
+ "ticker": "ICFI",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "ICF International",
+ "headline": "Federal work stabilising, cash up sharply this year. After stock pay the price is ~1.05x Base.",
+ "price": 80.02,
+ "price_line": "$80.02  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$470.5M",
+    "change": "+1.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$54.2M",
+    "change": "11.5% margin",
+    "tone": "pos"
+   },
+   {
+    "metric": "Federal revenue",
+    "value": "sequential",
+    "change": "+3.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M net income",
+    "value": "$79.2M",
+    "change": "vs $74.3M",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$131.7M",
+    "change": "vs $66.2M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "18.1M",
+    "change": "vs 18.5M",
+    "tone": "pos"
+   }
+  ],
+  "note": "About half of revenue comes from federal government clients."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 18.1,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.1,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.13,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.15,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.13B: four-year average operating cash ~$0.17B − capex $0.02B − stock pay $0.02B."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.172,
+    "text": "$0.17B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.142,
+    "text": "$0.14B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.207,
+    "text": "$0.21B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  non-GAAP EPS midpoint maintained on lower revenue.",
+   "Watch  •  federal budget and contract cuts.",
+   "Watch  •  energy-efficiency programmes with utilities.",
+   "Buybacks  •  $33M in 9M."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 18.1 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $207M, capex and software $21M, stock pay $18M.",
+ "sources": "ICF Q3 2026 release (8-K EX-99.1, Oct 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: stable cash, against federal-spending risk and a price slightly above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "THC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Tenet Healthcare",
+ "headline": "Outlook raised again, but ~$0.8B a year goes to minority partners. After that and stock pay the price is ~1.15x Base.",
+ "price": 283.36,
+ "price_line": "$283.36  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net operating revenues",
+    "value": "$5.63B",
+    "change": "+6.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$1.355B",
+    "change": "+23.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ambulatory (USPI) EBITDA",
+    "value": "$537M",
+    "change": "+9.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$12.41",
+    "change": "vs $3.86",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$6.64",
+    "change": "+79.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$3.51B",
+    "change": "vs $2.81B",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP EPS includes one-off items; adjusted EPS $6.64. 9M distributions to minority partners $614M; buybacks $1.6B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 80.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.6,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.4,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $2.0B: FY26 adjusted FCF guide ~$3.0B − ~$0.8B paid to minority partners − ~$0.13B stock pay."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 2.047,
+    "text": "$2.05B"
+   },
+   {
+    "label": "FY25",
+    "value": 3.54,
+    "text": "$3.54B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 4.238,
+    "text": "$4.24B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  adjusted EBITDA $5.05–5.20B; adjusted FCF $2.825–3.125B.",
+   "Capex  •  FY26 plan $0.7–0.8B; 9M $546M.",
+   "Watch  •  Medicaid and exchange-subsidy changes in 2027.",
+   "Watch  •  minority-partner payouts and debt."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 80.6 diluted shares; no growth. TTM operating cash $4.24B, capex $0.91B, minority distributions ~$0.82B (9M $614M vs $585M, FY25 estimated), stock pay ~$0.13B.",
+ "sources": "Tenet Q3 2026 release (8-K EX-99.1, Oct 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: strong ambulatory growth and buybacks, against minority leakage, policy risk and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "SBH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "Sally Beauty Holdings",
+ "headline": "Flat sales, rising EPS and buybacks. After capex and stock pay the price is about at Base.",
+ "price": 17.57,
+ "price_line": "$17.57  •  Dec 11, 2026 (weekly close)  |  Q4 FY26 ended Sep 30, 2026",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "FY26 net sales",
+    "value": "$3.73B",
+    "change": "+0.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 net sales",
+    "value": "$953M",
+    "change": "+0.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 diluted EPS",
+    "value": "$0.60",
+    "change": "+22%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 diluted EPS (GAAP)",
+    "value": "up 7%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 operating cash",
+    "value": "$323M",
+    "change": "vs $275M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 free cash flow",
+    "value": "$47M",
+    "change": "Q4",
+    "tone": ""
+   }
+  ],
+  "note": "Q4 term-loan repayment $20M and buybacks $42M. FY27 guidance in line with the company’s financial algorithm."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 98.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.13,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.17,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.17B: FY26 operating cash $0.32B − capex $0.11B − stock pay $0.02B ≈ $0.19B, trimmed for flat sales."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.247,
+    "text": "$0.25B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.275,
+    "text": "$0.27B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.323,
+    "text": "$0.32B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  in line with the company’s financial algorithm (Nov 10).",
+   "Capex  •  FY26 $112M vs $102M.",
+   "Watch  •  comparable sales near zero.",
+   "Watch  •  debt paydown vs. buybacks."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 98.8 diluted shares; no growth. FY26: operating cash $323M, capex $112M, stock pay $24M.",
+ "sources": "Sally Beauty Q4 FY26 release (8-K EX-99.1, Nov 10, 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: steady cash and buybacks, against flat sales and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
