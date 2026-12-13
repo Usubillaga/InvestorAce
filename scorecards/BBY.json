@@ -1,0 +1,118 @@
+{
+ "ticker": "BBY",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY27",
+ "name": "Best Buy",
+ "headline": "Comparable sales +6.1%, the best in five years, and guidance raised. On mid-cycle cash the price is ~1.6x Base.",
+ "price": 97.54,
+ "price_line": "$97.54  •  Dec 11, 2026 (weekly close)  |  Q3 FY27 ended Oct 31, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$10.24B",
+    "change": "+5.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "+6.1%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Domestic online comps",
+    "value": "+10.8%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.66",
+    "change": "vs $0.66",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.62",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. operating margin",
+    "value": "4.4%",
+    "change": "+40 bp",
+    "tone": "pos"
+   }
+  ],
+  "note": "Prior-year GAAP EPS carried restructuring and other charges. 9M operating cash $1.56B vs $0.68B is mostly holiday inventory timing."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 212.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.85,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.6,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base $1.2B: FY24–26 average FCF after stock pay ($0.97B), lifted for the stronger FY27."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.53,
+    "text": "$0.53B"
+   },
+   {
+    "label": "FY25",
+    "value": 1.253,
+    "text": "$1.25B"
+   },
+   {
+    "label": "FY26",
+    "value": 1.119,
+    "text": "$1.12B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (raised)  •  revenue $43.0–43.3B; adj. EPS $6.90–7.05.",
+   "Q4 implied  •  comps +2.0–4.0%; adj. op. margin 4.9–5.1%.",
+   "Watch  •  whether the computing and phone upgrade cycle lasts into FY28.",
+   "Watch  •  dividends ($0.80B a year) vs. free cash."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 212.4 diluted shares; no growth. FY26: operating cash $1,962M, capex $704M, stock pay $139M. TTM ≈ $2.0B is inflated by working capital.",
+ "sources": "Best Buy Q3 FY27 release (8-K EX-99, Nov 24, 2026), Q3 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: strong comps and raised guidance, against thin retail margins and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

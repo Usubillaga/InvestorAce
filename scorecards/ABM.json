@@ -1,0 +1,118 @@
+{
+ "ticker": "ABM",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY26",
+ "name": "ABM Industries",
+ "headline": "Record revenue and free cash guidance raised to ~$210M. After stock pay and leases the price is ~1.7x Base.",
+ "price": 53.5,
+ "price_line": "$53.50  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Jul 31, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$2.3B",
+    "change": "+4.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic growth",
+    "value": "+2.1%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.84",
+    "change": "vs $0.67",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.04",
+    "change": "vs $0.82",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$139.6M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$199.6M",
+    "change": "vs $42M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Technical Solutions was hit by project deferrals. A new $300M receivables facility supports cash and lower debt."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 59.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.17,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.24,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base $0.17B: FY26 free cash guide ~$210M − ~$36M stock pay − ~$5M finance leases; FY23–25 averaged ~$0.13B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  after capex, stock pay and finance leases",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.157,
+    "text": "$0.16B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.133,
+    "text": "$0.13B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.113,
+    "text": "$0.11B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  adj. EPS $3.95–4.10; operating cash ~$300M.",
+   "Q4 FY26 results  •  due in December.",
+   "Watch  •  whether deferred ATS projects land in Q4.",
+   "Watch  •  how much cash the receivables facility pulls forward."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 59.0 diluted shares; no growth. FY25: operating cash $234.4M, capex $79.3M, stock pay $38.0M, finance leases $4.5M.",
+ "sources": "ABM Q3 FY26 release (8-K EX-99.1, Sep 8, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: steady growth and better cash, against a long record of cash below earnings and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

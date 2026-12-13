@@ -1,0 +1,118 @@
+{
+ "ticker": "MH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q2 FY27",
+ "name": "McGraw Hill",
+ "headline": "Revenue fell 5.5% on weaker math adoptions, but digital grew. On cash after stock pay and leases the price is ~1.0x Base.",
+ "price": 12.74,
+ "price_line": "$12.74  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$632.2M",
+    "change": "-5.5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Digital revenue",
+    "value": "$361.4M",
+    "change": "+2.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Re-occurring revenue",
+    "value": "$414.1M",
+    "change": "-2.0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$86.4M",
+    "change": "vs $105.3M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$250.6M",
+    "change": "39.6% margin",
+    "tone": ""
+   },
+   {
+    "metric": "Debt paid down",
+    "value": "$50M",
+    "change": "in Q2",
+    "tone": "pos"
+   }
+  ],
+  "note": "Remaining performance obligation $1.79B. Gross debt cut ~$700M since the IPO; net leverage aiming for 2.0–2.5x."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 191.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.18,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.26,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.34,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.26B: TTM cash after capex, finance leases and stock pay ≈ $0.24B, lifted for lower interest as debt is repaid."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years ending March",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.236,
+    "text": "$0.24B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.646,
+    "text": "$0.65B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.331,
+    "text": "$0.33B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (reaffirmed)  •  revenue $2,115–2,175M; adj. EBITDA $750–790M.",
+   "Disclosure  •  MH names Anthropic, maker of the model writing this card, as a partner.",
+   "Watch  •  math adoption cycle and FY28 growth claim.",
+   "Watch  •  stock pay: $33.7M in IPO year FY26, $5.5M in H1 FY27."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 191.3 diluted shares; no growth. TTM = FY26 + H1 FY27 − H1 FY26: operating cash $353M, capex $97M, stock pay $8M, finance leases ~$6M. Stock pay is unusually low after the IPO year.",
+ "sources": "McGraw Hill Q2 FY27 release (8-K EX-99.1, Nov 5, 2026), Q2 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: high margins, recurring digital revenue and debt paydown, against falling revenue, leverage and a price at Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "TNET",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "TriNet Group",
+ "headline": "Earnings beat, but worksite employees fell 11% and revenue 5%. The price is ~1.2x Base.",
+ "price": 60.79,
+ "price_line": "$60.79  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1.2B",
+    "change": "-5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Professional service rev.",
+    "value": "$157M",
+    "change": "-7%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Worksite employees",
+    "value": "~295K",
+    "change": "-11%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.65",
+    "change": "vs $0.70",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.94",
+    "change": "vs $1.11",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$243M",
+    "change": "+27%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Company: customer retention improved and new sales grew again. Insurance cost ratio 89% (90% a year ago)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 45.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.22,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.3,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.22B: TTM operating cash $378M − capex $92M − stock pay $67M ≈ $0.22B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.405,
+    "text": "$0.41B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.136,
+    "text": "$0.14B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.169,
+    "text": "$0.17B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (reaffirmed)  •  revenue $4.75–4.90B; adj. EPS $4.50–5.10, top end expected.",
+   "FY26 diluted EPS  •  $2.85–3.35.",
+   "Watch  •  worksite employees in the fall selling season.",
+   "Watch  •  health-insurance cost ratio."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 45.8 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025. FY23 cash was lifted by insurance timing.",
+ "sources": "TriNet Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: cash and buybacks, against a shrinking customer base and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
