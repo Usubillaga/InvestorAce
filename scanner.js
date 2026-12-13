@@ -51,8 +51,8 @@
   const regimes = data.regimes || Object.keys(regimeName);
   const currentRegime = data.current_regime;
   const candidates = market.candidates || [];
-  const universeControls = ['query','band','sector','currency','holdings','minimum','review','regime'];
-  const marketControls = ['m-query','m-band','m-sector','m-quality','m-holdings','m-cap','m-minimum','m-regime'];
+  const universeControls = ['query','band','sector','currency','holdings','minimum','review','stage','regime'];
+  const marketControls = ['m-query','m-band','m-sector','m-quality','m-holdings','m-cap','m-minimum','m-stage','m-regime'];
   let view = candidates.length ? 'market' : 'universe';
   let selected = [];
   let activeDetail = null;
@@ -148,8 +148,11 @@
     const cap = Number($('m-cap').value), minimum = Number($('m-minimum').value);
     return candidates.filter(c => {
       if (query && !`${c.ticker} ${c.name} ${c.sector} ${c.sic_description}`.toLocaleLowerCase('de-DE').includes(query)) return false;
-      if (band === 'positive' && !(c.score !== null && c.score >= 7)) return false;
-      if (!['all','positive'].includes(band) && c.band !== band) return false;
+      const stage = $('m-stage').value;
+      if (stage === 'priority' && !c.priority) return false;
+      if (stage === '12' && ![1,2].includes(c.stage)) return false;
+      if (stage !== 'priority' && band === 'positive' && !(c.score !== null && c.score >= 7)) return false;
+      if (stage !== 'priority' && !['all','positive'].includes(band) && c.band !== band) return false;
       if (sector !== 'all' && c.sector !== sector) return false;
       if (holdings === 'new' && c.in_universe) return false;
       if (holdings === 'held' && !c.in_universe) return false;
@@ -166,7 +169,7 @@
     const regime = $('m-regime').value;
     const held = c.in_universe ? ` · im Universum${c.universe_score !== null && c.universe_score !== undefined ? ' (Modell ' + num(c.universe_score) + ')' : ''}` : '';
     return `<tr>
-      <td><span class="ticker">${esc(c.ticker)}</span><span class="subline">${esc(c.name)}</span><span class="subline">${esc(c.sector)} · ${esc(c.exchange)}${esc(held)}</span></td>
+      <td><span class="ticker">${esc(c.ticker)}</span><span class="subline">${esc(c.name)}</span><span class="subline">${esc(c.sector)} · ${esc(c.exchange)}${esc(held)}</span>${stageText(c,'unter 8%-Szenario-Basis')}</td>
       <td><span class="score">${num(c.score)}</span> / 10<br>${badge(prelim(c.band))}<span class="subline">${c.rank_eligible ? 'Vorscore · Gegenprüfung offen' : 'Score ausgesetzt · Daten prüfen'}</span><span class="subline">${num(c.coverage_weight*100,0)} % Scoregewicht berechenbar</span></td>
       <td>${num(c.price)} USD<span class="subline">${c.quote_status === 'DATED' ? 'Schluss ' + esc(day(c.price_date)) : esc({STALE:'Kurs veraltet',FUTURE:'Zukünftiges Kursdatum',TIME_UNKNOWN:'Kursdatum fehlt',MISSING:'Kurs fehlt'}[c.quote_status] || c.quote_status)}</span><span class="subline">Marktwert ${esc(money(c.metrics.market_cap))}</span></td>
       <td><span class="kv">Umsatz ${esc(signed(c.metrics.growth_pct))}</span><span class="kv">Op.-Marge ${esc(pct(c.metrics.operating_margin_pct))}</span><span class="kv">FCF-Rendite ${esc(pct(c.metrics.fcf_yield_pct))}</span><span class="kv">8%-Szenario/Kurs ${esc(pct(c.metrics.cover_pct, 0))}</span><span class="subline">${esc(c.basis)} bis ${esc(day(c.period_end))}</span></td>
@@ -225,8 +228,13 @@
       const band = $('band').value;
       const normalized={'Hold positiv':'Hold Positive','Hold negativ':'Hold Negative'}[band]||band;
       const score=r.card_override?r.card_override.score:opportunityScore(r);
-      if (band === 'positive' && !(score !== null && score >= 7)) return false;
-      if (!['all','positive'].includes(band) && (r.opportunity?opportunityBand(r)!==normalized:r.model_band!==band)) return false;
+      const stage = $('stage').value;
+      if (stage === 'priority' && !r.priority) return false;
+      if (stage === '12' && ![1,2].includes(r.stage)) return false;
+      if (stage !== 'priority') {
+        if (band === 'positive' && !(score !== null && score >= 7)) return false;
+        if (!['all','positive'].includes(band) && (r.opportunity?opportunityBand(r)!==normalized:r.model_band!==band)) return false;
+      }
       if ($('sector').value !== 'all' && r.sector !== $('sector').value) return false;
       if ($('currency').value !== 'all' && r.currency !== $('currency').value) return false;
       if ($('holdings').value === 'new' && r.held_in_snapshot) return false;
@@ -235,14 +243,19 @@
       if ($('review').value === 'issues' && !r.issues.length) return false;
       if ($('review').value === 'notes' && !r.thesis) return false;
       return true;
-    }).sort((a,b)=>(opportunityRank(b)??-1)-(opportunityRank(a)??-1)||
+    }).sort((a,b)=>(!!b.priority)-(!!a.priority)||(opportunityRank(b)??-1)-(opportunityRank(a)??-1)||
       (!a.opportunity?.label)-(!b.opportunity?.label)||a.ticker.localeCompare(b.ticker));
+  }
+  function stageText(r, below='unter Basiswert') {
+    if(!r.stage&&!r.below_base) return '';
+    const st=r.stage?`Weinstein Stufe ${r.stage}`:'Stufe unbekannt';
+    return `<span class="subline${r.priority?' priority':''}">${r.priority?'★ ':''}${esc(st)}${r.below_base?' · '+pct(Math.abs(r.base_gap_pct))+' '+esc(below):''}</span>`;
   }
   function universeRow(r) {
     const fresh = candidates.find(c => c.universe_key === r.ticker);
     if(r.opportunity){
       const o=r.opportunity,m=o.metrics||{};
-      return `<tr data-opportunity="${esc(r.ticker)}"><td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.sector)} · ${esc(profileText(o))}${r.held_in_snapshot?' · Bestand':''}</span></td>
+      return `<tr data-opportunity="${esc(r.ticker)}"><td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.sector)} · ${esc(profileText(o))}${r.held_in_snapshot?' · Bestand':''}</span>${stageText(r)}</td>
         <td><span class="score" data-opportunity-field="score">${scoreText(o)}</span> /10<br>${r.card_override?`${badge(r.card_override.label)} <b>${num(r.card_override.score,1)}</b><span class="subline">Karte · Eigentümerentscheidung, nicht getestet</span><span class="subline card-overruled">Modell (überstimmt): `:''}<span data-opportunity-field="label">${badge(o.label || (o.valuation_input_conflicts?.length ? 'Bewertung blockiert' : null))}</span>${r.card_override?'</span>':''}<span class="subline">Automatisches Signal · v18</span><span class="subline">Altmodell: ${num(r.model_score)} · ${esc(r.model_band||'—')}</span></td>
         <td>${num(r.price)} ${esc(r.currency)}<span class="subline">${esc(date(r.quote_observed_at))}</span><span class="subline">KGV ${num(m.valuation_pe,1)} · FCF ${pct(m.fcf_yield_pct)}</span></td>
         <td><span class="pending">${status(r)}</span><span class="subline">Operative Marge ${pct(m.operating_margin_pct)} · ${r.issues.length} Prüfpunkte</span></td>
@@ -250,7 +263,7 @@
         <td><button class="open-detail" data-ticker="${esc(r.ticker)}">Analyse ↗</button></td></tr>`;
     }
     return `<tr>
-      <td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.listing)} · ${esc(r.sector)}${r.held_in_snapshot ? ' · Bestand im Datensatz' : ''}</span></td>
+      <td><span class="ticker">${esc(r.ticker)}</span><span class="subline">${esc(r.issuer)}</span><span class="subline">${esc(r.listing)} · ${esc(r.sector)}${r.held_in_snapshot ? ' · Bestand im Datensatz' : ''}</span>${stageText(r)}</td>
       <td><span class="score">${num(r.model_score)}</span> / 10<br>${badge(r.model_band)}<span class="subline">${r.rating ? 'Prüfstatus separat beachten' : 'Modell · ungeprüft'}</span>${r.raw_score !== null && r.raw_score !== undefined ? '<span class="subline">Archivierter Rechenwert: ' + num(r.raw_score) + '</span>' : ''}${fresh ? '<span class="subline">Neuer Marktscreen: ' + (fresh.score === null ? 'Datenprüfung offen' : num(fresh.score) + ' · andere Methode') + '</span>' : ''}</td>
       <td>${num(r.price)} ${esc(r.currency)}<span class="subline">${r.quote_status === 'DATED' ? esc(date(r.quote_observed_at)) : 'Kursdatum: ' + esc({TIME_UNKNOWN:'unbekannt',STALE:'veraltet',MISSING:'fehlend',FUTURE:'ungültig'}[r.quote_status])}</span></td>
       <td><span class="pending">${status(r)}</span><span class="subline">${r.issues.length} offene Prüfpunkte</span><span class="subline">Quelle: ${r.source_status === 'SOURCE_CHECKED' ? 'geprüft, Bewertung offen' : 'Prüfung unvollständig'}</span></td>
@@ -499,14 +512,14 @@
     render();
     let header, rows, name;
     if (view === 'market') {
-      header = ['Ticker','Unternehmen','Sektor','Börse','Screening-Score','Band (ungeprüft)','Kurs USD','Kursdatum','Marktwert USD','Umsatzwachstum %','Op.-Marge %','FCF-Marge %','FCF-Rendite %','8%-Szenario/Kurs %','Nettoverschuldung/EBITDA','Im Universum','Basis','Periodenende','Scan','Prüfstatus','Abdeckung Gewicht','Kursstatus','Offene Prüfpunkte'];
-      rows = selected.map(c => [c.ticker,c.name,c.sector,c.exchange,c.score,c.band,c.price,c.price_date,c.metrics.market_cap,c.metrics.growth_pct,c.metrics.operating_margin_pct,c.metrics.fcf_margin_pct,c.metrics.fcf_yield_pct,c.metrics.cover_pct,c.metrics.nd_ebitda,c.in_universe ? 'ja' : 'nein',c.basis,c.period_end,market.as_of,c.review_status,c.coverage_weight,c.quote_status,c.flags.join(' | ')]);
+      header = ['Ticker','Unternehmen','Sektor','Börse','Screening-Score','Band (ungeprüft)','Kurs USD','Kursdatum','Marktwert USD','Umsatzwachstum %','Op.-Marge %','FCF-Marge %','FCF-Rendite %','8%-Szenario/Kurs %','Nettoverschuldung/EBITDA','Im Universum','Basis','Periodenende','Scan','Prüfstatus','Abdeckung Gewicht','Kursstatus','Offene Prüfpunkte','Weinstein-Stufe','Unter 8%-Szenario-Basis','Priorität'];
+      rows = selected.map(c => [c.ticker,c.name,c.sector,c.exchange,c.score,c.band,c.price,c.price_date,c.metrics.market_cap,c.metrics.growth_pct,c.metrics.operating_margin_pct,c.metrics.fcf_margin_pct,c.metrics.fcf_yield_pct,c.metrics.cover_pct,c.metrics.nd_ebitda,c.in_universe ? 'ja' : 'nein',c.basis,c.period_end,market.as_of,c.review_status,c.coverage_weight,c.quote_status,c.flags.join(' | '),c.stage??'',c.below_base?'ja':'nein',c.priority?'ja':'nein']);
       name = 'InvestorAce_Marktscan.csv';
     } else {
       header = ['Ticker','Listing','Unternehmen','Modellscore','Modellband ungeprüft','Aktuelle Einstufung','Währung','Sektor','Prüfstatus','Offene Prüfpunkte','Datenaufnahme'];
       rows = selected.map(r => [r.ticker,r.listing,r.issuer,r.opportunity?scoreText(r.opportunity):r.model_score,opportunityBand(r),r.rating||'ungeprüft',r.currency,r.sector,r.review_status,r.issues.map(x => x.message).join(' | '),data.captured_at,
-        profileText(r.opportunity),r.opportunity?.current_regime,r.opportunity?fitText(r.opportunity,r.opportunity.current_regime):'',r.opportunity?.schema]);
-      header.push('Aktientyp','Aktuelles Regime','Regime-Fit /100','Chancenmodell');
+        profileText(r.opportunity),r.opportunity?.current_regime,r.opportunity?fitText(r.opportunity,r.opportunity.current_regime):'',r.opportunity?.schema,r.stage??'',r.below_base?'ja':'nein',r.priority?'ja':'nein']);
+      header.push('Aktientyp','Aktuelles Regime','Regime-Fit /100','Chancenmodell','Weinstein-Stufe','Unter Basiswert','Priorität');
       name = 'InvestorAce_Aktienideen.csv';
     }
     download('﻿' + [header,...rows].map(row => row.map(csv).join(';')).join('\r\n'), name, 'text/csv;charset=utf-8;');

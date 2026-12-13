@@ -174,6 +174,8 @@ def audit_market_candidate(item, as_of):
             price=row.get('price')), calc['sub'])
     if quote_status != 'DATED':
         row['price'] = None
+    row.update(market_universe.stage_priority(row.get('trend_40w'), row.get('price'),
+                                              metrics.get('ngv_per_share')))
     return row
 
 
@@ -189,6 +191,8 @@ def refresh_market_prices(document, quotes, *, as_of=None):
         quote = quotes.get(row.get('yahoo') or row['ticker'])
         if quote:
             row.update(price=quote.get('price'), price_date=quote.get('date'))
+            if quote.get('trend_40w') is not None:
+                row['trend_40w'] = quote['trend_40w']
         else:
             failures.append(row['ticker'])
             row.update(price=None, price_date=None)
@@ -227,7 +231,8 @@ def market_section(market, record, as_of, repository=None):
         candidates.append(dict(item, universe_key=key, in_universe=key is not None,
                                universe_score=number((record.get(key) or {}).get('score')) if key else None,
                                add_url=None if key else add_ticker_url(item['ticker'], repository)))
-    candidates.sort(key=lambda r: (r['score'] is None, -(r['score'] or 0),
+    # Display order: Weinstein Stage 1/2 below the base first, then the unchanged score order.
+    candidates.sort(key=lambda r: (not r['priority'], r['score'] is None, -(r['score'] or 0),
                                    -(r['selection_score'] or 0), r['ticker']))
     status = 'STALE' if age > timedelta(days=market_universe.MAX_SCAN_AGE_DAYS) else 'OK'
     # How far the mechanical screening score sits from the curated model score on the
@@ -251,6 +256,19 @@ def market_section(market, record, as_of, repository=None):
                 audit=dict(complete=sum(c['rank_eligible'] for c in candidates),
                            blocked=sum(not c['rank_eligible'] for c in candidates),
                            stale_quotes=sum(c['quote_status'] != 'DATED' for c in candidates)))
+
+
+PRIORITY_STAGES = (1, 2)
+
+
+def _stage_priority(raw, price, base, quote_status):
+    """Weinstein stage from the frozen 40-week trend and whether the dated quote is below the base."""
+    trend = raw.get('trend_40w') if isinstance(raw.get('trend_40w'), dict) else {}
+    stage = trend.get('stage') if trend.get('stage') in (1, 2, 3, 4) else None
+    below = (quote_status == 'DATED' and price is not None and base is not None and base > 0
+             and price < base)
+    return dict(stage=stage, below_base=below, base_gap_pct=round((price / base - 1) * 100, 1) if below else None,
+                priority=bool(below and stage in PRIORITY_STAGES))
 
 
 def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repository=None):
@@ -362,7 +380,11 @@ def build_scan(record, *, as_of=None, notes=None, run_id=None, market=None, repo
                                         if rows[-1]['opportunity'] else '')
         rows[-1]['pdf_urls'] = pdf_urls(ticker)
         rows[-1]['card_override'] = card_overrides.get(ticker)
-    rows.sort(key=lambda row: (-(row['model_score'] if row['model_score'] is not None else -1), row['ticker']))
+        rows[-1].update(_stage_priority(raw, rows[-1]['price'], archived['ngv'], quote_status))
+    # Display order only: Weinstein Stage 1/2 names quoted below their no-growth base come first,
+    # each group keeps the score order. Trading rules and scores are untouched.
+    rows.sort(key=lambda row: (not row['priority'],
+                               -(row['model_score'] if row['model_score'] is not None else -1), row['ticker']))
     scan = dict(schema=VERSION, generated_at=as_of.isoformat(),
         captured_at=captured.isoformat(), run_id=run_id,
         model_source_sha256=evidence.get('model_source_sha256'), models=record.get('_models', {}),

@@ -478,6 +478,59 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(mu.validate_payload(payload, now=NOW), [])
         json.dumps(payload, allow_nan=False)
 
+    def test_stage_1_2_below_base_is_kept_beyond_the_score_limit(self):
+        def staged(stage):
+            def prices(symbols):
+                out = fake_prices(symbols)
+                for quote in out.values():
+                    quote['trend_40w'] = dict(stage=stage)
+                return out
+            return prices
+        for stage, kept in ((2, ['ALFA']), (1, ['ALFA']), (3, []), (4, [])):
+            payload = mu.run(sec=FakeSec(market_routes()), prices=staged(stage), universe={'ADBE'},
+                             today=TODAY, now=NOW, log=lambda *_: None, keep=0)
+            self.assertEqual([c['ticker'] for c in payload['candidates']], kept, stage)
+            self.assertEqual(mu.validate_payload(payload, now=NOW), [])
+        alfa = mu.run(sec=FakeSec(market_routes()), prices=staged(2), universe={'ADBE'},
+                      today=TODAY, now=NOW, log=lambda *_: None)['candidates'][0]
+        self.assertEqual((alfa['stage'], alfa['below_base'], alfa['priority']), (2, True, True))
+        self.assertEqual(alfa['trend_40w'], {'stage': 2})
+        self.assertEqual(alfa['base_gap_pct'], -71.8)
+
+    def test_stage_candidate_beyond_shortlist_requires_supported_base(self):
+        baseline = self.run_scan(shortlist=1, keep=1)
+        self.assertEqual([c['ticker'] for c in baseline['candidates']], ['ADBE'])
+
+        def prices(symbols):
+            quotes = fake_prices(symbols)
+            quotes['ALFA']['trend_40w'] = {'stage': 2}
+            return quotes
+
+        for supported in (True, False):
+            with self.subTest(supported=supported):
+                routes = market_routes()
+                if not supported:
+                    del routes[mu.companyfacts_url(1)]
+                payload = mu.run(sec=FakeSec(routes), prices=prices, universe={'ADBE'},
+                                 today=TODAY, now=NOW, log=lambda *_: None, shortlist=1, keep=1)
+                expected = ['ALFA', 'ADBE'] if supported else ['ADBE']
+                self.assertEqual([c['ticker'] for c in payload['candidates']], expected)
+                self.assertEqual(mu.validate_payload(payload, now=NOW), [])
+
+    def test_stage_priority_needs_a_stage_and_a_positive_base(self):
+        self.assertFalse(mu.stage_priority(None, 50, 100)['priority'])
+        self.assertFalse(mu.stage_priority({'stage': 2}, 50, None)['priority'])
+        self.assertFalse(mu.stage_priority({'stage': 2}, 120, 100)['below_base'])
+        self.assertTrue(mu.stage_priority({'stage': 1}, 50, 100)['priority'])
+
+    def test_trend_from_downloaded_history(self):
+        import pandas as pd
+        days = pd.bdate_range('2025-10-01', '2026-10-16')
+        rising = pd.DataFrame({'Close': range(1, len(days) + 1), 'Adj Close': range(1, len(days) + 1)},
+                              index=days, dtype=float)
+        self.assertEqual(mu.trend_from(rising, 'X')['stage'], 2)
+        self.assertIsNone(mu.trend_from(rising.tail(100), 'X'))   # under 44 weeks: no stage
+
     def test_shortlist_and_keep_limits(self):
         payload = self.run_scan(shortlist=1, keep=1)
         self.assertEqual(len(payload['candidates']), 1)

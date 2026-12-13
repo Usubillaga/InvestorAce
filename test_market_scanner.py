@@ -96,6 +96,34 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(rows[1]['regime_fit']['GOLDILOCKS'], 100)
         self.assertEqual(self.scan(record)['universe_count'], 2)
 
+    def test_stage_1_and_2_below_base_rank_first_without_changing_scores(self):
+        record = observation()
+        inputs = record['_evidence']['inputs']
+        for ticker, score, stage, ngv in (('HI', 9.0, 2, 90), ('S2', 6.0, 2, 150), ('S1', 5.0, 1, 130),
+                                          ('S3', 8.5, 3, 200), ('S4', 8.0, 4, 200)):
+            inputs[ticker] = copy.deepcopy(inputs['EX'])
+            inputs[ticker]['trend_40w'] = dict(stage=stage)
+            record[ticker] = copy.deepcopy(record['EX'])
+            record[ticker].update(score=score, ngv=ngv)
+        rows = self.scan(record)['rows']
+        self.assertEqual([r['ticker'] for r in rows[:2]], ['S1', 'S2'])
+        self.assertEqual([r['priority'] for r in rows], [True, True, False, False, False, False])
+        by = {r['ticker']: r for r in rows}
+        self.assertTrue(by['S2']['priority'] and by['S2']['below_base'])
+        self.assertEqual(by['S2']['base_gap_pct'], -33.3)
+        self.assertFalse(by['HI']['below_base'])       # price 100 above base 90
+        self.assertTrue(by['S3']['below_base'] and not by['S3']['priority'])
+        self.assertIsNone(by['EX']['stage'])            # no trend data -> no stage, no priority
+        self.assertEqual(by['S2']['raw_score'], 6.0)
+
+    def test_undated_quote_cannot_claim_below_base(self):
+        record = observation()
+        record['_evidence']['inputs']['EX'].update(trend_40w=dict(stage=2), quote_observed_at=None)
+        record['EX']['ngv'] = 200
+        row = self.scan(record)['rows'][0]
+        self.assertEqual(row['stage'], 2)
+        self.assertFalse(row['priority'])
+
     def test_fixed_total_and_recorded_objections_stay_visible(self):
         record = observation()
         record['EX']['score_explanation']['status'] = 'PUBLISHED_TOTAL'
@@ -176,6 +204,28 @@ class MarketSectionTests(unittest.TestCase):
         calc = market_universe.score_metrics(dict(raw, sic=7372), 50)
         return market_payload(ticker=ticker, yahoo=ticker, metrics=raw, score=calc['score'],
             band=market_universe.model_band(calc['score']), components=calc['components'])
+
+    def test_market_stage_1_2_below_base_rank_first(self):
+        doc = market_payload(trend_40w=dict(stage=3))
+        low = copy.deepcopy(doc['candidates'][0])
+        low.update(ticker='LOWCO', yahoo='LOWCO', cik=2, trend_40w=dict(stage=2))
+        low['metrics'] = dict(low['metrics'], operating_income=200e6)
+        doc['candidates'].append(low)
+        rows = scanner.build_scan(observation(), as_of=ASOF, market=doc)['market']['candidates']
+        self.assertEqual([r['ticker'] for r in rows], ['LOWCO', 'NEWCO'])
+        self.assertLess(rows[0]['score'], rows[1]['score'])
+        self.assertEqual((rows[0]['stage'], rows[0]['below_base'], rows[0]['priority']), (2, True, True))
+        self.assertEqual((rows[1]['stage'], rows[1]['priority']), (3, False))
+
+    def test_market_refresh_carries_the_new_trend_and_old_quote_drops_priority(self):
+        doc = market_payload(trend_40w=dict(stage=4))
+        fresh = scanner.refresh_market_prices(doc, {'NEWCO': dict(price=50.0, date='2026-10-16',
+                                                                  trend_40w=dict(stage=1))}, as_of=ASOF)
+        self.assertEqual(fresh['candidates'][0]['trend_40w'], {'stage': 1})
+        self.assertTrue(fresh['candidates'][0]['priority'])
+        stale = scanner.build_scan(observation(), as_of=ASOF, market=market_payload(
+            price_date='2026-10-01', trend_40w=dict(stage=2)))['market']['candidates'][0]
+        self.assertFalse(stale['priority'])
 
     def test_cache_scores_are_recomputed_from_inputs(self):
         doc = self.audited_market()
