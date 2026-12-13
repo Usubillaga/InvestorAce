@@ -1,0 +1,124 @@
+{
+ "ticker": "MCHP",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q2 FY2027",
+ "name": "Microchip Technology",
+ "headline": "Sales +42% and EPS up from $0.03 to $0.68. The stock still fell a quarter in the week of the report.",
+ "price": 59.5,
+ "price_line": "$59.50  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Sep 30",
+ "score": 4.9,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.622B",
+    "change": "+42.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP gross margin",
+    "value": "65.9%",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "GAAP operating income",
+    "value": "$464.5M",
+    "change": "margin 28.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.68",
+    "change": "vs $0.03",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$0.97",
+    "change": "vs $0.35",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 operating cash",
+    "value": "$931M",
+    "change": "vs $364M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Long-term debt",
+    "value": "$5.52B",
+    "change": "+ $364M paper",
+    "tone": "neg"
+   }
+  ],
+  "note": "$53M of one-off revenue in the quarter. Bought Hailo (edge AI) and Vorago (rad-hard MCUs)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 575.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.0,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = mid-cycle: H1 operating cash $0.931B − $0.037B capex − $0.147B stock pay = $0.75B (×2 = $1.49B), raised to $2.0B for the recovery. Bull ≈ the last peak."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, FIRST HALF",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "H1 FY26",
+    "value": 0.309,
+    "text": "$0.31B"
+   },
+   {
+    "label": "H1 FY27",
+    "value": 0.894,
+    "text": "$0.89B"
+   },
+   {
+    "label": "H1 FY27 after stock pay",
+    "value": 0.747,
+    "text": "$0.75B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Dec quarter guide  •  sales $1.573–1.638B (−1% q/q mid); GAAP EPS $0.47–0.50.",
+   "Cycle  •  book-to-bill well above one; lead times lengthening.",
+   "Data center  •  24 PCIe Gen6 switch/retimer design wins (12 a quarter ago).",
+   "Index  •  Leaves the Nasdaq-100 on Dec 21."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 575.3M shares (Dec-quarter non-GAAP diluted count, incl. 23.8M from the mandatory convertible preferred, so its dividend is not deducted); no growth. H1 stock pay $147M.",
+ "sources": "Microchip Q2 FY2027 release (8-K EX-99.1, Nov 5, 2026), Q2 FY2027 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.9: a strong cyclical recovery with 66% gross margin, against $5.9B of debt, preferred and convertible dilution, Stage 4 and a price ~1.6x the mid-cycle Base."
+}
