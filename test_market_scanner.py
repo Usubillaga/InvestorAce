@@ -205,6 +205,28 @@ class MarketSectionTests(unittest.TestCase):
         return market_payload(ticker=ticker, yahoo=ticker, metrics=raw, score=calc['score'],
             band=market_universe.model_band(calc['score']), components=calc['components'])
 
+    def test_market_stage_1_2_below_base_rank_first(self):
+        doc = market_payload(trend_40w=dict(stage=3))
+        low = copy.deepcopy(doc['candidates'][0])
+        low.update(ticker='LOWCO', yahoo='LOWCO', cik=2, trend_40w=dict(stage=2))
+        low['metrics'] = dict(low['metrics'], operating_income=200e6)
+        doc['candidates'].append(low)
+        rows = scanner.build_scan(observation(), as_of=ASOF, market=doc)['market']['candidates']
+        self.assertEqual([r['ticker'] for r in rows], ['LOWCO', 'NEWCO'])
+        self.assertLess(rows[0]['score'], rows[1]['score'])
+        self.assertEqual((rows[0]['stage'], rows[0]['below_base'], rows[0]['priority']), (2, True, True))
+        self.assertEqual((rows[1]['stage'], rows[1]['priority']), (3, False))
+
+    def test_market_refresh_carries_the_new_trend_and_old_quote_drops_priority(self):
+        doc = market_payload(trend_40w=dict(stage=4))
+        fresh = scanner.refresh_market_prices(doc, {'NEWCO': dict(price=50.0, date='2026-10-16',
+                                                                  trend_40w=dict(stage=1))}, as_of=ASOF)
+        self.assertEqual(fresh['candidates'][0]['trend_40w'], {'stage': 1})
+        self.assertTrue(fresh['candidates'][0]['priority'])
+        stale = scanner.build_scan(observation(), as_of=ASOF, market=market_payload(
+            price_date='2026-10-01', trend_40w=dict(stage=2)))['market']['candidates'][0]
+        self.assertFalse(stale['priority'])
+
     def test_cache_scores_are_recomputed_from_inputs(self):
         doc = self.audited_market()
         # A self-consistent stored total is still not a recalculation.

@@ -1113,22 +1113,45 @@ def universe_tickers():
 
 
 # ---------------------------------------------------------------- prices
-def _close(frame, symbol):
+def _close(frame, symbol, field='Close'):
     try:
         columns = frame.columns
         if getattr(columns, 'nlevels', 1) > 1:
             if symbol in columns.get_level_values(0):
-                return frame[symbol]['Close']
+                return frame[symbol][field]
             if symbol in columns.get_level_values(1):
-                return frame.xs(symbol, axis=1, level=1)['Close']
+                return frame.xs(symbol, axis=1, level=1)[field]
             return None
-        return frame['Close']
+        return frame[field]
     except (KeyError, TypeError, AttributeError):
         return None
 
 
+PRIORITY_STAGES = (1, 2)
+
+
+def trend_from(frame, symbol):
+    """Weinstein reading (signal_checks.falling_trend) from the adjusted daily closes, or None."""
+    import signal_checks
+    series = _close(frame, symbol, 'Adj Close')
+    if series is None:
+        series = _close(frame, symbol)
+    return None if series is None else signal_checks.falling_trend(series.dropna())
+
+
+def stage_priority(trend, price, base):
+    """Stage 1/2 and a dated price below the per-share base: display and shortlist order only."""
+    stage = trend.get('stage') if isinstance(trend, dict) and trend.get('stage') in (1, 2, 3, 4) else None
+    price, base = _num(price), _num(base)
+    below = price is not None and price > 0 and base is not None and base > 0 and price < base
+    return dict(stage=stage, below_base=below, base_gap_pct=round((price / base - 1) * 100, 1) if below else None,
+                priority=bool(below and stage in PRIORITY_STAGES))
+
+
 def fetch_prices(symbols, chunk=80, pause=2.0, log=print):
-    """Dated Yahoo daily closes: {symbol: {'price': x, 'date': 'YYYY-MM-DD'}}."""
+    """Dated Yahoo daily closes plus the 40-week trend:
+    {symbol: {'price': x, 'date': 'YYYY-MM-DD', 'trend_40w': {...} or None}}.
+    13 months of history: the stage needs 40 + 4 weekly closes."""
     import yfinance as yf
     found = {}
     pending = list(dict.fromkeys(symbols))
@@ -1139,7 +1162,7 @@ def fetch_prices(symbols, chunk=80, pause=2.0, log=print):
             frame = None
             for attempt in range(3):
                 try:
-                    frame = yf.download(part, period='10d', interval='1d', auto_adjust=False,
+                    frame = yf.download(part, period='13mo', interval='1d', auto_adjust=False,
                                         actions=False, progress=False, group_by='ticker', threads=True)
                     break
                 except Exception as exc:
@@ -1155,7 +1178,8 @@ def fetch_prices(symbols, chunk=80, pause=2.0, log=print):
                 if price is None or price <= 0:
                     missing.append(symbol)
                     continue
-                found[symbol] = dict(price=price, date=series.index[-1].date().isoformat())
+                found[symbol] = dict(price=price, date=series.index[-1].date().isoformat(),
+                                     trend_40w=trend_from(frame, symbol))
             time.sleep(pause)
         pending = missing
         if not pending:
@@ -1184,6 +1208,7 @@ def _candidate(row, scored, info, universe):
         exchange=row['exchange'], sic=info.get('sic'), sic_description=info.get('sic_description', ''),
         sector=row.get('sector', 'Unbekannt'), in_universe=row['ticker'] in universe or row['yahoo'] in universe,
         price=_finite_or_none(row.get('price')), price_date=row.get('price_date'), currency='USD',
+        trend_40w=row.get('trend_40w'),
         basis=row.get('basis'), period_start=row.get('period_start'), period_end=row.get('period_end'),
         growth_basis=row.get('growth_basis'), shares_basis=row.get('shares_basis'),
         balance_date=row.get('balance_date'), source=row.get('source'),
@@ -1232,17 +1257,26 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
             # days old (weekends/holidays included). The page has its own gate.
             if price is None or price <= 0 or stamp is None or not 0 <= (today - stamp).days <= 4:
                 continue
-            row.update(price=price, price_date=stamp.isoformat(), as_of=today.isoformat())
-            row['pre_selection_score'] = score_metrics(row, row['price'], bands)['selection_score']
+            row.update(price=price, price_date=stamp.isoformat(), as_of=today.isoformat(),
+                       trend_40w=quote.get('trend_40w'))
+            pre = score_metrics(row, row['price'], bands)
+            row['pre_selection_score'] = pre['selection_score']
+            row['pre_priority'] = stage_priority(row['trend_40w'], price,
+                                                 pre['metrics'].get('ngv_per_share'))['priority']
             priced.append(row)
-    priced.sort(key=lambda r: (-r['pre_selection_score'], -r['revenue'], r['ticker']))
+    # Weinstein Stage 1/2 names below the reported-FCF base enter the shortlist first,
+    # so a modest score no longer drops them before the filings are read.
+    priority_count = sum(r['pre_priority'] for r in priced)
+    log(f'Stage 1: {priority_count} priced names in Weinstein Stage 1/2 below the base')
+    priced.sort(key=lambda r: (not r['pre_priority'], -r['pre_selection_score'], -r['revenue'], r['ticker']))
 
     # Banks, insurers and REITs report cash flows that FCF does not describe;
     # their frame "FCF" yields look spectacular and would crowd the shortlist.
     # Walk the pre-score ranking and skip them until the shortlist is full.
     short, infos, excluded_financial = [], {}, 0
+    # Priority names get their own places: the score-ranked shortlist keeps its full size.
     for row in priced:
-        if len(short) >= shortlist:
+        if len(short) >= shortlist + priority_count:
             break
         info = parse_submission(sec.get_json(submissions_url(row['cik']))) or {}
         if is_financial(info.get('sic')):
@@ -1281,9 +1315,13 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
             continue
         row['regime_fit'] = regime_fit(row, scored['sub'])
         candidates.append(_candidate(row, scored, info, universe))
+        candidates[-1].update(stage_priority(row.get('trend_40w'), row['price'],
+                                             scored['metrics'].get('ngv_per_share')))
     candidates.sort(key=lambda c: (c['score'] is None,
                                    -(c['score'] if c['score'] is not None else c['selection_score']), c['ticker']))
-    kept = candidates[:keep]
+    # Every priority name is stored on top of the score-ranked KEEP list.
+    priority = [c for c in candidates if c['priority']]
+    kept = priority + [c for c in candidates if not c['priority']][:keep]
     log(f'Stage 2: {refined} with TTM, {len(set_aside)} implausible set aside, '
         f'{len(candidates)} still positive, {len(kept)} kept')
 
@@ -1299,7 +1337,8 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
                            f'(SIC 6000–6799; {excluded_financial} übersprungen)', count=len(short)),
                 dict(stage=f'Nach Prüfung der Einreichungen plausibel, offene Kategorien separat ({refined} mit '
                            f'TTM-Werten, {len(set_aside)} unplausibel beiseitegelegt)', count=len(candidates)),
-                dict(stage='Gespeicherte Kandidaten (vollständige Scores, dann fixe Teilbeiträge)', count=len(kept))],
+                dict(stage=f'Gespeicherte Kandidaten: alle {len(priority)} mit Weinstein-Stufe 1/2 unter Basiswert, '
+                           f'dazu die {keep} besten Scores', count=len(kept))],
         excluded_financials=excluded_financial,
         implausible=set_aside,
         rejected=rejected,

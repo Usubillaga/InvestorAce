@@ -174,6 +174,8 @@ def audit_market_candidate(item, as_of):
             price=row.get('price')), calc['sub'])
     if quote_status != 'DATED':
         row['price'] = None
+    row.update(market_universe.stage_priority(row.get('trend_40w'), row.get('price'),
+                                              metrics.get('ngv_per_share')))
     return row
 
 
@@ -189,6 +191,8 @@ def refresh_market_prices(document, quotes, *, as_of=None):
         quote = quotes.get(row.get('yahoo') or row['ticker'])
         if quote:
             row.update(price=quote.get('price'), price_date=quote.get('date'))
+            if quote.get('trend_40w') is not None:
+                row['trend_40w'] = quote['trend_40w']
         else:
             failures.append(row['ticker'])
             row.update(price=None, price_date=None)
@@ -227,7 +231,8 @@ def market_section(market, record, as_of, repository=None):
         candidates.append(dict(item, universe_key=key, in_universe=key is not None,
                                universe_score=number((record.get(key) or {}).get('score')) if key else None,
                                add_url=None if key else add_ticker_url(item['ticker'], repository)))
-    candidates.sort(key=lambda r: (r['score'] is None, -(r['score'] or 0),
+    # Display order: Weinstein Stage 1/2 below the base first, then the unchanged score order.
+    candidates.sort(key=lambda r: (not r['priority'], r['score'] is None, -(r['score'] or 0),
                                    -(r['selection_score'] or 0), r['ticker']))
     status = 'STALE' if age > timedelta(days=market_universe.MAX_SCAN_AGE_DAYS) else 'OK'
     # How far the mechanical screening score sits from the curated model score on the
