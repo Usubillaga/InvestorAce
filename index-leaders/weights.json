@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T12:22:45+00:00",
+ "generated_at": "2026-12-13T12:32:10+00:00",
  "as_of": "2026-12-11",
  "source": "Yahoo fund top holdings (ETF per index) and adjusted daily closes",
  "method": "Weinstein stage from signal_checks.falling_trend: 40-week average, slope over 4 weeks",
@@ -279,7 +279,7 @@
      "trend": {
       "close": 756.75,
       "sma40": 802.7851,
-      "sma40_4w_ago": 775.1857,
+      "sma40_4w_ago": 775.1858,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1091,7 +1091,7 @@
      "trend": {
       "close": 175900.0,
       "sma40": 243817.152,
-      "sma40_4w_ago": 244653.709,
+      "sma40_4w_ago": 244653.7098,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1124,8 +1124,8 @@
      "tradingview": "KRX:105560",
      "trend": {
       "close": 143400.0,
-      "sma40": 159650.7137,
-      "sma40_4w_ago": 160552.0672,
+      "sma40": 159650.7117,
+      "sma40_4w_ago": 160552.0648,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1175,8 +1175,8 @@
      "tradingview": "KRX:055550",
      "trend": {
       "close": 85300.0,
-      "sma40": 97669.5799,
-      "sma40_4w_ago": 98688.715,
+      "sma40": 97669.5797,
+      "sma40_4w_ago": 98688.7145,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1192,8 +1192,8 @@
      "tradingview": "KRX:005380",
      "trend": {
       "close": 271500.0,
-      "sma40": 434645.6738,
-      "sma40_4w_ago": 462760.4297,
+      "sma40": 434645.677,
+      "sma40_4w_ago": 462760.4328,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1209,8 +1209,8 @@
      "tradingview": "KRX:086790",
      "trend": {
       "close": 114000.0,
-      "sma40": 122032.4436,
-      "sma40_4w_ago": 121905.8189,
+      "sma40": 122032.4438,
+      "sma40_4w_ago": 121905.8191,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1652,7 +1652,7 @@
      "tradingview": "TSE:6501",
      "trend": {
       "close": 5306.0,
-      "sma40": 5084.1194,
+      "sma40": 5084.1193,
       "sma40_4w_ago": 5060.2425,
       "falling": false,
       "stage": 2,
@@ -1704,7 +1704,7 @@
      "trend": {
       "close": 25500.0,
       "sma40": 29791.8337,
-      "sma40_4w_ago": 29806.321,
+      "sma40_4w_ago": 29806.3209,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
