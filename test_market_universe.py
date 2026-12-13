@@ -497,6 +497,26 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(alfa['trend_40w'], {'stage': 2})
         self.assertEqual(alfa['base_gap_pct'], -71.8)
 
+    def test_stage_candidate_beyond_shortlist_requires_supported_base(self):
+        baseline = self.run_scan(shortlist=1, keep=1)
+        self.assertEqual([c['ticker'] for c in baseline['candidates']], ['ADBE'])
+
+        def prices(symbols):
+            quotes = fake_prices(symbols)
+            quotes['ALFA']['trend_40w'] = {'stage': 2}
+            return quotes
+
+        for supported in (True, False):
+            with self.subTest(supported=supported):
+                routes = market_routes()
+                if not supported:
+                    del routes[mu.companyfacts_url(1)]
+                payload = mu.run(sec=FakeSec(routes), prices=prices, universe={'ADBE'},
+                                 today=TODAY, now=NOW, log=lambda *_: None, shortlist=1, keep=1)
+                expected = ['ALFA', 'ADBE'] if supported else ['ADBE']
+                self.assertEqual([c['ticker'] for c in payload['candidates']], expected)
+                self.assertEqual(mu.validate_payload(payload, now=NOW), [])
+
     def test_stage_priority_needs_a_stage_and_a_positive_base(self):
         self.assertFalse(mu.stage_priority(None, 50, 100)['priority'])
         self.assertFalse(mu.stage_priority({'stage': 2}, 50, None)['priority'])

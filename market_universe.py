@@ -4,7 +4,7 @@
 The existing scanner ranks only the tickers already in engine.py. This module
 looks at the whole US listing and proposes companies that are NOT yet there.
 
-Two stages keep the load polite (SEC asks for at most 10 requests/second):
+Three stages keep the load polite (SEC asks for at most 10 requests/second):
 
 1. SEC XBRL frames. One request per concept and period returns that concept for
    every filer, so ~60 requests cover ~5,000 companies. Revenue >= 1 bn USD,
@@ -13,7 +13,7 @@ Two stages keep the load polite (SEC asks for at most 10 requests/second):
 2. Down the pre-score ranking, SEC submissions give the SIC code (-> sector).
    Banks, insurers and REITs are skipped until the shortlist is full, because
    FCF and net debt do not describe them. 20-F/40-F filers are flagged (ADS).
-3. For the shortlist only: SEC companyfacts (every reported fact). Trailing
+3. For the score shortlist and additional Stage 1/2 names: SEC companyfacts (every reported fact). Trailing
    twelve months are rebuilt per company as last fiscal year + current
    year-to-date - prior year-to-date, all on identical reporting windows.
 
@@ -1261,23 +1261,16 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
                        trend_40w=quote.get('trend_40w'))
             pre = score_metrics(row, row['price'], bands)
             row['pre_selection_score'] = pre['selection_score']
-            row['pre_priority'] = stage_priority(row['trend_40w'], price,
-                                                 pre['metrics'].get('ngv_per_share'))['priority']
             priced.append(row)
-    # Weinstein Stage 1/2 names below the reported-FCF base enter the shortlist first,
-    # so a modest score no longer drops them before the filings are read.
-    priority_count = sum(r['pre_priority'] for r in priced)
-    log(f'Stage 1: {priority_count} priced names in Weinstein Stage 1/2 below the base')
-    priced.sort(key=lambda r: (not r['pre_priority'], -r['pre_selection_score'], -r['revenue'], r['ticker']))
+    priced.sort(key=lambda r: (-r['pre_selection_score'], -r['revenue'], r['ticker']))
 
-    # Banks, insurers and REITs report cash flows that FCF does not describe;
-    # their frame "FCF" yields look spectacular and would crowd the shortlist.
-    # Walk the pre-score ranking and skip them until the shortlist is full.
+    # Annual frames lack SIC and a verified valuation share count. Check all
+    # Stage 1/2 names beyond the score cutoff before deciding on extra places.
     short, infos, excluded_financial = [], {}, 0
-    # Priority names get their own places: the score-ranked shortlist keeps its full size.
     for row in priced:
-        if len(short) >= shortlist + priority_count:
-            break
+        trend = row.get('trend_40w')
+        if len(short) >= shortlist and not (isinstance(trend, dict) and trend.get('stage') in PRIORITY_STAGES):
+            continue
         info = parse_submission(sec.get_json(submissions_url(row['cik']))) or {}
         if is_financial(info.get('sic')):
             excluded_financial += 1
@@ -1290,7 +1283,7 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
     log(f'Stage 1: {len(priced)} priced, {excluded_financial} financials skipped, {len(short)} shortlisted')
 
     refined, candidates, set_aside = 0, [], []
-    for row in short:
+    for rank, row in enumerate(short):
         info = infos[row['cik']]
         facts = sec.get_json(companyfacts_url(row['cik']))
         metrics = company_metrics(facts, today) if facts else None
@@ -1313,16 +1306,19 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
             set_aside.append(dict(ticker=row['ticker'], name=info.get('name') or row['name'],
                                   reasons=reasons, source_url=companyfacts_url(row['cik'])))
             continue
+        stage = stage_priority(row.get('trend_40w'), row['price'], scored['metrics'].get('ngv_per_share'))
+        if rank >= shortlist and not stage['priority']:
+            continue
         row['regime_fit'] = regime_fit(row, scored['sub'])
-        candidates.append(_candidate(row, scored, info, universe))
-        candidates[-1].update(stage_priority(row.get('trend_40w'), row['price'],
-                                             scored['metrics'].get('ngv_per_share')))
+        candidate = _candidate(row, scored, info, universe)
+        candidate.update(stage)
+        candidates.append(candidate)
     candidates.sort(key=lambda c: (c['score'] is None,
                                    -(c['score'] if c['score'] is not None else c['selection_score']), c['ticker']))
     # Every priority name is stored on top of the score-ranked KEEP list.
     priority = [c for c in candidates if c['priority']]
     kept = priority + [c for c in candidates if not c['priority']][:keep]
-    log(f'Stage 2: {refined} with TTM, {len(set_aside)} implausible set aside, '
+    log(f'Stage 2: {len(priority)} verified priority candidates, {refined} with TTM, {len(set_aside)} implausible set aside, '
         f'{len(candidates)} still positive, {len(kept)} kept')
 
     payload = dict(
@@ -1333,7 +1329,7 @@ def run(sec=None, prices=None, universe=None, today=None, now=None, shortlist=SH
                 dict(stage='Umsatz ≥ 1 Mrd. USD; kein belegter negativer Gewinn/FCF (offene Daten bleiben sichtbar)',
                      count=len(passed)),
                 dict(stage='Mit datiertem Schlusskurs', count=len(priced)),
-                dict(stage=f'Vorauswahl nach vorläufigem Score, ohne Banken, Versicherer und REITs '
+                dict(stage=f'Vorauswahl nach Score plus Weinstein-Stufen 1/2, ohne Banken, Versicherer und REITs '
                            f'(SIC 6000–6799; {excluded_financial} übersprungen)', count=len(short)),
                 dict(stage=f'Nach Prüfung der Einreichungen plausibel, offene Kategorien separat ({refined} mit '
                            f'TTM-Werten, {len(set_aside)} unplausibel beiseitegelegt)', count=len(candidates)),
