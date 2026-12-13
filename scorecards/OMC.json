@@ -1,0 +1,118 @@
+{
+ "ticker": "OMC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Omnicom Group",
+ "headline": "The IPG merger lifted shares to 275M. On combined cash after stock pay the price is ~0.9x a rough Base.",
+ "price": 89.95,
+ "price_line": "$89.95  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$6.42B",
+    "change": "combined",
+    "tone": ""
+   },
+   {
+    "metric": "Core organic growth",
+    "value": "+7.2%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITA",
+    "value": "$1.13B",
+    "change": "17.6% margin",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$2.38",
+    "change": "vs $1.75",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$2.73",
+    "change": "vs $2.24",
+    "tone": "pos"
+   },
+   {
+    "metric": "Buybacks YTD",
+    "value": "$3.2B",
+    "change": "of $5B plan",
+    "tone": "pos"
+   }
+  ],
+  "note": "Interpublic is consolidated since the merger; diluted shares 275.4M vs 194.9M. Cash comes mostly in Q4 (9M operating cash $38M)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 275.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.1,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.6,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $2.6B: combined adjusted net income run-rate (~$3.0B at Q3 adjusted EPS) less ~$0.25B stock pay and integration cash. Rough."
+ },
+ "chart": {
+  "title": "DILUTED EPS (Q3)",
+  "subtitle": "USD per share",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q3 2025 adjusted",
+    "value": 2.24,
+    "text": "$2.24"
+   },
+   {
+    "label": "Q3 2026 GAAP",
+    "value": 2.38,
+    "text": "$2.38"
+   },
+   {
+    "label": "Q3 2026 adjusted",
+    "value": 2.73,
+    "text": "$2.73",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Synergies  •  cost synergies on track (company).",
+   "Leases  •  $2.57B lease liability at end-2025 (pre-IPG).",
+   "Watch  •  client losses during integration.",
+   "Watch  •  AI pressure on agency fees."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 275.4 diluted shares; no growth. Full-year combined cash flow is not yet reported; Base uses earnings as a proxy and is rough.",
+ "sources": "Omnicom Q3 2026 investor presentation (8-K EX-99, Oct 22, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.8: organic growth and big buybacks at a price under a rough Base, against integration and AI risk. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

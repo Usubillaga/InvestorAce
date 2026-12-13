@@ -1,0 +1,118 @@
+{
+ "ticker": "QNST",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q1 FY27",
+ "name": "QuinStreet",
+ "headline": "Record revenue and profit, but cash after stock pay is thin. The price is ~1.75x Base.",
+ "price": 21.61,
+ "price_line": "$21.61  •  Dec 11, 2026 (weekly close)  |  Q1 FY27 ended Sep 30, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$416M",
+    "change": "record",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$17.0M",
+    "change": "record",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.29",
+    "change": "Q1",
+    "tone": ""
+   },
+   {
+    "metric": "Q1 operating cash",
+    "value": "$23.3M",
+    "change": "vs $19.6M",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 operating cash",
+    "value": "$131.3M",
+    "change": "vs $85.0M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock pay (Q1)",
+    "value": "$11.0M",
+    "change": "vs $9.2M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Performance marketing for insurance and finance; HomeBuddy acquired in FY26 ($105M at closing)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 58.85,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.06,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.08,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.1,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.08B: TTM operating cash $0.135B − capex and software ~$0.012B − stock pay $0.039B ≈ $0.084B."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.012,
+    "text": "$0.01B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.085,
+    "text": "$0.08B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.131,
+    "text": "$0.13B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Watch  •  auto-insurance ad budgets, the main driver.",
+   "Watch  •  HomeBuddy integration.",
+   "Watch  •  stock pay (~$39M TTM).",
+   "Debt  •  revolver drawn $70M in FY26."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 58.85 diluted shares; no growth. TTM = FY26 + Q1 FY27 − Q1 FY26: operating cash $135M, stock pay $39M; capex and software about $12M.",
+ "sources": "QuinStreet Q1 FY27 release (8-K EX-99.1, Nov 4, 2026), Q1 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: record results, against cyclical ad budgets, stock pay and a price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

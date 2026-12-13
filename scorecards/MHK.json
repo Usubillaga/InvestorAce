@@ -1,0 +1,118 @@
+{
+ "ticker": "MHK",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Mohawk Industries",
+ "headline": "Free cash up 78% this year and buybacks, but flooring is cyclical. On mid-cycle cash the price is ~1.3x Base.",
+ "price": 141.52,
+ "price_line": "$141.52  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 27, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2.8B",
+    "change": "~+1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net earnings",
+    "value": "$163M",
+    "change": "5.9% of sales",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$2.72",
+    "change": "~+2% adj.",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "~$353M",
+    "change": "12.7% margin",
+    "tone": ""
+   },
+   {
+    "metric": "Q3 free cash flow",
+    "value": "$390M",
+    "change": "Q3",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M free cash flow",
+    "value": "$626M",
+    "change": "+78%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Growth in Global Ceramic and Flooring North America. Share count down ~4% from buybacks."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 60.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.5,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.65,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.8,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.65B: three-year average operating cash ~$1.17B − capex ~$0.45B − stock pay $0.03B, trimmed for the cycle."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 1.134,
+    "text": "$1.13B"
+   },
+   {
+    "label": "FY25",
+    "value": 1.056,
+    "text": "$1.06B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 1.357,
+    "text": "$1.36B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide  •  adjusted EPS $1.35–1.45.",
+   "Buybacks  •  shares down ~4% (company).",
+   "Watch  •  housing turnover and remodelling demand.",
+   "Watch  •  European energy costs for ceramics."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 60.0 diluted shares; no growth. TTM operating cash $1,357M, capex $466M, stock pay $30M ⇒ $0.86B; Base uses the cycle average, not the TTM.",
+ "sources": "Mohawk Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: strong 2026 cash, against a cyclical market at a price above mid-cycle value. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

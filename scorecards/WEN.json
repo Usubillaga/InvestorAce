@@ -1,0 +1,118 @@
+{
+ "ticker": "WEN",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "The Wendy’s Company",
+ "headline": "U.S. same-restaurant sales down 5.7% and the dividend cut. After capex and leases the price is ~1.2x Base.",
+ "price": 9.59,
+ "price_line": "$9.59  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 28, 2026",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$547.0M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Global systemwide sales",
+    "value": "~$3.3B",
+    "change": "-5.9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "U.S. same-restaurant sales",
+    "value": "-5.7%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Intl same-restaurant sales",
+    "value": "-2.2%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.08",
+    "change": "adj. $0.13",
+    "tone": ""
+   },
+   {
+    "metric": "YTD free cash flow",
+    "value": "$174.2M",
+    "change": "company",
+    "tone": ""
+   }
+  ],
+  "note": "9M dividends $66.7M vs $103.0M; buybacks nearly stopped ($1.9M vs $200.8M)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 191.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.16,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.16B: TTM operating cash $0.31B − capex $0.09B − finance-lease payments ~$0.02B − ~$0.02B stock pay ≈ $0.18B, trimmed for falling sales."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.355,
+    "text": "$0.36B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.345,
+    "text": "$0.34B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.308,
+    "text": "$0.31B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Turnaround  •  \"Dave’s Way\" investment plan.",
+   "Dividend  •  cut in 2026 (9M $66.7M vs $103.0M).",
+   "Watch  •  U.S. traffic vs. value promotions.",
+   "Watch  •  franchisee health and closures."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 191.8 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $308M, capex $87M, finance-lease repayments ~$24M, stock pay ~$15M (9M $11.7M, annualised).",
+ "sources": "Wendy’s Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.0: shrinking sales, a cut dividend and heavy debt at a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
