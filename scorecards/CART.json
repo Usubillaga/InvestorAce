@@ -1,0 +1,118 @@
+{
+ "ticker": "CART",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Instacart (Maplebear)",
+ "headline": "DoorDash agreed to buy Instacart for $65 cash or 0.3372 DASH shares per share. On its own cash the price is ~1.8x Base.",
+ "price": 56.6,
+ "price_line": "$56.60  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "GTV",
+    "value": "$10,528M",
+    "change": "+15%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Orders",
+    "value": "91.4M",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Total revenue",
+    "value": "$1,095M",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Advertising & other",
+    "value": "$331M",
+    "change": "+23%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$147M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$342M",
+    "change": "+23%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Deal options per share: $65.00 cash, 0.3372 DoorDash shares, or $48.75 cash + 0.0843 shares, with proration of the stock part."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 236.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.55,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.72,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.9,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.72B: TTM cash after capex and stock pay ~$0.77B (stock pay $0.44B), trimmed. Standalone value only."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.323,
+    "text": "$0.32B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.558,
+    "text": "$0.56B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.77,
+    "text": "$0.77B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  the price tracks DoorDash terms, not this Base.",
+   "Gap  •  $56.60 vs $65.00 cash: ~15% if the deal closes on cash terms.",
+   "Watch  •  regulatory approval and closing risk.",
+   "Watch  •  Caper wind-down: $55–80M pre-tax charges, mostly Q4."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 236.6 diluted shares; no growth. Filings list years oldest first. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $1,268M, capex $58M, stock pay $440M.",
+ "sources": "Instacart Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: strong growth and a pending cash/stock takeover, against heavy stock pay and a standalone price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

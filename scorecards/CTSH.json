@@ -1,0 +1,118 @@
+{
+ "ticker": "CTSH",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Cognizant",
+ "headline": "Revenue +4.6% and diluted shares down 8% on buybacks. On cash after stock pay the price is ~1.2x Base.",
+ "price": 61.42,
+ "price_line": "$61.42  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$5,664M",
+    "change": "+4.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$627M",
+    "change": "vs $274M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.39",
+    "change": "vs $0.56",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$4.14",
+    "change": "vs $3.22",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "450M",
+    "change": "-8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$1,836M",
+    "change": "vs $2,025M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Acquisitions added ~210 bp to Q3 revenue growth and ~150 bp to the FY26 guide (company)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 450,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.6,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.4,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base $2.0B: FY23–25 average cash after capex and stock pay ($1.97B) and TTM ($2.17B)."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.837,
+    "text": "$1.84B"
+   },
+   {
+    "label": "FY24",
+    "value": 1.652,
+    "text": "$1.65B"
+   },
+   {
+    "label": "FY25",
+    "value": 2.414,
+    "text": "$2.41B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  revenue $22.05–22.14B; adj. EPS $5.72–5.79.",
+   "Q4 guide  •  revenue $5.49–5.57B.",
+   "Watch  •  AI pressure on IT-services pricing.",
+   "Watch  •  bookings vs. revenue growth."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 450 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $2,694M, capex $331M, stock pay $193M. FY25: $2,883M, $288M, $181M.",
+ "sources": "Cognizant Q3 2026 earnings supplement (8-K EX-99, Oct 29, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: steady cash and large buybacks, against slow organic growth, AI risk and a price above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

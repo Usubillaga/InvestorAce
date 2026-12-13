@@ -1,0 +1,118 @@
+{
+ "ticker": "NATL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "NCR Atleos",
+ "headline": "Q3 net income nearly quadrupled; Brink’s is set to acquire Atleos in early January 2027. Standalone, the price is ~1.8x Base.",
+ "price": 49.48,
+ "price_line": "$49.48  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1.1B",
+    "change": "-2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M revenue",
+    "value": "$3.2B",
+    "change": "+1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (Q3)",
+    "value": "$97M",
+    "change": "+273%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA (Q3)",
+    "value": "$241M",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q3 operating cash",
+    "value": "$198M",
+    "change": "company",
+    "tone": "pos"
+   },
+   {
+    "metric": "Recurring revenue",
+    "value": "71%",
+    "change": "of Q3 revenue",
+    "tone": ""
+   }
+  ],
+  "note": "The Brink’s merger is on track to close in early January 2027 (company). Per-share terms are not restated on this card."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 73.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.21,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.28,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.21B: FY23–25 cash after capex, software, finance leases and stock pay (~$0.16B) and TTM ($0.23B)."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  after capex, software, finance leases and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.154,
+    "text": "$0.15B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.176,
+    "text": "$0.18B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.161,
+    "text": "$0.16B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  Brink’s transaction expected to close early January 2027.",
+   "Q3  •  adjusted free cash (unrestricted) $156M.",
+   "Watch  •  ATM hardware volumes and crypto-linked network demand.",
+   "Watch  •  memory and fuel costs."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 73.9 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $450M, capex $141M, software $33M, finance leases $12M, stock pay $35M.",
+ "sources": "NCR Atleos Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.2: recurring revenue and rising earnings, against debt and a price far above standalone Base; deal terms set the near-term price. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
