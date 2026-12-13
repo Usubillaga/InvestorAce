@@ -1,0 +1,118 @@
+{
+ "ticker": "KTB",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Kontoor Brands",
+ "headline": "Margins up and Lee sold for $698M. Cash from operations falls to ~$325M; the price is ~1.4x Base.",
+ "price": 75.99,
+ "price_line": "$75.99  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Oct 3",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue (continuing)",
+    "value": "$685M",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Wrangler",
+    "value": "$485M",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Helly Hansen",
+    "value": "$191M",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. gross margin",
+    "value": "48.1%",
+    "change": "+230 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (continuing)",
+    "value": "$(0.62)",
+    "change": "incl. $1.73 tax",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.50",
+    "change": "+40%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Lee divested (discontinued operations). $450M buybacks planned in Q4, incl. a $400M accelerated repurchase."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 54.63,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.23,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.27,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.34,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = FY26 operating cash outlook ~$325M − ~$20M capex − $35M TTM stock pay = $270M."
+ },
+ "chart": {
+  "title": "OPERATING CASH FLOW",
+  "subtitle": "USD bn  |  reported, FY26 = outlook",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.368,
+    "text": "$368M"
+   },
+   {
+    "label": "FY25",
+    "value": 0.456,
+    "text": "$456M"
+   },
+   {
+    "label": "FY26 outlook",
+    "value": 0.325,
+    "text": "~$325M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  adjusted EPS $5.40 from continuing operations; adj. gross margin 50.0–50.2%.",
+   "2027  •  adjusted EPS at least $6.60; cash from operations at least $325M incl. one-time costs.",
+   "Debt  •  $1.1B long-term debt, $56M cash at quarter end.",
+   "Watch  •  Helly Hansen systems migration and costs left behind by Lee."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 54.63M diluted shares (Q3 weighted average); no growth. Shares before the Q4 buyback, which is funded by the Lee proceeds. Stock pay TTM $35M = FY25 $39M + 9M $24M − 9M $28M.",
+ "sources": "Kontoor Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.8: strong brands, margin gains and buybacks, against lower cash from operations and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

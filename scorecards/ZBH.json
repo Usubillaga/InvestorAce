@@ -1,0 +1,118 @@
+{
+ "ticker": "ZBH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Zimmer Biomet",
+ "headline": "Sales up 3.1% and guidance narrowed up. Counting instrument spending and stock pay, the price is ~1.4x Base.",
+ "price": 106.69,
+ "price_line": "$106.69  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2.063B",
+    "change": "+3.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Constant currency",
+    "value": "",
+    "change": "+3.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.00",
+    "change": "−13.8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$1.90",
+    "change": "flat",
+    "tone": ""
+   },
+   {
+    "metric": "Free cash flow (Q3)",
+    "value": "$372M",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$1.37B",
+    "change": "+16%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Instrument additions ($274M in 9M) are a recurring cost of placing implants and are deducted as capex."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 191.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.05,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.35,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = TTM operating cash $1.88B − $0.59B capex incl. instruments − $0.10B stock pay = $1.20B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 1.055,
+    "text": "$1.06B"
+   },
+   {
+    "label": "FY25",
+    "value": 1.172,
+    "text": "$1.17B"
+   },
+   {
+    "label": "TTM Q3 26",
+    "value": 1.295,
+    "text": "$1.29B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  reported revenue +4.4–4.9%; organic constant currency +3.0–3.5%.",
+   "EPS  •  adjusted diluted EPS $8.50–8.60.",
+   "Debt  •  ~$7.5B debt and ~$0.4B cash (net ~$7.1B).",
+   "Watch  •  US commercial changes and robotics adoption."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 191.4M diluted shares (Q3 weighted average); no growth. TTM = FY25 + 9M26 − 9M25.",
+ "sources": "Zimmer Biomet Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: steady sales and cash, against low growth, $7.1B net debt and a price above Base. The market scan showed ZBH below base because it left out instrument spending. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "LDOS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Leidos Holdings",
+ "headline": "Guidance raised a third time and backlog at $49.6B. Quarterly free cash fell 30% and debt is $6.0B after new notes.",
+ "price": 141.58,
+ "price_line": "$141.58  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Oct 2",
+ "score": 6.8,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenues",
+    "value": "$4.63B",
+    "change": "+3.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$3.28",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$3.62",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow (Q3)",
+    "value": "$476M",
+    "change": "vs $680M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Backlog",
+    "value": "$49.6B",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$1.62B",
+    "change": "+29%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Book-to-bill 1.2; $504M buybacks in Q3. SES business moved into a joint venture on Oct 5, 2026."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 125,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.45,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.65,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.85,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = FY26 operating cash guide ~$1.90B − ~$0.15B capex − ~$0.10B stock pay = $1.65B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 1.625,
+    "text": "$1.63B"
+   },
+   {
+    "label": "TTM Q3 26",
+    "value": 1.959,
+    "text": "$1.96B"
+   },
+   {
+    "label": "Base after stock pay",
+    "value": 1.65,
+    "text": "$1.65B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  revenue $18.0–18.2B (cut for the SES joint venture); non-GAAP EPS $12.50–12.70 (raised).",
+   "Cash  •  operating cash ~$1.90B for 2026 (was ~$1.85B).",
+   "Debt  •  $6.0B after the $600M and $800M notes; Q3 non-operating expense $71M vs $51M.",
+   "Watch  •  US budget timing and the MHS GENESIS bridge contract (12 months)."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 125M diluted shares (Q3 weighted average); no growth. TTM = FY25 + 9M26 − 9M25; stock pay TTM ~$102M (FY25 $95M + 9M $79M − 9M $72M).",
+ "sources": "Leidos Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.8: rising guidance, a large backlog and Stage 1 (above a still-falling 40-week average), against lower quarterly free cash and more debt. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

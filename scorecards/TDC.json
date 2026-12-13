@@ -1,0 +1,118 @@
+{
+ "ticker": "TDC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Teradata",
+ "headline": "Cloud ARR up 11%, but total revenue fell 4%. The SAP settlement inflates 2026 cash; on adjusted cash the price is above Base.",
+ "price": 32.16,
+ "price_line": "$32.16  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$399M",
+    "change": "−4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Recurring revenue",
+    "value": "$359M",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Total ARR",
+    "value": "$1.512B",
+    "change": "+1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Public cloud ARR",
+    "value": "$700M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.40",
+    "change": "vs $0.42",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$96M",
+    "change": "+9%",
+    "tone": "pos"
+   }
+  ],
+  "note": "9M operating cash $598M includes $359M SAP settlement proceeds received in Q1 2026 (one-off)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 95.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.18,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.215,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.25,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = FY26 adjusted FCF guide $340M (excludes SAP proceeds) − ~$125M stock pay = $215M."
+ },
+ "chart": {
+  "title": "CASH FLOW",
+  "subtitle": "USD bn  |  reported vs adjusted",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25 operating cash",
+    "value": 0.305,
+    "text": "$305M"
+   },
+   {
+    "label": "FY26 adj. FCF guide",
+    "value": 0.34,
+    "text": "$340M"
+   },
+   {
+    "label": "Base after stock pay",
+    "value": 0.215,
+    "text": "$215M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  total revenue −1% to flat; recurring revenue +1–2%; total ARR +2–4%.",
+   "Q4 guide  •  total revenue −4% to −6%; recurring revenue −2% to −4%.",
+   "Cash  •  operating cash $665–685M incl. a $315M after-tax SAP benefit.",
+   "Watch  •  whether cloud ARR growth outpaces on-premises decline."
+  ]
+ },
+ "footnote": "Value = adjusted FCF after stock pay ÷ equity discount rate ÷ 95.5M diluted shares (Q3 weighted average); no growth. Stock pay TTM ~$125M (FY25 $112M + 9M $95M − 9M $82M).",
+ "sources": "Teradata Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: growing cloud ARR, against shrinking total revenue, heavy stock pay and a price about 1.3x Base. The market scan showed TDC below base because it counted the SAP cash. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

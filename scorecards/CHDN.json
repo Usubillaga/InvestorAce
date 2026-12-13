@@ -1,0 +1,118 @@
+{
+ "ticker": "CHDN",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Churchill Downs",
+ "headline": "Record quarter, but revenue grew only 2%. The price sits ~10% below a no-growth Base; leverage is 3.8x.",
+ "price": 92.5,
+ "price_line": "$92.50  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 6.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenue",
+    "value": "$696M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (CDI)",
+    "value": "$80M",
+    "change": "vs $38M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.15",
+    "change": "vs $0.54",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$264M",
+    "change": "+1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$660M",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net bank leverage",
+    "value": "3.8x",
+    "change": "",
+    "tone": "neg"
+   }
+  ],
+  "note": "2025 quarter carried a non-cash impairment and an insurance recovery; excluding them net income rose 26%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 70,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.55,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.65,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.72,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = TTM operating cash $756M − $74M maintenance capex − $31M stock pay = $650M (growth projects excluded)."
+ },
+ "chart": {
+  "title": "OWNER CASH FLOW",
+  "subtitle": "USD bn  |  operating cash − maintenance capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.652,
+    "text": "$652M"
+   },
+   {
+    "label": "FY25",
+    "value": 0.669,
+    "text": "$669M"
+   },
+   {
+    "label": "TTM Q3 26",
+    "value": 0.65,
+    "text": "$650M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Capital  •  new $750M buyback authorization; dividend +7% to $0.469.",
+   "Projects  •  9M project capex $119M (vs $172M); Rosie's relocation to Henry County, VA approved.",
+   "Racing  •  Thoroughbred Championship Series with NYRA from the 2027 Kentucky Derby.",
+   "Watch  •  historical racing machine rules in Kentucky and Virginia."
+  ]
+ },
+ "footnote": "Value = owner cash ÷ equity discount rate ÷ 70M diluted shares (Q3 weighted average); no growth, so project capex is left out. TTM = FY25 + 9M26 − 9M25.",
+ "sources": "Churchill Downs Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.6: durable racing and gaming assets with a price below Base, against flat EBITDA and 3.8x leverage. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}
