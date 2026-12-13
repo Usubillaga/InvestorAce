@@ -1,0 +1,1594 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-13T12:15:28+00:00",
+ "as_of": "2026-12-11",
+ "source": "Yahoo fund top holdings (ETF per index) and adjusted daily closes",
+ "method": "Weinstein stage from signal_checks.falling_trend: 40-week average, slope over 4 weeks",
+ "indexes": [
+  {
+   "index": "S&P 500",
+   "fund": "SPY",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "AAPL",
+     "name": "Apple Inc",
+     "weight": 0.081514,
+     "tradingview": null,
+     "trend": {
+      "close": 338.65,
+      "sma40": 310.7848,
+      "sma40_4w_ago": 302.1282,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.0,
+     "stage": 2
+    },
+    {
+     "rank": 2,
+     "symbol": "NVDA",
+     "name": "NVIDIA Corp",
+     "weight": 0.058247,
+     "tradingview": null,
+     "trend": {
+      "close": 127.53,
+      "sma40": 198.3211,
+      "sma40_4w_ago": 202.8927,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -35.7,
+     "stage": 4
+    },
+    {
+     "rank": 3,
+     "symbol": "MSFT",
+     "name": "Microsoft Corp",
+     "weight": 0.057079,
+     "tradingview": null,
+     "trend": {
+      "close": 439.91,
+      "sma40": 447.796,
+      "sma40_4w_ago": 440.8593,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -1.8,
+     "stage": 3
+    },
+    {
+     "rank": 4,
+     "symbol": "AMZN",
+     "name": "Amazon.com Inc",
+     "weight": 0.040069,
+     "tradingview": null,
+     "trend": {
+      "close": 252.39,
+      "sma40": 249.617,
+      "sma40_4w_ago": 245.2235,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 1.1,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "weight": 0.027329,
+     "tradingview": null,
+     "trend": {
+      "close": 268.85,
+      "sma40": 333.7792,
+      "sma40_4w_ago": 337.1239,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -19.5,
+     "stage": 4
+    },
+    {
+     "rank": 6,
+     "symbol": "AVGO",
+     "name": "Broadcom Inc",
+     "weight": 0.024345,
+     "tradingview": null,
+     "trend": {
+      "close": 350.8,
+      "sma40": 365.2466,
+      "sma40_4w_ago": 365.6454,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -4.0,
+     "stage": 4
+    },
+    {
+     "rank": 7,
+     "symbol": "META",
+     "name": "Meta Platforms Inc Class A",
+     "weight": 0.022041,
+     "tradingview": null,
+     "trend": {
+      "close": 687.34,
+      "sma40": 621.3125,
+      "sma40_4w_ago": 623.287,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 10.6,
+     "stage": 1
+    },
+    {
+     "rank": 8,
+     "symbol": "GOOG",
+     "name": "Alphabet Inc Class C",
+     "weight": 0.021883,
+     "tradingview": null,
+     "trend": {
+      "close": 264.8,
+      "sma40": 331.3491,
+      "sma40_4w_ago": 334.9725,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -20.1,
+     "stage": 4
+    },
+    {
+     "rank": 9,
+     "symbol": "TSLA",
+     "name": "Tesla Inc",
+     "weight": 0.018398,
+     "tradingview": null,
+     "trend": {
+      "close": 349.17,
+      "sma40": 376.6765,
+      "sma40_4w_ago": 379.748,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -7.3,
+     "stage": 4
+    },
+    {
+     "rank": 10,
+     "symbol": "LLY",
+     "name": "Eli Lilly and Co",
+     "weight": 0.017603,
+     "tradingview": null,
+     "trend": {
+      "close": 1374.86,
+      "sma40": 1148.7214,
+      "sma40_4w_ago": 1112.1114,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 19.7,
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "index": "Nasdaq-100",
+   "fund": "QQQ",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "AAPL",
+     "name": "Apple Inc",
+     "weight": 0.088038,
+     "tradingview": null,
+     "trend": {
+      "close": 338.65,
+      "sma40": 310.7848,
+      "sma40_4w_ago": 302.1282,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.0,
+     "stage": 2
+    },
+    {
+     "rank": 2,
+     "symbol": "NVDA",
+     "name": "NVIDIA Corp",
+     "weight": 0.062649,
+     "tradingview": null,
+     "trend": {
+      "close": 127.53,
+      "sma40": 198.3211,
+      "sma40_4w_ago": 202.8927,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -35.7,
+     "stage": 4
+    },
+    {
+     "rank": 3,
+     "symbol": "MSFT",
+     "name": "Microsoft Corp",
+     "weight": 0.061648,
+     "tradingview": null,
+     "trend": {
+      "close": 439.91,
+      "sma40": 447.796,
+      "sma40_4w_ago": 440.8593,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -1.8,
+     "stage": 3
+    },
+    {
+     "rank": 4,
+     "symbol": "AMZN",
+     "name": "Amazon.com Inc",
+     "weight": 0.047558,
+     "tradingview": null,
+     "trend": {
+      "close": 252.39,
+      "sma40": 249.617,
+      "sma40_4w_ago": 245.2235,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 1.1,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "TSLA",
+     "name": "Tesla Inc",
+     "weight": 0.037037,
+     "tradingview": null,
+     "trend": {
+      "close": 349.17,
+      "sma40": 376.6765,
+      "sma40_4w_ago": 379.748,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -7.3,
+     "stage": 4
+    },
+    {
+     "rank": 6,
+     "symbol": "MU",
+     "name": "Micron Technology Inc",
+     "weight": 0.036685,
+     "tradingview": null,
+     "trend": {
+      "close": 756.75,
+      "sma40": 802.7851,
+      "sma40_4w_ago": 775.1857,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -5.7,
+     "stage": 3
+    },
+    {
+     "rank": 7,
+     "symbol": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "weight": 0.032853,
+     "tradingview": null,
+     "trend": {
+      "close": 420.28,
+      "sma40": 453.2973,
+      "sma40_4w_ago": 430.2913,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -7.3,
+     "stage": 3
+    },
+    {
+     "rank": 8,
+     "symbol": "META",
+     "name": "Meta Platforms Inc Class A",
+     "weight": 0.032099,
+     "tradingview": null,
+     "trend": {
+      "close": 687.34,
+      "sma40": 621.3125,
+      "sma40_4w_ago": 623.287,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 10.6,
+     "stage": 1
+    },
+    {
+     "rank": 9,
+     "symbol": "WMT",
+     "name": "Walmart Inc",
+     "weight": 0.029749,
+     "tradingview": null,
+     "trend": {
+      "close": 124.17,
+      "sma40": 118.2432,
+      "sma40_4w_ago": 118.0724,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 5.0,
+     "stage": 2
+    },
+    {
+     "rank": 10,
+     "symbol": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "weight": 0.029514,
+     "tradingview": null,
+     "trend": {
+      "close": 268.85,
+      "sma40": 333.7792,
+      "sma40_4w_ago": 337.1239,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -19.5,
+     "stage": 4
+    }
+   ]
+  },
+  {
+   "index": "Dow Jones",
+   "fund": "DIA",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "GS",
+     "name": "The Goldman Sachs Group Inc",
+     "weight": 0.097022,
+     "tradingview": null,
+     "trend": {
+      "close": 792.53,
+      "sma40": 936.4473,
+      "sma40_4w_ago": 942.3344,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -15.4,
+     "stage": 4
+    },
+    {
+     "rank": 2,
+     "symbol": "CAT",
+     "name": "Caterpillar Inc",
+     "weight": 0.066853,
+     "tradingview": null,
+     "trend": {
+      "close": 530.0,
+      "sma40": 786.3206,
+      "sma40_4w_ago": 805.0947,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -32.6,
+     "stage": 4
+    },
+    {
+     "rank": 3,
+     "symbol": "MSFT",
+     "name": "Microsoft Corp",
+     "weight": 0.056914,
+     "tradingview": null,
+     "trend": {
+      "close": 439.91,
+      "sma40": 447.796,
+      "sma40_4w_ago": 440.8593,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -1.8,
+     "stage": 3
+    },
+    {
+     "rank": 4,
+     "symbol": "AMGN",
+     "name": "Amgen Inc",
+     "weight": 0.054498,
+     "tradingview": null,
+     "trend": {
+      "close": 472.32,
+      "sma40": 387.5844,
+      "sma40_4w_ago": 377.7298,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 21.9,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "V",
+     "name": "Visa Inc Class A",
+     "weight": 0.050086,
+     "tradingview": null,
+     "trend": {
+      "close": 429.4,
+      "sma40": 357.3471,
+      "sma40_4w_ago": 346.6821,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 20.2,
+     "stage": 2
+    },
+    {
+     "rank": 6,
+     "symbol": "TRV",
+     "name": "The Travelers Companies Inc",
+     "weight": 0.047153,
+     "tradingview": null,
+     "trend": {
+      "close": 379.68,
+      "sma40": 345.4524,
+      "sma40_4w_ago": 335.7684,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.9,
+     "stage": 2
+    },
+    {
+     "rank": 7,
+     "symbol": "SHW",
+     "name": "Sherwin-Williams Co",
+     "weight": 0.042003,
+     "tradingview": null,
+     "trend": {
+      "close": 351.96,
+      "sma40": 330.4511,
+      "sma40_4w_ago": 330.2508,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 6.5,
+     "stage": 2
+    },
+    {
+     "rank": 8,
+     "symbol": "HD",
+     "name": "The Home Depot Inc",
+     "weight": 0.041505,
+     "tradingview": null,
+     "trend": {
+      "close": 346.02,
+      "sma40": 324.0912,
+      "sma40_4w_ago": 325.8592,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 6.8,
+     "stage": 1
+    },
+    {
+     "rank": 9,
+     "symbol": "UNH",
+     "name": "UnitedHealth Group Inc",
+     "weight": 0.041486,
+     "tradingview": null,
+     "trend": {
+      "close": 341.69,
+      "sma40": 371.2704,
+      "sma40_4w_ago": 364.8885,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -8.0,
+     "stage": 3
+    },
+    {
+     "rank": 10,
+     "symbol": "AAPL",
+     "name": "Apple Inc",
+     "weight": 0.041354,
+     "tradingview": null,
+     "trend": {
+      "close": 338.65,
+      "sma40": 310.7848,
+      "sma40_4w_ago": 302.1282,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.0,
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "index": "Russell 2000",
+   "fund": "IWM",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "GKOS",
+     "name": "Glaukos Corp",
+     "weight": 0.005213,
+     "tradingview": null,
+     "trend": {
+      "close": 255.85,
+      "sma40": 162.9952,
+      "sma40_4w_ago": 148.8522,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 57.0,
+     "stage": 2
+    },
+    {
+     "rank": 2,
+     "symbol": "FROG",
+     "name": "JFrog Ltd Ordinary Shares",
+     "weight": 0.004401,
+     "tradingview": null,
+     "trend": {
+      "close": 103.68,
+      "sma40": 81.9312,
+      "sma40_4w_ago": 75.2789,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 26.5,
+     "stage": 2
+    },
+    {
+     "rank": 3,
+     "symbol": "BTSG",
+     "name": "BrightSpring Health Services Inc",
+     "weight": 0.003842,
+     "tradingview": null,
+     "trend": {
+      "close": 66.18,
+      "sma40": 59.4959,
+      "sma40_4w_ago": 56.9715,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 11.2,
+     "stage": 2
+    },
+    {
+     "rank": 4,
+     "symbol": "HZN",
+     "name": "Bright Horizon Energy Corp",
+     "weight": 0.003839,
+     "tradingview": null,
+     "trend": {
+      "close": 77.45,
+      "sma40": 73.7393,
+      "sma40_4w_ago": 72.9317,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 5.0,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "KYMR",
+     "name": "Kymera Therapeutics Inc Ordinary Shares",
+     "weight": 0.003734,
+     "tradingview": null,
+     "trend": {
+      "close": 153.05,
+      "sma40": 106.7841,
+      "sma40_4w_ago": 99.9929,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 43.3,
+     "stage": 2
+    },
+    {
+     "rank": 6,
+     "symbol": "TGTX",
+     "name": "TG Therapeutics Inc",
+     "weight": 0.003453,
+     "tradingview": null,
+     "trend": {
+      "close": 64.7,
+      "sma40": 49.907,
+      "sma40_4w_ago": 46.1423,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 29.6,
+     "stage": 2
+    },
+    {
+     "rank": 7,
+     "symbol": "MOG-A",
+     "name": "Moog Inc Class A",
+     "weight": 0.003369,
+     "tradingview": null,
+     "trend": {
+      "close": 331.23,
+      "sma40": 355.9207,
+      "sma40_4w_ago": 355.2918,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -6.9,
+     "stage": 3
+    },
+    {
+     "rank": 8,
+     "symbol": "VSAT",
+     "name": "Viasat Inc",
+     "weight": 0.003278,
+     "tradingview": null,
+     "trend": {
+      "close": 64.28,
+      "sma40": 67.694,
+      "sma40_4w_ago": 65.9037,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -5.0,
+     "stage": 3
+    },
+    {
+     "rank": 9,
+     "symbol": "UMBF",
+     "name": "UMB Financial Corp",
+     "weight": 0.003273,
+     "tradingview": null,
+     "trend": {
+      "close": 116.59,
+      "sma40": 131.2865,
+      "sma40_4w_ago": 130.8385,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -11.2,
+     "stage": 3
+    },
+    {
+     "rank": 10,
+     "symbol": "PRAX",
+     "name": "Praxis Precision Medicines Inc Ordinary Shares",
+     "weight": 0.003199,
+     "tradingview": null,
+     "trend": {
+      "close": 385.18,
+      "sma40": 317.5522,
+      "sma40_4w_ago": 314.11,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 21.3,
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "index": "DAX",
+   "fund": "EXS1.DE",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "SAP.DE",
+     "name": "SAP SE",
+     "weight": 0.11113,
+     "tradingview": "XETR:SAP",
+     "trend": {
+      "close": 183.12,
+      "sma40": 167.7225,
+      "sma40_4w_ago": 165.828,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.2,
+     "stage": 2
+    },
+    {
+     "rank": 2,
+     "symbol": "SIE.DE",
+     "name": "Siemens AG",
+     "weight": 0.106688,
+     "tradingview": "XETR:SIE",
+     "trend": {
+      "close": 260.1,
+      "sma40": 261.5712,
+      "sma40_4w_ago": 259.9025,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -0.6,
+     "stage": 3
+    },
+    {
+     "rank": 3,
+     "symbol": "ALV.DE",
+     "name": "Allianz SE",
+     "weight": 0.102065,
+     "tradingview": "XETR:ALV",
+     "trend": {
+      "close": 451.9,
+      "sma40": 411.5718,
+      "sma40_4w_ago": 400.981,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.8,
+     "stage": 2
+    },
+    {
+     "rank": 4,
+     "symbol": "AIR.PA",
+     "name": "Airbus SE",
+     "weight": 0.065449,
+     "tradingview": "EURONEXT:AIR",
+     "trend": {
+      "close": 202.6,
+      "sma40": 188.5399,
+      "sma40_4w_ago": 187.0227,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 7.5,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "ENR.DE",
+     "name": "Siemens Energy AG Ordinary Shares",
+     "weight": 0.060074,
+     "tradingview": "XETR:ENR",
+     "trend": {
+      "close": 123.02,
+      "sma40": 149.3985,
+      "sma40_4w_ago": 153.1885,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -17.7,
+     "stage": 4
+    },
+    {
+     "rank": 6,
+     "symbol": "DTE.DE",
+     "name": "Deutsche Telekom AG",
+     "weight": 0.053883,
+     "tradingview": "XETR:DTE",
+     "trend": {
+      "close": 26.96,
+      "sma40": 27.7286,
+      "sma40_4w_ago": 28.2216,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -2.8,
+     "stage": 4
+    },
+    {
+     "rank": 7,
+     "symbol": "MUV2.DE",
+     "name": "Munchener Ruckversicherungs-Gesellschaft AG",
+     "weight": 0.042574,
+     "tradingview": "XETR:MUV2",
+     "trend": {
+      "close": 577.8,
+      "sma40": 518.054,
+      "sma40_4w_ago": 511.5704,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 11.5,
+     "stage": 2
+    },
+    {
+     "rank": 8,
+     "symbol": "DB1.DE",
+     "name": "Deutsche Boerse AG",
+     "weight": 0.034147,
+     "tradingview": "XETR:DB1",
+     "trend": {
+      "close": 308.4,
+      "sma40": 272.7324,
+      "sma40_4w_ago": 263.6142,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 13.1,
+     "stage": 2
+    },
+    {
+     "rank": 9,
+     "symbol": "DBK.DE",
+     "name": "Deutsche Bank AG",
+     "weight": 0.03346,
+     "tradingview": "XETR:DBK",
+     "trend": {
+      "close": 29.54,
+      "sma40": 29.6245,
+      "sma40_4w_ago": 29.4881,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -0.3,
+     "stage": 3
+    },
+    {
+     "rank": 10,
+     "symbol": "IFX.DE",
+     "name": "Infineon Technologies AG",
+     "weight": 0.033341,
+     "tradingview": "XETR:IFX",
+     "trend": {
+      "close": 45.415,
+      "sma40": 57.8115,
+      "sma40_4w_ago": 57.6177,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -21.4,
+     "stage": 3
+    }
+   ]
+  },
+  {
+   "index": "Euro Stoxx 50",
+   "fund": "FEZ",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "ASML.AS",
+     "name": "ASML Holding NV",
+     "weight": 0.084678,
+     "tradingview": "EURONEXT:ASML",
+     "trend": {
+      "close": 1214.8,
+      "sma40": 1398.9453,
+      "sma40_4w_ago": 1398.6386,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -13.2,
+     "stage": 3
+    },
+    {
+     "rank": 2,
+     "symbol": "SAP.DE",
+     "name": "SAP SE",
+     "weight": 0.044199,
+     "tradingview": "XETR:SAP",
+     "trend": {
+      "close": 183.12,
+      "sma40": 167.7225,
+      "sma40_4w_ago": 165.828,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.2,
+     "stage": 2
+    },
+    {
+     "rank": 3,
+     "symbol": "SIE.DE",
+     "name": "Siemens AG",
+     "weight": 0.042381,
+     "tradingview": "XETR:SIE",
+     "trend": {
+      "close": 260.1,
+      "sma40": 261.5712,
+      "sma40_4w_ago": 259.9025,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -0.6,
+     "stage": 3
+    },
+    {
+     "rank": 4,
+     "symbol": "TTE.PA",
+     "name": "TotalEnergies SE",
+     "weight": 0.041227,
+     "tradingview": "EURONEXT:TTE",
+     "trend": {
+      "close": 76.13,
+      "sma40": 75.662,
+      "sma40_4w_ago": 74.2288,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 0.6,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "ALV.DE",
+     "name": "Allianz SE",
+     "weight": 0.040545,
+     "tradingview": "XETR:ALV",
+     "trend": {
+      "close": 451.9,
+      "sma40": 411.5718,
+      "sma40_4w_ago": 400.981,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.8,
+     "stage": 2
+    },
+    {
+     "rank": 6,
+     "symbol": "SAN.MC",
+     "name": "Banco Santander SA",
+     "weight": 0.037199,
+     "tradingview": "BME:SAN",
+     "trend": {
+      "close": 10.342,
+      "sma40": 11.1491,
+      "sma40_4w_ago": 11.0985,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -7.2,
+     "stage": 3
+    },
+    {
+     "rank": 7,
+     "symbol": "IBE.MC",
+     "name": "Iberdrola SA",
+     "weight": 0.033287,
+     "tradingview": "BME:IBE",
+     "trend": {
+      "close": 23.02,
+      "sma40": 20.6684,
+      "sma40_4w_ago": 20.2884,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 11.4,
+     "stage": 2
+    },
+    {
+     "rank": 8,
+     "symbol": "SU.PA",
+     "name": "Schneider Electric SE",
+     "weight": 0.029769,
+     "tradingview": "EURONEXT:SU",
+     "trend": {
+      "close": 226.0,
+      "sma40": 264.3878,
+      "sma40_4w_ago": 267.653,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -14.5,
+     "stage": 4
+    },
+    {
+     "rank": 9,
+     "symbol": "BBVA.MC",
+     "name": "Banco Bilbao Vizcaya Argentaria SA",
+     "weight": 0.028225,
+     "tradingview": "BME:BBVA",
+     "trend": {
+      "close": 21.25,
+      "sma40": 21.4468,
+      "sma40_4w_ago": 21.1055,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -0.9,
+     "stage": 3
+    },
+    {
+     "rank": 10,
+     "symbol": "AI.PA",
+     "name": "Air Liquide SA",
+     "weight": 0.028016,
+     "tradingview": "EURONEXT:AI",
+     "trend": {
+      "close": 184.84,
+      "sma40": 170.5476,
+      "sma40_4w_ago": 166.9453,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 8.4,
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "index": "Korea (MSCI Korea)",
+   "fund": "EWY",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "000660.KQ",
+     "name": "SK hynix Inc",
+     "weight": 0.2281,
+     "tradingview": "KRX:000660",
+     "trend": {
+      "close": 1165000.0,
+      "sma40": 1567457.3766,
+      "sma40_4w_ago": 1545381.3469,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -25.7,
+     "stage": 3
+    },
+    {
+     "rank": 2,
+     "symbol": "005930.KQ",
+     "name": "Samsung Electronics Co Ltd",
+     "weight": 0.210842,
+     "tradingview": "KRX:005930",
+     "trend": {
+      "close": 175900.0,
+      "sma40": 243817.1523,
+      "sma40_4w_ago": 244653.7098,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -27.9,
+     "stage": 4
+    },
+    {
+     "rank": 3,
+     "symbol": "402340.KQ",
+     "name": "SK Square",
+     "weight": 0.027701,
+     "tradingview": "KRX:402340",
+     "trend": {
+      "close": 680000.0,
+      "sma40": 992401.9172,
+      "sma40_4w_ago": 979800.8484,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -31.5,
+     "stage": 3
+    },
+    {
+     "rank": 4,
+     "symbol": "105560.KQ",
+     "name": "KB Financial Group Inc",
+     "weight": 0.021796,
+     "tradingview": "KRX:105560",
+     "trend": {
+      "close": 143400.0,
+      "sma40": 159650.7129,
+      "sma40_4w_ago": 160552.066,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -10.2,
+     "stage": 4
+    },
+    {
+     "rank": 5,
+     "symbol": "009150.KQ",
+     "name": "Samsung Electro-Mechanics Co Ltd",
+     "weight": 0.021748,
+     "tradingview": "KRX:009150",
+     "trend": {
+      "close": 895000.0,
+      "sma40": 1204175.0,
+      "sma40_4w_ago": 1156287.5,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -25.7,
+     "stage": 3
+    },
+    {
+     "rank": 6,
+     "symbol": "068270.KS",
+     "name": "Celltrion Inc",
+     "weight": 0.017,
+     "tradingview": "KRX:068270",
+     "trend": {
+      "close": 217500.0,
+      "sma40": 190310.2375,
+      "sma40_4w_ago": 190739.4043,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 14.3,
+     "stage": 1
+    },
+    {
+     "rank": 7,
+     "symbol": "055550.KQ",
+     "name": "Shinhan Financial Group Co Ltd",
+     "weight": 0.016535,
+     "tradingview": "KRX:055550",
+     "trend": {
+      "close": 85300.0,
+      "sma40": 97669.5795,
+      "sma40_4w_ago": 98688.7146,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -12.7,
+     "stage": 4
+    },
+    {
+     "rank": 8,
+     "symbol": "005380.KQ",
+     "name": "Hyundai Motor Co",
+     "weight": 0.015668,
+     "tradingview": "KRX:005380",
+     "trend": {
+      "close": 271500.0,
+      "sma40": 434645.677,
+      "sma40_4w_ago": 462760.4328,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -37.5,
+     "stage": 4
+    },
+    {
+     "rank": 9,
+     "symbol": "086790.KQ",
+     "name": "Hana Financial Group Inc",
+     "weight": 0.015531,
+     "tradingview": "KRX:086790",
+     "trend": {
+      "close": 114000.0,
+      "sma40": 122032.4436,
+      "sma40_4w_ago": 121905.8189,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -6.6,
+     "stage": 3
+    },
+    {
+     "rank": 10,
+     "symbol": "006400.KQ",
+     "name": "Samsung SDI Co Ltd",
+     "weight": 0.013708,
+     "tradingview": "KRX:006400",
+     "trend": {
+      "close": 453500.0,
+      "sma40": 510112.5,
+      "sma40_4w_ago": 507450.0,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -11.1,
+     "stage": 3
+    }
+   ]
+  },
+  {
+   "index": "China (MSCI China)",
+   "fund": "MCHI",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "0700.HK",
+     "name": "Tencent Holdings Ltd",
+     "weight": 0.126892,
+     "tradingview": "HKEX:700",
+     "trend": {
+      "close": 347.2,
+      "sma40": 439.146,
+      "sma40_4w_ago": 456.3789,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -20.9,
+     "stage": 4
+    },
+    {
+     "rank": 2,
+     "symbol": "9988.HK",
+     "name": "Alibaba Group Holding Ltd Ordinary Shares",
+     "weight": 0.089193,
+     "tradingview": "HKEX:9988",
+     "trend": {
+      "close": 84.4,
+      "sma40": 111.786,
+      "sma40_4w_ago": 117.6774,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -24.5,
+     "stage": 4
+    },
+    {
+     "rank": 3,
+     "symbol": "0939.HK",
+     "name": "China Construction Bank Corp Class H",
+     "weight": 0.049244,
+     "tradingview": "HKEX:939",
+     "trend": {
+      "close": 9.82,
+      "sma40": 8.8401,
+      "sma40_4w_ago": 8.5977,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 11.1,
+     "stage": 2
+    },
+    {
+     "rank": 4,
+     "symbol": "1398.HK",
+     "name": "Industrial And Commercial Bank Of China Ltd Class H",
+     "weight": 0.028804,
+     "tradingview": "HKEX:1398",
+     "trend": {
+      "close": 7.52,
+      "sma40": 7.0447,
+      "sma40_4w_ago": 6.8841,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 6.7,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "1810.HK",
+     "name": "Xiaomi Corp Class B",
+     "weight": 0.026287,
+     "tradingview": "HKEX:1810",
+     "trend": {
+      "close": 24.1,
+      "sma40": 27.867,
+      "sma40_4w_ago": 28.791,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -13.5,
+     "stage": 4
+    },
+    {
+     "rank": 6,
+     "symbol": "3988.HK",
+     "name": "Bank Of China Ltd Class H",
+     "weight": 0.02347,
+     "tradingview": "HKEX:3988",
+     "trend": {
+      "close": 5.71,
+      "sma40": 5.3314,
+      "sma40_4w_ago": 5.1813,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 7.1,
+     "stage": 2
+    },
+    {
+     "rank": 7,
+     "symbol": "3690.HK",
+     "name": "Meituan Class B",
+     "weight": 0.020014,
+     "tradingview": "HKEX:3690",
+     "trend": {
+      "close": 71.9,
+      "sma40": 77.8575,
+      "sma40_4w_ago": 79.125,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -7.7,
+     "stage": 4
+    },
+    {
+     "rank": 8,
+     "symbol": "2318.HK",
+     "name": "Ping An Insurance (Group) Co. of China Ltd Class H",
+     "weight": 0.019082,
+     "tradingview": "HKEX:2318",
+     "trend": {
+      "close": 51.25,
+      "sma40": 54.5865,
+      "sma40_4w_ago": 55.9635,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -6.1,
+     "stage": 4
+    },
+    {
+     "rank": 9,
+     "symbol": "PDD",
+     "name": "PDD Holdings Inc ADR",
+     "weight": 0.018399,
+     "tradingview": null,
+     "trend": {
+      "close": 91.52,
+      "sma40": 87.3362,
+      "sma40_4w_ago": 88.92,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 4.8,
+     "stage": 1
+    },
+    {
+     "rank": 10,
+     "symbol": "9999.HK",
+     "name": "NetEase Inc Ordinary Shares",
+     "weight": 0.016897,
+     "tradingview": "HKEX:9999",
+     "trend": {
+      "close": 169.1,
+      "sma40": 185.9744,
+      "sma40_4w_ago": 187.9187,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -9.1,
+     "stage": 4
+    }
+   ]
+  },
+  {
+   "index": "China A-Aktien (CSI 300)",
+   "fund": "ASHR",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "600519.SS",
+     "name": "Kweichow Moutai Co Ltd Class A",
+     "weight": 0.039277,
+     "tradingview": "SSE:600519",
+     "trend": {
+      "close": 1542.0,
+      "sma40": 1333.3741,
+      "sma40_4w_ago": 1326.094,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 15.6,
+     "stage": 2
+    },
+    {
+     "rank": 2,
+     "symbol": "601318.SS",
+     "name": "Ping An Insurance (Group) Co. of China Ltd Class A",
+     "weight": 0.025471,
+     "tradingview": "SSE:601318",
+     "trend": {
+      "close": 54.98,
+      "sma40": 53.2727,
+      "sma40_4w_ago": 53.889,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 3.2,
+     "stage": 1
+    },
+    {
+     "rank": 3,
+     "symbol": "300308.SZ",
+     "name": "Zhongji Innolight Co Ltd Class A",
+     "weight": 0.025469,
+     "tradingview": "SZSE:300308",
+     "trend": {
+      "close": 416.75,
+      "sma40": 829.7105,
+      "sma40_4w_ago": 839.1736,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -49.8,
+     "stage": 4
+    },
+    {
+     "rank": 4,
+     "symbol": "300750.SZ",
+     "name": "Contemporary Amperex Technology Co Ltd Class A",
+     "weight": 0.02487,
+     "tradingview": "SZSE:300750",
+     "trend": {
+      "close": 206.34,
+      "sma40": 347.9586,
+      "sma40_4w_ago": 361.6794,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -40.7,
+     "stage": 4
+    },
+    {
+     "rank": 5,
+     "symbol": "600036.SS",
+     "name": "China Merchants Bank Co Ltd Class A",
+     "weight": 0.022437,
+     "tradingview": "SSE:600036",
+     "trend": {
+      "close": 42.51,
+      "sma40": 39.4247,
+      "sma40_4w_ago": 38.9451,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 7.8,
+     "stage": 2
+    },
+    {
+     "rank": 6,
+     "symbol": "000333.SZ",
+     "name": "Midea Group Co Ltd Class A",
+     "weight": 0.019811,
+     "tradingview": "SZSE:000333",
+     "trend": {
+      "close": 93.31,
+      "sma40": 81.3303,
+      "sma40_4w_ago": 79.4127,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 14.7,
+     "stage": 2
+    },
+    {
+     "rank": 7,
+     "symbol": "601899.SS",
+     "name": "Zijin Mining Group Co Ltd Class A",
+     "weight": 0.017689,
+     "tradingview": "SSE:601899",
+     "trend": {
+      "close": 24.76,
+      "sma40": 30.1478,
+      "sma40_4w_ago": 31.4022,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -17.9,
+     "stage": 4
+    },
+    {
+     "rank": 8,
+     "symbol": "603259.SS",
+     "name": "Wuxi AppTec Co Ltd Class A",
+     "weight": 0.016459,
+     "tradingview": "SSE:603259",
+     "trend": {
+      "close": 148.12,
+      "sma40": 128.1342,
+      "sma40_4w_ago": 122.8445,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 15.6,
+     "stage": 2
+    },
+    {
+     "rank": 9,
+     "symbol": "600900.SS",
+     "name": "China Yangtze Power Co Ltd Class A",
+     "weight": 0.016399,
+     "tradingview": "SSE:600900",
+     "trend": {
+      "close": 30.64,
+      "sma40": 27.9079,
+      "sma40_4w_ago": 27.3556,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 9.8,
+     "stage": 2
+    },
+    {
+     "rank": 10,
+     "symbol": "688256.SS",
+     "name": "Cambricon Technologies Corp Ltd Class A",
+     "weight": 0.015584,
+     "tradingview": "SSE:688256",
+     "trend": {
+      "close": 1001.55,
+      "sma40": 1064.0968,
+      "sma40_4w_ago": 1038.0929,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -5.9,
+     "stage": 3
+    }
+   ]
+  }
+ ],
+ "errors": []
+}
