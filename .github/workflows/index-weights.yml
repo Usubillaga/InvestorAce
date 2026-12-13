@@ -1,0 +1,63 @@
+name: index-weights
+
+# The ten largest members of each index by weight (ETF top holdings from Yahoo) with their Weinstein stage:
+# S&P 500, Nasdaq-100, Dow, Russell 2000, DAX, Euro Stoxx 50, MSCI Korea, MSCI China, CSI 300, MSCI Japan and MSCI India (index_weights.py).
+# Commits index-leaders/weights.json and weights.html. On a pull request that changes the script, the same live run
+# commits to the PR branch, so a change meets real data before it reaches main.
+
+on:
+  schedule:
+    - cron: '41 7 * * 6'        # Saturdays 07:41 UTC, after Friday's close everywhere
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'index_weights.py'
+      - '.github/workflows/index-weights.yml'
+
+permissions:
+  contents: write               # commit index-leaders/weights.*
+
+concurrency:
+  group: index-weights-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  weights:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TARGET: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements-research.txt
+
+      - name: Offline tests
+        run: python -m unittest test_index_weights -v
+
+      - name: Fetch weights and stages
+        id: run
+        run: |
+          set -o pipefail
+          python -u index_weights.py --output index-leaders/weights.json --html index-leaders/weights.html 2>&1 | tee index-weights.log
+
+      - name: Commit
+        if: steps.run.outcome == 'success'
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add index-leaders/weights.json index-leaders/weights.html
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "index-weights: $(date -u +%F)"
+          git pull --rebase origin "$TARGET"
+          git push origin HEAD:"$TARGET"
