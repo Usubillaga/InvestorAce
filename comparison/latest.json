@@ -1,6 +1,6 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-11T23:46:16.079540+00:00",
+ "generated_at": "2026-12-13T00:37:01.656467+00:00",
  "universe_count": 174,
  "rows": [
   {
@@ -5926,8 +5926,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -6056,7 +6056,9 @@
     "float_pct": 99.24996853648157,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -10411,8 +10413,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2026-05-31",
@@ -10541,7 +10543,9 @@
     "float_pct": 99.55499996087431,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -10569,8 +10573,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -10700,7 +10704,8 @@
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
    "warnings": [
-    "FLOAT_EXCEEDS_SHARES"
+    "FLOAT_EXCEEDS_SHARES",
+    "REFRESH_FAILED"
    ],
    "sources": [
     {
@@ -11702,8 +11707,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -11832,7 +11837,9 @@
     "float_pct": 91.673,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -11860,8 +11867,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2026-07-31",
@@ -11990,7 +11997,9 @@
     "float_pct": 97.8121493733628,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -12176,8 +12185,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "PARTIAL",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -12306,7 +12315,9 @@
     "float_pct": 99.41600009032906,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -16376,8 +16387,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-05T05:26:22.089995+00:00",
-   "attempted_at": "2026-12-05T05:26:22.089995+00:00",
-   "status": "PARTIAL",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -16506,7 +16517,9 @@
     "float_pct": 99.78699996974123,
     "retrieved_at": "2026-12-05T05:26:22.089995+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -17510,8 +17523,8 @@
    "financial_currency": "CNY",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-05T05:26:22.089995+00:00",
-   "attempted_at": "2026-12-05T05:26:22.089995+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -17640,7 +17653,9 @@
     "float_pct": 53.00586541713632,
     "retrieved_at": "2026-12-05T05:26:22.089995+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -20375,8 +20390,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -20505,7 +20520,9 @@
     "float_pct": 63.29799993004846,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -21348,8 +21365,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-05T05:26:22.089995+00:00",
-   "attempted_at": "2026-12-05T05:26:22.089995+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2026-06-30",
@@ -21478,7 +21495,9 @@
     "float_pct": 98.65299999757536,
     "retrieved_at": "2026-12-05T05:26:22.089995+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -22590,7 +22609,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-09T23:15:42.440016+00:00",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -22910,8 +22929,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -23040,7 +23059,9 @@
     "float_pct": 97.5610302079037,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -23546,8 +23567,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -23676,7 +23697,9 @@
     "float_pct": 99.70999995222218,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -24836,8 +24859,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -24966,7 +24989,9 @@
     "float_pct": 93.62500001215399,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -24994,8 +25019,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -25124,7 +25149,9 @@
     "float_pct": 78.89505316474576,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
@@ -25490,8 +25517,8 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-04T13:16:39.453476+00:00",
-   "status": "OK",
+   "attempted_at": "2026-12-13T00:37:01.656467+00:00",
+   "status": "CACHED",
    "annual": [
     {
      "period_end": "2025-12-31",
@@ -25620,7 +25647,9 @@
     "float_pct": 99.79400006468362,
     "retrieved_at": "2026-12-04T13:16:39.453476+00:00"
    },
-   "warnings": [],
+   "warnings": [
+    "REFRESH_FAILED"
+   ],
    "sources": [
     {
      "label": "Yahoo Finance \u00b7 Income statement",
