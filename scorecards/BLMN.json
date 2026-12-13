@@ -1,0 +1,118 @@
+{
+ "ticker": "BLMN",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Bloomin’ Brands",
+ "headline": "Sales flat and still a small Q3 loss. After capex of ~$0.19B the price is ~1.2x Base.",
+ "price": 10.0,
+ "price_line": "$10.00  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 28, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$944.3M",
+    "change": "+1.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (Q3)",
+    "value": "$(0.03)",
+    "change": "vs $(0.54)",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$0.98",
+    "change": "vs $0.25",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$173.0M",
+    "change": "vs $157.6M",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M capex",
+    "value": "$115.2M",
+    "change": "vs $124.5M",
+    "tone": ""
+   },
+   {
+    "metric": "Dividend",
+    "value": "suspended",
+    "change": "since Q4 2025",
+    "tone": "neg"
+   }
+  ],
+  "note": "Outback Steakhouse owner; Brazil business sold in 2025."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 86.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.05,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.08,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.11,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.08B: TTM operating cash $0.29B − FY26 capex plan ~$0.19B − stock pay ~$0.01B ≈ $0.09B."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  continuing operations",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.216,
+    "text": "$0.22B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.276,
+    "text": "$0.28B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.294,
+    "text": "$0.29B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Capex  •  FY26 plan $185–195M.",
+   "Watch  •  Outback traffic and remodel returns.",
+   "Watch  •  lease and debt load vs. thin cash.",
+   "Data note  •  no Q3 earnings release was found via SEC search; figures are from the 10-Q."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 86.3 diluted shares; no growth. TTM operating cash $294M (FY25 $276M + 9M $173M − 9M $155M, continuing). Stock pay: 9M $9.2M, annualised ~$13M.",
+ "sources": "Bloomin’ Brands Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: thin free cash after capex, suspended dividend and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

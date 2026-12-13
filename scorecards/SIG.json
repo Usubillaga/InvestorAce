@@ -1,0 +1,118 @@
+{
+ "ticker": "SIG",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY27",
+ "name": "Signet Jewelers",
+ "headline": "Same-store sales still falling, but margins doubled EPS. On mid-cycle cash after stock pay the price is ~0.9x Base.",
+ "price": 102.9,
+ "price_line": "$102.90  •  Dec 11, 2026 (weekly close)  |  Q3 FY27 ended Oct 31, 2026",
+ "score": 5.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Sales",
+    "value": "$1.3B",
+    "change": "SSS -2.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.30",
+    "change": "vs $0.49",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$1.32",
+    "change": "vs $0.63",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$3.39",
+    "change": "vs $1.06",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M share buybacks",
+    "value": "$327.8M",
+    "change": "vs $178.2M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "38.2M",
+    "change": "vs 41.2M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 is seasonally weak; most cash comes in the holiday quarter. 9M operating cash $(42.5)M vs $(58.0)M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 38.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.35,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.55,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.45B: TTM operating cash $0.69B − capex $0.17B − ~$0.03B stock pay ≈ $0.49B, trimmed for falling sales."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn  |  fiscal years",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.591,
+    "text": "$0.59B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.679,
+    "text": "$0.68B"
+   },
+   {
+    "label": "TTM Q3 FY27",
+    "value": 0.694,
+    "text": "$0.69B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  updated with Q3 (Dec 2026).",
+   "Buybacks  •  shares down 7% in a year.",
+   "Watch  •  holiday-quarter same-store sales.",
+   "Watch  •  lab-grown diamonds pressuring prices."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 38.2 diluted shares; no growth. TTM = FY26 + 9M FY27 − 9M FY26: operating cash $694M, capex $173M, stock pay ~$31M (9M $21.8M vs $20.9M).",
+ "sources": "Signet Q3 FY27 release (8-K EX-99.1, Dec 2026), Q3 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.6: price under Base and heavy buybacks, against shrinking same-store sales and lab-grown price pressure. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

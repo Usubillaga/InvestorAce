@@ -1,0 +1,118 @@
+{
+ "ticker": "STGW",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Stagwell",
+ "headline": "Strong growth and a raised EBITDA guide, but after capitalised software and stock pay the price is ~1.4x Base.",
+ "price": 10.88,
+ "price_line": "$10.88  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total net revenue",
+    "value": "$816M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net revenue",
+    "value": "$664M",
+    "change": "organic +7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$145M",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.34",
+    "change": "+42%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$152.3M",
+    "change": "vs $30.7M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net leverage",
+    "value": "2.7x",
+    "change": "net debt/EBITDA",
+    "tone": ""
+   }
+  ],
+  "note": "Marketing Cloud organic net revenue +108%. Company free cash flow excludes stock pay and capitalised software is large."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 251,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.14,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.26,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.20B: FY26 guide FCF ~50–60% of $0.49–0.54B EBITDA ≈ $0.27B − ~$0.07B stock pay."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.143,
+    "text": "$0.14B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.291,
+    "text": "$0.29B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.413,
+    "text": "$0.41B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  adjusted EBITDA $490–540M; adjusted EPS $1.07–1.21; net revenue growth 8–12%.",
+   "Capitalised software  •  9M $75.9M vs $45.3M.",
+   "Watch  •  midterm political ad money in Q4.",
+   "Watch  •  deferred acquisition payments."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 251 diluted shares; no growth. TTM operating cash $413M, capex $45M, capitalised software $98M, stock pay ~$72M (FY25 $54M + 9M $62M − 9M $44M) ⇒ ~$0.20B.",
+ "sources": "Stagwell Q3 2026 results presentation (8-K EX-99, Oct 29, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.6: fast growth, against heavy capitalised software, stock pay, 2.7x leverage and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
