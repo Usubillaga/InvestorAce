@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T12:15:28+00:00",
+ "generated_at": "2026-12-13T12:21:14+00:00",
  "as_of": "2026-12-11",
  "source": "Yahoo fund top holdings (ETF per index) and adjusted daily closes",
  "method": "Weinstein stage from signal_checks.falling_trend: 40-week average, slope over 4 weeks",
@@ -279,7 +279,7 @@
      "trend": {
       "close": 756.75,
       "sma40": 802.7851,
-      "sma40_4w_ago": 775.1857,
+      "sma40_4w_ago": 775.1858,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1074,7 +1074,7 @@
      "trend": {
       "close": 1165000.0,
       "sma40": 1567457.3766,
-      "sma40_4w_ago": 1545381.3469,
+      "sma40_4w_ago": 1545381.3453,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1090,8 +1090,8 @@
      "tradingview": "KRX:005930",
      "trend": {
       "close": 175900.0,
-      "sma40": 243817.1523,
-      "sma40_4w_ago": 244653.7098,
+      "sma40": 243817.1559,
+      "sma40_4w_ago": 244653.7129,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1124,8 +1124,8 @@
      "tradingview": "KRX:105560",
      "trend": {
       "close": 143400.0,
-      "sma40": 159650.7129,
-      "sma40_4w_ago": 160552.066,
+      "sma40": 159650.7125,
+      "sma40_4w_ago": 160552.0668,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1175,8 +1175,8 @@
      "tradingview": "KRX:055550",
      "trend": {
       "close": 85300.0,
-      "sma40": 97669.5795,
-      "sma40_4w_ago": 98688.7146,
+      "sma40": 97669.5797,
+      "sma40_4w_ago": 98688.7145,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1192,8 +1192,8 @@
      "tradingview": "KRX:005380",
      "trend": {
       "close": 271500.0,
-      "sma40": 434645.677,
-      "sma40_4w_ago": 462760.4328,
+      "sma40": 434645.6754,
+      "sma40_4w_ago": 462760.432,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1209,8 +1209,8 @@
      "tradingview": "KRX:086790",
      "trend": {
       "close": 114000.0,
-      "sma40": 122032.4436,
-      "sma40_4w_ago": 121905.8189,
+      "sma40": 122032.4428,
+      "sma40_4w_ago": 121905.8176,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1586,6 +1586,351 @@
      },
      "sma40_gap_pct": -5.9,
      "stage": 3
+    }
+   ]
+  },
+  {
+   "index": "Japan (MSCI Japan)",
+   "fund": "EWJ",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "8306.T",
+     "name": "Mitsubishi UFJ Financial Group Inc",
+     "weight": 0.044048,
+     "tradingview": "TSE:8306",
+     "trend": {
+      "close": 3059.0,
+      "sma40": 3217.644,
+      "sma40_4w_ago": 3186.6434,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -4.9,
+     "stage": 3
+    },
+    {
+     "rank": 2,
+     "symbol": "7203.T",
+     "name": "Toyota Motor Corp",
+     "weight": 0.041075,
+     "tradingview": "TSE:7203",
+     "trend": {
+      "close": 3365.0,
+      "sma40": 3046.9516,
+      "sma40_4w_ago": 3065.8093,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 10.4,
+     "stage": 1
+    },
+    {
+     "rank": 3,
+     "symbol": "6758.T",
+     "name": "Sony Group Corp",
+     "weight": 0.032961,
+     "tradingview": "TSE:6758",
+     "trend": {
+      "close": 4091.0,
+      "sma40": 3637.5482,
+      "sma40_4w_ago": 3558.0511,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 12.5,
+     "stage": 2
+    },
+    {
+     "rank": 4,
+     "symbol": "6501.T",
+     "name": "Hitachi Ltd",
+     "weight": 0.030947,
+     "tradingview": "TSE:6501",
+     "trend": {
+      "close": 5306.0,
+      "sma40": 5084.1194,
+      "sma40_4w_ago": 5060.2425,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 4.4,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "6098.T",
+     "name": "Recruit Holdings Co Ltd",
+     "weight": 0.028934,
+     "tradingview": "TSE:6098",
+     "trend": {
+      "close": 16080.0,
+      "sma40": 12930.4697,
+      "sma40_4w_ago": 11921.5146,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 24.4,
+     "stage": 2
+    },
+    {
+     "rank": 6,
+     "symbol": "8316.T",
+     "name": "Sumitomo Mitsui Financial Group Inc",
+     "weight": 0.028364,
+     "tradingview": "TSE:8316",
+     "trend": {
+      "close": 2920.5,
+      "sma40": 3085.9884,
+      "sma40_4w_ago": 3069.7207,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -5.4,
+     "stage": 3
+    },
+    {
+     "rank": 7,
+     "symbol": "6857.T",
+     "name": "Advantest Corp",
+     "weight": 0.026199,
+     "tradingview": "TSE:6857",
+     "trend": {
+      "close": 25500.0,
+      "sma40": 29791.8337,
+      "sma40_4w_ago": 29806.3209,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -14.4,
+     "stage": 4
+    },
+    {
+     "rank": 8,
+     "symbol": "8035.T",
+     "name": "Tokyo Electron Ltd",
+     "weight": 0.02463,
+     "tradingview": "TSE:8035",
+     "trend": {
+      "close": 7692.0,
+      "sma40": 10478.9606,
+      "sma40_4w_ago": 10504.5605,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -26.6,
+     "stage": 4
+    },
+    {
+     "rank": 9,
+     "symbol": "8411.T",
+     "name": "Mizuho Financial Group Inc",
+     "weight": 0.02335,
+     "tradingview": "TSE:8411",
+     "trend": {
+      "close": 7347.0,
+      "sma40": 7581.3455,
+      "sma40_4w_ago": 7520.0838,
+      "falling": false,
+      "stage": 3,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -3.1,
+     "stage": 3
+    },
+    {
+     "rank": 10,
+     "symbol": "8058.T",
+     "name": "Mitsubishi Corp",
+     "weight": 0.020575,
+     "tradingview": "TSE:8058",
+     "trend": {
+      "close": 5149.0,
+      "sma40": 4916.4243,
+      "sma40_4w_ago": 4903.3743,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 4.7,
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "index": "Indien (MSCI India)",
+   "fund": "INDA",
+   "members": [
+    {
+     "rank": 1,
+     "symbol": "HDFCBANK.NS",
+     "name": "HDFC Bank Ltd",
+     "weight": 0.0698,
+     "tradingview": "NSE:HDFCBANK",
+     "trend": {
+      "close": 867.65,
+      "sma40": 763.674,
+      "sma40_4w_ago": 765.4144,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 13.6,
+     "stage": 1
+    },
+    {
+     "rank": 2,
+     "symbol": "ICICIBANK.NS",
+     "name": "ICICI Bank Ltd",
+     "weight": 0.062538,
+     "tradingview": "NSE:ICICIBANK",
+     "trend": {
+      "close": 1674.0,
+      "sma40": 1379.9407,
+      "sma40_4w_ago": 1352.0659,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 21.3,
+     "stage": 2
+    },
+    {
+     "rank": 3,
+     "symbol": "RELIANCE.NS",
+     "name": "Reliance Industries Ltd",
+     "weight": 0.055672,
+     "tradingview": "NSE:RELIANCE",
+     "trend": {
+      "close": 1284.7,
+      "sma40": 1307.6388,
+      "sma40_4w_ago": 1313.2727,
+      "falling": true,
+      "stage": 4,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": -1.8,
+     "stage": 4
+    },
+    {
+     "rank": 4,
+     "symbol": "BHARTIARTL.NS",
+     "name": "Bharti Airtel Ltd",
+     "weight": 0.042174,
+     "tradingview": "NSE:BHARTIARTL",
+     "trend": {
+      "close": 2024.0,
+      "sma40": 1891.4579,
+      "sma40_4w_ago": 1874.7954,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 7.0,
+     "stage": 2
+    },
+    {
+     "rank": 5,
+     "symbol": "INFY.NS",
+     "name": "Infosys Ltd",
+     "weight": 0.025224,
+     "tradingview": "NSE:INFY",
+     "trend": {
+      "close": 1204.0,
+      "sma40": 1114.5426,
+      "sma40_4w_ago": 1126.4535,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 8.0,
+     "stage": 1
+    },
+    {
+     "rank": 6,
+     "symbol": "XTSLA.NS",
+     "name": "BlackRock Cash Funds Treasury SL Agency",
+     "weight": 0.024608,
+     "tradingview": "NSE:XTSLA",
+     "trend": null,
+     "sma40_gap_pct": null,
+     "stage": null
+    },
+    {
+     "rank": 7,
+     "symbol": "M&M.NS",
+     "name": "Mahindra & Mahindra Ltd",
+     "weight": 0.021318,
+     "tradingview": "NSE:M&M",
+     "trend": {
+      "close": 3480.0,
+      "sma40": 3146.4121,
+      "sma40_4w_ago": 3138.2614,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 10.6,
+     "stage": 2
+    },
+    {
+     "rank": 8,
+     "symbol": "AXISBANK.BO",
+     "name": "Axis Bank Ltd",
+     "weight": 0.020498,
+     "tradingview": "BSE:AXISBANK",
+     "trend": {
+      "close": 1463.1,
+      "sma40": 1288.8414,
+      "sma40_4w_ago": 1280.5275,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 13.5,
+     "stage": 2
+    },
+    {
+     "rank": 9,
+     "symbol": "LT.NS",
+     "name": "Larsen & Toubro Ltd",
+     "weight": 0.019813,
+     "tradingview": "NSE:LT",
+     "trend": {
+      "close": 4163.5,
+      "sma40": 3922.4362,
+      "sma40_4w_ago": 3923.1478,
+      "falling": false,
+      "stage": 1,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 6.1,
+     "stage": 1
+    },
+    {
+     "rank": 10,
+     "symbol": "KOTAKBANK.NS",
+     "name": "Kotak Mahindra Bank Ltd",
+     "weight": 0.019584,
+     "tradingview": "NSE:KOTAKBANK",
+     "trend": {
+      "close": 520.5,
+      "sma40": 413.1203,
+      "sma40_4w_ago": 402.8176,
+      "falling": false,
+      "stage": 2,
+      "week": "2026-12-11"
+     },
+     "sma40_gap_pct": 26.0,
+     "stage": 2
     }
    ]
   }
