@@ -1,0 +1,118 @@
+{
+ "ticker": "WDAY",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 FY27",
+ "name": "Workday",
+ "headline": "Subscription revenue +12.8% and margins up, but stock pay of ~$1.7B a year eats most of the cash. The price is ~3x Base.",
+ "price": 163.99,
+ "price_line": "$163.99  •  Dec 11, 2026 (weekly close)  |  Q3 FY27 ended Oct 31, 2026",
+ "score": 4.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$2,705M",
+    "change": "+11.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Subscription revenues",
+    "value": "$2,532M",
+    "change": "+12.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income (GAAP)",
+    "value": "$329M",
+    "change": "vs $259M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP op. margin",
+    "value": "31.4%",
+    "change": "vs 28.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.96",
+    "change": "vs $0.94",
+    "tone": "pos"
+   },
+   {
+    "metric": "12-month sub. backlog",
+    "value": "$9.216B",
+    "change": "+12.3%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Company free cash flow $691M in Q3. Q3 GAAP results include $51M restructuring. Diluted shares 246M vs 269M on buybacks."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 246,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.9,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.6,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base $1.2B: FY26 cash after capex and stock pay ($1.15B) and TTM ($1.29B). Stock pay: FY26 $1.63B, 9M FY27 $1.30B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.501,
+    "text": "$0.50B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.673,
+    "text": "$0.67B"
+   },
+   {
+    "label": "FY26",
+    "value": 1.151,
+    "text": "$1.15B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (raised)  •  subscription revenue $9.958B (+13%); non-GAAP op. margin 31.5%.",
+   "Q4 guide  •  subscription revenue $2.600B (+10%).",
+   "Disclosure  •  Workday names Anthropic, maker of the model writing this card, as a partner.",
+   "Watch  •  stock pay vs. buybacks ($3.7B in 9M)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 246 diluted shares; no growth. Fiscal years end Jan 31. FY26: operating cash $2,939M, capex $162M, stock pay $1,626M.",
+ "sources": "Workday Q3 FY27 release (8-K EX-99.1, Nov 24, 2026), Q3 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.2: strong franchise and buybacks, against heavy stock pay, slowing growth and a price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

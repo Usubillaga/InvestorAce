@@ -1,0 +1,118 @@
+{
+ "ticker": "CCL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY26",
+ "name": "Carnival",
+ "headline": "Record revenue, net yields and bookings, but $24B of debt takes much of the cash. The price is ~1.6x Base.",
+ "price": 29.46,
+ "price_line": "$29.46  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Aug 31, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$8,435M",
+    "change": "+3.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$1,920M",
+    "change": "vs $1,852M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.40",
+    "change": "vs $1.33",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.43",
+    "change": "flat",
+    "tone": ""
+   },
+   {
+    "metric": "Net yields (const. curr.)",
+    "value": "",
+    "change": "+2.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Customer deposits",
+    "value": "$7.6B",
+    "change": "record",
+    "tone": "pos"
+   }
+  ],
+  "note": "Fuel prices and FX cost $0.10 of EPS in Q3. Share buybacks ~$1.2B year to date. Long-term debt incl. current part: $23.9B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1368,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.0,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.6,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.1,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $2.6B: between FY25 cash after capex and stock pay ($2.51B) and TTM ($3.08B); capex falls in years with few new ships."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.944,
+    "text": "$0.94B"
+   },
+   {
+    "label": "FY24",
+    "value": 1.235,
+    "text": "$1.24B"
+   },
+   {
+    "label": "FY25",
+    "value": 2.509,
+    "text": "$2.51B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  net yields ~+2.3% (const. curr.); Q4 ~+1.7%.",
+   "FY27  •  booked occupancy and pricing at record levels (company).",
+   "Watch  •  Q4 FY26 results (quarter ended Nov 30).",
+   "Watch  •  fuel prices and new-ship capex."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 1368 diluted shares; no growth. Fiscal years end Nov 30. TTM = FY25 + 9M FY26 − 9M FY25: operating cash $6,821M, capex $3,645M, stock pay $101M.",
+ "sources": "Carnival Q3 FY26 release (8-K EX-99.1, Sep 29, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: record demand and falling debt, against high leverage, fuel risk and a price above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

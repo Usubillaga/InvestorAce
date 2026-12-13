@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Carnival scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.idx{margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.03em;color:#f2c46b}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; NYSE: CCL &nbsp;/&nbsp; Q3 FY26</div>
+<h1>Carnival</h1><div class="head">Record revenue, net yields and bookings, but $24B of debt takes much of the cash. The price is ~1.6x Base.</div><div class="px">$29.46  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Aug 31, 2026</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">4.4 / 10</div><div class="l">HOLD NEGATIVE</div>
+<div class="stg s1">STAGE 1  •  above a falling 40-week average (Dec 11)</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill">Hold Positive</div><div class="pill on">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q3 RESULTS</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Total revenues</td><td class="v">$8,435M</td><td class="c pos">+3.5%</td></tr><tr><td>Net income</td><td class="v">$1,920M</td><td class="c pos">vs $1,852M</td></tr><tr><td>Diluted EPS</td><td class="v">$1.40</td><td class="c pos">vs $1.33</td></tr><tr><td>Adjusted EPS</td><td class="v">$1.43</td><td class="c ">flat</td></tr><tr><td>Net yields (const. curr.)</td><td class="v"></td><td class="c pos">+2.4%</td></tr><tr><td>Customer deposits</td><td class="v">$7.6B</td><td class="c pos">record</td></tr></table>
+<div class="note">Fuel prices and FX cost $0.10 of EPS in Q3. Share buybacks ~$1.2B year to date. Long-term debt incl. current part: $23.9B.</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$2.00B</td><td>11.5%</td><td class="v">$12.71</td></tr><tr class="base"><td>Base</td><td>$2.60B</td><td>10.5%</td><td class="v">$18.10</td></tr><tr class=""><td>Bull</td><td>$3.10B</td><td>10%</td><td class="v">$22.66</td></tr></table>
+<div class="zones"><span>Buy ≤ $14.48</span><span>Strong Buy ≤ $12.67</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="eur">In euros (1 € = 1.0820 USD, Dec 11): Base €16.73  •  Buy ≤ €13.38  •  Strong Buy ≤ €11.70  •  Price €27.23</div>
+<div class="plain">Price implies $4.23B annual FCF at 10.5%, no growth.</div>
+<div class="warn">Base $2.6B: between FY25 cash after capex and stock pay ($2.51B) and TTM ($3.08B); capex falls in years with few new ships.</div></div>
+<div class="box low"><h3>FCF AFTER STOCK PAY</h3><div class="sub">USD bn  |  operating cash − capex − stock pay</div><div class="cols"><div class="col"><b>$0.94B</b><div class="bar" style="height:30px"></div><span>FY23</span></div><div class="col"><b>$1.24B</b><div class="bar" style="height:39px"></div><span>FY24</span></div><div class="col"><b>$2.51B</b><div class="bar hi" style="height:80px"></div><span>FY25</span></div></div>
+<div class="small" style="margin-top:40px;font-size:16px"></div></div>
+<div class="box low"><h3>OUTLOOK &amp; WHAT TO WATCH</h3><div class="lines"><div>FY26 guide  •  net yields ~+2.3% (const. curr.); Q4 ~+1.7%.</div><div>FY27  •  booked occupancy and pricing at record levels (company).</div><div>Watch  •  Q4 FY26 results (quarter ended Nov 30).</div><div>Watch  •  fuel prices and new-ship capex.</div><div class="model">InvestorAce Dec 13 build: not listed; no official score.</div></div></div>
+</div>
+<footer>Value = FCF after stock pay ÷ equity discount rate ÷ 1368 diluted shares; no growth. Fiscal years end Nov 30. TTM = FY25 + 9M FY26 − 9M FY25: operating cash $6,821M, capex $3,645M, stock pay $101M.<br>Sources: Carnival Q3 FY26 release (8-K EX-99.1, Sep 29, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).</footer></body></html>
