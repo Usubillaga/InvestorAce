@@ -1,0 +1,118 @@
+{
+ "ticker": "ASH",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "Ashland",
+ "headline": "Volumes +3% and a FY27 EBITDA guide of $405–435M, but ongoing free cash is ~$0.19B. The price is ~1.6x Base.",
+ "price": 71.7,
+ "price_line": "$71.70  •  Dec 11, 2026 (weekly close)  |  Q4 FY26 ended Sep 30, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "Q4 sales",
+    "value": "$498M",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 volumes",
+    "value": "",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 adjusted EBITDA",
+    "value": "$121M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 EPS cont. ops (GAAP)",
+    "value": "$(0.36)",
+    "change": "loss",
+    "tone": "neg"
+   },
+   {
+    "metric": "Q4 adj. EPS ex amort.",
+    "value": "$1.12",
+    "change": "company",
+    "tone": ""
+   },
+   {
+    "metric": "Q4 ongoing FCF",
+    "value": "$74M",
+    "change": "company",
+    "tone": "pos"
+   }
+  ],
+  "note": "Life Sciences +4% and Personal Care +8% in Q4; Specialty Additives earned less. Company “ongoing free cash” FY26: $232M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 45.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.13,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.19,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.25,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.19B: FY26 free cash $297M − $103M one-off tax refund − $18M stock pay ≈ $0.18B; FY24–26 averaged ~$0.2B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash − capex (FY26 ex $103M tax refund)",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.325,
+    "text": "$0.33B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.036,
+    "text": "$0.04B"
+   },
+   {
+    "label": "FY26 ex refund",
+    "value": 0.194,
+    "text": "$0.19B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  sales $1,905–1,975M; adj. EBITDA $405–435M.",
+   "FY26  •  operating cash $385M included a $103M tax refund.",
+   "Watch  •  Specialty Additives earnings.",
+   "Watch  •  FY27 capex up to ~$140M (FY26 $88M)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 45.8 diluted shares; no growth. FY26: operating cash $385M, capex $88M, stock pay $18M. Shares 45.8M at Oct 31.",
+ "sources": "Ashland Q4 FY26 release (8-K EX-99.1, Nov 3, 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: specialty portfolio and volume growth, against weak free cash and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

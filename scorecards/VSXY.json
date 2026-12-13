@@ -1,0 +1,118 @@
+{
+ "ticker": "VSXY",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Victoria’s Secret & Co.",
+ "headline": "Sales +11% and comps +10%, sixth quarter of growth, but Q3 is near break-even. The price is ~1.7x Base.",
+ "price": 77.53,
+ "price_line": "$77.53  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Oct 31, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1,637M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "+10%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$12M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Adj. operating income",
+    "value": "$18M",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$(0.06)",
+    "change": "vs $(0.46)",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M net sales",
+    "value": "$4,807M",
+    "change": "+12%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Adore Me is being wound down ($18–28M pre-tax cost). Q4 carries most of the year’s profit."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 81,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.26,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.38,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.38B: between FY25 cash after capex and stock pay ($0.26B) and TTM ($0.47B), on a rising profit trend."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.187,
+    "text": "$0.19B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.257,
+    "text": "$0.26B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.469,
+    "text": "$0.47B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  net sales $7.197–7.237B; adj. op. income $566–587M.",
+   "Q4 guide  •  net sales $2.39–2.43B; adj. op. income $345–365M.",
+   "Watch  •  holiday quarter, which drives the year.",
+   "Watch  •  transportation costs."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 81 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $731M, capex $203M, stock pay $59M. FY25: $499M, $187M, $55M.",
+ "sources": "Victoria’s Secret Q3 2026 release (8-K EX-99.1, Dec 3, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: strong turnaround in sales, against thin margins outside Q4 and a price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "AEO",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "American Eagle Outfitters",
+ "headline": "Aerie comps +18%, American Eagle −1%, and operating income fell. The price is ~1.6x Base.",
+ "price": 19.62,
+ "price_line": "$19.62  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Oct 31, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total net revenue",
+    "value": "$1.43B",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "+5%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Aerie comps",
+    "value": "+18%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "American Eagle comps",
+    "value": "-1%",
+    "change": "YoY",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$95M",
+    "change": "vs $113M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adj. operating income",
+    "value": "$115M",
+    "change": "guide $110–115M",
+    "tone": ""
+   }
+  ],
+  "note": "Gross margin 40.8% (+30 bp); SG&A +8%. Guidance includes IEEPA tariff refunds."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 167.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.22,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.3,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.22B: FY23–25 average cash after capex and stock pay ($0.24B) and TTM ($0.25B), trimmed for falling AE-brand sales."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.355,
+    "text": "$0.36B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.215,
+    "text": "$0.21B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.156,
+    "text": "$0.16B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide (raised)  •  comps up high single digits; op. income $195–200M.",
+   "FY26  •  comps up mid single digits; gross margin up.",
+   "Watch  •  American Eagle brand (comps −1%).",
+   "Watch  •  how much tariff refunds lift FY26."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 167.7 diluted shares; no growth. Fiscal years end ~Jan 31. FY25: operating cash $456.2M, capex $260.8M, stock pay $39.4M. Shares 167.7M.",
+ "sources": "AEO Q3 2026 release (8-K EX-99.1, Dec 2, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: Aerie momentum, against a weak core brand, falling cash and a price well above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

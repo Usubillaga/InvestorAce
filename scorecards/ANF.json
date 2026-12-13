@@ -1,0 +1,118 @@
+{
+ "ticker": "ANF",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY26",
+ "name": "Abercrombie & Fitch",
+ "headline": "Record Q3: sales +11%, EPS +62% (incl. $0.40 tariff refunds), 9% of shares bought back. The price is ~1.5x Base.",
+ "price": 178.66,
+ "price_line": "$178.66  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Oct 31, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1,435M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "+6%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating margin",
+    "value": "15.5%",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$3.82",
+    "change": "+62%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$9.39",
+    "change": "vs $6.83",
+    "tone": "pos"
+   },
+   {
+    "metric": "Buybacks YTD",
+    "value": "$382M",
+    "change": "9% of shares",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q3 includes ~$20M pre-tax / $0.40 EPS of IEEPA tariff refunds. Diluted shares 43.0M vs 47.9M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 43.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.35,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.5,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.65,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.50B: FY23–25 average cash after capex and stock pay ($0.43B) and TTM ($0.59B)."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.456,
+    "text": "$0.46B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.489,
+    "text": "$0.49B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.339,
+    "text": "$0.34B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  sales ~+6%; diluted EPS $13.70–13.90.",
+   "Q4 guide  •  sales ~+7%; EPS $4.40–4.60; buybacks ≥$120M.",
+   "Watch  •  fashion risk after 16 quarters of growth.",
+   "Watch  •  margin once tariff refunds end."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 43.0 diluted shares; no growth. Fiscal years end ~Jan 31. TTM = FY25 + 9M FY26 − 9M FY25: operating cash $886M, capex $254M, stock pay $41M.",
+ "sources": "Abercrombie & Fitch Q3 FY26 release (8-K EX-99.1, Nov 24, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: strong growth and buybacks, against fashion risk, one-off refunds and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

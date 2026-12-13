@@ -1,0 +1,118 @@
+{
+ "ticker": "ASO",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 FY26",
+ "name": "Academy Sports + Outdoors",
+ "headline": "Sales +4.4% on new stores, comps only +0.5%; a new $1B buyback. The price is ~1.3x Base.",
+ "price": 58.98,
+ "price_line": "$58.98  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Oct 31, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1,444.7M",
+    "change": "+4.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "+0.5%",
+    "change": "vs −0.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "eCommerce sales",
+    "value": "",
+    "change": "+12.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.18",
+    "change": "+12.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.29",
+    "change": "+13.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Pre-tax income",
+    "value": "$87.9M",
+    "change": "-6.5%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Opened 15 new stores in Q3. Shares outstanding fell from 64.4M (Mar) to 60.7M (Dec) on buybacks."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 60.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.2,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.28,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.36,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.28B: FY23–25 average cash after capex and stock pay (~$0.27B) and TTM (~$0.30B)."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.304,
+    "text": "$0.30B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.302,
+    "text": "$0.30B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.201,
+    "text": "$0.20B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  adjusted EPS $6.55–6.95.",
+   "Buyback  •  new $1B authorization.",
+   "Watch  •  comps at existing stores (+0.5%).",
+   "Watch  •  capex for new stores vs. free cash."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 60.7 diluted shares; no growth. Fiscal years end ~Jan 31. FY25: operating cash $434.8M, capex $212.7M, stock pay $21.2M. TTM operating cash $557M, capex $234M.",
+ "sources": "Academy Q3 FY26 release (8-K EX-99.1, Dec 8, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: steady growth and big buybacks, against flat comps and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
