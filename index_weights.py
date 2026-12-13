@@ -42,6 +42,9 @@ INDEXES = (
 TV_EXCHANGE = {'DE': 'XETR', 'F': 'FWB', 'KS': 'KRX', 'KQ': 'KRX', 'HK': 'HKEX', 'SS': 'SSE', 'SZ': 'SZSE',
                'PA': 'EURONEXT', 'AS': 'EURONEXT', 'BR': 'EURONEXT', 'LS': 'EURONEXT', 'MI': 'MIL', 'MC': 'BME',
                'L': 'LSE', 'T': 'TSE', 'NS': 'NSE', 'BO': 'BSE', 'SW': 'SIX', 'CO': 'OMXCOP', 'HE': 'OMXHEX', 'ST': 'OMXSTO'}
+# Cash sweeps and money-market funds in an ETF's top holdings are not index members.
+CASH = re.compile(r'cash fund|money market|treasury|liquidity fund|^usd\b|^cash\b', re.I)
+CASH_SYMBOLS = {'XTSLA', 'USD', 'CASH'}
 STAGE_TEXT = {1: 'Stufe 1 (Basis)', 2: 'Stufe 2 (Aufwärts)', 3: 'Stufe 3 (Top)', 4: 'Stufe 4 (Abwärts)'}
 
 
@@ -81,6 +84,10 @@ def tradingview_symbol(symbol):
     return f'{exchange}:{code}'
 
 
+def is_cash(symbol, name):
+    return str(symbol).split('.')[0].upper() in CASH_SYMBOLS or bool(CASH.search(str(name or '')))
+
+
 def holdings_for(funds, market, fetch_holdings):
     """(fund, [(symbol, weight, name)]) from the first fund with holdings, or (None, [], errors)."""
     errors = []
@@ -91,7 +98,7 @@ def holdings_for(funds, market, fetch_holdings):
             errors.append(f'{fund}: {type(exc).__name__}: {exc}')
             continue
         rows = [(yahoo_symbol(s, market), float(w), str(n or s)) for s, w, n in rows
-                if s and w is not None and w == w]
+                if s and w is not None and w == w and not is_cash(s, n)]
         if rows:
             return fund, sorted(rows, key=lambda r: -r[1]), errors
         errors.append(f'{fund}: no holdings')

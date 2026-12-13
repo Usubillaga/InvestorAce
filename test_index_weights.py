@@ -58,6 +58,11 @@ class Build(unittest.TestCase):
         self.assertEqual(by['Russell 2000']['members'], [])
         self.assertTrue(any('IWM' in e and 'down' in e for e in data['errors']))
 
+    def test_cash_positions_are_dropped(self):
+        rows = [('HDFCBANK', 0.07, 'HDFC Bank Ltd'), ('XTSLA', 0.025, 'BlackRock Cash Funds Treasury SL Agency')]
+        fund, kept, _ = iw.holdings_for(('INDA',), 'IN', lambda f: rows)
+        self.assertEqual([r[0] for r in kept], ['HDFCBANK.NS'])
+
     def test_short_history_gets_no_stage(self):
         data = iw.build(lambda f: [('NEW', 0.1, 'New')] if f == 'SPY' else [],
                         lambda symbols: {'NEW': closes(10, 0.1, weeks=20)})
