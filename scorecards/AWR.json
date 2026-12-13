@@ -1,0 +1,118 @@
+{
+ "ticker": "AWR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "American States Water",
+ "headline": "Nine-month EPS up 11% and the dividend up 8%. A regulated water utility at 1.6x a no-growth earnings value.",
+ "price": 92.2,
+ "price_line": "$92.20  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Operating revenues",
+    "value": "$192.5M",
+    "change": "+5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (Q3)",
+    "value": "$1.06",
+    "change": "flat",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (9M)",
+    "value": "$2.92",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (9M)",
+    "value": "$115.5M",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M capital expenditures",
+    "value": "$155.5M",
+    "change": "−10%",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "39.8M",
+    "change": "+3%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Long-term debt $718M. ATM equity program completed in June 2026; dividend raised 8.2%."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 39.78,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.14,
+    "rate": 0.07
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.15,
+    "rate": 0.065
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.16,
+    "rate": 0.06
+   }
+  ],
+  "condition": "Base = 9M net income $0.116B annualized ×4/3 = $0.154B, rounded to $0.15B. Utility capex is rate-base investment funded by debt and equity, so earnings, not free cash, are the owner yield; net income already deducts stock pay."
+ },
+ "chart": {
+  "title": "NET INCOME, NINE MONTHS",
+  "subtitle": "USD bn  |  GAAP",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.1017,
+    "text": "$0.10B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.1155,
+    "text": "$0.12B"
+   },
+   {
+    "label": "FY26 run-rate",
+    "value": 0.154,
+    "text": "$0.15B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 plan  •  regulated capex $185–220M; contracted services $0.63–0.67 per share.",
+   "Contracts  •  ~$31M of new construction projects awarded year to date.",
+   "Dividend  •  +8.2% in 2026; 8.4% five-year growth rate.",
+   "Rates  •  a long-duration stock: bond yields move the price."
+  ]
+ },
+ "footnote": "Value = normalized net income ÷ equity discount rate ÷ 39.8M diluted shares (Q3 weighted average); no growth. Same window: 9M net income, annualized ×4/3; stock pay ($4.0M) is already expensed.",
+ "sources": "American States Water Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: steady earnings and dividend growth, Stage 2, against share issuance and a price ~1.6x the no-growth value."
+}

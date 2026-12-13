@@ -1,0 +1,118 @@
+{
+ "ticker": "MRNA",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Moderna",
+ "headline": "Revenue up 29%, a positive Phase 3 for intismeran and a raised outlook. Nine-month cash burn was $2.7B, and the price rests on the pipeline.",
+ "price": 235.11,
+ "price_line": "$235.11  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 3.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1.31B",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M revenue",
+    "value": "$1.85B",
+    "change": "+46%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$162M",
+    "change": "vs −$200M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.38",
+    "change": "vs −$0.51",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "−$2.72B",
+    "change": "incl. $0.95B settlement",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "430M",
+    "change": "+10%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Cash and investments $8.0B, helped by $2.6B of convertible notes. 9M net loss $1.96B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 430,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": -2.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.0,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base and Bull are estimates, not reported cash: Base = roughly cash breakeven; Bull assumes cancer-vaccine success. Bear = 9M burn ex settlement (−$1.9B) less stock pay, annualized."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": -2.956,
+    "text": "−$2.96B"
+   },
+   {
+    "label": "9M 26",
+    "value": -2.861,
+    "text": "−$2.86B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": -3.212,
+    "text": "−$3.21B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  revenue growth 15–25% (from up to 10%); year-end cash $8.1–8.3B.",
+   "Pipeline  •  intismeran Phase 3 in melanoma positive; mFLUSIVA approved in the U.S.",
+   "Costs  •  2026 GAAP operating expense outlook lowered by ~$0.2B.",
+   "Dilution  •  convertible notes; diluted shares +10%."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 430M diluted shares (Q3 weighted average); no growth. Base and Bull are estimates. Stock pay: 9M $351M.",
+ "sources": "Moderna Q3 2026 release (8-K EX-99.1, Nov 6, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 3.8: positive Phase 3 data, rising revenue and Stage 2, against heavy cash burn, dilution and a price that the cash flow cannot support."
+}

@@ -1,0 +1,130 @@
+{
+ "ticker": "ABT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Abbott Laboratories",
+ "headline": "Comparable sales up 7% and EPS guidance held. The $20.6B Exact Sciences deal tripled debt, and the price is 2.4x the Base.",
+ "price": 104.1,
+ "price_line": "$104.10  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.4,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Sales",
+    "value": "$13.01B",
+    "change": "+14.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "",
+    "change": "+7.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diagnostics (incl. Exact)",
+    "value": "$3.31B",
+    "change": "+46.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Medical devices",
+    "value": "$5.83B",
+    "change": "+6.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.53",
+    "change": "vs $0.94",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$1.42",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$5.54B",
+    "change": "−11%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "1,737.9M",
+    "change": "−1%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Debt $31.2B (from $12.9B) after buying Exact Sciences on Mar 23, 2026; Q3 interest expense $350M vs $121M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1737.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 5.2,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 6.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 7.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base = TTM operating cash $8.86B − $2.10B capex − $0.74B stock pay = $6.02B (TTM = FY25 + 9M26 − 9M25)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 7.395,
+    "text": "$7.40B"
+   },
+   {
+    "label": "TTM Q3 26",
+    "value": 6.757,
+    "text": "$6.76B"
+   },
+   {
+    "label": "TTM after stock pay",
+    "value": 6.022,
+    "text": "$6.02B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  adjusted EPS $5.50–5.55 (midpoint held); comparable sales growth ~6%.",
+   "Products  •  Libre Duo glucose-ketone sensor approved; TactiFlex Duo PFA catheter approved.",
+   "Deal  •  Exact Sciences adds cancer screening; GAAP EPS carries amortization and interest.",
+   "Capital  •  $1.24B buybacks and $3.29B dividends in 9M."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 1,737.9M diluted shares (Q3 weighted average); no growth. Same window: TTM cash flow and TTM stock pay ($735M).",
+ "sources": "Abbott Q3 2026 release (8-K EX-99.1, Oct 21, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: steady comparable growth and new devices, against Stage 1, a debt-funded deal that cut GAAP earnings and a price ~2.4x the no-growth Base."
+}

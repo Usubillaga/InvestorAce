@@ -1,0 +1,118 @@
+{
+ "ticker": "ADT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "ADT",
+ "headline": "ADT agreed to a $10.00 cash takeover. At $9.93 the upside is 0.7%, below the standalone cash value.",
+ "price": 9.93,
+ "price_line": "$9.93  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$1.35B",
+    "change": "+4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Recurring monthly revenue",
+    "value": "$360M",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "Gross revenue attrition",
+    "value": "13.1%",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (cont. ops)",
+    "value": "$0.20",
+    "change": "vs $0.17",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$1.74B",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "736.8M",
+    "change": "−11%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Takeover by Thrive Holdings at $10.00 per share in cash, expected to close in Q1 2027. Debt $7.8B."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 736.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.9,
+    "rate": 0.13
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.1,
+    "rate": 0.12
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.27,
+    "rate": 0.11
+   }
+  ],
+  "condition": "Base = 9M operating cash $1.745B − $0.363B dealer accounts − $0.234B subscriber systems − $0.141B capex − $0.051B stock pay = $0.96B, annualized $1.27B; Base trimmed to $1.1B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  after dealer accounts and subscriber systems",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.59,
+    "text": "$0.59B"
+   },
+   {
+    "label": "9M 26",
+    "value": 1.007,
+    "text": "$1.01B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.956,
+    "text": "$0.96B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Deal  •  $10.00 per share cash from Thrive Holdings; close expected Q1 2027.",
+   "Spread  •  $9.93 vs $10.00 = 0.7% gross; the risk is a failed deal, not the quarter.",
+   "Value  •  Base above the deal price; holders sell below standalone cash value.",
+   "Leverage  •  $7.8B of debt is why the discount rate is 12%."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 736.8M diluted shares (Q3 weighted average); no growth. Same window: 9M cash flow and 9M stock pay ($50.6M), annualized ×4/3. Deal price caps the upside.",
+ "sources": "ADT Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Q3 2026 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: a $10.00 cash bid fixes the outcome; 0.7% upside against deal risk. Strong cash flow matters only if the deal breaks."
+}

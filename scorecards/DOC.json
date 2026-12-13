@@ -1,0 +1,124 @@
+{
+ "ticker": "DOC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Healthpeak Properties",
+ "headline": "Revenue up 16% and FFO guidance held. The 2026 dividend is covered, but $9.0B of net debt leaves little room.",
+ "price": 20.04,
+ "price_line": "$20.04  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$821M",
+    "change": "+16%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M total revenues",
+    "value": "$2.35B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income to common",
+    "value": "$17M",
+    "change": "vs −$117M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.02",
+    "change": "vs −$0.17",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$976M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M recurring capex",
+    "value": "$104M",
+    "change": "+36%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares (9M)",
+    "value": "691.8M",
+    "change": "−1%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Net debt $8.98B (enterprise). 9M EPS $0.38 includes $61M of property-sale gains."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 691.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.95,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.1,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.25,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 9M operating cash $0.976B − $0.104B recurring capex − $0.014B stock pay = $0.86B, annualized $1.14B, trimmed to $1.1B for the minority partners' share."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less recurring capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 25",
+    "value": 0.882,
+    "text": "$0.88B"
+   },
+   {
+    "label": "9M 26",
+    "value": 0.873,
+    "text": "$0.87B"
+   },
+   {
+    "label": "9M 26 after stock pay",
+    "value": 0.858,
+    "text": "$0.86B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  diluted FFO as adjusted $1.76–1.78; diluted EPS $0.39–0.41.",
+   "Balance sheet  •  net debt $8.98B; rates drive the value of a REIT more than one quarter.",
+   "Portfolio  •  lab demand and senior-housing occupancy are the swing factors.",
+   "One-off  •  $4.9M stock pay tied to the Janus Living IPO is excluded from the base."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 691.8M diluted shares (9M weighted average); no growth. Same window: 9M cash flow and 9M recurring stock pay ($14.2M), annualized ×4/3.",
+ "sources": "Healthpeak Q3 2026 Form 10-Q, non-GAAP reconciliation (8-K EX-99.3, 2026 guidance), TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: growing revenue and a covered dividend against flat cash flow, rising recurring capex and high leverage; price ~1.1x the Base."
+}

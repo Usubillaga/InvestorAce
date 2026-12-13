@@ -5,13 +5,16 @@
  "tag": "Q3 2026 UPDATE",
  "name": "PayPal",
  "headline": "Cheap on today's cash, but management guides 2027 flat while it reinvests.",
- "price": 54.73,
- "price_line": "$54.73  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "price": 55.49,
+ "price_line": "$55.49  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
  "score": 6.2,
- "stage": {"value": 2, "asof": "Dec 11"},
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
  "fx_eur": {
-  "per_eur": 1.07875,
-  "asof": "Dec 10"
+  "per_eur": 1.082,
+  "asof": "Dec 11"
  },
  "results": {
   "title": "Q3 RESULTS",
@@ -107,6 +110,6 @@
   ]
  },
  "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 837M shares outstanding (Sep 30); no growth.",
- "sources": "PayPal Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q4/FY25 release (Feb 3, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10). UBS Global Technology conference remarks (Dec 2026) and Wells Fargo TMT Summit (Dec 8, 2026) via TradingView news.",
+ "sources": "PayPal Q3 2026 release (8-K EX-99.1, Oct 27, 2026), Q4/FY25 release (Feb 3, 2026), TradingView close Dec 11 (quote), ECB FX (Dec 11). UBS Global Technology conference remarks (Dec 2026) and Wells Fargo TMT Summit (Dec 8, 2026) via TradingView news.",
  "notes": "TTM = FY25 + 9M26 − 9M25 on reported FCF, derived; adjusted FCF for 9M is not in the release. Part of the cash is tied to customer balances, so it is not shown as net cash."
 }

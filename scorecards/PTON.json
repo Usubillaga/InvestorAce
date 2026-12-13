@@ -1,0 +1,118 @@
+{
+ "ticker": "PTON",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q1 FY2027",
+ "name": "Peloton Interactive",
+ "headline": "Revenue grew 2% and the quarter made $143M of free cash. Subscribers fell 9%, and the guide calls for lower revenue this year.",
+ "price": 5.465,
+ "price_line": "$5.46  •  Dec 11, 2026 (weekly close)  |  Q1 FY2027 ended Sep 30",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$559M",
+    "change": "+2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Paid connected-fitness subs",
+    "value": "2.475M",
+    "change": "−9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "61.3%",
+    "change": "+975 bp (one-offs)",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$96M",
+    "change": "vs $14M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$143M",
+    "change": "+113%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "525.4M",
+    "change": "+22%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Gross debt $1.048B after a $280M term-loan paydown in October. Q1 margin included nonrecurring benefits."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 525.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.3,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base = FY27 free cash guide of at least $0.35B − ~$0.16B stock pay (Q1 $0.040B ×4) = ~$0.19B, rounded to $0.2B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, FIRST QUARTER",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Q1 FY26",
+    "value": 0.067,
+    "text": "$0.07B"
+   },
+   {
+    "label": "Q1 FY27",
+    "value": 0.143,
+    "text": "$0.14B"
+   },
+   {
+    "label": "Q1 FY27 after stock pay",
+    "value": 0.104,
+    "text": "$0.10B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  revenue $2.30–2.40B (−4% at midpoint); free cash flow at least $350M.",
+   "Q2 guide  •  revenue $625–650M; subscribers 2.425–2.445M; gross margin ~50%.",
+   "Dilution  •  diluted shares +22% year over year (525M vs 430M).",
+   "Products  •  Tread Flex and the treadmill push have to slow the subscriber decline."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 525.4M diluted shares (Q1 weighted average); no growth. Same window: FY27 cash guide and FY27 stock pay estimated as Q1 ×4.",
+ "sources": "Peloton Q1 FY2027 release (8-K EX-99.1, Nov 5, 2026), Q1 FY2027 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: cash generation and debt reduction against a shrinking subscriber base, falling guided revenue and heavy dilution; price ~1.5x the Base."
+}

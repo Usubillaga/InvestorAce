@@ -1,0 +1,118 @@
+{
+ "ticker": "GTLB",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 FY2027",
+ "name": "GitLab",
+ "headline": "Revenue up 20% and record bookings. Stock pay eats almost all of the cash flow, so the price rests on growth alone.",
+ "price": 48.62,
+ "price_line": "$48.62  •  Dec 11, 2026 (weekly close)  |  Q3 FY2027 ended Oct 31",
+ "score": 4.3,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$293.6M",
+    "change": "+20%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Customers > $100K ARR",
+    "value": "1,643",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP operating loss",
+    "value": "−$41.1M",
+    "change": "vs −$12.4M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net loss",
+    "value": "−$19.5M",
+    "change": "vs −$8.3M",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash flow",
+    "value": "$209.6M",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M stock pay",
+    "value": "$202.4M",
+    "change": "+26%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Net ARR grew 56% (CEO). More than $135M committed on Flex."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 175,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.02,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.1,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.3,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = 9M operating cash $0.210B − $0.003B capex − $0.202B stock pay = $0.005B, ~zero; Base $0.1B assumes stock pay falls as a share of revenue (estimate)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, NINE MONTHS",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M FY26",
+    "value": 0.18,
+    "text": "$0.18B"
+   },
+   {
+    "label": "9M FY27",
+    "value": 0.207,
+    "text": "$0.21B"
+   },
+   {
+    "label": "9M FY27 after stock pay",
+    "value": 0.0045,
+    "text": "$0.00B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  revenue $1,156–1,158M; non-GAAP operating income $156–158M.",
+   "Q4 guide  •  revenue $312–314M; ~175M diluted shares.",
+   "AI  •  agent platform priced on credits; Flex adoption shifts revenue timing.",
+   "Disclosure  •  GitLab sells features built on Anthropic models; this card was written by an Anthropic model."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ equity discount rate ÷ 175M diluted shares (company FY27 estimate); no growth. Same window: 9M cash flow and 9M stock pay ($202.4M).",
+ "sources": "GitLab Q3 FY2027 release (8-K EX-99.1, Dec 1, 2026), Q3 FY2027 Form 10-Q, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.3: 20% growth, accelerating bookings and Stage 2, against no owner cash after stock pay and a price ~8.5x the Base. Conflict of interest disclosed."
+}
