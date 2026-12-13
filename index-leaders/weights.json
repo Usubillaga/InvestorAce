@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T12:21:14+00:00",
+ "generated_at": "2026-12-13T12:22:45+00:00",
  "as_of": "2026-12-11",
  "source": "Yahoo fund top holdings (ETF per index) and adjusted daily closes",
  "method": "Weinstein stage from signal_checks.falling_trend: 40-week average, slope over 4 weeks",
@@ -279,7 +279,7 @@
      "trend": {
       "close": 756.75,
       "sma40": 802.7851,
-      "sma40_4w_ago": 775.1858,
+      "sma40_4w_ago": 775.1857,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1073,8 +1073,8 @@
      "tradingview": "KRX:000660",
      "trend": {
       "close": 1165000.0,
-      "sma40": 1567457.3766,
-      "sma40_4w_ago": 1545381.3453,
+      "sma40": 1567457.3797,
+      "sma40_4w_ago": 1545381.35,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1090,8 +1090,8 @@
      "tradingview": "KRX:005930",
      "trend": {
       "close": 175900.0,
-      "sma40": 243817.1559,
-      "sma40_4w_ago": 244653.7129,
+      "sma40": 243817.152,
+      "sma40_4w_ago": 244653.709,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1124,8 +1124,8 @@
      "tradingview": "KRX:105560",
      "trend": {
       "close": 143400.0,
-      "sma40": 159650.7125,
-      "sma40_4w_ago": 160552.0668,
+      "sma40": 159650.7137,
+      "sma40_4w_ago": 160552.0672,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1175,8 +1175,8 @@
      "tradingview": "KRX:055550",
      "trend": {
       "close": 85300.0,
-      "sma40": 97669.5797,
-      "sma40_4w_ago": 98688.7145,
+      "sma40": 97669.5799,
+      "sma40_4w_ago": 98688.715,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1192,8 +1192,8 @@
      "tradingview": "KRX:005380",
      "trend": {
       "close": 271500.0,
-      "sma40": 434645.6754,
-      "sma40_4w_ago": 462760.432,
+      "sma40": 434645.6738,
+      "sma40_4w_ago": 462760.4297,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1209,8 +1209,8 @@
      "tradingview": "KRX:086790",
      "trend": {
       "close": 114000.0,
-      "sma40": 122032.4428,
-      "sma40_4w_ago": 121905.8176,
+      "sma40": 122032.4436,
+      "sma40_4w_ago": 121905.8189,
       "falling": false,
       "stage": 3,
       "week": "2026-12-11"
@@ -1704,7 +1704,7 @@
      "trend": {
       "close": 25500.0,
       "sma40": 29791.8337,
-      "sma40_4w_ago": 29806.3209,
+      "sma40_4w_ago": 29806.321,
       "falling": true,
       "stage": 4,
       "week": "2026-12-11"
@@ -1856,16 +1856,6 @@
     },
     {
      "rank": 6,
-     "symbol": "XTSLA.NS",
-     "name": "BlackRock Cash Funds Treasury SL Agency",
-     "weight": 0.024608,
-     "tradingview": "NSE:XTSLA",
-     "trend": null,
-     "sma40_gap_pct": null,
-     "stage": null
-    },
-    {
-     "rank": 7,
      "symbol": "M&M.NS",
      "name": "Mahindra & Mahindra Ltd",
      "weight": 0.021318,
@@ -1882,7 +1872,7 @@
      "stage": 2
     },
     {
-     "rank": 8,
+     "rank": 7,
      "symbol": "AXISBANK.BO",
      "name": "Axis Bank Ltd",
      "weight": 0.020498,
@@ -1899,7 +1889,7 @@
      "stage": 2
     },
     {
-     "rank": 9,
+     "rank": 8,
      "symbol": "LT.NS",
      "name": "Larsen & Toubro Ltd",
      "weight": 0.019813,
@@ -1916,7 +1906,7 @@
      "stage": 1
     },
     {
-     "rank": 10,
+     "rank": 9,
      "symbol": "KOTAKBANK.NS",
      "name": "Kotak Mahindra Bank Ltd",
      "weight": 0.019584,
