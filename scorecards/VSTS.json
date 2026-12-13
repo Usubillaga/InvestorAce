@@ -1,0 +1,118 @@
+{
+ "ticker": "VSTS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "Vestis",
+ "headline": "FY26 free cash $201M and a higher EBITDA guide, but revenue fell 3.2%. The price is ~1.4x Base.",
+ "price": 16.52,
+ "price_line": "$16.52  •  Dec 11, 2026 (weekly close)  |  FY26 ended Oct 2, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "FY26 revenue",
+    "value": "$2.65B",
+    "change": "-3.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "FY26 free cash flow",
+    "value": "$201M",
+    "change": "company",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q4 free cash flow",
+    "value": "$84M",
+    "change": "+$69M YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 adj. EBITDA",
+    "value": "$315M",
+    "change": "actual",
+    "tone": ""
+   },
+   {
+    "metric": "FY27 adj. EBITDA guide",
+    "value": "$345–375M",
+    "change": "vs $315M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cost savings",
+    "value": ">$75M",
+    "change": "annualized",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q4 cash includes $34M from working capital and $9M of tariff refunds. Vestis relies on a receivables securitization facility."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 132.25,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.17,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.22,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.17B: FY27 free cash guide $170–190M − ~$12M stock pay."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.377,
+    "text": "$0.38B"
+   },
+   {
+    "label": "FY25",
+    "value": -0.006,
+    "text": "−$0.01B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.188,
+    "text": "$0.19B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  free cash $170–190M; capex $70–80M.",
+   "Debt  •  repayment is the capital priority (company).",
+   "Watch  •  revenue turning to growth in 2027.",
+   "Watch  •  receivables facility and leverage."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 132.25 diluted shares; no growth. FY26: operating cash $265.7M, capex $65.1M, stock pay $12.2M. Shares 132.25M at Nov 19.",
+ "sources": "Vestis Q4 FY26 slides (8-K EX-99.2, Dec 1, 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: cost savings and better cash, against shrinking revenue, debt and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

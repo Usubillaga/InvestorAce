@@ -1,0 +1,118 @@
+{
+ "ticker": "MD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Pediatrix Medical Group",
+ "headline": "Revenue +1.7%, EPS down and 9M cash lower; buybacks cut shares 7%. The price is ~1.2x Base.",
+ "price": 29.3,
+ "price_line": "$29.30  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenue",
+    "value": "$501.4M",
+    "change": "+1.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.59",
+    "change": "vs $0.84",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "79.7M",
+    "change": "-7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$114.5M",
+    "change": "vs $160.1M",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M capex",
+    "value": "$12.0M",
+    "change": "vs $13.2M",
+    "tone": ""
+   },
+   {
+    "metric": "9M stock pay",
+    "value": "$15.9M",
+    "change": "vs $12.7M",
+    "tone": "neg"
+   }
+  ],
+  "note": "No earnings release was found on EDGAR for Q3; figures are from the 10-Q (continuing operations)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 79.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.25,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.20B: between FY25 ($0.24B) and TTM ($0.19B) cash after capex, stock pay and finance leases."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  after capex, stock pay and finance leases",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.181,
+    "text": "$0.18B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.236,
+    "text": "$0.24B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.189,
+    "text": "$0.19B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Buybacks  •  diluted shares 79.7M vs 85.6M a year ago.",
+   "Cash  •  9M operating cash down 28%.",
+   "Watch  •  payer mix and reimbursement rates.",
+   "Watch  •  births and NICU volumes."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 79.7 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $229M, capex $17M, stock pay $21M, finance leases $2M.",
+ "sources": "Pediatrix Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: buybacks and steady cash, against falling EPS, lower 9M cash and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

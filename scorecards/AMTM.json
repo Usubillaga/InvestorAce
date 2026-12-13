@@ -1,0 +1,118 @@
+{
+ "ticker": "AMTM",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q4 FY26",
+ "name": "Amentum Holdings",
+ "headline": "Free cash +13% and a first $500M buyback, but revenue fell 4% (Q4 −8%). The price is ~1.2x Base.",
+ "price": 25.06,
+ "price_line": "$25.06  •  Dec 11, 2026 (weekly close)  |  FY26 ended Oct 2, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q4 RESULTS",
+  "rows": [
+   {
+    "metric": "FY26 revenues",
+    "value": "$13.8B",
+    "change": "-4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Q4 revenues",
+    "value": "$3.62B",
+    "change": "-8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "FY26 diluted EPS",
+    "value": "$1.38",
+    "change": "vs $0.27",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 adjusted EPS",
+    "value": "$2.51",
+    "change": "+13%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FY26 free cash flow",
+    "value": "$583M",
+    "change": "+13%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Backlog",
+    "value": "$48.3B",
+    "change": "book-to-bill 1.1x",
+    "tone": "pos"
+   }
+  ],
+  "note": "Net debt $3.1B, net leverage 2.7x. Distributions to minority partners $25M in FY26."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 244.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.42,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.53,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.63,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.53B: FY27 free cash guide ≥$600M − ~$35M stock pay − ~$25M minority payouts ≈ $0.54B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW (COMPANY)",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 0.516,
+    "text": "$0.52B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.583,
+    "text": "$0.58B"
+   },
+   {
+    "label": "FY27 guide",
+    "value": 0.6,
+    "text": "≥$0.60B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide  •  revenues $13.80–14.05B; adj. EBITDA $1,135–1,175M.",
+   "FY27 adjusted EPS  •  $2.50–2.70.",
+   "Watch  •  organic growth after contract run-offs.",
+   "Watch  •  US government budget and re-competes."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 244.8 diluted shares; no growth. FY26: operating cash $627M, capex $44M, stock pay $33M, minority distributions $25M ⇒ $0.53B. Shares 244.8M at Nov 13.",
+ "sources": "Amentum Q4 FY26 release (8-K EX-99.1, Nov 23, 2026), FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: steady cash, backlog and a new buyback, against falling revenue, leverage and a price above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

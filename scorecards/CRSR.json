@@ -1,0 +1,118 @@
+{
+ "ticker": "CRSR",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Corsair Gaming",
+ "headline": "Revenue beat (+6%) and outlook raised, but cash after stock pay was near zero in 2024–25. The price is ~2.2x Base.",
+ "price": 11.1,
+ "price_line": "$11.10  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 3.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenue",
+    "value": "$367.0M",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "26.7%",
+    "change": "-20 bp",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$22.4M",
+    "change": "+38%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$(0.02)",
+    "change": "vs $(0.09)",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$0.13",
+    "change": "vs $0.06",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cash",
+    "value": "$136.2M",
+    "change": "+$70.2M YoY",
+    "tone": "pos"
+   }
+  ],
+  "note": "Cash fell $57.6M in Q3 for ~$37M of acquisitions and inventory ahead of Q4."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 109.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.03,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.06,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.1,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.06B: TTM cash after capex and stock pay ~$0.09B is lifted by working capital; FY24–25 were about zero."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -0.005,
+    "text": "−$5M"
+   },
+   {
+    "label": "FY25",
+    "value": 0.001,
+    "text": "$1M"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.086,
+    "text": "$0.09B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  revenue $1.456–1.486B; adj. EBITDA $127–131M.",
+   "Q4 guide  •  revenue $420–450M; non-GAAP EPS $0.26–0.31.",
+   "Watch  •  memory and GPU prices in PC components.",
+   "Watch  •  stock pay (~$29M TTM) vs. profit."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 109.3 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $129M, capex $14M, stock pay $29M. FY25: $50.1M, $15.4M, $33.3M.",
+ "sources": "Corsair Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 3.8: growth and better margins, against thin cash after stock pay and a price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
