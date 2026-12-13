@@ -1,0 +1,118 @@
+{
+ "ticker": "SMP",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Standard Motor Products",
+ "headline": "Record EBITDA and leverage down to 1.8x. Cash recovered strongly in 2026; the price is ~0.9x Base.",
+ "price": 43.68,
+ "price_line": "$43.68  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$507.8M",
+    "change": "+1.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted net sales",
+    "value": "$512.9M",
+    "change": "+2.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$1.42",
+    "change": "vs $1.32",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$1.54",
+    "change": "+13.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$66.6M",
+    "change": "record",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$207.2M",
+    "change": "vs $85.7M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Net sales include an accounting effect of IEEPA tariff refunds; adjusted sales exclude it. Net debt leverage 1.8x (Q2: 2.5x)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 23.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.08,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.11,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.13,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.11B: TTM operating cash $0.18B − capex $0.03B − stock pay $0.01B ≈ $0.14B, trimmed because 2025 cash was weak."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.077,
+    "text": "$0.08B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.057,
+    "text": "$0.06B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.179,
+    "text": "$0.18B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  low-to-mid single-digit sales growth; adjusted EBITDA margin 11–12% (reaffirmed).",
+   "Leverage  •  net debt 1.8x EBITDA, below the <2.0x target.",
+   "Watch  •  tariff refunds and costs in the aftermarket.",
+   "Watch  •  whether 2026 cash repeats once working capital settles."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 23.0 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $179M, capex $33M, stock pay $11M.",
+ "sources": "SMP Q3 2026 release (8-K EX-99.1, Oct 30, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.8: record EBITDA, lower leverage and a price under Base, against a one-off cash rebound and tariff exposure. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

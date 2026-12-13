@@ -1,0 +1,118 @@
+{
+ "ticker": "BLKB",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Blackbaud",
+ "headline": "Steady 4% growth and a big buyback, but stock pay eats a third of free cash. The price is ~1.05x Base.",
+ "price": 49.14,
+ "price_line": "$49.14  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$292.6M",
+    "change": "+4.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Recurring revenue",
+    "value": "$287.0M",
+    "change": "98.1% of total",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.02",
+    "change": "+$0.04",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP diluted EPS",
+    "value": "$1.36",
+    "change": "+$0.26",
+    "tone": "pos"
+   },
+   {
+    "metric": "Non-GAAP free cash flow",
+    "value": "$126.0M",
+    "change": "+$2.8M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "45.0M",
+    "change": "vs 48.5M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Company free cash flow excludes stock pay; the card deducts it."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 45.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.16,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.19,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.22,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = TTM operating cash $0.34B − capex and capitalised software $0.06B − stock pay $0.09B ≈ $0.19B."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Company FCF FY26 guide",
+    "value": 0.285,
+    "text": "$0.28–0.29B"
+   },
+   {
+    "label": "TTM before stock pay",
+    "value": 0.28,
+    "text": "$0.28B"
+   },
+   {
+    "label": "Base after stock pay",
+    "value": 0.19,
+    "text": "$0.19B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  reaffirmed, upper half: non-GAAP EPS $5.15–5.25; non-GAAP FCF $280–290M.",
+   "Debt  •  ~$1.1B principal outstanding at end-2025; buybacks are debt-funded.",
+   "Watch  •  stock pay ($90M TTM) vs. the buyback.",
+   "Watch  •  AI pressure on nonprofit software pricing."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 45.0 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $342M, PP&E $10M, capitalised software $53M, stock pay $90M.",
+ "sources": "Blackbaud Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: sticky recurring revenue and buybacks, against heavy stock pay, debt-funded repurchases and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

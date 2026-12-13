@@ -1,0 +1,118 @@
+{
+ "ticker": "BNED",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q2 FY27",
+ "name": "Barnes & Noble Education",
+ "headline": "Back-to-school cash looks strong, but the full year carries it. The price is ~1.15x Base.",
+ "price": 15.85,
+ "price_line": "$15.85  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Oct 31, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Total sales (Q2)",
+    "value": "$664.0M",
+    "change": "+3.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (Q2)",
+    "value": "$30.6M",
+    "change": "vs $25.0M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (Q2)",
+    "value": "$0.88",
+    "change": "vs $0.72",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 operating cash",
+    "value": "$93.4M",
+    "change": "vs $(1.7)M",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 stock pay",
+    "value": "$2.9M",
+    "change": "vs $4.3M",
+    "tone": "pos"
+   },
+   {
+    "metric": "H1 dividends",
+    "value": "$5.6M",
+    "change": "new",
+    "tone": ""
+   }
+  ],
+  "note": "Immersion owns 32.3% of BNED and consolidates it. H1 cash includes textbook-season working capital."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 34.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.03,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.05,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.07,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.05B: TTM cash after capex and stock pay is ~$0.12B, but FY26 was only $0.03B; Base sits between."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY26",
+    "value": 0.05,
+    "text": "$0.05B"
+   },
+   {
+    "label": "H1 FY26",
+    "value": -0.002,
+    "text": "$(0.00)B"
+   },
+   {
+    "label": "H1 FY27",
+    "value": 0.093,
+    "text": "$0.09B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Seasonality  •  cash peaks in back-to-school and January terms.",
+   "Owner  •  Immersion controls via a 32.3% stake.",
+   "Watch  •  First Day Complete adoption and textbook rental.",
+   "Watch  •  whether H1 cash holds through Q4."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 34.9 diluted shares; no growth. TTM = FY26 + H1 FY27 − H1 FY26: operating cash $145M, capex $17M, stock pay $5M. FY26: operating cash $50M, capex $16M, stock pay $6M.",
+ "sources": "BNED Q2 FY27 release (8-K EX-99.2, Dec 8, 2026), Q2 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: improving profits and a new dividend, against seasonal, volatile cash and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

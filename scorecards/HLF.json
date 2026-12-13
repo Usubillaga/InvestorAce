@@ -1,0 +1,118 @@
+{
+ "ticker": "HLF",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Herbalife",
+ "headline": "Earnings and margin up, debt cut to $2.0B. After stock pay the price is about 0.8x Base.",
+ "price": 17.78,
+ "price_line": "$17.78  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 6.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.35B",
+    "change": "Q3",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.55",
+    "change": "+$0.13",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$0.64",
+    "change": "+$0.14",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$182.4M",
+    "change": "margin 13.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$298.0M",
+    "change": "vs $235.0M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net leverage",
+    "value": "2.0x",
+    "change": "vs 2.2x in Q2",
+    "tone": "pos"
+   }
+  ],
+  "note": "FY26 net-sales guidance raised; adjusted EBITDA guidance kept on a reported basis."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 107.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.2,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.27,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.32,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.27B: TTM operating cash $0.40B − capex $0.06B − stock pay $0.04B ≈ $0.30B, trimmed for member-payout timing."
+ },
+ "chart": {
+  "title": "OPERATING CASH",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.285,
+    "text": "$0.29B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.333,
+    "text": "$0.33B"
+   },
+   {
+    "label": "TTM Q3 2026",
+    "value": 0.396,
+    "text": "$0.40B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide  •  net sales raised; adjusted EBITDA maintained (reported).",
+   "Debt  •  total debt $2.0B, cash $409M, net leverage 2.0x.",
+   "Watch  •  distributor count and China/Asia sales.",
+   "Watch  •  regulatory risk of the multi-level model."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 107.3 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $396M, capex $59M, stock pay $40M.",
+ "sources": "Herbalife Q3 2026 release (8-K EX-99.1, Nov 2, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 6.0: price under Base and falling leverage, against flat sales history and a contested business model. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
