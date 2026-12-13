@@ -1,0 +1,118 @@
+{
+ "ticker": "FBIN",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Fortune Brands Innovations",
+ "headline": "A turnaround with impairments and exits; EPS before charges is lifted by tax and tariff items. The price is ~1.4x Base.",
+ "price": 47.79,
+ "price_line": "$47.79  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 26, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$1.1B",
+    "change": "-3.1%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Sales ex China",
+    "value": "",
+    "change": "-2.4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.42",
+    "change": "incl. $(0.47) impairment",
+    "tone": "neg"
+   },
+   {
+    "metric": "EPS before charges",
+    "value": "$1.14",
+    "change": "incl. $0.42 tax/tariff",
+    "tone": ""
+   },
+   {
+    "metric": "Q3 free cash flow",
+    "value": "$331.1M",
+    "change": "company",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net debt / EBITDA",
+    "value": "2.5x",
+    "change": "$2.1B net debt",
+    "tone": ""
+   }
+  ],
+  "note": "Exiting Fiberon (sale agreed), China commercial operations and part of EMEA: ~$320–330M revenue with a ~$50–55M operating loss."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 119.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.28,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.38,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.38B: FY26 free cash guide $380–410M − ~$17M stock pay."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − gross capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.765,
+    "text": "$0.77B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.435,
+    "text": "$0.44B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.346,
+    "text": "$0.35B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (cut)  •  net sales $4,205–4,275M; EPS before charges $3.20–3.30.",
+   "Q4 guide  •  EPS before charges $0.19–0.29.",
+   "Watch  •  $70M SG&A savings by Q1 2027 (company).",
+   "Watch  •  single-family construction (company: down mid–high single digits)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 119.0 diluted shares; no growth. FY25: operating cash $478.6M, gross capex $111.8M, stock pay $20.8M. Shares 118.5M at Oct 16.",
+ "sources": "Fortune Brands Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: brands and buybacks, against falling cash, a cut guide and a price well above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

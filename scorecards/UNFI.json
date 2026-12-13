@@ -1,0 +1,118 @@
+{
+ "ticker": "UNFI",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q1 FY27",
+ "name": "United Natural Foods",
+ "headline": "Adjusted EPS +45% on cost cuts, but sales fell and Q1 cash was negative. The price is ~1.5x Base.",
+ "price": 55.13,
+ "price_line": "$55.13  •  Dec 11, 2026 (weekly close)  |  Q1 FY27 ended Oct 31, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$7.8B",
+    "change": "-0.8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income",
+    "value": "$52M",
+    "change": "Q1",
+    "tone": ""
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.82",
+    "change": "Q1",
+    "tone": ""
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$180M",
+    "change": "+7.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.81",
+    "change": "+44.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q1 free cash flow",
+    "value": "$(58)M",
+    "change": "company",
+    "tone": "neg"
+   }
+  ],
+  "note": "Sales include a ~300 bp drag from network optimization. Net leverage 2.1x."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 60.05,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.23,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.3,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base $0.23B: FY27 free cash guide $275–325M − ~$60M stock pay ≈ $0.24B."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -0.131,
+    "text": "−$0.13B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.196,
+    "text": "$0.20B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.262,
+    "text": "$0.26B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (reaffirmed)  •  net sales $31.2–31.8B; adj. EPS $3.00–3.50.",
+   "FY27  •  adj. EBITDA $730–780M; capex and cloud ~$300M.",
+   "Watch  •  return to sales growth in Q2 (company target).",
+   "Watch  •  thin margins on $31B of sales."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 60.05 diluted shares; no growth. Fiscal years end ~Aug 1. FY26: operating cash $540M, capex $217M, stock pay $61M. Shares 60.05M at Dec 3.",
+ "sources": "UNFI Q1 FY27 release (8-K EX-99.1, Dec 8, 2026), Q1 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: cost progress and lower leverage, against tiny margins and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

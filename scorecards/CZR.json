@@ -1,0 +1,118 @@
+{
+ "ticker": "CZR",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Caesars Entertainment",
+ "headline": "Revenue +2.5%, but the net loss widened. Cash after capex, stock pay and partner payouts puts the price at ~1.8x Base.",
+ "price": 29.37,
+ "price_line": "$29.37  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 3.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net revenues",
+    "value": "$2.94B",
+    "change": "+2.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M net revenues",
+    "value": "$8.80B",
+    "change": "+2.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$(0.61)",
+    "change": "vs $(0.27)",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M diluted EPS",
+    "value": "$(1.39)",
+    "change": "vs $(1.20)",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M operating cash",
+    "value": "$942M",
+    "change": "vs $998M",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M capex",
+    "value": "$507M",
+    "change": "vs $648M",
+    "tone": "pos"
+   }
+  ],
+  "note": "No earnings release was found on EDGAR for Q3; figures are from the 10-Q. Buybacks: 3.1M shares in 9M 2026."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 203.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.25,
+    "rate": 0.13
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.4,
+    "rate": 0.12
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.6,
+    "rate": 0.11
+   }
+  ],
+  "condition": "Base $0.40B: TTM operating cash $1.25B − capex $0.66B − stock pay $0.09B − ~$0.10B to minority partners."
+ },
+ "chart": {
+  "title": "OPERATING CASH − CAPEX",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.545,
+    "text": "$0.55B"
+   },
+   {
+    "label": "FY24",
+    "value": -0.221,
+    "text": "−$0.22B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.497,
+    "text": "$0.50B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Partners  •  distributions to minority owners $102M in FY25 (FY24 $16M).",
+   "Capex  •  9M down 22% after the build-out years.",
+   "Watch  •  Las Vegas demand and regional competition.",
+   "Watch  •  interest and rent burden vs. operating cash."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 203.8 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $1,246M, capex $664M, stock pay $93M. FY25 stock pay $95M. Shares 203.8M at Oct 22.",
+ "sources": "Caesars Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 3.8: lower capex and some growth, against losses, heavy obligations and a price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

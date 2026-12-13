@@ -1,0 +1,118 @@
+{
+ "ticker": "CPB",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q1 FY27",
+ "name": "Campbell’s",
+ "headline": "Adjusted EPS fell 42% and the year guide is −17% to −24%. Even after a big fall the price is ~1.2x Base.",
+ "price": 21.81,
+ "price_line": "$21.81  •  Dec 11, 2026 (weekly close)  |  Q1 FY27 ended Nov 1, 2026",
+ "score": 4.2,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q1 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$2.64B",
+    "change": "-1.3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic net sales",
+    "value": "",
+    "change": "-1.5%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Snacks organic",
+    "value": "",
+    "change": "-8.3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Meals & Bev. organic",
+    "value": "",
+    "change": "+2.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBIT",
+    "value": "$279M",
+    "change": "-27.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.45",
+    "change": "-41.6%",
+    "tone": "neg"
+   }
+  ],
+  "note": "GAAP EPS $0.30 vs $0.65. La Regina is consolidated since May 4, 2026."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 299.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.4,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.5,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.62,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base $0.50B: FY26 cash after capex and stock pay ~$0.62B, cut for the guided 7–12% drop in adjusted EBIT."
+ },
+ "chart": {
+  "title": "OPERATING CASH − CAPEX",
+  "subtitle": "USD bn  |  fiscal years ending ~Aug 1",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.668,
+    "text": "$0.67B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.705,
+    "text": "$0.71B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.678,
+    "text": "$0.68B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (reaffirmed)  •  net sales −4% to −2%; adj. EBIT −12% to −7%.",
+   "FY27 adjusted EPS  •  $1.65–1.80 (FY26 $2.17).",
+   "Watch  •  Snacks volume (−8.4% volume/mix in Q1).",
+   "Watch  •  inflation and tariffs vs. pricing."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 299.0 diluted shares; no growth. FY26: operating cash $1,039M, capex $361M, stock pay $56M. Shares 299.0M at Dec 3.",
+ "sources": "Campbell’s Q1 FY27 release (8-K EX-99.1, Dec 9, 2026), Q1 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.2: strong brands and a dividend, against falling earnings, weak snacks and a price above a reduced Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

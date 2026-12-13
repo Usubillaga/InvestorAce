@@ -1,0 +1,118 @@
+{
+ "ticker": "ACEL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Accel Entertainment",
+ "headline": "Record revenue +10% and net income +55%, but cash after machine capex is modest. The price is ~1.6x Base.",
+ "price": 13.57,
+ "price_line": "$13.57  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenues",
+    "value": "$364M",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Locations",
+    "value": "4,705",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gaming machines",
+    "value": "29,548",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$21M",
+    "change": "+55%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$57M",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net debt",
+    "value": "$272M",
+    "change": "Sep 30",
+    "tone": ""
+   }
+  ],
+  "note": "Net income includes a $6M gain on contingent earnout shares. Q3 cash includes an $18M tax-credit refund bought in Q2 for $17M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 83.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.05,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.07,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.1,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.07B: between FY23–25 cash after capex and stock pay (~$0.04–0.05B) and TTM ($0.09B, helped by lower capex)."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.041,
+    "text": "$0.04B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.043,
+    "text": "$0.04B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.05,
+    "text": "$0.05B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Buybacks  •  ~624K shares in Q3 for $7.2M.",
+   "Illinois  •  revenue ex Fairmount Park +7%.",
+   "Watch  •  machine capex vs. growth in new states.",
+   "Watch  •  gaming tax changes in Illinois."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 83.4 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $173M, capex $68M, stock pay $13M. FY25: $150.9M, $88.9M, $12.2M.",
+ "sources": "Accel Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: steady growth and buybacks, against capital-heavy expansion and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
