@@ -1,7 +1,7 @@
 name: index-weights
 
 # The ten largest members of each index by weight (ETF top holdings from Yahoo) with their Weinstein stage:
-# S&P 500, Nasdaq-100, Dow, Russell 2000, DAX, Euro Stoxx 50, MSCI Korea, MSCI China and CSI 300 (index_weights.py).
+# S&P 500, Nasdaq-100, Dow, Russell 2000, DAX, Euro Stoxx 50, MSCI Korea, MSCI China, CSI 300, MSCI Japan and MSCI India (index_weights.py).
 # Commits index-leaders/weights.json and weights.html. On a pull request that changes the script, the same live run
 # commits to the PR branch, so a change meets real data before it reaches main.
 

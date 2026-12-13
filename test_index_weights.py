@@ -20,12 +20,17 @@ class Symbols(unittest.TestCase):
         self.assertEqual(iw.yahoo_symbol('600519', 'CN'), '600519.SS')
         self.assertEqual(iw.yahoo_symbol('300750', 'CN'), '300750.SZ')
         self.assertEqual(iw.yahoo_symbol('700', 'CN'), '0700.HK')
+        self.assertEqual(iw.yahoo_symbol('7203', 'JP'), '7203.T')
+        self.assertEqual(iw.yahoo_symbol('RELIANCE', 'IN'), 'RELIANCE.NS')
+        self.assertEqual(iw.yahoo_symbol('INFY.NS', 'IN'), 'INFY.NS')
 
     def test_tradingview_symbols(self):
         self.assertEqual(iw.tradingview_symbol('SAP.DE'), 'XETR:SAP')
         self.assertEqual(iw.tradingview_symbol('0700.HK'), 'HKEX:700')
         self.assertEqual(iw.tradingview_symbol('005930.KS'), 'KRX:005930')
         self.assertEqual(iw.tradingview_symbol('600519.SS'), 'SSE:600519')
+        self.assertEqual(iw.tradingview_symbol('7203.T'), 'TSE:7203')
+        self.assertEqual(iw.tradingview_symbol('RELIANCE.NS'), 'NSE:RELIANCE')
         self.assertIsNone(iw.tradingview_symbol('AAPL'))
         self.assertIsNone(iw.tradingview_symbol('BRK-B'))
 

@@ -35,11 +35,13 @@ INDEXES = (
     ('Korea (MSCI Korea)', 'KR', ('EWY',)),
     ('China (MSCI China)', 'CN', ('MCHI', 'FXI')),
     ('China A-Aktien (CSI 300)', 'CN', ('ASHR',)),
+    ('Japan (MSCI Japan)', 'JP', ('EWJ', 'DXJ')),
+    ('Indien (MSCI India)', 'IN', ('INDA', 'EPI')),
 )
 
 TV_EXCHANGE = {'DE': 'XETR', 'F': 'FWB', 'KS': 'KRX', 'KQ': 'KRX', 'HK': 'HKEX', 'SS': 'SSE', 'SZ': 'SZSE',
                'PA': 'EURONEXT', 'AS': 'EURONEXT', 'BR': 'EURONEXT', 'LS': 'EURONEXT', 'MI': 'MIL', 'MC': 'BME',
-               'L': 'LSE', 'SW': 'SIX', 'CO': 'OMXCOP', 'HE': 'OMXHEX', 'ST': 'OMXSTO'}
+               'L': 'LSE', 'T': 'TSE', 'NS': 'NSE', 'BO': 'BSE', 'SW': 'SIX', 'CO': 'OMXCOP', 'HE': 'OMXHEX', 'ST': 'OMXSTO'}
 STAGE_TEXT = {1: 'Stufe 1 (Basis)', 2: 'Stufe 2 (Aufwärts)', 3: 'Stufe 3 (Top)', 4: 'Stufe 4 (Abwärts)'}
 
 
@@ -59,6 +61,10 @@ def yahoo_symbol(raw, market='US'):
             return s + ('.SS' if s[0] in '69' else '.SZ')
     if re.fullmatch(r'\d{1,5}', s) and market == 'CN':
         return s.lstrip('0').zfill(4) + '.HK'
+    if re.fullmatch(r'\d{4}', s) and market == 'JP':
+        return s + '.T'
+    if re.fullmatch(r'[A-Z][A-Z0-9&-]*', s) and market == 'IN':
+        return s + '.NS'
     return s
 
 
