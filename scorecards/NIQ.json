@@ -1,0 +1,118 @@
+{
+ "ticker": "NIQ",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "NIQ Global Intelligence",
+ "headline": "First GAAP profit since the IPO and guidance raised, but cash after leases and stock pay is small. The price is ~2.4x Base.",
+ "price": 16.45,
+ "price_line": "$16.45  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1,119.1M",
+    "change": "+6.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic cc growth",
+    "value": "+5.8%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$35.8M",
+    "change": "first since IPO",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$263.6M",
+    "change": "+17.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Q3 levered FCF",
+    "value": "$181.2M",
+    "change": "company",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net leverage",
+    "value": "2.9x",
+    "change": "target hit",
+    "tone": "pos"
+   }
+  ],
+  "note": "Levered FCF = operating cash − capex; it does not deduct finance leases (9M $28.9M) or stock pay (9M $27.5M)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 295.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.14,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.4,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.20B: FY26 levered FCF guide midpoint $253M − ~$38M finance leases − ~$37M stock pay ≈ $0.18B, lifted for falling interest."
+ },
+ "chart": {
+  "title": "LEVERED FCF (COMPANY)",
+  "subtitle": "USD bn",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M 2025",
+    "value": -0.055,
+    "text": "−$0.06B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 0.132,
+    "text": "$0.13B"
+   },
+   {
+    "label": "FY26 guide mid",
+    "value": 0.253,
+    "text": "$0.25B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  OCC growth 5.5–5.7%; adj. EBITDA margin 23.6–23.8%.",
+   "FY26 levered FCF  •  $249–257M; adj. EPS $1.16–1.20.",
+   "Buyback  •  $150M authorization, new.",
+   "Watch  •  Middle East volatility in EMEA (OCC +2.9%)."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 295.3 diluted shares; no growth. 9M 2025 levered FCF ≈ $132.1M − $187.2M (company). Ordinary shares 295.3M at Nov 9.",
+ "sources": "NIQ Q3 2026 release (8-K EX-99.1, Nov 12, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.0: growth, rising margins and lower leverage, against thin cash after leases and stock pay and a price far above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

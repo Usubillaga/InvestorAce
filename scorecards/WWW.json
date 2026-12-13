@@ -1,0 +1,118 @@
+{
+ "ticker": "WWW",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Wolverine World Wide",
+ "headline": "Saucony +19% and a raised outlook, but $35M of tariff refunds flatter Q3. The price is ~1.5x Base.",
+ "price": 24.45,
+ "price_line": "$24.45  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Oct 3, 2026",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$505.4M",
+    "change": "+7.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Saucony revenue",
+    "value": "$158.9M",
+    "change": "+19.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Merrell revenue",
+    "value": "$178.2M",
+    "change": "+6.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "54.6%",
+    "change": "+710 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.78",
+    "change": "vs $0.30",
+    "tone": "pos"
+   },
+   {
+    "metric": "Sweaty Betty revenue",
+    "value": "$41.4M",
+    "change": "-7.0%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q3 includes $35.3M of IEEPA tariff refunds: ~640 bp of margin and ~$0.31 of EPS. Net debt $399M (−26% YoY)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 82.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.09,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.13,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.13B: FY23–25 average FCF after stock pay ($0.11B), lifted slightly for brand growth."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.092,
+    "text": "$0.09B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.141,
+    "text": "$0.14B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.101,
+    "text": "$0.10B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (raised)  •  revenue $2.000–2.010B; op. margin ~11.5% incl. ~170 bp refunds.",
+   "FY26 diluted EPS  •  $1.55–1.65 on ~82.5M shares.",
+   "Watch  •  margin once the tariff refunds drop out.",
+   "Watch  •  Sweaty Betty and Wolverine brand declines."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 82.5 diluted shares; no growth. FY25: operating cash $140.0M, capex $14.5M, stock pay $24.4M. TTM ≈ $0.18B includes the refunds.",
+ "sources": "Wolverine World Wide Q3 2026 release (8-K EX-99.1, Nov 12, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.4: brand momentum and lower debt, against a price ~1.5x Base and one-off tariff help. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

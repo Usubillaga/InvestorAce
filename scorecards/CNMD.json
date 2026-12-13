@@ -1,0 +1,118 @@
+{
+ "ticker": "CNMD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "CONMED",
+ "headline": "Reported sales slipped 0.7% after product exits; organic growth was 6.7%. The price is ~1.0x Base.",
+ "price": 43.77,
+ "price_line": "$43.77  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$335.6M",
+    "change": "-0.7%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Organic growth (cc)",
+    "value": "+6.7%",
+    "change": "ex GI exits",
+    "tone": "pos"
+   },
+   {
+    "metric": "International sales",
+    "value": "+13.1%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Domestic sales",
+    "value": "-11.0%",
+    "change": "reported",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.66",
+    "change": "+614%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.04",
+    "change": "-3.2%",
+    "tone": "neg"
+   }
+  ],
+  "note": "In 2026 CONMED repurchased $637M of convertible notes; prior-year GAAP EPS carried exit charges."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 29.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.09,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.12,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.15,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.12B: FY23–25 average FCF after stock pay ($0.11B) and TTM ($0.11B), lifted slightly for organic growth."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.082,
+    "text": "$0.08B"
+   },
+   {
+    "label": "FY24",
+    "value": 0.128,
+    "text": "$0.13B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.123,
+    "text": "$0.12B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY26 guide (updated)  •  net sales $1,360–1,366M; organic cc +5.0–5.5%.",
+   "FY26 adjusted EPS  •  $4.54–4.61.",
+   "Watch  •  AirSeal, Buffalo Filter and BioBrace growth.",
+   "Watch  •  cost of the debt that replaced the convertible notes."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 29.8 diluted shares; no growth. TTM = FY25 + 9M 2026 − 9M 2025: operating cash $147M, capex $14M, stock pay $22M.",
+ "sources": "CONMED Q3 2026 release (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: organic growth and focused portfolio, against flat reported sales and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

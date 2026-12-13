@@ -1,0 +1,118 @@
+{
+ "ticker": "APOG",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q2 FY27",
+ "name": "Apogee Enterprises",
+ "headline": "Sales +9.2% with the Kalwall deal and EPS guidance raised, but volume fell. The price is ~1.0x Base.",
+ "price": 45.26,
+ "price_line": "$45.26  •  Dec 11, 2026 (weekly close)  |  Q2 FY27 ended Aug 29, 2026",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q2 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$391.1M",
+    "change": "+9.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Kalwall contribution",
+    "value": "$16.4M",
+    "change": "acquired",
+    "tone": ""
+   },
+   {
+    "metric": "Operating margin",
+    "value": "8.6%",
+    "change": "+110 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$1.07",
+    "change": "-2.7%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.17",
+    "change": "+19.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. EBITDA margin",
+    "value": "12.7%",
+    "change": "+30 bp",
+    "tone": "pos"
+   }
+  ],
+  "note": "Growth came from the acquisition, price and mix; underlying volume was lower. Kalwall cost $99.6M; Groglass followed."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 20.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.07,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.095,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.13,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base $0.095B: FY24–26 average FCF after stock pay ($0.11B) and TTM ($0.09B)."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.151,
+    "text": "$0.15B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.079,
+    "text": "$0.08B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.087,
+    "text": "$0.09B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (raised)  •  adjusted EPS $3.00–3.40 (was $2.70–3.25).",
+   "Acquisitions  •  Kalwall and Groglass in FY27.",
+   "Watch  •  non-residential construction volume.",
+   "Watch  •  integration of two acquisitions."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 20.9 diluted shares; no growth. TTM = FY26 + H1 FY27 − H1 FY26: operating cash $129M, capex $33M, stock pay $10M.",
+ "sources": "Apogee Q2 FY27 release (8-K EX-99.1, Oct 6, 2026), Q2 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.2: pricing and margin gains with raised guidance, against lower volume and a price at Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}

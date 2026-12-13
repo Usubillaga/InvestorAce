@@ -1,0 +1,118 @@
+{
+ "ticker": "SAIC",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 FY27",
+ "name": "Science Applications International",
+ "headline": "Guidance raised and margins up, but the trailing book-to-bill is 0.8. The price is ~1.2x Base.",
+ "price": 159.94,
+ "price_line": "$159.94  •  Dec 11, 2026 (weekly close)  |  Q3 FY27 ended Oct 30, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.93B",
+    "change": "+3.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Organic growth",
+    "value": "+3.0%",
+    "change": "YoY",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$2.27",
+    "change": "+34%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$3.07",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$160M",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "TTM book-to-bill",
+    "value": "0.8",
+    "change": "<1.0",
+    "tone": "neg"
+   }
+  ],
+  "note": "Net bookings $2.0B in Q3. The receivables-sale facility (MARPA) was raised to $400M and moves cash between quarters."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 42.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.42,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.55,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.65,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base $0.55B: FY27 free cash guide >$600M less ~$55M stock pay."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.301,
+    "text": "$0.30B"
+   },
+   {
+    "label": "FY25",
+    "value": 0.405,
+    "text": "$0.41B"
+   },
+   {
+    "label": "FY26",
+    "value": 0.513,
+    "text": "$0.51B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "FY27 guide (raised)  •  revenue ~$7.375B; adj. EBITDA ~$770M.",
+   "FY27 adjusted EPS  •  ~$11.50 (was $10.65–10.75).",
+   "Watch  •  book-to-bill below 1.0 signals weaker future revenue.",
+   "Watch  •  US government budget and contract re-competes."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 42.5 diluted shares; no growth. Fiscal years end late January: FY26 $609M operating cash − $32M capex − $64M stock pay. TTM ≈ $0.61B (operating cash $700M, capex $41M, stock pay $52M).",
+ "sources": "SAIC Q3 FY27 release (8-K EX-99.1, Dec 3, 2026), Q3 FY27 Form 10-Q, FY26 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: steady cash and raised guidance, against weak bookings, debt and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+}
