@@ -1,0 +1,118 @@
+{
+ "ticker": "ETSY",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Etsy",
+ "headline": "Marketplace GMS grew 8.8% and Depop is sold. After $230M of yearly stock pay, the price is ~1.9x Base.",
+ "price": 76.02,
+ "price_line": "$76.02  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "GMS (Etsy marketplace)",
+    "value": "$2.6B",
+    "change": "+8.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue",
+    "value": "$692M",
+    "change": "+10.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Take rate",
+    "value": "26.2%",
+    "change": "+50 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$210M",
+    "change": "30.4% margin",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M op. cash (continuing)",
+    "value": "$511M",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M stock pay",
+    "value": "$150M",
+    "change": "−9%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Depop sale closed Jul 30, 2026 and is shown as discontinued operations. Diluted shares include convertible notes."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 117.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.35,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.42,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.49,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = continuing operating cash ~$0.68B − ~$0.03B capex and app development − $0.23B TTM stock pay ≈ $0.42B."
+ },
+ "chart": {
+  "title": "CASH FLOW (CONTINUING)",
+  "subtitle": "USD bn  |  nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M25 op. cash",
+    "value": 0.395,
+    "text": "$395M"
+   },
+   {
+    "label": "9M26 op. cash",
+    "value": 0.511,
+    "text": "$511M"
+   },
+   {
+    "label": "9M26 after capex & stock pay",
+    "value": 0.337,
+    "text": "$337M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Q4 guide  •  GMS $3.46–3.52B (+5–7%); take rate ~25.6%; adj. EBITDA margin ~30%.",
+   "2026  •  GMS growth ~7%; take rate ~25.8%.",
+   "Capital  •  diluted shares 117.2M vs 125.0M a year ago after buybacks.",
+   "Watch  •  how much GMS growth is external tailwind vs Etsy's own changes."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 117.2M diluted shares (Q3 weighted average, incl. convertible notes); no growth. Full-year continuing cash = 9M × 4/3 (derived; Q4 is usually stronger). Stock pay TTM $230M = FY25 $245M + 9M $150M − 9M $164M.",
+ "sources": "Etsy Q3 2026 shareholder letter (8-K EX-99.1, Oct 28, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: GMS growth back and high margins, against heavy stock pay and a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

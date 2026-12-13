@@ -1,0 +1,118 @@
+{
+ "ticker": "TPC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Tutor Perini",
+ "headline": "Record revenue and cash, guidance raised. Customer advances drive the cash; on earnings after stock pay the price is ~2.5x Base.",
+ "price": 97.59,
+ "price_line": "$97.59  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$1.72B",
+    "change": "+22%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Construction income",
+    "value": "$125M",
+    "change": "+213%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.39",
+    "change": "vs $0.07",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$1.83",
+    "change": "+59%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash (Q3)",
+    "value": "$331M",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Backlog",
+    "value": "$20.4B",
+    "change": "",
+    "tone": ""
+   }
+  ],
+  "note": "Billings in excess of costs rose to $2.04B from $1.84B at year-end: part of the record cash is customer prepayment."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 53.45,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.17,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.21,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.5,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base = 2026 adjusted EPS guide ~$6.00 × 53.5M = $0.32B, less $0.11B TTM stock pay = $0.21B."
+ },
+ "chart": {
+  "title": "CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.466,
+    "text": "$466M"
+   },
+   {
+    "label": "FY25",
+    "value": 0.567,
+    "text": "$567M"
+   },
+   {
+    "label": "TTM Q3 26",
+    "value": 0.673,
+    "text": "$673M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  adjusted EPS $5.90–6.10 (was $5.15–5.45); adjusted EPS excludes stock pay.",
+   "2027  •  company expects strong revenue and adjusted EPS growth from backlog.",
+   "Balance sheet  •  cash exceeds $404M debt by $707M.",
+   "Watch  •  project claims and the unwind of customer advances."
+  ]
+ },
+ "footnote": "Value = normalized earnings after stock pay ÷ equity discount rate ÷ 53.45M diluted shares (Q3 weighted average); no growth. Bull uses the cash-flow view (~$0.50B). Stock pay TTM $106M = FY25 $150M + 9M $77M − 9M $121M (liability awards); the company expects a sharp decline in 2027, which would lift the Base.",
+ "sources": "Tutor Perini Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.4: record results and a net-cash balance sheet, against a cash base that leans on customer advances and a contractor discount rate. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

@@ -1,0 +1,118 @@
+{
+ "ticker": "LCII",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "LCI Industries",
+ "headline": "Margins up in a weak RV market. Holders get 1.244 Patrick shares per LCII share, so the price follows Patrick, not this Base.",
+ "price": 101.87,
+ "price_line": "$101.87  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 5.0,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$992M",
+    "change": "−4.2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "RV OEM sales",
+    "value": "$390M",
+    "change": "−17%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Aftermarket sales",
+    "value": "$260M",
+    "change": "+6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adj. operating margin",
+    "value": "8.3%",
+    "change": "+100 bp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$2.05",
+    "change": "−20%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted diluted EPS",
+    "value": "$2.21",
+    "change": "+12%",
+    "tone": "pos"
+   }
+  ],
+  "note": "All-stock merger with Patrick Industries approved by both sets of holders on Nov 18, 2026; closing expected in H1 2027."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 24.42,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.19,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.237,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.3,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = TTM operating cash $316M − $56M capex − $23M stock pay = $237M (trough-cycle, not mid-cycle)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn  |  operating cash less capex",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.328,
+    "text": "$328M"
+   },
+   {
+    "label": "FY25",
+    "value": 0.278,
+    "text": "$278M"
+   },
+   {
+    "label": "TTM after stock pay",
+    "value": 0.237,
+    "text": "$237M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  revenue $3.9–4.0B; adjusted EPS $8.25–8.50; RV wholesale 285–295k units.",
+   "October  •  sales ~$341M, −10% y/y.",
+   "Merger  •  fixed ratio 1.2440 Patrick shares; regulatory approvals still pending.",
+   "Watch  •  Patrick share price and the merger spread, not LCII fundamentals alone."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 24.42M diluted shares (Q3 weighted average); no growth. TTM = FY25 + 9M26 − 9M25. FY23 FCF was $465M, so the cycle low depresses this Base.",
+ "sources": "LCI Q3 2026 release (8-K EX-99.1, Nov 5, 2026), merger vote release (8-K EX-99.1, Nov 18, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 5.0: better margins and a cheap trough-cycle cash yield, against falling RV volumes and a price fixed to Patrick by the merger ratio. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}

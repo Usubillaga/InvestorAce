@@ -1,0 +1,118 @@
+{
+ "ticker": "CALY",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Callaway Golf",
+ "headline": "Gross margin up sharply and outlook raised. Sales fell 5.6%, and on cash after stock pay the price is ~1.6x Base.",
+ "price": 17.92,
+ "price_line": "$17.92  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 1.082,
+  "asof": "Dec 11"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$437M",
+    "change": "−5.6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$44.7M",
+    "change": "vs $4.8M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (continuing)",
+    "value": "$0.26",
+    "change": "vs $(0.02)",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M sales",
+    "value": "$1.74B",
+    "change": "+2.6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M op. cash ex refunds",
+    "value": "$228M",
+    "change": "+45%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "183.3M",
+    "change": "−0.3%",
+    "tone": "pos"
+   }
+  ],
+  "note": "GAAP results include $33.5M (Q3) of US tariff refunds. 60% of Topgolf sold; the 40% stake is an equity investment."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 183.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.14,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.18,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.24,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = 9M continuing operating cash ex refunds $228M − $30M capex − $18M stock pay ≈ $0.18B a year."
+ },
+ "chart": {
+  "title": "OPERATING CASH (CONTINUING)",
+  "subtitle": "USD bn  |  nine months",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9M25",
+    "value": 0.158,
+    "text": "$158M"
+   },
+   {
+    "label": "9M26 reported",
+    "value": 0.272,
+    "text": "$272M"
+   },
+   {
+    "label": "9M26 ex refunds",
+    "value": 0.228,
+    "text": "$228M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  net sales $2.065–2.078B; adjusted EBITDA $272–280M (raised).",
+   "Capital  •  $135M buybacks year to date.",
+   "Topgolf  •  remaining 40% stake booked a $46.6M equity loss in 9M; not in this Base.",
+   "Watch  •  Q4 is seasonally weak; tariff refunds will not repeat."
+  ]
+ },
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 183.3M diluted shares (Q3 weighted average); no growth. Nine-month cash used as a full-year proxy because Q4 cash is seasonally low (derived). Topgolf stake not valued.",
+ "sources": "Callaway Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 2026 Form 10-Q, FY2025 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
+ "notes": "Independent score 4.8: better margins and buybacks, against falling quarterly sales, one-off refunds and a price above Base. Weinstein stage from the Dec 13 market scan (40-week SMA on adjusted daily closes, week of Dec 11)."
+}
