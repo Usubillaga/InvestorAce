@@ -231,6 +231,15 @@ class CompanyFacts(unittest.TestCase):
         shares[1]['val'] *= 1e6                                         # only the latest corrected
         self.assertIsNone(mu.company_metrics(doc, TODAY)['share_change_pct'])
 
+    def test_stale_cover_page_count_is_not_used(self):
+        doc = calendar_company()
+        doc['facts']['dei']['EntityCommonStockSharesOutstanding']['units']['shares'] = [
+            fact(None, '2018-11-30', 97e6)]                              # WDAY: last undimensioned total
+        m = mu.company_metrics(doc, TODAY)
+        self.assertEqual(m['shares_basis'], 'DILUTED_AVG')
+        self.assertIn('COVER_SHARES_STALE', m['flags'])
+        self.assertIn('SHARES_DILUTED_AVG', m['flags'])
+
     def test_company_without_annual_revenue_is_not_guessed(self):
         self.assertIsNone(mu.company_metrics(facts_doc({}), TODAY))
 
@@ -359,6 +368,32 @@ class Scoring(unittest.TestCase):
         for sources in ([], ['TODO']):
             result = mu.score_metrics(dict(m, normalization_sources=sources), 100)
             self.assertIsNone(self.values(result)['v'])
+
+    def test_valuation_cash_deducts_stock_pay_but_reported_ratios_do_not(self):
+        base = mu.score_metrics(self.metrics(), 100)
+        result = mu.score_metrics(dict(self.metrics(), stock_based_compensation=750e6), 100)
+        self.assertAlmostEqual(result['metrics']['valuation_fcf'], 2750e6 - 750e6)
+        self.assertAlmostEqual(result['metrics']['ngv_per_share'], 2000e6 / 97e6 / mu.DISCOUNT)
+        self.assertLess(result['metrics']['fcf_yield_pct'], base['metrics']['fcf_yield_pct'])
+        self.assertEqual(result['metrics']['fcf_margin_pct'], base['metrics']['fcf_margin_pct'])
+        self.assertAlmostEqual(result['metrics']['raw_fcf_yield_pct'], base['metrics']['raw_fcf_yield_pct'])
+        self.assertNotIn('SBC_NOT_REPORTED', result['flags'])
+
+    def test_unreported_stock_pay_is_not_estimated_and_is_flagged(self):
+        result = mu.score_metrics(self.metrics(), 100)
+        self.assertAlmostEqual(result['metrics']['valuation_fcf'], 2750e6)
+        self.assertIn('SBC_NOT_REPORTED', result['flags'])
+
+    def test_stock_pay_above_cash_gives_a_negative_value_not_an_error(self):
+        result = mu.score_metrics(dict(self.metrics(), stock_based_compensation=3000e6), 100)
+        self.assertLess(result['metrics']['valuation_fcf'], 0)
+        self.assertLessEqual(self.values(result)['v'], self.values(mu.score_metrics(self.metrics(), 100))['v'])
+
+    def test_verified_normalized_cash_is_not_reduced_again(self):
+        m = dict(self.metrics(), normalized_fcf=1000e6, normalization_status='VERIFIED',
+                 normalization_sources=['https://www.sec.gov/Archives/edgar/data/1/filing.htm'],
+                 stock_based_compensation=750e6)
+        self.assertAlmostEqual(mu.score_metrics(m, 100)['metrics']['valuation_fcf'], 1000e6)
 
     def test_reported_fcf_is_explicitly_a_discount_rate_scenario(self):
         result = mu.score_metrics(self.metrics(), 100)
