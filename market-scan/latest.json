@@ -1,6 +1,6 @@
 {
  "schema": "market-scan-v1",
- "generated_at": "2026-12-14T05:49:21.421664+00:00",
+ "generated_at": "2026-12-14T14:03:36.831068+00:00",
  "as_of": "2026-12-14",
  "coverage": "USA: an NYSE oder Nasdaq notierte US-GAAP-Berichterstatter mit SEC-XBRL-Daten. Ohne Banken, Versicherer und REITs. Europa ist noch nicht abgedeckt.",
  "funnel": [
@@ -10,18 +10,18 @@
   },
   {
    "stage": "Umsatz ≥ 1 Mrd. USD; kein belegter negativer Gewinn/FCF (offene Daten bleiben sichtbar)",
-   "count": 1237
+   "count": 1238
   },
   {
    "stage": "Mit datiertem Schlusskurs",
-   "count": 1232
+   "count": 1233
   },
   {
    "stage": "Vorauswahl nach Score plus Weinstein-Stufen 1/2, ohne Banken, Versicherer und REITs (SIC 6000–6799; 97 übersprungen)",
-   "count": 651
+   "count": 652
   },
   {
-   "stage": "Nach Prüfung der Einreichungen plausibel, offene Kategorien separat (615 mit TTM-Werten, 3 unplausibel beiseitegelegt)",
+   "stage": "Nach Prüfung der Einreichungen plausibel, offene Kategorien separat (616 mit TTM-Werten, 3 unplausibel beiseitegelegt)",
    "count": 342
   },
   {
@@ -59,7 +59,7 @@
  ],
  "rejected": {
   "NO_REVENUE": 2163,
-  "NO_OPERATING_PROFIT": 207,
+  "NO_OPERATING_PROFIT": 206,
   "NO_POSITIVE_FCF": 137,
   "REVENUE_BELOW_1BN": 2269
  },
@@ -113,7 +113,7 @@
   "prices": "Yahoo Finance, Tagesschlusskurs mit Datum"
  },
  "requests": {
-  "sec": 1473,
+  "sec": 1475,
   "sec_failures": 0
  },
  "candidates": [
@@ -14203,7 +14203,7 @@
    "currency": "USD",
    "trend_40w": {
     "close": 756.75,
-    "sma40": 802.7852,
+    "sma40": 802.7851,
     "sma40_4w_ago": 775.1858,
     "falling": false,
     "stage": 3,
@@ -31681,7 +31681,7 @@
    "currency": "USD",
    "trend_40w": {
     "close": 251.33,
-    "sma40": 223.3716,
+    "sma40": 223.3717,
     "sma40_4w_ago": 221.9747,
     "falling": false,
     "stage": 2,
@@ -33577,6 +33577,215 @@
     }
    ],
    "stage": 2,
+   "below_base": false,
+   "base_gap_pct": null,
+   "priority": false
+  },
+  {
+   "ticker": "HPE",
+   "yahoo": "HPE",
+   "cik": 1645590,
+   "name": "Hewlett Packard Enterprise Co",
+   "exchange": "NYSE",
+   "sic": 3570,
+   "sic_description": "Computer & office Equipment",
+   "sector": "Technology",
+   "in_universe": false,
+   "price": 42.13999938964844,
+   "price_date": "2026-12-11",
+   "currency": "USD",
+   "trend_40w": {
+    "close": 42.14,
+    "sma40": 44.6065,
+    "sma40_4w_ago": 42.4507,
+    "falling": false,
+    "stage": 3,
+    "week": "2026-12-11"
+   },
+   "basis": "FY",
+   "period_start": "2025-11-01",
+   "period_end": "2026-10-31",
+   "growth_basis": "FY",
+   "shares_basis": "COVER_PAGE",
+   "balance_date": "2026-10-31",
+   "source": "companyfacts",
+   "input_metadata": {
+    "sic": 3570,
+    "flags": [],
+    "basis": "FY",
+    "period_start": "2025-11-01",
+    "period_end": "2026-10-31",
+    "growth_basis": "FY",
+    "balance_date": "2026-10-31",
+    "shares_basis": "COVER_PAGE",
+    "shares_date": "2026-12-07",
+    "capex_basis": "REPORTED",
+    "dividends_verified": true,
+    "source": "companyfacts",
+    "as_of": "2026-12-14"
+   },
+   "normalization_status": "UNREVIEWED",
+   "metrics": {
+    "revenue": 46739000000.0,
+    "revenue_prior": 34296000000.0,
+    "operating_income": 4564000000.0,
+    "operating_cash_flow": 6566000000.0,
+    "capex": 2704000000.0,
+    "fcf": 3862000000.0,
+    "depreciation": 3456000000.0,
+    "dividends": 757000000.0,
+    "shares": 1313576841.0,
+    "net_debt": 12892000000.0,
+    "debt": 18645000000.0,
+    "cash": 5753000000.0,
+    "growth_pct": 36.28119897364124,
+    "operating_margin_pct": 9.764864460086866,
+    "fcf_margin_pct": 8.262906780204968,
+    "ebitda": 8020000000.0,
+    "nd_ebitda": 1.6074812967581047,
+    "share_change_pct": 9.138972809667667,
+    "market_cap": 55354127277.99632,
+    "fcf_yield_pct": 5.634629526965418,
+    "dividend_yield_pct": 1.3675583686799686,
+    "buyback_yield_pct": 0.0,
+    "ngv_per_share": 29.680410603402223,
+    "cover_pct": 70.43286908706773,
+    "valuation_fcf": 3119000000.0,
+    "stock_based_compensation": 743000000.0,
+    "valuation_shares": 1313576841.0,
+    "discount_rate": 0.08,
+    "raw_market_cap": 55354127277.99632,
+    "raw_fcf_yield_pct": 6.976896195299919
+   },
+   "score": 6.225,
+   "band": "Hold positiv",
+   "coverage_weight": 1.0,
+   "selection_score": 6.225,
+   "score_bounds": {
+    "lower": 6.225,
+    "upper": 6.225
+   },
+   "status": "COMPLETE",
+   "valuation_status": "SCENARIO_REPORTED_FCF",
+   "valuation_issues": [],
+   "components": [
+    {
+     "key": "g",
+     "label": "Growth",
+     "value": 8.5,
+     "weight": 0.15,
+     "contribution": 1.275,
+     "input": 36.28119897364124,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "p",
+     "label": "Profitability",
+     "value": 4.0,
+     "weight": 0.2,
+     "contribution": 0.8,
+     "input": 9.764864460086866,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "c",
+     "label": "Cash Generation",
+     "value": 6.0,
+     "weight": 0.15,
+     "contribution": 0.8999999999999999,
+     "input": 8.262906780204968,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "b",
+     "label": "Balance Sheet",
+     "value": 7.0,
+     "weight": 0.15,
+     "contribution": 1.05,
+     "input": 1.6074812967581047,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "v",
+     "label": "Valuation",
+     "value": 7.5,
+     "weight": 0.1,
+     "contribution": 0.75,
+     "input": 5.634629526965418,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "pr",
+     "label": "Priced-In Expectations",
+     "value": 7.0,
+     "weight": 0.15,
+     "contribution": 1.05,
+     "input": 70.43286908706773,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "r",
+     "label": "Shareholder Returns",
+     "value": 6.0,
+     "weight": 0.05,
+     "contribution": 0.30000000000000004,
+     "input": 1.3675583686799686,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    },
+    {
+     "key": "d",
+     "label": "Dilution",
+     "value": 2.0,
+     "weight": 0.05,
+     "contribution": 0.1,
+     "input": 9.138972809667667,
+     "supported": true,
+     "input_basis": "MEASURED_INPUT",
+     "reason": null
+    }
+   ],
+   "regime_fit": {
+    "GOLDILOCKS": 70.8,
+    "REFLATION": 62.5,
+    "INFLATION": 44.2,
+    "STAGFLATION": 34.2,
+    "RECESSION": 57.7
+   },
+   "flags": [
+    "REPORTED_FCF_SCENARIO"
+   ],
+   "flag_text": {
+    "REPORTED_FCF_SCENARIO": "Gemeldeter FCF zum Szenario-Diskontsatz; kein verifizierter nachhaltiger Fair Value."
+   },
+   "sources": [
+    {
+     "title": "SEC companyfacts (XBRL, alle gemeldeten Werte)",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001645590.json"
+    },
+    {
+     "title": "SEC EDGAR: 10-K/10-Q-Einreichungen",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645590&type=10-&dateb=&owner=include&count=40"
+    },
+    {
+     "title": "SEC-Einreichung 0001645590-26-000100",
+     "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000100/"
+    }
+   ],
+   "stage": 3,
    "below_base": false,
    "base_gap_pct": null,
    "priority": false
@@ -45898,217 +46107,6 @@
     }
    ],
    "stage": 3,
-   "below_base": false,
-   "base_gap_pct": null,
-   "priority": false
-  },
-  {
-   "ticker": "WAY",
-   "yahoo": "WAY",
-   "cik": 1990354,
-   "name": "Waystar Holding Corp.",
-   "exchange": "Nasdaq",
-   "sic": 7373,
-   "sic_description": "Services-Computer Integrated Systems Design",
-   "sector": "Software",
-   "in_universe": false,
-   "price": 26.639999389648438,
-   "price_date": "2026-12-11",
-   "currency": "USD",
-   "trend_40w": {
-    "close": 26.64,
-    "sma40": 23.9332,
-    "sma40_4w_ago": 23.6727,
-    "falling": false,
-    "stage": 2,
-    "week": "2026-12-11"
-   },
-   "basis": "TTM",
-   "period_start": "2025-10-01",
-   "period_end": "2026-09-30",
-   "growth_basis": "TTM",
-   "shares_basis": "COVER_PAGE",
-   "balance_date": "2026-09-30",
-   "source": "companyfacts",
-   "input_metadata": {
-    "sic": 7373,
-    "flags": [
-     "DIVIDENDS_NOT_TAGGED"
-    ],
-    "basis": "TTM",
-    "period_start": "2025-10-01",
-    "period_end": "2026-09-30",
-    "growth_basis": "TTM",
-    "balance_date": "2026-09-30",
-    "shares_basis": "COVER_PAGE",
-    "shares_date": "2026-10-26",
-    "capex_basis": "REPORTED",
-    "dividends_verified": false,
-    "source": "companyfacts",
-    "as_of": "2026-12-14"
-   },
-   "normalization_status": "UNREVIEWED",
-   "metrics": {
-    "revenue": 1262710000.0,
-    "revenue_prior": 1039842000.0,
-    "operating_income": 276791000.0,
-    "operating_cash_flow": 314821000.0,
-    "capex": 50771000.0,
-    "fcf": 264050000.0,
-    "depreciation": 164826000.0,
-    "dividends": null,
-    "shares": 192391658.0,
-    "net_debt": 1186824000.0,
-    "debt": 1463719000.0,
-    "cash": 276895000.0,
-    "growth_pct": 21.432871532405894,
-    "operating_margin_pct": 21.92039343950709,
-    "fcf_margin_pct": 20.91137315773218,
-    "ebitda": 441617000.0,
-    "nd_ebitda": 2.6874508907039356,
-    "share_change_pct": 8.095953613074002,
-    "market_cap": 5125313651.693451,
-    "fcf_yield_pct": 3.9443634817003668,
-    "dividend_yield_pct": null,
-    "buyback_yield_pct": 0.0,
-    "ngv_per_share": 13.13473009313117,
-    "cover_pct": 49.30454352125459,
-    "valuation_fcf": 202161000.0,
-    "stock_based_compensation": 61889000.0,
-    "valuation_shares": 192391658.0,
-    "discount_rate": 0.08,
-    "raw_market_cap": 5125313651.693451,
-    "raw_fcf_yield_pct": 5.151879825203585
-   },
-   "score": null,
-   "band": null,
-   "coverage_weight": 0.95,
-   "selection_score": 6.55,
-   "score_bounds": {
-    "lower": 6.55,
-    "upper": 7.050000000000001
-   },
-   "status": "PARTIAL",
-   "valuation_status": "SCENARIO_REPORTED_FCF",
-   "valuation_issues": [],
-   "components": [
-    {
-     "key": "g",
-     "label": "Growth",
-     "value": 8.5,
-     "weight": 0.15,
-     "contribution": 1.275,
-     "input": 21.432871532405894,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    },
-    {
-     "key": "p",
-     "label": "Profitability",
-     "value": 7.5,
-     "weight": 0.2,
-     "contribution": 1.5,
-     "input": 21.92039343950709,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    },
-    {
-     "key": "c",
-     "label": "Cash Generation",
-     "value": 9.0,
-     "weight": 0.15,
-     "contribution": 1.3499999999999999,
-     "input": 20.91137315773218,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    },
-    {
-     "key": "b",
-     "label": "Balance Sheet",
-     "value": 6.0,
-     "weight": 0.15,
-     "contribution": 0.8999999999999999,
-     "input": 2.6874508907039356,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    },
-    {
-     "key": "v",
-     "label": "Valuation",
-     "value": 6.0,
-     "weight": 0.1,
-     "contribution": 0.6000000000000001,
-     "input": 3.9443634817003668,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    },
-    {
-     "key": "pr",
-     "label": "Priced-In Expectations",
-     "value": 5.5,
-     "weight": 0.15,
-     "contribution": 0.825,
-     "input": 49.30454352125459,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    },
-    {
-     "key": "r",
-     "label": "Shareholder Returns",
-     "value": null,
-     "weight": 0.05,
-     "contribution": null,
-     "input": null,
-     "supported": false,
-     "input_basis": "MEASURED_INPUT",
-     "reason": "DENOMINATOR_OR_RETURNS_INCOMPLETE"
-    },
-    {
-     "key": "d",
-     "label": "Dilution",
-     "value": 2.0,
-     "weight": 0.05,
-     "contribution": 0.1,
-     "input": 8.095953613074002,
-     "supported": true,
-     "input_basis": "MEASURED_INPUT",
-     "reason": null
-    }
-   ],
-   "regime_fit": {},
-   "flags": [
-    "DIVIDENDS_NOT_TAGGED",
-    "REPORTED_FCF_SCENARIO"
-   ],
-   "flag_text": {
-    "DIVIDENDS_NOT_TAGGED": "Keine belegte Dividendenzahlung; Aktionärsrendite unvollständig.",
-    "REPORTED_FCF_SCENARIO": "Gemeldeter FCF zum Szenario-Diskontsatz; kein verifizierter nachhaltiger Fair Value."
-   },
-   "sources": [
-    {
-     "title": "SEC companyfacts (XBRL, alle gemeldeten Werte)",
-     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001990354.json"
-    },
-    {
-     "title": "SEC EDGAR: 10-K/10-Q-Einreichungen",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001990354&type=10-&dateb=&owner=include&count=40"
-    },
-    {
-     "title": "SEC-Einreichung 0001990354-26-000011",
-     "url": "https://www.sec.gov/Archives/edgar/data/1990354/000199035426000011/"
-    },
-    {
-     "title": "SEC-Einreichung 0001990354-26-000041",
-     "url": "https://www.sec.gov/Archives/edgar/data/1990354/000199035426000041/"
-    }
-   ],
-   "stage": 2,
    "below_base": false,
    "base_gap_pct": null,
    "priority": false
