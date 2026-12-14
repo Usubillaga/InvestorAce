@@ -89,6 +89,7 @@ DEPRECIATION = ('DepreciationDepletionAndAmortization', 'DepreciationAndAmortiza
                 'DepreciationAmortizationAndAccretionNet', 'Depreciation')
 DIVIDENDS = ('PaymentsOfDividends', 'PaymentsOfDividendsCommonStock')
 STOCK_COMPENSATION = ('ShareBasedCompensation', 'AllocatedShareBasedCompensationExpense')
+COVER_MAX_AGE_DAYS = 120   # cover date usually follows the period end; older is stale
 NET_INCOME = ('NetIncomeLoss', 'NetIncomeLossAvailableToCommonStockholdersBasic', 'ProfitLoss')
 DILUTED_SHARES = ('WeightedAverageNumberOfDilutedSharesOutstanding',)
 DEBT_TOTAL = ('LongTermDebt',)                      # includes current maturities
@@ -120,6 +121,8 @@ FLAG_TEXT = {
     'FISCAL_YEAR_ONLY': 'Kein passendes Quartals-YTD; Kennzahlen auf Basis des letzten Geschäftsjahres.',
     'FRAMES_ONLY': 'Companyfacts nicht nutzbar; Werte aus den SEC-Jahresframes.',
     'SHARES_DILUTED_AVG': 'Aktienzahl = verwässerter Durchschnitt (keine Deckblattangabe nutzbar).',
+    'COVER_SHARES_STALE': 'Deckblatt-Aktienzahl älter als 120 Tage vor dem letzten Zeitraum; nicht verwendet.',
+    'SBC_NOT_REPORTED': 'Aktienvergütung nicht gemeldet: nichts abgezogen, nicht geschätzt.',
     'NO_PRICE': 'Kein datierter Schlusskurs; Bewertung und Rang ausgesetzt.',
     'CLASSIFICATION_MISSING': 'Keine belastbare SIC-Klassifikation; Bewertungs- und Gesamtscore ausgesetzt.',
     'COMMODITY_MIDCYCLE_REQUIRED': 'Rohstoffproduzent: Bewertung erst mit belegtem normalisiertem Mid-Cycle-FCF.',
@@ -803,6 +806,11 @@ def company_metrics(companyfacts, today):
     shares, shares_basis = None, None
     ratio = (cover_latest['val'] / latest_diluted['val']
              if cover_latest is not None and latest_diluted is not None and latest_diluted['val'] > 0 else None)
+    # A cover count far older than the latest diluted window is stale (WDAY: the only
+    # undimensioned dei total is from 2018; later filings tag each share class).
+    if ratio is not None and cover_latest['end'] < latest_diluted['end'] - timedelta(days=COVER_MAX_AGE_DAYS):
+        ratio = None
+        flags.append('COVER_SHARES_STALE')
     if ratio is not None and 0.7 <= ratio <= 1.4:
         shares, shares_basis = cover_latest['val'], 'COVER_PAGE'
     elif ratio is not None and any(0.7 <= ratio / scale <= 1.4 for scale in (1e3, 1e6)):
@@ -964,6 +972,14 @@ def score_metrics(m, price, bands=None, discount=DISCOUNT):
     capex_unknown = any(f in flags for f in ('CAPEX_NOT_TAGGED', 'CAPEX_AND_DA_MISSING'))
     reported_ok = fcf is not None and not capex_unknown
     valuation_fcf = normalized if normalized_ok else fcf if reported_ok and not producer else None
+    # AGENTS.md: the valuation cash flow deducts same-window stock-based compensation,
+    # which operating cash flow adds back. An unreported amount is not estimated.
+    stock_pay = _num(m.get('stock_based_compensation'))
+    if valuation_fcf is not None and not normalized_ok:
+        if stock_pay is not None and stock_pay > 0:
+            valuation_fcf -= stock_pay
+        else:
+            flags.append('SBC_NOT_REPORTED')
     valuation_issues = []
     if not classified:
         valuation_issues.append('CLASSIFICATION_MISSING')
@@ -1033,6 +1049,7 @@ def score_metrics(m, price, bands=None, discount=DISCOUNT):
                    fcf_yield_pct=fcf_yield, dividend_yield_pct=dividend_yield,
                    buyback_yield_pct=buyback_yield if market_cap is not None else None,
                    ngv_per_share=ngv, cover_pct=cover_pct, valuation_fcf=valuation_fcf,
+                   stock_based_compensation=stock_pay,
                    valuation_shares=valuation_shares, discount_rate=discount,
                    raw_market_cap=raw_market_cap, raw_fcf_yield_pct=ratio(fcf, raw_market_cap, 100))
     reasons = dict(g='GROWTH_DEFAULT', p='OPERATING_INCOME_MISSING', c='FCF_INCOMPLETE',
