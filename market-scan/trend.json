@@ -1184,14 +1184,14 @@
    "rs3": 30.8
   },
   {
-   "ticker": "SPGI",
-   "new_uptrend": true,
-   "rs3": 17.4
-  },
-  {
    "ticker": "IBN",
    "new_uptrend": false,
    "rs3": 35.0
+  },
+  {
+   "ticker": "SPGI",
+   "new_uptrend": true,
+   "rs3": 17.4
   },
   {
    "ticker": "SPOT",
@@ -1199,9 +1199,9 @@
    "rs3": 21.2
   },
   {
-   "ticker": "MO",
-   "new_uptrend": false,
-   "rs3": 15.8
+   "ticker": "FTNT",
+   "new_uptrend": true,
+   "rs3": 9.0
   },
   {
    "ticker": "SNY",
@@ -1209,9 +1209,9 @@
    "rs3": 29.2
   },
   {
-   "ticker": "ADP",
+   "ticker": "MO",
    "new_uptrend": false,
-   "rs3": 20.5
+   "rs3": 15.8
   },
   {
    "ticker": "MCK",
@@ -1219,9 +1219,9 @@
    "rs3": 24.9
   },
   {
-   "ticker": "FTNT",
-   "new_uptrend": true,
-   "rs3": 9.0
+   "ticker": "ADP",
+   "new_uptrend": false,
+   "rs3": 20.5
   },
   {
    "ticker": "CME",
@@ -1229,14 +1229,14 @@
    "rs3": 19.9
   },
   {
-   "ticker": "SO",
-   "new_uptrend": true,
-   "rs3": 14.4
-  },
-  {
    "ticker": "ABNB",
    "new_uptrend": false,
    "rs3": 18.4
+  },
+  {
+   "ticker": "SO",
+   "new_uptrend": true,
+   "rs3": 14.4
   },
   {
    "ticker": "MAR",
@@ -1249,16 +1249,6 @@
    "rs3": 38.6
   },
   {
-   "ticker": "MRSH",
-   "new_uptrend": false,
-   "rs3": 24.7
-  },
-  {
-   "ticker": "DUK",
-   "new_uptrend": true,
-   "rs3": 14.8
-  },
-  {
    "ticker": "GD",
    "new_uptrend": true,
    "rs3": 12.1
@@ -1269,14 +1259,19 @@
    "rs3": 21.8
   },
   {
+   "ticker": "MRSH",
+   "new_uptrend": false,
+   "rs3": 24.7
+  },
+  {
+   "ticker": "DUK",
+   "new_uptrend": true,
+   "rs3": 14.8
+  },
+  {
    "ticker": "MMM",
    "new_uptrend": false,
    "rs3": 22.9
-  },
-  {
-   "ticker": "UPS",
-   "new_uptrend": true,
-   "rs3": 15.9
   },
   {
    "ticker": "WM",
@@ -1284,14 +1279,19 @@
    "rs3": 18.0
   },
   {
-   "ticker": "WAT",
-   "new_uptrend": false,
-   "rs3": 19.7
+   "ticker": "UPS",
+   "new_uptrend": true,
+   "rs3": 15.9
   },
   {
    "ticker": "MSI",
    "new_uptrend": false,
    "rs3": 23.4
+  },
+  {
+   "ticker": "CTAS",
+   "new_uptrend": false,
+   "rs3": 18.6
   },
   {
    "ticker": "AMT",
@@ -1302,11 +1302,6 @@
    "ticker": "SPG",
    "new_uptrend": false,
    "rs3": 19.5
-  },
-  {
-   "ticker": "CTAS",
-   "new_uptrend": false,
-   "rs3": 18.6
   },
   {
    "ticker": "ECL",
@@ -1324,11 +1319,6 @@
    "rs3": 24.9
   },
   {
-   "ticker": "TGT",
-   "new_uptrend": false,
-   "rs3": 11.5
-  },
-  {
    "ticker": "CL",
    "new_uptrend": false,
    "rs3": 17.9
@@ -1339,14 +1329,9 @@
    "rs3": 16.5
   },
   {
-   "ticker": "AJG",
+   "ticker": "TGT",
    "new_uptrend": false,
-   "rs3": 16.6
-  },
-  {
-   "ticker": "ARGX",
-   "new_uptrend": false,
-   "rs3": 22.7
+   "rs3": 11.5
   },
   {
    "ticker": "RELX",
@@ -1354,9 +1339,9 @@
    "rs3": 24.3
   },
   {
-   "ticker": "TAK",
+   "ticker": "ARGX",
    "new_uptrend": false,
-   "rs3": 25.2
+   "rs3": 22.7
   },
   {
    "ticker": "RACE",
@@ -1367,6 +1352,16 @@
    "ticker": "GM",
    "new_uptrend": false,
    "rs3": 4.0
+  },
+  {
+   "ticker": "AJG",
+   "new_uptrend": false,
+   "rs3": 16.6
+  },
+  {
+   "ticker": "TAK",
+   "new_uptrend": false,
+   "rs3": 25.2
   },
   {
    "ticker": "GWW",
@@ -1384,6 +1379,11 @@
    "rs3": 20.3
   },
   {
+   "ticker": "CAH",
+   "new_uptrend": false,
+   "rs3": 21.3
+  },
+  {
    "ticker": "PSA",
    "new_uptrend": false,
    "rs3": 20.3
@@ -1394,14 +1394,14 @@
    "rs3": 29.2
   },
   {
-   "ticker": "CAH",
-   "new_uptrend": false,
-   "rs3": 21.3
-  },
-  {
    "ticker": "EW",
    "new_uptrend": false,
    "rs3": 31.0
+  },
+  {
+   "ticker": "MPLX",
+   "new_uptrend": true,
+   "rs3": 6.6
   },
   {
    "ticker": "BDX",
@@ -1414,9 +1414,9 @@
    "rs3": 23.7
   },
   {
-   "ticker": "MPLX",
-   "new_uptrend": true,
-   "rs3": 6.6
+   "ticker": "DAL",
+   "new_uptrend": false,
+   "rs3": 14.8
   },
   {
    "ticker": "IDXX",
@@ -1434,24 +1434,9 @@
    "rs3": 20.9
   },
   {
-   "ticker": "DAL",
-   "new_uptrend": false,
-   "rs3": 14.8
-  },
-  {
-   "ticker": "A",
-   "new_uptrend": false,
-   "rs3": 27.4
-  },
-  {
    "ticker": "ONC",
    "new_uptrend": false,
    "rs3": 33.3
-  },
-  {
-   "ticker": "FNV",
-   "new_uptrend": true,
-   "rs3": 3.2
   },
   {
    "ticker": "HEI",
@@ -1459,14 +1444,19 @@
    "rs3": 27.1
   },
   {
+   "ticker": "A",
+   "new_uptrend": false,
+   "rs3": 27.4
+  },
+  {
+   "ticker": "FNV",
+   "new_uptrend": true,
+   "rs3": 3.2
+  },
+  {
    "ticker": "ROP",
    "new_uptrend": false,
    "rs3": 26.0
-  },
-  {
-   "ticker": "MSCI",
-   "new_uptrend": false,
-   "rs3": 23.3
   },
   {
    "ticker": "LYV",
@@ -1474,19 +1464,19 @@
    "rs3": 21.5
   },
   {
+   "ticker": "MSCI",
+   "new_uptrend": false,
+   "rs3": 23.3
+  },
+  {
    "ticker": "YUM",
    "new_uptrend": true,
    "rs3": 23.4
   },
   {
-   "ticker": "ED",
+   "ticker": "WAT",
    "new_uptrend": false,
-   "rs3": 18.3
-  },
-  {
-   "ticker": "ZS",
-   "new_uptrend": true,
-   "rs3": 41.8
+   "rs3": 19.7
   },
   {
    "ticker": "VIK",
@@ -1494,14 +1484,24 @@
    "rs3": 24.5
   },
   {
+   "ticker": "BIIB",
+   "new_uptrend": false,
+   "rs3": 46.1
+  },
+  {
+   "ticker": "ED",
+   "new_uptrend": false,
+   "rs3": 18.3
+  },
+  {
    "ticker": "ARES",
    "new_uptrend": true,
    "rs3": 7.0
   },
   {
-   "ticker": "BIIB",
-   "new_uptrend": false,
-   "rs3": 46.1
+   "ticker": "ZS",
+   "new_uptrend": true,
+   "rs3": 41.8
   },
   {
    "ticker": "RPRX",
@@ -1509,9 +1509,9 @@
    "rs3": 24.8
   },
   {
-   "ticker": "KR",
+   "ticker": "FOXA",
    "new_uptrend": true,
-   "rs3": 17.7
+   "rs3": 10.1
   },
   {
    "ticker": "EL",
@@ -1519,9 +1519,9 @@
    "rs3": 18.8
   },
   {
-   "ticker": "FOXA",
+   "ticker": "KR",
    "new_uptrend": true,
-   "rs3": 10.1
+   "rs3": 17.7
   },
   {
    "ticker": "WEC",
@@ -1529,24 +1529,9 @@
    "rs3": 17.6
   },
   {
-   "ticker": "GEHC",
-   "new_uptrend": true,
-   "rs3": 29.4
-  },
-  {
    "ticker": "INSM",
    "new_uptrend": true,
    "rs3": 43.0
-  },
-  {
-   "ticker": "SN",
-   "new_uptrend": false,
-   "rs3": 49.5
-  },
-  {
-   "ticker": "QSR",
-   "new_uptrend": false,
-   "rs3": 9.4
   },
   {
    "ticker": "CCI",
@@ -1554,9 +1539,14 @@
    "rs3": 24.4
   },
   {
-   "ticker": "EXR",
+   "ticker": "QSR",
    "new_uptrend": false,
-   "rs3": 21.7
+   "rs3": 9.4
+  },
+  {
+   "ticker": "GEHC",
+   "new_uptrend": true,
+   "rs3": 29.4
   },
   {
    "ticker": "GMAB",
@@ -1564,14 +1554,19 @@
    "rs3": 78.0
   },
   {
+   "ticker": "EXR",
+   "new_uptrend": false,
+   "rs3": 21.7
+  },
+  {
+   "ticker": "SN",
+   "new_uptrend": false,
+   "rs3": 49.5
+  },
+  {
    "ticker": "MTD",
    "new_uptrend": false,
    "rs3": 37.1
-  },
-  {
-   "ticker": "ROIV",
-   "new_uptrend": false,
-   "rs3": 13.8
   },
   {
    "ticker": "WTW",
@@ -1582,6 +1577,11 @@
    "ticker": "AWK",
    "new_uptrend": false,
    "rs3": 21.6
+  },
+  {
+   "ticker": "ROIV",
+   "new_uptrend": false,
+   "rs3": 13.8
   },
   {
    "ticker": "LH",
@@ -1599,24 +1599,9 @@
    "rs3": 10.1
   },
   {
-   "ticker": "PBA",
-   "new_uptrend": false,
-   "rs3": 12.8
-  },
-  {
-   "ticker": "PHG",
-   "new_uptrend": true,
-   "rs3": 19.4
-  },
-  {
    "ticker": "DGX",
    "new_uptrend": false,
    "rs3": 18.8
-  },
-  {
-   "ticker": "CPAY",
-   "new_uptrend": false,
-   "rs3": 13.0
   },
   {
    "ticker": "VRSN",
@@ -1624,49 +1609,9 @@
    "rs3": 16.3
   },
   {
-   "ticker": "VLTO",
+   "ticker": "PBA",
    "new_uptrend": false,
-   "rs3": 27.5
-  },
-  {
-   "ticker": "DLTR",
-   "new_uptrend": false,
-   "rs3": 31.4
-  },
-  {
-   "ticker": "TW",
-   "new_uptrend": false,
-   "rs3": 29.3
-  },
-  {
-   "ticker": "FWONA",
-   "new_uptrend": false,
-   "rs3": 32.8
-  },
-  {
-   "ticker": "PPG",
-   "new_uptrend": true,
-   "rs3": 22.5
-  },
-  {
-   "ticker": "DRI",
-   "new_uptrend": false,
-   "rs3": 14.2
-  },
-  {
-   "ticker": "EXPD",
-   "new_uptrend": false,
-   "rs3": 11.6
-  },
-  {
-   "ticker": "CHD",
-   "new_uptrend": false,
-   "rs3": 25.6
-  },
-  {
-   "ticker": "AER",
-   "new_uptrend": false,
-   "rs3": 30.8
+   "rs3": 12.8
   },
   {
    "ticker": "ATI",
@@ -1674,14 +1619,69 @@
    "rs3": 16.1
   },
   {
-   "ticker": "IHG",
+   "ticker": "CPAY",
    "new_uptrend": false,
-   "rs3": 23.4
+   "rs3": 13.0
+  },
+  {
+   "ticker": "VLTO",
+   "new_uptrend": false,
+   "rs3": 27.5
+  },
+  {
+   "ticker": "FWONA",
+   "new_uptrend": false,
+   "rs3": 32.8
+  },
+  {
+   "ticker": "DLTR",
+   "new_uptrend": false,
+   "rs3": 31.4
+  },
+  {
+   "ticker": "PHG",
+   "new_uptrend": true,
+   "rs3": 19.4
+  },
+  {
+   "ticker": "TW",
+   "new_uptrend": false,
+   "rs3": 29.3
   },
   {
    "ticker": "VRSK",
    "new_uptrend": true,
    "rs3": 20.4
+  },
+  {
+   "ticker": "PPG",
+   "new_uptrend": true,
+   "rs3": 22.5
+  },
+  {
+   "ticker": "CHD",
+   "new_uptrend": false,
+   "rs3": 25.6
+  },
+  {
+   "ticker": "DRI",
+   "new_uptrend": false,
+   "rs3": 14.2
+  },
+  {
+   "ticker": "IHG",
+   "new_uptrend": false,
+   "rs3": 23.4
+  },
+  {
+   "ticker": "AER",
+   "new_uptrend": false,
+   "rs3": 30.8
+  },
+  {
+   "ticker": "EXPD",
+   "new_uptrend": false,
+   "rs3": 11.6
   },
   {
    "ticker": "OMC",
@@ -1704,19 +1704,14 @@
    "rs3": 26.3
   },
   {
-   "ticker": "VTRS",
-   "new_uptrend": false,
-   "rs3": 23.2
-  },
-  {
-   "ticker": "CDW",
-   "new_uptrend": false,
-   "rs3": 18.4
-  },
-  {
    "ticker": "RL",
    "new_uptrend": false,
    "rs3": 22.0
+  },
+  {
+   "ticker": "U",
+   "new_uptrend": true,
+   "rs3": 28.5
   },
   {
    "ticker": "FFIV",
@@ -1729,9 +1724,14 @@
    "rs3": 14.4
   },
   {
-   "ticker": "U",
+   "ticker": "BR",
    "new_uptrend": true,
-   "rs3": 28.5
+   "rs3": 20.8
+  },
+  {
+   "ticker": "VTRS",
+   "new_uptrend": false,
+   "rs3": 23.2
   },
   {
    "ticker": "PTC",
@@ -1739,9 +1739,14 @@
    "rs3": 50.8
   },
   {
-   "ticker": "BR",
-   "new_uptrend": true,
-   "rs3": 20.8
+   "ticker": "BEKE",
+   "new_uptrend": false,
+   "rs3": 22.0
+  },
+  {
+   "ticker": "CDW",
+   "new_uptrend": false,
+   "rs3": 18.4
   },
   {
    "ticker": "DD",
@@ -1752,11 +1757,6 @@
    "ticker": "ZBH",
    "new_uptrend": false,
    "rs3": 18.1
-  },
-  {
-   "ticker": "BEKE",
-   "new_uptrend": false,
-   "rs3": 22.0
   },
   {
    "ticker": "ITT",
@@ -1774,14 +1774,14 @@
    "rs3": 23.2
   },
   {
-   "ticker": "APG",
-   "new_uptrend": true,
-   "rs3": 25.6
-  },
-  {
    "ticker": "GEN",
    "new_uptrend": false,
    "rs3": 7.4
+  },
+  {
+   "ticker": "APG",
+   "new_uptrend": true,
+   "rs3": 25.6
   },
   {
    "ticker": "NDSN",
@@ -1789,39 +1789,9 @@
    "rs3": 13.0
   },
   {
-   "ticker": "ASND",
-   "new_uptrend": false,
-   "rs3": 8.9
-  },
-  {
-   "ticker": "HST",
-   "new_uptrend": false,
-   "rs3": 20.3
-  },
-  {
-   "ticker": "WMG",
-   "new_uptrend": false,
-   "rs3": 23.2
-  },
-  {
    "ticker": "H",
    "new_uptrend": true,
    "rs3": 24.5
-  },
-  {
-   "ticker": "J",
-   "new_uptrend": false,
-   "rs3": 11.5
-  },
-  {
-   "ticker": "GIB",
-   "new_uptrend": true,
-   "rs3": 23.3
-  },
-  {
-   "ticker": "BBIO",
-   "new_uptrend": true,
-   "rs3": 31.4
   },
   {
    "ticker": "PFGC",
@@ -1829,9 +1799,69 @@
    "rs3": 28.7
   },
   {
+   "ticker": "WMG",
+   "new_uptrend": false,
+   "rs3": 23.2
+  },
+  {
+   "ticker": "ASND",
+   "new_uptrend": false,
+   "rs3": 8.9
+  },
+  {
+   "ticker": "BBIO",
+   "new_uptrend": true,
+   "rs3": 31.4
+  },
+  {
+   "ticker": "J",
+   "new_uptrend": false,
+   "rs3": 11.5
+  },
+  {
+   "ticker": "HST",
+   "new_uptrend": false,
+   "rs3": 20.3
+  },
+  {
+   "ticker": "GIB",
+   "new_uptrend": true,
+   "rs3": 23.3
+  },
+  {
+   "ticker": "HTHT",
+   "new_uptrend": true,
+   "rs3": 32.2
+  },
+  {
+   "ticker": "NBIX",
+   "new_uptrend": true,
+   "rs3": 13.3
+  },
+  {
    "ticker": "BALL",
    "new_uptrend": false,
    "rs3": 14.2
+  },
+  {
+   "ticker": "MGA",
+   "new_uptrend": true,
+   "rs3": 8.1
+  },
+  {
+   "ticker": "KIM",
+   "new_uptrend": true,
+   "rs3": 15.7
+  },
+  {
+   "ticker": "HAS",
+   "new_uptrend": false,
+   "rs3": 39.0
+  },
+  {
+   "ticker": "EXEL",
+   "new_uptrend": false,
+   "rs3": 27.9
   },
   {
    "ticker": "JLL",
@@ -1844,29 +1874,9 @@
    "rs3": 22.3
   },
   {
-   "ticker": "HTHT",
-   "new_uptrend": true,
-   "rs3": 32.2
-  },
-  {
-   "ticker": "EXEL",
+   "ticker": "CACI",
    "new_uptrend": false,
-   "rs3": 27.9
-  },
-  {
-   "ticker": "KIM",
-   "new_uptrend": true,
-   "rs3": 15.7
-  },
-  {
-   "ticker": "DOCU",
-   "new_uptrend": false,
-   "rs3": 24.7
-  },
-  {
-   "ticker": "NBIX",
-   "new_uptrend": true,
-   "rs3": 13.3
+   "rs3": 20.7
   },
   {
    "ticker": "MAS",
@@ -1874,39 +1884,14 @@
    "rs3": 27.4
   },
   {
-   "ticker": "JAZZ",
-   "new_uptrend": false,
-   "rs3": 7.2
-  },
-  {
-   "ticker": "MGA",
-   "new_uptrend": true,
-   "rs3": 8.1
-  },
-  {
-   "ticker": "KYMR",
-   "new_uptrend": false,
-   "rs3": 40.8
-  },
-  {
-   "ticker": "ALLE",
-   "new_uptrend": false,
-   "rs3": 27.5
-  },
-  {
    "ticker": "CSL",
    "new_uptrend": true,
    "rs3": 34.1
   },
   {
-   "ticker": "CACI",
+   "ticker": "JAZZ",
    "new_uptrend": false,
-   "rs3": 20.7
-  },
-  {
-   "ticker": "ARMK",
-   "new_uptrend": true,
-   "rs3": 7.7
+   "rs3": 7.2
   },
   {
    "ticker": "TLN",
@@ -1914,19 +1899,19 @@
    "rs3": 33.2
   },
   {
-   "ticker": "HAS",
+   "ticker": "ALLE",
    "new_uptrend": false,
-   "rs3": 39.0
+   "rs3": 27.5
   },
   {
-   "ticker": "ICLR",
+   "ticker": "KYMR",
    "new_uptrend": false,
-   "rs3": 24.8
+   "rs3": 40.8
   },
   {
-   "ticker": "GKOS",
-   "new_uptrend": false,
-   "rs3": 56.8
+   "ticker": "ARMK",
+   "new_uptrend": true,
+   "rs3": 7.7
   },
   {
    "ticker": "OHI",
@@ -1934,19 +1919,44 @@
    "rs3": 9.4
   },
   {
+   "ticker": "DOCU",
+   "new_uptrend": false,
+   "rs3": 24.7
+  },
+  {
+   "ticker": "ICLR",
+   "new_uptrend": false,
+   "rs3": 24.8
+  },
+  {
    "ticker": "AIZ",
    "new_uptrend": false,
    "rs3": 13.5
   },
   {
-   "ticker": "MANH",
+   "ticker": "GKOS",
    "new_uptrend": false,
-   "rs3": 22.6
+   "rs3": 56.8
   },
   {
    "ticker": "DOC",
    "new_uptrend": false,
    "rs3": 6.7
+  },
+  {
+   "ticker": "AHR",
+   "new_uptrend": false,
+   "rs3": 23.9
+  },
+  {
+   "ticker": "SJM",
+   "new_uptrend": false,
+   "rs3": 15.6
+  },
+  {
+   "ticker": "ELAN",
+   "new_uptrend": true,
+   "rs3": 28.7
   },
   {
    "ticker": "COKE",
@@ -1959,19 +1969,9 @@
    "rs3": 13.5
   },
   {
-   "ticker": "SJM",
+   "ticker": "SAIL",
    "new_uptrend": false,
-   "rs3": 15.6
-  },
-  {
-   "ticker": "NTSK",
-   "new_uptrend": false,
-   "rs3": 104.4
-  },
-  {
-   "ticker": "AHR",
-   "new_uptrend": false,
-   "rs3": 23.9
+   "rs3": 31.1
   },
   {
    "ticker": "PAG",
@@ -1979,29 +1979,14 @@
    "rs3": 6.1
   },
   {
-   "ticker": "ELAN",
-   "new_uptrend": true,
-   "rs3": 28.7
+   "ticker": "MANH",
+   "new_uptrend": false,
+   "rs3": 22.6
   },
   {
-   "ticker": "SAIL",
+   "ticker": "NTSK",
    "new_uptrend": false,
-   "rs3": 31.1
-  },
-  {
-   "ticker": "BAX",
-   "new_uptrend": false,
-   "rs3": 14.6
-  },
-  {
-   "ticker": "BF-B",
-   "new_uptrend": false,
-   "rs3": 18.0
-  },
-  {
-   "ticker": "CHYM",
-   "new_uptrend": false,
-   "rs3": 6.9
+   "rs3": 104.4
   },
   {
    "ticker": "WTRG",
@@ -2009,24 +1994,14 @@
    "rs3": 22.5
   },
   {
-   "ticker": "BTSG",
-   "new_uptrend": false,
-   "rs3": 17.0
-  },
-  {
    "ticker": "AMH",
    "new_uptrend": false,
    "rs3": 13.2
   },
   {
-   "ticker": "EHC",
+   "ticker": "BTSG",
    "new_uptrend": false,
-   "rs3": 15.2
-  },
-  {
-   "ticker": "CCK",
-   "new_uptrend": false,
-   "rs3": 17.4
+   "rs3": 17.0
   },
   {
    "ticker": "CART",
@@ -2034,9 +2009,39 @@
    "rs3": 21.7
   },
   {
-   "ticker": "RDY",
+   "ticker": "BAX",
+   "new_uptrend": false,
+   "rs3": 14.6
+  },
+  {
+   "ticker": "CCK",
+   "new_uptrend": false,
+   "rs3": 17.4
+  },
+  {
+   "ticker": "BF-B",
+   "new_uptrend": false,
+   "rs3": 18.0
+  },
+  {
+   "ticker": "BMRN",
    "new_uptrend": true,
-   "rs3": 30.8
+   "rs3": 9.8
+  },
+  {
+   "ticker": "CHYM",
+   "new_uptrend": false,
+   "rs3": 6.9
+  },
+  {
+   "ticker": "EHC",
+   "new_uptrend": false,
+   "rs3": 15.2
+  },
+  {
+   "ticker": "BAH",
+   "new_uptrend": true,
+   "rs3": 44.1
   },
   {
    "ticker": "VIRT",
@@ -2049,24 +2054,9 @@
    "rs3": 17.4
   },
   {
-   "ticker": "BMRN",
-   "new_uptrend": true,
-   "rs3": 9.8
-  },
-  {
-   "ticker": "BAH",
-   "new_uptrend": true,
-   "rs3": 44.1
-  },
-  {
    "ticker": "TXRH",
    "new_uptrend": true,
    "rs3": 12.4
-  },
-  {
-   "ticker": "RYAN",
-   "new_uptrend": true,
-   "rs3": 26.6
   },
   {
    "ticker": "MICC",
@@ -2074,14 +2064,14 @@
    "rs3": 8.8
   },
   {
-   "ticker": "PCOR",
+   "ticker": "RDY",
    "new_uptrend": true,
-   "rs3": 40.0
+   "rs3": 30.8
   },
   {
-   "ticker": "RRC",
-   "new_uptrend": false,
-   "rs3": 25.3
+   "ticker": "RYAN",
+   "new_uptrend": true,
+   "rs3": 26.6
   },
   {
    "ticker": "BXP",
@@ -2089,19 +2079,19 @@
    "rs3": 6.1
   },
   {
-   "ticker": "R",
+   "ticker": "RRC",
    "new_uptrend": false,
-   "rs3": 23.1
+   "rs3": 25.3
   },
   {
-   "ticker": "S",
+   "ticker": "PCOR",
    "new_uptrend": true,
-   "rs3": 44.7
+   "rs3": 40.0
   },
   {
-   "ticker": "SIRI",
-   "new_uptrend": false,
-   "rs3": 16.6
+   "ticker": "FRHC",
+   "new_uptrend": true,
+   "rs3": 18.7
   },
   {
    "ticker": "GSAT",
@@ -2114,14 +2104,24 @@
    "rs3": 5.3
   },
   {
+   "ticker": "SIRI",
+   "new_uptrend": false,
+   "rs3": 16.6
+  },
+  {
+   "ticker": "S",
+   "new_uptrend": true,
+   "rs3": 44.7
+  },
+  {
+   "ticker": "R",
+   "new_uptrend": false,
+   "rs3": 23.1
+  },
+  {
    "ticker": "LTH",
    "new_uptrend": false,
    "rs3": 16.1
-  },
-  {
-   "ticker": "OGE",
-   "new_uptrend": false,
-   "rs3": 15.5
   },
   {
    "ticker": "KRYS",
@@ -2134,14 +2134,14 @@
    "rs3": 25.2
   },
   {
-   "ticker": "KNTK",
+   "ticker": "OGE",
    "new_uptrend": false,
-   "rs3": 12.6
+   "rs3": 15.5
   },
   {
-   "ticker": "TGTX",
-   "new_uptrend": false,
-   "rs3": 27.1
+   "ticker": "MTCH",
+   "new_uptrend": true,
+   "rs3": 8.5
   },
   {
    "ticker": "CUBE",
@@ -2154,29 +2154,19 @@
    "rs3": 20.7
   },
   {
+   "ticker": "KNTK",
+   "new_uptrend": false,
+   "rs3": 12.6
+  },
+  {
+   "ticker": "TGTX",
+   "new_uptrend": false,
+   "rs3": 27.1
+  },
+  {
    "ticker": "RHP",
    "new_uptrend": false,
    "rs3": 23.5
-  },
-  {
-   "ticker": "PCTY",
-   "new_uptrend": false,
-   "rs3": 28.9
-  },
-  {
-   "ticker": "HNGE",
-   "new_uptrend": false,
-   "rs3": 28.7
-  },
-  {
-   "ticker": "MTCH",
-   "new_uptrend": true,
-   "rs3": 8.5
-  },
-  {
-   "ticker": "SYRE",
-   "new_uptrend": false,
-   "rs3": 17.5
   },
   {
    "ticker": "HSIC",
@@ -2184,34 +2174,24 @@
    "rs3": 4.7
   },
   {
+   "ticker": "HNGE",
+   "new_uptrend": false,
+   "rs3": 28.7
+  },
+  {
+   "ticker": "SYRE",
+   "new_uptrend": false,
+   "rs3": 17.5
+  },
+  {
    "ticker": "PTGX",
    "new_uptrend": true,
    "rs3": 6.1
   },
   {
-   "ticker": "KNSL",
-   "new_uptrend": true,
-   "rs3": 15.5
-  },
-  {
-   "ticker": "EAT",
-   "new_uptrend": true,
-   "rs3": 7.5
-  },
-  {
-   "ticker": "ATR",
+   "ticker": "PCTY",
    "new_uptrend": false,
-   "rs3": 18.7
-  },
-  {
-   "ticker": "MORN",
-   "new_uptrend": false,
-   "rs3": 21.2
-  },
-  {
-   "ticker": "FRHC",
-   "new_uptrend": true,
-   "rs3": 18.7
+   "rs3": 28.9
   },
   {
    "ticker": "ALKS",
@@ -2219,14 +2199,19 @@
    "rs3": 23.9
   },
   {
-   "ticker": "MHK",
-   "new_uptrend": false,
-   "rs3": 16.6
+   "ticker": "EAT",
+   "new_uptrend": true,
+   "rs3": 7.5
   },
   {
-   "ticker": "KNSA",
+   "ticker": "KNSL",
+   "new_uptrend": true,
+   "rs3": 15.5
+  },
+  {
+   "ticker": "ATR",
    "new_uptrend": false,
-   "rs3": 41.8
+   "rs3": 18.7
   },
   {
    "ticker": "ZETA",
@@ -2234,14 +2219,9 @@
    "rs3": 17.6
   },
   {
-   "ticker": "AXTA",
+   "ticker": "MORN",
    "new_uptrend": false,
-   "rs3": 20.3
-  },
-  {
-   "ticker": "DBX",
-   "new_uptrend": true,
-   "rs3": 5.3
+   "rs3": 21.2
   },
   {
    "ticker": "RYTM",
@@ -2249,24 +2229,24 @@
    "rs3": 29.9
   },
   {
+   "ticker": "NAVN",
+   "new_uptrend": false,
+   "rs3": 58.0
+  },
+  {
+   "ticker": "MHK",
+   "new_uptrend": false,
+   "rs3": 16.6
+  },
+  {
+   "ticker": "AXTA",
+   "new_uptrend": false,
+   "rs3": 20.3
+  },
+  {
    "ticker": "QLYS",
    "new_uptrend": true,
    "rs3": 41.7
-  },
-  {
-   "ticker": "RAL",
-   "new_uptrend": false,
-   "rs3": 17.6
-  },
-  {
-   "ticker": "TBBB",
-   "new_uptrend": false,
-   "rs3": 36.9
-  },
-  {
-   "ticker": "SSD",
-   "new_uptrend": true,
-   "rs3": 18.3
   },
   {
    "ticker": "MSGK",
@@ -2274,9 +2254,24 @@
    "rs3": 19.4
   },
   {
-   "ticker": "VCTR",
+   "ticker": "KNSA",
    "new_uptrend": false,
-   "rs3": 17.7
+   "rs3": 41.8
+  },
+  {
+   "ticker": "TBBB",
+   "new_uptrend": false,
+   "rs3": 36.9
+  },
+  {
+   "ticker": "RAL",
+   "new_uptrend": false,
+   "rs3": 17.6
+  },
+  {
+   "ticker": "DBX",
+   "new_uptrend": true,
+   "rs3": 5.3
   },
   {
    "ticker": "DUOL",
@@ -2284,34 +2279,19 @@
    "rs3": 17.4
   },
   {
+   "ticker": "SSD",
+   "new_uptrend": true,
+   "rs3": 18.3
+  },
+  {
    "ticker": "PACS",
    "new_uptrend": false,
    "rs3": 14.0
   },
   {
-   "ticker": "G",
-   "new_uptrend": true,
-   "rs3": 28.5
-  },
-  {
-   "ticker": "NAVN",
+   "ticker": "VCTR",
    "new_uptrend": false,
-   "rs3": 58.0
-  },
-  {
-   "ticker": "CGON",
-   "new_uptrend": false,
-   "rs3": 14.3
-  },
-  {
-   "ticker": "SLAB",
-   "new_uptrend": false,
-   "rs3": 9.8
-  },
-  {
-   "ticker": "BLCO",
-   "new_uptrend": false,
-   "rs3": 21.6
+   "rs3": 17.7
   },
   {
    "ticker": "VNO",
@@ -2319,9 +2299,24 @@
    "rs3": 11.7
   },
   {
+   "ticker": "SLAB",
+   "new_uptrend": false,
+   "rs3": 9.8
+  },
+  {
+   "ticker": "G",
+   "new_uptrend": true,
+   "rs3": 28.5
+  },
+  {
    "ticker": "ADT",
    "new_uptrend": false,
    "rs3": 47.5
+  },
+  {
+   "ticker": "BLCO",
+   "new_uptrend": false,
+   "rs3": 21.6
   },
   {
    "ticker": "CROX",
@@ -2329,14 +2324,19 @@
    "rs3": 45.2
   },
   {
+   "ticker": "LOAR",
+   "new_uptrend": true,
+   "rs3": 24.9
+  },
+  {
+   "ticker": "CGON",
+   "new_uptrend": false,
+   "rs3": 14.3
+  },
+  {
    "ticker": "CVLT",
    "new_uptrend": false,
    "rs3": 28.0
-  },
-  {
-   "ticker": "SAIC",
-   "new_uptrend": false,
-   "rs3": 28.8
   },
   {
    "ticker": "ELF",
@@ -2344,34 +2344,14 @@
    "rs3": 26.1
   },
   {
+   "ticker": "SAIC",
+   "new_uptrend": false,
+   "rs3": 28.8
+  },
+  {
    "ticker": "EXLS",
    "new_uptrend": true,
    "rs3": 28.7
-  },
-  {
-   "ticker": "BOX",
-   "new_uptrend": false,
-   "rs3": 39.0
-  },
-  {
-   "ticker": "GATX",
-   "new_uptrend": true,
-   "rs3": 13.2
-  },
-  {
-   "ticker": "ORKA",
-   "new_uptrend": false,
-   "rs3": 5.3
-  },
-  {
-   "ticker": "FSV",
-   "new_uptrend": true,
-   "rs3": 24.5
-  },
-  {
-   "ticker": "TFX",
-   "new_uptrend": false,
-   "rs3": 35.7
   },
   {
    "ticker": "LNTH",
@@ -2379,14 +2359,14 @@
    "rs3": 9.0
   },
   {
-   "ticker": "CHDN",
-   "new_uptrend": true,
-   "rs3": 18.5
+   "ticker": "TFX",
+   "new_uptrend": false,
+   "rs3": 35.7
   },
   {
-   "ticker": "LOAR",
+   "ticker": "FSV",
    "new_uptrend": true,
-   "rs3": 24.9
+   "rs3": 24.5
   },
   {
    "ticker": "TXNM",
@@ -2394,9 +2374,44 @@
    "rs3": 10.5
   },
   {
+   "ticker": "GATX",
+   "new_uptrend": true,
+   "rs3": 13.2
+  },
+  {
+   "ticker": "CPA",
+   "new_uptrend": false,
+   "rs3": 32.7
+  },
+  {
+   "ticker": "CHDN",
+   "new_uptrend": true,
+   "rs3": 18.5
+  },
+  {
+   "ticker": "ORKA",
+   "new_uptrend": false,
+   "rs3": 5.3
+  },
+  {
+   "ticker": "BOX",
+   "new_uptrend": false,
+   "rs3": 39.0
+  },
+  {
    "ticker": "FTDR",
    "new_uptrend": false,
    "rs3": 22.9
+  },
+  {
+   "ticker": "BB",
+   "new_uptrend": false,
+   "rs3": 43.4
+  },
+  {
+   "ticker": "CZR",
+   "new_uptrend": true,
+   "rs3": 6.2
   },
   {
    "ticker": "HRB",
@@ -2409,24 +2424,29 @@
    "rs3": 19.8
   },
   {
-   "ticker": "BB",
+   "ticker": "OUT",
    "new_uptrend": false,
-   "rs3": 43.4
+   "rs3": 23.2
+  },
+  {
+   "ticker": "PI",
+   "new_uptrend": true,
+   "rs3": 18.1
+  },
+  {
+   "ticker": "FCN",
+   "new_uptrend": true,
+   "rs3": 47.8
+  },
+  {
+   "ticker": "ATAT",
+   "new_uptrend": true,
+   "rs3": 38.0
   },
   {
    "ticker": "VNT",
    "new_uptrend": true,
    "rs3": 43.0
-  },
-  {
-   "ticker": "CPA",
-   "new_uptrend": false,
-   "rs3": 32.7
-  },
-  {
-   "ticker": "CZR",
-   "new_uptrend": true,
-   "rs3": 6.2
   },
   {
    "ticker": "SBRA",
@@ -2439,9 +2459,9 @@
    "rs3": 26.2
   },
   {
-   "ticker": "FCN",
-   "new_uptrend": true,
-   "rs3": 47.8
+   "ticker": "VRNS",
+   "new_uptrend": false,
+   "rs3": 11.7
   },
   {
    "ticker": "HAE",
@@ -2449,24 +2469,9 @@
    "rs3": 25.3
   },
   {
-   "ticker": "OUT",
-   "new_uptrend": false,
-   "rs3": 23.2
-  },
-  {
-   "ticker": "VRNS",
-   "new_uptrend": false,
-   "rs3": 11.7
-  },
-  {
    "ticker": "PECO",
    "new_uptrend": true,
    "rs3": 11.9
-  },
-  {
-   "ticker": "CMBT",
-   "new_uptrend": true,
-   "rs3": 5.8
   },
   {
    "ticker": "TENB",
@@ -2474,74 +2479,9 @@
    "rs3": 57.9
   },
   {
-   "ticker": "CON",
-   "new_uptrend": false,
-   "rs3": 27.8
-  },
-  {
-   "ticker": "ATAT",
-   "new_uptrend": true,
-   "rs3": 38.0
-  },
-  {
-   "ticker": "LFST",
-   "new_uptrend": false,
-   "rs3": 15.2
-  },
-  {
-   "ticker": "REYN",
-   "new_uptrend": true,
-   "rs3": 21.2
-  },
-  {
    "ticker": "CHH",
    "new_uptrend": true,
    "rs3": 37.2
-  },
-  {
-   "ticker": "PI",
-   "new_uptrend": true,
-   "rs3": 18.1
-  },
-  {
-   "ticker": "MMSI",
-   "new_uptrend": true,
-   "rs3": 9.7
-  },
-  {
-   "ticker": "LIVN",
-   "new_uptrend": false,
-   "rs3": 29.6
-  },
-  {
-   "ticker": "MAIN",
-   "new_uptrend": true,
-   "rs3": 8.4
-  },
-  {
-   "ticker": "TVTX",
-   "new_uptrend": true,
-   "rs3": -8.4
-  },
-  {
-   "ticker": "TREX",
-   "new_uptrend": false,
-   "rs3": 29.5
-  },
-  {
-   "ticker": "SXT",
-   "new_uptrend": true,
-   "rs3": 10.6
-  },
-  {
-   "ticker": "SEZL",
-   "new_uptrend": false,
-   "rs3": 31.9
-  },
-  {
-   "ticker": "RELY",
-   "new_uptrend": true,
-   "rs3": 21.2
   },
   {
    "ticker": "PSMT",
@@ -2549,9 +2489,34 @@
    "rs3": 14.4
   },
   {
-   "ticker": "BILL",
+   "ticker": "LFST",
+   "new_uptrend": false,
+   "rs3": 15.2
+  },
+  {
+   "ticker": "CON",
+   "new_uptrend": false,
+   "rs3": 27.8
+  },
+  {
+   "ticker": "LIVN",
+   "new_uptrend": false,
+   "rs3": 29.6
+  },
+  {
+   "ticker": "RELY",
    "new_uptrend": true,
-   "rs3": 31.6
+   "rs3": 21.2
+  },
+  {
+   "ticker": "SXT",
+   "new_uptrend": true,
+   "rs3": 10.6
+  },
+  {
+   "ticker": "CMBT",
+   "new_uptrend": true,
+   "rs3": 5.8
   },
   {
    "ticker": "SKY",
@@ -2559,9 +2524,44 @@
    "rs3": 26.0
   },
   {
+   "ticker": "TREX",
+   "new_uptrend": false,
+   "rs3": 29.5
+  },
+  {
+   "ticker": "MMSI",
+   "new_uptrend": true,
+   "rs3": 9.7
+  },
+  {
+   "ticker": "BILL",
+   "new_uptrend": true,
+   "rs3": 31.6
+  },
+  {
+   "ticker": "TVTX",
+   "new_uptrend": true,
+   "rs3": -8.4
+  },
+  {
    "ticker": "CVCO",
    "new_uptrend": true,
    "rs3": 35.8
+  },
+  {
+   "ticker": "REYN",
+   "new_uptrend": true,
+   "rs3": 21.2
+  },
+  {
+   "ticker": "MAIN",
+   "new_uptrend": true,
+   "rs3": 8.4
+  },
+  {
+   "ticker": "SEZL",
+   "new_uptrend": false,
+   "rs3": 31.9
   },
   {
    "ticker": "TPC",
@@ -2569,9 +2569,9 @@
    "rs3": 22.9
   },
   {
-   "ticker": "ADPT",
-   "new_uptrend": false,
-   "rs3": 28.9
+   "ticker": "TNL",
+   "new_uptrend": true,
+   "rs3": 34.4
   },
   {
    "ticker": "EWTX",
@@ -2579,9 +2579,9 @@
    "rs3": 9.0
   },
   {
-   "ticker": "TNL",
-   "new_uptrend": true,
-   "rs3": 34.4
+   "ticker": "CUZ",
+   "new_uptrend": false,
+   "rs3": 13.9
   },
   {
    "ticker": "RXO",
@@ -2589,34 +2589,9 @@
    "rs3": 57.8
   },
   {
-   "ticker": "CUZ",
-   "new_uptrend": false,
-   "rs3": 13.9
-  },
-  {
    "ticker": "IRDM",
    "new_uptrend": true,
    "rs3": 6.5
-  },
-  {
-   "ticker": "APLE",
-   "new_uptrend": false,
-   "rs3": 37.3
-  },
-  {
-   "ticker": "BMI",
-   "new_uptrend": true,
-   "rs3": 32.1
-  },
-  {
-   "ticker": "RDN",
-   "new_uptrend": true,
-   "rs3": 7.9
-  },
-  {
-   "ticker": "EPR",
-   "new_uptrend": false,
-   "rs3": 10.4
   },
   {
    "ticker": "CHEF",
@@ -2624,59 +2599,14 @@
    "rs3": 4.1
   },
   {
-   "ticker": "CRVL",
+   "ticker": "ADPT",
    "new_uptrend": false,
-   "rs3": 31.2
+   "rs3": 28.9
   },
   {
-   "ticker": "FHI",
+   "ticker": "APLE",
    "new_uptrend": false,
-   "rs3": 10.5
-  },
-  {
-   "ticker": "COLD",
-   "new_uptrend": false,
-   "rs3": 13.1
-  },
-  {
-   "ticker": "TAC",
-   "new_uptrend": true,
-   "rs3": 27.6
-  },
-  {
-   "ticker": "BWIN",
-   "new_uptrend": false,
-   "rs3": 8.0
-  },
-  {
-   "ticker": "CCC",
-   "new_uptrend": true,
-   "rs3": 21.3
-  },
-  {
-   "ticker": "SKT",
-   "new_uptrend": true,
-   "rs3": 13.3
-  },
-  {
-   "ticker": "IPAR",
-   "new_uptrend": false,
-   "rs3": 30.7
-  },
-  {
-   "ticker": "ITRI",
-   "new_uptrend": true,
-   "rs3": 17.0
-  },
-  {
-   "ticker": "PLMR",
-   "new_uptrend": false,
-   "rs3": 26.2
-  },
-  {
-   "ticker": "GEO",
-   "new_uptrend": false,
-   "rs3": 15.8
+   "rs3": 37.3
   },
   {
    "ticker": "CNK",
@@ -2684,19 +2614,39 @@
    "rs3": 23.1
   },
   {
-   "ticker": "EXPO",
-   "new_uptrend": false,
-   "rs3": 42.5
-  },
-  {
-   "ticker": "VRDN",
+   "ticker": "SKT",
    "new_uptrend": true,
-   "rs3": 78.2
+   "rs3": 13.3
   },
   {
-   "ticker": "PAY",
+   "ticker": "BMI",
+   "new_uptrend": true,
+   "rs3": 32.1
+  },
+  {
+   "ticker": "EPR",
    "new_uptrend": false,
-   "rs3": -0.4
+   "rs3": 10.4
+  },
+  {
+   "ticker": "RDN",
+   "new_uptrend": true,
+   "rs3": 7.9
+  },
+  {
+   "ticker": "CCC",
+   "new_uptrend": true,
+   "rs3": 21.3
+  },
+  {
+   "ticker": "BWIN",
+   "new_uptrend": false,
+   "rs3": 8.0
+  },
+  {
+   "ticker": "COLD",
+   "new_uptrend": false,
+   "rs3": 13.1
   },
   {
    "ticker": "MGNI",
@@ -2704,84 +2654,34 @@
    "rs3": 37.9
   },
   {
-   "ticker": "AVNT",
-   "new_uptrend": false,
-   "rs3": 12.7
-  },
-  {
-   "ticker": "PVH",
-   "new_uptrend": false,
-   "rs3": 36.4
-  },
-  {
-   "ticker": "RLAY",
+   "ticker": "TAC",
    "new_uptrend": true,
-   "rs3": 8.5
+   "rs3": 27.6
   },
   {
-   "ticker": "ICUI",
+   "ticker": "FHI",
    "new_uptrend": false,
-   "rs3": 15.0
+   "rs3": 10.5
   },
   {
-   "ticker": "LION",
-   "new_uptrend": true,
-   "rs3": 26.4
-  },
-  {
-   "ticker": "DORM",
+   "ticker": "CRVL",
    "new_uptrend": false,
-   "rs3": 12.9
+   "rs3": 31.2
   },
   {
-   "ticker": "MSGE",
-   "new_uptrend": true,
-   "rs3": 16.7
-  },
-  {
-   "ticker": "TARS",
-   "new_uptrend": true,
-   "rs3": 1.2
-  },
-  {
-   "ticker": "PTRN",
+   "ticker": "EXPO",
    "new_uptrend": false,
-   "rs3": 8.5
+   "rs3": 42.5
   },
   {
-   "ticker": "ELVN",
+   "ticker": "ITRI",
+   "new_uptrend": true,
+   "rs3": 17.0
+  },
+  {
+   "ticker": "GEO",
    "new_uptrend": false,
-   "rs3": -2.5
-  },
-  {
-   "ticker": "APPN",
-   "new_uptrend": false,
-   "rs3": 51.1
-  },
-  {
-   "ticker": "SLG",
-   "new_uptrend": true,
-   "rs3": 5.1
-  },
-  {
-   "ticker": "KD",
-   "new_uptrend": true,
-   "rs3": 26.9
-  },
-  {
-   "ticker": "JOYY",
-   "new_uptrend": true,
-   "rs3": 18.2
-  },
-  {
-   "ticker": "ZIM",
-   "new_uptrend": true,
-   "rs3": 22.5
-  },
-  {
-   "ticker": "AVPT",
-   "new_uptrend": false,
-   "rs3": 36.8
+   "rs3": 15.8
   },
   {
    "ticker": "VAC",
@@ -2789,9 +2689,49 @@
    "rs3": 32.6
   },
   {
-   "ticker": "AXGN",
+   "ticker": "VRDN",
+   "new_uptrend": true,
+   "rs3": 78.2
+  },
+  {
+   "ticker": "IPAR",
    "new_uptrend": false,
-   "rs3": 48.7
+   "rs3": 30.7
+  },
+  {
+   "ticker": "PLMR",
+   "new_uptrend": false,
+   "rs3": 26.2
+  },
+  {
+   "ticker": "PAY",
+   "new_uptrend": false,
+   "rs3": -0.4
+  },
+  {
+   "ticker": "ICUI",
+   "new_uptrend": false,
+   "rs3": 15.0
+  },
+  {
+   "ticker": "MSGE",
+   "new_uptrend": true,
+   "rs3": 16.7
+  },
+  {
+   "ticker": "RLAY",
+   "new_uptrend": true,
+   "rs3": 8.5
+  },
+  {
+   "ticker": "PVH",
+   "new_uptrend": false,
+   "rs3": 36.4
+  },
+  {
+   "ticker": "LION",
+   "new_uptrend": true,
+   "rs3": 26.4
   },
   {
    "ticker": "ARQT",
@@ -2799,9 +2739,34 @@
    "rs3": 39.7
   },
   {
-   "ticker": "NATL",
+   "ticker": "JOYY",
+   "new_uptrend": true,
+   "rs3": 18.2
+  },
+  {
+   "ticker": "AVNT",
    "new_uptrend": false,
-   "rs3": 14.2
+   "rs3": 12.7
+  },
+  {
+   "ticker": "DORM",
+   "new_uptrend": false,
+   "rs3": 12.9
+  },
+  {
+   "ticker": "SLG",
+   "new_uptrend": true,
+   "rs3": 5.1
+  },
+  {
+   "ticker": "APPN",
+   "new_uptrend": false,
+   "rs3": 51.1
+  },
+  {
+   "ticker": "ZIM",
+   "new_uptrend": true,
+   "rs3": 22.5
   },
   {
    "ticker": "EXTR",
@@ -2809,14 +2774,29 @@
    "rs3": 39.3
   },
   {
+   "ticker": "AVPT",
+   "new_uptrend": false,
+   "rs3": 36.8
+  },
+  {
+   "ticker": "TARS",
+   "new_uptrend": true,
+   "rs3": 1.2
+  },
+  {
+   "ticker": "NATL",
+   "new_uptrend": false,
+   "rs3": 14.2
+  },
+  {
    "ticker": "HNI",
    "new_uptrend": false,
    "rs3": 15.8
   },
   {
-   "ticker": "FIGS",
+   "ticker": "AXGN",
    "new_uptrend": false,
-   "rs3": 64.6
+   "rs3": 48.7
   },
   {
    "ticker": "AWR",
@@ -2824,39 +2804,29 @@
    "rs3": 13.8
   },
   {
+   "ticker": "PTRN",
+   "new_uptrend": false,
+   "rs3": 8.5
+  },
+  {
+   "ticker": "FIGS",
+   "new_uptrend": false,
+   "rs3": 64.6
+  },
+  {
+   "ticker": "ELVN",
+   "new_uptrend": false,
+   "rs3": -2.5
+  },
+  {
    "ticker": "COLM",
    "new_uptrend": false,
    "rs3": 29.0
   },
   {
-   "ticker": "HAYW",
+   "ticker": "KD",
    "new_uptrend": true,
-   "rs3": 33.7
-  },
-  {
-   "ticker": "PK",
-   "new_uptrend": false,
-   "rs3": 19.2
-  },
-  {
-   "ticker": "VIA",
-   "new_uptrend": false,
-   "rs3": 60.1
-  },
-  {
-   "ticker": "XERS",
-   "new_uptrend": false,
-   "rs3": 147.7
-  },
-  {
-   "ticker": "BHC",
-   "new_uptrend": false,
-   "rs3": 52.0
-  },
-  {
-   "ticker": "CPK",
-   "new_uptrend": false,
-   "rs3": 12.1
+   "rs3": 26.9
   },
   {
    "ticker": "PRVA",
@@ -2864,9 +2834,34 @@
    "rs3": 36.6
   },
   {
-   "ticker": "GRDN",
+   "ticker": "PK",
    "new_uptrend": false,
-   "rs3": 20.6
+   "rs3": 19.2
+  },
+  {
+   "ticker": "HAYW",
+   "new_uptrend": true,
+   "rs3": 33.7
+  },
+  {
+   "ticker": "VIA",
+   "new_uptrend": false,
+   "rs3": 60.1
+  },
+  {
+   "ticker": "UNFI",
+   "new_uptrend": true,
+   "rs3": 29.2
+  },
+  {
+   "ticker": "XERS",
+   "new_uptrend": false,
+   "rs3": 147.7
+  },
+  {
+   "ticker": "CPK",
+   "new_uptrend": false,
+   "rs3": 12.1
   },
   {
    "ticker": "ALRM",
@@ -2874,9 +2869,34 @@
    "rs3": 29.2
   },
   {
+   "ticker": "GRDN",
+   "new_uptrend": false,
+   "rs3": 20.6
+  },
+  {
+   "ticker": "CXT",
+   "new_uptrend": false,
+   "rs3": 21.4
+  },
+  {
+   "ticker": "BHC",
+   "new_uptrend": false,
+   "rs3": 52.0
+  },
+  {
+   "ticker": "CWT",
+   "new_uptrend": false,
+   "rs3": 12.4
+  },
+  {
    "ticker": "OSW",
    "new_uptrend": false,
    "rs3": 50.4
+  },
+  {
+   "ticker": "VCEL",
+   "new_uptrend": false,
+   "rs3": 62.7
   },
   {
    "ticker": "ABM",
@@ -2889,26 +2909,6 @@
    "rs3": 32.2
   },
   {
-   "ticker": "CXT",
-   "new_uptrend": false,
-   "rs3": 21.4
-  },
-  {
-   "ticker": "CWT",
-   "new_uptrend": false,
-   "rs3": 12.4
-  },
-  {
-   "ticker": "VCEL",
-   "new_uptrend": false,
-   "rs3": 62.7
-  },
-  {
-   "ticker": "ZLAB",
-   "new_uptrend": false,
-   "rs3": 5.5
-  },
-  {
    "ticker": "DRH",
    "new_uptrend": false,
    "rs3": 29.4
@@ -2919,9 +2919,14 @@
    "rs3": 13.3
   },
   {
-   "ticker": "VERX",
+   "ticker": "ATEN",
    "new_uptrend": true,
-   "rs3": 41.1
+   "rs3": 55.9
+  },
+  {
+   "ticker": "ZLAB",
+   "new_uptrend": false,
+   "rs3": 5.5
   },
   {
    "ticker": "MGRC",
@@ -2929,14 +2934,9 @@
    "rs3": 19.3
   },
   {
-   "ticker": "FLYW",
-   "new_uptrend": false,
-   "rs3": 32.4
-  },
-  {
-   "ticker": "UNFI",
+   "ticker": "GRND",
    "new_uptrend": true,
-   "rs3": 29.2
+   "rs3": 16.2
   },
   {
    "ticker": "XNCR",
@@ -2944,19 +2944,9 @@
    "rs3": 61.8
   },
   {
-   "ticker": "STGW",
+   "ticker": "FLYW",
    "new_uptrend": false,
-   "rs3": 30.9
-  },
-  {
-   "ticker": "ATEN",
-   "new_uptrend": true,
-   "rs3": 55.9
-  },
-  {
-   "ticker": "PGNY",
-   "new_uptrend": false,
-   "rs3": 38.0
+   "rs3": 32.4
   },
   {
    "ticker": "IMAX",
@@ -2964,14 +2954,24 @@
    "rs3": 2.5
   },
   {
+   "ticker": "VERX",
+   "new_uptrend": true,
+   "rs3": 41.1
+  },
+  {
+   "ticker": "STGW",
+   "new_uptrend": false,
+   "rs3": 30.9
+  },
+  {
+   "ticker": "PGNY",
+   "new_uptrend": false,
+   "rs3": 38.0
+  },
+  {
    "ticker": "CXW",
    "new_uptrend": true,
    "rs3": -1.7
-  },
-  {
-   "ticker": "GRND",
-   "new_uptrend": true,
-   "rs3": 16.2
   },
   {
    "ticker": "LIND",
@@ -2979,14 +2979,14 @@
    "rs3": 62.5
   },
   {
-   "ticker": "PLUS",
+   "ticker": "PRCH",
    "new_uptrend": false,
-   "rs3": 12.0
+   "rs3": 48.9
   },
   {
-   "ticker": "PTON",
+   "ticker": "TGLS",
    "new_uptrend": true,
-   "rs3": 17.9
+   "rs3": 63.2
   },
   {
    "ticker": "GCT",
@@ -2999,59 +2999,9 @@
    "rs3": 18.0
   },
   {
-   "ticker": "LIFE",
-   "new_uptrend": true,
-   "rs3": 4.6
-  },
-  {
-   "ticker": "TGLS",
-   "new_uptrend": true,
-   "rs3": 63.2
-  },
-  {
-   "ticker": "PEB",
+   "ticker": "PLUS",
    "new_uptrend": false,
-   "rs3": 28.3
-  },
-  {
-   "ticker": "PRCH",
-   "new_uptrend": false,
-   "rs3": 48.9
-  },
-  {
-   "ticker": "PAYO",
-   "new_uptrend": false,
-   "rs3": 8.1
-  },
-  {
-   "ticker": "AMPL",
-   "new_uptrend": false,
-   "rs3": 42.7
-  },
-  {
-   "ticker": "DXC",
-   "new_uptrend": false,
-   "rs3": 27.6
-  },
-  {
-   "ticker": "SHO",
-   "new_uptrend": false,
-   "rs3": 28.1
-  },
-  {
-   "ticker": "SMA",
-   "new_uptrend": false,
-   "rs3": 30.2
-  },
-  {
-   "ticker": "ARDT",
-   "new_uptrend": false,
-   "rs3": 61.4
-  },
-  {
-   "ticker": "SEPN",
-   "new_uptrend": false,
-   "rs3": 29.5
+   "rs3": 12.0
   },
   {
    "ticker": "UFPT",
@@ -3059,9 +3009,54 @@
    "rs3": 22.3
   },
   {
+   "ticker": "PTON",
+   "new_uptrend": true,
+   "rs3": 17.9
+  },
+  {
+   "ticker": "PAYO",
+   "new_uptrend": false,
+   "rs3": 8.1
+  },
+  {
+   "ticker": "LIFE",
+   "new_uptrend": true,
+   "rs3": 4.6
+  },
+  {
+   "ticker": "PEB",
+   "new_uptrend": false,
+   "rs3": 28.3
+  },
+  {
+   "ticker": "ARDT",
+   "new_uptrend": false,
+   "rs3": 61.4
+  },
+  {
    "ticker": "PVLA",
    "new_uptrend": false,
    "rs3": 15.0
+  },
+  {
+   "ticker": "AMPL",
+   "new_uptrend": false,
+   "rs3": 42.7
+  },
+  {
+   "ticker": "SHO",
+   "new_uptrend": false,
+   "rs3": 28.1
+  },
+  {
+   "ticker": "SEPN",
+   "new_uptrend": false,
+   "rs3": 29.5
+  },
+  {
+   "ticker": "SMA",
+   "new_uptrend": false,
+   "rs3": 30.2
   },
   {
    "ticker": "NEO",
@@ -3069,24 +3064,14 @@
    "rs3": 0.4
   },
   {
+   "ticker": "DXC",
+   "new_uptrend": false,
+   "rs3": 27.6
+  },
+  {
    "ticker": "TIC",
    "new_uptrend": true,
    "rs3": 13.9
-  },
-  {
-   "ticker": "XHR",
-   "new_uptrend": false,
-   "rs3": 31.0
-  },
-  {
-   "ticker": "SONO",
-   "new_uptrend": false,
-   "rs3": 24.4
-  },
-  {
-   "ticker": "ATEX",
-   "new_uptrend": false,
-   "rs3": 40.2
   },
   {
    "ticker": "VSTS",
@@ -3094,24 +3079,9 @@
    "rs3": 35.0
   },
   {
-   "ticker": "WWW",
+   "ticker": "XHR",
    "new_uptrend": false,
-   "rs3": 33.1
-  },
-  {
-   "ticker": "AZTA",
-   "new_uptrend": false,
-   "rs3": 50.3
-  },
-  {
-   "ticker": "RLJ",
-   "new_uptrend": false,
-   "rs3": 27.9
-  },
-  {
-   "ticker": "AGIO",
-   "new_uptrend": true,
-   "rs3": 9.3
+   "rs3": 31.0
   },
   {
    "ticker": "ULCC",
@@ -3119,9 +3089,44 @@
    "rs3": 70.1
   },
   {
+   "ticker": "SONO",
+   "new_uptrend": false,
+   "rs3": 24.4
+  },
+  {
+   "ticker": "WWW",
+   "new_uptrend": false,
+   "rs3": 33.1
+  },
+  {
+   "ticker": "AGIO",
+   "new_uptrend": true,
+   "rs3": 9.3
+  },
+  {
+   "ticker": "RLJ",
+   "new_uptrend": false,
+   "rs3": 27.9
+  },
+  {
+   "ticker": "ATEX",
+   "new_uptrend": false,
+   "rs3": 40.2
+  },
+  {
+   "ticker": "AZTA",
+   "new_uptrend": false,
+   "rs3": 50.3
+  },
+  {
    "ticker": "ENR",
    "new_uptrend": false,
    "rs3": 39.8
+  },
+  {
+   "ticker": "UPBD",
+   "new_uptrend": true,
+   "rs3": 85.8
   },
   {
    "ticker": "WEN",
@@ -3129,9 +3134,9 @@
    "rs3": 33.9
   },
   {
-   "ticker": "UPBD",
-   "new_uptrend": true,
-   "rs3": 85.8
+   "ticker": "AGL",
+   "new_uptrend": false,
+   "rs3": 21.4
   },
   {
    "ticker": "HCSG",
@@ -3144,16 +3149,6 @@
    "rs3": 27.4
   },
   {
-   "ticker": "AGL",
-   "new_uptrend": false,
-   "rs3": 21.4
-  },
-  {
-   "ticker": "JJSF",
-   "new_uptrend": true,
-   "rs3": 18.9
-  },
-  {
    "ticker": "RDWR",
    "new_uptrend": false,
    "rs3": 45.7
@@ -3162,6 +3157,11 @@
    "ticker": "CTS",
    "new_uptrend": false,
    "rs3": 13.8
+  },
+  {
+   "ticker": "JJSF",
+   "new_uptrend": true,
+   "rs3": 18.9
   },
   {
    "ticker": "TRUP",
@@ -3184,14 +3184,24 @@
    "rs3": 34.5
   },
   {
-   "ticker": "USPH",
-   "new_uptrend": false,
-   "rs3": 27.5
-  },
-  {
    "ticker": "CRAI",
    "new_uptrend": true,
    "rs3": 48.1
+  },
+  {
+   "ticker": "PRSU",
+   "new_uptrend": false,
+   "rs3": 14.4
+  },
+  {
+   "ticker": "VOR",
+   "new_uptrend": true,
+   "rs3": 11.1
+  },
+  {
+   "ticker": "USPH",
+   "new_uptrend": false,
+   "rs3": 27.5
   },
   {
    "ticker": "TDOC",
@@ -3204,39 +3214,19 @@
    "rs3": 6.9
   },
   {
-   "ticker": "LBRX",
-   "new_uptrend": false,
-   "rs3": 0.6
-  },
-  {
    "ticker": "RSKD",
    "new_uptrend": false,
    "rs3": 67.2
   },
   {
-   "ticker": "VOR",
-   "new_uptrend": true,
-   "rs3": 11.1
-  },
-  {
-   "ticker": "PRSU",
+   "ticker": "LBRX",
    "new_uptrend": false,
-   "rs3": 14.4
-  },
-  {
-   "ticker": "VYX",
-   "new_uptrend": true,
-   "rs3": 17.1
+   "rs3": 0.6
   },
   {
    "ticker": "PD",
    "new_uptrend": false,
    "rs3": 17.4
-  },
-  {
-   "ticker": "ANRO",
-   "new_uptrend": false,
-   "rs3": 0.8
   },
   {
    "ticker": "AMPH",
@@ -3249,19 +3239,24 @@
    "rs3": 3.0
   },
   {
+   "ticker": "VYX",
+   "new_uptrend": true,
+   "rs3": 17.1
+  },
+  {
    "ticker": "RPD",
    "new_uptrend": false,
    "rs3": 41.7
   },
   {
+   "ticker": "ANRO",
+   "new_uptrend": false,
+   "rs3": 0.8
+  },
+  {
    "ticker": "NPK",
    "new_uptrend": true,
    "rs3": 11.9
-  },
-  {
-   "ticker": "CSTL",
-   "new_uptrend": true,
-   "rs3": 13.9
   },
   {
    "ticker": "CBLL",
@@ -3274,14 +3269,24 @@
    "rs3": 40.9
   },
   {
-   "ticker": "EVER",
-   "new_uptrend": false,
-   "rs3": 27.9
+   "ticker": "BBNX",
+   "new_uptrend": true,
+   "rs3": 31.1
+  },
+  {
+   "ticker": "CSTL",
+   "new_uptrend": true,
+   "rs3": 13.9
   },
   {
    "ticker": "PUBM",
    "new_uptrend": false,
    "rs3": 44.5
+  },
+  {
+   "ticker": "EVER",
+   "new_uptrend": false,
+   "rs3": 27.9
   },
   {
    "ticker": "TRNS",
@@ -3294,11 +3299,6 @@
    "rs3": 36.6
   },
   {
-   "ticker": "CYRX",
-   "new_uptrend": false,
-   "rs3": 25.3
-  },
-  {
    "ticker": "APOG",
    "new_uptrend": false,
    "rs3": 29.8
@@ -3309,9 +3309,9 @@
    "rs3": 47.6
   },
   {
-   "ticker": "BBNX",
-   "new_uptrend": true,
-   "rs3": 31.1
+   "ticker": "CYRX",
+   "new_uptrend": false,
+   "rs3": 25.3
   },
   {
    "ticker": "OSPN",
@@ -3324,6 +3324,11 @@
    "rs3": 45.6
   },
   {
+   "ticker": "MLAB",
+   "new_uptrend": false,
+   "rs3": 31.6
+  },
+  {
    "ticker": "HELE",
    "new_uptrend": false,
    "rs3": 28.0
@@ -3332,11 +3337,6 @@
    "ticker": "MAX",
    "new_uptrend": false,
    "rs3": 23.0
-  },
-  {
-   "ticker": "MLAB",
-   "new_uptrend": false,
-   "rs3": 31.6
   },
   {
    "ticker": "PAYS",
@@ -4768,6 +4768,6 @@
    "event_jump": false
   }
  ],
- "generated_at": "2026-12-14T14:19+00:00",
- "listings": 6013
+ "generated_at": "2026-12-14T20:47+00:00",
+ "listings": 5999
 }
