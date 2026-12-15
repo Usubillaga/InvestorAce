@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261214T205631891345-1c89c5df5e5042b4bf20553194edf05c",
- "as_of": "2026-12-14T15:56:31.891345-05:00",
+ "archive_build": "20261215T015104835644-c7292bdc8ece467da8498906776c94fa",
+ "as_of": "2026-12-14T20:51:04.835644-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 231,
+ "verified_builds": 232,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,14 +1017,14 @@
   }
  },
  "paper": {
-  "sessions": 14,
-  "decision_sessions": 13,
+  "sessions": 15,
+  "decision_sessions": 14,
   "first": "2026-11-23",
-  "last": "2026-12-11",
-  "final_equity": 9953.80171798571,
-  "return_pct": -0.46198282014289216,
+  "last": "2026-12-14",
+  "final_equity": null,
+  "return_pct": null,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 0,
+  "gap_sessions": 1,
   "execution_fees": 5.078053367080111,
   "borrow_cost": 1.1328054898811053,
   "borrow_stress_cost": 2.8320137247027635,
@@ -1032,12 +1032,12 @@
    "LONG": {
     "entries": 2,
     "exits": 1,
-    "net_pnl": -27.959797943244816
+    "net_pnl": null
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": -18.238484071044407
+    "net_pnl": null
    }
   },
   "fundamental_sides": [
@@ -1097,23 +1097,7 @@
     "net_return_pct": 1.7412345864353291
    }
   },
-  "pending": [
-   {
-    "ticker": "MO",
-    "symbol": "MO",
-    "signal_session": "2026-12-11",
-    "submitted_at": "2026-12-12T19:34:16.328491-05:00",
-    "signal_build": "20261213T003416328491-f2f1790877484c5e8894dfb1a31b3f81",
-    "signal_close": 75.41000366210938,
-    "sma36": 76.56722195943196,
-    "sma50": 75.21079956054687,
-    "sma200": 69.43764360427856,
-    "side": "LONG",
-    "action": "CLOSE",
-    "reason": "Close reversed through SMA36",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1335,6 +1319,22 @@
     "execution_close": 12.210000038146973,
     "turnover": 500.0,
     "fee": 0.5
+   },
+   {
+    "ticker": "MO",
+    "symbol": "MO",
+    "signal_session": "2026-12-11",
+    "submitted_at": "2026-12-12T19:34:16.328491-05:00",
+    "signal_build": "20261213T003416328491-f2f1790877484c5e8894dfb1a31b3f81",
+    "signal_close": 75.41000366210938,
+    "sma36": 76.56722195943196,
+    "sma50": 75.21079956054687,
+    "sma200": 69.43764360427856,
+    "side": "LONG",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "execution_session": "2026-12-14",
+    "status": "MISSED_PRICE"
    }
   ],
   "daily_equity": [
@@ -1407,6 +1407,16 @@
     "session": "2026-12-11",
     "equity": 9953.80171798571,
     "missing": []
+   },
+   {
+    "session": "2026-12-14",
+    "equity": null,
+    "missing": [
+     "GIS",
+     "LULU",
+     "MO",
+     "RIVN"
+    ]
    }
   ]
  }
