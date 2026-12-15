@@ -23,6 +23,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import i18n
+import market_breadth_view
 from codex_heat.native import Panel as PanicPanel
 from integrity import atomic_text, atomic_bytes
 
@@ -532,6 +533,7 @@ def render_page(issue, issues, config, archived=False, series='research', langua
                         + (' aria-current="page"' if lang == language else '')
                         + f'>{e(LANGUAGES[lang])}</a>' for lang in config['languages'])
         language_links = f'<div class="languages" aria-label="{e(labels["language"])}">{e(labels["language"])}: {links}</div>'
+    breadth = market_breadth_view.panel(language) if series == "market" and not archived else ""
     return (f'<!DOCTYPE html><html lang="{language}"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>InvestorAce · {e(title)}</title><meta name="description" '
@@ -540,7 +542,7 @@ def render_page(issue, issues, config, archived=False, series='research', langua
             f'<strong>InvestorAce</strong><a href="{prefix}{i18n.homepage(language)}">{e(labels["scoreboard"])}</a>'
             f'{navigation}</nav><header><div class="eyebrow">{e(labels["eyebrow"])}</div>'
             f'<h1>{e(labels["heading"])}</h1><p>{e(labels["description"])}</p>'
-            f'<div class="topics">{topics}</div>{language_links}</header><div class="layout"><section '
+            f'<div class="topics">{topics}</div>{language_links}</header>{breadth}<div class="layout"><section '
             f'aria-label="{e(labels["edition"])}">{content}</section><aside><h2>{e(labels["schedule"])}</h2>'
             f'<p>{e(config.get("schedule_labels", {}).get(language, config["schedule_label"]))}</p>'
             f'<h2>{e(labels["past"])}</h2><ul>{archive}</ul>'
@@ -825,12 +827,15 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                               else 'href="correction_study/index.html">Atlas de correcciones')
                      .replace('href="swing-experiments.html"', f'href="swing-experiments.{language}.html"'
                               if language != 'en' else 'href="swing-experiments.html"'))
+        # Mount a native observational card after the scoreboard research navigation.
+        localized = market_breadth_view.embed_scoreboard(localized, language)
         scoreboards.append((Path(i18n.homepage(language)), panic.embed(localized, language, round2_html=round2_panels.get(language), radar_html=radar_panels[language],
                                                                        round3_html=round3_panels.get(language))))
     # Validate all content before creating an uploadable site.
     pages = list(enagas_review_pages) + paper_pages + war_pages + crash_pages + trade_pages + backtest_pages
     pages += [(Path('low-radar.json'), radar_json), (Path('low-radar.css'), (radar_dir / 'radar.css').read_text())]
     pages += heat_pages
+    pages.append((Path('market-breadth.js'), (Path(__file__).parent / 'market-breadth.js').read_text(encoding='utf-8')))
     pages += stress_pages + codex + experiment_pages + long_short_pages + desk_pages + report_pages
     atlas = Path(__file__).parent / 'correction_study'
     pages.extend((Path('correction_study') / name, (atlas / name).read_bytes())
