@@ -17,7 +17,8 @@
     const t=labels[lang]||labels.en;
     const title=make('h2',t[0]), result=make('p',t[1]), method=make('p',t[8]), examples=make('p',t[9]);
     result.setAttribute('role','status');
-    examples.append(' ',link('GOOGL (Q3 2026)','https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/'),' · ',link('ORCL (Q2 FY27)','https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm'));
+    const exampleLabels=lang==='es'?['GOOGL: más liquidez, no inmune','ORCL: más sensible por inversión y financiación']:lang==='de'?['GOOGL: mehr Liquidität, nicht immun','ORCL: sensibler durch Investitions- und Finanzierungsbedarf']:['GOOGL: more liquid, not immune','ORCL: more sensitive to capex and financing needs'];
+    examples.append(' ',link(exampleLabels[0],'https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/'),' · ',link(exampleLabels[1],'https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm'));
     const fold=make('details'), summary=make('summary',t[10]), out=make('output');
     const inputs=[11,12].map(i=>{const label=make('label',t[i]+' '), ip=make('input');ip.type='number';ip.step='any';ip.autocomplete='off';label.append(ip);fold.append(label,' ');return ip;});
     const dates=(lang==='es'?['Fecha actual','Fecha anterior']:lang==='de'?['Aktuelles Datum','Früheres Datum']:['Current date','Earlier date']).map(c=>{const label=make('label',c+' '), ip=make('input');ip.type='date';ip.autocomplete='off';label.append(ip);fold.append(label,' ');return ip;}); 
@@ -30,8 +31,11 @@
     let data;
     function show(){
       const expiry=Date.parse(data?.expires_at);
+      const obs=Date.parse(data?.observation+'T00:00:00Z');
+      const now=Date.now();
+      const iso=(Number.isFinite(obs)?new Date(obs).toISOString().slice(0,10):'');
       const idx={on:2,neutral:3,off:4}[data?.state];
-      if(data?.schema!=='credit-regime-v1' || !Number.isInteger(idx) || !(expiry>Date.now()) ||
+      if(data?.schema!=='credit-regime-v1' || !Number.isInteger(idx) || !(expiry>now && expiry>obs && expiry-obs<=7*86400000) || obs>now || iso!==data.observation ||
           !/^\d{4}-\d{2}-\d{2}$/.test(data.observation) || !Number.isFinite(data.level) || !Number.isFinite(data.delta20)){
         result.textContent=t[1];delete box.dataset.creditState;return;
       }
