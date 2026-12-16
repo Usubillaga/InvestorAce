@@ -1,6 +1,6 @@
 {
  "schema": "oversold-watch-v1",
- "as_of": "2026-12-16T09:59+00:00",
+ "as_of": "2026-12-16T12:31+00:00",
  "level": 30.0,
  "new": [],
  "weekly_below": [
@@ -75,7 +75,7 @@
   },
   "ALM.MC": {
    "weekly_rsi": 47.9,
-   "daily_rsi": 53.9,
+   "daily_rsi": 51.8,
    "weekly": null,
    "daily": null
   },
@@ -123,7 +123,7 @@
   },
   "ASML.AS": {
    "weekly_rsi": 40.6,
-   "daily_rsi": 45.7,
+   "daily_rsi": 46.9,
    "weekly": null,
    "daily": null
   },
@@ -366,7 +366,7 @@
   },
   "ELE.MC": {
    "weekly_rsi": 57.4,
-   "daily_rsi": 42.4,
+   "daily_rsi": 41.6,
    "weekly": null,
    "daily": null
   },
@@ -378,7 +378,7 @@
   },
   "ENG.MC": {
    "weekly_rsi": 70.7,
-   "daily_rsi": 71.3,
+   "daily_rsi": 65.9,
    "weekly": null,
    "daily": null
   },
@@ -426,9 +426,12 @@
   },
   "GAW.L": {
    "weekly_rsi": 32.1,
-   "daily_rsi": 30.4,
+   "daily_rsi": 29.8,
    "weekly": null,
-   "daily": null
+   "daily": [
+    "2026-12-16",
+    29.8
+   ]
   },
   "GDDY": {
    "weekly_rsi": 51.6,
@@ -501,7 +504,7 @@
   },
   "IBST.L": {
    "weekly_rsi": 34.6,
-   "daily_rsi": 36.7,
+   "daily_rsi": 37.1,
    "weekly": null,
    "daily": null
   },
@@ -552,7 +555,7 @@
   },
   "JEQE.DE": {
    "weekly_rsi": 40.7,
-   "daily_rsi": 41.6,
+   "daily_rsi": 41.4,
    "weekly": null,
    "daily": null
   },
@@ -588,7 +591,7 @@
   },
   "MC.PA": {
    "weekly_rsi": 40.1,
-   "daily_rsi": 31.5,
+   "daily_rsi": 31.7,
    "weekly": null,
    "daily": null
   },
@@ -687,7 +690,7 @@
   },
   "NOVO-B.CO": {
    "weekly_rsi": 52.7,
-   "daily_rsi": 52.1,
+   "daily_rsi": 51.2,
    "weekly": null,
    "daily": null
   },
@@ -840,16 +843,13 @@
   },
   "REP.MC": {
    "weekly_rsi": 48.0,
-   "daily_rsi": 29.8,
+   "daily_rsi": 30.5,
    "weekly": null,
-   "daily": [
-    "2026-12-16",
-    29.8
-   ]
+   "daily": null
   },
   "RHM.DE": {
    "weekly_rsi": 38.6,
-   "daily_rsi": 50.1,
+   "daily_rsi": 49.2,
    "weekly": null,
    "daily": null
   },
@@ -891,7 +891,7 @@
   },
   "SAN.PA": {
    "weekly_rsi": 73.8,
-   "daily_rsi": 66.9,
+   "daily_rsi": 66.4,
    "weekly": null,
    "daily": null
   },
@@ -963,7 +963,7 @@
   },
   "SZU.DE": {
    "weekly_rsi": 43.8,
-   "daily_rsi": 38.6,
+   "daily_rsi": 39.8,
    "weekly": null,
    "daily": null
   },
@@ -1047,7 +1047,7 @@
   },
   "VIS.MC": {
    "weekly_rsi": 45.4,
-   "daily_rsi": 40.9,
+   "daily_rsi": 39.0,
    "weekly": null,
    "daily": null
   },
@@ -1059,7 +1059,7 @@
   },
   "VOW3.DE": {
    "weekly_rsi": 37.8,
-   "daily_rsi": 47.0,
+   "daily_rsi": 47.5,
    "weekly": null,
    "daily": null
   },
@@ -1083,7 +1083,7 @@
   },
   "WKL.AS": {
    "weekly_rsi": 71.7,
-   "daily_rsi": 65.0,
+   "daily_rsi": 66.4,
    "weekly": null,
    "daily": null
   },
