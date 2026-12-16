@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 import i18n
 import market_breadth_view
+import credit_regime
 from codex_heat.native import Panel as PanicPanel
 from integrity import atomic_text, atomic_bytes
 
@@ -533,7 +534,8 @@ def render_page(issue, issues, config, archived=False, series='research', langua
                         + (' aria-current="page"' if lang == language else '')
                         + f'>{e(LANGUAGES[lang])}</a>' for lang in config['languages'])
         language_links = f'<div class="languages" aria-label="{e(labels["language"])}">{e(labels["language"])}: {links}</div>'
-    breadth = market_breadth_view.panel(language) if series == "market" and not archived else ""
+    breadth = (market_breadth_view.panel(language) + credit_regime.panel(language)
+               if series == "market" and not archived else "")
     return (f'<!DOCTYPE html><html lang="{language}"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>InvestorAce · {e(title)}</title><meta name="description" '
@@ -835,6 +837,7 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     pages = list(enagas_review_pages) + paper_pages + war_pages + crash_pages + trade_pages + backtest_pages
     pages += [(Path('low-radar.json'), radar_json), (Path('low-radar.css'), (radar_dir / 'radar.css').read_text())]
     pages += heat_pages
+    pages.extend(credit_regime.pages(refresh=os.getenv('GITHUB_ACTIONS') == 'true'))
     pages.append((Path('market-breadth.js'), (Path(__file__).parent / 'market-breadth.js').read_text(encoding='utf-8')))
     pages += stress_pages + codex + experiment_pages + long_short_pages + desk_pages + report_pages
     atlas = Path(__file__).parent / 'correction_study'
