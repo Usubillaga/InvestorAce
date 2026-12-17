@@ -3,38 +3,38 @@
   "status": "observed",
   "weights": {
     "SPX": {
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-16",
       "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
       "rows": [
         {
           "name": "Apple Inc.",
           "ticker": "AAPL",
-          "pct": 8.03
-        },
-        {
-          "name": "NVIDIA Corporation",
-          "ticker": "NVDA",
-          "pct": 5.76
+          "pct": 7.93
         },
         {
           "name": "Microsoft Corporation",
           "ticker": "MSFT",
-          "pct": 5.55
+          "pct": 5.22
+        },
+        {
+          "name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "pct": 4.96
         },
         {
           "name": "Amazon.com Inc.",
           "ticker": "AMZN",
-          "pct": 4.04
-        },
-        {
-          "name": "Alphabet Inc. Class A",
-          "ticker": "GOOGL",
-          "pct": 2.68
+          "pct": 4.09
         },
         {
           "name": "Broadcom Inc.",
           "ticker": "AVGO",
-          "pct": 2.54
+          "pct": 2.85
+        },
+        {
+          "name": "Alphabet Inc. Class A",
+          "ticker": "GOOGL",
+          "pct": 2.6
         }
       ]
     },
@@ -72,73 +72,74 @@
           "ticker": "TSLA",
           "pct": 3.5
         }
-      ]
+      ],
+      "fetch_error": "ReadTimeout"
     }
   },
-  "weights_checked": "2026-12-03",
-  "weights_previous_session": "2026-12-02",
+  "weights_checked": "2026-12-17",
+  "weights_previous_session": "2026-12-16",
   "dashboard": {
     "status": "observed",
-    "checked_at": "2026-12-03T19:09:11.787591+00:00",
+    "checked_at": "2026-12-17T19:14:40.627074+00:00",
     "reading": {
       "indicator": "market-pulse-v1",
-      "heat": 47.3,
-      "as_of": "2026-12-03T18:54:01+00:00",
+      "heat": 37.6,
+      "as_of": "2026-12-17T18:59:31+00:00",
       "quotes": {
-        "^GSPC": "2026-12-03T19:09:08+00:00",
-        "^VIX": "2026-12-03T18:54:01+00:00"
+        "^GSPC": "2026-12-17T19:14:36+00:00",
+        "^VIX": "2026-12-17T18:59:31+00:00"
       },
       "components": 4,
       "scores": {
         "vix": {
-          "value": 18.94,
-          "date": "2026-12-03",
-          "score": 70.2
+          "value": 20.42,
+          "date": "2026-12-17",
+          "score": 65.3
         },
         "sp500_ma200": {
-          "value": 0.5,
-          "date": "2026-12-03",
-          "score": 52.5
+          "value": -2.75,
+          "date": "2026-12-17",
+          "score": 36.3
         },
         "sp500_ma50": {
-          "value": -2.21,
-          "date": "2026-12-03",
-          "score": 27.9
+          "value": -3.68,
+          "date": "2026-12-17",
+          "score": 13.2
         },
         "universe_above_ma200": {
-          "value": 38.7,
-          "count": 155,
-          "score": 38.7
+          "value": 35.5,
+          "count": 169,
+          "score": 35.5
         }
       },
-      "breadth_count": 155,
-      "universe": 159,
-      "session": "2026-12-03",
-      "close": "2026-12-03T21:00:00+00:00",
-      "previous_close": 47.8,
-      "previous_session": "2026-12-02",
+      "breadth_count": 169,
+      "universe": 174,
+      "session": "2026-12-17",
+      "close": "2026-12-17T21:00:00+00:00",
+      "previous_close": 27.6,
+      "previous_session": "2026-12-16",
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
       "method": "https://github.com/Usubillaga/InvestorAce/blob/main/market_pulse.py",
-      "checked_at": "2026-12-03T19:09:11.787508+00:00"
+      "checked_at": "2026-12-17T19:14:40.626873+00:00"
     }
   },
-  "checked_at": "2026-12-03T19:09:11.644111+00:00",
+  "checked_at": "2026-12-17T19:14:40.266316+00:00",
   "reading": {
-    "heat": 50.183633462763176,
-    "as_of": "2026-12-03T18:54:01+00:00",
+    "heat": 38.25461256752164,
+    "as_of": "2026-12-17T18:59:31+00:00",
     "quotes": {
-      "^GSPC": "2026-12-03T19:09:08+00:00",
-      "^VIX": "2026-12-03T18:54:01+00:00"
+      "^GSPC": "2026-12-17T19:14:36+00:00",
+      "^VIX": "2026-12-17T18:59:31+00:00"
     },
     "breadth_count": 0,
     "components": 3,
-    "universe": 159,
-    "session": "2026-12-03",
-    "close": "2026-12-03T21:00:00+00:00",
-    "previous_close": 50.58300061236508,
-    "previous_session": "2026-12-02",
+    "universe": 174,
+    "session": "2026-12-17",
+    "close": "2026-12-17T21:00:00+00:00",
+    "previous_close": 25.630561871277447,
+    "previous_session": "2026-12-16",
     "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
     "method": "https://github.com/Usubillaga/InvestorAce/blob/main/panic_backtest.py",
-    "checked_at": "2026-12-03T19:09:11.644016+00:00"
+    "checked_at": "2026-12-17T19:14:40.266080+00:00"
   }
 }
