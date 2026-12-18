@@ -87,11 +87,15 @@ def edges(c, sig, ctx, lo, hi):
     up = ctx['up'].to_numpy()
     for hz in HORIZONS:
         fwd = (c.shift(-hz) / c - 1).to_numpy()
-        valid = span & ~np.isnan(fwd)
+        # A training observation includes its outcome, not only its signal date.
+        valid = span & np.isfinite(fwd) & (c.index.to_series().shift(-hz) < hi).to_numpy()
         mask = valid & sig
         if not mask.any():
             continue
-        same = np.where(up, np.nanmean(np.where(valid & up, fwd, np.nan)), np.nanmean(np.where(valid & ~up, fwd, np.nan)))
+        same = np.full(len(c), np.nan)
+        for group in (valid & up, valid & ~up):
+            if group.any():
+                same[group] = fwd[group].mean()
         out[hz] = (int(mask.sum()), float(np.mean(fwd[mask] - same[mask])))
     return out
 
@@ -99,6 +103,8 @@ def edges(c, sig, ctx, lo, hi):
 def trades(f, sig, stop, lo, hi, exit_rule):
     """[(return after costs, sessions held, holding the same sessions, still open)] for one exit rule."""
     tgt_pct, use_stop, limit = exit_rule
+    f = f.iloc[:f.index.searchsorted(pd.Timestamp(hi))]
+    sig = sig[:len(f)]
     o, h, l, c = (f[k].to_numpy(dtype=float) for k in ('Open', 'High', 'Low', 'Close'))
     idx = f.index
     rows, free = [], 0
@@ -106,7 +112,7 @@ def trades(f, sig, stop, lo, hi, exit_rule):
         if t + 1 >= len(c) or t + 1 < free:
             continue                                         # one position at a time
         entry = o[t + 1]
-        if not entry > 0:
+        if not np.isfinite(entry) or entry <= 0:
             continue
         tgt = entry * (1 + tgt_pct) if tgt_pct else None
         inv = stop[t] if use_stop else None
@@ -125,7 +131,8 @@ def trades(f, sig, stop, lo, hi, exit_rule):
             exit_px, still = c[last], limit is None
             u = last
         held = u - t
-        rows.append((exit_px / entry * (1 - COST) ** 2 - 1, held, c[u] / entry - 1, still))
+        net = (1 - COST) ** (1 if still else 2)
+        rows.append((exit_px / entry * net - 1, held, c[u] / entry * net - 1, still))
         free = u + 1
     return rows
 
@@ -187,7 +194,8 @@ def report(r):
     t = lambda x: '—' if x is None else f'{x:.1f}'
     lines = ['# Hammer + volume confirmation ("Calmar diario"): back test', '',
              f"{len(r['assets'])} assets (watchlist Blue + the 30 of the Light CT test), daily bars since 1993. Signal at the "
-             'close of the confirming day, entry at the next open, one position per asset, 0.1% per side. Edge = mean return '
+             'close of the confirming day, entry at the next open, one position per asset, 0.1% per executed side for both legs. '
+             'Open positions are marked without a sale. Edge = mean close-to-close return '
              'after the signal minus the mean after any day in the same context (above / below SMA 200). Judged on 2010-now.', '']
     for period, title in (('test', '2010-now (decides)'), ('design', 'Before 2010 (reference)')):
         s = r[period]['signal']
