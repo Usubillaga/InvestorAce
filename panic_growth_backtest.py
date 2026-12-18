@@ -149,6 +149,34 @@ def _basket(row, key, names, legs):
     row[key + '_stress'] = _complete([x[2] for x in selected])
 
 
+# Verified stock + cash consideration, effective before the session opens.
+# https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-completes-iridium-acquisition-creating-end-end-space
+CONVERSIONS = {'IRDM': (pd.Timestamp('2026-12-17'), 'RKLB', 27., .4)}
+
+
+def conversion_return(data, symbol, entry, stop, sold, cost):
+    """Mark the contractual entitlement, carrying cash at zero and the stock at total return."""
+    close, adj, volume = (data[key] for key in ('close', 'adj', 'volume'))
+    effective, successor, cash, shares = CONVERSIONS[symbol]
+    index = close.index
+    if not index[entry] < effective <= index[stop] or effective not in index or successor not in close:
+        return None
+    t = index.get_loc(effective)
+    before = close[symbol].iat[t - 1]
+    initial = adj[symbol].iat[entry]
+    prior = adj[symbol].iat[t - 1]
+    first = close[successor].iat[t]
+    basis = adj[successor].iat[t]
+    last = adj[successor].iat[stop]
+    values = (initial, prior, before, first, basis, last, close[successor].iat[stop],
+              volume[successor].iat[t], volume[successor].iat[stop])
+    if not all(np.isfinite(v) and v > 0 for v in values):
+        return None
+    units = (1 - cost) * prior / initial / before
+    stock = shares * first * last / basis
+    return units * (cash + stock * (1 - cost if sold else 1)) - 1
+
+
 def event(day, data, heat, spx, rows_of, annual_of, universe=None):
     close, adj, volume, sma, relvol = (data[k] for k in ('close', 'adj', 'volume', 'sma', 'relvol'))
     index = close.index
@@ -179,7 +207,7 @@ def event(day, data, heat, spx, rows_of, annual_of, universe=None):
     out['unfilled'] = sorted(failed)
 
     def evaluate(end, is_open, rule=None):
-        legs, unresolved = {}, {}
+        legs, unresolved, conversions = {}, {}, []
         for s in picks['ALL']:
             if s in failed:
                 legs[s] = (0., 'cash', 0.)
@@ -189,6 +217,15 @@ def event(day, data, heat, spx, rows_of, annual_of, universe=None):
                 fill = _sma_fill(close[s], sma[s], relvol[s], entry, end, rule)
             stop = fill if fill is not None else end
             sold = fill is not None or not is_open
+            if s in CONVERSIONS and index[entry] < CONVERSIONS[s][0] <= index[stop]:
+                net = conversion_return(data, s, entry, stop, sold, COST)
+                if net is not None:
+                    conversions.append(s)
+                    legs[s] = (net, 'converted', conversion_return(data, s, entry, stop, sold, STRESS_COST))
+                else:
+                    unresolved[s] = str(index[stop].date())
+                    legs[s] = (None, 'unknown', None)
+                continue
             if not quoted(s, stop):
                 unresolved[s] = str(index[stop].date())
                 legs[s] = (None, 'unknown', None)
@@ -198,7 +235,7 @@ def event(day, data, heat, spx, rows_of, annual_of, universe=None):
             legs[s] = (_ret(px, entry, stop, sold), 'early' if early else 'held',
                        _ret(px, entry, stop, sold, cost=STRESS_COST))
         row = dict(exit=str(index[end].date()), sessions=int(end - entry), open=bool(is_open),
-                   unresolved=unresolved, SPX=_ret(spx_v, entry, end, not is_open))
+                   unresolved=unresolved, conversions=conversions, SPX=_ret(spx_v, entry, end, not is_open))
         for key, names in picks.items():
             _basket(row, key, names, legs)
         return row
@@ -290,13 +327,15 @@ def study(frames, quarters, annual, tickers, spx, vix, members_rows, run=None, s
     # Restrict and re-rank on each signal date. Never substitute today's membership.
     # This sensitivity still lacks vanished issuers in the SEC and price feed.
     r['historical_sp500'] = []
-    end_members = {pb.yahoo(t) for t in pb.members_on(members_rows, spx.index[-1]) or []}
+    snapshot = max((d for d, _ in members_rows if d <= spx.index[-1]), default=None)
+    r['control_asof'] = str(snapshot.date()) if snapshot is not None else None
+    end_members = {pb.yahoo(t) for t in pb.members_on(members_rows, snapshot) or []} if snapshot is not None else set()
     for day in days:
         tickers_then = pb.members_on(members_rows, day)
         universe = {pb.yahoo(t) for t in tickers_then or []}
         trial = event(day, data, heat, spx, rows_of, annual_of, universe) if universe else None
         # Explicitly biased control for the same index, with all other filters fixed.
-        control = event(day, data, heat, spx, rows_of, annual_of, end_members) if end_members else None
+        control = event(day, data, heat, spx, rows_of, annual_of, end_members) if end_members and day <= snapshot else None
         r['historical_sp500'].append(dict(date=str(day.date()), members=len(universe) or None,
                                           missing_symbols=sorted(universe.difference(frames)), event=trial,
                                           end_members_control=control))
@@ -345,7 +384,12 @@ def report(r):
     lines += ['', '## Execution audit and S&P 500 membership sensitivity (euphoria)', '',
               'Stress assumes 30 bp per fill including 20 bp extra slippage. Historical membership is restricted '
               'to available symbols and scores. Missing delistings and SEC revisions can still bias the comparison. '
-              'End-list uses the final membership retrospectively as a biased control.', '',
+              f"End-list uses the last available list ({r.get('control_asof')}) retrospectively as a biased control. "
+              "Dashes indicate missing coverage.", '',
+              'IRDM holdings converted on 2026-12-17 are marked at $27 cash plus 0.4 RKLB shares per share. '
+              'The stock leg follows RKLB total return until the basket exit. '
+              '[Merger terms](https://investors.rocketlabcorp.com/news-releases/news-release-details/'
+              'rocket-lab-completes-iridium-acquisition-creating-end-end-space).', '',
               '| Signal | Cash slots ALL | Unresolved ALL | TOP / ALL stress | Members | Absent symbols | Scored | Then TOP / ALL | End-list TOP / ALL |',
               '|---|---:|---:|---|---:|---:|---:|---|---|']
     by_date = {p['date']: p for p in r.get('historical_sp500', [])}
@@ -398,11 +442,14 @@ def main():
     sec = mu.SecClient(os.environ.get('SEC_USER_AGENT'), log=lambda *a: None)
     universe = mu.parse_universe(sec.get_json(mu.TICKERS_URL))
     tickers = {row['cik']: row['yahoo'] for row in universe}
+    # Retain this historic identifier if removed from the current ticker map.
+    tickers.setdefault(1418819, 'IRDM')
     get = lambda tag, unit, period: sec.get_json(mu.frame_url(tag, unit, period), tries=2)
     quarters = gb.collect(get, range(gb.FIRST_YEAR, gb.LAST_YEAR + 1), fields=gq.QUARTER_FIELDS)
     annual = gq.collect_annual(get, range(gb.FIRST_YEAR, gb.LAST_YEAR + 1))
     wanted = sorted({tickers[c] for rows in quarters.values() for c, row in rows.items()
                      if c in tickers and (row.get('rev') or 0) >= gb.MIN_QUARTER_REVENUE})
+    wanted = sorted(set(wanted) | {'IRDM', 'RKLB'})
     spx, vix = ph.index_series()
     cutoff = pd.Timestamp.now(tz='America/New_York').normalize().tz_localize(None)
     spx = spx[(spx.index >= pd.Timestamp('2010-06-01')) & (spx.index < cutoff)]
