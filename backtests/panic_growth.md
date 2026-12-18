@@ -13,27 +13,29 @@ Check against panic_history.py: missing none; extra none.
 | 2018-12-19 | 19.1 | 143/715 | 2019-12-23 | 253 | +38.3% | +33.4% | +30.4% | +5.0% |
 | 2020-02-27 | 19.5 | 151/756 | 2021-04-06 | 277 | +56.5% | +48.8% | +37.6% | +7.6% |
 | 2022-03-07 | 17.2 | 210/1054 | 2023-07-14 | 339 | +12.8% | +5.3% | +7.8% | +7.5% |
-| 2025-04-04 | 5.8 | 245/1227 | 2026-12-17 (open) | 427 | — | — | +42.0% | — |
+| 2025-04-04 | 5.8 | 245/1227 | 2026-12-17 (open) | 427 | +33.1% | +45.7% | +42.0% | -12.6% |
 
 ## Execution audit and S&P 500 membership sensitivity (euphoria)
 
-Stress assumes 30 bp per fill including 20 bp extra slippage. Historical membership is restricted to available symbols and scores. Missing delistings and SEC revisions can still bias the comparison. End-list uses the final membership retrospectively as a biased control.
+Stress assumes 30 bp per fill including 20 bp extra slippage. Historical membership is restricted to available symbols and scores. Missing delistings and SEC revisions can still bias the comparison. End-list uses the last available list (2026-08-18) retrospectively as a biased control. Dashes indicate missing coverage.
+
+IRDM holdings converted on 2026-12-17 are marked at $27 cash plus 0.4 RKLB shares per share. The stock leg follows RKLB total return until the basket exit. [Merger terms](https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-completes-iridium-acquisition-creating-end-end-space).
 
 | Signal | Cash slots ALL | Unresolved ALL | TOP / ALL stress | Members | Absent symbols | Scored | Then TOP / ALL | End-list TOP / ALL |
 |---|---:|---:|---|---:|---:|---:|---|---|
-| 2015-08-24 | 0 | 0 | +19.2% / +26.6% | 500 | 129 | 278 | +28.9% / +29.1% | — / — |
-| 2016-01-15 | 0 | 0 | +27.2% / +35.9% | 504 | 130 | 280 | +30.6% / +33.9% | — / — |
-| 2018-12-19 | 0 | 0 | +37.8% / +32.8% | 505 | 95 | 320 | +38.3% / +31.8% | — / — |
-| 2020-02-27 | 0 | 0 | +55.8% / +48.2% | 505 | 81 | 342 | +44.8% / +37.8% | — / — |
-| 2022-03-07 | 0 | 0 | +12.3% / +4.9% | 505 | 59 | 427 | +9.9% / +7.2% | — / — |
-| 2025-04-04 | 0 | 1 | — / — | 503 | 30 | 453 | +29.2% / +44.9% | — / — |
+| 2015-08-24 | 0 | 0 | +19.2% / +26.6% | 500 | 129 | 278 | +28.9% / +29.1% | +30.3% / +35.4% |
+| 2016-01-15 | 0 | 0 | +27.2% / +35.9% | 504 | 130 | 280 | +30.6% / +33.9% | +31.4% / +37.5% |
+| 2018-12-19 | 0 | 0 | +37.8% / +32.8% | 505 | 95 | 320 | +38.3% / +31.8% | +44.0% / +37.0% |
+| 2020-02-27 | 0 | 0 | +55.8% / +48.2% | 505 | 81 | 342 | +44.8% / +37.8% | +49.2% / +43.1% |
+| 2022-03-07 | 0 | 0 | +12.3% / +4.9% | 505 | 59 | 427 | +9.9% / +7.2% | +13.1% / +11.4% |
+| 2025-04-04 | 0 | 0 | +32.8% / +45.4% | 503 | 30 | 453 | +29.2% / +44.9% | +33.9% / +53.5% |
 
 ## Exit rules (means over signals)
 
 | Exit | Mean sessions | TOP | ALL | SPX | TOP − ALL | TOP wins | Sold within 5 sessions TOP / ALL |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| euphoria | 327 | — | — | +28.6% | — | 3/5 | 0% / 0% |
-| euphoria_decline | 328 | — | — | +28.7% | — | 3/5 | 0% / 0% |
+| euphoria | 327 | +31.3% | +32.8% | +28.6% | -1.5% | 3/6 | 0% / 0% |
+| euphoria_decline | 328 | +31.3% | +32.7% | +28.7% | -1.4% | 3/6 | 0% / 0% |
 | cross | 327 | +11.8% | +13.6% | +28.6% | -1.8% | 2/6 | 5% / 4% |
 | close | 327 | +1.5% | +1.9% | +28.6% | -0.4% | 2/6 | 68% / 70% |
 | close_after_63 | 327 | +14.1% | +14.1% | +28.6% | -0.0% | 3/6 | 0% / 0% |
@@ -48,9 +50,9 @@ Stress assumes 30 bp per fill including 20 bp extra slippage. Historical members
 
 ## Decision
 
-Rule fixed before the run: TOP beats ALL in all signals but at most one and on average (euphoria exit). TOP wins 3 of 5 comparable pairs, mean —.
+Rule fixed before the run: TOP beats ALL in all signals but at most one and on average (euphoria exit). TOP wins 3 of 6 comparable pairs, mean -1.5%.
 
-**Verdict:** unresolved prices prevent a verdict.
+**Verdict:** the score did not help in these panics.
 
 ## Scanner
 
