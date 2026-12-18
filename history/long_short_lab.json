@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261218T031112138907-cfe4982e88b44728b3e5e2bb55224414",
- "as_of": "2026-12-17T22:11:12.138907-05:00",
+ "archive_build": "20261218T160134331609-5e504640162d440881e3fc537b6caec9",
+ "as_of": "2026-12-18T11:01:34.331609-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 237,
+ "verified_builds": 238,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1021,23 +1021,23 @@
   "decision_sessions": 16,
   "first": "2026-11-23",
   "last": "2026-12-17",
-  "final_equity": null,
-  "return_pct": null,
+  "final_equity": 9987.897543061723,
+  "return_pct": -0.12102456938276607,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 1,
+  "gap_sessions": 0,
   "execution_fees": 6.571025843635867,
-  "borrow_cost": 1.5662423556492069,
-  "borrow_stress_cost": 3.9156058891230177,
+  "borrow_cost": 1.5923830657813187,
+  "borrow_stress_cost": 3.980957664453297,
   "by_side": {
    "LONG": {
     "entries": 3,
     "exits": 3,
-    "net_pnl": null
+    "net_pnl": -26.856183241411884
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": null
+    "net_pnl": 14.753726303134316
    }
   },
   "fundamental_sides": [
@@ -1075,13 +1075,13 @@
     "side": "SHORT",
     "opened_on": "2026-12-03",
     "entry_close": 12.210000038146973,
-    "mark_close": 11.649999618530273,
-    "marked_on": "2026-12-16",
-    "marked_notional": 477.06795991104,
+    "mark_close": 11.819999694824219,
+    "marked_on": "2026-12-17",
+    "marked_notional": 484.0294699721062,
     "entry_fee": 0.5,
-    "borrow_cost": 0.3457978529139472,
-    "gross_return_pct": 4.586408017791996,
-    "net_return_pct": 4.417248447209206
+    "borrow_cost": 0.371938563046059,
+    "gross_return_pct": 3.1941060055787602,
+    "net_return_pct": 3.0197182929695483
    }
   },
   "pending": [],
@@ -1459,10 +1459,8 @@
    },
    {
     "session": "2026-12-17",
-    "equity": null,
-    "missing": [
-     "RIVN"
-    ]
+    "equity": 9987.897543061723,
+    "missing": []
    }
   ]
  }
