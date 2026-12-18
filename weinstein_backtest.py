@@ -55,6 +55,8 @@ def weekly(f, today=None):
     """Weeks ending Friday from daily OHLCV; the week that has not ended yet is dropped."""
     f = f.dropna(subset=['Close'])
     w = f.resample('W-FRI').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last', 'Volume': 'sum'})
+    # A Friday label can fall in January even though the weekly open was in December.
+    w['open_date'] = f.index.to_series().resample('W-FRI').first()
     w = w.dropna(subset=['Close'])
     today = pd.Timestamp(today or pd.Timestamp.now(tz='UTC').date())
     if len(w) and w.index[-1] >= today:
@@ -91,7 +93,8 @@ def edges(c, sig, ctx, lo, hi):
     s2 = ctx['stage2'].to_numpy()
     for hz in HORIZONS:
         fwd = (c.shift(-hz) / c - 1).to_numpy()
-        valid = span & ~np.isnan(fwd)
+        # A training observation includes its outcome, not only its signal date.
+        valid = span & np.isfinite(fwd) & (c.index.to_series().shift(-hz) < hi).to_numpy()
         mask = valid & sig
         base = valid & s2
         if not mask.any() or not base.any():
@@ -102,12 +105,14 @@ def edges(c, sig, ctx, lo, hi):
 
 def run_trades(w, ind, sig, lo, hi):
     """Trades with the 30-week SMA exit: [(return after costs, weeks held, still open, entry index, exit index)]."""
+    end = w.index.searchsorted(pd.Timestamp(hi))
+    w, ind, sig = w.iloc[:end], ind.iloc[:end], sig[:end]
     o, c = w['Open'].to_numpy(float), w['Close'].to_numpy(float)
     sma = ind['sma'].to_numpy(float)
     idx = w.index
     rows, free = [], 0
     for t in np.flatnonzero(sig & (idx >= lo) & (idx < hi)):
-        if t + 1 >= len(c) or t + 1 < free or not o[t + 1] > 0:
+        if t + 1 >= len(c) or t + 1 < free or not np.isfinite(o[t + 1]) or o[t + 1] <= 0:
             continue
         entry = o[t + 1]
         u, still = None, False
@@ -120,7 +125,7 @@ def run_trades(w, ind, sig, lo, hi):
             px = c[u]
         else:
             px = o[u]
-        rows.append((px / entry * (1 - COST) ** 2 - 1, u - (t + 1), still, t + 1, u))
+        rows.append((px / entry * (1 - COST) ** (1 if still else 2) - 1, u - (t + 1), still, t + 1, u))
         free = u + 1 if not still else len(c)
     return rows
 
@@ -129,30 +134,33 @@ def equity_vs_hold(w, trades, lo):
     """(strategy CAGR, strategy max DD, buy-and-hold CAGR, buy-and-hold max DD, share of weeks invested) from lo on,
     open to open; None when there are fewer than 2 years."""
     o = w['Open'].to_numpy(float)
-    start = int(np.searchsorted(w.index, pd.Timestamp(lo)))
+    dates = pd.DatetimeIndex(w.get('open_date', w.index))
+    start = dates.searchsorted(pd.Timestamp(lo))
     n = len(o)
-    if n - start < 104 or not o[start] > 0:
+    if n - start < 104 or not np.isfinite(o[start:]).all() or (o[start:] <= 0).any():
         return None
-    ret = np.zeros(n)
-    ret[1:] = o[1:] / o[:-1] - 1                            # return of holding from week k-1's open to week k's open
-    ret = np.nan_to_num(ret)
+    years = (dates[-1] - dates[start]).days / 365.2425
+    if years <= 0:
+        return None
+    gross = np.ones(n)
+    gross[start + 1:] = o[start + 1:] / o[start:-1]
     pos = np.zeros(n, bool)
-    cost = np.zeros(n)
+    fees = np.ones(n)
     for _, _, still, a, b in trades:
         if a < start:
             continue
         end = n - 1 if still else b
-        pos[a + 1:end + 1] = True                              # bought at open a: earns open a -> open a+1 onward
-        cost[a] += COST
+        pos[a + 1:end + 1] = True
+        fees[a] *= 1 - COST
         if not still:
-            cost[b] += COST
-    strat = np.cumprod(1 + np.where(pos, ret, 0.0)[start:] - cost[start:])
-    hold = np.cumprod(1 + ret[start:])
-    years = (n - start) / 52.0
+            fees[b] *= 1 - COST
+    # Start with one unit before fees. Both accounts mark unsold positions at the last open.
+    strat = np.cumprod((np.where(pos, gross, 1.) * fees)[start:])
+    hold = np.cumprod(gross[start:]) * (1 - COST)
 
     def stats(curve):
         cagr = curve[-1] ** (1 / years) - 1 if curve[-1] > 0 else -1.0
-        dd = float(np.min(curve / np.maximum.accumulate(curve) - 1))
+        dd = float(np.min(curve / np.maximum.accumulate(np.r_[1., curve])[1:] - 1))
         return cagr, dd
     s, h = stats(strat), stats(hold)
     return s[0], s[1], h[0], h[1], float(pos[start:].mean())
@@ -192,7 +200,7 @@ def summarize_equity(eq):
     xs = [e for e in eq.values() if e]
     if len(xs) < 3:
         return dict(assets=len(xs), passes=False)
-    mar = lambda cagr, dd: cagr / abs(dd) if dd < 0 else float('inf')
+    mar = lambda cagr, dd: cagr / abs(dd) if dd < 0 else (float('inf') if cagr > 0 else 0.)
     better = [mar(e[0], e[1]) > mar(e[2], e[3]) for e in xs]
     out = dict(assets=len(xs), strat_cagr=statistics.median(e[0] for e in xs), strat_dd=statistics.median(e[1] for e in xs),
                hold_cagr=statistics.median(e[2] for e in xs), hold_dd=statistics.median(e[3] for e in xs),
@@ -267,9 +275,10 @@ def _edge_table(s):
 def report(r):
     lines = ['# Weinstein Stage 2 breakout: back test', '',
              f"{len(r['assets'])} assets (InvestorAce universe + watchlist Blue + the six of the screen), weekly bars from "
-             'daily data since 1993. Signal at the weekly close, entry at the next week\'s open. Edge = mean return after '
+             'daily data since 1993. Signal at the weekly close, entry at the next week\'s open. Edge = mean close-to-close return after '
              'the signal minus the mean after any stage-2 week of the same asset. Judged on 2010-now. The universe is '
-             "today's list (survivorship), so absolute returns are flattering; the edge is the fairer number.", '']
+             "today's list (survivorship risk). Equity starts at the first in-period open. Both accounts pay "
+             "0.1% per execution with zero cash yield and no sale fee on open marks.", '']
     for v in VARIANTS:
         for period, title in (('test', '2010-now'), ('design', 'before 2010')):
             lines += [f'## {LABELS[v]} · {title}' + (' (decides)' if v == 'primary' and period == 'test' else ''), '']

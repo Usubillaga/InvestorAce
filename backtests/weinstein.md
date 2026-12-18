@@ -1,14 +1,14 @@
 # Weinstein Stage 2 breakout: back test
 
-162 assets (InvestorAce universe + watchlist Blue + the six of the screen), weekly bars from daily data since 1993. Signal at the weekly close, entry at the next week's open. Edge = mean return after the signal minus the mean after any stage-2 week of the same asset. Judged on 2010-now. The universe is today's list (survivorship), so absolute returns are flattering; the edge is the fairer number.
+177 assets (InvestorAce universe + watchlist Blue + the six of the screen), weekly bars from daily data since 1993. Signal at the weekly close, entry at the next week's open. Edge = mean close-to-close return after the signal minus the mean after any stage-2 week of the same asset. Judged on 2010-now. The universe is today's list (survivorship risk). Equity starts at the first in-period open. Both accounts pay 0.1% per execution with zero cash yield and no sale fee on open marks.
 
 ## Stage 2 + 13W breakout + upper quarter + RS > 0 · 2010-now (decides)
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 162 | 7527 | -0.08% | 42% | -0.2 |
-| 13 w | 161 | 7482 | -1.54% | 39% | -2.0 |
-| 26 w | 161 | 7417 | -4.60% | 39% | -2.2 |
+| 4 w | 176 | 8152 | -0.05% | 44% | -0.1 |
+| 13 w | 175 | 8100 | -1.37% | 39% | -1.9 |
+| 26 w | 175 | 8030 | -4.62% | 37% | -2.4 |
 
 Passes: **no**
 
@@ -16,9 +16,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 96 | 3464 | -2.18% | 26% | -3.0 |
-| 13 w | 96 | 3464 | -1.50% | 33% | -2.3 |
-| 26 w | 96 | 3464 | -2.76% | 31% | -3.0 |
+| 4 w | 101 | 3568 | -2.26% | 27% | -3.2 |
+| 13 w | 101 | 3518 | -2.02% | 34% | -2.5 |
+| 26 w | 97 | 3396 | -2.18% | 36% | -2.0 |
 
 Passes: **no**
 
@@ -26,9 +26,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 162 | 8179 | -0.28% | 39% | -0.7 |
-| 13 w | 162 | 8131 | -1.63% | 38% | -2.5 |
-| 26 w | 162 | 8062 | -2.87% | 35% | -2.6 |
+| 4 w | 176 | 8835 | -0.23% | 40% | -0.6 |
+| 13 w | 176 | 8780 | -1.34% | 39% | -2.2 |
+| 26 w | 176 | 8706 | -2.81% | 35% | -2.6 |
 
 Passes: **no**
 
@@ -36,9 +36,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 97 | 3778 | -1.88% | 26% | -2.6 |
-| 13 w | 97 | 3778 | -0.97% | 36% | -1.7 |
-| 26 w | 97 | 3778 | -1.66% | 31% | -1.8 |
+| 4 w | 102 | 3893 | -1.95% | 25% | -2.9 |
+| 13 w | 101 | 3827 | -1.44% | 38% | -1.9 |
+| 26 w | 97 | 3687 | -0.89% | 36% | -0.9 |
 
 Passes: **no**
 
@@ -46,9 +46,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 138 | 566 | -0.29% | 53% | -0.3 |
-| 13 w | 138 | 565 | -0.42% | 47% | -0.3 |
-| 26 w | 138 | 564 | -3.18% | 46% | -2.1 |
+| 4 w | 149 | 639 | +0.05% | 54% | 0.1 |
+| 13 w | 149 | 637 | -0.07% | 47% | -0.1 |
+| 26 w | 149 | 636 | -2.57% | 47% | -1.7 |
 
 Passes: **no**
 
@@ -56,9 +56,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 86 | 361 | -0.37% | 44% | -0.3 |
-| 13 w | 86 | 361 | +0.55% | 42% | 0.3 |
-| 26 w | 86 | 361 | +2.15% | 45% | 0.8 |
+| 4 w | 91 | 395 | -0.22% | 45% | -0.2 |
+| 13 w | 89 | 388 | +0.76% | 46% | 0.4 |
+| 26 w | 85 | 376 | +4.21% | 49% | 1.7 |
 
 Passes: **no**
 
@@ -68,9 +68,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 149 | 5499 | +0.11% | 42% | 0.2 |
-| 13 w | 148 | 5477 | +0.35% | 43% | 0.3 |
-| 26 w | 147 | 5433 | -1.37% | 41% | -1.2 |
+| 4 w | 163 | 5801 | +0.18% | 44% | 0.4 |
+| 13 w | 163 | 5777 | +0.14% | 44% | 0.1 |
+| 26 w | 161 | 5733 | -1.25% | 40% | -0.9 |
 
 Passes: **no**
 
@@ -78,9 +78,9 @@ Passes: **no**
 
 | Horizon | Assets | Signals | Edge vs any stage-2 week | Assets positive | t |
 |---|---:|---:|---:|---:|---:|
-| 4 w | 148 | 2028 | -1.21% | 40% | -2.1 |
-| 13 w | 146 | 2005 | -3.14% | 41% | -3.0 |
-| 26 w | 144 | 1984 | -6.38% | 40% | -2.6 |
+| 4 w | 161 | 2351 | -1.10% | 40% | -2.0 |
+| 13 w | 159 | 2323 | -2.70% | 42% | -2.7 |
+| 26 w | 157 | 2297 | -5.86% | 39% | -2.6 |
 
 Passes: **no**
 
@@ -88,31 +88,31 @@ Passes: **no**
 
 | Period | Trades | Mean | Median | Win rate | Worst | Best | Weeks held | Still open |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2010-now | 1671 | +12.81% | -1.52% | 46% | -72.93% | +1110.92% | 26 | 31 |
-| before 2010 | 917 | +12.59% | -2.20% | 46% | -53.11% | +543.87% | 26 | 0 |
+| 2010-now | 1802 | +13.15% | -1.56% | 46% | -72.93% | +1110.92% | 26 | 37 |
+| before 2010 | 945 | +12.29% | -2.05% | 47% | -53.11% | +543.87% | 25 | 62 |
 
 ## Strategy vs buy-and-hold of the same asset · 2010-now (decides the exit)
 
 | | Median CAGR | Median max drawdown |
 |---|---:|---:|
-| Breakout + 30-week exit | +3.82% | -44.17% |
-| Buy and hold | +12.22% | -64.57% |
+| Breakout + 30-week exit | +3.71% | -44.55% |
+| Buy and hold | +12.00% | -65.61% |
 
-160 assets; median time invested 36%. Better return per unit of drawdown than buy-and-hold on 28% of the assets (pass: 60%); higher CAGR on 18%.
+174 assets; median time invested 36%. Better return per unit of drawdown than buy-and-hold on 28% of the assets (pass: 60%); higher CAGR on 18%.
 
 Passes: **no**
 
 **Verdict:** the signal does not add to simply being in stage 2; the 30-week exit does not beat buy-and-hold per unit of drawdown.
 
-## The six names of the screen (week ending 2026-12-04)
+## The six names of the screen (week ending 2026-12-11)
 
 | Ticker | Close | 30-week SMA | Above SMA | Stage 2 | Mansfield RS | Signal this week | Open trade |
 |---|---:|---:|---:|---|---:|---|---|
-| PANW | 466.61 | 340.67 | +36.97% | yes | +74.29% | yes | no |
-| NET | 384.01 | 284.51 | +34.97% | yes | +56.22% | yes | no |
-| NOC | 586.80 | 534.26 | +9.84% | no | -0.44% | no | no |
-| NBIX | 174.66 | 158.02 | +10.53% | yes | +17.22% | yes | no |
-| CELH | 33.84 | 29.86 | +13.32% | no | -6.82% | no | no |
+| PANW | 439.82 | 347.23 | +26.66% | yes | +66.67% | no | yes |
+| NET | 309.43 | 288.24 | +7.35% | yes | +28.95% | no | yes |
+| NOC | 568.49 | 535.42 | +6.18% | yes | -0.35% | no | no |
+| NBIX | 166.64 | 158.29 | +5.27% | yes | +15.37% | no | yes |
+| CELH | 35.41 | 30.04 | +17.89% | no | +1.24% | no | no |
 | RAL | no data | | | | | | |
 
-Signals in the week ending 2026-12-04: AMGN, AWK, ENG.MC, GEN, NBIX, NET, PANW, REGN
+Signals in the week ending 2026-12-11: AWR
