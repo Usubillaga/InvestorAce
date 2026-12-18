@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261217T040120460631-5495f4f7405c485f9c14c311d16eaf6f",
- "as_of": "2026-12-16T23:01:20.460631-05:00",
+ "archive_build": "20261218T031112138907-cfe4982e88b44728b3e5e2bb55224414",
+ "as_of": "2026-12-17T22:11:12.138907-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 236,
+ "verified_builds": 237,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 17,
-  "decision_sessions": 15,
+  "sessions": 18,
+  "decision_sessions": 16,
   "first": "2026-11-23",
-  "last": "2026-12-16",
-  "final_equity": 10012.667009171011,
-  "return_pct": 0.12667009171010157,
+  "last": "2026-12-17",
+  "final_equity": null,
+  "return_pct": null,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 0,
-  "execution_fees": 6.071615612722197,
-  "borrow_cost": 1.5177731129103935,
-  "borrow_stress_cost": 3.794432782275984,
+  "gap_sessions": 1,
+  "execution_fees": 6.571025843635867,
+  "borrow_cost": 1.5662423556492069,
+  "borrow_stress_cost": 3.9156058891230177,
   "by_side": {
    "LONG": {
     "entries": 3,
-    "exits": 2,
-    "net_pnl": -25.682764974168034
+    "exits": 3,
+    "net_pnl": null
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": 38.34977414517898
+    "net_pnl": null
    }
   },
   "fundamental_sides": [
@@ -1049,26 +1049,26 @@
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 90.5,
-    "marked_on": "2026-12-16",
-    "marked_notional": 435.55684144920025,
+    "mark_close": 92.37000274658203,
+    "marked_on": "2026-12-17",
+    "marked_notional": 444.5567584747495,
     "entry_fee": 0.5,
-    "borrow_cost": 0.38938181647192993,
-    "gross_return_pct": 12.88863171015995,
-    "net_return_pct": 12.710755346865565
+    "borrow_cost": 0.41324794477051624,
+    "gross_return_pct": 11.088648305050105,
+    "net_return_pct": 10.905998716096002
    },
    "GIS": {
     "symbol": "GIS",
     "side": "SHORT",
     "opened_on": "2026-12-02",
     "entry_close": 33.72999954223633,
-    "mark_close": 30.290000915527344,
-    "marked_on": "2026-12-16",
-    "marked_notional": 449.0068385341461,
+    "mark_close": 30.799999237060547,
+    "marked_on": "2026-12-17",
+    "marked_notional": 456.5668493367044,
     "entry_fee": 0.5,
-    "borrow_cost": 0.3689167455642627,
-    "gross_return_pct": 10.198632293170784,
-    "net_return_pct": 10.024848944057931
+    "borrow_cost": 0.39351986000448985,
+    "gross_return_pct": 8.686630132659117,
+    "net_return_pct": 8.507926160658219
    },
    "RIVN": {
     "symbol": "RIVN",
@@ -1082,38 +1082,9 @@
     "borrow_cost": 0.3457978529139472,
     "gross_return_pct": 4.586408017791996,
     "net_return_pct": 4.417248447209206
-   },
-   "RMD": {
-    "symbol": "RMD",
-    "side": "LONG",
-    "opened_on": "2026-12-15",
-    "entry_close": 237.3800048828125,
-    "mark_close": 237.4199981689453,
-    "marked_on": "2026-12-16",
-    "marked_notional": 500.08423895,
-    "entry_fee": 0.5,
-    "borrow_cost": 0.0,
-    "gross_return_pct": 0.016847789999997077,
-    "net_return_pct": -0.08315221000000292
    }
   },
-  "pending": [
-   {
-    "ticker": "RMD",
-    "symbol": "RMD",
-    "signal_session": "2026-12-15",
-    "submitted_at": "2026-12-16T23:01:20.460631-05:00",
-    "signal_build": "20261217T040120460631-5495f4f7405c485f9c14c311d16eaf6f",
-    "signal_close": 237.3800048828125,
-    "sma36": 238.89099502563477,
-    "sma50": 238.35680389404297,
-    "sma200": 220.7063761138916,
-    "side": "LONG",
-    "action": "CLOSE",
-    "reason": "Close reversed through SMA36",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1378,6 +1349,26 @@
     "execution_close": 237.3800048828125,
     "turnover": 500.0,
     "fee": 0.5
+   },
+   {
+    "ticker": "RMD",
+    "symbol": "RMD",
+    "signal_session": "2026-12-15",
+    "submitted_at": "2026-12-16T23:01:20.460631-05:00",
+    "signal_build": "20261217T040120460631-5495f4f7405c485f9c14c311d16eaf6f",
+    "signal_close": 237.3800048828125,
+    "sma36": 238.89099502563477,
+    "sma50": 238.35680389404297,
+    "sma200": 220.7063761138916,
+    "side": "LONG",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "execution_session": "2026-12-17",
+    "status": "FILLED",
+    "price_build": "20261218T031112138907-cfe4982e88b44728b3e5e2bb55224414",
+    "execution_close": 237.10000610351562,
+    "turnover": 499.4102309136698,
+    "fee": 0.4994102309136698
    }
   ],
   "daily_equity": [
@@ -1465,6 +1456,13 @@
     "session": "2026-12-16",
     "equity": 10012.667009171011,
     "missing": []
+   },
+   {
+    "session": "2026-12-17",
+    "equity": null,
+    "missing": [
+     "RIVN"
+    ]
    }
   ]
  }
