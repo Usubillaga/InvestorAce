@@ -1,0 +1,134 @@
+{
+ "ticker": "SNDK",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q1 FY2027",
+ "name": "Sandisk",
+ "headline": "Revenue +378% at an 85% gross margin: the top of a NAND cycle, priced as if it lasts.",
+ "price": 92.32,
+ "price_line": "$92.32  •  Dec 18, 2026 close (InvestorAce build)  |  Q1 FY27 ended Oct 2",
+ "score": 5.0,
+ "stage": {
+  "value": 3,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06826,
+  "asof": "Dec 18"
+ },
+ "results": {
+  "title": "Q1 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$11.03B",
+    "change": "+378%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Datacenter revenue",
+    "value": "$4.80B",
+    "change": "+61% q/q",
+    "tone": "pos"
+   },
+   {
+    "metric": "Consumer revenue",
+    "value": "$0.40B",
+    "change": "−39%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Gross margin (GAAP)",
+    "value": "85.0%",
+    "change": "+55.2 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$8.10B",
+    "change": "vs $0.11B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow",
+    "value": "$6.31B",
+    "change": "vs $0.44B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Buybacks",
+    "value": "$5.0B",
+    "change": "in Q1",
+    "tone": ""
+   }
+  ],
+  "note": "Q2 guide: revenue $12.2–12.6B, gross margin 84.4–85.4%, non-GAAP EPS $55–57 pre-split (≈$6.9–7.1 after the 8:1 split)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1208,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.0,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.31,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = FY23–26 average FCF after stock pay ($2.31B, the InvestorAce mid-cycle input): three loss years and one boom year. Bull = a contract-supported half of today’s run rate (assumption)."
+ },
+ "chart": {
+  "title": "THE CYCLE IN CASH",
+  "subtitle": "Free cash flow, USD bn  |  fiscal years to June, then the latest quarter",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": -0.932,
+    "text": "−$0.93B"
+   },
+   {
+    "label": "FY24",
+    "value": -0.475,
+    "text": "−$0.48B"
+   },
+   {
+    "label": "FY25",
+    "value": -0.12,
+    "text": "−$0.12B"
+   },
+   {
+    "label": "FY26",
+    "value": 11.494,
+    "text": "$11.5B"
+   },
+   {
+    "label": "Q1 FY27",
+    "value": 6.309,
+    "text": "$6.31B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Split  •  8-for-1 effective Nov 20, 2026; per-share figures above are converted.",
+   "Balance  •  Cash $5.14B and $2.29B of marketable equity vs ~$0.18B debt (Oct 2).",
+   "Insiders  •  No open-market buys; $134.6M of sales May–Nov 2026, $105M by the CEO.",
+   "Watch  •  NAND pricing in 2027: Micron now sees supply no tighter than in 2026."
+  ]
+ },
+ "footnote": "Value = annual FCF after stock pay ÷ rate ÷ 1,208M diluted shares (Q2 guide ~151M pre-split × 8); no growth. Q1 owner FCF = $6,363M operating cash − $54M capex − $91M stock pay = $6.22B. Net cash (~$4.1/share) not added.",
+ "sources": "Sandisk Q1 FY2027 release (8-K EX-99.1, Oct 29, 2026), 8-K of Nov 19, 2026 (split), FY2023–26 annual FCF via the InvestorAce data feed, Form 4 filings, InvestorAce build of Dec 18–19, ECB rate via build (Dec 18).",
+ "notes": "Independent score 5.0: best-in-class margins, cash and buybacks at the peak, against a price that needs ~$10B of FCF every year (4x the mid-cycle average), Stage 3, steady insider selling and a weaker NAND outlook from Micron. The Dec 19 build still uses the pre-split share count (fix in PR 419), so its valuation inputs are off by 8x."
+}
