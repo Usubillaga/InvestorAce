@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261218T160134331609-5e504640162d440881e3fc537b6caec9",
- "as_of": "2026-12-18T11:01:34.331609-05:00",
+ "archive_build": "20261219T025430789912-8f16272e9f9a4aac9e31f19ccd7153ed",
+ "as_of": "2026-12-18T21:54:30.789912-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 238,
+ "verified_builds": 239,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,17 +1017,17 @@
   }
  },
  "paper": {
-  "sessions": 18,
-  "decision_sessions": 16,
+  "sessions": 19,
+  "decision_sessions": 17,
   "first": "2026-11-23",
-  "last": "2026-12-17",
-  "final_equity": 9987.897543061723,
-  "return_pct": -0.12102456938276607,
+  "last": "2026-12-18",
+  "final_equity": 9978.235483424603,
+  "return_pct": -0.21764516575396575,
   "drawdown_pct": -1.4941641369892844,
   "gap_sessions": 0,
   "execution_fees": 6.571025843635867,
-  "borrow_cost": 1.5923830657813187,
-  "borrow_stress_cost": 3.980957664453297,
+  "borrow_cost": 1.6682818645639796,
+  "borrow_stress_cost": 4.170704661409949,
   "by_side": {
    "LONG": {
     "entries": 3,
@@ -1037,7 +1037,7 @@
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": 14.753726303134316
+    "net_pnl": 5.091666666014902
    }
   },
   "fundamental_sides": [
@@ -1049,39 +1049,39 @@
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 92.37000274658203,
-    "marked_on": "2026-12-17",
-    "marked_notional": 444.5567584747495,
+    "mark_close": 90.66000366210938,
+    "marked_on": "2026-12-18",
+    "marked_notional": 436.32690432864894,
     "entry_fee": 0.5,
-    "borrow_cost": 0.41324794477051624,
-    "gross_return_pct": 11.088648305050105,
-    "net_return_pct": 10.905998716096002
+    "borrow_cost": 0.4376072192074888,
+    "gross_return_pct": 12.734619134270213,
+    "net_return_pct": 12.547097690428716
    },
    "GIS": {
     "symbol": "GIS",
     "side": "SHORT",
     "opened_on": "2026-12-02",
     "entry_close": 33.72999954223633,
-    "mark_close": 30.799999237060547,
-    "marked_on": "2026-12-17",
-    "marked_notional": 456.5668493367044,
+    "mark_close": 29.93000030517578,
+    "marked_on": "2026-12-18",
+    "marked_notional": 443.67033370180513,
     "entry_fee": 0.5,
-    "borrow_cost": 0.39351986000448985,
-    "gross_return_pct": 8.686630132659117,
-    "net_return_pct": 8.507926160658219
+    "borrow_cost": 0.4185372216119805,
+    "gross_return_pct": 11.265933259638972,
+    "net_return_pct": 11.082225815316578
    },
    "RIVN": {
     "symbol": "RIVN",
     "side": "SHORT",
     "opened_on": "2026-12-03",
     "entry_close": 12.210000038146973,
-    "mark_close": 11.819999694824219,
-    "marked_on": "2026-12-17",
-    "marked_notional": 484.0294699721062,
+    "mark_close": 12.569999694824219,
+    "marked_on": "2026-12-18",
+    "marked_notional": 514.7420005914428,
     "entry_fee": 0.5,
-    "borrow_cost": 0.371938563046059,
-    "gross_return_pct": 3.1941060055787602,
-    "net_return_pct": 3.0197182929695483
+    "borrow_cost": 0.39846072578425656,
+    "gross_return_pct": -2.948400118288555,
+    "net_return_pct": -3.128092263445406
    }
   },
   "pending": [],
@@ -1460,6 +1460,11 @@
    {
     "session": "2026-12-17",
     "equity": 9987.897543061723,
+    "missing": []
+   },
+   {
+    "session": "2026-12-18",
+    "equity": 9978.235483424603,
     "missing": []
    }
   ]
