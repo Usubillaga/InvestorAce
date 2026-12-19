@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261219T025430789912-8f16272e9f9a4aac9e31f19ccd7153ed",
- "as_of": "2026-12-18T21:54:30.789912-05:00",
+ "archive_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
+ "as_of": "2026-12-19T10:37:30.497096-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 239,
+ "verified_builds": 240,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1084,7 +1084,41 @@
     "net_return_pct": -3.128092263445406
    }
   },
-  "pending": [],
+  "pending": [
+   {
+    "ticker": "RIVN",
+    "symbol": "RIVN",
+    "signal_session": "2026-12-18",
+    "submitted_at": "2026-12-19T10:37:30.497096-05:00",
+    "signal_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
+    "signal_close": 12.569999694824219,
+    "sma36": 12.213611125946045,
+    "sma50": 12.299800033569335,
+    "sma200": 14.929699988365174,
+    "side": "SHORT",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "status": "PENDING"
+   },
+   {
+    "ticker": "RMD",
+    "symbol": "RMD",
+    "signal_session": "2026-12-18",
+    "submitted_at": "2026-12-19T10:37:30.497096-05:00",
+    "signal_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
+    "signal_close": 240.82000732421875,
+    "sma36": 237.8703498840332,
+    "sma50": 239.2328695678711,
+    "sma200": 220.4529288482666,
+    "side": "LONG",
+    "action": "OPEN",
+    "entry_basis": "FUNDAMENTAL_AND_TECHNICAL",
+    "fundamental_score": 7.551840526291031,
+    "quality_score": 9.122222222222222,
+    "reason": "Trend and SMA36 crossing",
+    "status": "PENDING"
+   }
+  ],
   "orders": [
    {
     "ticker": "AVGO",
