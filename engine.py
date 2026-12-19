@@ -828,6 +828,8 @@ DATA = {
     sub=None, pr=None, dil=None, clock=None, ins='SELLING', held=False,
     sector='Technology', built='watch', midcycle=True, normalization_status='REVIEW_REQUIRED',
     sanity=(20, 600),
+    share_split=dict(ratio=8, effective='2026-11-20',
+        source='https://www.sec.gov/Archives/edgar/data/2023554/000162828026075127/sndk-20261119.htm'),
     financial_sources=[{
         'url':'https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm',
         'title':'Sandisk 10-Q, quarter ended 2 Oct 2026 (Q1 FY2027)', 'period':'2026-10-02'
@@ -1762,6 +1764,28 @@ def _fx_rate(base, quote, cache, as_of, factory=None):
     return cache[pair]
 
 
+def split_adjusted_shares(facts, split):
+    """Scale a share count dated before a stock split to the post-split quote.
+
+    Cover-page and balance-sheet counts keep their pre-split number until the
+    next filing, while the quote is split-adjusted from the first trading day:
+    Sandisk's 8-for-1 split on 20 Nov 2026 left 142.3m shares against a
+    post-split price, an eighth of the market value. Only a dated count before
+    the effective date is scaled; an undated or later count is left alone, so
+    the adjustment stops as soon as a post-split filing arrives."""
+    if not split or not positive_number(split.get('ratio')) or not split.get('effective'):
+        return facts
+    inputs = facts.get('inputs') or {}
+    shares, asof = positive_number(inputs.get('shares')), str(facts.get('shares_asof') or '')[:10]
+    if shares is None or not asof or asof >= split['effective']:
+        return facts
+    ratio = split['ratio']
+    return dict(facts, inputs=dict(inputs, shares=shares * ratio),
+                shares_basis=f"{facts.get('shares_basis') or 'UNSPECIFIED'}_X{ratio:g}_SPLIT_{split['effective']}",
+                share_split_applied=dict(ratio=ratio, effective=split['effective'], pre_split_shares=shares,
+                                         source=split.get('source')))
+
+
 def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, sec=None):
     """Refresh ordinary-company data, retaining dated research and last-good facts.
 
@@ -1888,6 +1912,7 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             # a share class (Novo Nordisk: Yahoo carries only the B shares).
             facts = dict(facts, inputs=dict(facts.get('inputs') or {}, shares=override['shares']),
                          shares_basis='ISSUER_' + str(override.get('basis')), shares_asof=override.get('asof'))
+        facts = split_adjusted_shares(facts, row.get('share_split'))
         if valid:
             entries[symbol] = fresh
             dirty = True

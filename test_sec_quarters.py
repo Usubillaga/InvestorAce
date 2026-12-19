@@ -140,6 +140,37 @@ class ShareOverrideTests(unittest.TestCase):
         self.assertEqual(row['dynamic_analysis']['inputs']['shares'], 20e6)
         self.assertIn('ISSUER_A_AND_B_SHARES_EX_TREASURY', json.dumps(row['dynamic_analysis']))
 
+    def test_a_count_dated_before_a_split_is_scaled_to_the_post_split_quote(self):
+        from test_framework_contract import engine
+        from test_live_analysis import ticker_fixture
+        asof = datetime(2026, 10, 18, 12, tzinfo=timezone.utc)
+        row = copy.deepcopy(engine.DATA['ZTS']); row.update(price=100., quote_observed_at='2026-10-17T20:00:00Z',
+            share_count_override=dict(shares=20e6, asof='2026-08-03', basis='COVER'),
+            share_split=dict(ratio=8, effective='2026-09-01', source='https://www.sec.gov/x.htm'))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(engine, 'DATA', {'ZTS': row}):
+            engine.refresh_dynamic_analysis(cache_path=Path(tmp) / 'f.json', as_of=asof,
+                                            ticker_factory=lambda s: ticker_fixture(shares=10e6))
+        self.assertEqual(row['dynamic_analysis']['inputs']['shares'], 160e6)
+        self.assertIn('ISSUER_COVER_X8_SPLIT_2026-09-01', json.dumps(row['dynamic_analysis']))
+
+    def test_split_leaves_undated_and_post_split_counts_alone(self):
+        from test_framework_contract import engine
+        split = dict(ratio=8, effective='2026-11-20')
+        later = dict(inputs=dict(shares=1138e6), shares_asof='2026-11-28', shares_basis='SEC_COVER_PAGE')
+        undated = dict(inputs=dict(shares=1138e6), shares_asof=None, shares_basis='YAHOO_CURRENT_SNAPSHOT_UNDATED')
+        self.assertIs(engine.split_adjusted_shares(later, split), later)
+        self.assertIs(engine.split_adjusted_shares(undated, split), undated)
+        before = dict(inputs=dict(shares=142.289365e6), shares_asof='2026-10-26', shares_basis='SEC_COVER_PAGE')
+        out = engine.split_adjusted_shares(before, split)
+        self.assertAlmostEqual(out['inputs']['shares'], 1138.31492e6)
+        self.assertEqual(out['share_split_applied']['pre_split_shares'], 142.289365e6)
+        self.assertEqual(before['inputs']['shares'], 142.289365e6)   # the cached packet is not mutated
+
+    def test_sndk_records_its_eight_for_one_split(self):
+        from test_framework_contract import engine
+        self.assertEqual(engine.DATA['SNDK']['share_split']['ratio'], 8)
+        self.assertEqual(engine.DATA['SNDK']['share_split']['effective'], '2026-11-20')
+
     def test_nvo_carries_the_issuer_share_count(self):
         from test_framework_contract import engine
         self.assertAlmostEqual(engine.DATA['NVO']['share_count_override']['shares'], 4465e6 - 44249480)
