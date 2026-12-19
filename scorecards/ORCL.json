@@ -2,68 +2,71 @@
  "ticker": "ORCL",
  "exchange": "NYSE",
  "currency": "USD",
- "tag": "Q1 FY2027",
+ "tag": "Q2 FY2027",
  "name": "Oracle",
- "headline": "Cloud infrastructure +121% and $664B of backlog, paid for with debt and new shares.",
- "price": 97.18,
- "price_line": "$97.18  •  Dec 11, 2026 (InvestorAce build)  |  Q1 FY27 ended Aug 31; Q2 not yet filed",
- "score": 4.6,
- "stage": {"value": 4, "asof": "Dec 11"},
+ "headline": "Cloud infrastructure +146% and operating profit +57%, but −$24.4B of quarterly FCF is paid with new shares and debt.",
+ "price": 119.73,
+ "price_line": "$119.73  •  Dec 18, 2026 (build, intraday)  |  Q2 FY27 ended Nov 30; reported Dec 14",
+ "score": 4.5,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 17"
+ },
  "fx_eur": {
-  "per_eur": 1.082,
-  "asof": "Dec 11"
+  "per_eur": 1.06826,
+  "asof": "Dec 18"
  },
  "results": {
-  "title": "Q1 FY27 RESULTS",
+  "title": "Q2 FY27 RESULTS",
   "rows": [
    {
     "metric": "Revenue",
-    "value": "$19.35B",
-    "change": "+30%",
+    "value": "$22.09B",
+    "change": "+38%",
     "tone": "pos"
    },
    {
     "metric": "Cloud infrastructure",
-    "value": "$7.4B",
-    "change": "+121%",
+    "value": "$10.0B",
+    "change": "+146%",
     "tone": "pos"
    },
    {
     "metric": "Cloud applications",
-    "value": "$4.2B",
+    "value": "$4.3B",
     "change": "+10%",
     "tone": "pos"
    },
    {
     "metric": "Remaining obligations",
-    "value": "$664B",
-    "change": "+$209B",
+    "value": "$638B",
+    "change": "+$115B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income (GAAP)",
+    "value": "$7.43B",
+    "change": "+57%",
     "tone": "pos"
    },
    {
     "metric": "Diluted EPS (GAAP)",
-    "value": "$1.56",
-    "change": "+55%",
-    "tone": "pos"
-   },
-   {
-    "metric": "Operating cash flow",
-    "value": "$23.1B",
-    "change": "+184%",
-    "tone": "pos"
+    "value": "$1.58",
+    "change": "vs $2.10",
+    "tone": "neg"
    },
    {
     "metric": "Free cash flow",
-    "value": "−$5.4B",
-    "change": "vs −$0.4B",
+    "value": "−$24.4B",
+    "change": "vs −$10.0B",
     "tone": "neg"
    }
   ],
-  "note": "Q2 guide: revenue +30–34%, non-GAAP EPS $1.85–1.93. FY27: revenue ≥$90B, non-GAAP EPS $8.10."
+  "note": "Q3 guide: revenue +36–40%, non-GAAP EPS $2.03–2.11 on ~3.15B shares. FY27: revenue >$90B, capex $90–95B."
  },
  "valuation": {
   "title": "HYPOTHETICAL CASH VALUATION",
-  "shares_m": 3000,
+  "shares_m": 3150,
   "scenarios": [
    {
     "name": "Bear",
@@ -81,18 +84,13 @@
     "rate": 0.095
    }
   ],
-  "condition": "Hypothetical: TTM FCF is −$28.7B. Base = TTM operating cash $46.9B − $4.8B stock pay − ~$27B capex once the build-out slows."
+  "condition": "Hypothetical: TTM FCF is −$43.2B (−$48.0B after stock pay). Base = TTM operating cash $51.3B − $4.8B stock pay − ~$31B capex once the build-out slows."
  },
  "chart": {
   "title": "FREE CASH FLOW (REPORTED)",
   "subtitle": "USD bn  |  operating cash flow less capex, before stock pay",
   "kind": "columns",
   "items": [
-   {
-    "label": "FQ1 26",
-    "value": -0.362,
-    "text": "−$0.36B"
-   },
    {
     "label": "FQ2 26",
     "value": -9.967,
@@ -111,21 +109,26 @@
    {
     "label": "FQ1 27",
     "value": -5.396,
-    "text": "−$5.40B",
+    "text": "−$5.40B"
+   },
+   {
+    "label": "FQ2 27",
+    "value": -24.418,
+    "text": "−$24.4B",
     "highlight": true
    }
   ]
  },
  "watch": {
-  "title": "FUNDING & WHAT TO WATCH",
+  "title": "OUTLOOK & WHAT TO WATCH",
   "lines": [
-   "Funding  •  $20B of new shares sold through the ATM program in Q1.",
-   "Capex  •  $28.5B in Q1; $18.0B net of supplier financing and customer prepayments.",
-   "Backlog  •  >$30B of new AI cloud contracts in Q1; RPO $664B.",
-   "Next  •  Q2 FY27 (ended Nov 30) not on EDGAR as of Dec 12."
+   "Funding  •  $20B raised in Q2: 86.2M shares at $116 plus $10B of notes; 141M ATM shares in Q1.",
+   "Capex  •  $30.8B in Q2; $25.5B net of supplier financing and prepayments. FY27 net outlay ~$70B.",
+   "Targets  •  H2 FY27 FCF about −$5B; FY29 FCF >$30B; FY30 revenue ≥$225B.",
+   "Watch  •  share count (3,092M diluted vs 2,922M a year ago) and whether H2 FCF lands near −$5B."
   ]
  },
- "footnote": "Value = hypothetical FCF after stock pay ÷ equity discount rate ÷ 3,000M diluted shares (Q1 weighted average; ATM shares only partly included); no growth. TTM stock pay $4.81B = FY26 $4.811B − Q1 FY26 $1.124B + Q1 FY27 $1.127B.",
- "sources": "Oracle Q1 FY2027 release (8-K EX-99.1, Sep 10, 2026), Q4 FY2026 release (8-K EX-99.1, Jun 10, 2026), InvestorAce build of Dec 11, ECB FX (Dec 11).",
- "notes": "Independent score 4.6: cloud infrastructure +121%, RPO $664B and operating cash +184%, against −$28.7B TTM FCF, $20B of new shares in one quarter and rising debt. Q1 operating cash may include customer prepayments; the release subtracts $11.4B of prepayments only from net capex. The Base is hypothetical."
+ "footnote": "Value = hypothetical FCF after stock pay ÷ equity discount rate ÷ 3,150M shares (Q3 guide); no growth. TTM stock pay $4.79B = prior TTM $4.81B − Q2 FY26 $1.156B + Q2 FY27 $1.140B. TTM operating cash includes $11.9B of customer prepayments (FY27 H1).",
+ "sources": "Oracle Q2 FY2027 release (8-K EX-99.1, Dec 14, 2026), Q1 FY2027 release (Sep 10, 2026), InvestorAce build of Dec 18 (16:01 UTC, intraday), ECB rate via build (Dec 18).",
+ "notes": "Independent score 4.5 (was 4.6): IaaS +146%, operating income +57% and RPO $638B, against −$24.4B quarterly FCF, 5.8% more diluted shares y/y and $10B of new notes. GAAP EPS fell because last year had a $2.7B Ampere gain. The Base is hypothetical, not a cash figure Oracle has produced."
 }
