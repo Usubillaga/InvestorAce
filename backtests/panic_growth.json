@@ -1,8 +1,8 @@
 {
  "schema": "panic-growth-v1",
  "start": "2012-06-01",
- "end": "2026-12-17",
- "stocks": 2281,
+ "end": "2026-12-18",
+ "stocks": 2279,
  "signals": [
   "2015-08-24",
   "2016-01-15",
@@ -28,16 +28,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.2728345225160549,
-     "TOP": 0.19685648681956813,
+     "TOP": 0.19685646774635918,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.19206906566930507,
-     "ALL": 0.2711344255673315,
+     "TOP_stress": 0.1920690466723889,
+     "ALL": 0.27111833615033215,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.26604989295978426
+     "ALL_stress": 0.26603386790038835
     },
     "euphoria_decline": {
      "exit": "2017-03-03",
@@ -46,16 +46,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.2734758749030439,
-     "TOP": 0.19652007276332586,
+     "TOP": 0.19652004843487722,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.19173399726793938,
-     "ALL": 0.2717712413776998,
+     "TOP_stress": 0.19173397303680445,
+     "ALL": 0.2717550601599431,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.2666841615094634
+     "ALL_stress": 0.26666804501651287
     },
     "cross": {
      "exit": "2017-03-02",
@@ -64,16 +64,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.2728345225160549,
-     "TOP": 0.03145742556295178,
+     "TOP": 0.03145739384618198,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.06140350877192982,
-     "TOP_stress": 0.02733159999479374,
-     "ALL": 0.06814082738229375,
+     "TOP_stress": 0.02733156840489089,
+     "ALL": 0.06813442952272368,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.01916376306620209,
-     "ALL_stress": 0.06386826835388587
+     "ALL_stress": 0.06386189608572841
     },
     "close": {
      "exit": "2017-03-02",
@@ -82,16 +82,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.2728345225160549,
-     "TOP": 0.03658160590591258,
+     "TOP": 0.03658158368160408,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.5964912280701754,
-     "TOP_stress": 0.03243528363692046,
-     "ALL": 0.04933485293871012,
+     "TOP_stress": 0.03243526150150911,
+     "ALL": 0.049334842588407916,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.6480836236933798,
-     "ALL_stress": 0.045137517732701984
+     "ALL_stress": 0.04513750742380095
     },
     "close_after_63": {
      "exit": "2017-03-02",
@@ -100,16 +100,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.2728345225160549,
-     "TOP": 0.022704993452209665,
+     "TOP": 0.022704957804456798,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.018614177577414754,
-     "ALL": 0.054907353631095855,
+     "TOP_stress": 0.01861414207225274,
+     "ALL": 0.05490537367701927,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.05068772844465283
+     "ALL_stress": 0.050685756410384614
     }
    },
    "horizons": {
@@ -120,16 +120,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.11501813046524978,
-     "TOP": 0.054561974367538436,
+     "TOP": 0.05456193710888645,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.05034373069676536,
-     "ALL": 0.07300297068137847,
+     "TOP_stress": 0.05034369358714781,
+     "ALL": 0.07300099628252686,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.06871096309926177
+     "ALL_stress": 0.06870899659799765
     },
     "126": {
      "exit": "2016-02-25",
@@ -138,16 +138,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.042936436540215395,
-     "TOP": -0.041971068309691946,
+     "TOP": -0.04197108877128486,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": -0.0458031801966617,
-     "ALL": -0.015163596426325959,
+     "TOP_stress": -0.04580320057640832,
+     "ALL": -0.015167333664358117,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": -0.019102938093384512
+     "ALL_stress": -0.019106660382479514
     },
     "252": {
      "exit": "2016-08-24",
@@ -156,16 +156,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.16249712412770623,
-     "TOP": 0.09951282740221122,
+     "TOP": 0.09951282675200523,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.09511478049946301,
-     "ALL": 0.15407500723526998,
+     "TOP_stress": 0.09511477985185784,
+     "ALL": 0.15406548165387327,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.14945871183187542
+     "ALL_stress": 0.14944922435276609
     }
    },
    "top": [
@@ -189,7 +189,7 @@
   },
   {
    "date": "2016-01-15",
-   "heat": 18.4,
+   "heat": 18.3,
    "entry": "2016-01-19",
    "names": {
     "TOP": 111,
@@ -203,16 +203,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.263552125080855,
-     "TOP": 0.2770068024641328,
+     "TOP": 0.2770067810684698,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.27189878037253484,
-     "ALL": 0.3643264308600843,
+     "TOP_stress": 0.2718987590624544,
+     "ALL": 0.36431085285820225,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.3588691306048807
+     "ALL_stress": 0.3588536149149438
     },
     "euphoria_decline": {
      "exit": "2017-03-03",
@@ -221,16 +221,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.26418880027874647,
-     "TOP": 0.27756851058195015,
+     "TOP": 0.27756845063714397,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.2724582416601323,
-     "ALL": 0.3650825589385872,
+     "TOP_stress": 0.2724581819551051,
+     "ALL": 0.3650669022075514,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.35962223417410016
+     "ALL_stress": 0.35960664006992576
     },
     "cross": {
      "exit": "2017-03-02",
@@ -239,16 +239,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.263552125080855,
-     "TOP": 0.08644540266749254,
+     "TOP": 0.08644538623508305,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.018018018018018018,
-     "TOP_stress": 0.08209962541130882,
-     "ALL": 0.17033956228785685,
+     "TOP_stress": 0.08209960904462887,
+     "ALL": 0.1703344359159476,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.03942652329749104,
-     "ALL_stress": 0.16565820872944045
+     "ALL_stress": 0.1656531028629983
     },
     "close": {
      "exit": "2017-03-02",
@@ -257,16 +257,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.263552125080855,
-     "TOP": 0.010484685143812487,
+     "TOP": 0.010484639372924357,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.7747747747747747,
-     "TOP_stress": 0.00644275045327201,
-     "ALL": 0.012896580921395319,
+     "TOP_stress": 0.00644270486546724,
+     "ALL": 0.012896569840260544,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.8100358422939068,
-     "ALL_stress": 0.008844998657411412
+     "ALL_stress": 0.008844987620601125
     },
     "close_after_63": {
      "exit": "2017-03-02",
@@ -275,16 +275,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.263552125080855,
-     "TOP": 0.1234918393992987,
+     "TOP": 0.12349182041062462,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.1189978765446703,
-     "ALL": 0.18834955040556353,
+     "TOP_stress": 0.11899785763195084,
+     "ALL": 0.18834442051351843,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.18359615696686055
+     "ALL_stress": 0.1835910475943631
     }
    },
    "horizons": {
@@ -295,16 +295,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.1144246881218387,
-     "TOP": 0.11679792800810913,
+     "TOP": 0.11679787025281074,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.11233074077221622,
-     "ALL": 0.16410314573150145,
+     "TOP_stress": 0.1123306832479388,
+     "ALL": 0.16410020479229245,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.15944673781431484
+     "ALL_stress": 0.1594438086388509
     },
     "126": {
      "exit": "2016-07-19",
@@ -313,16 +313,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.14783407666929138,
-     "TOP": 0.16057950779752847,
+     "TOP": 0.1605794800411107,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.15593719441795495,
-     "ALL": 0.2126686571232027,
+     "TOP_stress": 0.15593716677256272,
+     "ALL": 0.21266291550993163,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.20781798735510046
+     "ALL_stress": 0.20781226870825942
     },
     "252": {
      "exit": "2017-01-18",
@@ -331,16 +331,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.20518379957000632,
-     "TOP": 0.2332785695801616,
+     "TOP": 0.23327848497836082,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.22834546024483626,
-     "ALL": 0.31083579070451617,
+     "TOP_stress": 0.22834537598144236,
+     "ALL": 0.3108231160734536,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.3055924527955437
+     "ALL_stress": 0.30557982886295454
     }
    },
    "top": [
@@ -364,7 +364,7 @@
   },
   {
    "date": "2018-12-19",
-   "heat": 19.1,
+   "heat": 19.2,
    "entry": "2018-12-20",
    "names": {
     "TOP": 143,
@@ -378,16 +378,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.30402011641012683,
-     "TOP": 0.38341102260547766,
+     "TOP": 0.3834110570821787,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.37787738405978377,
-     "ALL": 0.33359940788438225,
+     "TOP_stress": 0.37787741839857814,
+     "ALL": 0.3335910971102478,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.3282650155979272
+     "ALL_stress": 0.32825673806685596
     },
     "euphoria_decline": {
      "exit": "2019-12-24",
@@ -396,16 +396,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.3037652480256374,
-     "TOP": 0.38422542779207486,
+     "TOP": 0.38422545185909646,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.3786885316288987,
-     "ALL": 0.3343321474307762,
+     "TOP_stress": 0.37868855559965225,
+     "ALL": 0.3343238705823525,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.3289948241890724
+     "ALL_stress": 0.3289865804480092
     },
     "cross": {
      "exit": "2019-12-23",
@@ -414,16 +414,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.30402011641012683,
-     "TOP": 0.24177088239612124,
+     "TOP": 0.24177089543294644,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.04195804195804196,
-     "TOP_stress": 0.23680380384356942,
-     "ALL": 0.19876164137934407,
+     "TOP_stress": 0.23680381682824733,
+     "ALL": 0.19875985145409683,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.03496503496503497,
-     "ALL_stress": 0.19396659961847776
+     "ALL_stress": 0.1939648168529243
     },
     "close": {
      "exit": "2019-12-23",
@@ -432,16 +432,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.30402011641012683,
-     "TOP": -0.033679169611646784,
+     "TOP": -0.033679148797582256,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.9300699300699301,
-     "TOP_stress": -0.03754444906017469,
-     "ALL": -0.019116629131932593,
+     "TOP_stress": -0.03754442832936634,
+     "ALL": -0.01911663304331139,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.8531468531468531,
-     "ALL_stress": -0.023040158684012522
+     "ALL_stress": -0.02304016257974582
     },
     "close_after_63": {
      "exit": "2019-12-23",
@@ -450,16 +450,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.30402011641012683,
-     "TOP": 0.28138124266988007,
+     "TOP": 0.28138127632409815,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.27625572283499195,
-     "ALL": 0.2357838958225151,
+     "TOP_stress": 0.27625575635459326,
+     "ALL": 0.23578201841551918,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.23084076519226174
+     "ALL_stress": 0.2308388952948863
     }
    },
    "horizons": {
@@ -470,16 +470,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.1318568683051351,
-     "TOP": 0.16727103559981063,
+     "TOP": 0.167271065810487,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.16260195613584771,
-     "ALL": 0.15841848765155117,
+     "TOP_stress": 0.16260198622568153,
+     "ALL": 0.15841671880275426,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.15378481834390018
+     "ALL_stress": 0.15378305657049138
     },
     "126": {
      "exit": "2019-06-24",
@@ -488,16 +488,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.19131012794017188,
-     "TOP": 0.2418073039708712,
+     "TOP": 0.2418073317561537,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.23684007973216634,
-     "ALL": 0.2111986429351174,
+     "TOP_stress": 0.2368401074063078,
+     "ALL": 0.21119507081961134,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.20635385321787564
+     "ALL_stress": 0.20635029539081728
     },
     "252": {
      "exit": "2019-12-20",
@@ -506,16 +506,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.30289162516721824,
-     "TOP": 0.3847555694265688,
+     "TOP": 0.3847555675360658,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.37921655269897947,
-     "ALL": 0.3332977967118591,
+     "TOP_stress": 0.3792165508160385,
+     "ALL": 0.3332895018335623,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.32796461086888523
+     "ALL_stress": 0.32795634917006844
     }
    },
    "top": [
@@ -543,7 +543,7 @@
    "entry": "2020-02-28",
    "names": {
     "TOP": 151,
-    "ALL": 756
+    "ALL": 755
    },
    "exits": {
     "euphoria": {
@@ -553,16 +553,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.37626722985549743,
-     "TOP": 0.5645201348954829,
+     "TOP": 0.5645201407056136,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.5582620606265165,
-     "ALL": 0.48826502458822696,
+     "TOP_stress": 0.5582620664134067,
+     "ALL": 0.4882272697880855,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.4823119704548582
+     "ALL_stress": 0.482274366673766
     },
     "euphoria_decline": {
      "exit": "2021-04-07",
@@ -571,16 +571,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.37829754439388164,
-     "TOP": 0.5531694109526987,
+     "TOP": 0.55316941275972,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.5469567395340095,
-     "ALL": 0.47775068145389604,
+     "TOP_stress": 0.5469567413338028,
+     "ALL": 0.4777400733132639,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.47183968465092296
+     "ALL_stress": 0.4718291189428108
     },
     "cross": {
      "exit": "2021-04-06",
@@ -589,16 +589,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.37626722985549743,
-     "TOP": 0.08310031206155229,
+     "TOP": 0.08310030536338645,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.08609271523178808,
-     "TOP_stress": 0.07876791515438515,
-     "ALL": 0.08846610578459248,
+     "TOP_stress": 0.07876790848301193,
+     "ALL": 0.08883830520231638,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
-     "ALL_early": 0.0992063492063492,
-     "ALL_stress": 0.08411224572403934
+     "ALL_early": 0.09933774834437085,
+     "ALL_stress": 0.08448295634558414
     },
     "close": {
      "exit": "2021-04-06",
@@ -607,16 +607,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.37626722985549743,
-     "TOP": -0.036364341362592624,
+     "TOP": -0.03636434622668699,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.5496688741721855,
-     "TOP_stress": -0.040218880134878954,
-     "ALL": -0.0164446100410927,
+     "TOP_stress": -0.04021888497951696,
+     "ALL": -0.01620688439913128,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
-     "ALL_early": 0.6415343915343915,
-     "ALL_stress": -0.020378827658826506
+     "ALL_early": 0.6423841059602649,
+     "ALL_stress": -0.020142052918480122
     },
     "close_after_63": {
      "exit": "2021-04-06",
@@ -625,16 +625,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.37626722985549743,
-     "TOP": 0.23481873679707108,
+     "TOP": 0.23481876236741384,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.22987946679905114,
-     "ALL": 0.1385644970220042,
+     "TOP_stress": 0.22987949226711263,
+     "ALL": 0.13881569123085874,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.13401024359729638
+     "ALL_stress": 0.1342604330303223
     }
    },
    "horizons": {
@@ -645,16 +645,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.028435428951318897,
-     "TOP": 0.01819069449065331,
+     "TOP": 0.018190703847278493,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.014117935793611244,
-     "ALL": -0.029775729761840442,
+     "TOP_stress": 0.014117945112809957,
+     "ALL": -0.029615854828285416,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": -0.03365662295412254
+     "ALL_stress": -0.03349738751966096
     },
     "126": {
      "exit": "2020-08-27",
@@ -663,16 +663,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.17715825760017068,
-     "TOP": 0.18624470900895618,
+     "TOP": 0.18624472120743696,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.1814997349274034,
-     "ALL": 0.1021510977567034,
+     "TOP_stress": 0.1814997470770903,
+     "ALL": 0.10222081075409267,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.09774249778311143
+     "ALL_stress": 0.09781193192879056
     },
     "252": {
      "exit": "2021-03-01",
@@ -681,24 +681,24 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.31812132091027756,
-     "TOP": 0.5216092409125969,
+     "TOP": 0.5216092577935979,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.5155228100475746,
-     "ALL": 0.4523673649382757,
+     "TOP_stress": 0.5155228268610517,
+     "ALL": 0.452233937855058,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.44655790129962847
+     "ALL_stress": 0.4464250079242088
     }
    },
    "top": [
     "FTNT",
     "LULU",
     "URI",
-    "PCTY",
     "PRI",
+    "PCTY",
     "ALGT",
     "PGR",
     "QLYS",
@@ -718,7 +718,7 @@
    "entry": "2022-03-08",
    "names": {
     "TOP": 210,
-    "ALL": 1054
+    "ALL": 1052
    },
    "exits": {
     "euphoria": {
@@ -728,16 +728,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.07809561389829578,
-     "TOP": 0.12757692049078773,
+     "TOP": 0.12757692290497422,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.12306661732816644,
-     "ALL": 0.05299665119105251,
+     "TOP_stress": 0.1230666197326962,
+     "ALL": 0.052573528916353675,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.04878466880671154
+     "ALL_stress": 0.04836323901941561
     },
     "euphoria_decline": {
      "exit": "2023-07-17",
@@ -746,16 +746,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.08225208487713198,
-     "TOP": 0.1367375237216823,
+     "TOP": 0.1367375142692043,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.13219057818285324,
-     "ALL": 0.05854127238050519,
+     "TOP_stress": 0.1321905687681851,
+     "ALL": 0.058129306265168795,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.054307111533629306
+     "ALL_stress": 0.0538967932811031
     },
     "cross": {
      "exit": "2023-07-14",
@@ -764,16 +764,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.07809561389829578,
-     "TOP": 0.006499166836124565,
+     "TOP": 0.006499172825774061,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.009523809523809525,
-     "TOP_stress": 0.002473174202840823,
-     "ALL": -0.025986307925443416,
+     "TOP_stress": 0.0024731801685317417,
+     "ALL": -0.026171416997546056,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
-     "ALL_early": 0.016129032258064516,
-     "ALL_stress": -0.029882358789883056
+     "ALL_early": 0.016159695817490494,
+     "ALL_stress": -0.03006672742643921
     },
     "close": {
      "exit": "2023-07-14",
@@ -782,16 +782,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.07809561389829578,
-     "TOP": 0.025993345301656097,
+     "TOP": 0.025993353080312618,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.47619047619047616,
-     "TOP_stress": 0.021889376032643144,
-     "ALL": 0.006109068231833657,
+     "TOP_stress": 0.02188938378018506,
+     "ALL": 0.006109421259416137,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
-     "ALL_early": 0.44022770398481975,
-     "ALL_stress": 0.0020846359914035617
+     "ALL_early": 0.44011406844106465,
+     "ALL_stress": 0.002084987606877126
     },
     "close_after_63": {
      "exit": "2023-07-14",
@@ -800,16 +800,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.07809561389829578,
-     "TOP": -0.09590854015510505,
+     "TOP": -0.09590853789920922,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": -0.0995249023708752,
-     "ALL": -0.1067662920289461,
+     "TOP_stress": -0.09952490012400295,
+     "ALL": -0.10692553959829627,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": -0.11033922328073886
+     "ALL_stress": -0.11049783386044991
     }
    },
    "horizons": {
@@ -820,16 +820,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": -0.004396676419764267,
-     "TOP": -0.003668371453956859,
+     "TOP": -0.0036683454577179494,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": -0.0076536939748318945,
-     "ALL": -0.0015246408364560707,
+     "TOP_stress": -0.007653668082577834,
+     "ALL": -0.0016227719656012852,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": -0.005518538271209005
+     "ALL_stress": -0.0056162768762309506
     },
     "126": {
      "exit": "2022-09-07",
@@ -838,16 +838,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": -0.04766246174027933,
-     "TOP": -0.046472888039824065,
+     "TOP": -0.04647286785406825,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": -0.05028699266591664,
-     "ALL": -0.05464692371467835,
+     "TOP_stress": -0.05028697256090377,
+     "ALL": -0.05496812729820268,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": -0.05842833223083315
+     "ALL_stress": -0.05874825100131077
     },
     "252": {
      "exit": "2023-03-09",
@@ -856,16 +856,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": -0.06239068659555824,
-     "TOP": 0.011193605605877417,
+     "TOP": 0.01119361490581944,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.007148835236330033,
-     "ALL": -0.025165381919744996,
+     "TOP_stress": 0.007148844499072334,
+     "ALL": -0.025710805328718504,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": -0.02906471648491715
+     "ALL_stress": -0.029607958202440825
     }
    },
    "top": [
@@ -893,102 +893,104 @@
    "entry": "2025-04-07",
    "names": {
     "TOP": 245,
-    "ALL": 1227
+    "ALL": 1225
    },
    "exits": {
     "euphoria": {
-     "exit": "2026-12-17",
-     "sessions": 427,
+     "exit": "2026-12-18",
+     "sessions": 428,
      "open": true,
-     "unresolved": {},
-     "conversions": [
-      "IRDM"
-     ],
-     "SPX": 0.420199219232277,
-     "TOP": 0.3308767670366386,
+     "unresolved": {
+      "MKTX": "2026-12-18"
+     },
+     "conversions": [],
+     "SPX": 0.4408669560070866,
+     "TOP": 0.34327663254501684,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.3282123490846133,
-     "ALL": 0.45732882797942,
+     "TOP_stress": 0.3405873900374192,
+     "ALL": null,
      "ALL_cash": 0,
-     "ALL_unresolved": 0,
+     "ALL_unresolved": 1,
      "ALL_early": 0.0,
-     "ALL_stress": 0.45441125274822997
+     "ALL_stress": null
     },
     "euphoria_decline": {
-     "exit": "2026-12-17",
-     "sessions": 427,
+     "exit": "2026-12-18",
+     "sessions": 428,
      "open": true,
-     "unresolved": {},
-     "conversions": [
-      "IRDM"
-     ],
-     "SPX": 0.420199219232277,
-     "TOP": 0.3308767670366386,
+     "unresolved": {
+      "MKTX": "2026-12-18"
+     },
+     "conversions": [],
+     "SPX": 0.4408669560070866,
+     "TOP": 0.34327663254501684,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.3282123490846133,
-     "ALL": 0.45732882797942,
+     "TOP_stress": 0.3405873900374192,
+     "ALL": null,
      "ALL_cash": 0,
-     "ALL_unresolved": 0,
+     "ALL_unresolved": 1,
      "ALL_early": 0.0,
-     "ALL_stress": 0.45441125274822997
+     "ALL_stress": null
     },
     "cross": {
-     "exit": "2026-12-17",
-     "sessions": 427,
+     "exit": "2026-12-18",
+     "sessions": 428,
      "open": true,
-     "unresolved": {},
+     "unresolved": {
+      "MKTX": "2026-12-18"
+     },
      "conversions": [],
-     "SPX": 0.420199219232277,
-     "TOP": 0.26148226523511264,
+     "SPX": 0.4408669560070866,
+     "TOP": 0.2612584106658816,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.06938775510204082,
-     "TOP_stress": 0.2565218219009338,
-     "ALL": 0.31616931559538203,
+     "TOP_stress": 0.25629986981658126,
+     "ALL": null,
      "ALL_cash": 0,
-     "ALL_unresolved": 0,
-     "ALL_early": 0.045639771801140996,
-     "ALL_stress": 0.3110433013697032
+     "ALL_unresolved": 1,
+     "ALL_early": 0.045714285714285714,
+     "ALL_stress": null
     },
     "close": {
-     "exit": "2026-12-17",
-     "sessions": 427,
+     "exit": "2026-12-18",
+     "sessions": 428,
      "open": true,
      "unresolved": {},
      "conversions": [],
-     "SPX": 0.420199219232277,
-     "TOP": 0.08761994407843839,
+     "SPX": 0.4408669560070866,
+     "TOP": 0.08715532377205097,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
-     "TOP_early": 0.7551020408163265,
-     "TOP_stress": 0.08328481277614933,
-     "ALL": 0.08292057581064287,
+     "TOP_early": 0.7510204081632653,
+     "TOP_stress": 0.08282199185583144,
+     "ALL": 0.08300125537026026,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
-     "ALL_early": 0.8182559087204564,
-     "ALL_stress": 0.0785955879264694
+     "ALL_early": 0.8179591836734694,
+     "ALL_stress": 0.0786759384323374
     },
     "close_after_63": {
-     "exit": "2026-12-17",
-     "sessions": 427,
+     "exit": "2026-12-18",
+     "sessions": 428,
      "open": true,
      "unresolved": {},
      "conversions": [],
-     "SPX": 0.420199219232277,
-     "TOP": 0.27710437714753255,
+     "SPX": 0.4408669560070866,
+     "TOP": 0.2763313217909957,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.27201130887242303,
-     "ALL": 0.33539725793674335,
+     "TOP_stress": 0.27124128664092,
+     "ALL": 0.3360042256575944,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.33008649244679844
+     "ALL_stress": 0.3306915210205454
     }
    },
    "horizons": {
@@ -999,16 +1001,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.23477495369717327,
-     "TOP": 0.24188791426847872,
+     "TOP": 0.24022822391708382,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.23692036758890647,
-     "ALL": 0.24367456644306987,
+     "TOP_stress": 0.23526731599226514,
+     "ALL": 0.243700562555661,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.2386998731619602
+     "ALL_stress": 0.23872576529020517
     },
     "126": {
      "exit": "2025-10-07",
@@ -1017,16 +1019,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.3237527539438676,
-     "TOP": 0.23777545957087645,
+     "TOP": 0.23811906374167444,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.23282436269361184,
-     "ALL": 0.3020941803335756,
+     "TOP_stress": 0.23316659244910382,
+     "ALL": 0.3025792313536352,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.2968858088310504
+     "ALL_stress": 0.2973689196489739
     },
     "252": {
      "exit": "2026-04-09",
@@ -1035,16 +1037,16 @@
      "unresolved": {},
      "conversions": [],
      "SPX": 0.3454526466685084,
-     "TOP": 0.25290119823270796,
+     "TOP": 0.2499879351614941,
      "TOP_cash": 0,
      "TOP_unresolved": 0,
      "TOP_early": 0.0,
-     "TOP_stress": 0.24788959846142022,
-     "ALL": 0.40831965322939234,
+     "TOP_stress": 0.24498798843081476,
+     "ALL": 0.4084649432795698,
      "ALL_cash": 0,
      "ALL_unresolved": 0,
      "ALL_early": 0.0,
-     "ALL_stress": 0.40268638026103687
+     "ALL_stress": 0.40283108915159593
     }
    },
    "top": [
@@ -1068,36 +1070,36 @@
   }
  ],
  "scan": {
-  "date": "2026-12-17",
-  "heat": 42.4,
+  "date": "2026-12-18",
+  "heat": 51.2,
   "panic": false,
   "names": [
    {
     "sym": "SCHW",
     "score": 0.798,
-    "close": 91.96,
-    "vs_sma200": -0.0454,
-    "relvol": 0.85,
-    "sma_rule": false,
+    "close": 92.78,
+    "vs_sma200": -0.0368,
+    "relvol": 1.84,
+    "sma_rule": true,
     "label": null,
     "buy": null
    },
    {
     "sym": "ENVA",
     "score": 0.794,
-    "close": 168.11,
-    "vs_sma200": -0.0969,
-    "relvol": 1.16,
+    "close": 168.96,
+    "vs_sma200": -0.093,
+    "relvol": 1.83,
     "sma_rule": true,
     "label": null,
     "buy": null
    },
    {
     "sym": "WDAY",
-    "score": 0.791,
-    "close": 162.49,
-    "vs_sma200": 0.022,
-    "relvol": 1.24,
+    "score": 0.792,
+    "close": 164.01,
+    "vs_sma200": 0.031,
+    "relvol": 2.4,
     "sma_rule": false,
     "label": null,
     "buy": null
@@ -1105,9 +1107,9 @@
    {
     "sym": "DT",
     "score": 0.786,
-    "close": 50.47,
-    "vs_sma200": 0.0953,
-    "relvol": 1.21,
+    "close": 51.7,
+    "vs_sma200": 0.1205,
+    "relvol": 1.33,
     "sma_rule": false,
     "label": "Hold Negative",
     "buy": null
@@ -1115,29 +1117,29 @@
    {
     "sym": "ADSK",
     "score": 0.772,
-    "close": 218.53,
-    "vs_sma200": -0.067,
-    "relvol": 1.04,
+    "close": 222.76,
+    "vs_sma200": -0.0481,
+    "relvol": 2.48,
     "sma_rule": true,
     "label": "Hold Positive",
-    "buy": 148.84
+    "buy": 148.5
    },
    {
     "sym": "APPF",
     "score": 0.771,
-    "close": 203.38,
-    "vs_sma200": 0.0847,
-    "relvol": 0.85,
+    "close": 212.46,
+    "vs_sma200": 0.1324,
+    "relvol": 2.44,
     "sma_rule": false,
     "label": null,
     "buy": null
    },
    {
     "sym": "OKTA",
-    "score": 0.753,
-    "close": 212.77,
-    "vs_sma200": 0.484,
-    "relvol": 0.72,
+    "score": 0.754,
+    "close": 223.88,
+    "vs_sma200": 0.5536,
+    "relvol": 1.39,
     "sma_rule": false,
     "label": null,
     "buy": null
@@ -1145,9 +1147,9 @@
    {
     "sym": "QTWO",
     "score": 0.752,
-    "close": 57.88,
-    "vs_sma200": 0.0271,
-    "relvol": 0.88,
+    "close": 59.42,
+    "vs_sma200": 0.0537,
+    "relvol": 2.2,
     "sma_rule": false,
     "label": null,
     "buy": null
@@ -1155,19 +1157,19 @@
    {
     "sym": "VIRT",
     "score": 0.751,
-    "close": 53.78,
-    "vs_sma200": -0.0237,
-    "relvol": 1.02,
+    "close": 54.57,
+    "vs_sma200": -0.0106,
+    "relvol": 1.37,
     "sma_rule": true,
     "label": null,
     "buy": null
    },
    {
     "sym": "CF",
-    "score": 0.743,
-    "close": 107.07,
-    "vs_sma200": -0.1079,
-    "relvol": 1.07,
+    "score": 0.744,
+    "close": 108.95,
+    "vs_sma200": -0.0922,
+    "relvol": 2.64,
     "sma_rule": true,
     "label": null,
     "buy": null
@@ -1175,29 +1177,29 @@
    {
     "sym": "DDOG",
     "score": 0.74,
-    "close": 201.23,
-    "vs_sma200": -0.033,
-    "relvol": 0.9,
-    "sma_rule": false,
+    "close": 203.12,
+    "vs_sma200": -0.0258,
+    "relvol": 1.25,
+    "sma_rule": true,
+    "label": null,
+    "buy": null
+   },
+   {
+    "sym": "TWLO",
+    "score": 0.738,
+    "close": 168.91,
+    "vs_sma200": -0.1596,
+    "relvol": 2.57,
+    "sma_rule": true,
     "label": null,
     "buy": null
    },
    {
     "sym": "PODD",
     "score": 0.738,
-    "close": 143.25,
-    "vs_sma200": -0.105,
-    "relvol": 0.73,
-    "sma_rule": false,
-    "label": null,
-    "buy": null
-   },
-   {
-    "sym": "TWLO",
-    "score": 0.737,
-    "close": 177.18,
-    "vs_sma200": -0.1175,
-    "relvol": 1.06,
+    "close": 137.76,
+    "vs_sma200": -0.1366,
+    "relvol": 1.32,
     "sma_rule": true,
     "label": null,
     "buy": null
@@ -1205,9 +1207,9 @@
    {
     "sym": "STT",
     "score": 0.735,
-    "close": 154.72,
-    "vs_sma200": -0.0599,
-    "relvol": 1.95,
+    "close": 154.68,
+    "vs_sma200": -0.061,
+    "relvol": 2.7,
     "sma_rule": true,
     "label": null,
     "buy": null
@@ -1215,19 +1217,19 @@
    {
     "sym": "AGYS",
     "score": 0.731,
-    "close": 105.2,
-    "vs_sma200": 0.0875,
-    "relvol": 1.14,
+    "close": 107.42,
+    "vs_sma200": 0.1089,
+    "relvol": 1.44,
     "sma_rule": false,
     "label": null,
     "buy": null
    },
    {
     "sym": "DXCM",
-    "score": 0.727,
-    "close": 79.5,
-    "vs_sma200": 0.0456,
-    "relvol": 1.12,
+    "score": 0.728,
+    "close": 79.15,
+    "vs_sma200": 0.0404,
+    "relvol": 5.65,
     "sma_rule": false,
     "label": null,
     "buy": null
@@ -1235,9 +1237,9 @@
    {
     "sym": "STX",
     "score": 0.725,
-    "close": 630.78,
-    "vs_sma200": -0.1173,
-    "relvol": 1.37,
+    "close": 613.57,
+    "vs_sma200": -0.1429,
+    "relvol": 1.81,
     "sma_rule": true,
     "label": null,
     "buy": null
@@ -1245,8 +1247,8 @@
    {
     "sym": "GLW",
     "score": 0.724,
-    "close": 111.99,
-    "vs_sma200": -0.2705,
+    "close": 111.62,
+    "vs_sma200": -0.2724,
     "relvol": 1.03,
     "sma_rule": true,
     "label": null,
@@ -1255,9 +1257,9 @@
    {
     "sym": "CVLT",
     "score": 0.719,
-    "close": 172.7,
-    "vs_sma200": 0.3269,
-    "relvol": 1.21,
+    "close": 179.37,
+    "vs_sma200": 0.3734,
+    "relvol": 2.1,
     "sma_rule": false,
     "label": null,
     "buy": null
@@ -1265,9 +1267,9 @@
    {
     "sym": "MA",
     "score": 0.718,
-    "close": 645.77,
-    "vs_sma200": 0.16,
-    "relvol": 1.12,
+    "close": 654.8,
+    "vs_sma200": 0.1749,
+    "relvol": 2.52,
     "sma_rule": false,
     "label": null,
     "buy": null
@@ -1392,6 +1394,7 @@
     "STJ",
     "SWN",
     "SYMC",
+    "SYY",
     "TGNA",
     "TIF",
     "TMK",
@@ -1425,16 +1428,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.28883678001800966,
+      "TOP": 0.28883679996891615,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.28368143806361096,
-      "ALL": 0.29084865702441753,
+      "TOP_stress": 0.2836814579347139,
+      "ALL": 0.29081542539266747,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2856852675700568
+      "ALL_stress": 0.2856521688647005
      },
      "euphoria_decline": {
       "exit": "2017-03-03",
@@ -1443,16 +1446,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2734758749030439,
-      "TOP": 0.28964515999304863,
+      "TOP": 0.28964517494765957,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.2844865845219897,
-      "ALL": 0.290571321082598,
+      "TOP_stress": 0.28448659941678234,
+      "ALL": 0.29053791752732805,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2854090409708929
+      "ALL_stress": 0.28537577102971023
      },
      "cross": {
       "exit": "2017-03-02",
@@ -1461,16 +1464,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.04742473858090875,
+      "TOP": 0.047424726464610066,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.05454545454545454,
-      "TOP_stress": 0.043235043824676064,
-      "ALL": 0.07988905830691324,
+      "TOP_stress": 0.043235031756842526,
+      "ALL": 0.07987584301702107,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.014388489208633094,
-      "ALL_stress": 0.07556950640189392
+      "ALL_stress": 0.07555634397310834
      },
      "close": {
       "exit": "2017-03-02",
@@ -1479,16 +1482,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.04888958392908029,
+      "TOP": 0.04888959278947804,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.6545454545454545,
-      "TOP_stress": 0.044694029797326035,
-      "ALL": 0.0551432919012323,
+      "TOP_stress": 0.04469403862228221,
+      "ALL": 0.055143278285264725,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.7014388489208633,
-      "ALL_stress": 0.05092272296265437
+      "ALL_stress": 0.050922709401150616
      },
      "close_after_63": {
       "exit": "2017-03-02",
@@ -1497,16 +1500,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.05163627836768975,
+      "TOP": 0.05163624231698169,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.04742973746918987,
-      "ALL": 0.07689797042574549,
+      "TOP_stress": 0.047429701562684466,
+      "ALL": 0.07689388178206089,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.07259038286026251
+      "ALL_stress": 0.07258631057113626
      }
     },
     "horizons": {
@@ -1517,16 +1520,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.11501813046524978,
-      "TOP": 0.08949177684373388,
+      "TOP": 0.08949173817714225,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.08513381410305507,
-      "ALL": 0.09526476479236347,
+      "TOP_stress": 0.08513377559112965,
+      "ALL": 0.09526067097955075,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.09088371012302836
+      "ALL_stress": 0.09087963268545048
      },
      "126": {
       "exit": "2016-02-25",
@@ -1535,16 +1538,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.042936436540215395,
-      "TOP": 0.017058889282136988,
+      "TOP": 0.017058880105424785,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.012990657801392684,
-      "ALL": 0.0340629206290107,
+      "TOP_stress": 0.012990648661387294,
+      "ALL": 0.03405519470267381,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.029926673091031277
+      "ALL_stress": 0.029918978068368775
      },
      "252": {
       "exit": "2016-08-24",
@@ -1553,16 +1556,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.16249712412770623,
-      "TOP": 0.152127312864221,
+      "TOP": 0.1521273380708094,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.1475188082305042,
-      "ALL": 0.18287776093685784,
+      "TOP_stress": 0.14751883333626636,
+      "ALL": 0.18285809176635756,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.1781462546340987
+      "ALL_stress": 0.17812666414020156
      }
     },
     "top": [
@@ -1600,16 +1603,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.302688746078903,
+      "TOP": 0.30268873913802363,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.29747799631577954,
-      "ALL": 0.35412213490057753,
+      "TOP_stress": 0.2974779894026637,
+      "ALL": 0.35409370889563657,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.34870565178831303
+      "ALL_stress": 0.3486773394872779
      },
      "euphoria_decline": {
       "exit": "2017-03-03",
@@ -1618,16 +1621,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2734758749030439,
-      "TOP": 0.303526825128357,
+      "TOP": 0.30352683612132303,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.29831272305239476,
-      "ALL": 0.3546892786038978,
+      "TOP_stress": 0.29831273400138897,
+      "ALL": 0.35466070893014917,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.34927052691909316
+      "ALL_stress": 0.349242071523925
      },
      "cross": {
       "exit": "2017-03-02",
@@ -1636,16 +1639,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.04775695223158746,
+      "TOP": 0.0477569335140979,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.09230769230769231,
-      "TOP_stress": 0.043565928622083576,
-      "ALL": 0.10180687065858968,
+      "TOP_stress": 0.043565909979463885,
+      "ALL": 0.10179556885334265,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.027692307692307693,
-      "ALL_stress": 0.0973996475920105
+      "ALL_stress": 0.09738839099393917
      },
      "close": {
       "exit": "2017-03-02",
@@ -1654,16 +1657,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.045843802910638935,
+      "TOP": 0.04584379401456993,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.5846153846153846,
-      "TOP_stress": 0.041660431890750915,
-      "ALL": 0.0546644426962066,
+      "TOP_stress": 0.04166042303026613,
+      "ALL": 0.05466442973476535,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.6707692307692308,
-      "ALL_stress": 0.050445789152529535
+      "ALL_stress": 0.05044577624293399
      },
      "close_after_63": {
       "exit": "2017-03-02",
@@ -1672,16 +1675,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.2728345225160549,
-      "TOP": 0.05182496087255051,
+      "TOP": 0.05182491866704446,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.04761766524478742,
-      "ALL": 0.08562093427863116,
+      "TOP_stress": 0.047617623208103206,
+      "ALL": 0.08561744452986977,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.08127845489269839
+      "ALL_stress": 0.08127497910291806
      }
     },
     "horizons": {
@@ -1692,16 +1695,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.11501813046524978,
-      "TOP": 0.08710733638272324,
+      "TOP": 0.0871073017579998,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.0827589113943316,
-      "ALL": 0.10557192235500679,
+      "TOP_stress": 0.0827588769081069,
+      "ALL": 0.10556842712583928,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.10114963909673232
+      "ALL_stress": 0.10114615784846748
      },
      "126": {
       "exit": "2016-02-25",
@@ -1710,16 +1713,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.042936436540215395,
-      "TOP": 0.020196289187665115,
+      "TOP": 0.020196288710257006,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.016115508119873445,
-      "ALL": 0.048165859108761304,
+      "TOP_stress": 0.01611550764437497,
+      "ALL": 0.048159253131409605,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.043973199873387624
+      "ALL_stress": 0.04396662031991885
      },
      "252": {
       "exit": "2016-08-24",
@@ -1728,16 +1731,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.16249712412770623,
-      "TOP": 0.16947914241963735,
+      "TOP": 0.1694791659326272,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.1648012305372453,
-      "ALL": 0.218055618722884,
+      "TOP_stress": 0.16480125395618328,
+      "ALL": 0.21803879843554683,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.21318340112997405
+      "ALL_stress": 0.21316664812371883
      }
     },
     "top": [
@@ -1877,6 +1880,7 @@
     "SWN",
     "SYF",
     "SYMC",
+    "SYY",
     "TGNA",
     "TIF",
     "TMK",
@@ -1897,7 +1901,7 @@
    ],
    "event": {
     "date": "2016-01-15",
-    "heat": 18.4,
+    "heat": 18.3,
     "entry": "2016-01-19",
     "names": {
      "TOP": 56,
@@ -1911,16 +1915,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.30621734750417723,
+      "TOP": 0.3062173892805458,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3009924833494954,
-      "ALL": 0.3394771209965019,
+      "TOP_stress": 0.3009925249587586,
+      "ALL": 0.339446098859806,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.33411921788115634
+      "ALL_stress": 0.33408831983288284
      },
      "euphoria_decline": {
       "exit": "2017-03-03",
@@ -1929,16 +1933,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.26418880027874647,
-      "TOP": 0.30752612443351474,
+      "TOP": 0.3075261415673329,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3022960251763611,
-      "ALL": 0.33970684367943366,
+      "TOP_stress": 0.3022960422416441,
+      "ALL": 0.33967566945598227,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3343480216742771
+      "ALL_stress": 0.33431697214759454
      },
      "cross": {
       "exit": "2017-03-02",
@@ -1947,16 +1951,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.0721267182701323,
+      "TOP": 0.07212679014859129,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.07142857142857142,
-      "TOP_stress": 0.06783821569414855,
-      "ALL": 0.1510022174551331,
+      "TOP_stress": 0.06783828728509399,
+      "ALL": 0.15099201689492603,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.06428571428571428,
-      "ALL_stress": 0.1463982131985433
+      "ALL_stress": 0.14638805344053615
      },
      "close": {
       "exit": "2017-03-02",
@@ -1965,16 +1969,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.007436609507964732,
+      "TOP": 0.007436553439810857,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.8214285714285714,
-      "TOP_stress": 0.0034068671077509293,
-      "ALL": 0.0105414751426803,
+      "TOP_stress": 0.003406811263869422,
+      "ALL": 0.010541463940365349,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.8178571428571428,
-      "ALL_stress": 0.006499313292371963
+      "ALL_stress": 0.00649930213486622
      },
      "close_after_63": {
       "exit": "2017-03-02",
@@ -1983,16 +1987,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.12967451832111365,
+      "TOP": 0.12967453922907773,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.12515582477557824,
-      "ALL": 0.17552265820213916,
+      "TOP_stress": 0.12515584559991053,
+      "ALL": 0.17551245063200038,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.17082057228083955
+      "ALL_stress": 0.17081040554094043
      }
     },
     "horizons": {
@@ -2003,16 +2007,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.1144246881218387,
-      "TOP": 0.13137483741119302,
+      "TOP": 0.13137483833147995,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.12684934259611222,
-      "ALL": 0.15906982032401595,
+      "TOP_stress": 0.12684934351271798,
+      "ALL": 0.1590639650311796,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.15443354568828566
+      "ALL_stress": 0.15442771381659717
      },
      "126": {
       "exit": "2016-07-19",
@@ -2021,16 +2025,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.14783407666929138,
-      "TOP": 0.1540163006074456,
+      "TOP": 0.15401629346292203,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.149400240030327,
-      "ALL": 0.20596549796979585,
+      "TOP_stress": 0.1494002329143815,
+      "ALL": 0.20595405614691084,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2011416408114409
+      "ALL_stress": 0.20113024475580155
      },
      "252": {
       "exit": "2017-01-18",
@@ -2039,16 +2043,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.20518379957000632,
-      "TOP": 0.2406647911858712,
+      "TOP": 0.24066474569295754,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.23570213699372708,
-      "ALL": 0.28488876672314734,
+      "TOP_stress": 0.23570209168278491,
+      "ALL": 0.28486352372158896,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2797492168061043
+      "ALL_stress": 0.27972407477645106
      }
     },
     "top": [
@@ -2072,7 +2076,7 @@
    },
    "end_members_control": {
     "date": "2016-01-15",
-    "heat": 18.4,
+    "heat": 18.3,
     "entry": "2016-01-19",
     "names": {
      "TOP": 65,
@@ -2086,16 +2090,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.3140747988752302,
+      "TOP": 0.3140748184077002,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3088185049465568,
-      "ALL": 0.375359406786106,
+      "TOP_stress": 0.308818524400897,
+      "ALL": 0.3753326801957764,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3698579746714187
+      "ALL_stress": 0.3698313549873432
      },
      "euphoria_decline": {
       "exit": "2017-03-03",
@@ -2104,16 +2108,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.26418880027874647,
-      "TOP": 0.316371144177349,
+      "TOP": 0.3163711598200207,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.311105664876671,
-      "ALL": 0.37642643066327475,
+      "TOP_stress": 0.31110568045677206,
+      "ALL": 0.37639957585467104,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.37092073045735535
+      "ALL_stress": 0.3708939830678784
      },
      "cross": {
       "exit": "2017-03-02",
@@ -2122,16 +2126,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.07231976380834959,
+      "TOP": 0.07231980337892799,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.06153846153846154,
-      "TOP_stress": 0.0680304890509867,
-      "ALL": 0.15745162271642327,
+      "TOP_stress": 0.06803052846328292,
+      "ALL": 0.15744283264219697,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.05846153846153846,
-      "ALL_stress": 0.15282182086463758
+      "ALL_stress": 0.15281306595067295
      },
      "close": {
       "exit": "2017-03-02",
@@ -2140,16 +2144,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.00359540596480007,
+      "TOP": 0.0035953784943114735,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.7384615384615385,
-      "TOP_stress": -0.0004189716366366635,
-      "ALL": 0.00831642744020276,
+      "TOP_stress": -0.0004189989972434437,
+      "ALL": 0.00831641633970339,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.803076923076923,
-      "ALL_stress": 0.004283165771786315
+      "ALL_stress": 0.004283154715688888
      },
      "close_after_63": {
       "exit": "2017-03-02",
@@ -2158,16 +2162,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.263552125080855,
-      "TOP": 0.15057450051822652,
+      "TOP": 0.15057450509673304,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.14597220712767003,
-      "ALL": 0.19714878948049944,
+      "TOP_stress": 0.14597221168786256,
+      "ALL": 0.19713999789019462,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.19236019912076419
+      "ALL_stress": 0.19235144269678534
      }
     },
     "horizons": {
@@ -2178,16 +2182,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.1144246881218387,
-      "TOP": 0.12629058033816765,
+      "TOP": 0.12629055683599685,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.12178542253100119,
-      "ALL": 0.14716298431908315,
+      "TOP_stress": 0.12178539912283895,
+      "ALL": 0.1471579373329815,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.14257433697964983
+      "ALL_stress": 0.14256931018147237
      },
      "126": {
       "exit": "2016-07-19",
@@ -2196,16 +2200,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.14783407666929138,
-      "TOP": 0.1782141121478344,
+      "TOP": 0.1782141010318643,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.17350126042153938,
-      "ALL": 0.20812682596119123,
+      "TOP_stress": 0.17350124935003314,
+      "ALL": 0.20811697410210084,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2032943234995333
+      "ALL_stress": 0.20328451104783982
      },
      "252": {
       "exit": "2017-01-18",
@@ -2214,16 +2218,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.20518379957000632,
-      "TOP": 0.23810478942504315,
+      "TOP": 0.23810473767697013,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.23315237522968182,
-      "ALL": 0.3041049258647559,
+      "TOP_stress": 0.2331523236886009,
+      "ALL": 0.3040831749605272,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.29888851138816513
+      "ALL_stress": 0.29886684748746617
      }
     },
     "top": [
@@ -2331,6 +2335,7 @@
     "STI",
     "SYF",
     "SYMC",
+    "SYY",
     "TIF",
     "TMK",
     "TSS",
@@ -2348,7 +2353,7 @@
    ],
    "event": {
     "date": "2018-12-19",
-    "heat": 19.1,
+    "heat": 19.2,
     "entry": "2018-12-20",
     "names": {
      "TOP": 64,
@@ -2362,16 +2367,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": 0.3831685107906346,
+      "TOP": 0.3831685629374197,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.37763584229122804,
-      "ALL": 0.31822257386349284,
+      "TOP_stress": 0.3776358942294262,
+      "ALL": 0.3182039787613862,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.31294968885149077
+      "ALL_stress": 0.312931168129718
      },
      "euphoria_decline": {
       "exit": "2019-12-24",
@@ -2380,16 +2385,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.3037652480256374,
-      "TOP": 0.38348009379688913,
+      "TOP": 0.38348011460034565,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3779461789667064,
-      "ALL": 0.31872281040061906,
+      "TOP_stress": 0.3779461996869492,
+      "ALL": 0.3187042788469332,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.31344792444447345
+      "ALL_stress": 0.3134294670169281
      },
      "cross": {
       "exit": "2019-12-23",
@@ -2398,16 +2403,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": 0.23323697241329772,
+      "TOP": 0.23323700890115803,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.046875,
-      "TOP_stress": 0.22830402946647313,
-      "ALL": 0.18737564052185296,
+      "TOP_stress": 0.22830406580838217,
+      "ALL": 0.18737161364996896,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.028125,
-      "ALL_stress": 0.18262614271878136
+      "ALL_stress": 0.18262213195436877
      },
      "close": {
       "exit": "2019-12-23",
@@ -2416,16 +2421,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": -0.043298501920505,
+      "TOP": -0.043298468097907064,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.96875,
-      "TOP_stress": -0.04712530407835187,
-      "ALL": -0.020085009630209996,
+      "TOP_stress": -0.0471252703910442,
+      "ALL": -0.02008501743836371,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.865625,
-      "ALL_stress": -0.024004665664178096
+      "ALL_stress": -0.024004673441099227
      },
      "close_after_63": {
       "exit": "2019-12-23",
@@ -2434,16 +2439,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": 0.27536963264907555,
+      "TOP": 0.27536968088868885,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.27026815923017605,
-      "ALL": 0.2212920956405151,
+      "TOP_stress": 0.2702682072768311,
+      "ALL": 0.2212878816403489,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.21640693215290643
+      "ALL_stress": 0.216402735008724
      }
     },
     "horizons": {
@@ -2454,16 +2459,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.1318568683051351,
-      "TOP": 0.18064438896637844,
+      "TOP": 0.18064442720057738,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.17592181614254984,
-      "ALL": 0.14855118042570525,
+      "TOP_stress": 0.17592185422381212,
+      "ALL": 0.14854721037503346,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.1439569803074094
+      "ALL_stress": 0.14395302613692434
      },
      "126": {
       "exit": "2019-06-24",
@@ -2472,16 +2477,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.19131012794017188,
-      "TOP": 0.2472090587624038,
+      "TOP": 0.24720906709832552,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.24222022752618305,
-      "ALL": 0.21020794275986865,
+      "TOP_stress": 0.24222023582876118,
+      "ALL": 0.21019993892820416,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.20536711583935713
+      "ALL_stress": 0.20535914402298722
      },
      "252": {
       "exit": "2019-12-20",
@@ -2490,16 +2495,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30289162516721824,
-      "TOP": 0.38174348109903616,
+      "TOP": 0.38174349512779243,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.37621651271268447,
-      "ALL": 0.31819380148000853,
+      "TOP_stress": 0.3762165266853258,
+      "ALL": 0.31817526034476656,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.31292103155742507
+      "ALL_stress": 0.3129025645866498
      }
     },
     "top": [
@@ -2523,7 +2528,7 @@
    },
    "end_members_control": {
     "date": "2018-12-19",
-    "heat": 19.1,
+    "heat": 19.2,
     "entry": "2018-12-20",
     "names": {
      "TOP": 71,
@@ -2537,16 +2542,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": 0.43993214079556736,
+      "TOP": 0.43993217378919625,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.43417241800365036,
-      "ALL": 0.3696110070314605,
+      "TOP_stress": 0.4341724508653049,
+      "ALL": 0.3695943424257237,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.36413256849275205
+      "ALL_stress": 0.3641159705453713
      },
      "euphoria_decline": {
       "exit": "2019-12-24",
@@ -2555,16 +2560,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.3037652480256374,
-      "TOP": 0.4405323421308364,
+      "TOP": 0.4405323826117663,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.434770218535984,
-      "ALL": 0.37029406179167046,
+      "TOP_stress": 0.4347702588549903,
+      "ALL": 0.3702774584309822,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3648128910366588
+      "ALL_stress": 0.3647963540893468
      },
      "cross": {
       "exit": "2019-12-23",
@@ -2573,16 +2578,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": 0.2725050448341783,
+      "TOP": 0.2725050802290781,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.056338028169014086,
-      "TOP_stress": 0.2674150297550571,
-      "ALL": 0.20945604349579813,
+      "TOP_stress": 0.2674150650083774,
+      "ALL": 0.20945244140044306,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.03081232492997199,
-      "ALL_stress": 0.2046182241693293
+      "ALL_stress": 0.20461463648234124
      },
      "close": {
       "exit": "2019-12-23",
@@ -2591,16 +2596,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": -0.037751161887831466,
+      "TOP": -0.03775112980297634,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.971830985915493,
-      "TOP_stress": -0.04160015338357522,
-      "ALL": -0.01826408483849777,
+      "TOP_stress": -0.0416001214270594,
+      "ALL": -0.018264097969489523,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.8571428571428571,
-      "ALL_stress": -0.022191024564334434
+      "ALL_stress": -0.02219103764280227
      },
      "close_after_63": {
       "exit": "2019-12-23",
@@ -2609,16 +2614,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30402011641012683,
-      "TOP": 0.31964929204024856,
+      "TOP": 0.31964933759140923,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3143707001612578,
-      "ALL": 0.2462409600650292,
+      "TOP_stress": 0.314370745530214,
+      "ALL": 0.24623718370527256,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.24125600121971782
+      "ALL_stress": 0.24125223996538506
      }
     },
     "horizons": {
@@ -2629,16 +2634,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.1318568683051351,
-      "TOP": 0.1928118832698041,
+      "TOP": 0.19281190723647956,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.18804064051752928,
-      "ALL": 0.16085287237489387,
+      "TOP_stress": 0.1880406643883381,
+      "ALL": 0.1608493141009565,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.15620946553810655
+      "ALL_stress": 0.15620592149725068
      },
      "126": {
       "exit": "2019-06-24",
@@ -2647,16 +2652,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.19131012794017188,
-      "TOP": 0.2885097062595149,
+      "TOP": 0.28850971521439284,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.28335567259883915,
-      "ALL": 0.2410975720912112,
+      "TOP_stress": 0.2833556815178977,
+      "ALL": 0.241090399164314,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.23613318677718034
+      "ALL_stress": 0.23612604254196198
      },
      "252": {
       "exit": "2019-12-20",
@@ -2665,16 +2670,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.30289162516721824,
-      "TOP": 0.4404237502925035,
+      "TOP": 0.44042373464848517,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.4346620610645692,
-      "ALL": 0.36999065646747176,
+      "TOP_stress": 0.4346620454831268,
+      "ALL": 0.3699740219530523,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.364510699332541
+      "ALL_stress": 0.36449413135611236
      }
     },
     "top": [
@@ -2770,6 +2775,7 @@
     "SEE",
     "SIVB",
     "SYF",
+    "SYY",
     "TFC",
     "TIF",
     "TWTR",
@@ -2799,16 +2805,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": 0.4482247432059902,
+      "TOP": 0.44822473290656656,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.4424318500376684,
-      "ALL": 0.3783901330033625,
+      "TOP_stress": 0.44243183977944245,
+      "ALL": 0.3783652071820968,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3728765779959533
+      "ALL_stress": 0.3728517518778728
      },
      "euphoria_decline": {
       "exit": "2021-04-07",
@@ -2817,16 +2823,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37829754439388164,
-      "TOP": 0.44317545731856506,
+      "TOP": 0.44317543968235107,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.4374027612735554,
-      "ALL": 0.3733633925479112,
+      "TOP_stress": 0.4374027437078862,
+      "ALL": 0.37333858629260347,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3678699444821765
+      "ALL_stress": 0.3678452374517906
      },
      "cross": {
       "exit": "2021-04-06",
@@ -2835,16 +2841,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": 0.04347534100776859,
+      "TOP": 0.04347532502411298,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.07352941176470588,
-      "TOP_stress": 0.03930144382599925,
-      "ALL": 0.05882787363593448,
+      "TOP_stress": 0.039301427906278164,
+      "ALL": 0.05881800624629864,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.1111111111111111,
-      "ALL_stress": 0.05459256638518559
+      "ALL_stress": 0.05458273846506873
      },
      "close": {
       "exit": "2021-04-06",
@@ -2853,16 +2859,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": -0.02480121197573634,
+      "TOP": -0.024801222758520966,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.5294117647058824,
-      "TOP_stress": -0.028702003219224923,
-      "ALL": -0.010390868997954113,
+      "TOP_stress": -0.028702013958878465,
+      "ALL": -0.01039085285865665,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.6578947368421053,
-      "ALL_stress": -0.014349301555597006
+      "ALL_stress": -0.014349285480856669
      },
      "close_after_63": {
       "exit": "2021-04-06",
@@ -2871,16 +2877,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": 0.1709939140166677,
+      "TOP": 0.17099392881677733,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.16630994305395874,
-      "ALL": 0.07786739635023027,
+      "TOP_stress": 0.16630995779486799,
+      "ALL": 0.07786215561123233,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.07355593108493483
+      "ALL_stress": 0.07355071130887188
      }
     },
     "horizons": {
@@ -2891,16 +2897,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.028435428951318897,
-      "TOP": 0.013992264216079344,
+      "TOP": 0.013992263251671591,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.009936299223308218,
-      "ALL": -0.033322146283283983,
+      "TOP_stress": 0.00993629826275809,
+      "ALL": -0.0333267453475109,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.037188853823694384
+      "ALL_stress": -0.03719343449168284
      },
      "126": {
       "exit": "2020-08-27",
@@ -2909,16 +2915,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.17715825760017068,
-      "TOP": 0.16556487916095972,
+      "TOP": 0.16556488987224344,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.16090262431591396,
-      "ALL": 0.06631851842639797,
+      "TOP_stress": 0.16090263498435253,
+      "ALL": 0.06630908234450625,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.06205324862650982
+      "ALL_stress": 0.06204385028890783
      },
      "252": {
       "exit": "2021-03-01",
@@ -2927,16 +2933,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.31812132091027756,
-      "TOP": 0.38967334296755,
+      "TOP": 0.38967334274672294,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3841146551655073,
-      "ALL": 0.3047334490624409,
+      "TOP_stress": 0.3841146549455635,
+      "ALL": 0.3047100650063819,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2995145204955785
+      "ALL_stress": 0.29949122997565
      }
     },
     "top": [
@@ -2974,16 +2980,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": 0.49171425206107183,
+      "TOP": 0.4917142046609878,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.48574740103163616,
-      "ALL": 0.43056673706830245,
+      "TOP_stress": 0.48574735382115236,
+      "ALL": 0.43054331303069504,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.424844475853758
+      "ALL_stress": 0.42482114551220707
      },
      "euphoria_decline": {
       "exit": "2021-04-07",
@@ -2992,16 +2998,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37829754439388164,
-      "TOP": 0.4830801470439466,
+      "TOP": 0.483080111738066,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.47714783239997377,
-      "ALL": 0.4242432296818126,
+      "TOP_stress": 0.47714779723531664,
+      "ALL": 0.4242199166824167,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.4185462624714693
+      "ALL_stress": 0.4185230427239776
      },
      "cross": {
       "exit": "2021-04-06",
@@ -3010,16 +3016,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": 0.07565355294546164,
+      "TOP": 0.07565351204038245,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.06944444444444445,
-      "TOP_stress": 0.07135094304491217,
-      "ALL": 0.07075135846461444,
+      "TOP_stress": 0.07135090230345313,
+      "ALL": 0.07074207720907548,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.10989010989010989,
-      "ALL_stress": 0.06646835732234031
+      "ALL_stress": 0.06645911319178628
      },
      "close": {
       "exit": "2021-04-06",
@@ -3028,16 +3034,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": -0.02901831421448445,
+      "TOP": -0.02901835656889394,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.5555555555555556,
-      "TOP_stress": -0.03290223706592024,
-      "ALL": -0.01335769932681123,
+      "TOP_stress": -0.03290227925091226,
+      "ALL": -0.013357687335040317,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.6126373626373627,
-      "ALL_stress": -0.017304264575029787
+      "ALL_stress": -0.01730425263122591
      },
      "close_after_63": {
       "exit": "2021-04-06",
@@ -3046,16 +3052,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.37626722985549743,
-      "TOP": 0.2349266113114085,
+      "TOP": 0.2349265965345156,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.22998690981576353,
-      "ALL": 0.14605083621717113,
+      "TOP_stress": 0.2299868950979782,
+      "ALL": 0.1460459022669625,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.14146663746568797
+      "ALL_stress": 0.1414617232512604
      }
     },
     "horizons": {
@@ -3066,16 +3072,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.028435428951318897,
-      "TOP": 0.042540703001654454,
+      "TOP": 0.04254068156923281,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.03837054436816352,
-      "ALL": -0.003983602474173869,
+      "TOP_stress": 0.03837052302147146,
+      "ALL": -0.003987929575229668,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.007967664072231479
+      "ALL_stress": -0.007971973864900403
      },
      "126": {
       "exit": "2020-08-27",
@@ -3084,16 +3090,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.17715825760017068,
-      "TOP": 0.19039659219503313,
+      "TOP": 0.19039656413894446,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.18563501059737686,
-      "ALL": 0.11620649642201147,
+      "TOP_stress": 0.18563498265351241,
+      "ALL": 0.11619762168383758,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.11174167491009247
+      "ALL_stress": 0.11173283567083572
      },
      "252": {
       "exit": "2021-03-01",
@@ -3102,16 +3108,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.31812132091027756,
-      "TOP": 0.4410898318068444,
+      "TOP": 0.4410898298604678,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.4353254782555224,
-      "ALL": 0.3603211379136121,
+      "TOP_stress": 0.43532547631693125,
+      "ALL": 0.3602991677029253,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3548798588141412
+      "ALL_stress": 0.354857976484209
      }
     },
     "top": [
@@ -3191,6 +3197,7 @@
     "SEE",
     "SIVB",
     "SYF",
+    "SYY",
     "TECH",
     "TFC",
     "TWTR",
@@ -3204,7 +3211,7 @@
     "entry": "2022-03-08",
     "names": {
      "TOP": 85,
-     "ALL": 427
+     "ALL": 426
     },
     "exits": {
      "euphoria": {
@@ -3214,16 +3221,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": 0.09888822841577236,
+      "TOP": 0.09888821776150267,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.0944926799064665,
-      "ALL": 0.07172579555406605,
+      "TOP_stress": 0.09449266929481384,
+      "ALL": 0.07186898359814,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.06743889666733964
+      "ALL_stress": 0.06758151195981121
      },
      "euphoria_decline": {
       "exit": "2023-07-17",
@@ -3232,16 +3239,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.08225208487713198,
-      "TOP": 0.10458124082004219,
+      "TOP": 0.10458119890052495,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.10016292028393693,
-      "ALL": 0.07421727749340395,
+      "TOP_stress": 0.10016287853209757,
+      "ALL": 0.0743564494389893,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.0699204126889061
+      "ALL_stress": 0.0700590279472669
      },
      "cross": {
       "exit": "2023-07-14",
@@ -3250,16 +3257,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": -0.006759194299659397,
+      "TOP": -0.0067591946894419415,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.011764705882352941,
-      "TOP_stress": -0.010732153541539672,
-      "ALL": -0.0009858405901860816,
+      "TOP_stress": -0.010732153929763087,
+      "ALL": -0.001150695621381573,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.01639344262295082,
-      "ALL_stress": -0.0049818932237645774
+      "ALL_early": 0.01643192488262911,
+      "ALL_stress": -0.005146088835496029
      },
      "close": {
       "exit": "2023-07-14",
@@ -3268,16 +3275,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": 0.01620530007882899,
+      "TOP": 0.016205292855143487,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.5058823529411764,
-      "TOP_stress": 0.01214048295147674,
-      "ALL": 0.007415030158391644,
+      "TOP_stress": 0.012140475756685946,
+      "ALL": 0.007321159166210025,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.42857142857142855,
-      "ALL_stress": 0.0033853740754896276
+      "ALL_early": 0.4295774647887324,
+      "ALL_stress": 0.003291878566900501
      },
      "close_after_63": {
       "exit": "2023-07-14",
@@ -3286,16 +3293,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": -0.11254196812565821,
+      "TOP": -0.11254197415073675,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.11609179669621313,
-      "ALL": -0.07818865459595196,
+      "TOP_stress": -0.11609180269719137,
+      "ALL": -0.07853449276440627,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.0818758962829372
+      "ALL_stress": -0.08222035110010381
      }
     },
     "horizons": {
@@ -3306,16 +3313,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": -0.004396676419764267,
-      "TOP": -0.02232786103361585,
+      "TOP": -0.022327849298529587,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.026238545670959706,
-      "ALL": 0.02036935371437987,
+      "TOP_stress": -0.02623853398281375,
+      "ALL": 0.020099111405716973,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.01628788038917499
+      "ALL_stress": 0.0160187190486636
      },
      "126": {
       "exit": "2022-09-07",
@@ -3324,16 +3331,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": -0.04766246174027933,
-      "TOP": -0.045674222411770486,
+      "TOP": -0.04567420394330522,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.049491521697174204,
-      "ALL": -0.024537287159006327,
+      "TOP_stress": -0.049491503302582736,
+      "ALL": -0.024861068289720886,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.028439134100704023
+      "ALL_stress": -0.028761620108193442
      },
      "252": {
       "exit": "2023-03-09",
@@ -3342,16 +3349,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": -0.06239068659555824,
-      "TOP": -0.02529661811325047,
+      "TOP": -0.025296621343580666,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.0291954277341746,
-      "ALL": -0.007568033333348074,
+      "TOP_stress": -0.02919543095158348,
+      "ALL": -0.00761715231608912,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.011537757222335427
+      "ALL_stress": -0.011586679729342382
      }
     },
     "top": [
@@ -3379,7 +3386,7 @@
     "entry": "2022-03-08",
     "names": {
      "TOP": 88,
-     "ALL": 442
+     "ALL": 441
     },
     "exits": {
      "euphoria": {
@@ -3389,16 +3396,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": 0.13074242399163802,
+      "TOP": 0.1307424221179974,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.1262194588277007,
-      "ALL": 0.11418365152615173,
+      "TOP_stress": 0.12621945696155462,
+      "ALL": 0.11441824428264909,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.10972692138570858
+      "ALL_stress": 0.10996057577212022
      },
      "euphoria_decline": {
       "exit": "2023-07-17",
@@ -3407,16 +3414,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.08225208487713198,
-      "TOP": 0.13736910620123297,
+      "TOP": 0.13736907650137753,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.1328196343350171,
-      "ALL": 0.1181863953305628,
+      "TOP_stress": 0.13281960475396096,
+      "ALL": 0.11842053447411396,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.11371365423094507
+      "ALL_stress": 0.11394685681886045
      },
      "cross": {
       "exit": "2023-07-14",
@@ -3425,16 +3432,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": -0.001842256189498459,
+      "TOP": -0.0018422390021049354,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.011363636363636364,
-      "TOP_stress": -0.005834883164112237,
-      "ALL": 0.017288355815424563,
+      "TOP_stress": -0.005834866045468213,
+      "ALL": 0.01717054835584827,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.01809954751131222,
-      "ALL_stress": 0.01321920646946682
+      "ALL_early": 0.018140589569160998,
+      "ALL_stress": 0.013101870239256661
      },
      "close": {
       "exit": "2023-07-14",
@@ -3443,16 +3450,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": 0.01467343188611256,
+      "TOP": 0.014673442205423841,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.5,
-      "TOP_stress": 0.010614742225391428,
-      "ALL": 0.008889006813162148,
+      "TOP_stress": 0.010614752503425496,
+      "ALL": 0.008801668523189437,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.4117647058823529,
-      "ALL_stress": 0.004853454829548768
+      "ALL_early": 0.4126984126984127,
+      "ALL_stress": 0.004766465892385891
      },
      "close_after_63": {
       "exit": "2023-07-14",
@@ -3461,16 +3468,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.07809561389829578,
-      "TOP": -0.10944998998343088,
+      "TOP": -0.109449992907495,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.11301218645416201,
-      "ALL": -0.07934445276707305,
+      "TOP_stress": -0.11301218936652989,
+      "ALL": -0.07968115294657649,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.08302707126600627
+      "ALL_stress": -0.08336242464614117
      }
     },
     "horizons": {
@@ -3481,16 +3488,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": -0.004396676419764267,
-      "TOP": -0.018697612382258005,
+      "TOP": -0.018697595472503045,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.022622817999657215,
-      "ALL": 0.022099909562995956,
+      "TOP_stress": -0.022622801157541207,
+      "ALL": 0.02184278089336394,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.018011514021332692
+      "ALL_stress": 0.01775541386534863
      },
      "126": {
       "exit": "2022-09-07",
@@ -3499,16 +3506,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": -0.04766246174027933,
-      "TOP": -0.041579612953301905,
+      "TOP": -0.041579598168685075,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.04541329066012825,
-      "ALL": -0.015523267074757525,
+      "TOP_stress": -0.04541327593464983,
+      "ALL": -0.01581559854197637,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": -0.019461170060663918
+      "ALL_stress": -0.019752332203185556
      },
      "252": {
       "exit": "2023-03-09",
@@ -3517,16 +3524,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": -0.06239068659555824,
-      "TOP": -0.00829710301374121,
+      "TOP": -0.008297101524124346,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": -0.012263910626929109,
-      "ALL": 0.01522078031958028,
+      "TOP_stress": -0.0122639091432707,
+      "ALL": 0.015225005487577135,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.011159901267319052
+      "ALL_stress": 0.01116410953466085
      }
     },
     "top": [
@@ -3579,6 +3586,7 @@
     "PARA",
     "RF",
     "SYF",
+    "SYY",
     "TECH",
     "TFC",
     "WBA",
@@ -3590,98 +3598,104 @@
     "entry": "2025-04-07",
     "names": {
      "TOP": 90,
-     "ALL": 453
+     "ALL": 452
     },
     "exits": {
      "euphoria": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
-      "unresolved": {},
+      "unresolved": {
+       "MKTX": "2026-12-18"
+      },
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.2918857721399434,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.31247361745013624,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.2892994142377613,
-      "ALL": 0.4489768915975269,
+      "TOP_stress": 0.30984604264042626,
+      "ALL": null,
       "ALL_cash": 0,
-      "ALL_unresolved": 0,
+      "ALL_unresolved": 1,
       "ALL_early": 0.0,
-      "ALL_stress": 0.44607603695969406
+      "ALL_stress": null
      },
      "euphoria_decline": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
-      "unresolved": {},
+      "unresolved": {
+       "MKTX": "2026-12-18"
+      },
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.2918857721399434,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.31247361745013624,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.2892994142377613,
-      "ALL": 0.4489768915975269,
+      "TOP_stress": 0.30984604264042626,
+      "ALL": null,
       "ALL_cash": 0,
-      "ALL_unresolved": 0,
+      "ALL_unresolved": 1,
       "ALL_early": 0.0,
-      "ALL_stress": 0.44607603695969406
+      "ALL_stress": null
      },
      "cross": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
-      "unresolved": {},
+      "unresolved": {
+       "MKTX": "2026-12-18"
+      },
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.20771675803461365,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.2076405981124481,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.1,
-      "TOP_stress": 0.20296587947498407,
-      "ALL": 0.2956026025893325,
+      "TOP_stress": 0.20288987204460796,
+      "ALL": null,
       "ALL_cash": 0,
-      "ALL_unresolved": 0,
-      "ALL_early": 0.05077262693156733,
-      "ALL_stress": 0.2905816751188949
+      "ALL_unresolved": 1,
+      "ALL_early": 0.05088495575221239,
+      "ALL_stress": null
      },
      "close": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.12221973379441697,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.12213920413206766,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.7777777777777778,
-      "TOP_stress": 0.11777262944748244,
-      "ALL": 0.07007770966317568,
+      "TOP_stress": 0.11769226103838215,
+      "ALL": 0.07016996538023579,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.8211920529801324,
-      "ALL_stress": 0.06580570180685888
+      "ALL_early": 0.8207964601769911,
+      "ALL_stress": 0.06589757483070473
      },
      "close_after_63": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.22984549472563492,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.229764972573011,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.22496788776634086,
-      "ALL": 0.30091298610383804,
+      "TOP_stress": 0.2248875268369271,
+      "ALL": 0.3019962766704851,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.29576280622760004
+      "ALL_stress": 0.2968431096292577
      }
     },
     "horizons": {
@@ -3692,16 +3706,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.23477495369717327,
-      "TOP": 0.22737153447054329,
+      "TOP": 0.22737151221359436,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.222462053251981,
-      "ALL": 0.1950002858077633,
+      "TOP_stress": 0.22246203108405976,
+      "ALL": 0.195198273425487,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.19022028945410777
+      "ALL_stress": 0.19041748512215412
      },
      "126": {
       "exit": "2025-10-07",
@@ -3710,16 +3724,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.3237527539438676,
-      "TOP": 0.23913514753573734,
+      "TOP": 0.23913513583644103,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.23417861191206293,
-      "ALL": 0.237915116187164,
+      "TOP_stress": 0.2341786002595638,
+      "ALL": 0.23807343498524344,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.232963460683994
+      "ALL_stress": 0.2331211462075157
      },
      "252": {
       "exit": "2026-04-09",
@@ -3728,16 +3742,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.3454526466685084,
-      "TOP": 0.17554765372932038,
+      "TOP": 0.17554764875773557,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.1708454678260122,
-      "ALL": 0.33601121138077544,
+      "TOP_stress": 0.17084546287431374,
+      "ALL": 0.33650674811100323,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.33066717189000133
+      "ALL_stress": 0.3311607264752943
      }
     },
     "top": [
@@ -3764,99 +3778,99 @@
     "heat": 5.8,
     "entry": "2025-04-07",
     "names": {
-     "TOP": 92,
-     "ALL": 460
+     "TOP": 91,
+     "ALL": 459
     },
     "exits": {
      "euphoria": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.33911009899235023,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.369355657500138,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3364291978932664,
-      "ALL": 0.5351101159285621,
+      "TOP_stress": 0.36661420473236994,
+      "ALL": 0.5493262659453239,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.5320368224031796
+      "ALL_stress": 0.546224511659147
      },
      "euphoria_decline": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.33911009899235023,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.369355657500138,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.3364291978932664,
-      "ALL": 0.5351101159285621,
+      "TOP_stress": 0.36661420473236994,
+      "ALL": 0.5493262659453239,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.5320368224031796
+      "ALL_stress": 0.546224511659147
      },
      "cross": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.2784087749244891,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.28072012436588406,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
-      "TOP_early": 0.10869565217391304,
-      "TOP_stress": 0.27338025805331906,
-      "ALL": 0.37500966950121883,
+      "TOP_early": 0.10989010989010989,
+      "TOP_stress": 0.27568353980165805,
+      "ALL": 0.3762959645522081,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.05217391304347826,
-      "ALL_stress": 0.36966103664912564
+      "ALL_early": 0.05228758169934641,
+      "ALL_stress": 0.37094384083792803
      },
      "close": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.11830294859945745,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.11865395114111356,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
-      "TOP_early": 0.8043478260869565,
-      "TOP_stress": 0.11387060333216133,
-      "ALL": 0.07973151607848057,
+      "TOP_early": 0.8131868131868132,
+      "TOP_stress": 0.11422049180118891,
+      "ALL": 0.07984339515885686,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
-      "ALL_early": 0.8217391304347826,
-      "ALL_stress": 0.07542076675072955
+      "ALL_early": 0.8213507625272332,
+      "ALL_stress": 0.07553218457787327
      },
      "close_after_63": {
-      "exit": "2026-12-17",
-      "sessions": 427,
+      "exit": "2026-12-18",
+      "sessions": 428,
       "open": true,
       "unresolved": {},
       "conversions": [],
-      "SPX": 0.420199219232277,
-      "TOP": 0.31054416751483327,
+      "SPX": 0.4408669560070866,
+      "TOP": 0.313007710285531,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.30534285814238077,
-      "ALL": 0.39189675846015265,
+      "TOP_stress": 0.3077968366880009,
+      "ALL": 0.39316174810128934,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.3863818302331127
+      "ALL_stress": 0.3876430836139592
      }
     },
     "horizons": {
@@ -3867,16 +3881,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.23477495369717327,
-      "TOP": 0.25782607829371845,
+      "TOP": 0.25931309125067153,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.25279477902192565,
-      "ALL": 0.22152965811690348,
+      "TOP_stress": 0.25427584393301084,
+      "ALL": 0.22178242317054275,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.2166435443803414
+      "ALL_stress": 0.21689529837477925
      },
      "126": {
       "exit": "2025-10-07",
@@ -3885,16 +3899,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.3237527539438676,
-      "TOP": 0.281519625750432,
+      "TOP": 0.28411285153275195,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.2763935523837763,
-      "ALL": 0.28852800212044405,
+      "TOP_stress": 0.2789764052733607,
+      "ALL": 0.28879417308521527,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.28337389527639795
+      "ALL_stress": 0.28363900155837696
      },
      "252": {
       "exit": "2026-04-09",
@@ -3903,16 +3917,16 @@
       "unresolved": {},
       "conversions": [],
       "SPX": 0.3454526466685084,
-      "TOP": 0.25224287681706864,
+      "TOP": 0.2586620674589144,
       "TOP_cash": 0,
       "TOP_unresolved": 0,
       "TOP_early": 0.0,
-      "TOP_stress": 0.24723391032880485,
-      "ALL": 0.44194453215594126,
+      "TOP_stress": 0.2536274242338114,
+      "ALL": 0.44266330038233614,
       "ALL_cash": 0,
       "ALL_unresolved": 0,
       "ALL_early": 0.0,
-      "ALL_stress": 0.4361767598066485
+      "ALL_stress": 0.4368926529630186
      }
     },
     "top": [
@@ -3953,73 +3967,73 @@
   "exits": {
    "euphoria": {
     "n": 6,
-    "paired": 6,
-    "TOP": 0.31337468905201465,
-    "ALL": 0.3279417946784163,
-    "SPX": 0.28582813783218447,
-    "top_minus_all": -0.014567105626401622,
+    "paired": 5,
+    "TOP": 0.3154413336754354,
+    "ALL": null,
+    "SPX": 0.28927276062798607,
+    "top_minus_all": null,
     "top_wins": 3,
     "top_early": 0.0,
     "all_early": 0.0,
-    "sessions": 326.6666666666667
+    "sessions": 326.8333333333333
    },
    "euphoria_decline": {
     "n": 6,
-    "paired": 6,
-    "TOP": 0.3131829521413951,
-    "ALL": 0.3274677882601474,
-    "SPX": 0.28702979528511974,
-    "top_minus_all": -0.014284836118752336,
+    "paired": 5,
+    "TOP": 0.3152495850841765,
+    "ALL": null,
+    "SPX": 0.29047441808092134,
+    "top_minus_all": null,
     "top_wins": 3,
     "top_early": 0.0,
     "all_early": 0.0,
-    "sessions": 327.5
+    "sessions": 327.6666666666667
    },
    "cross": {
     "n": 6,
-    "paired": 6,
-    "TOP": 0.11845924245989252,
-    "ALL": 0.13598185741733762,
-    "SPX": 0.28582813783218447,
-    "top_minus_all": -0.01752261495744512,
+    "paired": 5,
+    "TOP": 0.1184219273948756,
+    "ALL": null,
+    "SPX": 0.28927276062798607,
+    "top_minus_all": null,
     "top_wins": 2,
     "top_early": 0.047730641434271366,
-    "all_early": 0.0424217457657138,
-    "sessions": 326.6666666666667
+    "all_early": 0.04246117520081252,
+    "sessions": 326.8333333333333
    },
    "close": {
     "n": 6,
     "paired": 6,
-    "TOP": 0.015106011575930023,
-    "ALL": 0.019283306454926114,
-    "SPX": 0.28582813783218447,
-    "top_minus_all": -0.004177294878996089,
+    "TOP": 0.015028567480437129,
+    "ALL": 0.019336428602650366,
+    "SPX": 0.28927276062798607,
+    "top_minus_all": -0.004307861122213235,
     "top_wins": 2,
-    "top_early": 0.6803828873489781,
-    "all_early": 0.7018807205623013,
-    "sessions": 326.6666666666667
+    "top_early": 0.6797026152401345,
+    "all_early": 0.7019539462014898,
+    "sessions": 326.8333333333333
    },
    "close_after_63": {
     "n": 6,
     "paired": 6,
-    "TOP": 0.14059877488514783,
-    "ALL": 0.141039377131496,
-    "SPX": 0.28582813783218447,
-    "top_minus_all": -0.0004406022463481589,
+    "TOP": 0.14046993346639663,
+    "ALL": 0.14115436498270229,
+    "SPX": 0.28927276062798607,
+    "top_minus_all": -0.0006844315163056514,
     "top_wins": 3,
     "top_early": 0.0,
     "all_early": 0.0,
-    "sessions": 326.6666666666667
+    "sessions": 326.8333333333333
    }
   },
   "horizons": {
    "63": {
     "n": 6,
     "paired": 6,
-    "TOP": 0.0991735292134389,
-    "ALL": 0.10131646665153408,
+    "TOP": 0.09889690924647143,
+    "ALL": 0.1013299759398913,
     "SPX": 0.10335223218682525,
-    "top_minus_all": -0.002142937438095178,
+    "top_minus_all": -0.0024330666934198855,
     "top_wins": 2,
     "top_early": 0.0,
     "all_early": 0.0,
@@ -4028,10 +4042,10 @@
    "126": {
     "n": 6,
     "paired": 6,
-    "TOP": 0.12299383733311937,
-    "ALL": 0.12638367633459913,
+    "TOP": 0.12305110668683711,
+    "ALL": 0.12642042791245167,
     "SPX": 0.13922153182557293,
-    "top_minus_all": -0.003389839001479753,
+    "top_minus_all": -0.003369321225614555,
     "top_wins": 3,
     "top_early": 0.0,
     "all_early": 0.0,
@@ -4040,22 +4054,22 @@
    "252": {
     "n": 6,
     "paired": 6,
-    "TOP": 0.250541835193354,
-    "ALL": 0.2722883718165947,
+    "TOP": 0.25005628118789053,
+    "ALL": 0.2721943625611331,
     "SPX": 0.21195930497469306,
-    "top_minus_all": -0.021746536623240737,
+    "top_minus_all": -0.022138081373242524,
     "top_wins": 3,
     "top_early": 0.0,
     "all_early": 0.0,
     "sessions": 252.0
    }
   },
-  "helps": false
+  "helps": null
  },
  "coverage": {
   "sec_calls": 613,
   "sec_failures": 0,
-  "symbols_wanted": 2281,
-  "priced": 2281
+  "symbols_wanted": 2279,
+  "priced": 2279
  }
 }
