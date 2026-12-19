@@ -7,7 +7,7 @@
  "entry": 728.3200073242188,
  "bought": "2026-11-27",
  "bought_signal": "2026-11-25",
- "signal": "2026-11-25",
+ "signal": "2026-12-18",
  "hold_until": null,
  "trades": [
   {
@@ -77,15 +77,19 @@
   {
    "date": "2026-12-17",
    "equity": 9864.08
+  },
+  {
+   "date": "2026-12-18",
+   "equity": 9977.24
   }
  ],
  "experimental": true,
  "note": "Failed the 3-period rule (2010-2019 below buy and hold); 20/20 starts and 0% placebo beat it.",
  "start": "2026-11-27",
  "oscillator": {
-  "date": "2026-12-17",
-  "value": -21.9,
+  "date": "2026-12-18",
+  "value": 12.7,
   "level": -88.6
  },
- "updated": "2026-12-19T01:39+00:00"
+ "updated": "2026-12-19T02:41+00:00"
 }
