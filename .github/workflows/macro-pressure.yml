@@ -1,0 +1,84 @@
+name: Daily macro pressure watch
+
+on:
+  schedule:
+    - cron: '37 21 * * 1-5' # UTC; sources can lag the US close by one session.
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'macro_pressure*.py'
+      - 'macro-pressure-panel.js'
+      - 'test_macro_pressure*'
+      - '.github/workflows/macro-pressure.yml'
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_macro_pressure
+      - run: node --test test_macro_pressure_panel.cjs
+
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    concurrency:
+      group: macro-pressure-feed
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Evaluate and publish only the dated alert state
+        shell: bash
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/macro-pressure-data
+          previous="$RUNNER_TEMP/macro-pressure-previous.json"
+          next="$RUNNER_TEMP/macro-pressure-next.json"
+          rc=0
+          remote=$(git ls-remote --exit-code origin "$ref") || rc=$?
+          parent=()
+          prior=()
+          if [ "$rc" -eq 0 ]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            head=$(git rev-parse FETCH_HEAD)
+            test "$head" = "${remote%%$'\t'*}"
+            git show "$head:latest.json" > "$previous"
+            parent=(-p "$head")
+            prior=(--previous "$previous")
+          elif [ "$rc" -ne 2 ]; then
+            echo "::error::Could not verify the current alert snapshot."
+            exit "$rc"
+          fi
+          python3 macro_pressure.py "${prior[@]}" --output "$next"
+          if ! cmp -s "$previous" "$next"; then
+            blob=$(git hash-object -w "$next")
+            tree=$(printf '100644 blob %s\tlatest.json\n' "$blob" | git mktree)
+            commit=$(git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit-tree "$tree" "${parent[@]}" -m 'Refresh dated macro pressure state')
+            git push origin "$commit:$ref"
+          fi
+          python3 - "$next" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          from pathlib import Path
+          row = json.loads(Path(sys.argv[1]).read_text())
+          print(f"**Macro pressure:** {row['status']} · common observation {row['as_of'] or 'not verified'}")
+          if row['status'] == 'ok':
+              print(f"\n**State:** {row['state']}")
+              if row['last_event']:
+                  print(f"\n**Last confirmed transition:** {row['last_event']['kind']} · {row['last_event']['date']}")
+          PY

@@ -430,3 +430,29 @@ paper test.
 | `docs/archive/` | Applied patches and their write-ups, kept for reference |
 
 Not investment advice.
+
+## Macro pressure alert (Market Monitor)
+
+The Market Monitor (DE/EN/ES) and Tradingdesk show the same dated, observational
+alert. InvestorAce's [daily update](.github/workflows/macro-pressure.yml) runs
+weekdays around 21:37 UTC, with manual dispatch, and writes only the composite
+status to `macro-pressure-data:latest.json`. This branch is separate from site
+deployments and trading/model histories. Missing, stale, and malformed readings
+never become current signals. GitHub may delay scheduled starts; the publication
+date is the common **observation** date, not the action's run time.
+
+Each comparison uses five prior joint sessions, without forward-filling.
+Pressure needs two consecutive joint dates with USD vs EUR up at least 1%,
+the US 10Y real yield up at least 15 bp and the HY spread wider by at least 25 bp.
+After pressure, two consecutive dates with at least two of these changes at
+or below zero confirm relief. A neutral day does not clear a confirmed state.
+This is a fixed monitoring heuristic, not a validated trading rule.
+
+Sources: [ECB USD per EUR](https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A),
+[FRED 10-year real yield](https://fred.stlouisfed.org/series/DFII10), and the
+[FRED ICE HY OAS](https://fred.stlouisfed.org/series/BAMLH0A0HYM2). Raw ICE levels,
+changes and histories are not published or written to Git or Actions artifacts.
+If unauthenticated FRED downloads fail on the runner, set an optional repository
+Actions secret named `FRED_API_KEY`; do not commit a key. The public card shows
+unavailable if none of the supported official downloads can be verified.
+No trades, emails, issues or changes to the existing OFR credit signal.
