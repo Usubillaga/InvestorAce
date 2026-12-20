@@ -101,14 +101,20 @@ def stock_risk(row, backtest):
     return base, 'stage'
 
 
+def risk_color(rate):
+    """Green below 6 %, amber below 15 %, red from there: the colour follows the number."""
+    return '#3fb950' if rate < 0.06 else '#d29922' if rate < 0.15 else '#f85149'
+
+
 def _row(r, vb_name):
     e = html.escape
     color = LABEL_COLOR.get(r['label'], '#6e7681')
     score = '' if r['score'] is None else f"{r['score']:.1f}"
     risk = '' if r['risk'] is None else f"{100 * r['risk']:.0f} %"
+    tone = '' if r['risk'] is None else f' style="color:{risk_color(r["risk"])}"'
     weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} sem" + (' ↑' if r['bounce'] else '')
     return (f'<div class="row"><b>{e(r["t"])}</b><span style="color:{color}">{e(r["label"] or "sin etiqueta")}</span>'
-            f'<span class="sc">{score}</span><span class="rk" title="{e(vb_name.get(r["vb"], ""))}">{risk}</span>'
+            f'<span class="sc">{score}</span><span class="rk"{tone} title="{e(vb_name.get(r["vb"], ""))}">{risk}</span>'
             f'<span class="wk">{weeks}</span></div>')
 
 
