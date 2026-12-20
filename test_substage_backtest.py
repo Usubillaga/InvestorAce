@@ -99,6 +99,18 @@ class FlatZoneTest(unittest.TestCase):
         self.assertEqual(st['stage'].iloc[-1], 5)
 
 
+class VolumeTest(unittest.TestCase):
+    def test_up_down_ratio_and_labels(self):
+        c = weeks([10 + (i % 2) for i in range(30)])                  # alternating up and down weeks
+        heavy_up = weeks([3.0 if i % 2 else 1.0 for i in range(30)])  # up weeks carry three times the volume
+        self.assertEqual(sb.ad_label(sb.up_down(c, heavy_up).iloc[-1]), 'A')
+        heavy_down = weeks([1.0 if i % 2 else 3.0 for i in range(30)])
+        self.assertEqual(sb.ad_label(sb.up_down(c, heavy_down).iloc[-1]), 'D')
+        self.assertEqual(sb.ad_label(1.0), 'N')
+        self.assertIsNone(sb.ad_label(float('nan')))
+        self.assertEqual(sb.ad_label(float('inf')), 'A')
+
+
 class StudyTest(unittest.TestCase):
     def test_terciles(self):
         self.assertEqual(list(sb.terciles([3, 1, 2, None])), ['H', 'L', 'M', None])
@@ -111,7 +123,8 @@ class StudyTest(unittest.TestCase):
         rng = np.random.default_rng(1)
         weeklies = {f'S{i}': weeks(np.exp(np.cumsum(rng.normal(0.002, 0.02 + 0.01 * (i % 3), 1000))) * 10)
                     for i in range(12)}
-        r = sb.study(sb.panel(weeklies))
+        volumes = {k: weeks(rng.uniform(1e5, 2e5, 1000)) for k in weeklies}
+        r = sb.study(sb.panel(weeklies, volumes))
         self.assertEqual(r['assets'], 12)
         self.assertIn('vol_passes', r)
         self.assertIn('H', r['risk']['grid']['4l'])
@@ -119,6 +132,10 @@ class StudyTest(unittest.TestCase):
         self.assertIn('Safest combination', sb.report(r))
         self.assertLess(r['cutoffs']['low_mid'], r['cutoffs']['mid_high'])
         self.assertEqual(len(r['combos']), 30)
+        self.assertGreater(r['ad']['obs'], 0)
+        self.assertIn('ad_passes', r)
+        self.assertIn('Accumulation and distribution', sb.report(r))
+        self.assertIn('No volume data', sb.report(sb.study(sb.panel(weeklies))))
 
     def test_combo_test_passes_when_the_order_holds(self):
         cells = {f'c{i}': dict(obs=500, crash=i / 100) for i in range(12)}

@@ -29,8 +29,9 @@ LABEL_COLOR = {'Strong Buy': '#2ea043', 'Buy': '#3fb950', 'Hold Positive': '#9aa
 THIN = 0.01                     # sub-stages under 1% of the backtest's observations get a "few data" note
 
 
-def current(close):
-    """dict(code, weeks, capped, bounce, vol) for the last completed week, or None without 44 weeks of data.
+def current(close, volume=None):
+    """dict(code, weeks, capped, bounce, vol, ud, ad) for the last completed week, or None without 44 weeks of data.
+    ud/ad: 13-week up/down volume ratio and its class (A, N, D), None without volume.
     capped: the run starts with the series, so the stock may have been in the stage longer."""
     st = sb.stages(close)
     if not len(st) or st['code'].iloc[-1] is None:
@@ -38,16 +39,21 @@ def current(close):
     known = int(st['code'].notna().sum())
     weeks = int(st['weeks'].iloc[-1])
     vol = sb.volatility(close).iloc[-1]
+    ud = sb.up_down(close, volume).iloc[-1] if volume is not None else None
+    ad = sb.ad_label(ud) if ud is not None else None
+    ud = None if ud is None or pd.isna(ud) else (99.0 if ud == float('inf') else round(float(ud), 3))
     return dict(code=st['code'].iloc[-1], weeks=weeks, capped=weeks >= known, bounce=bool(st['bounce'].iloc[-1]),
-                vol=None if pd.isna(vol) else round(float(vol), 5))
+                vol=None if pd.isna(vol) else round(float(vol), 5), ud=ud, ad=ad)
 
 
-def snapshot(weeklies):
-    """{ticker: weekly closes} -> the risk-view file: each stock's sub-stage now and its volatility tercile."""
+def snapshot(weeklies, volumes=None):
+    """{ticker: weekly closes} (+ weekly volumes) -> the risk-view file: each stock's sub-stage now, its volatility
+    tercile and its accumulation/distribution class."""
     rows, missing, weeks = {}, [], set()
+    volumes = volumes or {}
     for ticker, w in sorted(weeklies.items()):
         w = w.dropna() if w is not None else w
-        now = current(w) if w is not None and len(w) else None
+        now = current(w, volumes.get(ticker)) if w is not None and len(w) else None
         if now is None:
             missing.append(ticker)
             continue
@@ -56,7 +62,7 @@ def snapshot(weeklies):
     tickers = sorted(rows)
     for ticker, b in zip(tickers, sb.terciles([rows[t]['vol'] for t in tickers])):
         rows[ticker]['vb'] = b
-    return dict(schema='risk-view-v3', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    return dict(schema='risk-view-v4', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                 week=max(weeks) if weeks else None, rows=rows, missing=missing)
 
 
@@ -68,8 +74,10 @@ def fetch(root=ROOT, log=print):
     raw = yf.download(sorted(set(symbols.values())), period='3y', auto_adjust=True, progress=False, threads=False,
                       group_by='ticker')
     have = set(raw.columns.get_level_values(0)) if not raw.empty else set()
-    out = snapshot({t: weekly(raw[y][['Open', 'High', 'Low', 'Close', 'Volume']])['Close'] if y in have else None
-                    for t, y in symbols.items()})
+    bars = {t: weekly(raw[y][['Open', 'High', 'Low', 'Close', 'Volume']]) if y in have else None
+            for t, y in symbols.items()}
+    out = snapshot({t: None if b is None else b['Close'] for t, b in bars.items()},
+                   {t: b['Volume'] for t, b in bars.items() if b is not None})
     path = Path(root) / DATA
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
@@ -86,13 +94,17 @@ def _load(path):
 
 def stock_risk(row, backtest):
     """(crash rate, source) for one stock: its sub-stage x volatility tercile cell when the backtest found that
-    volatility separates crash risk and the cell is large enough; otherwise the sub-stage's rate."""
+    volatility separates crash risk and the cell is large enough, plus its accumulation/distribution class's measured
+    difference when that test passed too; otherwise the sub-stage's rate."""
     subs = backtest.get('test13', {}).get('subs', {})
     code = row.get('code')
     base = (subs.get(code) or {}).get('crash')
     cell = ((backtest.get('risk') or {}).get('grid', {}).get(code) or {}).get(row.get('vb')) or {}
     min_cell = (backtest.get('rule') or {}).get('min_cell', sb.MIN_CELL)
     if backtest.get('vol_passes') and cell.get('crash') is not None and cell.get('obs', 0) >= min_cell:
+        lift = ((backtest.get('ad') or {}).get('lift') or {}).get(row.get('ad'))
+        if backtest.get('ad_passes') and lift is not None:
+            return min(1.0, max(0.0, cell['crash'] + lift)), 'cell+ad'
         return cell['crash'], 'cell'
     return base, 'stage'
 
@@ -102,6 +114,15 @@ LANGS = ('en', 'de', 'es')
 LANG_NAME = {'en': 'English', 'de': 'Deutsch', 'es': 'Español'}
 T = {
     'en': dict(
+        ad_title='Bases and tops with volume (accumulation / distribution)',
+        base_acc='Base + accumulation',
+        base_dist='Base + distribution',
+        top_acc='Top + accumulation',
+        top_dist='Top + distribution',
+        none='none',
+        ad_note='A = accumulation, D = distribution: volume of up weeks over volume of down weeks in the last 13 weeks, A at 1.2 or more, D at 0.83 or less. Base = stage 1, top = stage 3.',
+        ad_pass='In the backtest, distribution adds crash risk beyond stage and volatility (D minus A {spread} points, t {t}); the risk column includes it.',
+        ad_fail='In the backtest, distribution does not add crash risk beyond stage and volatility (D minus A {spread} points, t {t}); the mark is a description only and the risk column ignores it.',
         side='sideways',
         title='Universe by crash risk (Weinstein sub-stage)', tab='Crash risk',
         stage='Stage', early='early', late='late', few='few data', no_label='no label',
@@ -125,6 +146,15 @@ T = {
               '3e': 'Top starting', '3l': 'Long top', '4e': 'Decline just started', '4l': 'Long decline'},
         vb={'L': 'low vol.', 'M': 'mid vol.', 'H': 'high vol.'}),
     'de': dict(
+        ad_title='Basen und Tops mit Volumen (Akkumulation / Distribution)',
+        base_acc='Basis + Akkumulation',
+        base_dist='Basis + Distribution',
+        top_acc='Top + Akkumulation',
+        top_dist='Top + Distribution',
+        none='keine',
+        ad_note='A = Akkumulation, D = Distribution: Volumen der Aufwärtswochen geteilt durch Volumen der Abwärtswochen der letzten 13 Wochen, A ab 1,2, D bis 0,83. Basis = Phase 1, Top = Phase 3.',
+        ad_pass='Im Backtest fügt Distribution über Phase und Volatilität hinaus Absturzrisiko hinzu (D minus A {spread} Punkte, t {t}); die Risikospalte berücksichtigt das.',
+        ad_fail='Im Backtest fügt Distribution über Phase und Volatilität hinaus kein Absturzrisiko hinzu (D minus A {spread} Punkte, t {t}); die Markierung ist nur Beschreibung, die Risikospalte ignoriert sie.',
         side='seitwärts',
         title='Universum nach Absturzrisiko (Weinstein-Unterphase)', tab='Absturzrisiko',
         stage='Phase', early='früh', late='spät', few='wenige Daten', no_label='kein Label',
@@ -149,6 +179,15 @@ T = {
               '4l': 'Langer Abwärtstrend'},
         vb={'L': 'Vol. niedrig', 'M': 'Vol. mittel', 'H': 'Vol. hoch'}),
     'es': dict(
+        ad_title='Bases y techos con volumen (acumulación / distribución)',
+        base_acc='Base + acumulación',
+        base_dist='Base + distribución',
+        top_acc='Techo + acumulación',
+        top_dist='Techo + distribución',
+        none='ninguna',
+        ad_note='A = acumulación, D = distribución: volumen de las semanas alcistas entre volumen de las semanas bajistas de las últimas 13 semanas, A desde 1,2, D hasta 0,83. Base = fase 1, techo = fase 3.',
+        ad_pass='En el backtest, la distribución añade riesgo de desplome más allá de fase y volatilidad (D menos A {spread} puntos, t {t}); la columna de riesgo lo incluye.',
+        ad_fail='En el backtest, la distribución no añade riesgo de desplome más allá de fase y volatilidad (D menos A {spread} puntos, t {t}); la marca es solo descriptiva y la columna de riesgo no la usa.',
         side='lateral',
         title='Universo por riesgo de desplome (subfase de Weinstein)', tab='Riesgo de desplome',
         stage='Fase', early='inicial', late='final', few='pocos datos', no_label='sin etiqueta',
@@ -227,6 +266,30 @@ def matrix(backtest, today=None, lang='en'):
             f'<p class="d">{e(limits)}{e(safest)}</p></div>')
 
 
+AD_COLOR = {'A': '#3fb950', 'D': '#f85149'}
+
+
+def zones_box(rows, backtest, lang='en'):
+    """Bases and tops split by accumulation / distribution, with the backtest's verdict; '' without A/D data."""
+    e, t = html.escape, T[lang]
+    if not any(r.get('ad') for r in rows.values()):
+        return ''
+    groups = (('1', 'A', 'base_acc'), ('1', 'D', 'base_dist'), ('3', 'D', 'top_dist'), ('3', 'A', 'top_acc'))
+    items = ''
+    for stage, ad, key in groups:
+        names = sorted(k for k, r in rows.items() if (r.get('code') or ' ')[0] == stage and r.get('ad') == ad)
+        color = AD_COLOR[ad]
+        items += (f'<p class="d"><b style="color:{color}">{e(t[key])}</b> ({len(names)}): '
+                  f'{e(", ".join(names)) if names else e(t["none"])}</p>')
+    a = backtest.get('ad') or {}
+    verdict = ''
+    if a.get('spread') is not None:
+        verdict = (t['ad_pass'] if backtest.get('ad_passes') else t['ad_fail']).format(
+            spread=f"{100 * a['spread']:+.1f}", t=f"{a.get('spread_t') or 0:.1f}")
+    return (f'<div class="mx"><h3>{e(t["ad_title"])}</h3>{items}'
+            f'<p class="d">{e(t["ad_note"])} {e(verdict)}</p></div>')
+
+
 def today_cutoffs(rows):
     """(top of the low tercile, top of the mid tercile) this week, annualised; None without all three terciles."""
     top = {}
@@ -250,7 +313,9 @@ def _row(r, lang):
     vol = '' if r.get('vol') is None else f"{100 * r['vol'] * 52 ** 0.5:.0f} %"
     vtone = VB_COLOR.get(r['vb'], '#9aa0a6')
     weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} {t['weeks']}" + (' ↑' if r['bounce'] else '')
-    return (f'<div class="row"><b>{e(r["t"])}</b><span style="color:{color}">{e(r["label"] or t["no_label"])}</span>'
+    ad = r.get('ad')
+    mark = f'<i class="ad" style="color:{AD_COLOR[ad]}">{ad}</i>' if ad in AD_COLOR else ''
+    return (f'<div class="row"><b>{e(r["t"])}{mark}</b><span style="color:{color}">{e(r["label"] or t["no_label"])}</span>'
             f'<span class="sc">{score}</span><span class="rk"{tone} title="{e(t["vb"].get(r["vb"], ""))}">{risk}</span>'
             f'<span class="vo" style="color:{vtone}">{vol}</span><span class="wk">{e(weeks)}</span></div>')
 
@@ -273,7 +338,7 @@ def render(data, backtest, record, lang='en'):
         risk, _ = stock_risk(row, backtest)
         groups[row['code']].append(dict(t=ticker, label=op.get('label'), score=score, weeks=row.get('weeks'),
                                         capped=row.get('capped'), bounce=row.get('bounce'), vb=row.get('vb'),
-                                        vol=row.get('vol'), risk=risk))
+                                        vol=row.get('vol'), ad=row.get('ad'), risk=risk))
     lo, hi = subs[order[0]]['crash'], subs[order[-1]]['crash']
     head = ''.join(f'<span class="{c}">{e(h)}</span>' for c, h in zip(('', '', 'sc', 'rk', 'vo', 'wk'), t['cols']))
     sections = []
@@ -296,7 +361,7 @@ def render(data, backtest, record, lang='en'):
     foot = (e(t['foot_risk']) + ' ' + e(t['note_cell'] if per_stock else t['note_stage']) + '<br>'
             + e(t['foot_stage']) + '<br>'
             + (e(t['missing'].format(names=', '.join(missing))) + '<br>' if missing else '') + e(t['only']))
-    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}'
+    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}{zones_box(rows, backtest, lang)}'
             f'<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
     return _page(body, sub, lang)
 
@@ -326,8 +391,8 @@ def _page(body, sub, lang='en'):
             '.pr{background:#3a414b;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;'
             'justify-content:center;font-size:13px}.d{color:#c9d1d9;font-size:12.5px;margin:5px 0}'
             '.bar{height:5px;background:#30363d;border-radius:3px;margin:6px 0 8px}.bar div{height:5px;border-radius:3px}'
-            '.row{display:grid;grid-template-columns:52px 1fr 30px 38px 40px 60px;font-size:12.5px;padding:3px 0;'
-            'border-bottom:1px solid #30363d}.hd{color:#9aa0a6;font-size:11px}.rk{text-align:right;color:#f0b37e}.sc{text-align:right;color:#c9d1d9}.wk{text-align:right;color:#9aa0a6}.vo{text-align:right}'
+            '.row{display:grid;grid-template-columns:64px 1fr 30px 38px 40px 60px;font-size:12.5px;padding:3px 0;'
+            'border-bottom:1px solid #30363d}.hd{color:#9aa0a6;font-size:11px}.rk{text-align:right;color:#f0b37e}.sc{text-align:right;color:#c9d1d9}.wk{text-align:right;color:#9aa0a6}.vo{text-align:right}.ad{font-style:normal;font-size:10px;margin-left:3px;vertical-align:super}'
             '.mx{max-width:1568px;margin:8px auto;padding:10px 14px;background:#262b32;border-radius:10px}'
             '.mx h3{margin:0 0 6px;font-size:15px}.mx table{border-collapse:collapse;font-size:13px}'
             '.mx th,.mx td{padding:4px 12px;text-align:right;border-bottom:1px solid #30363d}.mx th:first-child{text-align:left}'

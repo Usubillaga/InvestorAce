@@ -60,6 +60,8 @@ RHO_PASS, T_PASS = 0.6, 2.0
 MIN_CELL = 200                  # stock-weeks a sub-stage x tercile cell needs before the site shows its rate
 NAMES = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
          '4e': '4 early', '3l': '3 late', '5e': 'sideways early', '5l': 'sideways late'}
+UD_WEEKS = 13                   # up/down volume ratio window: volume of up weeks over volume of down weeks
+ACC, DIST = 1.2, 1 / 1.2        # ratio at or above ACC: accumulation (A); at or below DIST: distribution (D)
 SAFE_N = 5                       # cells in the safest and in the riskiest group of the combination test
 BUCKET_NAMES = {'L': 'low volatility', 'M': 'mid volatility', 'H': 'high volatility'}
 
@@ -133,6 +135,25 @@ def volatility(close):
     return np.log(pd.Series(close, dtype=float)).diff().rolling(VOL_WEEKS).std()
 
 
+def up_down(close, volume):
+    """13-week up/down volume ratio: summed volume of weeks that closed up over that of weeks that closed down."""
+    close, volume = pd.Series(close, dtype=float), pd.Series(volume, dtype=float).reindex(close.index)
+    move = close.diff()
+    up = volume.where(move > 0, 0.0).rolling(UD_WEEKS).sum()
+    down = volume.where(move < 0, 0.0).rolling(UD_WEEKS).sum()
+    ratio = up / down
+    ratio[(down == 0) & (up > 0)] = np.inf
+    ratio[(up == 0) & (down == 0)] = np.nan
+    return ratio
+
+
+def ad_label(ratio):
+    """'A' accumulation, 'D' distribution, 'N' neither, None without volume."""
+    if ratio is None or not (np.isfinite(ratio) or ratio == np.inf):
+        return None
+    return 'A' if ratio >= ACC else 'D' if ratio <= DIST else 'N'
+
+
 def terciles(values):
     """'L'/'M'/'H' by rank within one cross-section; None where the value is missing or fewer than 3 values."""
     v = pd.Series(values, dtype=float)
@@ -145,9 +166,11 @@ def terciles(values):
     return out
 
 
-def panel(weeklies):
-    """Long frame: date, symbol, sub-stage, volatility tercile, forward returns, forward 13-week worst close."""
+def panel(weeklies, volumes=None):
+    """Long frame: date, symbol, sub-stage, volatility tercile, accumulation/distribution, forward returns, forward
+    13-week worst close. `volumes` maps a symbol to its weekly volume; without it the ad column stays empty."""
     rows = []
+    volumes = volumes or {}
     for sym, c in weeklies.items():
         c = c.dropna()
         if len(c) < SMA_WEEKS + SLOPE_WEEKS + max(HORIZONS):
@@ -159,6 +182,8 @@ def panel(weeklies):
             low[i] = np.min(a[i + 1:i + 14]) / a[i] - 1
         f = pd.DataFrame({'date': c.index, 'sym': sym, 'sub': st['code'].to_numpy(), 'low13': low,
                           'vol': volatility(c).to_numpy()})
+        v = volumes.get(sym)
+        f['ad'] = ([ad_label(x) for x in up_down(c, v).to_numpy()] if v is not None else None)
         for hz in HORIZONS:
             f[f'fwd{hz}'] = (c.shift(-hz) / c - 1).to_numpy()
         rows.append(f[f['sub'].notna()])
@@ -267,6 +292,34 @@ def combo_test(h1, h2):
                 passes=bool(rho is not None and rho >= RHO_PASS and a is not None and b is not None and a < b))
 
 
+def ad_test(p, lo, hi):
+    """Does accumulation/distribution add crash information beyond the sub-stage x volatility cell? Each stock-week's
+    crash (0/1) minus its cell's crash rate in [lo, hi); per week the mean residual of D minus that of A, sampled one
+    week in 13 for t. Also the crash rate and 13-week excess per class, and A vs D inside bases and tops."""
+    q = p[(p['date'] >= lo) & (p['date'] < hi) & p['low13'].notna() & p['vb'].notna()].copy()
+    q = q[q['ad'].notna()] if 'ad' in q else q.iloc[0:0]
+    if not len(q):
+        return dict(obs=0, spread=None, spread_t=None, classes={}, lift={}, zones={})
+    q['crashed'] = (q['low13'] <= CRASH).astype(float)
+    q['resid'] = q['crashed'] - q.groupby(['sub', 'vb'])['crashed'].transform('mean')
+    per_week = q.groupby(['date', 'ad'])['resid'].mean().unstack()
+    diff = (per_week.get('D') - per_week.get('A')).dropna() if {'A', 'D'} <= set(per_week) else pd.Series(dtype=float)
+    keep = set(sorted(diff.index)[::13])
+    classes, lift = {}, {}
+    for a in ('A', 'N', 'D'):
+        g = q[q['ad'] == a]
+        ex = g['ex13'].dropna()
+        classes[a] = dict(obs=int(len(g)), crash=float(g['crashed'].mean()) if len(g) else None,
+                          excess=float(ex.mean()) if len(ex) else None)
+        lift[a] = float(g['resid'].mean()) if len(g) else None
+    zones = {}
+    for z in ('1e', '1l', '3e', '3l', '2e', '2l', '4e', '4l'):
+        zones[z] = {a: dict(obs=int(len(g)), crash=float(g['crashed'].mean()) if len(g) else None)
+                    for a in ('A', 'N', 'D') for g in [q[(q['sub'] == z) & (q['ad'] == a)]]}
+    return dict(obs=int(len(q)), spread=float(diff.mean()) if len(diff) else None,
+                spread_t=_t([v for d, v in diff.items() if d in keep]), classes=classes, lift=lift, zones=zones)
+
+
 def study(p):
     r = dict(schema='substage-v3', order=list(ORDER), assets=int(p['sym'].nunique()) if len(p) else 0,
              rule=dict(memory=MEMORY, deep=DEEP, flat=FLAT, confirm=CONFIRM, early_weeks=EARLY_WEEKS, extended=EXTENDED,
@@ -297,6 +350,13 @@ def study(p):
     r['combos_h2'] = combos(p, HALF, '2100-01-01')
     r['combos_design'] = combos(p, '1900-01-01', OOS)
     r['combo_test'] = combo_test(r['combos_h1'], r['combos_h2'])
+    r['ad'] = ad_test(p, OOS, '2100-01-01')
+    r['ad_h1'] = ad_test(p, OOS, HALF)
+    r['ad_h2'] = ad_test(p, HALF, '2100-01-01')
+    r['ad_design'] = ad_test(p, '1900-01-01', OOS)
+    r['ad_passes'] = bool((r['ad']['spread'] or 0) > 0 and (r['ad']['spread_t'] or 0) >= T_PASS
+                          and (r['ad_h1']['spread'] or 0) > 0 and (r['ad_h2']['spread'] or 0) > 0)
+    r['rule']['ud_weeks'], r['rule']['acc'], r['rule']['dist'] = UD_WEEKS, ACC, DIST
     return r
 
 
@@ -336,6 +396,31 @@ def combo_report(r):
     return lines
 
 
+def ad_report(r):
+    a = r.get('ad') or {}
+    if not a.get('obs'):
+        return ['## E. Accumulation and distribution', '', 'No volume data.', '']
+    c = a['classes']
+    lines = ['## E. Accumulation and distribution (volume)', '',
+             f'Up/down volume ratio over {UD_WEEKS} weeks: volume of weeks that closed up over volume of weeks that closed '
+             f'down. Accumulation (A) at {ACC:.2f} or more, distribution (D) at {DIST:.2f} or less, neither (N) between. '
+             'Test: crash minus the crash rate of the same sub-stage x volatility cell; per week D minus A.', '',
+             '| Class | Stock-weeks | Crash rate | Crash vs its cell | Mean 13w excess |', '|---|---:|---:|---:|---:|']
+    for k, name in (('A', 'accumulation'), ('N', 'neither'), ('D', 'distribution')):
+        lines.append(f"| {name} | {c[k]['obs']} | {_c(c[k]['crash'])} | {_p(a['lift'][k])} | {_p(c[k]['excess'])} |")
+    lines += ['', '| Sub-stage | Accumulation | Neither | Distribution |', '|---|---:|---:|---:|']
+    for z in ('1e', '1l', '3e', '3l', '2e', '2l', '4e', '4l'):
+        cell = lambda k: f"{_c(a['zones'][z][k]['crash'])} ({a['zones'][z][k]['obs']})"
+        lines.append(f"| {NAMES[z]} | {cell('A')} | {cell('N')} | {cell('D')} |")
+    lines += ['', f"D minus A per week {_p(a['spread'])} (t {_f(a['spread_t'])}); 2010-17 {_p(r['ad_h1']['spread'])}, "
+              f"2018-now {_p(r['ad_h2']['spread'])}; before 2010 {_p(r['ad_design']['spread'])}.", '',
+              f"**Distribution {'ADDS' if r['ad_passes'] else 'DOES NOT ADD'} crash information beyond stage and "
+              f"volatility** (pass: t ≥ {T_PASS} and both halves positive)"
+              + (': the site adds each class\'s measured difference to a stock\'s cell rate.' if r['ad_passes'] else
+                 ': the site shows the A/D mark only as a description.'), '']
+    return lines
+
+
 def report(r):
     lines = ['# Weinstein sub-stages: ranking and crash risk (v3 stage rule)', '',
              f"{r['assets']} InvestorAce universe members, weekly bars since 1993. Stage from the 40-week SMA: stage 4 "
@@ -361,6 +446,7 @@ def report(r):
               + (': the site shows a crash rate per stock (sub-stage x tercile).' if r['vol_passes'] else
                  ': the site shows the sub-stage rate only.'), '',
               *combo_report(r),
+              *ad_report(r),
               '## A. The user\'s ranking order', '',
               'Priority tested: ' + ' > '.join(NAMES[s] for s in ORDER), '',
               f"**{'CONFIRMED' if r['passes'] else 'NOT CONFIRMED'}: "
@@ -393,8 +479,10 @@ def main():
     syms = sorted({d['yf'] for d in engine.DATA.values() if d.get('yf')})
     raw = yf.download(syms, start='1993-01-01', auto_adjust=True, progress=False, threads=False, group_by='ticker')
     have = set(raw.columns.get_level_values(0))
-    weeklies = {s: weekly(raw[s][['Open', 'High', 'Low', 'Close', 'Volume']])['Close'] for s in syms if s in have}
-    r = study(panel(weeklies))
+    bars = {s: weekly(raw[s][['Open', 'High', 'Low', 'Close', 'Volume']]) for s in syms if s in have}
+    weeklies = {s: w['Close'] for s, w in bars.items()}
+    volumes = {s: w['Volume'] for s, w in bars.items()}
+    r = study(panel(weeklies, volumes))
     r['missing'] = sorted(set(syms) - set(weeklies))
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n',
@@ -402,8 +490,9 @@ def main():
     OUT_MD.write_text(report(r), encoding='utf-8')
     # Today's sub-stage per stock from the same bars (3 years, like risk_view.fetch), for the page preview.
     cut = {t: weeklies[d['yf']].iloc[-157:] for t, d in engine.DATA.items() if d.get('yf') in weeklies}
+    vcut = {t: volumes[d['yf']].iloc[-157:] for t, d in engine.DATA.items() if d.get('yf') in volumes}
     (ROOT / 'backtests' / 'substage-now.json').write_text(
-        json.dumps(risk_view.snapshot(cut), indent=1, sort_keys=True) + '\n', encoding='utf-8')
+        json.dumps(risk_view.snapshot(cut, vcut), indent=1, sort_keys=True) + '\n', encoding='utf-8')
     print(report(r))
 
 

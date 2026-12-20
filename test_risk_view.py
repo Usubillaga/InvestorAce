@@ -125,6 +125,26 @@ class MatrixTest(unittest.TestCase):
         self.assertEqual(rv.heading('5l', 'es'), 'Lateral final')
         self.assertEqual(rv.heading('3e', 'de'), 'Phase 3 früh')
 
+    def test_zones_box_lists_bases_and_tops_by_volume(self):
+        rows = {'AAA': dict(code='1e', ad='A'), 'BBB': dict(code='3l', ad='D'), 'CCC': dict(code='2e', ad='D'),
+                'DDD': dict(code='3e', ad='N')}
+        bt = dict(ad=dict(spread=0.031, spread_t=2.4), ad_passes=True)
+        box = rv.zones_box(rows, bt, 'es')
+        self.assertIn('Base + acumulación</b> (1): AAA', box)
+        self.assertIn('Techo + distribución</b> (1): BBB', box)
+        self.assertIn('Techo + acumulación</b> (0): ninguna', box)
+        self.assertNotIn('CCC', box)
+        self.assertIn('+3.1 puntos, t 2.4', box)
+        self.assertEqual(rv.zones_box({'AAA': dict(code='1e')}, bt), '')
+
+    def test_stock_risk_adds_the_ad_difference_only_when_it_passed(self):
+        row = {'code': '2e', 'vb': 'H', 'ad': 'D'}
+        bt = dict(BACKTEST, ad=dict(lift={'D': 0.05, 'A': -0.04}), ad_passes=True)
+        rate, source = rv.stock_risk(row, bt)
+        self.assertAlmostEqual(rate, 0.35)
+        self.assertEqual(source, 'cell+ad')
+        self.assertEqual(rv.stock_risk(row, dict(bt, ad_passes=False)), (0.3, 'cell'))
+
     def test_empty_without_combos(self):
         self.assertEqual(rv.matrix({}), '')
 
