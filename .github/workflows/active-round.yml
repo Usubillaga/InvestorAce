@@ -15,6 +15,13 @@ on:
     - cron: '43 15 * * 1-5'
     - cron: '13 17 * * 1-5'
     - cron: '43 18 * * 1-5'
+  # Scheduled runs above can all start 5-22 hours late (14-18 Dec 2026: no round on Mon 14 Dec, the others
+  # started 5-17 h late). A finished build or index-leaders run starts the same guarded round as soon as it
+  # completes, so the round no longer waits for its own delayed cron. The guard below treats these like a
+  # scheduled run: once per UTC day, after a build of the last close, never after 19:30 UTC.
+  workflow_run:
+    workflows: [build-and-deploy, index-leaders]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +35,7 @@ concurrency:
 
 jobs:
   guard:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -40,9 +48,13 @@ jobs:
           EVENT: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          if [ "$EVENT" != schedule ]; then echo run=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENT" = workflow_dispatch ]; then echo run=true >> "$GITHUB_OUTPUT"; exit 0; fi
           now=$(date -u +%H%M)
           today=$(date -u +%F)
+          if [ "$(date -u +%u)" -ge 6 ]; then
+            echo "Skip: weekend." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo run=false >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$now" -ge 1930 ]; then
             echo "Skip: after the 19:30 UTC fill cut-off; an order now would fill a session late." | tee -a "$GITHUB_STEP_SUMMARY"
             echo run=false >> "$GITHUB_OUTPUT"; exit 0

@@ -46,6 +46,14 @@ class Workflow(unittest.TestCase):
         self.assertIn('select(.name == "build-and-deploy" and .conclusion == "success")', deploy)
         self.assertIn('if [ "$EVENT" != schedule ]', deploy)                          # pushes always build
 
+    def test_a_finished_build_starts_the_guarded_round(self):
+        text = (Path(__file__).parent / '.github/workflows/active-round.yml').read_text(encoding='utf-8')
+        self.assertIn('  workflow_run:\n    workflows: [build-and-deploy, index-leaders]\n    types: [completed]', text)
+        self.assertIn("if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'", text)
+        self.assertIn('if [ "$EVENT" = workflow_dispatch ]', text)                    # only a manual run skips the guard
+        self.assertNotIn('if [ "$EVENT" != schedule ]', text)
+        self.assertIn('date -u +%u)" -ge 6', text)                                    # Saturday builds start no round
+
 
 if __name__ == '__main__':
     unittest.main()
