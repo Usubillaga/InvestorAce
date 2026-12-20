@@ -27,7 +27,7 @@ from typing import Any, Dict, Iterable, List, Optional
 import math
 from integrity import finite_number, positive_number
 
-INPUT_SCHEMA = 'epv-inputs-v2-aligned-known-debt'
+INPUT_SCHEMA = 'epv-inputs-v3-latest-balance'
 
 
 FIELDS = (
@@ -166,6 +166,45 @@ def _row(df, *names):
     return None
 
 
+_DEBT = ("Total Debt",)
+_CASH = ("Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments",
+         "Cash And Short Term Investments")
+_SHARES = ("Ordinary Shares Number", "Share Issued")
+
+
+def _iso(value):
+    """ISO date of a statement column label (Timestamp or string)."""
+    return value.date().isoformat() if hasattr(value, "date") else str(value)[:10]
+
+
+def _balance_point(frame):
+    """(date, net_debt, shares) from the newest column of one balance sheet; net_debt None unless debt and cash
+    are both reported in that same column."""
+    if frame is None or getattr(frame, "empty", True):
+        return None
+    frame = frame.reindex(columns=sorted(frame.columns, reverse=True))
+    debt, cash, shares = _row(frame, *_DEBT), _row(frame, *_CASH), _row(frame, *_SHARES)
+    net_debt = (debt[0] - cash[0] if debt and cash and debt[0] is not None and cash[0] is not None else None)
+    return frame.columns[0], net_debt, (shares[0] if shares else None)
+
+
+def _latest_balance(tk, annual):
+    """Net debt and shares from the newest balance sheet: the last quarter when it is newer than the last annual
+    report and carries debt and cash, else the annual one. An annual net debt can be up to a year old; SSD's
+    December 2025 figure (103M net debt) stood against 183M net cash in September 2026."""
+    try:
+        quarterly = getattr(tk, "quarterly_balance_sheet", None)
+    except Exception:
+        quarterly = None
+    a, q = _balance_point(annual), _balance_point(quarterly)
+    if q and q[1] is not None and (a is None or q[0] > a[0]):
+        shares = q[2] if positive_number(q[2]) else (a[2] if a else None)
+        return q[1], shares, _iso(q[0]), "quarterly"
+    if a:
+        return a[1], a[2], _iso(a[0]), "annual"
+    return None, None, None, None
+
+
 def fetch_ticker(tk) -> Optional[Dict[str, Any]]:
     """Fetch EPV inputs from an already-created yfinance Ticker.
 
@@ -206,18 +245,9 @@ def fetch_ticker(tk) -> Optional[Dict[str, Any]]:
         if pre and tax and pre[0] and tax[0] is not None:
             effective_tax = max(0.0, min(0.60, float(tax[0]) / float(pre[0])))
 
-        debt = _row(bs, "Total Debt")
-        cash = _row(
-            bs,
-            "Cash And Cash Equivalents",
-            "Cash Cash Equivalents And Short Term Investments",
-            "Cash And Short Term Investments",
-        )
-        net_debt = (debt[0] - cash[0] if debt and cash
-                    and debt[0] is not None and cash[0] is not None else None)
+        net_debt, shares, balance_asof, balance_source = _latest_balance(tk, bs)
 
-        shares = _row(bs, "Ordinary Shares Number", "Share Issued")
-        if not (rev and gp and sga and cap and da and shares and positive_number(shares[0])):
+        if not (rev and gp and sga and cap and da and positive_number(shares)):
             return None
         rd_source = 'reported'
         if rd is None:
@@ -239,7 +269,9 @@ def fetch_ticker(tk) -> Optional[Dict[str, Any]]:
             "tax_rate": effective_tax,
             "tax_source": "yahoo-latest-effective" if effective_tax is not None else "default-21%",
             "net_debt": net_debt,
-            "shares": float(shares[0]),
+            "shares": float(shares),
+            "balance_asof": balance_asof,
+            "balance_source": balance_source,
             "norm_years_available": norm_years,
             "capex_years_available": capex_years,
         }

@@ -61,6 +61,28 @@ class EpvIntegrity(unittest.TestCase):
                 result = epv.fetch_ticker(ticker(debt, cash))
                 self.assertTrue(result is None or result['net_debt'] is None)
 
+    def test_newer_quarter_sets_net_debt_and_shares(self):
+        tk = ticker()
+        tk.balance_sheet.loc['Total Debt'] = [400.] * 3
+        tk.balance_sheet.loc['Cash And Cash Equivalents'] = [300.] * 3
+        tk.quarterly_balance_sheet = pd.DataFrame(
+            {'Total Debt': [300., 350.], 'Cash And Cash Equivalents': [480., 400.], 'Ordinary Shares Number': [9., 9.5]},
+            index=pd.to_datetime(['2026-09-30', '2026-06-30'])).T
+        result = epv.fetch_ticker(tk)
+        self.assertEqual(result['net_debt'], -180.)
+        self.assertEqual(result['shares'], 9.)
+        self.assertEqual((result['balance_source'], result['balance_asof']), ('quarterly', '2026-09-30'))
+
+    def test_annual_is_kept_when_the_quarter_is_older_or_incomplete(self):
+        tk = ticker()
+        tk.quarterly_balance_sheet = pd.DataFrame({'Total Debt': [5.]}, index=pd.to_datetime(['2026-09-30'])).T
+        result = epv.fetch_ticker(tk)                                  # quarter lacks cash
+        self.assertEqual((result['net_debt'], result['balance_source']), (0., 'annual'))
+        tk.quarterly_balance_sheet = pd.DataFrame({'Total Debt': [5.], 'Cash And Cash Equivalents': [1.]},
+                                                  index=pd.to_datetime(['2025-09-30'])).T
+        self.assertEqual(epv.fetch_ticker(tk)['balance_source'], 'annual')   # quarter older than the annual
+        self.assertEqual(epv.fetch_ticker(ticker())['balance_asof'], '2025-12-31')
+
     def test_nonfinite_statement_cells_are_serializable(self):
         tk = ticker()
         tk.income_stmt.loc['Total Revenue', tk.income_stmt.columns[0]] = math.inf
