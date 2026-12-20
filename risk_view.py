@@ -2,7 +2,7 @@
 
 fetch   weekly closes (3 years of daily Yahoo bars folded into weeks ending Friday; the week in progress is dropped)
         for every universe member -> risk-view/substages.json with each stock's sub-stage and weeks in its stage.
-render  site page riesgo-desplome.html: the eight sub-stages ordered by the crash rate measured in
+render  site pages crash-risk.html (English), crash-risk.de.html, crash-risk.es.html: the eight sub-stages ordered by the crash rate measured in
         backtests/substage.md (2010-now, 13 weeks), each group sorted by the model score of the current build.
 
 The backtest found no sub-stage that predicts returns (all |t| < 2), so this page ranks risk, not buy priority.
@@ -21,12 +21,8 @@ import substage_backtest as sb
 ROOT = Path(__file__).resolve().parent
 DATA = Path('risk-view') / 'substages.json'
 BACKTEST = Path('backtests') / 'substage.json'
-PAGE = Path('riesgo-desplome.html')
-NAME = {'2e': '2 inicial', '1l': '1 final', '1e': '1 inicial', '2l': '2 final', '4l': '4 final', '3e': '3 inicial',
-        '4e': '4 inicial', '3l': '3 final'}
-DESC = {'2e': 'Avance recién empezado', '2l': 'Avance maduro o extendido', '1e': 'Base recién formada',
-        '1l': 'Base larga', '3e': 'Techo empezando', '3l': 'Techo largo', '4e': 'Caída recién empezada',
-        '4l': 'Caída larga'}
+NAME = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
+        '4e': '4 early', '3l': '3 late'}
 STAGE_COLOR = {'1': '#d29922', '2': '#3fb950', '3': '#db6d28', '4': '#e5534b'}
 LABEL_COLOR = {'Strong Buy': '#2ea043', 'Buy': '#3fb950', 'Hold Positive': '#9aa0a6', 'Hold Negative': '#c38a4f',
                'Sell': '#e5534b'}
@@ -102,11 +98,93 @@ def stock_risk(row, backtest):
 
 
 VB_COLOR = {'L': '#3fb950', 'M': '#d29922', 'H': '#f85149'}
+LANGS = ('en', 'de', 'es')
+LANG_NAME = {'en': 'English', 'de': 'Deutsch', 'es': 'Español'}
+T = {
+    'en': dict(
+        title='Universe by crash risk (Weinstein sub-stage)', tab='Crash risk',
+        stage='Stage', early='early', late='late', few='few data', no_label='no label',
+        weeks='wk', cols=('Stock', 'Model', 'Score', 'Risk', 'Vol.', 'In stage'),
+        group='Crashes ≥20 % within 13 weeks (group)',
+        mx_title='Crashes ≥20 % within 13 weeks by sub-stage and volatility (2010–now)',
+        mx_head=('Sub-stage', 'Low vol.', 'Mid vol.', 'High vol.'),
+        stable='stable: the 2010–17 order held in 2018–now', unstable='not stable: the 2010–17 order did not hold in 2018–now',
+        limits='Annual volatility: low up to ~{lo} %, mid up to ~{hi} %, high above (universe terciles each week; typical value 2010–now). ',
+        today='This week the universe is more volatile: low up to {lo} %, mid up to {hi} %. ',
+        safest='#1 = safest combination. Safety order {verdict} (Spearman {rho}). Lower risk does not mean higher return.',
+        sub='{n} stocks · week to {week} · groups from lowest to highest measured risk · within each group: the stock\'s risk, then the model score',
+        warn='This ranks by <b>risk</b>, not by expected return. In the backtest (2010–now) no sub-stage predicts returns reliably. The model still decides what to buy.',
+        empty='No data yet: risk-view/substages.json or backtests/substage.json is missing.',
+        note_cell='“Risk” per stock: crash rate of its sub-stage within its 26-week volatility tercile (low, mid or high within the universe that week). “Vol.”: the stock\'s annualised volatility (26-week standard deviation of weekly returns × √52), green, amber or red by tercile.',
+        note_stage='“Risk”: the rate of its sub-stage; in the backtest volatility did not separate risk reliably, so no per-stock risk is shown.',
+        foot_risk='Risk: share of stock-weeks, 2010–now, in which the weekly close fell at least 20 % within the next 13 weeks (backtests/substage.md; today\'s universe, so survivorship bias).',
+        foot_stage='Stage (40-week average): stage 4 if the close is more than 15 % below the average or above a falling average (↑ = bounce inside stage 4); stage 1 needs a flat average; a stage change needs 2 weekly closes in a row. Early = 8 weeks or fewer in the stage; late = more than 8 (stage 2 is also late when the price is more than 25 % above the average). “≥” = the 3-year series already starts in that stage.',
+        missing='Not enough data: {names}.', only='View only: no label, score or buy/sell rule reads this page.',
+        desc={'2e': 'Advance just started', '2l': 'Mature or extended advance', '1e': 'Base just formed', '1l': 'Long base',
+              '3e': 'Top starting', '3l': 'Long top', '4e': 'Decline just started', '4l': 'Long decline'},
+        vb={'L': 'low vol.', 'M': 'mid vol.', 'H': 'high vol.'}),
+    'de': dict(
+        title='Universum nach Absturzrisiko (Weinstein-Unterphase)', tab='Absturzrisiko',
+        stage='Phase', early='früh', late='spät', few='wenige Daten', no_label='kein Label',
+        weeks='Wo.', cols=('Aktie', 'Modell', 'Note', 'Risiko', 'Vol.', 'In Phase'),
+        group='Abstürze ≥20 % in 13 Wochen (Gruppe)',
+        mx_title='Abstürze ≥20 % in 13 Wochen nach Unterphase und Volatilität (2010–heute)',
+        mx_head=('Unterphase', 'Vol. niedrig', 'Vol. mittel', 'Vol. hoch'),
+        stable='stabil: die Reihenfolge von 2010–17 hielt 2018–heute', unstable='nicht stabil: die Reihenfolge von 2010–17 hielt 2018–heute nicht',
+        limits='Volatilität pro Jahr: niedrig bis ~{lo} %, mittel bis ~{hi} %, hoch darüber (Drittel des Universums jede Woche; typischer Wert 2010–heute). ',
+        today='Diese Woche ist das Universum unruhiger: niedrig bis {lo} %, mittel bis {hi} %. ',
+        safest='#1 = sicherste Kombination. Sicherheitsreihenfolge {verdict} (Spearman {rho}). Weniger Risiko heißt nicht mehr Rendite.',
+        sub='{n} Aktien · Woche bis {week} · Gruppen vom niedrigsten zum höchsten gemessenen Risiko · innerhalb der Gruppe: Risiko der Aktie, dann Modellnote',
+        warn='Das ordnet nach <b>Risiko</b>, nicht nach erwarteter Rendite. Im Backtest (2010–heute) sagt keine Unterphase die Rendite verlässlich voraus. Über Käufe entscheidet weiter das Modell.',
+        empty='Noch keine Daten: risk-view/substages.json oder backtests/substage.json fehlt.',
+        note_cell='„Risiko“ je Aktie: Absturzrate ihrer Unterphase in ihrem 26-Wochen-Volatilitätsdrittel (niedrig, mittel oder hoch im Universum dieser Woche). „Vol.“: Volatilität der Aktie pro Jahr (Standardabweichung der Wochenrenditen über 26 Wochen × √52), grün, gelb oder rot nach Drittel.',
+        note_stage='„Risiko“: die Rate ihrer Unterphase; im Backtest trennte die Volatilität das Risiko nicht verlässlich, daher kein eigenes Risiko je Aktie.',
+        foot_risk='Risiko: Anteil der Aktienwochen 2010–heute, in denen der Wochenschluss in den folgenden 13 Wochen mindestens 20 % fiel (backtests/substage.md; heutiges Universum, also Survivorship-Bias).',
+        foot_stage='Phase (40-Wochen-Durchschnitt): Phase 4, wenn der Schluss mehr als 15 % unter dem Durchschnitt liegt oder über einem fallenden Durchschnitt (↑ = Erholung innerhalb von Phase 4); Phase 1 braucht einen flachen Durchschnitt; ein Phasenwechsel braucht 2 Wochenschlüsse in Folge. Früh = 8 Wochen oder weniger in der Phase; spät = mehr als 8 (Phase 2 ist auch spät, wenn der Kurs mehr als 25 % über dem Durchschnitt liegt). „≥“ = die 3-Jahres-Reihe beginnt schon in dieser Phase.',
+        missing='Zu wenig Daten: {names}.', only='Nur Ansicht: kein Label, keine Note und keine Kauf- oder Verkaufsregel liest diese Seite.',
+        desc={'2e': 'Anstieg gerade begonnen', '2l': 'Reifer oder überdehnter Anstieg', '1e': 'Basis gerade gebildet',
+              '1l': 'Lange Basis', '3e': 'Top beginnt', '3l': 'Langes Top', '4e': 'Abwärtstrend gerade begonnen',
+              '4l': 'Langer Abwärtstrend'},
+        vb={'L': 'Vol. niedrig', 'M': 'Vol. mittel', 'H': 'Vol. hoch'}),
+    'es': dict(
+        title='Universo por riesgo de desplome (subfase de Weinstein)', tab='Riesgo de desplome',
+        stage='Fase', early='inicial', late='final', few='pocos datos', no_label='sin etiqueta',
+        weeks='sem', cols=('Acción', 'Modelo', 'Nota', 'Riesgo', 'Vol.', 'En fase'),
+        group='Desplomes ≥20 % en 13 semanas (grupo)',
+        mx_title='Desplomes ≥20 % en 13 semanas por subfase y volatilidad (2010–hoy)',
+        mx_head=('Subfase', 'Vol. baja', 'Vol. media', 'Vol. alta'),
+        stable='estable: el orden de 2010–17 se repitió en 2018–hoy', unstable='no estable: el orden de 2010–17 no se repitió en 2018–hoy',
+        limits='Volatilidad anual: baja hasta ~{lo} %, media hasta ~{hi} %, alta por encima (tercios del universo cada semana; valor típico 2010–hoy). ',
+        today='Esta semana el universo está más agitado: baja hasta {lo} %, media hasta {hi} %. ',
+        safest='#1 = combinación más segura. Orden de seguridad {verdict} (Spearman {rho}). Menos riesgo no significa más rentabilidad.',
+        sub='{n} acciones · semana al {week} · grupos de menor a mayor riesgo medido · dentro de cada grupo: riesgo de la acción, luego nota del modelo',
+        warn='Esto ordena por <b>riesgo</b>, no por rentabilidad esperada. En el backtest (2010–hoy) ninguna subfase predice la rentabilidad de forma fiable. La compra la sigue decidiendo el modelo.',
+        empty='Sin datos todavía: falta risk-view/substages.json o backtests/substage.json.',
+        note_cell='«Riesgo» de cada acción: tasa de desplomes de su subfase en su tercio de volatilidad de 26 semanas (baja, media o alta dentro del universo esa semana). «Vol.»: volatilidad anualizada de la acción (desviación de los rendimientos semanales de 26 semanas × √52), en verde, ámbar o rojo según su tercio.',
+        note_stage='«Riesgo»: la tasa de su subfase; en el backtest la volatilidad no separó el riesgo de forma fiable, así que no se muestra un riesgo propio por acción.',
+        foot_risk='Riesgo: proporción de semanas-acción, 2010–hoy, en que el cierre semanal cayó al menos un 20 % en las 13 semanas siguientes (backtests/substage.md; universo actual, con sesgo de supervivencia).',
+        foot_stage='Fase (media de 40 semanas): fase 4 si el cierre está más de un 15 % por debajo de la media o sobre una media que cae (↑ = rebote dentro de la fase 4); fase 1 exige una media plana; un cambio de fase necesita 2 cierres semanales seguidos. Inicial = 8 semanas o menos en la fase; final = más de 8 (la fase 2 también es final si el precio supera la media en más de un 25 %). «≥» = la serie de 3 años empieza ya en esa fase.',
+        missing='Sin datos suficientes: {names}.', only='Solo vista: ninguna etiqueta, nota ni regla de compra o venta lee esta página.',
+        desc={'2e': 'Avance recién empezado', '2l': 'Avance maduro o extendido', '1e': 'Base recién formada',
+              '1l': 'Base larga', '3e': 'Techo empezando', '3l': 'Techo largo', '4e': 'Caída recién empezada',
+              '4l': 'Caída larga'},
+        vb={'L': 'vol. baja', 'M': 'vol. media', 'H': 'vol. alta'}),
+}
 
 
-def matrix(backtest, today=None):
-    """Sub-stage x volatility tercile table of crash rates, safest cells first marked; '' without the grid."""
-    e = html.escape
+def page_path(lang):
+    """crash-risk.html for English, crash-risk.de.html / crash-risk.es.html for the others (like index.de.html)."""
+    return Path('crash-risk.html' if lang == 'en' else f'crash-risk.{lang}.html')
+
+
+def sub_name(code, lang='en'):
+    t = T[lang]
+    return f"{code[0]} {t['early'] if code[1] == 'e' else t['late']}"
+
+
+def matrix(backtest, today=None, lang='en'):
+    """Sub-stage x volatility tercile table of crash rates, safest cells ranked; '' without the grid."""
+    e, t = html.escape, T[lang]
     combos = backtest.get('combos') or {}
     if not combos:
         return ''
@@ -117,7 +195,7 @@ def matrix(backtest, today=None):
     subs = (backtest.get('test13') or {}).get('subs') or {}
     order = sorted((s for s in NAME if (subs.get(s) or {}).get('crash') is not None), key=lambda s: subs[s]['crash'])
     cut = backtest.get('cutoffs') or {}
-    head = ''.join(f'<th>{t}</th>' for t in ('Subfase', 'Vol. baja', 'Vol. media', 'Vol. alta'))
+    head = ''.join(f'<th>{e(h)}</th>' for h in t['mx_head'])
     body = ''
     for s in order:
         cells = ''
@@ -127,22 +205,17 @@ def matrix(backtest, today=None):
                 cells += (f'<td style="color:{risk_color(x["crash"])}">{100 * x["crash"]:.0f} %'
                           f'<small>#{rank[s + b]}</small></td>')
             else:
-                cells += f'<td class="th">pocos datos ({x.get("obs", 0)})</td>'
-        body += f'<tr><th>{e(NAME[s])}</th>{cells}</tr>'
-    t = backtest.get('combo_test') or {}
-    verdict = ('estable: el orden de 2010–17 se repitió en 2018–hoy' if t.get('passes') else
-               'no estable: el orden de 2010–17 no se repitió en 2018–hoy')
+                cells += f'<td class="th">{e(t["few"])} ({x.get("obs", 0)})</td>'
+        body += f'<tr><th>{e(sub_name(s, lang))}</th>{cells}</tr>'
+    test = backtest.get('combo_test') or {}
+    verdict = t['stable'] if test.get('passes') else t['unstable']
     lo, hi = cut.get('low_mid'), cut.get('mid_high')
-    limits = ('' if lo is None or hi is None else
-              f'Volatilidad anual: baja hasta ~{100 * lo:.0f} %, media hasta ~{100 * hi:.0f} %, alta por encima '
-              '(tercios del universo cada semana; valor típico 2010–hoy). ')
+    limits = '' if lo is None or hi is None else t['limits'].format(lo=f'{100 * lo:.0f}', hi=f'{100 * hi:.0f}')
     if today and limits:
-        limits += (f'Esta semana el universo está más agitado: baja hasta {100 * today[0]:.0f} %, media hasta '
-                   f'{100 * today[1]:.0f} %. ')
-    return (f'<div class="mx"><h3>Desplomes ≥20 % en 13 semanas por subfase y volatilidad (2010–hoy)</h3>'
-            f'<table><tr>{head}</tr>{body}</table><p class="d">{limits}#1 = combinación más segura. '
-            f'Orden de seguridad {e(verdict)} (Spearman {t.get("rho") or 0:.2f}). Menos riesgo no significa más '
-            'rentabilidad.</p></div>')
+        limits += t['today'].format(lo=f'{100 * today[0]:.0f}', hi=f'{100 * today[1]:.0f}')
+    safest = t['safest'].format(verdict=verdict, rho=f'{test.get("rho") or 0:.2f}')
+    return (f'<div class="mx"><h3>{e(t["mx_title"])}</h3><table><tr>{head}</tr>{body}</table>'
+            f'<p class="d">{e(limits)}{e(safest)}</p></div>')
 
 
 def today_cutoffs(rows):
@@ -159,29 +232,28 @@ def risk_color(rate):
     return '#3fb950' if rate < 0.06 else '#d29922' if rate < 0.15 else '#f85149'
 
 
-def _row(r, vb_name):
-    e = html.escape
+def _row(r, lang):
+    e, t = html.escape, T[lang]
     color = LABEL_COLOR.get(r['label'], '#6e7681')
     score = '' if r['score'] is None else f"{r['score']:.1f}"
     risk = '' if r['risk'] is None else f"{100 * r['risk']:.0f} %"
     tone = '' if r['risk'] is None else f' style="color:{risk_color(r["risk"])}"'
     vol = '' if r.get('vol') is None else f"{100 * r['vol'] * 52 ** 0.5:.0f} %"
     vtone = VB_COLOR.get(r['vb'], '#9aa0a6')
-    weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} sem" + (' ↑' if r['bounce'] else '')
-    return (f'<div class="row"><b>{e(r["t"])}</b><span style="color:{color}">{e(r["label"] or "sin etiqueta")}</span>'
-            f'<span class="sc">{score}</span><span class="rk"{tone} title="{e(vb_name.get(r["vb"], ""))}">{risk}</span>'
-            f'<span class="vo" style="color:{vtone}">{vol}</span><span class="wk">{weeks}</span></div>')
+    weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} {t['weeks']}" + (' ↑' if r['bounce'] else '')
+    return (f'<div class="row"><b>{e(r["t"])}</b><span style="color:{color}">{e(r["label"] or t["no_label"])}</span>'
+            f'<span class="sc">{score}</span><span class="rk"{tone} title="{e(t["vb"].get(r["vb"], ""))}">{risk}</span>'
+            f'<span class="vo" style="color:{vtone}">{vol}</span><span class="wk">{e(weeks)}</span></div>')
 
 
-def render(data, backtest, record):
-    e = html.escape
+def render(data, backtest, record, lang='en'):
+    e, t = html.escape, T[lang]
     backtest = backtest or {}
     subs = backtest.get('test13', {}).get('subs', {})
     order = sorted((s for s in NAME if (subs.get(s) or {}).get('crash') is not None), key=lambda s: subs[s]['crash'])
     rows = (data or {}).get('rows', {})
     if not order or not rows:
-        body = '<p class="warn">Sin datos todavía: falta risk-view/substages.json o backtests/substage.json.</p>'
-        return _page(body, '')
+        return _page(f'<p class="warn">{e(t["empty"])}</p>', '', lang)
     per_stock = bool(backtest.get('vol_passes'))
     groups = {s: [] for s in order}
     for ticker, row in rows.items():
@@ -194,50 +266,42 @@ def render(data, backtest, record):
                                         capped=row.get('capped'), bounce=row.get('bounce'), vb=row.get('vb'),
                                         vol=row.get('vol'), risk=risk))
     lo, hi = subs[order[0]]['crash'], subs[order[-1]]['crash']
-    vb_name = {'L': 'vol. baja', 'M': 'vol. media', 'H': 'vol. alta'}
+    head = ''.join(f'<span class="{c}">{e(h)}</span>' for c, h in zip(('', '', 'sc', 'rk', 'vo', 'wk'), t['cols']))
     sections = []
     for i, s in enumerate(order, 1):
         x, color = subs[s], STAGE_COLOR[s[0]]
         width = 30 + 70 * ((x['crash'] - lo) / (hi - lo) if hi > lo else 0)
         items = sorted(groups[s], key=lambda r: (r['risk'] if r['risk'] is not None else 9, r['score'] is None,
                                                  -(r['score'] or 0), r['t']))
-        lines = ''.join(_row(r, vb_name) for r in items)
-        thin = (' · <i>pocos datos</i>' if (x.get('share') or 0) < THIN else '')
+        lines = ''.join(_row(r, lang) for r in items)
+        thin = f' · <i>{e(t["few"])}</i>' if (x.get('share') or 0) < THIN else ''
         sections.append(
-            f'<section style="border-top:3px solid {color}"><h2><span class="pr">{i}</span>Fase {e(NAME[s])}'
-            f'<small>{len(items)}</small></h2><p class="d">{e(DESC[s])}</p>'
-            f'<p class="d">Desplomes ≥20 % en 13 semanas (grupo): <b>{100 * x["crash"]:.1f} %</b>{thin}</p>'
+            f'<section style="border-top:3px solid {color}"><h2><span class="pr">{i}</span>'
+            f'{e(t["stage"])} {e(sub_name(s, lang))}<small>{len(items)}</small></h2><p class="d">{e(t["desc"][s])}</p>'
+            f'<p class="d">{e(t["group"])}: <b>{100 * x["crash"]:.1f} %</b>{thin}</p>'
             f'<div class="bar"><div style="width:{width:.0f}%;background:{color}"></div></div>'
-            '<div class="row hd"><span>Acción</span><span>Modelo</span><span class="sc">Nota</span>'
-            '<span class="rk">Riesgo</span><span class="vo">Vol.</span><span class="wk">En fase</span></div>'
-            f'{lines}</section>')
+            f'<div class="row hd">{head}</div>{lines}</section>')
     missing = data.get('missing') or []
-    sub = (f'{sum(len(g) for g in groups.values())} acciones · semana al {e(str(data.get("week")))} · grupos de menor '
-           'a mayor riesgo medido · dentro de cada grupo: riesgo de la acción, luego nota del modelo')
-    risk_note = ('«Riesgo» de cada acción: tasa de desplomes de su subfase en su tercio de volatilidad de 26 semanas '
-                 '(baja, media o alta dentro del universo esa semana). «Vol.»: volatilidad anualizada de la acción '
-                 '(desviación de los rendimientos semanales de 26 semanas × √52), en verde, ámbar o rojo según su tercio.' if per_stock else
-                 '«Riesgo»: la tasa de su subfase; en el backtest la volatilidad no separó el riesgo de forma fiable, '
-                 'así que no se muestra un riesgo propio por acción.')
-    foot = ('Riesgo: proporción de semanas-acción, 2010–hoy, en que el cierre semanal cayó al menos un 20 % en las 13 '
-            'semanas siguientes (backtests/substage.md; universo actual, con sesgo de supervivencia). '
-            f'{risk_note}<br>'
-            'Fase (media de 40 semanas): fase 4 si el cierre está más de un 15 % por debajo de la media o sobre una '
-            'media que cae (↑ = rebote dentro de la fase 4); fase 1 exige una media plana; un cambio de fase necesita '
-            '2 cierres semanales seguidos. Inicial = 8 semanas o menos en la fase; final = más de 8 (la fase 2 también '
-            'es final si el precio supera la media en más de un 25 %). «≥» = la serie de 3 años empieza ya en esa fase.<br>'
-            + (f'Sin datos suficientes: {e(", ".join(missing))}.<br>' if missing else '')
-            + 'Solo vista: ninguna etiqueta, nota ni regla de compra o venta lee esta página.')
-    body = ('<p class="warn">Esto ordena por <b>riesgo</b>, no por rentabilidad esperada. En el backtest (2010–hoy) '
-            'ninguna subfase predice la rentabilidad de forma fiable. La compra la sigue decidiendo el modelo.</p>'
-            f'{matrix(backtest, today_cutoffs(rows))}<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
-    return _page(body, sub)
+    sub = e(t['sub'].format(n=sum(len(g) for g in groups.values()), week=data.get('week')))
+    foot = (e(t['foot_risk']) + ' ' + e(t['note_cell'] if per_stock else t['note_stage']) + '<br>'
+            + e(t['foot_stage']) + '<br>'
+            + (e(t['missing'].format(names=', '.join(missing))) + '<br>' if missing else '') + e(t['only']))
+    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}'
+            f'<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
+    return _page(body, sub, lang)
 
 
-def _page(body, sub):
-    return ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
+def _languages(lang):
+    return '<nav class="lg">' + ''.join(
+        f'<a href="{page_path(c)}" hreflang="{c}"' + (' aria-current="page"' if c == lang else '') + f'>{LANG_NAME[c]}</a>'
+        for c in LANGS) + '</nav>'
+
+
+def _page(body, sub, lang='en'):
+    t = T[lang]
+    return (f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Riesgo de desplome · InvestorAce</title><style>'
+            f'<title>{html.escape(t["tab"])} · InvestorAce</title><style>'
             'body{margin:0;background:#1e2228;color:#e8eaed;font-family:Inter,system-ui,Arial,sans-serif}'
             'header{padding:24px 16px 8px;max-width:1600px;margin:auto;display:flex;justify-content:space-between;'
             'gap:16px;align-items:flex-end;flex-wrap:wrap}h1{margin:0;font-size:26px}'
@@ -259,15 +323,17 @@ def _page(body, sub):
             '.mx th,.mx td{padding:4px 12px;text-align:right;border-bottom:1px solid #30363d}.mx th:first-child{text-align:left}'
             '.mx td small{color:#9aa0a6;margin-left:6px;font-size:10.5px}.mx .th{color:#6e7681;font-size:11px}'
             'footer{color:#9aa0a6;font-size:12.5px;padding:10px 16px 28px;line-height:1.5;max-width:1600px;margin:auto}'
-            '</style></head><body><header><div><h1>Universo por riesgo de desplome (subfase de Weinstein)</h1>'
-            f'<div class="sub">{sub}</div></div><div class="brand">InvestorAce</div></header>{body}</body></html>')
+            '.lg{display:flex;gap:12px;font-size:13px;margin-top:8px}.lg a{color:#9aa0a6}.lg a[aria-current]{color:#e8eaed;font-weight:700}'
+            f'</style></head><body><header><div><h1>{html.escape(t["title"])}</h1>'
+            f'<div class="sub">{sub}</div>{_languages(lang)}</div><div class="brand">InvestorAce</div></header>{body}</body></html>')
 
 
 def site_pages(root, build):
-    """[(riesgo-desplome.html, page)] for the site build; a notice page while the data files are missing."""
+    """[(crash-risk[.de|.es].html, page)] for the site build; notice pages while the data files are missing."""
     root = Path(root)
     record = (build or {}).get('record') if isinstance(build, dict) else None
-    return [(PAGE, render(_load(root / DATA), _load(root / BACKTEST), record))]
+    data, backtest = _load(root / DATA), _load(root / BACKTEST)
+    return [(page_path(lang), render(data, backtest, record, lang)) for lang in LANGS]
 
 
 def main():

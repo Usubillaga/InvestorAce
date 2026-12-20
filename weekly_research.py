@@ -580,7 +580,7 @@ def add_research_link(html, include_daily=False, include_claude=False, include_s
     daily_link += ('<a href="claude-daily.html" style="color:#c1d98b;font-weight:700">Claude daily ↗</a>'
                    if include_claude else '')
     scanner_link = ('<a href="scanner.html" style="color:#c1d98b;font-weight:700">Stock scanner ↗</a>'
-                    '<a href="riesgo-desplome.html" style="color:#c1d98b;font-weight:700">Riesgo de desplome ↗</a>'
+                    '<a href="crash-risk.html" style="color:#c1d98b;font-weight:700">Crash risk ↗</a>'
                     if include_scanner else '')
     comparison_link = ('<a href="compare.html" style="color:#c1d98b;font-weight:700">Compare stocks ↗</a>'
                        if include_comparison else '')

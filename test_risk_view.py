@@ -47,7 +47,7 @@ class RenderTest(unittest.TestCase):
                          'D<D': {'code': '2e', 'weeks': 6, 'capped': True, 'vb': 'H'}}}
         record = {'BBB': {'opportunity': {'label': 'Hold Positive', 'score': 6.1}},
                   'CCC': {'opportunity': {'label': 'Buy', 'score': 7.4}}}
-        page = rv.render(data, BACKTEST, record)
+        page = rv.render(data, BACKTEST, record, 'es')
         self.assertLess(page.index('Fase 2 inicial'), page.index('Fase 4 final'))
         self.assertLess(page.index('CCC'), page.index('BBB'))
         self.assertLess(page.index('BBB'), page.index('D&lt;D'))
@@ -58,6 +58,24 @@ class RenderTest(unittest.TestCase):
         self.assertIn('Sin datos suficientes: ANT', page)
         self.assertIn('no por rentabilidad', page)
 
+    def test_english_and_german_editions(self):
+        data = {'week': '2026-12-18', 'missing': ['ANT'],
+                'rows': {'AAA': {'code': '4l', 'weeks': 20, 'capped': False, 'bounce': True, 'vb': 'H'},
+                         'BBB': {'code': '2e', 'weeks': 3, 'capped': False, 'vb': 'L'}}}
+        en = rv.render(data, BACKTEST, {})
+        self.assertIn('lang="en"', en)
+        self.assertLess(en.index('Stage 2 early'), en.index('Stage 4 late'))
+        self.assertIn('20 wk ↑', en)
+        self.assertIn('Not enough data: ANT', en)
+        de = rv.render(data, BACKTEST, {}, 'de')
+        self.assertIn('lang="de"', de)
+        self.assertLess(de.index('Phase 2 früh'), de.index('Phase 4 spät'))
+        self.assertIn('kein Label', de)
+        self.assertIn('Zu wenig Daten: ANT', de)
+        for page in (en, de):
+            self.assertIn('href="crash-risk.es.html"', page)
+            self.assertNotIn('Desplomes', page)
+
     def test_stock_risk_falls_back_to_the_stage_rate(self):
         row = {'code': '2e', 'vb': 'H'}
         self.assertEqual(rv.stock_risk(row, BACKTEST), (0.3, 'cell'))
@@ -66,7 +84,9 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(rv.stock_risk(row, thin), (0.097, 'stage'))
 
     def test_notice_without_data(self):
-        self.assertIn('Sin datos todavía', rv.render(None, BACKTEST, {}))
+        self.assertIn('Sin datos todavía', rv.render(None, BACKTEST, {}, 'es'))
+        self.assertIn('No data yet', rv.render(None, BACKTEST, {}))
+        self.assertIn('Noch keine Daten', rv.render(None, BACKTEST, {}, 'de'))
 
     def test_site_pages_reads_files(self):
         with tempfile.TemporaryDirectory() as d:
@@ -76,9 +96,9 @@ class RenderTest(unittest.TestCase):
             (root / 'risk-view' / 'substages.json').write_text(json.dumps(
                 {'week': '2026-12-18', 'rows': {'AAA': {'code': '3e', 'weeks': 2, 'capped': False}}}))
             (root / 'backtests' / 'substage.json').write_text(json.dumps(BACKTEST))
-            [(path, page)] = rv.site_pages(root, {'record': {}})
-            self.assertEqual(str(path), 'riesgo-desplome.html')
-            self.assertIn('AAA', page)
+            pages = rv.site_pages(root, {'record': {}})
+            self.assertEqual([str(p) for p, _ in pages], ['crash-risk.html', 'crash-risk.de.html', 'crash-risk.es.html'])
+            self.assertTrue(all('AAA' in page for _, page in pages))
 
 
 class MatrixTest(unittest.TestCase):
@@ -86,7 +106,7 @@ class MatrixTest(unittest.TestCase):
         subs = {s: dict(crash=0.1 + i / 100) for i, s in enumerate(rv.NAME)}
         combos = {s + b: dict(obs=500, crash=0.05 if b == 'L' else 0.3) for s in rv.NAME for b in 'LMH'}
         combos['4lH']['obs'] = 50
-        page = rv.matrix(dict(test13=dict(subs=subs), combos=combos, rule=dict(min_cell=200),
+        page = rv.matrix(lang='es', backtest=dict(test13=dict(subs=subs), combos=combos, rule=dict(min_cell=200),
                                      cutoffs=dict(low_mid=0.3, mid_high=0.5), combo_test=dict(passes=True, rho=0.9)))
         self.assertIn('#1', page)
         self.assertIn('pocos datos (50)', page)
