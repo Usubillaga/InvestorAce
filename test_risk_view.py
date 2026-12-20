@@ -93,6 +93,13 @@ class MatrixTest(unittest.TestCase):
         self.assertIn('baja hasta ~30 %', page)
         self.assertIn('estable', page)
 
+    def test_today_cutoffs(self):
+        rows = {'A': dict(vol=0.02, vb='L'), 'B': dict(vol=0.04, vb='M'), 'C': dict(vol=0.09, vb='H'), 'D': {}}
+        lo, hi = rv.today_cutoffs(rows)
+        self.assertAlmostEqual(lo, 0.02 * 52 ** 0.5)
+        self.assertAlmostEqual(hi, 0.04 * 52 ** 0.5)
+        self.assertIsNone(rv.today_cutoffs({'A': dict(vol=0.02, vb='L')}))
+
     def test_empty_without_combos(self):
         self.assertEqual(rv.matrix({}), '')
 

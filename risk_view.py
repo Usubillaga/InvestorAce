@@ -104,7 +104,7 @@ def stock_risk(row, backtest):
 VB_COLOR = {'L': '#3fb950', 'M': '#d29922', 'H': '#f85149'}
 
 
-def matrix(backtest):
+def matrix(backtest, today=None):
     """Sub-stage x volatility tercile table of crash rates, safest cells first marked; '' without the grid."""
     e = html.escape
     combos = backtest.get('combos') or {}
@@ -136,10 +136,22 @@ def matrix(backtest):
     limits = ('' if lo is None or hi is None else
               f'Volatilidad anual: baja hasta ~{100 * lo:.0f} %, media hasta ~{100 * hi:.0f} %, alta por encima '
               '(tercios del universo cada semana; valor típico 2010–hoy). ')
+    if today and limits:
+        limits += (f'Esta semana el universo está más agitado: baja hasta {100 * today[0]:.0f} %, media hasta '
+                   f'{100 * today[1]:.0f} %. ')
     return (f'<div class="mx"><h3>Desplomes ≥20 % en 13 semanas por subfase y volatilidad (2010–hoy)</h3>'
             f'<table><tr>{head}</tr>{body}</table><p class="d">{limits}#1 = combinación más segura. '
             f'Orden de seguridad {e(verdict)} (Spearman {t.get("rho") or 0:.2f}). Menos riesgo no significa más '
             'rentabilidad.</p></div>')
+
+
+def today_cutoffs(rows):
+    """(top of the low tercile, top of the mid tercile) this week, annualised; None without all three terciles."""
+    top = {}
+    for row in rows.values():
+        if row.get('vol') is not None and row.get('vb'):
+            top[row['vb']] = max(top.get(row['vb'], 0), row['vol'] * 52 ** 0.5)
+    return (top['L'], top['M']) if {'L', 'M', 'H'} <= set(top) else None
 
 
 def risk_color(rate):
@@ -218,7 +230,7 @@ def render(data, backtest, record):
             + 'Solo vista: ninguna etiqueta, nota ni regla de compra o venta lee esta página.')
     body = ('<p class="warn">Esto ordena por <b>riesgo</b>, no por rentabilidad esperada. En el backtest (2010–hoy) '
             'ninguna subfase predice la rentabilidad de forma fiable. La compra la sigue decidiendo el modelo.</p>'
-            f'{matrix(backtest)}<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
+            f'{matrix(backtest, today_cutoffs(rows))}<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
     return _page(body, sub)
 
 
