@@ -19,7 +19,7 @@
 
 Cells: crash rate (stock-weeks).
 
-All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.53% (t 10.0); 2010-17 +17.40%, 2018-now +25.32%; before 2010 +20.41%.
+All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.53% (t 10.0); 2010-17 +17.40%, 2018-now +25.32%; before 2010 +20.44%.
 
 **Volatility SEPARATES crash risk** (pass: t ≥ 2.0 and both halves positive): the site shows a crash rate per stock (sub-stage x tercile).
 
@@ -33,7 +33,7 @@ Volatility = standard deviation of weekly log returns over 26 weeks, annualised 
 | 2 | 4 early | low volatility | 3.2% | 0.0% | 4.0% | 13.6% | -4.03% | -2.61% | 1613 |
 | 3 | 3 early | low volatility | 3.6% | 1.4% | 4.8% | 7.3% | -3.30% | -1.48% | 3880 |
 | 4 | 2 early | low volatility | 3.6% | 1.1% | 5.2% | 5.9% | -3.26% | -1.86% | 4269 |
-| 5 | 2 late | low volatility | 3.8% | 1.6% | 5.7% | 4.1% | -3.54% | -1.62% | 21179 |
+| 5 | 2 late | low volatility | 3.8% | 1.6% | 5.7% | 4.0% | -3.54% | -1.62% | 21179 |
 | 6 | 3 late | low volatility | 3.9% | 0.3% | 5.8% | 6.5% | -3.87% | -1.24% | 2636 |
 | 7 | 1 early | low volatility | 4.8% | 2.3% | 5.5% | 9.2% | -4.36% | -2.75% | 1152 |
 | 8 | 2 early | mid volatility | 7.6% | 6.4% | 8.6% | 11.2% | -4.71% | -1.15% | 4205 |
@@ -43,14 +43,14 @@ Volatility = standard deviation of weekly log returns over 26 weeks, annualised 
 | 12 | 1 early | mid volatility | 9.6% | 6.0% | 11.1% | 17.5% | -5.54% | -1.45% | 1943 |
 | 13 | 3 late | mid volatility | 10.4% | 5.8% | 14.3% | 8.9% | -6.08% | -2.07% | 2086 |
 | 14 | 1 late | mid volatility | 11.4% | 12.3% | 10.9% | 16.1% | -6.12% | -4.37% | 563 |
-| 15 | 4 early | mid volatility | 12.9% | 6.3% | 15.3% | 19.6% | -5.98% | -2.26% | 2760 |
-| 16 | 4 late | mid volatility | 15.7% | 8.2% | 17.9% | 18.8% | -7.72% | -1.52% | 5307 |
-| 17 | 1 late | high volatility | 17.3% | 12.0% | 25.3% | 19.3% | -7.41% | +3.06% | 249 |
+| 15 | 4 early | mid volatility | 12.9% | 6.3% | 15.3% | 19.5% | -5.98% | -2.26% | 2760 |
+| 16 | 4 late | mid volatility | 15.7% | 8.2% | 17.9% | 18.9% | -7.72% | -1.52% | 5307 |
+| 17 | 1 late | high volatility | 17.3% | 12.0% | 25.3% | 16.4% | -7.41% | +3.06% | 249 |
 | 18 | 3 late | high volatility | 19.6% | 15.4% | 25.6% | 15.4% | -8.36% | -1.59% | 731 |
-| 19 | 2 early | high volatility | 21.4% | 17.0% | 24.8% | 21.5% | -8.25% | +0.36% | 3003 |
-| 20 | 2 late | high volatility | 23.3% | 16.5% | 28.0% | 22.9% | -8.65% | +4.94% | 15451 |
-| 21 | 3 early | high volatility | 23.6% | 20.0% | 26.5% | 25.0% | -8.47% | -0.40% | 2725 |
-| 22 | 1 early | high volatility | 26.0% | 16.9% | 34.1% | 23.6% | -9.21% | -0.40% | 1481 |
+| 19 | 2 early | high volatility | 21.4% | 17.0% | 24.8% | 21.7% | -8.25% | +0.36% | 3003 |
+| 20 | 2 late | high volatility | 23.3% | 16.5% | 28.0% | 22.8% | -8.65% | +4.94% | 15451 |
+| 21 | 3 early | high volatility | 23.6% | 20.0% | 26.5% | 25.4% | -8.47% | -0.40% | 2725 |
+| 22 | 1 early | high volatility | 26.0% | 16.9% | 34.1% | 23.5% | -9.21% | -0.40% | 1481 |
 | 23 | 4 early | high volatility | 28.9% | 19.7% | 35.1% | 32.4% | -10.41% | +1.35% | 3627 |
 | 24 | 4 late | high volatility | 32.9% | 23.3% | 38.0% | 31.9% | -11.97% | +2.91% | 10883 |
 
@@ -59,6 +59,31 @@ Cells under 200 stock-weeks left out: sideways early low volatility (16), sidewa
 Stability test (22 cells in both halves): Spearman 2010-17 vs 2018-now = 0.91; the 5 safest cells of 2010-17 crashed 5.4% in 2018-now, the 5 riskiest 34.3%.
 
 **Safety ranking STABLE** (pass: Spearman ≥ 0.6 and safest below riskiest out of sample). Lower crash risk is not higher return: see the excess column.
+
+## E. Accumulation and distribution (volume)
+
+Up/down volume ratio over 13 weeks: volume of weeks that closed up over volume of weeks that closed down. Accumulation (A) at 1.20 or more, distribution (D) at 0.83 or less, neither (N) between. Test: crash minus the crash rate of the same sub-stage x volatility cell; per week D minus A.
+
+| Class | Stock-weeks | Crash rate | Crash vs its cell | Mean 13w excess |
+|---|---:|---:|---:|---:|
+| accumulation | 53685 | 12.5% | -0.02% | -0.03% |
+| neither | 25647 | 13.1% | -0.26% | -0.18% |
+| distribution | 34184 | 15.5% | +0.23% | +0.02% |
+
+| Sub-stage | Accumulation | Neither | Distribution |
+|---|---:|---:|---:|
+| 1 early | 13.3% (2148) | 12.9% (1152) | 14.6% (1265) |
+| 1 late | 10.7% (674) | 7.2% (375) | 6.7% (421) |
+| 3 early | 12.3% (2147) | 11.6% (2591) | 10.0% (5808) |
+| 3 late | 7.7% (1243) | 10.3% (1533) | 7.7% (2677) |
+| 2 early | 9.5% (6969) | 9.4% (2697) | 11.0% (1803) |
+| 2 late | 11.0% (33583) | 10.5% (11417) | 11.2% (8660) |
+| 4 early | 19.9% (1367) | 15.4% (1667) | 18.5% (4934) |
+| 4 late | 24.7% (5515) | 23.8% (4181) | 26.0% (8558) |
+
+D minus A per week -0.09% (t 0.7); 2010-17 +0.69%, 2018-now -0.00%; before 2010 -2.14%.
+
+**Distribution DOES NOT ADD crash information beyond stage and volatility** (pass: t ≥ 2.0 and both halves positive): the site shows the A/D mark only as a description.
 
 ## A. The user's ranking order
 
@@ -83,13 +108,13 @@ Priority tested: 2 early > 1 late > 1 early > 2 late > 4 late > 3 early > 4 earl
 
 ### 13 weeks · before 2010 (reference)
 
-843 weeks, 98 names. Spearman(priority, excess) = -0.52; top two minus bottom two = -1.24% (t -1.5).
+843 weeks, 98 names. Spearman(priority, excess) = -0.52; top two minus bottom two = -1.19% (t -1.5).
 
 | Priority | Sub-stage | Share | Mean excess | t |
 |---:|---|---:|---:|---:|
-| 1 | 2 early | 10.2% | -1.48% | -3.4 |
-| 2 | 1 late | 1.2% | -4.33% | -1.5 |
-| 3 | 1 early | 4.0% | -2.54% | -1.8 |
+| 1 | 2 early | 10.2% | -1.50% | -3.4 |
+| 2 | 1 late | 1.2% | -4.32% | -1.5 |
+| 3 | 1 early | 3.9% | -2.50% | -1.8 |
 | 4 | 2 late | 44.2% | -0.44% | -0.3 |
 | 5 | 4 late | 20.3% | +0.86% | 0.9 |
 | 6 | 3 early | 8.3% | -0.29% | 1.2 |
@@ -115,16 +140,16 @@ Checks at 13 weeks: a Spearman ≥ 0.6 ✗ · b spread t ≥ 2.0 ✗ · c both h
 
 ### 26 weeks · before 2010 (reference)
 
-843 weeks, 98 names. Spearman(priority, excess) = -0.33; top two minus bottom two = -0.78% (t -0.2).
+843 weeks, 98 names. Spearman(priority, excess) = -0.33; top two minus bottom two = -0.67% (t -0.2).
 
 | Priority | Sub-stage | Share | Mean excess | t |
 |---:|---|---:|---:|---:|
-| 1 | 2 early | 10.2% | -3.20% | -1.6 |
-| 2 | 1 late | 1.2% | -6.63% | -0.7 |
-| 3 | 1 early | 4.0% | -5.81% | -1.0 |
+| 1 | 2 early | 10.2% | -3.22% | -1.6 |
+| 2 | 1 late | 1.2% | -6.42% | -0.7 |
+| 3 | 1 early | 3.9% | -5.75% | -1.0 |
 | 4 | 2 late | 44.2% | +0.18% | -0.1 |
 | 5 | 4 late | 20.3% | +0.43% | -0.7 |
-| 6 | 3 early | 8.3% | -2.66% | -0.6 |
+| 6 | 3 early | 8.3% | -2.67% | -0.6 |
 | 7 | 4 early | 7.6% | -2.10% | -0.8 |
 | 8 | 3 late | 4.1% | -5.60% | -0.7 |
 
