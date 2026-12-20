@@ -58,6 +58,7 @@ RHO_PASS, T_PASS = 0.6, 2.0
 MIN_CELL = 200                  # stock-weeks a sub-stage x tercile cell needs before the site shows its rate
 NAMES = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
          '4e': '4 early', '3l': '3 late'}
+SAFE_N = 5                       # cells in the safest and in the riskiest group of the combination test
 BUCKET_NAMES = {'L': 'low volatility', 'M': 'mid volatility', 'H': 'high volatility'}
 
 
@@ -214,6 +215,47 @@ def crash_grid(p, lo, hi):
                 spread_t=_t([v for d, v in diff.items() if d in keep]))
 
 
+def vol_cutoffs(p, lo, hi):
+    """Median over the weeks in [lo, hi) of the cross-section's 1/3 and 2/3 volatility quantiles, annualised."""
+    q = p[(p['date'] >= lo) & (p['date'] < hi) & p['vol'].notna()]
+    if not len(q):
+        return dict(low_mid=None, mid_high=None)
+    g = q.groupby('date')['vol']
+    f = math.sqrt(52)
+    return dict(low_mid=float(g.quantile(1 / 3).median() * f), mid_high=float(g.quantile(2 / 3).median() * f))
+
+
+def combos(p, lo, hi):
+    """Every sub-stage x tercile cell inside [lo, hi): obs, crash rate, mean 13-week excess, median worst close."""
+    q = p[(p['date'] >= lo) & (p['date'] < hi) & p['low13'].notna() & p['vb'].notna()]
+    out = {}
+    for s in ORDER:
+        for b in BUCKETS:
+            g = q[(q['sub'] == s) & (q['vb'] == b)]
+            ex = g['ex13'].dropna()
+            out[s + b] = dict(obs=int(len(g)), crash=float((g['low13'] <= CRASH).mean()) if len(g) else None,
+                              excess=float(ex.mean()) if len(ex) else None,
+                              worst=float(g['low13'].median()) if len(g) else None)
+    return out
+
+
+def combo_test(h1, h2):
+    """Is the safety ranking of the cells stable? Rule fixed before the run: cells with >= MIN_CELL stock-weeks in
+    both halves; Spearman of their crash rates 2010-17 vs 2018-now >= RHO_PASS, and the SAFE_N safest cells picked
+    on 2010-17 crash less often in 2018-now than the SAFE_N riskiest picked on 2010-17 (pooled by stock-weeks)."""
+    cells = [c for c in h1 if h1[c]['obs'] >= MIN_CELL and h2[c]['obs'] >= MIN_CELL]
+    rho = spearman([h1[c]['crash'] for c in cells], [h2[c]['crash'] for c in cells]) if len(cells) >= 3 else None
+    ranked = sorted(cells, key=lambda c: h1[c]['crash'])
+    safe, risky = ranked[:SAFE_N], ranked[-SAFE_N:]
+
+    def pooled(cs):
+        n = sum(h2[c]['obs'] for c in cs)
+        return sum(h2[c]['crash'] * h2[c]['obs'] for c in cs) / n if n else None
+    a, b = pooled(safe), pooled(risky)
+    return dict(cells=len(cells), rho=rho, safe=safe, risky=risky, safe_h2=a, risky_h2=b,
+                passes=bool(rho is not None and rho >= RHO_PASS and a is not None and b is not None and a < b))
+
+
 def study(p):
     r = dict(schema='substage-v2', order=list(ORDER), assets=int(p['sym'].nunique()) if len(p) else 0,
              rule=dict(deep=DEEP, flat=FLAT, confirm=CONFIRM, early_weeks=EARLY_WEEKS, extended=EXTENDED,
@@ -238,6 +280,12 @@ def study(p):
     k = r['risk']
     r['vol_passes'] = bool((k['spread'] or 0) > 0 and (k['spread_t'] or 0) >= T_PASS
                            and (r['risk_h1']['spread'] or 0) > 0 and (r['risk_h2']['spread'] or 0) > 0)
+    r['cutoffs'] = vol_cutoffs(p, OOS, '2100-01-01')
+    r['combos'] = combos(p, OOS, '2100-01-01')
+    r['combos_h1'] = combos(p, OOS, HALF)
+    r['combos_h2'] = combos(p, HALF, '2100-01-01')
+    r['combos_design'] = combos(p, '1900-01-01', OOS)
+    r['combo_test'] = combo_test(r['combos_h1'], r['combos_h2'])
     return r
 
 
@@ -251,6 +299,30 @@ def _c(x):
 
 def _f(x, d=1):
     return '—' if x is None else f'{x:.{d}f}'
+
+
+def combo_report(r):
+    c, k, t = r['cutoffs'], r['combos'], r['combo_test']
+    lines = ['## D. Safest combination of sub-stage and volatility', '',
+             f"Volatility = standard deviation of weekly log returns over {VOL_WEEKS} weeks, annualised (x sqrt 52). "
+             'Terciles are relative to the universe each week; in 2010-now the median cut-offs were '
+             f"low/mid {_c(c['low_mid'])} and mid/high {_c(c['mid_high'])} a year.", '',
+             '| Rank | Sub-stage | Volatility | Crash rate | 2010-17 | 2018-now | Before 2010 | Median worst close 13w '
+             '| Mean 13w excess | Stock-weeks |', '|---:|---|---|---:|---:|---:|---:|---:|---:|---:|']
+    cells = sorted((x for x in k if k[x]['obs'] >= MIN_CELL), key=lambda x: k[x]['crash'])
+    for i, x in enumerate(cells, 1):
+        lines.append(f"| {i} | {NAMES[x[:2]]} | {BUCKET_NAMES[x[2]]} | {_c(k[x]['crash'])} | "
+                     f"{_c(r['combos_h1'][x]['crash'])} | {_c(r['combos_h2'][x]['crash'])} | "
+                     f"{_c(r['combos_design'][x]['crash'])} | {_p(k[x]['worst'])} | {_p(k[x]['excess'])} | {k[x]['obs']} |")
+    thin = [x for x in k if k[x]['obs'] < MIN_CELL]
+    lines += ['', f"Cells under {MIN_CELL} stock-weeks left out: " + (', '.join(
+        f"{NAMES[x[:2]]} {BUCKET_NAMES[x[2]]} ({k[x]['obs']})" for x in thin) or 'none') + '.', '',
+              f"Stability test ({t['cells']} cells in both halves): Spearman 2010-17 vs 2018-now = {_f(t['rho'], 2)}; "
+              f"the {SAFE_N} safest cells of 2010-17 crashed {_c(t['safe_h2'])} in 2018-now, the {SAFE_N} riskiest "
+              f"{_c(t['risky_h2'])}.", '',
+              f"**Safety ranking {'STABLE' if t['passes'] else 'NOT STABLE'}** (pass: Spearman ≥ {RHO_PASS} and safest "
+              'below riskiest out of sample). Lower crash risk is not higher return: see the excess column.', '']
+    return lines
 
 
 def report(r):
@@ -275,6 +347,7 @@ def report(r):
               f"(pass: t ≥ {T_PASS} and both halves positive)"
               + (': the site shows a crash rate per stock (sub-stage x tercile).' if r['vol_passes'] else
                  ': the site shows the sub-stage rate only.'), '',
+              *combo_report(r),
               '## A. The user\'s ranking order', '',
               'Priority tested: ' + ' > '.join(NAMES[s] for s in ORDER), '',
               f"**{'CONFIRMED' if r['passes'] else 'NOT CONFIRMED'}: "

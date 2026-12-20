@@ -81,5 +81,21 @@ class RenderTest(unittest.TestCase):
             self.assertIn('AAA', page)
 
 
+class MatrixTest(unittest.TestCase):
+    def test_ranks_cells_and_marks_thin_ones(self):
+        subs = {s: dict(crash=0.1 + i / 100) for i, s in enumerate(rv.NAME)}
+        combos = {s + b: dict(obs=500, crash=0.05 if b == 'L' else 0.3) for s in rv.NAME for b in 'LMH'}
+        combos['4lH']['obs'] = 50
+        page = rv.matrix(dict(test13=dict(subs=subs), combos=combos, rule=dict(min_cell=200),
+                                     cutoffs=dict(low_mid=0.3, mid_high=0.5), combo_test=dict(passes=True, rho=0.9)))
+        self.assertIn('#1', page)
+        self.assertIn('pocos datos (50)', page)
+        self.assertIn('baja hasta ~30 %', page)
+        self.assertIn('estable', page)
+
+    def test_empty_without_combos(self):
+        self.assertEqual(rv.matrix({}), '')
+
+
 if __name__ == '__main__':
     unittest.main()

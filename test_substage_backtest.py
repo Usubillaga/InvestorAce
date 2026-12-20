@@ -84,6 +84,26 @@ class StudyTest(unittest.TestCase):
         self.assertIn('vol_passes', r)
         self.assertIn('H', r['risk']['grid']['4l'])
         self.assertIn('Crash risk', sb.report(r))
+        self.assertIn('Safest combination', sb.report(r))
+        self.assertLess(r['cutoffs']['low_mid'], r['cutoffs']['mid_high'])
+        self.assertEqual(len(r['combos']), 24)
+
+    def test_combo_test_passes_when_the_order_holds(self):
+        cells = {f'c{i}': dict(obs=500, crash=i / 100) for i in range(12)}
+        t = sb.combo_test(cells, cells)
+        self.assertTrue(t['passes'])
+        self.assertEqual(t['safe'], ['c0', 'c1', 'c2', 'c3', 'c4'])
+
+    def test_combo_test_fails_when_the_order_flips(self):
+        h1 = {f'c{i}': dict(obs=500, crash=i / 100) for i in range(12)}
+        h2 = {f'c{i}': dict(obs=500, crash=(11 - i) / 100) for i in range(12)}
+        self.assertFalse(sb.combo_test(h1, h2)['passes'])
+
+    def test_combo_test_skips_thin_cells(self):
+        h1 = {f'c{i}': dict(obs=500 if i else 10, crash=i / 100) for i in range(12)}
+        t = sb.combo_test(h1, h1)
+        self.assertEqual(t['cells'], 11)
+        self.assertNotIn('c0', t['safe'])
 
 
 if __name__ == '__main__':

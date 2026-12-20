@@ -101,6 +101,47 @@ def stock_risk(row, backtest):
     return base, 'stage'
 
 
+VB_COLOR = {'L': '#3fb950', 'M': '#d29922', 'H': '#f85149'}
+
+
+def matrix(backtest):
+    """Sub-stage x volatility tercile table of crash rates, safest cells first marked; '' without the grid."""
+    e = html.escape
+    combos = backtest.get('combos') or {}
+    if not combos:
+        return ''
+    min_cell = (backtest.get('rule') or {}).get('min_cell', 200)
+    ok = sorted((c for c in combos if combos[c]['obs'] >= min_cell and combos[c]['crash'] is not None),
+                key=lambda c: combos[c]['crash'])
+    rank = {c: i for i, c in enumerate(ok, 1)}
+    subs = (backtest.get('test13') or {}).get('subs') or {}
+    order = sorted((s for s in NAME if (subs.get(s) or {}).get('crash') is not None), key=lambda s: subs[s]['crash'])
+    cut = backtest.get('cutoffs') or {}
+    head = ''.join(f'<th>{t}</th>' for t in ('Subfase', 'Vol. baja', 'Vol. media', 'Vol. alta'))
+    body = ''
+    for s in order:
+        cells = ''
+        for b in 'LMH':
+            x = combos.get(s + b) or {}
+            if s + b in rank:
+                cells += (f'<td style="color:{risk_color(x["crash"])}">{100 * x["crash"]:.0f} %'
+                          f'<small>#{rank[s + b]}</small></td>')
+            else:
+                cells += f'<td class="th">pocos datos ({x.get("obs", 0)})</td>'
+        body += f'<tr><th>{e(NAME[s])}</th>{cells}</tr>'
+    t = backtest.get('combo_test') or {}
+    verdict = ('estable: el orden de 2010–17 se repitió en 2018–hoy' if t.get('passes') else
+               'no estable: el orden de 2010–17 no se repitió en 2018–hoy')
+    lo, hi = cut.get('low_mid'), cut.get('mid_high')
+    limits = ('' if lo is None or hi is None else
+              f'Volatilidad anual: baja hasta ~{100 * lo:.0f} %, media hasta ~{100 * hi:.0f} %, alta por encima '
+              '(tercios del universo cada semana; valor típico 2010–hoy). ')
+    return (f'<div class="mx"><h3>Desplomes ≥20 % en 13 semanas por subfase y volatilidad (2010–hoy)</h3>'
+            f'<table><tr>{head}</tr>{body}</table><p class="d">{limits}#1 = combinación más segura. '
+            f'Orden de seguridad {e(verdict)} (Spearman {t.get("rho") or 0:.2f}). Menos riesgo no significa más '
+            'rentabilidad.</p></div>')
+
+
 def risk_color(rate):
     """Green below 6 %, amber below 15 %, red from there: the colour follows the number."""
     return '#3fb950' if rate < 0.06 else '#d29922' if rate < 0.15 else '#f85149'
@@ -112,10 +153,12 @@ def _row(r, vb_name):
     score = '' if r['score'] is None else f"{r['score']:.1f}"
     risk = '' if r['risk'] is None else f"{100 * r['risk']:.0f} %"
     tone = '' if r['risk'] is None else f' style="color:{risk_color(r["risk"])}"'
+    vol = '' if r.get('vol') is None else f"{100 * r['vol'] * 52 ** 0.5:.0f} %"
+    vtone = VB_COLOR.get(r['vb'], '#9aa0a6')
     weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} sem" + (' ↑' if r['bounce'] else '')
     return (f'<div class="row"><b>{e(r["t"])}</b><span style="color:{color}">{e(r["label"] or "sin etiqueta")}</span>'
             f'<span class="sc">{score}</span><span class="rk"{tone} title="{e(vb_name.get(r["vb"], ""))}">{risk}</span>'
-            f'<span class="wk">{weeks}</span></div>')
+            f'<span class="vo" style="color:{vtone}">{vol}</span><span class="wk">{weeks}</span></div>')
 
 
 def render(data, backtest, record):
@@ -137,7 +180,7 @@ def render(data, backtest, record):
         risk, _ = stock_risk(row, backtest)
         groups[row['code']].append(dict(t=ticker, label=op.get('label'), score=score, weeks=row.get('weeks'),
                                         capped=row.get('capped'), bounce=row.get('bounce'), vb=row.get('vb'),
-                                        risk=risk))
+                                        vol=row.get('vol'), risk=risk))
     lo, hi = subs[order[0]]['crash'], subs[order[-1]]['crash']
     vb_name = {'L': 'vol. baja', 'M': 'vol. media', 'H': 'vol. alta'}
     sections = []
@@ -154,13 +197,14 @@ def render(data, backtest, record):
             f'<p class="d">Desplomes ≥20 % en 13 semanas (grupo): <b>{100 * x["crash"]:.1f} %</b>{thin}</p>'
             f'<div class="bar"><div style="width:{width:.0f}%;background:{color}"></div></div>'
             '<div class="row hd"><span>Acción</span><span>Modelo</span><span class="sc">Nota</span>'
-            '<span class="rk">Riesgo</span><span class="wk">En fase</span></div>'
+            '<span class="rk">Riesgo</span><span class="vo">Vol.</span><span class="wk">En fase</span></div>'
             f'{lines}</section>')
     missing = data.get('missing') or []
     sub = (f'{sum(len(g) for g in groups.values())} acciones · semana al {e(str(data.get("week")))} · grupos de menor '
            'a mayor riesgo medido · dentro de cada grupo: riesgo de la acción, luego nota del modelo')
     risk_note = ('«Riesgo» de cada acción: tasa de desplomes de su subfase en su tercio de volatilidad de 26 semanas '
-                 '(baja, media o alta dentro del universo esa semana).' if per_stock else
+                 '(baja, media o alta dentro del universo esa semana). «Vol.»: volatilidad anualizada de la acción '
+                 '(desviación de los rendimientos semanales de 26 semanas × √52), en verde, ámbar o rojo según su tercio.' if per_stock else
                  '«Riesgo»: la tasa de su subfase; en el backtest la volatilidad no separó el riesgo de forma fiable, '
                  'así que no se muestra un riesgo propio por acción.')
     foot = ('Riesgo: proporción de semanas-acción, 2010–hoy, en que el cierre semanal cayó al menos un 20 % en las 13 '
@@ -174,7 +218,7 @@ def render(data, backtest, record):
             + 'Solo vista: ninguna etiqueta, nota ni regla de compra o venta lee esta página.')
     body = ('<p class="warn">Esto ordena por <b>riesgo</b>, no por rentabilidad esperada. En el backtest (2010–hoy) '
             'ninguna subfase predice la rentabilidad de forma fiable. La compra la sigue decidiendo el modelo.</p>'
-            f'<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
+            f'{matrix(backtest)}<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
     return _page(body, sub)
 
 
@@ -196,8 +240,12 @@ def _page(body, sub):
             '.pr{background:#3a414b;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;'
             'justify-content:center;font-size:13px}.d{color:#c9d1d9;font-size:12.5px;margin:5px 0}'
             '.bar{height:5px;background:#30363d;border-radius:3px;margin:6px 0 8px}.bar div{height:5px;border-radius:3px}'
-            '.row{display:grid;grid-template-columns:60px 1fr 34px 42px 64px;font-size:12.5px;padding:3px 0;'
-            'border-bottom:1px solid #30363d}.hd{color:#9aa0a6;font-size:11px}.rk{text-align:right;color:#f0b37e}.sc{text-align:right;color:#c9d1d9}.wk{text-align:right;color:#9aa0a6}'
+            '.row{display:grid;grid-template-columns:52px 1fr 30px 38px 40px 60px;font-size:12.5px;padding:3px 0;'
+            'border-bottom:1px solid #30363d}.hd{color:#9aa0a6;font-size:11px}.rk{text-align:right;color:#f0b37e}.sc{text-align:right;color:#c9d1d9}.wk{text-align:right;color:#9aa0a6}.vo{text-align:right}'
+            '.mx{max-width:1568px;margin:8px auto;padding:10px 14px;background:#262b32;border-radius:10px}'
+            '.mx h3{margin:0 0 6px;font-size:15px}.mx table{border-collapse:collapse;font-size:13px}'
+            '.mx th,.mx td{padding:4px 12px;text-align:right;border-bottom:1px solid #30363d}.mx th:first-child{text-align:left}'
+            '.mx td small{color:#9aa0a6;margin-left:6px;font-size:10.5px}.mx .th{color:#6e7681;font-size:11px}'
             'footer{color:#9aa0a6;font-size:12.5px;padding:10px 16px 28px;line-height:1.5;max-width:1600px;margin:auto}'
             '</style></head><body><header><div><h1>Universo por riesgo de desplome (subfase de Weinstein)</h1>'
             f'<div class="sub">{sub}</div></div><div class="brand">InvestorAce</div></header>{body}</body></html>')
