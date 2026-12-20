@@ -1,73 +1,94 @@
-# Weinstein sub-stages as a ranking of the universe
+# Weinstein sub-stages: ranking and crash risk (v2 stage rule)
 
-169 InvestorAce universe members, weekly bars since 1993. Stage from the 40-week SMA and its 4-week slope; early = 8 weeks or fewer in the stage, stage 2 also late when more than 25% above the SMA. Excess = forward return minus the universe mean of the same week. Today's universe (survivorship risk).
+169 InvestorAce universe members, weekly bars since 1993. Stage from the 40-week SMA: stage 4 when the close is more than 15% below it or above a SMA that fell more than 1% in 4 weeks; stage 1 needs a flat SMA; a new stage needs 2 weekly closes. Early = 8 weeks or fewer. Excess = forward return minus the universe mean of the same week. Today's universe (survivorship risk). v1 results: git history, commit d92101a.
 
-Priority tested (the user's): 2 early > 1 late > 1 early > 2 late > 4 late > 3 early > 4 early > 3 late
+## B/C. Crash risk 2010-now (worst weekly close within 13 weeks at least 20% below entry)
 
-**NOT CONFIRMED: the proposed order does not rank future returns as proposed; nothing in the model changes.**
+| Sub-stage | All | Low vol | Mid vol | High vol |
+|---|---:|---:|---:|---:|
+| 1 late | 9.5% | 5.4% (184) | 14.5% (117) | 12.5% (48) |
+| 2 early | 9.7% | 3.6% (4285) | 7.6% (4214) | 21.5% (3027) |
+| 1 early | 9.9% | 4.3% (1436) | 8.5% (1609) | 22.2% (839) |
+| 3 late | 10.9% | 6.1% (606) | 10.6% (602) | 19.5% (364) |
+| 2 late | 10.9% | 3.8% (21266) | 8.7% (17122) | 23.2% (15519) |
+| 3 early | 11.9% | 3.8% (2875) | 9.7% (3181) | 24.0% (2518) |
+| 4 early | 16.0% | 3.1% (2634) | 11.8% (3400) | 29.2% (3631) |
+| 4 late | 21.7% | 6.0% (4268) | 14.2% (7658) | 32.0% (12237) |
 
-## 13 weeks · 2010-now (decides)
+Cells: crash rate (stock-weeks).
 
-873 weeks, 169 names. Spearman(priority, excess) = 0.12; top two minus bottom two = -0.33% (t 0.1).
+All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.53% (t 10.0); 2010-17 +17.41%, 2018-now +25.32%; before 2010 +20.43%.
 
-| Priority | Sub-stage | Share | Mean excess | t | Crash rate 13 w |
-|---:|---|---:|---:|---:|---:|
-| 1 | 2 early | 14.2% | -0.90% | -1.1 | 9.7% |
-| 2 | 1 late | 0.5% | +0.77% | -0.6 | 18.8% |
-| 3 | 1 early | 6.6% | -1.58% | -0.9 | 14.9% |
-| 4 | 2 late | 42.6% | +0.82% | 1.1 | 10.9% |
-| 5 | 4 late | 14.4% | -0.43% | -0.4 | 22.2% |
-| 6 | 3 early | 9.6% | +0.18% | 0.7 | 13.8% |
-| 7 | 4 early | 11.2% | -0.51% | -0.8 | 16.0% |
-| 8 | 3 late | 0.8% | -1.17% | -1.9 | 16.8% |
+**Volatility SEPARATES crash risk** (pass: t ≥ 2.0 and both halves positive): the site shows a crash rate per stock (sub-stage x tercile).
 
-## 13 weeks · before 2010 (reference)
+## A. The user's ranking order
 
-843 weeks, 98 names. Spearman(priority, excess) = -0.90; top two minus bottom two = -2.75% (t -3.1).
+Priority tested: 2 early > 1 late > 1 early > 2 late > 4 late > 3 early > 4 early > 3 late
 
-| Priority | Sub-stage | Share | Mean excess | t | Crash rate 13 w |
-|---:|---|---:|---:|---:|---:|
-| 1 | 2 early | 13.7% | -1.68% | -4.0 | 11.6% |
-| 2 | 1 late | 0.7% | -2.65% | -0.5 | 18.5% |
-| 3 | 1 early | 7.7% | -2.42% | -1.1 | 18.8% |
-| 4 | 2 late | 40.3% | -0.25% | 0.1 | 11.2% |
-| 5 | 4 late | 16.3% | -1.21% | -1.4 | 23.3% |
-| 6 | 3 early | 8.8% | -0.21% | 1.4 | 16.8% |
-| 7 | 4 early | 11.6% | +0.56% | 1.1 | 20.6% |
-| 8 | 3 late | 0.8% | +2.03% | 0.7 | 14.6% |
+**NOT CONFIRMED: the order does not rank future returns as proposed; nothing in the model changes.**
 
-Checks at 13 weeks: a Spearman ≥ 0.6 ✗ · b spread t ≥ 2.0 ✗ · c both halves positive ✗ (2010-17 -1.22%, 2018-now +0.49%)
+### 13 weeks · 2010-now (decides)
 
-## 26 weeks · 2010-now (decides)
+873 weeks, 169 names. Spearman(priority, excess) = -0.02; top two minus bottom two = -0.45% (t -0.5).
 
-860 weeks, 169 names. Spearman(priority, excess) = 0.50; top two minus bottom two = +2.42% (t 0.5).
+| Priority | Sub-stage | Share | Mean excess | t |
+|---:|---|---:|---:|---:|
+| 1 | 2 early | 10.1% | -0.98% | -1.4 |
+| 2 | 1 late | 0.3% | +0.16% | 1.5 |
+| 3 | 1 early | 3.4% | -1.93% | -1.0 |
+| 4 | 2 late | 47.4% | +0.56% | 0.6 |
+| 5 | 4 late | 21.3% | -0.39% | 0.2 |
+| 6 | 3 early | 7.5% | -0.65% | -1.1 |
+| 7 | 4 early | 8.5% | -0.66% | -0.4 |
+| 8 | 3 late | 1.4% | -0.85% | -0.0 |
 
-| Priority | Sub-stage | Share | Mean excess | t | Crash rate 13 w |
-|---:|---|---:|---:|---:|---:|
-| 1 | 2 early | 14.3% | -2.08% | -0.7 | — |
-| 2 | 1 late | 0.5% | +7.79% | 0.8 | — |
-| 3 | 1 early | 6.5% | -1.91% | -0.8 | — |
-| 4 | 2 late | 43.0% | +1.22% | 0.0 | — |
-| 5 | 4 late | 14.0% | -0.14% | -0.5 | — |
-| 6 | 3 early | 9.6% | -0.83% | -1.6 | — |
-| 7 | 4 early | 11.2% | -2.50% | -0.6 | — |
-| 8 | 3 late | 0.8% | -3.52% | -1.3 | — |
+### 13 weeks · before 2010 (reference)
 
-## 26 weeks · before 2010 (reference)
+843 weeks, 98 names. Spearman(priority, excess) = -0.81; top two minus bottom two = -1.96% (t -3.3).
 
-843 weeks, 98 names. Spearman(priority, excess) = -0.57; top two minus bottom two = -1.46% (t -0.9).
+| Priority | Sub-stage | Share | Mean excess | t |
+|---:|---|---:|---:|---:|
+| 1 | 2 early | 10.2% | -1.65% | -3.4 |
+| 2 | 1 late | 0.2% | -1.35% | -1.0 |
+| 3 | 1 early | 3.3% | -1.85% | -1.3 |
+| 4 | 2 late | 44.4% | -0.34% | -0.3 |
+| 5 | 4 late | 24.9% | +0.39% | 0.9 |
+| 6 | 3 early | 6.9% | -1.00% | 0.9 |
+| 7 | 4 early | 8.9% | -0.19% | 0.8 |
+| 8 | 3 late | 1.1% | +1.35% | 1.4 |
 
-| Priority | Sub-stage | Share | Mean excess | t | Crash rate 13 w |
-|---:|---|---:|---:|---:|---:|
-| 1 | 2 early | 13.7% | -3.28% | -1.6 | — |
-| 2 | 1 late | 0.7% | -1.88% | -1.5 | — |
-| 3 | 1 early | 7.7% | -4.83% | 0.2 | — |
-| 4 | 2 late | 40.3% | +0.24% | -0.7 | — |
-| 5 | 4 late | 16.3% | -1.30% | -0.1 | — |
-| 6 | 3 early | 8.8% | -0.72% | 0.1 | — |
-| 7 | 4 early | 11.6% | -1.82% | -0.6 | — |
-| 8 | 3 late | 0.8% | -1.11% | -0.7 | — |
+Checks at 13 weeks: a Spearman ≥ 0.6 ✗ · b spread t ≥ 2.0 ✗ · c both halves positive ✗ (2010-17 -1.00%, 2018-now +0.05%)
 
-Checks at 26 weeks: a Spearman ≥ 0.6 ✗ · b spread t ≥ 2.0 ✗ · c both halves positive ✓ (2010-17 +0.61%, 2018-now +4.12%)
+### 26 weeks · 2010-now (decides)
 
-Research only: no rule in InvestorAce reads this.
+860 weeks, 169 names. Spearman(priority, excess) = -0.05; top two minus bottom two = -0.80% (t 0.2).
+
+| Priority | Sub-stage | Share | Mean excess | t |
+|---:|---|---:|---:|---:|
+| 1 | 2 early | 10.2% | -2.19% | -0.7 |
+| 2 | 1 late | 0.3% | +0.85% | -0.9 |
+| 3 | 1 early | 3.4% | -2.78% | -0.6 |
+| 4 | 2 late | 47.8% | +0.66% | -0.1 |
+| 5 | 4 late | 20.8% | -0.42% | 0.5 |
+| 6 | 3 early | 7.6% | -1.89% | -0.4 |
+| 7 | 4 early | 8.5% | -1.20% | -1.9 |
+| 8 | 3 late | 1.4% | -1.45% | -0.8 |
+
+### 26 weeks · before 2010 (reference)
+
+843 weeks, 98 names. Spearman(priority, excess) = -0.55; top two minus bottom two = -2.58% (t -1.7).
+
+| Priority | Sub-stage | Share | Mean excess | t |
+|---:|---|---:|---:|---:|
+| 1 | 2 early | 10.2% | -3.32% | -1.6 |
+| 2 | 1 late | 0.2% | -7.94% | 1.0 |
+| 3 | 1 early | 3.3% | -4.63% | -1.2 |
+| 4 | 2 late | 44.4% | +0.24% | -0.1 |
+| 5 | 4 late | 24.9% | -0.53% | -0.6 |
+| 6 | 3 early | 6.9% | -2.87% | -0.9 |
+| 7 | 4 early | 8.9% | -1.40% | 0.2 |
+| 8 | 3 late | 1.1% | -0.59% | 0.3 |
+
+Checks at 26 weeks: a Spearman ≥ 0.6 ✗ · b spread t ≥ 2.0 ✗ · c both halves positive ✗ (2010-17 +0.21%, 2018-now -1.75%)
+
+Research only: no trading rule in InvestorAce reads this.
