@@ -13,7 +13,9 @@ def weeks(values):
     return pd.Series(values, index=pd.date_range('2023-01-06', periods=len(values), freq='W-FRI'), dtype=float)
 
 
-BACKTEST = {'test13': {'subs': {
+GRID = {s: {b: {'obs': 500, 'crash': c} for b, c in (('L', 0.05), ('M', 0.1), ('H', 0.3))}
+        for s in ('2e', '2l', '3e', '1e', '4e', '3l', '1l', '4l')}
+BACKTEST = {'vol_passes': True, 'rule': {'min_cell': 200}, 'risk': {'grid': GRID}, 'test13': {'subs': {
     '2e': {'crash': 0.097, 'excess': -0.009, 'share': 0.14}, '2l': {'crash': 0.109, 'excess': 0.008, 'share': 0.43},
     '3e': {'crash': 0.138, 'excess': 0.002, 'share': 0.1}, '1e': {'crash': 0.149, 'excess': -0.016, 'share': 0.07},
     '4e': {'crash': 0.16, 'excess': -0.005, 'share': 0.11}, '3l': {'crash': 0.168, 'excess': -0.012, 'share': 0.008},
@@ -25,24 +27,24 @@ class CurrentTest(unittest.TestCase):
         self.assertIsNone(rv.current(weeks(np.linspace(10, 12, 30))))
 
     def test_counts_weeks_in_the_stage_across_early_and_late(self):
-        code, n, capped = rv.current(weeks(np.linspace(10, 12, 60)))
-        self.assertEqual((code, n, capped), ('2l', 17, True))
+        now = rv.current(weeks(np.linspace(10, 12, 60)))
+        self.assertEqual((now['code'], now['weeks'], now['capped'], now['bounce']), ('2l', 17, True, False))
+        self.assertIsNotNone(now['vol'])
 
-    def test_new_stage_after_a_drop(self):
-        c = list(np.linspace(10, 12, 60)) + [8.0, 7.5, 7.0]
-        code, n, capped = rv.current(weeks(c))
-        self.assertEqual(code[0], '4')
-        self.assertFalse(capped)
-        self.assertLessEqual(n, 3)
+    def test_new_stage_needs_two_closes(self):
+        c = list(np.linspace(10, 12, 60)) + [8.0]
+        self.assertEqual(rv.current(weeks(c))['code'][0], '2')
+        now = rv.current(weeks(c + [7.5]))
+        self.assertEqual((now['code'], now['weeks'], now['capped']), ('4e', 2, False))
 
 
 class RenderTest(unittest.TestCase):
     def test_orders_groups_by_crash_rate_and_rows_by_score(self):
         data = {'week': '2026-12-18', 'missing': ['ANT'],
-                'rows': {'AAA': {'code': '4l', 'weeks': 20, 'capped': False},
-                         'BBB': {'code': '2e', 'weeks': 3, 'capped': False},
-                         'CCC': {'code': '2e', 'weeks': 5, 'capped': False},
-                         'D<D': {'code': '2e', 'weeks': 6, 'capped': True}}}
+                'rows': {'AAA': {'code': '4l', 'weeks': 20, 'capped': False, 'bounce': True, 'vb': 'H'},
+                         'BBB': {'code': '2e', 'weeks': 3, 'capped': False, 'vb': 'L'},
+                         'CCC': {'code': '2e', 'weeks': 5, 'capped': False, 'vb': 'L'},
+                         'D<D': {'code': '2e', 'weeks': 6, 'capped': True, 'vb': 'H'}}}
         record = {'BBB': {'opportunity': {'label': 'Hold Positive', 'score': 6.1}},
                   'CCC': {'opportunity': {'label': 'Buy', 'score': 7.4}}}
         page = rv.render(data, BACKTEST, record)
@@ -50,9 +52,18 @@ class RenderTest(unittest.TestCase):
         self.assertLess(page.index('CCC'), page.index('BBB'))
         self.assertLess(page.index('BBB'), page.index('D&lt;D'))
         self.assertIn('≥6 sem', page)
+        self.assertIn('20 sem ↑', page)
+        self.assertIn('30 %', page)
         self.assertIn('pocos datos', page)
         self.assertIn('Sin datos suficientes: ANT', page)
         self.assertIn('no por rentabilidad', page)
+
+    def test_stock_risk_falls_back_to_the_stage_rate(self):
+        row = {'code': '2e', 'vb': 'H'}
+        self.assertEqual(rv.stock_risk(row, BACKTEST), (0.3, 'cell'))
+        self.assertEqual(rv.stock_risk(row, dict(BACKTEST, vol_passes=False)), (0.097, 'stage'))
+        thin = dict(BACKTEST, risk={'grid': {'2e': {'H': {'obs': 50, 'crash': 0.3}}}})
+        self.assertEqual(rv.stock_risk(row, thin), (0.097, 'stage'))
 
     def test_notice_without_data(self):
         self.assertIn('Sin datos todavía', rv.render(None, BACKTEST, {}))

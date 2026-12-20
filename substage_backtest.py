@@ -1,27 +1,32 @@
-"""Weinstein sub-stages as a ranking of the universe (the user's proposal, 20 Dec 2026), back-tested on weekly bars.
+"""Weinstein sub-stages and crash risk across the universe (the user's questions, 20 Dec 2026), on weekly bars.
 
-Proposal: order the universe by Weinstein sub-stage instead of fundamentals, in this priority:
-  2 early, 1 late, 1 early, 2 late, 4 late, 3 early, 4 early, 3 late.
+v2 (20 Dec 2026, after the user's review of v1): the stage rule is closer to Weinstein, and risk is measured per
+stock, not only per group. v1 (plain 40-week SMA + slope, no confirmation) is in git history (commit d92101a).
 
-Definitions, fixed before the run:
-  stage     weekly close vs the 40-week SMA and the SMA vs 4 weeks earlier (signal_checks.stage):
-            2 above and rising, 1 above and not rising, 3 below and rising, 4 below and not rising
-  run       consecutive weeks in the current stage (a one-week flip starts a new run)
-  early     run <= 8 weeks; late = run > 8 weeks, and stage 2 also counts as late when the close is more than 25%
-            above the 40-week SMA (extended)
+Stage rule, fixed before the run:
+  ext      weekly close / 40-week SMA - 1;  slope = SMA / SMA 4 weeks earlier - 1
+  raw 4    close more than 15% below the SMA (whatever the slope), or close below a SMA that is not rising,
+           or close above a SMA that fell more than 1% in 4 weeks ("bounce": still stage 4)
+  raw 3    close below the SMA (within 15%) while the SMA rises
+  raw 1    close above a flat SMA (4-week change between -1% and 0)
+  raw 2    close above a rising SMA
+  confirm  a new stage counts only after 2 consecutive weekly closes in it; the run starts with the first of them
+  early    run <= 8 weeks; late = run > 8, and stage 2 also late when the close is more than 25% above the SMA
+Volatility: 26-week standard deviation of weekly log returns; terciles (low/mid/high) across the universe each week.
+
+Questions, judged on 2010-now:
+  A. Ranking (the user's original order 2 early > 1 late > 1 early > 2 late > 4 late > 3 early > 4 early > 3 late):
+     passes when, at 13 AND 26 weeks, Spearman(priority, mean excess) >= 0.6, the top two minus the bottom two is
+     positive with t >= 2.0, and positive in both halves (2010-2017, 2018-now).
+  B. Crash risk (worst weekly close in the next 13 weeks at least 20% below entry), per sub-stage and per
+     sub-stage x volatility tercile.
+  C. Volatility separates crash risk when the per-week crash rate of the high tercile minus the low tercile is
+     positive with t >= 2.0 (one week in 13, no overlap) and positive in both halves. Only then does the site show
+     a crash rate per stock (sub-stage x tercile); otherwise it shows the sub-stage's rate.
 
 Universe: every InvestorAce universe member (engine.DATA yf symbols), daily bars since 1993 from Yahoo folded into
-weeks ending Friday (weinstein_backtest.weekly). Excess = forward close-to-close return minus the mean of all universe
-members with a sub-stage that week. To keep weeks independent, t-statistics use one week in every `horizon` weeks.
-
-Pass rule (fixed before the run), judged on 2010-now at 13 AND 26 weeks:
-  a. Spearman correlation between the user's priority and the sub-stages' mean excess >= 0.6
-  b. the top two (2 early, 1 late) minus the bottom two (4 early, 3 late), per week: positive with t >= 2.0
-  c. b positive in both halves (2010-2017 and 2018-now)
-Reference only: before 2010; crash rate = worst weekly close in the next 13 weeks at least 20% below entry.
-
-Survivorship: today's universe, chosen partly because the companies did well; the excess within the same universe and
-week is the fairer number. Research only: no rule in InvestorAce reads this.
+weeks ending Friday (weinstein_backtest.weekly). Survivorship: today's universe, chosen partly because the companies
+did well, so crash rates are likely too low in absolute terms. Research only: no trading rule reads this.
 """
 import json
 import math
@@ -35,59 +40,119 @@ ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / 'backtests' / 'substage.json'
 OUT_MD = ROOT / 'backtests' / 'substage.md'
 SMA_WEEKS, SLOPE_WEEKS = 40, 4
+DEEP = 0.15                     # more than 15% below the SMA: stage 4 whatever the slope
+FLAT = 0.01                     # SMA 4-week change within [-1%, 0]: flat
+CONFIRM = 2                     # weekly closes needed to change stage
 EARLY_WEEKS = 8
 EXTENDED = 0.25
+VOL_WEEKS = 26
 HORIZONS = (13, 26)
 OOS, HALF = '2010-01-01', '2018-01-01'
 CRASH = -0.20
 ORDER = ('2e', '1l', '1e', '2l', '4l', '3e', '4e', '3l')
 TOP, BOTTOM = ('2e', '1l'), ('4e', '3l')
+BUCKETS = ('L', 'M', 'H')
 RHO_PASS, T_PASS = 0.6, 2.0
+MIN_CELL = 200                  # stock-weeks a sub-stage x tercile cell needs before the site shows its rate
 NAMES = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
          '4e': '4 early', '3l': '3 late'}
+BUCKET_NAMES = {'L': 'low volatility', 'M': 'mid volatility', 'H': 'high volatility'}
 
 
-def substages(close):
-    """Series of sub-stage codes ('2e', '4l', ...) or None per week; each value uses that week's close and earlier."""
+def raw_stage(close, sma, before):
+    """Unconfirmed stage of one week (1-4) or None without the SMA and its 4-week-old value."""
+    if not all(np.isfinite(x) and x > 0 for x in (close, sma, before)):
+        return None
+    ext, slope = close / sma - 1, sma / before - 1
+    if ext < -DEEP:
+        return 4
+    if close > sma:
+        return 2 if slope > 0 else 1 if slope >= -FLAT else 4
+    return 3 if slope > 0 else 4
+
+
+def stages(close):
+    """Frame per week: confirmed stage, sub-stage code, weeks in the stage, ext, bounce (stage 4 above the SMA).
+    Every value uses that week's close and earlier."""
     close = pd.Series(close, dtype=float)
     sma = close.rolling(SMA_WEEKS).mean()
     before = sma.shift(SLOPE_WEEKS)
-    above, rising = close > sma, sma > before
-    stage = np.where(above, np.where(rising, 2, 1), np.where(rising, 3, 4))
-    known = before.notna().to_numpy()
-    out, run, prev = [], 0, None
-    ext = (close / sma - 1).to_numpy()
-    for i, st in enumerate(stage):
-        if not known[i]:
-            out.append(None)
-            run, prev = 0, None
-            continue
-        run = run + 1 if st == prev else 1
-        prev = st
-        late = run > EARLY_WEEKS or (st == 2 and ext[i] > EXTENDED)
-        out.append(f"{st}{'l' if late else 'e'}")
-    return pd.Series(out, index=close.index, dtype=object)
+    c, s, b = close.to_numpy(), sma.to_numpy(), before.to_numpy()
+    out = {'stage': [], 'code': [], 'weeks': [], 'ext': [], 'bounce': []}
+    stage = run = None
+    pending, pending_n = None, 0
+    for i in range(len(c)):
+        raw = raw_stage(c[i], s[i], b[i])
+        if raw is None:
+            stage = run = None
+            pending, pending_n = None, 0
+        elif stage is None:
+            stage, run = raw, 1
+        elif raw == stage:
+            run += 1
+            pending, pending_n = None, 0
+        else:
+            pending_n = pending_n + 1 if raw == pending else 1
+            pending = raw
+            if pending_n >= CONFIRM:
+                stage, run = raw, pending_n
+                pending, pending_n = None, 0
+            else:
+                run += 1
+        ext = c[i] / s[i] - 1 if stage is not None else np.nan
+        late = stage is not None and (run > EARLY_WEEKS or (stage == 2 and ext > EXTENDED))
+        out['stage'].append(stage)
+        out['code'].append(None if stage is None else f"{stage}{'l' if late else 'e'}")
+        out['weeks'].append(run)
+        out['ext'].append(ext)
+        out['bounce'].append(bool(stage == 4 and c[i] > s[i]))
+    return pd.DataFrame(out, index=close.index)
+
+
+def substages(close):
+    """Series of sub-stage codes ('2e', '4l', ...) or None per week."""
+    return stages(close)['code']
+
+
+def volatility(close):
+    """26-week standard deviation of weekly log returns."""
+    return np.log(pd.Series(close, dtype=float)).diff().rolling(VOL_WEEKS).std()
+
+
+def terciles(values):
+    """'L'/'M'/'H' by rank within one cross-section; None where the value is missing or fewer than 3 values."""
+    v = pd.Series(values, dtype=float)
+    ok = v.notna()
+    out = pd.Series([None] * len(v), index=v.index, dtype=object)
+    if ok.sum() < 3:
+        return out
+    r = v[ok].rank(method='first', pct=True)
+    out[ok] = np.where(r <= 1 / 3, 'L', np.where(r <= 2 / 3, 'M', 'H'))
+    return out
 
 
 def panel(weeklies):
-    """Long frame: date, symbol, sub-stage, forward returns per horizon, forward 13-week worst close."""
+    """Long frame: date, symbol, sub-stage, volatility tercile, forward returns, forward 13-week worst close."""
     rows = []
     for sym, c in weeklies.items():
         c = c.dropna()
         if len(c) < SMA_WEEKS + SLOPE_WEEKS + max(HORIZONS):
             continue
-        sub = substages(c)
+        st = stages(c)
         a = c.to_numpy(float)
         low = np.full(len(a), np.nan)
         for i in range(len(a) - 13):
             low[i] = np.min(a[i + 1:i + 14]) / a[i] - 1
-        f = pd.DataFrame({'date': c.index, 'sym': sym, 'sub': sub.to_numpy(), 'low13': low})
+        f = pd.DataFrame({'date': c.index, 'sym': sym, 'sub': st['code'].to_numpy(), 'low13': low,
+                          'vol': volatility(c).to_numpy()})
         for hz in HORIZONS:
             f[f'fwd{hz}'] = (c.shift(-hz) / c - 1).to_numpy()
         rows.append(f[f['sub'].notna()])
     p = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
-    for hz in HORIZONS:
-        p[f'ex{hz}'] = p[f'fwd{hz}'] - p.groupby('date')[f'fwd{hz}'].transform('mean')
+    if len(p):
+        p['vb'] = p.groupby('date', group_keys=False)['vol'].apply(terciles)
+        for hz in HORIZONS:
+            p[f'ex{hz}'] = p[f'fwd{hz}'] - p.groupby('date')[f'fwd{hz}'].transform('mean')
     return p
 
 
@@ -114,10 +179,11 @@ def judge(p, lo, hi, hz):
     for s in ORDER:
         g = q[q['sub'] == s]
         col = per_week[s].dropna() if s in per_week else pd.Series(dtype=float)
+        crash = g['low13'].dropna()
         out[s] = dict(obs=int(len(g)), share=float(len(g) / len(q)) if len(q) else None,
                       excess=float(col.mean()) if len(col) else None,
                       t=_t([v for d, v in col.items() if d in keep]),
-                      crash=float((g['low13'] <= CRASH).mean()) if len(g) and hz == HORIZONS[0] else None)
+                      crash=float((crash <= CRASH).mean()) if len(crash) and hz == HORIZONS[0] else None)
     top = per_week[[s for s in TOP if s in per_week]].mean(axis=1)
     bottom = per_week[[s for s in BOTTOM if s in per_week]].mean(axis=1)
     spread = (top - bottom).dropna()
@@ -128,8 +194,28 @@ def judge(p, lo, hi, hz):
                 weeks=int(len(dates)), names=int(q['sym'].nunique()))
 
 
+def crash_grid(p, lo, hi):
+    """{sub: {bucket: {obs, crash}}} and the high-minus-low per-week crash spread inside [lo, hi)."""
+    q = p[(p['date'] >= lo) & (p['date'] < hi) & p['low13'].notna() & p['vb'].notna()].copy()
+    q['crashed'] = (q['low13'] <= CRASH).astype(float)
+    grid = {}
+    for s in ORDER:
+        grid[s] = {}
+        for b in BUCKETS:
+            g = q[(q['sub'] == s) & (q['vb'] == b)]
+            grid[s][b] = dict(obs=int(len(g)), crash=float(g['crashed'].mean()) if len(g) else None)
+    per_week = q.groupby(['date', 'vb'])['crashed'].mean().unstack()
+    diff = (per_week.get('H') - per_week.get('L')).dropna() if {'H', 'L'} <= set(per_week) else pd.Series(dtype=float)
+    keep = set(sorted(diff.index)[::13])
+    buckets = {b: float(q[q['vb'] == b]['crashed'].mean()) if (q['vb'] == b).any() else None for b in BUCKETS}
+    return dict(grid=grid, buckets=buckets, spread=float(diff.mean()) if len(diff) else None,
+                spread_t=_t([v for d, v in diff.items() if d in keep]))
+
+
 def study(p):
-    r = dict(schema='substage-v1', order=list(ORDER), assets=int(p['sym'].nunique()) if len(p) else 0)
+    r = dict(schema='substage-v2', order=list(ORDER), assets=int(p['sym'].nunique()) if len(p) else 0,
+             rule=dict(deep=DEEP, flat=FLAT, confirm=CONFIRM, early_weeks=EARLY_WEEKS, extended=EXTENDED,
+                       vol_weeks=VOL_WEEKS, min_cell=MIN_CELL))
     for hz in HORIZONS:
         r[f'test{hz}'] = judge(p, OOS, '2100-01-01', hz)
         r[f'design{hz}'] = judge(p, '1900-01-01', OOS, hz)
@@ -143,6 +229,13 @@ def study(p):
                           c=(r[f'h1_{hz}']['spread'] or 0) > 0 and (r[f'h2_{hz}']['spread'] or 0) > 0)
     r['checks'] = checks
     r['passes'] = all(all(c.values()) for c in checks.values())
+    r['risk'] = crash_grid(p, OOS, '2100-01-01')
+    r['risk_h1'] = crash_grid(p, OOS, HALF)
+    r['risk_h2'] = crash_grid(p, HALF, '2100-01-01')
+    r['risk_design'] = crash_grid(p, '1900-01-01', OOS)
+    k = r['risk']
+    r['vol_passes'] = bool((k['spread'] or 0) > 0 and (k['spread_t'] or 0) >= T_PASS
+                           and (r['risk_h1']['spread'] or 0) > 0 and (r['risk_h2']['spread'] or 0) > 0)
     return r
 
 
@@ -150,38 +243,58 @@ def _p(x):
     return '—' if x is None else f'{100 * x:+.2f}%'
 
 
+def _c(x):
+    return '—' if x is None else f'{100 * x:.1f}%'
+
+
 def _f(x, d=1):
     return '—' if x is None else f'{x:.{d}f}'
 
 
 def report(r):
-    lines = ['# Weinstein sub-stages as a ranking of the universe', '',
-             f"{r['assets']} InvestorAce universe members, weekly bars since 1993. Stage from the 40-week SMA and its "
-             f'4-week slope; early = {EARLY_WEEKS} weeks or fewer in the stage, stage 2 also late when more than '
-             f'{100 * EXTENDED:.0f}% above the SMA. Excess = forward return minus the universe mean of the same week. '
-             "Today's universe (survivorship risk).", '',
-             'Priority tested (the user\'s): ' + ' > '.join(NAMES[s] for s in ORDER), '',
-             f"**{'CONFIRMED' if r['passes'] else 'NOT CONFIRMED'}: "
-             + ('the order ranks future returns as proposed.' if r['passes'] else
-                'the proposed order does not rank future returns as proposed; nothing in the model changes.') + '**', '']
+    lines = ['# Weinstein sub-stages: ranking and crash risk (v2 stage rule)', '',
+             f"{r['assets']} InvestorAce universe members, weekly bars since 1993. Stage from the 40-week SMA: stage 4 "
+             f'when the close is more than {100 * DEEP:.0f}% below it or above a SMA that fell more than '
+             f'{100 * FLAT:.0f}% in 4 weeks; stage 1 needs a flat SMA; a new stage needs {CONFIRM} weekly closes. '
+             f'Early = {EARLY_WEEKS} weeks or fewer. Excess = forward return minus the universe mean of the same week. '
+             "Today's universe (survivorship risk). v1 results: git history, commit d92101a.", '',
+             '## B/C. Crash risk 2010-now (worst weekly close within 13 weeks at least 20% below entry)', '']
+    k = r['risk']
+    lines += ['| Sub-stage | All | Low vol | Mid vol | High vol |', '|---|---:|---:|---:|---:|']
+    for s in sorted(ORDER, key=lambda s: r['test13']['subs'][s]['crash'] if r['test13']['subs'][s]['crash'] is not None else 9):
+        g = k['grid'][s]
+        cell = lambda b: f"{_c(g[b]['crash'])} ({g[b]['obs']})"
+        lines.append(f"| {NAMES[s]} | {_c(r['test13']['subs'][s]['crash'])} | {cell('L')} | {cell('M')} | {cell('H')} |")
+    lines += ['', 'Cells: crash rate (stock-weeks).', '',
+              f"All sub-stages: low vol {_c(k['buckets']['L'])}, mid {_c(k['buckets']['M'])}, high {_c(k['buckets']['H'])}. "
+              f"High minus low per week {_p(k['spread'])} (t {_f(k['spread_t'])}); 2010-17 {_p(r['risk_h1']['spread'])}, "
+              f"2018-now {_p(r['risk_h2']['spread'])}; before 2010 {_p(r['risk_design']['spread'])}.", '',
+              f"**Volatility {'SEPARATES' if r['vol_passes'] else 'DOES NOT SEPARATE'} crash risk** "
+              f"(pass: t ≥ {T_PASS} and both halves positive)"
+              + (': the site shows a crash rate per stock (sub-stage x tercile).' if r['vol_passes'] else
+                 ': the site shows the sub-stage rate only.'), '',
+              '## A. The user\'s ranking order', '',
+              'Priority tested: ' + ' > '.join(NAMES[s] for s in ORDER), '',
+              f"**{'CONFIRMED' if r['passes'] else 'NOT CONFIRMED'}: "
+              + ('the order ranks future returns as proposed.' if r['passes'] else
+                 'the order does not rank future returns as proposed; nothing in the model changes.') + '**', '']
     for hz in HORIZONS:
         for key, title in ((f'test{hz}', '2010-now (decides)'), (f'design{hz}', 'before 2010 (reference)')):
             j = r[key]
-            lines += [f'## {hz} weeks · {title}', '',
+            lines += [f'### {hz} weeks · {title}', '',
                       f"{j['weeks']} weeks, {j['names']} names. Spearman(priority, excess) = {_f(j['rho'], 2)}; "
                       f"top two minus bottom two = {_p(j['spread'])} (t {_f(j['spread_t'])}).", '',
-                      '| Priority | Sub-stage | Share | Mean excess | t | Crash rate 13 w |', '|---:|---|---:|---:|---:|---:|']
+                      '| Priority | Sub-stage | Share | Mean excess | t |', '|---:|---|---:|---:|---:|']
             for i, s in enumerate(ORDER, 1):
                 x = j['subs'][s]
                 share = '—' if x['share'] is None else f"{100 * x['share']:.1f}%"
-                crash = '—' if x['crash'] is None else f"{100 * x['crash']:.1f}%"
-                lines.append(f"| {i} | {NAMES[s]} | {share} | {_p(x['excess'])} | {_f(x['t'])} | {crash} |")
+                lines.append(f"| {i} | {NAMES[s]} | {share} | {_p(x['excess'])} | {_f(x['t'])} |")
             lines.append('')
         c = r['checks'][hz]
         lines += [f"Checks at {hz} weeks: a Spearman ≥ {RHO_PASS} {'✓' if c['a'] else '✗'} · b spread t ≥ {T_PASS} "
                   f"{'✓' if c['b'] else '✗'} · c both halves positive {'✓' if c['c'] else '✗'} "
                   f"(2010-17 {_p(r[f'h1_{hz}']['spread'])}, 2018-now {_p(r[f'h2_{hz}']['spread'])})", '']
-    lines += ['Research only: no rule in InvestorAce reads this.', '']
+    lines += ['Research only: no trading rule in InvestorAce reads this.', '']
     return '\n'.join(lines)
 
 
@@ -199,6 +312,11 @@ def main():
     OUT_JSON.write_text(json.dumps(r, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n',
                         encoding='utf-8')
     OUT_MD.write_text(report(r), encoding='utf-8')
+    # Today's sub-stage per stock from the same bars (3 years, like risk_view.fetch), for the page preview.
+    import risk_view
+    cut = {t: weeklies[d['yf']].iloc[-157:] for t, d in engine.DATA.items() if d.get('yf') in weeklies}
+    (ROOT / 'backtests' / 'substage-now.json').write_text(
+        json.dumps(risk_view.snapshot(cut), indent=1, sort_keys=True) + '\n', encoding='utf-8')
     print(report(r))
 
 

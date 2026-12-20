@@ -10,7 +10,27 @@ def weeks(values):
     return pd.Series(values, index=pd.date_range('2000-01-07', periods=len(values), freq='W-FRI'), dtype=float)
 
 
-class SubstageTest(unittest.TestCase):
+class RawStageTest(unittest.TestCase):
+    def test_deep_below_a_rising_sma_is_stage_four(self):
+        self.assertEqual(sb.raw_stage(84.0, 100.0, 99.0), 4)          # Sandisk-like: 44% below, SMA still rising
+
+    def test_below_a_rising_sma_within_fifteen_percent_is_stage_three(self):
+        self.assertEqual(sb.raw_stage(90.0, 100.0, 99.0), 3)
+
+    def test_above_a_falling_sma_is_a_bounce_in_stage_four(self):
+        self.assertEqual(sb.raw_stage(105.0, 100.0, 103.0), 4)
+
+    def test_above_a_flat_sma_is_stage_one(self):
+        self.assertEqual(sb.raw_stage(105.0, 100.0, 100.5), 1)
+
+    def test_above_a_rising_sma_is_stage_two(self):
+        self.assertEqual(sb.raw_stage(105.0, 100.0, 99.0), 2)
+
+    def test_missing_inputs(self):
+        self.assertIsNone(sb.raw_stage(105.0, float('nan'), 99.0))
+
+
+class StagesTest(unittest.TestCase):
     def test_needs_the_sma_and_its_slope(self):
         s = sb.substages(weeks(np.linspace(10, 12, 50)))
         self.assertTrue(s.iloc[:43].isna().all())
@@ -21,25 +41,49 @@ class SubstageTest(unittest.TestCase):
         self.assertEqual(s.iloc[43 + 7], '2e')
         self.assertEqual(s.iloc[43 + 8], '2l')
 
-    def test_extended_stage_two_is_late_at_once(self):
-        c = list(np.full(44, 10.0)) + [10.0 + i for i in range(1, 6)]
-        s = sb.substages(weeks(c))
-        self.assertEqual(s.iloc[-1], '2l')
+    def test_one_week_dip_does_not_change_the_stage(self):
+        c = list(np.linspace(10, 12, 60))
+        c[55] = 7.0                                                    # one deep weekly close, then back
+        st = sb.stages(weeks(c))
+        self.assertEqual(st['stage'].iloc[55], 2)
+        self.assertEqual(st['stage'].iloc[59], 2)
 
-    def test_stage_four_after_a_drop(self):
-        c = list(np.linspace(20, 10, 60))
-        self.assertEqual(sb.substages(weeks(c)).iloc[-1], '4l')
+    def test_two_weeks_confirm_and_the_run_starts_with_the_first(self):
+        c = list(np.linspace(10, 12, 60)) + [7.0, 7.0, 7.0]
+        st = sb.stages(weeks(c))
+        self.assertEqual(st['stage'].iloc[60], 2)
+        self.assertEqual(st['stage'].iloc[61], 4)
+        self.assertEqual(st['weeks'].iloc[61], 2)
+        self.assertEqual(st['weeks'].iloc[62], 3)
+
+    def test_extended_stage_two_is_late_at_once(self):
+        c = list(np.full(40, 10.0)) + list(np.linspace(10.1, 10.4, 6)) + [12.0, 13.0, 14.0]
+        self.assertEqual(sb.substages(weeks(c)).iloc[-1], '2l')
+
+    def test_bounce_is_flagged(self):
+        c = list(np.linspace(20, 10, 60)) + [14.5, 14.6]
+        st = sb.stages(weeks(c))
+        self.assertEqual(st['stage'].iloc[-1], 4)
+        self.assertTrue(st['bounce'].iloc[-1])
+
+
+class StudyTest(unittest.TestCase):
+    def test_terciles(self):
+        self.assertEqual(list(sb.terciles([3, 1, 2, None])), ['H', 'L', 'M', None])
+        self.assertEqual(list(sb.terciles([1, None])), [None, None])
 
     def test_spearman_of_a_perfect_order(self):
         self.assertAlmostEqual(sb.spearman([3, 2, 1], [0.3, 0.2, 0.1]), 1.0)
 
     def test_study_runs_on_a_toy_panel(self):
         rng = np.random.default_rng(1)
-        weeklies = {f'S{i}': weeks(np.exp(np.cumsum(rng.normal(0.002, 0.04, 1000))) * 10) for i in range(12)}
+        weeklies = {f'S{i}': weeks(np.exp(np.cumsum(rng.normal(0.002, 0.02 + 0.01 * (i % 3), 1000))) * 10)
+                    for i in range(12)}
         r = sb.study(sb.panel(weeklies))
         self.assertEqual(r['assets'], 12)
-        self.assertIn('passes', r)
-        self.assertIn('2 early', sb.report(r))
+        self.assertIn('vol_passes', r)
+        self.assertIn('H', r['risk']['grid']['4l'])
+        self.assertIn('Crash risk', sb.report(r))
 
 
 if __name__ == '__main__':

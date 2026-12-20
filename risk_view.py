@@ -14,6 +14,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
+
 import substage_backtest as sb
 
 ROOT = Path(__file__).resolve().parent
@@ -32,17 +34,34 @@ THIN = 0.01                     # sub-stages under 1% of the backtest's observat
 
 
 def current(close):
-    """(code, weeks in the current stage, capped) for the last completed week, or None without 44 weeks of data.
+    """dict(code, weeks, capped, bounce, vol) for the last completed week, or None without 44 weeks of data.
     capped: the run starts with the series, so the stock may have been in the stage longer."""
-    codes = sb.substages(close).tolist()
-    if not codes or codes[-1] is None:
+    st = sb.stages(close)
+    if not len(st) or st['code'].iloc[-1] is None:
         return None
-    stage, weeks = codes[-1][0], 0
-    for c in reversed(codes):
-        if c is None or c[0] != stage:
-            break
-        weeks += 1
-    return codes[-1], weeks, weeks == sum(c is not None for c in codes)
+    known = int(st['code'].notna().sum())
+    weeks = int(st['weeks'].iloc[-1])
+    vol = sb.volatility(close).iloc[-1]
+    return dict(code=st['code'].iloc[-1], weeks=weeks, capped=weeks >= known, bounce=bool(st['bounce'].iloc[-1]),
+                vol=None if pd.isna(vol) else round(float(vol), 5))
+
+
+def snapshot(weeklies):
+    """{ticker: weekly closes} -> the risk-view file: each stock's sub-stage now and its volatility tercile."""
+    rows, missing, weeks = {}, [], set()
+    for ticker, w in sorted(weeklies.items()):
+        w = w.dropna() if w is not None else w
+        now = current(w) if w is not None and len(w) else None
+        if now is None:
+            missing.append(ticker)
+            continue
+        rows[ticker] = now
+        weeks.add(str(w.index[-1].date()))
+    tickers = sorted(rows)
+    for ticker, b in zip(tickers, sb.terciles([rows[t]['vol'] for t in tickers])):
+        rows[ticker]['vb'] = b
+    return dict(schema='risk-view-v2', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                week=max(weeks) if weeks else None, rows=rows, missing=missing)
 
 
 def fetch(root=ROOT, log=print):
@@ -53,24 +72,12 @@ def fetch(root=ROOT, log=print):
     raw = yf.download(sorted(set(symbols.values())), period='3y', auto_adjust=True, progress=False, threads=False,
                       group_by='ticker')
     have = set(raw.columns.get_level_values(0)) if not raw.empty else set()
-    rows, missing, weeks = {}, [], set()
-    for ticker, sym in sorted(symbols.items()):
-        if sym not in have:
-            missing.append(ticker)
-            continue
-        w = weekly(raw[sym][['Open', 'High', 'Low', 'Close', 'Volume']])['Close'].dropna()
-        now = current(w) if len(w) else None
-        if now is None:
-            missing.append(ticker)
-            continue
-        rows[ticker] = dict(code=now[0], weeks=now[1], capped=now[2])
-        weeks.add(str(w.index[-1].date()))
-    out = dict(schema='risk-view-v1', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
-               week=max(weeks) if weeks else None, rows=rows, missing=missing)
+    out = snapshot({t: weekly(raw[y][['Open', 'High', 'Low', 'Close', 'Volume']])['Close'] if y in have else None
+                    for t, y in symbols.items()})
     path = Path(root) / DATA
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
-    log(f'risk-view: {len(rows)} stocks, {len(missing)} without data, week {out["week"]}')
+    log(f'risk-view: {len(out["rows"])} stocks, {len(out["missing"])} without data, week {out["week"]}')
     return out
 
 
@@ -81,48 +88,78 @@ def _load(path):
         return None
 
 
+def stock_risk(row, backtest):
+    """(crash rate, source) for one stock: its sub-stage x volatility tercile cell when the backtest found that
+    volatility separates crash risk and the cell is large enough; otherwise the sub-stage's rate."""
+    subs = backtest.get('test13', {}).get('subs', {})
+    code = row.get('code')
+    base = (subs.get(code) or {}).get('crash')
+    cell = ((backtest.get('risk') or {}).get('grid', {}).get(code) or {}).get(row.get('vb')) or {}
+    min_cell = (backtest.get('rule') or {}).get('min_cell', sb.MIN_CELL)
+    if backtest.get('vol_passes') and cell.get('crash') is not None and cell.get('obs', 0) >= min_cell:
+        return cell['crash'], 'cell'
+    return base, 'stage'
+
+
 def render(data, backtest, record):
     e = html.escape
-    subs = (backtest or {}).get('test13', {}).get('subs', {})
+    backtest = backtest or {}
+    subs = backtest.get('test13', {}).get('subs', {})
     order = sorted((s for s in NAME if (subs.get(s) or {}).get('crash') is not None), key=lambda s: subs[s]['crash'])
     rows = (data or {}).get('rows', {})
     if not order or not rows:
         body = '<p class="warn">Sin datos todavía: falta risk-view/substages.json o backtests/substage.json.</p>'
         return _page(body, '')
+    per_stock = bool(backtest.get('vol_passes'))
     groups = {s: [] for s in order}
     for ticker, row in rows.items():
         if row.get('code') not in groups:
             continue
         op = ((record or {}).get(ticker) or {}).get('opportunity') or {}
         score = op.get('score') if isinstance(op.get('score'), (int, float)) else None
+        risk, _ = stock_risk(row, backtest)
         groups[row['code']].append(dict(t=ticker, label=op.get('label'), score=score, weeks=row.get('weeks'),
-                                        capped=row.get('capped')))
+                                        capped=row.get('capped'), bounce=row.get('bounce'), vb=row.get('vb'),
+                                        risk=risk))
     lo, hi = subs[order[0]]['crash'], subs[order[-1]]['crash']
+    vb_name = {'L': 'vol. baja', 'M': 'vol. media', 'H': 'vol. alta'}
     sections = []
     for i, s in enumerate(order, 1):
         x, color = subs[s], STAGE_COLOR[s[0]]
         width = 30 + 70 * ((x['crash'] - lo) / (hi - lo) if hi > lo else 0)
-        items = sorted(groups[s], key=lambda r: (r['score'] is None, -(r['score'] or 0), r['t']))
+        items = sorted(groups[s], key=lambda r: (r['risk'] if r['risk'] is not None else 9, r['score'] is None,
+                                                 -(r['score'] or 0), r['t']))
         lines = ''.join(
             f'<div class="row"><b>{e(r["t"])}</b>'
             f'<span style="color:{LABEL_COLOR.get(r["label"], "#6e7681")}">{e(r["label"] or "sin etiqueta")}</span>'
             f'<span class="sc">{"" if r["score"] is None else f"{r["score"]:.1f}"}</span>'
-            f'<span class="wk">{"≥" if r["capped"] else ""}{r["weeks"]} sem</span></div>' for r in items)
+            f'<span class="rk" title="{e(vb_name.get(r["vb"], ""))}">'
+            f'{"" if r["risk"] is None else f"{100 * r["risk"]:.0f} %"}</span>'
+            f'<span class="wk">{"≥" if r["capped"] else ""}{r["weeks"]} sem{" ↑" if r["bounce"] else ""}</span></div>'
+            for r in items)
         thin = (' · <i>pocos datos</i>' if (x.get('share') or 0) < THIN else '')
-        excess = '' if x.get('excess') is None else f' · exceso medio 13 sem {100 * x["excess"]:+.1f} %'
         sections.append(
             f'<section style="border-top:3px solid {color}"><h2><span class="pr">{i}</span>Fase {e(NAME[s])}'
             f'<small>{len(items)}</small></h2><p class="d">{e(DESC[s])}</p>'
-            f'<p class="d">Desplomes ≥20 % en 13 semanas: <b>{100 * x["crash"]:.1f} %</b>{excess}{thin}</p>'
-            f'<div class="bar"><div style="width:{width:.0f}%;background:{color}"></div></div>{lines}</section>')
+            f'<p class="d">Desplomes ≥20 % en 13 semanas (grupo): <b>{100 * x["crash"]:.1f} %</b>{thin}</p>'
+            f'<div class="bar"><div style="width:{width:.0f}%;background:{color}"></div></div>'
+            '<div class="row hd"><span>Acción</span><span>Modelo</span><span class="sc">Nota</span>'
+            '<span class="rk">Riesgo</span><span class="wk">En fase</span></div>'
+            f'{lines}</section>')
     missing = data.get('missing') or []
     sub = (f'{sum(len(g) for g in groups.values())} acciones · semana al {e(str(data.get("week")))} · grupos de menor '
-           'a mayor riesgo medido · dentro de cada grupo: nota del modelo, de mayor a menor')
+           'a mayor riesgo medido · dentro de cada grupo: riesgo de la acción, luego nota del modelo')
+    risk_note = ('«Riesgo» de cada acción: tasa de desplomes de su subfase en su tercio de volatilidad de 26 semanas '
+                 '(baja, media o alta dentro del universo esa semana).' if per_stock else
+                 '«Riesgo»: la tasa de su subfase; en el backtest la volatilidad no separó el riesgo de forma fiable, '
+                 'así que no se muestra un riesgo propio por acción.')
     foot = ('Riesgo: proporción de semanas-acción, 2010–hoy, en que el cierre semanal cayó al menos un 20 % en las 13 '
-            'semanas siguientes (backtests/substage.md; universo actual, con sesgo de supervivencia).<br>'
-            'Fase: cierre semanal frente a la media de 40 semanas y su pendiente a 4 semanas. Inicial = 8 semanas o '
-            'menos en la fase; final = más de 8 (la fase 2 también es final si el precio supera la media en más de un '
-            '25 %). «≥» = la serie de 3 años empieza ya en esa fase.<br>'
+            'semanas siguientes (backtests/substage.md; universo actual, con sesgo de supervivencia). '
+            f'{risk_note}<br>'
+            'Fase (media de 40 semanas): fase 4 si el cierre está más de un 15 % por debajo de la media o sobre una '
+            'media que cae (↑ = rebote dentro de la fase 4); fase 1 exige una media plana; un cambio de fase necesita '
+            '2 cierres semanales seguidos. Inicial = 8 semanas o menos en la fase; final = más de 8 (la fase 2 también '
+            'es final si el precio supera la media en más de un 25 %). «≥» = la serie de 3 años empieza ya en esa fase.<br>'
             + (f'Sin datos suficientes: {e(", ".join(missing))}.<br>' if missing else '')
             + 'Solo vista: ninguna etiqueta, nota ni regla de compra o venta lee esta página.')
     body = ('<p class="warn">Esto ordena por <b>riesgo</b>, no por rentabilidad esperada. En el backtest (2010–hoy) '
@@ -149,8 +186,8 @@ def _page(body, sub):
             '.pr{background:#3a414b;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;'
             'justify-content:center;font-size:13px}.d{color:#c9d1d9;font-size:12.5px;margin:5px 0}'
             '.bar{height:5px;background:#30363d;border-radius:3px;margin:6px 0 8px}.bar div{height:5px;border-radius:3px}'
-            '.row{display:grid;grid-template-columns:64px 1fr 36px 58px;font-size:12.5px;padding:3px 0;'
-            'border-bottom:1px solid #30363d}.sc{text-align:right;color:#c9d1d9}.wk{text-align:right;color:#9aa0a6}'
+            '.row{display:grid;grid-template-columns:60px 1fr 34px 42px 64px;font-size:12.5px;padding:3px 0;'
+            'border-bottom:1px solid #30363d}.hd{color:#9aa0a6;font-size:11px}.rk{text-align:right;color:#f0b37e}.sc{text-align:right;color:#c9d1d9}.wk{text-align:right;color:#9aa0a6}'
             'footer{color:#9aa0a6;font-size:12.5px;padding:10px 16px 28px;line-height:1.5;max-width:1600px;margin:auto}'
             '</style></head><body><header><div><h1>Universo por riesgo de desplome (subfase de Weinstein)</h1>'
             f'<div class="sub">{sub}</div></div><div class="brand">InvestorAce</div></header>{body}</body></html>')
