@@ -1,0 +1,1380 @@
+{
+ "fetched_at": "2026-12-20T15:31:53+00:00",
+ "missing": [
+  "ANT",
+  "CBRS",
+  "SPCX"
+ ],
+ "rows": {
+  "3750": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.0643,
+   "weeks": 14
+  },
+  "AAOI": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.16705,
+   "weeks": 10
+  },
+  "AAPL": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.0347,
+   "weeks": 38
+  },
+  "ABT": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "L",
+   "vol": 0.03707,
+   "weeks": 7
+  },
+  "ADBE": {
+   "bounce": false,
+   "capped": true,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05834,
+   "weeks": 114
+  },
+  "ADSK": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.05876,
+   "weeks": 5
+  },
+  "ADT": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "H",
+   "vol": 0.07753,
+   "weeks": 7
+  },
+  "AG": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08432,
+   "weeks": 10
+  },
+  "ALC": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "L",
+   "vol": 0.03299,
+   "weeks": 6
+  },
+  "ALLE": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.04393,
+   "weeks": 8
+  },
+  "ALM": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.02876,
+   "weeks": 23
+  },
+  "AMAT": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.08534,
+   "weeks": 7
+  },
+  "AMD": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "H",
+   "vol": 0.09747,
+   "weeks": 5
+  },
+  "AMGN": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.0483,
+   "weeks": 64
+  },
+  "APLD": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.13015,
+   "weeks": 23
+  },
+  "APP": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.13992,
+   "weeks": 26
+  },
+  "AR": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.05881,
+   "weeks": 2
+  },
+  "ASML": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "M",
+   "vol": 0.05557,
+   "weeks": 7
+  },
+  "ASTS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.13862,
+   "weeks": 23
+  },
+  "AVGO": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.0754,
+   "weeks": 9
+  },
+  "AWK": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.02683,
+   "weeks": 10
+  },
+  "AWR": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.02657,
+   "weeks": 37
+  },
+  "B": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.07783,
+   "weeks": 12
+  },
+  "BA": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04283,
+   "weeks": 12
+  },
+  "BABA": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.07517,
+   "weeks": 30
+  },
+  "BBW": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.11006,
+   "weeks": 42
+  },
+  "BIDU": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.06687,
+   "weeks": 26
+  },
+  "BIRK": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.07604,
+   "weeks": 21
+  },
+  "BKNG": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05096,
+   "weeks": 15
+  },
+  "BNTX": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.07178,
+   "weeks": 10
+  },
+  "BSX": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04451,
+   "weeks": 55
+  },
+  "BYRN": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.16213,
+   "weeks": 71
+  },
+  "CAE": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "L",
+   "vol": 0.03142,
+   "weeks": 3
+  },
+  "CAT": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.06437,
+   "weeks": 9
+  },
+  "CDE": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.10237,
+   "weeks": 10
+  },
+  "CEG": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08353,
+   "weeks": 38
+  },
+  "CHWY": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08499,
+   "weeks": 60
+  },
+  "CLX": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "M",
+   "vol": 0.05072,
+   "weeks": 2
+  },
+  "CMCSA": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04573,
+   "weeks": 13
+  },
+  "CNX": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04374,
+   "weeks": 15
+  },
+  "COHR": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.13536,
+   "weeks": 10
+  },
+  "CPAY": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.04344,
+   "weeks": 32
+  },
+  "CRM": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.07793,
+   "weeks": 2
+  },
+  "CROX": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.06703,
+   "weeks": 33
+  },
+  "CRWV": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.15525,
+   "weeks": 10
+  },
+  "CSCO": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.06098,
+   "weeks": 3
+  },
+  "CSGP": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.06065,
+   "weeks": 60
+  },
+  "CTVA": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.0735,
+   "weeks": 6
+  },
+  "CVX": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.04135,
+   "weeks": 50
+  },
+  "DECK": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.04886,
+   "weeks": 17
+  },
+  "DIS": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.03471,
+   "weeks": 7
+  },
+  "DLO": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "M",
+   "vol": 0.06566,
+   "weeks": 5
+  },
+  "DT": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "H",
+   "vol": 0.08232,
+   "weeks": 4
+  },
+  "DVN": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.0627,
+   "weeks": 2
+  },
+  "ELE": {
+   "bounce": false,
+   "capped": true,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.02383,
+   "weeks": 114
+  },
+  "ENB": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "L",
+   "vol": 0.03032,
+   "weeks": 3
+  },
+  "ENG": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.02105,
+   "weeks": 91
+  },
+  "ENS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.05121,
+   "weeks": 8
+  },
+  "FICO": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.09163,
+   "weeks": 51
+  },
+  "FISV": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.07348,
+   "weeks": 3
+  },
+  "FNV": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "M",
+   "vol": 0.06482,
+   "weeks": 7
+  },
+  "FPS": {
+   "bounce": false,
+   "capped": true,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.13728,
+   "weeks": 3
+  },
+  "FSLR": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08271,
+   "weeks": 22
+  },
+  "GAW": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.0388,
+   "weeks": 15
+  },
+  "GDDY": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.05356,
+   "weeks": 8
+  },
+  "GEHC": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.04745,
+   "weeks": 5
+  },
+  "GEN": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "H",
+   "vol": 0.07708,
+   "weeks": 7
+  },
+  "GIB": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.03344,
+   "weeks": 5
+  },
+  "GILD": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.03806,
+   "weeks": 20
+  },
+  "GIS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.0478,
+   "weeks": 103
+  },
+  "GOOGL": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.05527,
+   "weeks": 8
+  },
+  "GRAB": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08073,
+   "weeks": 47
+  },
+  "GTLB": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "H",
+   "vol": 0.07685,
+   "weeks": 16
+  },
+  "HCA": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "L",
+   "vol": 0.03946,
+   "weeks": 5
+  },
+  "HIMS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.10985,
+   "weeks": 58
+  },
+  "IBST": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04719,
+   "weeks": 79
+  },
+  "INGR": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.02725,
+   "weeks": 73
+  },
+  "INMD": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.02956,
+   "weeks": 12
+  },
+  "INTC": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.10278,
+   "weeks": 8
+  },
+  "INTU": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.06508,
+   "weeks": 49
+  },
+  "IREN": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.15463,
+   "weeks": 11
+  },
+  "ISRG": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05792,
+   "weeks": 45
+  },
+  "JD": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "M",
+   "vol": 0.06437,
+   "weeks": 2
+  },
+  "JEQE": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "L",
+   "vol": 0.02451,
+   "weeks": 7
+  },
+  "KO": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.0254,
+   "weeks": 62
+  },
+  "LMT": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "M",
+   "vol": 0.05721,
+   "weeks": 5
+  },
+  "LULU": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05641,
+   "weeks": 81
+  },
+  "LUNR": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.1459,
+   "weeks": 17
+  },
+  "LVMH": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.03415,
+   "weeks": 24
+  },
+  "LYB": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.06368,
+   "weeks": 2
+  },
+  "MCD": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.02734,
+   "weeks": 33
+  },
+  "MELI": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05416,
+   "weeks": 14
+  },
+  "META": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "M",
+   "vol": 0.071,
+   "weeks": 4
+  },
+  "MKC": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.03746,
+   "weeks": 42
+  },
+  "MNDY": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08159,
+   "weeks": 73
+  },
+  "MO": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.03523,
+   "weeks": 49
+  },
+  "MOH": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.0535,
+   "weeks": 32
+  },
+  "MP": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.09025,
+   "weeks": 29
+  },
+  "MRNA": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "H",
+   "vol": 0.19341,
+   "weeks": 50
+  },
+  "MRVL": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.12828,
+   "weeks": 7
+  },
+  "MSFT": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.05345,
+   "weeks": 17
+  },
+  "MU": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "H",
+   "vol": 0.10773,
+   "weeks": 3
+  },
+  "NBIS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.16147,
+   "weeks": 7
+  },
+  "NFLX": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04828,
+   "weeks": 54
+  },
+  "NKE": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05491,
+   "weeks": 41
+  },
+  "NOW": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.10885,
+   "weeks": 72
+  },
+  "NRG": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08055,
+   "weeks": 33
+  },
+  "NTAP": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "H",
+   "vol": 0.08566,
+   "weeks": 34
+  },
+  "NVDA": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.08754,
+   "weeks": 6
+  },
+  "NVO": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.04931,
+   "weeks": 15
+  },
+  "O": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "L",
+   "vol": 0.02409,
+   "weeks": 2
+  },
+  "OKLO": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.10286,
+   "weeks": 46
+  },
+  "ONON": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.06658,
+   "weeks": 46
+  },
+  "OPEN": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08569,
+   "weeks": 33
+  },
+  "ORCL": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.09872,
+   "weeks": 48
+  },
+  "OXY": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "L",
+   "vol": 0.04762,
+   "weeks": 5
+  },
+  "PAYC": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.07187,
+   "weeks": 18
+  },
+  "PAYX": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.04664,
+   "weeks": 8
+  },
+  "PDD": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.04882,
+   "weeks": 45
+  },
+  "PEP": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.02659,
+   "weeks": 22
+  },
+  "PFE": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.0336,
+   "weeks": 20
+  },
+  "PG": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.01892,
+   "weeks": 11
+  },
+  "PHR": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "M",
+   "vol": 0.0699,
+   "weeks": 5
+  },
+  "PL": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.1094,
+   "weeks": 18
+  },
+  "PTC": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.07388,
+   "weeks": 9
+  },
+  "PTON": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.05926,
+   "weeks": 4
+  },
+  "PYPL": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.06212,
+   "weeks": 7
+  },
+  "RCAT": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.19051,
+   "weeks": 24
+  },
+  "REGN": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.05179,
+   "weeks": 8
+  },
+  "REP": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.04472,
+   "weeks": 79
+  },
+  "RHM": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.09631,
+   "weeks": 43
+  },
+  "RIVN": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08377,
+   "weeks": 14
+  },
+  "RKLB": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.14101,
+   "weeks": 11
+  },
+  "RMD": {
+   "bounce": false,
+   "capped": false,
+   "code": "1l",
+   "vb": "L",
+   "vol": 0.0408,
+   "weeks": 11
+  },
+  "ROAD": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.07375,
+   "weeks": 14
+  },
+  "ROK": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "M",
+   "vol": 0.05116,
+   "weeks": 6
+  },
+  "ROL": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04814,
+   "weeks": 39
+  },
+  "SAN": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.03801,
+   "weeks": 7
+  },
+  "SE": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.07791,
+   "weeks": 54
+  },
+  "SFM": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08137,
+   "weeks": 15
+  },
+  "SITE": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.052,
+   "weeks": 32
+  },
+  "SMCI": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.12545,
+   "weeks": 6
+  },
+  "SNAP": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.07335,
+   "weeks": 2
+  },
+  "SNDK": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "H",
+   "vol": 0.15928,
+   "weeks": 7
+  },
+  "SPGI": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.04525,
+   "weeks": 5
+  },
+  "SSD": {
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "vb": "L",
+   "vol": 0.03744,
+   "weeks": 3
+  },
+  "SSNC": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "L",
+   "vol": 0.03574,
+   "weeks": 4
+  },
+  "SZU": {
+   "bounce": false,
+   "capped": false,
+   "code": "3l",
+   "vb": "L",
+   "vol": 0.03427,
+   "weeks": 9
+  },
+  "TEAM": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "H",
+   "vol": 0.11765,
+   "weeks": 17
+  },
+  "TEM": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "H",
+   "vol": 0.14284,
+   "weeks": 5
+  },
+  "TPR": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.06725,
+   "weeks": 14
+  },
+  "TSLA": {
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08256,
+   "weeks": 25
+  },
+  "TTD": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08647,
+   "weeks": 97
+  },
+  "TTMI": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.1295,
+   "weeks": 10
+  },
+  "TTWO": {
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "vb": "M",
+   "vol": 0.05458,
+   "weeks": 4
+  },
+  "UBER": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.0463,
+   "weeks": 46
+  },
+  "UNH": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "L",
+   "vol": 0.04641,
+   "weeks": 5
+  },
+  "UPST": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.07392,
+   "weeks": 48
+  },
+  "VEEV": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "M",
+   "vol": 0.06154,
+   "weeks": 15
+  },
+  "VG": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "H",
+   "vol": 0.08762,
+   "weeks": 5
+  },
+  "VICI": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.02414,
+   "weeks": 55
+  },
+  "VIS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "vb": "L",
+   "vol": 0.02263,
+   "weeks": 3
+  },
+  "VNT": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.04682,
+   "weeks": 6
+  },
+  "VOW3": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.04367,
+   "weeks": 40
+  },
+  "VRTX": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.04373,
+   "weeks": 30
+  },
+  "VST": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.0717,
+   "weeks": 40
+  },
+  "WIX": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "H",
+   "vol": 0.08608,
+   "weeks": 83
+  },
+  "WKL": {
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "vb": "L",
+   "vol": 0.03827,
+   "weeks": 7
+  },
+  "YETI": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "M",
+   "vol": 0.05711,
+   "weeks": 14
+  },
+  "ZM": {
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "vb": "M",
+   "vol": 0.06568,
+   "weeks": 3
+  },
+  "ZTS": {
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "vb": "L",
+   "vol": 0.03422,
+   "weeks": 96
+  }
+ },
+ "schema": "risk-view-v2",
+ "week": "2026-12-18"
+}

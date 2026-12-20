@@ -8,16 +8,16 @@
 |---|---:|---:|---:|---:|
 | 1 late | 9.5% | 5.4% (184) | 14.5% (117) | 12.5% (48) |
 | 2 early | 9.7% | 3.6% (4285) | 7.6% (4214) | 21.5% (3027) |
-| 1 early | 9.9% | 4.3% (1436) | 8.5% (1609) | 22.2% (839) |
+| 1 early | 9.9% | 4.3% (1436) | 8.5% (1609) | 22.1% (839) |
 | 3 late | 10.9% | 6.1% (606) | 10.6% (602) | 19.5% (364) |
 | 2 late | 10.9% | 3.8% (21266) | 8.7% (17122) | 23.2% (15519) |
 | 3 early | 11.9% | 3.8% (2875) | 9.7% (3181) | 24.0% (2518) |
 | 4 early | 16.0% | 3.1% (2634) | 11.8% (3400) | 29.2% (3631) |
-| 4 late | 21.7% | 6.0% (4268) | 14.2% (7658) | 32.0% (12237) |
+| 4 late | 21.7% | 6.0% (4268) | 14.2% (7658) | 31.9% (12237) |
 
 Cells: crash rate (stock-weeks).
 
-All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.53% (t 10.0); 2010-17 +17.41%, 2018-now +25.32%; before 2010 +20.43%.
+All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.52% (t 10.0); 2010-17 +17.39%, 2018-now +25.32%; before 2010 +20.41%.
 
 **Volatility SEPARATES crash risk** (pass: t ≥ 2.0 and both halves positive): the site shows a crash rate per stock (sub-stage x tercile).
 
@@ -44,13 +44,13 @@ Priority tested: 2 early > 1 late > 1 early > 2 late > 4 late > 3 early > 4 earl
 
 ### 13 weeks · before 2010 (reference)
 
-843 weeks, 98 names. Spearman(priority, excess) = -0.81; top two minus bottom two = -1.96% (t -3.3).
+843 weeks, 98 names. Spearman(priority, excess) = -0.81; top two minus bottom two = -1.94% (t -3.3).
 
 | Priority | Sub-stage | Share | Mean excess | t |
 |---:|---|---:|---:|---:|
-| 1 | 2 early | 10.2% | -1.65% | -3.4 |
+| 1 | 2 early | 10.2% | -1.63% | -3.4 |
 | 2 | 1 late | 0.2% | -1.35% | -1.0 |
-| 3 | 1 early | 3.3% | -1.85% | -1.3 |
+| 3 | 1 early | 3.3% | -1.87% | -1.3 |
 | 4 | 2 late | 44.4% | -0.34% | -0.3 |
 | 5 | 4 late | 24.9% | +0.39% | 0.9 |
 | 6 | 3 early | 6.9% | -1.00% | 0.9 |
@@ -76,13 +76,13 @@ Checks at 13 weeks: a Spearman ≥ 0.6 ✗ · b spread t ≥ 2.0 ✗ · c both h
 
 ### 26 weeks · before 2010 (reference)
 
-843 weeks, 98 names. Spearman(priority, excess) = -0.55; top two minus bottom two = -2.58% (t -1.7).
+843 weeks, 98 names. Spearman(priority, excess) = -0.55; top two minus bottom two = -2.57% (t -1.7).
 
 | Priority | Sub-stage | Share | Mean excess | t |
 |---:|---|---:|---:|---:|
-| 1 | 2 early | 10.2% | -3.32% | -1.6 |
+| 1 | 2 early | 10.2% | -3.31% | -1.6 |
 | 2 | 1 late | 0.2% | -7.94% | 1.0 |
-| 3 | 1 early | 3.3% | -4.63% | -1.2 |
+| 3 | 1 early | 3.3% | -4.64% | -1.2 |
 | 4 | 2 late | 44.4% | +0.24% | -0.1 |
 | 5 | 4 late | 24.9% | -0.53% | -0.6 |
 | 6 | 3 early | 6.9% | -2.87% | -0.9 |
