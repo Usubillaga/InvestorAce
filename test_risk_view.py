@@ -54,7 +54,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn('≥6 sem', page)
         self.assertIn('20 sem ↑', page)
         self.assertIn('30 %', page)
-        self.assertIn('pocos datos', page)
+        self.assertNotIn('Fase 3 inicial', page)                       # groups without stocks are left out
         self.assertIn('Sin datos suficientes: ANT', page)
         self.assertIn('no por rentabilidad', page)
 

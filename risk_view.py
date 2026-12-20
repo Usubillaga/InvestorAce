@@ -277,7 +277,8 @@ def render(data, backtest, record, lang='en'):
     lo, hi = subs[order[0]]['crash'], subs[order[-1]]['crash']
     head = ''.join(f'<span class="{c}">{e(h)}</span>' for c, h in zip(('', '', 'sc', 'rk', 'vo', 'wk'), t['cols']))
     sections = []
-    for i, s in enumerate(order, 1):
+    shown = [s for s in order if groups[s]]               # groups with no stock this week are left out
+    for i, s in enumerate(shown, 1):
         x, color = subs[s], STAGE_COLOR[s[0]]
         width = 30 + 70 * ((x['crash'] - lo) / (hi - lo) if hi > lo else 0)
         items = sorted(groups[s], key=lambda r: (r['risk'] if r['risk'] is not None else 9, r['score'] is None,
