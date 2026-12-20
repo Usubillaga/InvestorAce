@@ -580,6 +580,7 @@ def add_research_link(html, include_daily=False, include_claude=False, include_s
     daily_link += ('<a href="claude-daily.html" style="color:#c1d98b;font-weight:700">Claude daily ↗</a>'
                    if include_claude else '')
     scanner_link = ('<a href="scanner.html" style="color:#c1d98b;font-weight:700">Stock scanner ↗</a>'
+                    '<a href="crash-risk.html" style="color:#c1d98b;font-weight:700">Crash risk ↗</a>'
                     if include_scanner else '')
     comparison_link = ('<a href="compare.html" style="color:#c1d98b;font-weight:700">Compare stocks ↗</a>'
                        if include_comparison else '')
@@ -859,6 +860,9 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     if committed_build is not None:
         from market_scanner import site_pages
         pages.extend(site_pages(root, committed_build))
+        # Universe by Weinstein sub-stage and crash risk from risk-view/ (weekly risk-view.yml); display only.
+        import risk_view
+        pages.extend((Path(path), page) for path, page in risk_view.site_pages(root, committed_build))
         from stock_compare import site_pages as comparison_pages
         pages.extend(comparison_pages(root, committed_build))
     multilingual_series = {series for series, cfg, _ in collections
