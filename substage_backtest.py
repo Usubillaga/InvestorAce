@@ -36,6 +36,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import risk_view
+
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / 'backtests' / 'substage.json'
 OUT_MD = ROOT / 'backtests' / 'substage.md'
@@ -313,7 +315,6 @@ def main():
                         encoding='utf-8')
     OUT_MD.write_text(report(r), encoding='utf-8')
     # Today's sub-stage per stock from the same bars (3 years, like risk_view.fetch), for the page preview.
-    import risk_view
     cut = {t: weeklies[d['yf']].iloc[-157:] for t, d in engine.DATA.items() if d.get('yf') in weeklies}
     (ROOT / 'backtests' / 'substage-now.json').write_text(
         json.dumps(risk_view.snapshot(cut), indent=1, sort_keys=True) + '\n', encoding='utf-8')

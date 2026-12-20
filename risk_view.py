@@ -101,6 +101,17 @@ def stock_risk(row, backtest):
     return base, 'stage'
 
 
+def _row(r, vb_name):
+    e = html.escape
+    color = LABEL_COLOR.get(r['label'], '#6e7681')
+    score = '' if r['score'] is None else f"{r['score']:.1f}"
+    risk = '' if r['risk'] is None else f"{100 * r['risk']:.0f} %"
+    weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} sem" + (' ↑' if r['bounce'] else '')
+    return (f'<div class="row"><b>{e(r["t"])}</b><span style="color:{color}">{e(r["label"] or "sin etiqueta")}</span>'
+            f'<span class="sc">{score}</span><span class="rk" title="{e(vb_name.get(r["vb"], ""))}">{risk}</span>'
+            f'<span class="wk">{weeks}</span></div>')
+
+
 def render(data, backtest, record):
     e = html.escape
     backtest = backtest or {}
@@ -129,14 +140,7 @@ def render(data, backtest, record):
         width = 30 + 70 * ((x['crash'] - lo) / (hi - lo) if hi > lo else 0)
         items = sorted(groups[s], key=lambda r: (r['risk'] if r['risk'] is not None else 9, r['score'] is None,
                                                  -(r['score'] or 0), r['t']))
-        lines = ''.join(
-            f'<div class="row"><b>{e(r["t"])}</b>'
-            f'<span style="color:{LABEL_COLOR.get(r["label"], "#6e7681")}">{e(r["label"] or "sin etiqueta")}</span>'
-            f'<span class="sc">{"" if r["score"] is None else f"{r["score"]:.1f}"}</span>'
-            f'<span class="rk" title="{e(vb_name.get(r["vb"], ""))}">'
-            f'{"" if r["risk"] is None else f"{100 * r["risk"]:.0f} %"}</span>'
-            f'<span class="wk">{"≥" if r["capped"] else ""}{r["weeks"]} sem{" ↑" if r["bounce"] else ""}</span></div>'
-            for r in items)
+        lines = ''.join(_row(r, vb_name) for r in items)
         thin = (' · <i>pocos datos</i>' if (x.get('share') or 0) < THIN else '')
         sections.append(
             f'<section style="border-top:3px solid {color}"><h2><span class="pr">{i}</span>Fase {e(NAME[s])}'
