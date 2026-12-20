@@ -1,0 +1,49 @@
+name: eps-history
+
+# Weekly GAAP diluted EPS (trailing 12 months) and month-end prices for every US filer in the universe
+# (eps_history.py fetch, asked for on 20 Dec 2026). Writes eps-history/<TICKER>.json to main; the next site build
+# renders eps-charts/<TICKER>.svg from it. Display only: no label, score or trading rule reads these files.
+# SEC fair access needs the declared agent in the SEC_USER_AGENT secret (see market-scan.yml).
+
+on:
+  schedule:
+    - cron: '47 7 * * 0'        # Sundays 07:47 UTC, after Saturday's market scan
+  workflow_dispatch:
+
+permissions:
+  contents: write               # commit eps-history/
+
+concurrency:
+  group: eps-history
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-research.txt
+      - name: Read SEC EPS and Yahoo prices
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: python eps_history.py fetch | tail -5 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add -A -- eps-history/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "eps-history: $(date -u +%F)"
+          for attempt in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

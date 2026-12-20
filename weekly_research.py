@@ -850,6 +850,9 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
         pages.extend((Path('earnings') / path.name, path.read_bytes())
                      for path in sorted(earnings.iterdir())
                      if path.is_file() and path.suffix in ('.html', '.pdf', '.json', '.png'))
+    # EPS (TTM) vs. price charts from eps-history/ (weekly eps-history.yml); display only.
+    import eps_history
+    pages.extend(eps_history.site_pages(root, committed_build))
     if committed_build is not None:
         from market_scanner import site_pages
         pages.extend(site_pages(root, committed_build))

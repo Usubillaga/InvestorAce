@@ -77,11 +77,15 @@ def link_list(item, prefix='earnings/'):
 def panel(ticker, folder=FOLDER, catalogue=None, prefix='earnings/'):
     """Download block for one stock's evaluation; empty when nothing was built for it."""
     found = for_ticker(ticker, folder, catalogue)
-    if not found:
+    eps = (Path(folder).parent / 'eps-history' / f'{str(ticker).upper()}.json').exists()
+    if not found and not eps:
         return ''
     # kind and date in separate nodes so the kind is translated and the date stays as is
     rows = ''.join('<li><span>' + escape(item['kind']) + '</span>'
                    + (' <small>' + escape(item['date']) + '</small>' if item['date'] else '')
                    + ' · ' + link_list(item, prefix) + '</li>' for item in found)
+    if eps:
+        rows += ('<li><span>EPS (TTM) vs. price</span> · <a href="eps-charts/'
+                 + escape(quote(str(ticker).upper()), quote=True) + '.svg">Open</a></li>')
     return ('<div class="opportunity-downloads" data-opportunity-field="downloads"><b>Cards and reports</b>'
             '<ul>' + rows + '</ul></div>')
