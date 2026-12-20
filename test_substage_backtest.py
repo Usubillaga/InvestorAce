@@ -23,6 +23,10 @@ class RawStageTest(unittest.TestCase):
     def test_above_a_flat_sma_is_stage_one(self):
         self.assertEqual(sb.raw_stage(105.0, 100.0, 100.5), 1)
 
+    def test_below_a_flat_sma_is_the_flat_zone(self):
+        self.assertEqual(sb.raw_stage(95.0, 100.0, 100.5), 3)
+        self.assertEqual(sb.raw_stage(95.0, 100.0, 102.0), 4)        # falling more than 1% in 4 weeks
+
     def test_above_a_rising_sma_is_stage_two(self):
         self.assertEqual(sb.raw_stage(105.0, 100.0, 99.0), 2)
 
@@ -67,6 +71,34 @@ class StagesTest(unittest.TestCase):
         self.assertTrue(st['bounce'].iloc[-1])
 
 
+class FlatZoneTest(unittest.TestCase):
+    """v3: a flat or turning zone is named by the trend before it."""
+
+    def test_flat_after_an_advance_is_a_top(self):
+        c = list(np.linspace(10, 20, 70)) + [20.0 * (1 + 0.03 * ((i % 4) - 1.5) / 1.5) for i in range(60)]
+        st = sb.stages(weeks(c))
+        self.assertEqual(st['stage'].iloc[-1], 3)
+        self.assertNotIn(1, set(st['stage'].iloc[70:]))
+
+    def test_flat_after_a_decline_is_a_base(self):
+        c = list(np.linspace(20, 10, 70)) + [10.0 * (1 + 0.03 * ((i % 4) - 1.5) / 1.5) for i in range(60)]
+        st = sb.stages(weeks(c))
+        self.assertEqual(st['stage'].iloc[-1], 1)
+        self.assertNotIn(3, set(st['stage'].iloc[70:]))
+
+    def test_flat_without_a_trend_is_sideways(self):
+        c = [10.0 + 0.3 * ((i % 6) - 2.5) / 2.5 for i in range(80)]
+        st = sb.stages(weeks(c))
+        self.assertIn(5, set(st['stage'].dropna()))
+        self.assertNotIn(1, set(st['stage'].dropna()))
+        self.assertNotIn(3, set(st['stage'].dropna()))
+
+    def test_memory_runs_out(self):
+        c = list(np.linspace(10, 20, 60)) + [20.0 * (1 + 0.03 * ((i % 4) - 1.5) / 1.5) for i in range(sb.MEMORY + 60)]
+        st = sb.stages(weeks(c))
+        self.assertEqual(st['stage'].iloc[-1], 5)
+
+
 class StudyTest(unittest.TestCase):
     def test_terciles(self):
         self.assertEqual(list(sb.terciles([3, 1, 2, None])), ['H', 'L', 'M', None])
@@ -86,7 +118,7 @@ class StudyTest(unittest.TestCase):
         self.assertIn('Crash risk', sb.report(r))
         self.assertIn('Safest combination', sb.report(r))
         self.assertLess(r['cutoffs']['low_mid'], r['cutoffs']['mid_high'])
-        self.assertEqual(len(r['combos']), 24)
+        self.assertEqual(len(r['combos']), 30)
 
     def test_combo_test_passes_when_the_order_holds(self):
         cells = {f'c{i}': dict(obs=500, crash=i / 100) for i in range(12)}

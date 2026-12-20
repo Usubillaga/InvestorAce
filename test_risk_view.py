@@ -120,6 +120,11 @@ class MatrixTest(unittest.TestCase):
         self.assertAlmostEqual(hi, 0.04 * 52 ** 0.5)
         self.assertIsNone(rv.today_cutoffs({'A': dict(vol=0.02, vb='L')}))
 
+    def test_sideways_heading_has_no_stage_number(self):
+        self.assertEqual(rv.heading('5e'), 'Sideways early')
+        self.assertEqual(rv.heading('5l', 'es'), 'Lateral final')
+        self.assertEqual(rv.heading('3e', 'de'), 'Phase 3 früh')
+
     def test_empty_without_combos(self):
         self.assertEqual(rv.matrix({}), '')
 

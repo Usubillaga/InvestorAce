@@ -52,18 +52,21 @@ HORIZONS = (13, 26)
 OOS, HALF = '2010-01-01', '2018-01-01'
 CRASH = -0.20
 ORDER = ('2e', '1l', '1e', '2l', '4l', '3e', '4e', '3l')
+ALL = ORDER + ('5e', '5l')      # 5 = sideways: a flat or turning zone with no stage 2 or 4 in the last MEMORY weeks
+MEMORY = 104                    # weeks a stage 2 or 4 is remembered to call the next flat zone a top (3) or a base (1)
 TOP, BOTTOM = ('2e', '1l'), ('4e', '3l')
 BUCKETS = ('L', 'M', 'H')
 RHO_PASS, T_PASS = 0.6, 2.0
 MIN_CELL = 200                  # stock-weeks a sub-stage x tercile cell needs before the site shows its rate
 NAMES = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
-         '4e': '4 early', '3l': '3 late'}
+         '4e': '4 early', '3l': '3 late', '5e': 'sideways early', '5l': 'sideways late'}
 SAFE_N = 5                       # cells in the safest and in the riskiest group of the combination test
 BUCKET_NAMES = {'L': 'low volatility', 'M': 'mid volatility', 'H': 'high volatility'}
 
 
 def raw_stage(close, sma, before):
-    """Unconfirmed stage of one week (1-4) or None without the SMA and its 4-week-old value."""
+    """Unconfirmed stage of one week (1-4) or None without the SMA and its 4-week-old value. 1 and 3 both mean a flat or
+    turning zone; stages() names it top, base or sideways from the trend before it."""
     if not all(np.isfinite(x) and x > 0 for x in (close, sma, before)):
         return None
     ext, slope = close / sma - 1, sma / before - 1
@@ -71,12 +74,13 @@ def raw_stage(close, sma, before):
         return 4
     if close > sma:
         return 2 if slope > 0 else 1 if slope >= -FLAT else 4
-    return 3 if slope > 0 else 4
+    return 3 if slope >= -FLAT else 4             # v3: below a flat SMA is part of the flat zone, not stage 4
 
 
 def stages(close):
     """Frame per week: confirmed stage, sub-stage code, weeks in the stage, ext, bounce (stage 4 above the SMA).
-    Every value uses that week's close and earlier."""
+    v3: a flat or turning zone (raw 1 or 3) is a top (3) after a stage 2, a base (1) after a stage 4, and sideways (5)
+    when neither was confirmed in the last MEMORY weeks. Every value uses that week's close and earlier."""
     close = pd.Series(close, dtype=float)
     sma = close.rolling(SMA_WEEKS).mean()
     before = sma.shift(SLOPE_WEEKS)
@@ -84,11 +88,16 @@ def stages(close):
     out = {'stage': [], 'code': [], 'weeks': [], 'ext': [], 'bounce': []}
     stage = run = None
     pending, pending_n = None, 0
+    trend, trend_i = None, None                 # last confirmed stage 2 or 4 and the week it was last seen
     for i in range(len(c)):
         raw = raw_stage(c[i], s[i], b[i])
+        if raw in (1, 3):                       # flat or turning zone: named by the trend that came before it
+            recent = trend is not None and i - trend_i <= MEMORY
+            raw = (3 if trend == 2 else 1) if recent else 5
         if raw is None:
             stage = run = None
             pending, pending_n = None, 0
+            trend = trend_i = None
         elif stage is None:
             stage, run = raw, 1
         elif raw == stage:
@@ -102,6 +111,8 @@ def stages(close):
                 pending, pending_n = None, 0
             else:
                 run += 1
+        if stage in (2, 4):
+            trend, trend_i = stage, i
         ext = c[i] / s[i] - 1 if stage is not None else np.nan
         late = stage is not None and (run > EARLY_WEEKS or (stage == 2 and ext > EXTENDED))
         out['stage'].append(stage)
@@ -179,7 +190,7 @@ def judge(p, lo, hi, hz):
     keep = set(dates[::hz])                                   # one week in every `hz`: no overlapping windows
     per_week = q.groupby(['date', 'sub'])[f'ex{hz}'].mean().unstack()
     out = {}
-    for s in ORDER:
+    for s in ALL:
         g = q[q['sub'] == s]
         col = per_week[s].dropna() if s in per_week else pd.Series(dtype=float)
         crash = g['low13'].dropna()
@@ -202,7 +213,7 @@ def crash_grid(p, lo, hi):
     q = p[(p['date'] >= lo) & (p['date'] < hi) & p['low13'].notna() & p['vb'].notna()].copy()
     q['crashed'] = (q['low13'] <= CRASH).astype(float)
     grid = {}
-    for s in ORDER:
+    for s in ALL:
         grid[s] = {}
         for b in BUCKETS:
             g = q[(q['sub'] == s) & (q['vb'] == b)]
@@ -229,7 +240,7 @@ def combos(p, lo, hi):
     """Every sub-stage x tercile cell inside [lo, hi): obs, crash rate, mean 13-week excess, median worst close."""
     q = p[(p['date'] >= lo) & (p['date'] < hi) & p['low13'].notna() & p['vb'].notna()]
     out = {}
-    for s in ORDER:
+    for s in ALL:
         for b in BUCKETS:
             g = q[(q['sub'] == s) & (q['vb'] == b)]
             ex = g['ex13'].dropna()
@@ -257,8 +268,8 @@ def combo_test(h1, h2):
 
 
 def study(p):
-    r = dict(schema='substage-v2', order=list(ORDER), assets=int(p['sym'].nunique()) if len(p) else 0,
-             rule=dict(deep=DEEP, flat=FLAT, confirm=CONFIRM, early_weeks=EARLY_WEEKS, extended=EXTENDED,
+    r = dict(schema='substage-v3', order=list(ORDER), assets=int(p['sym'].nunique()) if len(p) else 0,
+             rule=dict(memory=MEMORY, deep=DEEP, flat=FLAT, confirm=CONFIRM, early_weeks=EARLY_WEEKS, extended=EXTENDED,
                        vol_weeks=VOL_WEEKS, min_cell=MIN_CELL))
     for hz in HORIZONS:
         r[f'test{hz}'] = judge(p, OOS, '2100-01-01', hz)
@@ -326,16 +337,18 @@ def combo_report(r):
 
 
 def report(r):
-    lines = ['# Weinstein sub-stages: ranking and crash risk (v2 stage rule)', '',
+    lines = ['# Weinstein sub-stages: ranking and crash risk (v3 stage rule)', '',
              f"{r['assets']} InvestorAce universe members, weekly bars since 1993. Stage from the 40-week SMA: stage 4 "
              f'when the close is more than {100 * DEEP:.0f}% below it or above a SMA that fell more than '
-             f'{100 * FLAT:.0f}% in 4 weeks; stage 1 needs a flat SMA; a new stage needs {CONFIRM} weekly closes. '
+             f'{100 * FLAT:.0f}% in 4 weeks; a flat or turning zone (above a flat SMA, or below a rising one within '
+             f'{100 * DEEP:.0f}%, or below a flat one) is a top (3) after a stage 2, a base (1) after a stage 4, sideways (5) when neither '
+             f'was confirmed in the last {MEMORY} weeks; a new stage needs {CONFIRM} weekly closes. '
              f'Early = {EARLY_WEEKS} weeks or fewer. Excess = forward return minus the universe mean of the same week. '
-             "Today's universe (survivorship risk). v1 results: git history, commit d92101a.", '',
+             "Today's universe (survivorship risk). v1 results: git history, commit d92101a; v2 results: commit c73cea9.", '',
              '## B/C. Crash risk 2010-now (worst weekly close within 13 weeks at least 20% below entry)', '']
     k = r['risk']
     lines += ['| Sub-stage | All | Low vol | Mid vol | High vol |', '|---|---:|---:|---:|---:|']
-    for s in sorted(ORDER, key=lambda s: r['test13']['subs'][s]['crash'] if r['test13']['subs'][s]['crash'] is not None else 9):
+    for s in sorted(ALL, key=lambda s: r['test13']['subs'][s]['crash'] if r['test13']['subs'][s]['crash'] is not None else 9):
         g = k['grid'][s]
         cell = lambda b: f"{_c(g[b]['crash'])} ({g[b]['obs']})"
         lines.append(f"| {NAMES[s]} | {_c(r['test13']['subs'][s]['crash'])} | {cell('L')} | {cell('M')} | {cell('H')} |")

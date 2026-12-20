@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = Path('risk-view') / 'substages.json'
 BACKTEST = Path('backtests') / 'substage.json'
 NAME = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
-        '4e': '4 early', '3l': '3 late'}
-STAGE_COLOR = {'1': '#d29922', '2': '#3fb950', '3': '#db6d28', '4': '#e5534b'}
+        '4e': '4 early', '3l': '3 late', '5e': 'sideways early', '5l': 'sideways late'}
+STAGE_COLOR = {'1': '#d29922', '2': '#3fb950', '3': '#db6d28', '4': '#e5534b', '5': '#8b949e'}
 LABEL_COLOR = {'Strong Buy': '#2ea043', 'Buy': '#3fb950', 'Hold Positive': '#9aa0a6', 'Hold Negative': '#c38a4f',
                'Sell': '#e5534b'}
 THIN = 0.01                     # sub-stages under 1% of the backtest's observations get a "few data" note
@@ -56,7 +56,7 @@ def snapshot(weeklies):
     tickers = sorted(rows)
     for ticker, b in zip(tickers, sb.terciles([rows[t]['vol'] for t in tickers])):
         rows[ticker]['vb'] = b
-    return dict(schema='risk-view-v2', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    return dict(schema='risk-view-v3', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                 week=max(weeks) if weeks else None, rows=rows, missing=missing)
 
 
@@ -102,6 +102,7 @@ LANGS = ('en', 'de', 'es')
 LANG_NAME = {'en': 'English', 'de': 'Deutsch', 'es': 'Español'}
 T = {
     'en': dict(
+        side='sideways',
         title='Universe by crash risk (Weinstein sub-stage)', tab='Crash risk',
         stage='Stage', early='early', late='late', few='few data', no_label='no label',
         weeks='wk', cols=('Stock', 'Model', 'Score', 'Risk', 'Vol.', 'In stage'),
@@ -118,12 +119,13 @@ T = {
         note_cell='“Risk” per stock: crash rate of its sub-stage within its 26-week volatility tercile (low, mid or high within the universe that week). “Vol.”: the stock\'s annualised volatility (26-week standard deviation of weekly returns × √52), green, amber or red by tercile.',
         note_stage='“Risk”: the rate of its sub-stage; in the backtest volatility did not separate risk reliably, so no per-stock risk is shown.',
         foot_risk='Risk: share of stock-weeks, 2010–now, in which the weekly close fell at least 20 % within the next 13 weeks (backtests/substage.md; today\'s universe, so survivorship bias).',
-        foot_stage='Stage (40-week average): stage 4 if the close is more than 15 % below the average or above a falling average (↑ = bounce inside stage 4); stage 1 needs a flat average; a stage change needs 2 weekly closes in a row. Early = 8 weeks or fewer in the stage; late = more than 8 (stage 2 is also late when the price is more than 25 % above the average). “≥” = the 3-year series already starts in that stage.',
+        foot_stage='Stage (40-week average): stage 2 above a rising average; stage 4 more than 15 % below the average or below/above a falling one (↑ = bounce inside stage 4). A flat or turning zone is a top (3) after a stage 2, a base (1) after a stage 4, and sideways when neither came in the last 104 weeks. A stage change needs 2 weekly closes in a row. Early = 8 weeks or fewer in the stage; late = more than 8 (stage 2 is also late when the price is more than 25 % above the average). “≥” = the 3-year series already starts in that stage.',
         missing='Not enough data: {names}.', only='View only: no label, score or buy/sell rule reads this page.',
-        desc={'2e': 'Advance just started', '2l': 'Mature or extended advance', '1e': 'Base just formed', '1l': 'Long base',
+        desc={'5e': 'Flat range, no trend before it, recent', '5l': 'Flat range, no trend before it, long', '2e': 'Advance just started', '2l': 'Mature or extended advance', '1e': 'Base just formed', '1l': 'Long base',
               '3e': 'Top starting', '3l': 'Long top', '4e': 'Decline just started', '4l': 'Long decline'},
         vb={'L': 'low vol.', 'M': 'mid vol.', 'H': 'high vol.'}),
     'de': dict(
+        side='seitwärts',
         title='Universum nach Absturzrisiko (Weinstein-Unterphase)', tab='Absturzrisiko',
         stage='Phase', early='früh', late='spät', few='wenige Daten', no_label='kein Label',
         weeks='Wo.', cols=('Aktie', 'Modell', 'Note', 'Risiko', 'Vol.', 'In Phase'),
@@ -140,13 +142,14 @@ T = {
         note_cell='„Risiko“ je Aktie: Absturzrate ihrer Unterphase in ihrem 26-Wochen-Volatilitätsdrittel (niedrig, mittel oder hoch im Universum dieser Woche). „Vol.“: Volatilität der Aktie pro Jahr (Standardabweichung der Wochenrenditen über 26 Wochen × √52), grün, gelb oder rot nach Drittel.',
         note_stage='„Risiko“: die Rate ihrer Unterphase; im Backtest trennte die Volatilität das Risiko nicht verlässlich, daher kein eigenes Risiko je Aktie.',
         foot_risk='Risiko: Anteil der Aktienwochen 2010–heute, in denen der Wochenschluss in den folgenden 13 Wochen mindestens 20 % fiel (backtests/substage.md; heutiges Universum, also Survivorship-Bias).',
-        foot_stage='Phase (40-Wochen-Durchschnitt): Phase 4, wenn der Schluss mehr als 15 % unter dem Durchschnitt liegt oder über einem fallenden Durchschnitt (↑ = Erholung innerhalb von Phase 4); Phase 1 braucht einen flachen Durchschnitt; ein Phasenwechsel braucht 2 Wochenschlüsse in Folge. Früh = 8 Wochen oder weniger in der Phase; spät = mehr als 8 (Phase 2 ist auch spät, wenn der Kurs mehr als 25 % über dem Durchschnitt liegt). „≥“ = die 3-Jahres-Reihe beginnt schon in dieser Phase.',
+        foot_stage='Phase (40-Wochen-Durchschnitt): Phase 2 über einem steigenden Durchschnitt; Phase 4 mehr als 15 % darunter oder unter/über einem fallenden (↑ = Erholung innerhalb von Phase 4). Eine flache oder drehende Zone ist ein Top (3) nach einer Phase 2, eine Basis (1) nach einer Phase 4 und seitwärts, wenn keine von beiden in den letzten 104 Wochen kam. Ein Phasenwechsel braucht 2 Wochenschlüsse in Folge. Früh = 8 Wochen oder weniger in der Phase; spät = mehr als 8 (Phase 2 ist auch spät, wenn der Kurs mehr als 25 % über dem Durchschnitt liegt). „≥“ = die 3-Jahres-Reihe beginnt schon in dieser Phase.',
         missing='Zu wenig Daten: {names}.', only='Nur Ansicht: kein Label, keine Note und keine Kauf- oder Verkaufsregel liest diese Seite.',
-        desc={'2e': 'Anstieg gerade begonnen', '2l': 'Reifer oder überdehnter Anstieg', '1e': 'Basis gerade gebildet',
+        desc={'5e': 'Seitwärtszone ohne vorherigen Trend, jung', '5l': 'Lange Seitwärtszone ohne vorherigen Trend', '2e': 'Anstieg gerade begonnen', '2l': 'Reifer oder überdehnter Anstieg', '1e': 'Basis gerade gebildet',
               '1l': 'Lange Basis', '3e': 'Top beginnt', '3l': 'Langes Top', '4e': 'Abwärtstrend gerade begonnen',
               '4l': 'Langer Abwärtstrend'},
         vb={'L': 'Vol. niedrig', 'M': 'Vol. mittel', 'H': 'Vol. hoch'}),
     'es': dict(
+        side='lateral',
         title='Universo por riesgo de desplome (subfase de Weinstein)', tab='Riesgo de desplome',
         stage='Fase', early='inicial', late='final', few='pocos datos', no_label='sin etiqueta',
         weeks='sem', cols=('Acción', 'Modelo', 'Nota', 'Riesgo', 'Vol.', 'En fase'),
@@ -163,9 +166,9 @@ T = {
         note_cell='«Riesgo» de cada acción: tasa de desplomes de su subfase en su tercio de volatilidad de 26 semanas (baja, media o alta dentro del universo esa semana). «Vol.»: volatilidad anualizada de la acción (desviación de los rendimientos semanales de 26 semanas × √52), en verde, ámbar o rojo según su tercio.',
         note_stage='«Riesgo»: la tasa de su subfase; en el backtest la volatilidad no separó el riesgo de forma fiable, así que no se muestra un riesgo propio por acción.',
         foot_risk='Riesgo: proporción de semanas-acción, 2010–hoy, en que el cierre semanal cayó al menos un 20 % en las 13 semanas siguientes (backtests/substage.md; universo actual, con sesgo de supervivencia).',
-        foot_stage='Fase (media de 40 semanas): fase 4 si el cierre está más de un 15 % por debajo de la media o sobre una media que cae (↑ = rebote dentro de la fase 4); fase 1 exige una media plana; un cambio de fase necesita 2 cierres semanales seguidos. Inicial = 8 semanas o menos en la fase; final = más de 8 (la fase 2 también es final si el precio supera la media en más de un 25 %). «≥» = la serie de 3 años empieza ya en esa fase.',
+        foot_stage='Fase (media de 40 semanas): fase 2 sobre una media que sube; fase 4 más de un 15 % por debajo de la media o por debajo/encima de una media que cae (↑ = rebote dentro de la fase 4). Una zona plana o de giro es techo (3) después de una fase 2, base (1) después de una fase 4, y lateral si ninguna de las dos se dio en las últimas 104 semanas. Un cambio de fase necesita 2 cierres semanales seguidos. Inicial = 8 semanas o menos en la fase; final = más de 8 (la fase 2 también es final si el precio supera la media en más de un 25 %). «≥» = la serie de 3 años empieza ya en esa fase.',
         missing='Sin datos suficientes: {names}.', only='Solo vista: ninguna etiqueta, nota ni regla de compra o venta lee esta página.',
-        desc={'2e': 'Avance recién empezado', '2l': 'Avance maduro o extendido', '1e': 'Base recién formada',
+        desc={'5e': 'Rango plano sin tendencia previa, reciente', '5l': 'Rango plano largo sin tendencia previa', '2e': 'Avance recién empezado', '2l': 'Avance maduro o extendido', '1e': 'Base recién formada',
               '1l': 'Base larga', '3e': 'Techo empezando', '3l': 'Techo largo', '4e': 'Caída recién empezada',
               '4l': 'Caída larga'},
         vb={'L': 'vol. baja', 'M': 'vol. media', 'H': 'vol. alta'}),
@@ -179,7 +182,13 @@ def page_path(lang):
 
 def sub_name(code, lang='en'):
     t = T[lang]
-    return f"{code[0]} {t['early'] if code[1] == 'e' else t['late']}"
+    return f"{t['side'] if code[0] == '5' else code[0]} {t['early'] if code[1] == 'e' else t['late']}"
+
+
+def heading(code, lang='en'):
+    """'Stage 2 early'; the sideways group has no stage number: 'Sideways early'."""
+    name = sub_name(code, lang)
+    return name[0].upper() + name[1:] if code[0] == '5' else f"{T[lang]['stage']} {name}"
 
 
 def matrix(backtest, today=None, lang='en'):
@@ -277,7 +286,7 @@ def render(data, backtest, record, lang='en'):
         thin = f' · <i>{e(t["few"])}</i>' if (x.get('share') or 0) < THIN else ''
         sections.append(
             f'<section style="border-top:3px solid {color}"><h2><span class="pr">{i}</span>'
-            f'{e(t["stage"])} {e(sub_name(s, lang))}<small>{len(items)}</small></h2><p class="d">{e(t["desc"][s])}</p>'
+            f'{e(heading(s, lang))}<small>{len(items)}</small></h2><p class="d">{e(t["desc"][s])}</p>'
             f'<p class="d">{e(t["group"])}: <b>{100 * x["crash"]:.1f} %</b>{thin}</p>'
             f'<div class="bar"><div style="width:{width:.0f}%;background:{color}"></div></div>'
             f'<div class="row hd">{head}</div>{lines}</section>')
