@@ -5,6 +5,7 @@ import io
 import json
 import os
 import tempfile
+from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from html.parser import HTMLParser
@@ -46,10 +47,13 @@ def session(d):
         return False
     if d.month == 11 and d.weekday()==3 and monday_number==4:
         return False
-    # Federal Reserve Banks observe Sunday holidays on Monday, not Saturday holidays on Friday.
+    # DFII10 is H.15 Board of Governors data, not a Reserve Bank service.
+    # https://www.federalreserve.gov/aboutthefed/k8.htm
     fixed = {(1,1),(6,19),(7,4),(11,11),(12,25)}
-    return (d.month,d.day) not in fixed and not (
-        d.weekday()==0 and ((d-DAY).month,(d-DAY).day) in fixed)
+    previous, following = d-DAY, d+DAY
+    return ((d.month,d.day) not in fixed
+            and not (d.weekday()==0 and (previous.month,previous.day) in fixed)
+            and not (d.weekday()==4 and (following.month,following.day) in fixed))
 
 
 def next_sessions(d, count):
@@ -126,16 +130,20 @@ def evaluate(fx, rates, credit, now, prior=None):
         return dict(result,status='unavailable')
     latest = dates[-1]
     mark = date.fromisoformat(result['as_of']) if result['as_of'] else None
-    if mark and (mark > latest or mark not in dates):
+    if mark and mark > latest:
         return dict(result,status='unavailable')
-    first = max(6, dates.index(mark)+1) if mark else len(dates)-1
-    # Detect missing expected observations within the confirmation/replay window.
-    # Includes the last cursor, so a feed revision cannot silently skip a date.
-    window = max(0, min(len(dates)-7, first-6))
-    if next_sessions(dates[window], len(dates)-window-1) != dates[window+1:]:
-        return dict(result,status='unavailable')
-    if any(not (Decimal('.1') <= fx[d] <= 10 and abs(rates[d]) <= 30
-                and 0 <= credit[d] <= 100) for d in dates[window:]):
+    first = max(6, bisect_right(dates,mark)) if mark else len(dates)-1
+
+    def valid_window(index):
+        # The two consecutive comparisons share one seven-session window.
+        # A missing row invalidates only windows which touch the gap, never
+        # bridges it, and does not reset the last confirmed state.
+        window = dates[index-6:index+1]
+        return (next_sessions(window[0],6) == window[1:]
+                and all(Decimal('.1') <= fx[d] <= 10 and abs(rates[d]) <= 30
+                        and 0 <= credit[d] <= 100 for d in window))
+
+    if not valid_window(len(dates)-1):
         return dict(result,status='unavailable')
 
     def flags(index):
@@ -148,7 +156,7 @@ def evaluate(fx, rates, credit, now, prior=None):
 
     state = result['state'] or 'monitoring'
     for i in range(first,len(dates)):
-        if dates[i] <= START_AFTER:
+        if dates[i] <= START_AFTER or not valid_window(i):
             continue
         before, current = flags(i-1), flags(i)
         transition = ('pressure' if state != 'pressure' and before[0] and current[0]

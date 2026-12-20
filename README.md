@@ -445,7 +445,9 @@ Each comparison uses five prior joint sessions, without forward-filling.
 Pressure needs two consecutive joint dates with USD vs EUR up at least 1%,
 the US 10Y real yield up at least 15 bp and the HY spread wider by at least 25 bp.
 After pressure, two consecutive dates with at least two of these changes at
-or below zero confirm relief. A neutral day does not clear a confirmed state.
+or below zero confirm relief. A neutral day does not clear a confirmed state. Missing sessions are never
+bridged: after a gap, seven consecutive valid joint observations can restore
+the reading without discarding the last confirmed transition.
 This is a fixed monitoring heuristic, not a validated trading rule.
 
 Sources: [ECB USD per EUR](https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A),

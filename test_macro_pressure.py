@@ -69,6 +69,38 @@ class PressureTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             read_fred_table(html,'BAMLH0A0HYM2','2026-12-01')
 
+    def test_board_holidays_are_not_missing_joint_observations(self):
+        for thursday, following in [('2026-07-02','2026-07-06'),
+                                    ('2027-06-17','2027-06-21'),
+                                    ('2027-12-30','2028-01-03')]:
+            self.assertEqual(next_sessions(date.fromisoformat(thursday),1),
+                             [date.fromisoformat(following)])
+
+    def test_delayed_row_restores_availability_without_reset(self):
+        pressure = self.check(6)
+        delayed = self.series[1].pop(self.days[7])
+        self.assertEqual(self.check(8,pressure)['status'],'unavailable')
+        self.series[1][self.days[7]] = delayed
+        self.assertEqual(self.check(8,pressure)['last_event'],
+                         {'kind':'relief','date':'2026-12-24'})
+
+    def test_gap_cannot_block_a_fresh_seven_session_window(self):
+        old = self.check(7,self.check(6))
+        missing = date(2026,12,24)
+        later = next_sessions(missing,7)
+        for series,static in zip(self.series, ['1.2','2','3']):
+            series.pop(missing,None)
+            series.update(dict.fromkeys(later,D(static)))
+        def replay(cutoff, after=None):
+            data = tuple({d:v for d,v in s.items() if d<=cutoff and (after is None or d>=after)}
+                         for s in self.series)
+            now = datetime.combine(cutoff,datetime.min.time(),timezone.utc).replace(hour=22)
+            return evaluate(*data,now,old)
+        self.assertEqual(replay(later[5])['status'],'unavailable')
+        for result in (replay(later[6]), replay(later[6],after=later[0])):
+            self.assertEqual(result['status'],'ok')
+            self.assertEqual(result['last_event'],{'kind':'relief','date':later[6].isoformat()})
+
     def test_parser_refuses_conflicting_dupes_and_checks_headers(self):
         with self.assertRaises(ValueError):
             read_csv('observation_date,DFII10\n2026-12-22,2.1\n2026-12-22,2.2\n', ('observation_date','DATE'),'DFII10')
