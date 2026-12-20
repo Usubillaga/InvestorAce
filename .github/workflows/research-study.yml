@@ -30,6 +30,7 @@ on:
       - 'stooq_probe.py'
       - 'trend_gate_backtest.py'
       - 'sell_stage4_backtest.py'
+      - 'epv_capex_backtest.py'
       - 'substage_backtest.py'
       - '.github/workflows/research-study.yml'
   workflow_dispatch:
@@ -75,7 +76,7 @@ jobs:
       - name: Run the study
         env:
           SCRIPT: ${{ github.event.inputs.script }}
-          # SEC fair access needs the declared agent (owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py and panic_growth_backtest.py read SEC XBRL frames)
+          # SEC fair access needs the declared agent (owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py panic_growth_backtest.py and epv_capex_backtest.py read SEC XBRL frames)
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
           BEFORE: ${{ github.event.before }}
         run: |
