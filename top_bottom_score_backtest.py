@@ -124,6 +124,7 @@ def panel(bars):
     rows = []
     for sym, w in bars.items():
         w = w.dropna(subset=['Close'])
+        w = w[(w['Close'] > 0) & (w['Low'] > 0)]          # Yahoo has zero prices for some symbols: no return there
         if len(w) < 120:
             continue
         s = scores(w)
@@ -131,13 +132,17 @@ def panel(bars):
         near_low, near_high, known = turns(w)
         a = c.to_numpy()
         worst = np.full(len(a), np.nan)
+        worst26 = np.full(len(a), np.nan)
         for i in range(len(a) - 13):
             worst[i] = a[i + 1:i + 14].min() / a[i] - 1
+        for i in range(len(a) - 26):
+            worst26[i] = a[i + 1:i + 27].min() / a[i] - 1
         f = pd.DataFrame({'date': w.index, 'sym': sym, 'bottom': s['bottom'].to_numpy(),
                           'top': s['top'].to_numpy(), 'near_low': near_low.to_numpy(),
-                          'near_high': near_high.to_numpy(), 'known': known.to_numpy(), 'worst13': worst})
+                          'near_high': near_high.to_numpy(), 'known': known.to_numpy(), 'worst13': worst,
+                          'worst26': worst26})
         for hz in HORIZONS:
-            f[f'fwd{hz}'] = (c.shift(-hz) / c - 1).to_numpy()
+            f[f'fwd{hz}'] = (c.shift(-hz) / c - 1).replace([np.inf, -np.inf], np.nan).to_numpy()
         f = f[f['bottom'].notna() & (f['date'] >= FIRST)]
         rows.append(f)
     p = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
@@ -197,7 +202,30 @@ def judge(p, key):
         timing=out['timing']['ratio'] is not None and out['timing']['ratio'] >= TIMING_PASS)
     out['checks'] = checks
     out['passes'] = all(checks.values())
+    out['owner'] = owner_rule(p, key)
     return out
+
+
+def owner_rule(p, key):
+    """Owner decision of 21 Dec 2026 (not a tested rule: "nicht getestet / manuelle Entscheidung"). A hit for the
+    bottom score is a higher close after 26 weeks; for the top score a close at least 20% below the signal within 26
+    weeks. Bottom: hit rate >= 65% and >= base + 10 points, mean 26-week excess > 0 in both halves. Top: hit rate >=
+    base + 10 points, mean 26-week excess < 0 in both halves."""
+    col = 'fwd26' if key == 'bottom' else 'worst26'
+    q = p[p[col].notna()]
+    hit = (q[col] > 0) if key == 'bottom' else (q[col] <= CRASH)
+    high = q[key] >= HIGH
+    base, rate = float(hit.mean()), float(hit[high].mean()) if high.any() else None
+    halves = {}
+    for name, m in (('2006-2017', q['date'] < HALF), ('2018-now', q['date'] >= HALF)):
+        hh = high & m
+        halves[name] = dict(base=float(hit[m].mean()) if m.any() else None,
+                            rate=float(hit[hh].mean()) if hh.any() else None,
+                            ex26=_mean(q.loc[hh, 'ex26']))
+    sign = 1 if key == 'bottom' else -1
+    ok = (rate is not None and rate >= base + 0.10 and (key == 'top' or rate >= 0.65)
+          and all(h['ex26'] is not None and sign * h['ex26'] > 0 for h in halves.values()))
+    return dict(base=base, rate=rate, n=int(high.sum()), halves=halves, passes=bool(ok))
 
 
 def study(p):
@@ -248,6 +276,12 @@ def report(r):
               f"Crash within 13 weeks: score >= {HIGH} {_p(j['crash']['high'])}, all {_p(j['crash']['all'])}.", '',
               f"Checks: {', '.join(f'{k} {chr(10003) if v else chr(10007)}' for k, v in j['checks'].items())} -> "
               f"**{'PASSES' if j['passes'] else 'NOT CONFIRMED'}**", '']
+        o = j['owner']
+        hit = 'higher after 26 weeks' if key == 'bottom' else '20%+ below within 26 weeks'
+        L += [f"Owner rule (manual decision, not a tested rule): hit = {hit}. Score >= {HIGH}: {_p(o['rate'])} "
+              f"(n {o['n']}) vs base {_p(o['base'])}; " +
+              '; '.join(f"{k}: {_p(h['rate'])} vs {_p(h['base'])}, excess 26w {_p(h['ex26'])}" for k, h in o['halves'].items())
+              + f" -> **{'MEETS' if o['passes'] else 'DOES NOT MEET'} the owner rule**", '']
     L += ['Survivorship: listed stocks only; bottoms that ended in delisting are missing.']
     if r.get('coverage'):
         L += ['', f"Coverage: {r['coverage']}"]
@@ -278,7 +312,7 @@ def main():
                     bars[s] = weekly(fr)
     r = study(panel(bars))
     r['coverage'] = dict(sec_calls=sec.calls, sec_failures=sec.failures, symbols_wanted=len(wanted), priced=len(bars))
-    if r['bottom']['passes'] or r['top']['passes']:
+    if any(r[k]['passes'] or r[k]['owner']['passes'] for k in ('bottom', 'top')):
         r['latest'] = latest(bars)
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n',
