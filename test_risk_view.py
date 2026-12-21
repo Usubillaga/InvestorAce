@@ -149,5 +149,61 @@ class MatrixTest(unittest.TestCase):
         self.assertEqual(rv.matrix({}), '')
 
 
+ALARM = {'alarm13': {'mean': 0.0671, 't': 1.989, 'halves': [0.079, 0.051],
+                     'terciles': {'L': {'sig': 0.06, 'rest': 0.067}, 'M': {'sig': 0.158, 'rest': 0.148},
+                                  'H': {'sig': 0.35, 'rest': 0.296}}},
+         'alarm26': {'mean': 0.062, 't': 1.4}}
+
+
+def ohlcv(close):
+    close = np.asarray(close, float)
+    idx = pd.date_range('2024-01-05', periods=len(close), freq='W-FRI')
+    return pd.DataFrame({'Open': close, 'High': close * 1.02, 'Low': close * 0.98, 'Close': close,
+                         'Volume': np.full(len(close), 1e6)}, index=idx)
+
+
+class TopAlarmTest(unittest.TestCase):
+    def test_top_alarm_scores_a_stalled_parabolic_run(self):
+        top, hits = rv.top_alarm(ohlcv(list(np.full(60, 50.0)) + list(np.linspace(50, 160, 25))
+                                       + list(np.linspace(158, 135, 8))))
+        self.assertGreaterEqual(top, 4)
+        self.assertIn('T1', hits)
+        self.assertEqual(rv.top_alarm(ohlcv(np.full(30, 10.0))), (None, []))
+
+    def test_alarm_box_lists_alarms_with_the_owner_note(self):
+        rows = {'HOT': {'code': '3e', 'top': 6, 'top_hits': ['T1', 'T2'], 'vb': 'H', 'vol': 0.08},
+                'CALM': {'code': '2l', 'top': 2, 'vb': 'L', 'vol': 0.03}}
+        box = rv.alarm_box(rows, ALARM, 'es')
+        self.assertIn('HOT', box)
+        self.assertNotIn('CALM', box)
+        self.assertIn('35 %', box)
+        self.assertIn('manuelle Entscheidung', box)
+        self.assertIn('1.99', box)
+        self.assertIn('estudio prospectivo', box)
+        self.assertEqual(rv.alarm_box(rows, None), '')
+        self.assertIn('No stock has the alarm', rv.alarm_box({'X': {'top': 1}}, ALARM))
+        page = rv.render({'week': '2026-12-18', 'rows': rows}, BACKTEST, {}, 'de', ALARM)
+        self.assertIn('Top-Alarm', page)
+
+    def test_log_is_prospective_and_written_once_per_week(self):
+        out = {'week': '2026-12-25', 'rows': {'HOT': {'top': 5, 'top_hits': ['T1'], 'vb': 'H'},
+                                              'CALM': {'top': 1, 'vb': 'L'}}}
+        closes = {'HOT': weeks([10, 11, 12.5]), 'CALM': weeks([5, 5, 5])}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'risk-view' / 'log.jsonl'
+            self.assertEqual(rv.log_alarms(path, out, closes), 1)
+            self.assertEqual(rv.log_alarms(path, out, closes), 0)           # same week: not twice
+            line = json.loads(path.read_text().splitlines()[0])
+            self.assertEqual((line['ticker'], line['close'], line['top']), ('HOT', 12.5, 5))
+            self.assertEqual(rv.log_alarms(path, dict(out, week='2027-01-01'), closes), 1)
+            self.assertEqual(len(path.read_text().splitlines()), 2)
+
+    def test_snapshot_keeps_top_scores(self):
+        closes = weeks(list(np.linspace(10, 20, 60)))
+        out = rv.snapshot({'A': closes, 'B': closes * 2, 'C': closes * 3}, tops={'A': (5, ['T1']), 'B': (None, [])})
+        self.assertEqual(out['rows']['A']['top'], 5)
+        self.assertNotIn('top', out['rows']['B'])
+
+
 if __name__ == '__main__':
     unittest.main()
