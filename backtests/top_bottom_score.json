@@ -1,0 +1,226 @@
+{
+ "bottom": {
+  "levels": {
+   "0": {
+    "obs": 62039,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.12612124199112865
+   },
+   "1": {
+    "obs": 402240,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.12393294459164392
+   },
+   "2": {
+    "obs": 718071,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.15398088856568035
+   },
+   "3": {
+    "obs": 451558,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.20463855787186327
+   },
+   "4": {
+    "obs": 115218,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.284258111043684
+   },
+   "5": {
+    "obs": 21206,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.36388345810881695
+   },
+   "6": {
+    "obs": 2717,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.4110452186805041
+   },
+   "7": {
+    "obs": 60,
+    "ex13": 0.24877361042796883,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.36666666666666664
+   }
+  },
+  "horizons": {
+   "13": {
+    "rho": null,
+    "high_obs": 23729,
+    "high_ex": -Infinity,
+    "t": 2.5978814018431584,
+    "halves": [
+     0.04784643468010016,
+     -Infinity
+    ]
+   },
+   "26": {
+    "rho": null,
+    "high_obs": 23251,
+    "high_ex": -Infinity,
+    "t": 2.727436429920745,
+    "halves": [
+     0.10400236407677708,
+     -Infinity
+    ]
+   },
+   "52": {
+    "rho": null,
+    "high_obs": 22289,
+    "high_ex": -Infinity,
+    "t": 1.1378468385205587,
+    "halves": [
+     0.17244906811063257,
+     -Infinity
+    ]
+   }
+  },
+  "timing": {
+   "base": 0.20256443262190346,
+   "high": 0.37684400670938883,
+   "ratio": 1.8603661157671585,
+   "high_obs": 23251
+  },
+  "crash": {
+   "all": 0.17054704276656824,
+   "high": 0.369252813013612
+  },
+  "checks": {
+   "order": false,
+   "edge": false,
+   "timing": false
+  },
+  "passes": false
+ },
+ "top": {
+  "levels": {
+   "0": {
+    "obs": 354384,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.08424401794048676
+   },
+   "1": {
+    "obs": 528240,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.15082870386345076
+   },
+   "2": {
+    "obs": 529403,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.20997332871159383
+   },
+   "3": {
+    "obs": 287604,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.21903594101438995
+   },
+   "4": {
+    "obs": 63908,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.25307074288817544
+   },
+   "5": {
+    "obs": 8324,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.3135240890193201
+   },
+   "6": {
+    "obs": 1227,
+    "ex13": -Infinity,
+    "ex26": -Infinity,
+    "ex52": -Infinity,
+    "crash": 0.32539030402629415
+   },
+   "7": {
+    "obs": 19,
+    "ex13": 0.12337878060786574,
+    "ex26": 0.5307242717765444,
+    "ex52": 1.1787380553155042,
+    "crash": 0.7368421052631579
+   }
+  },
+  "horizons": {
+   "13": {
+    "rho": null,
+    "high_obs": 9414,
+    "high_ex": -Infinity,
+    "t": 1.080018460835045,
+    "halves": [
+     0.04200091234900741,
+     -Infinity
+    ]
+   },
+   "26": {
+    "rho": null,
+    "high_obs": 9067,
+    "high_ex": -Infinity,
+    "t": 1.0310666050617934,
+    "halves": [
+     0.09172993624913245,
+     -Infinity
+    ]
+   },
+   "52": {
+    "rho": null,
+    "high_obs": 8684,
+    "high_ex": -Infinity,
+    "t": 0.9489401759880765,
+    "halves": [
+     0.11034427622474535,
+     -Infinity
+    ]
+   }
+  },
+  "timing": {
+   "base": 0.1945702385327727,
+   "high": 0.5102018308150436,
+   "ratio": 2.6221987219751854,
+   "high_obs": 9067
+  },
+  "crash": {
+   "all": 0.17054704276656824,
+   "high": 0.3159124707881878
+  },
+  "checks": {
+   "order": false,
+   "edge": false,
+   "timing": true
+  },
+  "passes": false
+ },
+ "stock_weeks": 1773109,
+ "stocks": 2163,
+ "coverage": {
+  "sec_calls": 361,
+  "sec_failures": 0,
+  "symbols_wanted": 2279,
+  "priced": 2221
+ }
+}
