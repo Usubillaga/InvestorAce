@@ -205,5 +205,49 @@ class TopAlarmTest(unittest.TestCase):
         self.assertNotIn('top', out['rows']['B'])
 
 
+PULLBACK = {'base': {'up_crash': 0.128}, 'variants': {'U': {'ctl26': 0.0002, 't26': -0.2}}}
+
+
+class TrendBaseTest(unittest.TestCase):
+    def test_monthly_trend_uses_completed_months(self):
+        up, d = rv.monthly_trend(weeks(list(np.linspace(10, 30, 100))))
+        self.assertTrue(up)
+        self.assertGreater(d, 0)
+        down, _ = rv.monthly_trend(weeks(list(np.linspace(30, 10, 100))))
+        self.assertFalse(down)
+        self.assertEqual(rv.monthly_trend(weeks([10.0] * 20)), (None, None))
+
+    def test_at_trend_base_needs_trend_band_and_buy_label(self):
+        rec = {'A': {'opportunity': {'label': 'Buy', 'score': 7.1}}, 'H': {'opportunity': {'label': 'Hold Positive'}},
+               'S': {'opportunity': 'withdrawn'}}
+        self.assertTrue(rv.at_trend_base({'t': 'A', 'mup': True, 'm10': 0.05}, rec))
+        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': True, 'm10': 0.15}, rec))      # too far above
+        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': True, 'm10': -0.01}, rec))     # below the average
+        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': False, 'm10': 0.05}, rec))
+        self.assertFalse(rv.at_trend_base({'t': 'H', 'mup': True, 'm10': 0.05}, rec))      # no Buy forecast
+        self.assertFalse(rv.at_trend_base({'t': 'S', 'mup': True, 'm10': 0.05}, rec))
+
+    def test_base_box_and_log(self):
+        rows = {'A': {'code': '2l', 'mup': True, 'm10': 0.04}, 'B': {'code': '2e', 'mup': True, 'm10': 0.3}}
+        rec = {'A': {'opportunity': {'label': 'Buy', 'score': 7.1}}, 'B': {'opportunity': {'label': 'Buy'}}}
+        box = rv.base_box(rows, rec, PULLBACK, 'es')
+        self.assertIn('A</td>', box)
+        self.assertNotIn('B</td>', box)
+        self.assertIn('+4.0 %', box)
+        self.assertIn('manuelle Entscheidung', box)
+        self.assertIn('12.8 %', box)
+        self.assertEqual(rv.base_box({'X': {'code': '2l'}}, rec, PULLBACK), '')
+        self.assertIn('No Buy-rated stock', rv.base_box({'X': {'mup': False, 'm10': 0.0}}, rec, PULLBACK))
+        out = {'week': '2026-12-25', 'rows': rows}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'base.jsonl'
+            self.assertEqual(rv.log_bases(path, out, {'A': weeks([9, 10]), 'B': weeks([5, 6])}, rec), 1)
+            self.assertEqual(rv.log_bases(path, out, {'A': weeks([9, 10])}, rec), 0)
+            line = json.loads(path.read_text().splitlines()[0])
+            self.assertEqual((line['ticker'], line['label'], line['close']), ('A', 'Buy', 10.0))
+        page = rv.render({'week': '2026-12-18', 'rows': rows}, BACKTEST, rec, 'de', ALARM, PULLBACK)
+        self.assertIn('Basis des Monats-Aufwärtstrends', page)
+
+
 if __name__ == '__main__':
     unittest.main()
