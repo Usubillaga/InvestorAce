@@ -24,10 +24,9 @@ BACKTEST = Path('backtests') / 'substage.json'
 ALARM = Path('backtests') / 'top_bottom_v2.json'
 ALARM_LOG = Path('risk-view') / 'top-alarm-log.jsonl'
 ALARM_SINCE = '2026-12-21'      # prospective record starts with the owner's approval
-BASE_SINCE = '2026-12-21'       # C4 + Buy record starts with the owner's switch to C4
-PULLBACK = Path('backtests') / 'bottom_trend_combo.json'
-BASE_LOG = Path('risk-view') / 'c4-buy-log.jsonl'
-BASE_MIN = 4                    # bottom score v1 at or above which a stock in a monthly uptrend counts (rule C4)
+PULLBACK = Path('backtests') / 'pullback_uptrend.json'
+BASE_LOG = Path('risk-view') / 'trend-base-log.jsonl'
+BASE_BAND = (0.0, 0.10)         # close 0-10% above the 10-month average: the base of the monthly uptrend
 BASE_LABELS = ('Strong Buy', 'Buy')   # a positive model forecast (owner decision, 21 Dec 2026)
 ALARM_MIN = 5                   # top score at or above which a stock is listed in the top alarm (owner decision)
 NAME = {'2e': '2 early', '1l': '1 late', '1e': '1 early', '2l': '2 late', '4l': '4 late', '3e': '3 early',
@@ -55,24 +54,18 @@ def current(close, volume=None):
                 vol=None if pd.isna(vol) else round(float(vol), 5), ud=ud, ad=ad)
 
 
-def turn_scores(w):
-    """(top score, top conditions, bottom score, bottom conditions) of the last completed week from weekly OHLCV
-    (top_bottom_score_backtest), or (None, [], None, []) without 53 weeks of history."""
+def top_alarm(w):
+    """(top score 0-7, conditions met) of the last completed week from weekly OHLCV (top_bottom_score_backtest), or
+    (None, []) without 53 weeks of history."""
     import top_bottom_score_backtest as tb
     w = w.dropna(subset=['Close'])
     w = w[(w['Close'] > 0) & (w['Low'] > 0)]
     if len(w) < 60:
-        return None, [], None, []
+        return None, []
     s = tb.scores(w).iloc[-1]
     if pd.isna(s['top']):
-        return None, [], None, []
-    return (int(s['top']), [f'T{i}' for i in range(1, 8) if bool(s[f'T{i}'])],
-            int(s['bottom']), [f'B{i}' for i in range(1, 8) if bool(s[f'B{i}'])])
-
-
-def top_alarm(w):
-    """(top score 0-7, conditions met) of the last completed week, or (None, [])."""
-    return turn_scores(w)[:2]
+        return None, []
+    return int(s['top']), [f'T{i}' for i in range(1, 8) if bool(s[f'T{i}'])]
 
 
 def monthly_trend(close):
@@ -92,10 +85,11 @@ def monthly_trend(close):
 
 
 def at_trend_base(row, record):
-    """Rule C4 with a Buy forecast: monthly uptrend, bottom score v1 >= 4 and model label Buy or Strong Buy."""
+    """True when the stock is in a monthly uptrend, 0-10% above its 10-month average and labelled Buy or Strong Buy."""
     op = ((record or {}).get(row.get('t')) or {}).get('opportunity')
     label = op.get('label') if isinstance(op, dict) else None
-    return bool(row.get('mup') and (row.get('bottom') or 0) >= BASE_MIN and label in BASE_LABELS)
+    d = row.get('m10')
+    return bool(row.get('mup') and d is not None and BASE_BAND[0] <= d <= BASE_BAND[1] and label in BASE_LABELS)
 
 
 def log_alarms(path, out, closes):
@@ -120,8 +114,8 @@ def log_alarms(path, out, closes):
 
 
 def log_bases(path, out, closes, record):
-    """Append this week's C4 + Buy stocks (monthly uptrend, bottom score >= 4, Buy or Strong Buy) to their
-    prospective log, once per week, with the close, the bottom score and the model label."""
+    """Append this week's trend-base stocks (monthly uptrend, 0-10% above the 10-month average, Buy or Strong Buy)
+    to their prospective log, once per week, with the close and the model label."""
     path = Path(path)
     week = out.get('week')
     if not week:
@@ -135,7 +129,6 @@ def log_bases(path, out, closes, record):
         if at_trend_base(dict(row, t=ticker), record) and c is not None and len(c):
             op = (record.get(ticker) or {}).get('opportunity') or {}
             new.append(json.dumps(dict(week=week, ticker=ticker, label=op.get('label'), score=op.get('score'),
-                                       bottom=row.get('bottom'), hits=row.get('bottom_hits') or [],
                                        m10=row.get('m10'), code=row.get('code'),
                                        close=round(float(c.dropna().iloc[-1]), 4)), sort_keys=True))
     path.parent.mkdir(exist_ok=True)
@@ -145,8 +138,7 @@ def log_bases(path, out, closes, record):
 
 def snapshot(weeklies, volumes=None, tops=None):
     """{ticker: weekly closes} (+ weekly volumes) -> the risk-view file: each stock's sub-stage now, its volatility
-    tercile and its accumulation/distribution class; `tops` ({ticker: (top, conditions[, bottom, conditions])}) adds
-    the top and bottom scores."""
+    tercile and its accumulation/distribution class; `tops` ({ticker: (score, conditions)}) adds the top score."""
     rows, missing, weeks = {}, [], set()
     volumes = volumes or {}
     tops = tops or {}
@@ -158,9 +150,7 @@ def snapshot(weeklies, volumes=None, tops=None):
             continue
         now['mup'], now['m10'] = monthly_trend(w)
         if ticker in tops and tops[ticker][0] is not None:
-            now['top'], now['top_hits'] = tops[ticker][:2]
-            if len(tops[ticker]) == 4 and tops[ticker][2] is not None:
-                now['bottom'], now['bottom_hits'] = tops[ticker][2:]
+            now['top'], now['top_hits'] = tops[ticker]
         rows[ticker] = now
         weeks.add(str(w.index[-1].date()))
     tickers = sorted(rows)
@@ -182,7 +172,7 @@ def fetch(root=ROOT, log=print):
             for t, y in symbols.items()}
     out = snapshot({t: None if b is None else b['Close'] for t, b in bars.items()},
                    {t: b['Volume'] for t, b in bars.items() if b is not None},
-                   {t: turn_scores(b) for t, b in bars.items() if b is not None})
+                   {t: top_alarm(b) for t, b in bars.items() if b is not None})
     path = Path(root) / DATA
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
@@ -195,7 +185,7 @@ def fetch(root=ROOT, log=print):
         record = {}
     based = log_bases(Path(root) / BASE_LOG, out, closes, record)
     log(f'risk-view: {len(out["rows"])} stocks, {len(out["missing"])} without data, week {out["week"]}, '
-        f'{logged} top alarms and {based} C4 + Buy stocks logged')
+        f'{logged} top alarms and {based} trend-base stocks logged')
     return out
 
 
@@ -228,10 +218,10 @@ LANGS = ('en', 'de', 'es')
 LANG_NAME = {'en': 'English', 'de': 'Deutsch', 'es': 'Español'}
 T = {
     'en': dict(
-        tb_title='Bottom score in a monthly uptrend, with a Buy forecast (C4)',
-        tb_cols=('Stock', 'Model', 'Score', 'Bottom score', 'Stage'),
-        tb_note='Approved by the owner, not a passed test (nicht getestet / manuelle Entscheidung, 21 Dec 2026); every stock listed is logged from {since} for a prospective check of whether the Buy label raises the hit rate. Rule: monthly close above its 10-month average and the average higher than 3 months ago, bottom score v1 at least 4, model label Buy or Strong Buy. Tested without the label (1995-now, {n} signals, all SEC-listed stocks): 26 weeks later {ctl} % vs stocks in an uptrend (t {t}), higher in {hit} of cases vs {base} for any uptrend stock, a 20 %+ fall within 13 weeks in {crash} vs {up_crash}. The rule failed the hit-rate test (needs 65 % and base + 10 points).',
-        tb_none='No Buy-rated stock in a monthly uptrend has a bottom score of 4 or more this week.',
+        tb_title='Base of the monthly uptrend, with a Buy forecast',
+        tb_cols=('Stock', 'Model', 'Score', 'Above 10-month avg.', 'Stage'),
+        tb_note='Approved by the owner, not a passed test (nicht getestet / manuelle Entscheidung, 21 Dec 2026); every stock listed is logged from {since} for a prospective check. Rule: monthly close above its 10-month average and the average higher than 3 months ago, price 0-10 % above that average, model label Buy or Strong Buy. Tested so far (2006-now): stocks in a monthly uptrend fell 20 %+ within 13 weeks {up_crash} of the time vs {all_crash} for all stocks; buying the bottom of a pullback inside the uptrend did not beat simply holding uptrend stocks ({ctl} at 26 weeks, t {t}). The model label has its own record.',
+        tb_none='No Buy-rated stock is at the base of a monthly uptrend this week.',
         al_title='Top alarm: top score ≥ {n} of 7',
         al_cols=('Stock', 'Top score', 'Volatility', 'Crash ≥20 % in 13 wk with alarm (vs without)'),
         al_note='Approved by the owner, not a passed test (nicht getestet / manuelle Entscheidung, 21 Dec 2026); every alarm is logged from {since} for a prospective check: among stocks of the same volatility, the alarm raised the 13-week crash rate by {diff} points, t {t} where 2.0 was required (2006–2017 {h1}, 2018–now {h2}). 26 weeks: {diff26} points, t {t26}. The column shows what happened in the past to alarm stocks of this volatility; most alarms did not end in a crash.',
@@ -269,10 +259,10 @@ T = {
               '3e': 'Top starting', '3l': 'Long top', '4e': 'Decline just started', '4l': 'Long decline'},
         vb={'L': 'low vol.', 'M': 'mid vol.', 'H': 'high vol.'}),
     'de': dict(
-        tb_title='Boden-Score im Monats-Aufwärtstrend, mit Kaufprognose (C4)',
-        tb_cols=('Aktie', 'Modell', 'Score', 'Boden-Score', 'Stufe'),
-        tb_note='Vom Eigentümer freigegeben, kein bestandener Test (nicht getestet / manuelle Entscheidung, 21.12.2026); jede gelistete Aktie wird ab {since} protokolliert, um prospektiv zu prüfen, ob das Buy-Label die Trefferquote hebt. Regel: Monatsschluss über dem 10-Monats-Durchschnitt, der Durchschnitt höher als vor 3 Monaten, Boden-Score v1 mindestens 4, Modell-Label Buy oder Strong Buy. Ohne Label getestet (1995-heute, {n} Signale, alle SEC-gelisteten Aktien): nach 26 Wochen {ctl} % gegenüber Trend-Aktien (t {t}), höher in {hit} der Fälle gegenüber {base} bei jeder Trend-Aktie, ein Fall um 20 %+ binnen 13 Wochen in {crash} gegenüber {up_crash}. Die Regel fiel beim Trefferquoten-Test durch (verlangt 65 % und Basis + 10 Punkte).',
-        tb_none='Diese Woche hat keine Aktie mit Buy-Label im Monats-Aufwärtstrend einen Boden-Score von 4 oder mehr.',
+        tb_title='Basis des Monats-Aufwärtstrends, mit Kaufprognose',
+        tb_cols=('Aktie', 'Modell', 'Score', 'Über 10-Monats-Schnitt', 'Stufe'),
+        tb_note='Vom Eigentümer freigegeben, kein bestandener Test (nicht getestet / manuelle Entscheidung, 21.12.2026); jede gelistete Aktie wird ab {since} für eine prospektive Prüfung protokolliert. Regel: Monatsschluss über dem 10-Monats-Durchschnitt, der Durchschnitt höher als vor 3 Monaten, Kurs 0-10 % über dem Durchschnitt, Modell-Label Buy oder Strong Buy. Bisher getestet (2006-heute): Aktien im Monats-Aufwärtstrend fielen in {up_crash} der Fälle um 20 %+ innerhalb von 13 Wochen, alle Aktien in {all_crash}; der Kauf am Tief eines Rücksetzers im Trend schlug das bloße Halten von Trend-Aktien nicht ({ctl} nach 26 Wochen, t {t}). Das Modell-Label hat seine eigene Bilanz.',
+        tb_none='Diese Woche liegt keine Aktie mit Buy-Label an der Basis eines Monats-Aufwärtstrends.',
         al_title='Top-Alarm: Top-Score ≥ {n} von 7',
         al_cols=('Aktie', 'Top-Score', 'Volatilität', 'Absturz ≥20 % in 13 Wo. mit Alarm (ohne)'),
         al_note='Vom Eigentümer freigegeben, kein bestandener Test (nicht getestet / manuelle Entscheidung, 21.12.2026); jeder Alarm wird ab {since} für eine prospektive Prüfung protokolliert: Unter Aktien gleicher Volatilität erhöhte der Alarm die Absturzquote über 13 Wochen um {diff} Punkte, t {t} bei verlangtem 2,0 (2006–2017 {h1}, 2018–heute {h2}). 26 Wochen: {diff26} Punkte, t {t26}. Die Spalte zeigt, was früher mit Alarm-Aktien dieser Volatilität geschah; die meisten Alarme endeten ohne Absturz.',
@@ -311,10 +301,10 @@ T = {
               '4l': 'Langer Abwärtstrend'},
         vb={'L': 'Vol. niedrig', 'M': 'Vol. mittel', 'H': 'Vol. hoch'}),
     'es': dict(
-        tb_title='Score de suelo en tendencia mensual alcista, con pronóstico de compra (C4)',
-        tb_cols=('Acción', 'Modelo', 'Score', 'Score de suelo', 'Fase'),
-        tb_note='Aprobado por el propietario, no es un test superado (nicht getestet / manuelle Entscheidung, 21-12-2026); cada acción listada se registra desde {since} para comprobar de forma prospectiva si la etiqueta Buy sube el acierto. Regla: cierre mensual sobre su media de 10 meses, la media más alta que hace 3 meses, score de suelo v1 de al menos 4, etiqueta del modelo Buy o Strong Buy. Probado sin la etiqueta (1995-hoy, {n} señales, todas las acciones de la SEC): a 26 semanas {ctl} % frente a acciones en tendencia (t {t}), subió en el {hit} de los casos frente al {base} de cualquier acción en tendencia, una caída del 20 %+ en 13 semanas en el {crash} frente al {up_crash}. La regla no pasó la prueba de acierto (exige 65 % y base + 10 puntos).',
-        tb_none='Esta semana ninguna acción con etiqueta Buy en tendencia mensual alcista tiene score de suelo 4 o más.',
+        tb_title='Base de la tendencia mensual alcista, con pronóstico de compra',
+        tb_cols=('Acción', 'Modelo', 'Score', 'Sobre media 10 meses', 'Fase'),
+        tb_note='Aprobado por el propietario, no es un test superado (nicht getestet / manuelle Entscheidung, 21-12-2026); cada acción listada se registra desde {since} para un estudio prospectivo. Regla: cierre mensual sobre su media de 10 meses, la media más alta que hace 3 meses, precio 0-10 % sobre esa media, etiqueta del modelo Buy o Strong Buy. Probado hasta ahora (2006-hoy): las acciones en tendencia mensual alcista cayeron 20 %+ en 13 semanas el {up_crash} de las veces frente al {all_crash} de todas; comprar el suelo de un retroceso dentro de la tendencia no superó a simplemente tener acciones en tendencia ({ctl} a 26 semanas, t {t}). La etiqueta del modelo tiene su propio historial.',
+        tb_none='Esta semana ninguna acción con etiqueta Buy está en la base de una tendencia mensual alcista.',
         al_title='Alarma de techo: score de techo ≥ {n} de 7',
         al_cols=('Acción', 'Score techo', 'Volatilidad', 'Desplome ≥20 % en 13 sem. con alarma (sin)'),
         al_note='Aprobada por el propietario, no es un test superado (nicht getestet / manuelle Entscheidung, 21-12-2026); cada alarma se registra desde {since} para un estudio prospectivo: entre acciones de igual volatilidad, la alarma subió la tasa de desplome a 13 semanas en {diff} puntos, t {t} cuando se exigía 2,0 (2006–2017 {h1}, 2018–hoy {h2}). A 26 semanas: {diff26} puntos, t {t26}. La columna muestra qué pasó antes con acciones en alarma de esa volatilidad; la mayoría de las alarmas no terminó en desplome.',
@@ -436,7 +426,7 @@ def _pts(x):
 
 
 def base_box(rows, record, pullback, lang='en'):
-    """Buy-rated stocks in a monthly uptrend with a bottom score >= 4 (C4); '' before the monthly fields exist."""
+    """Buy-rated stocks at the base of a monthly uptrend; '' before the monthly fields exist."""
     e, t = html.escape, T[lang]
     if not any('mup' in r for r in rows.values()):
         return ''
@@ -452,13 +442,12 @@ def base_box(rows, record, pullback, lang='en'):
         color = LABEL_COLOR.get(op.get('label'), '#6e7681')
         score = '' if not isinstance(op.get('score'), (int, float)) else f"{op['score']:.1f}"
         lines += (f'<tr><td>{e(k)}</td><td style="color:{color}">{e(op.get("label") or "")}</td><td>{score}</td>'
-                  f'<td>{r.get("bottom")} <small>{e(" ".join(r.get("bottom_hits") or []))}</small></td><td>{e(heading(r["code"], lang)) if r.get("code") else ""}</td></tr>')
+                  f'<td>{100 * r["m10"]:+.1f} %</td><td>{e(heading(r["code"], lang)) if r.get("code") else ""}</td></tr>')
     table = f'<table><tr>{head}</tr>{lines}</table>' if hits else f'<p class="d">{e(t["tb_none"])}</p>'
-    b = ((pullback or {}).get('base') or {}).get('up') or {}
-    u = ((pullback or {}).get('variants') or {}).get('C4') or {}
-    note = t['tb_note'].format(since=BASE_SINCE, n=u.get('n', '–'), ctl=_pts(u.get('ctl26')),
-                               t=f"{u.get('t26') or 0:.1f}", hit=_pct(u.get('hit')), base=_pct(b.get('hit')),
-                               crash=_pct(u.get('crash')), up_crash=_pct(b.get('crash')))
+    b = (pullback or {}).get('base') or {}
+    u = ((pullback or {}).get('variants') or {}).get('U') or {}
+    note = t['tb_note'].format(since=ALARM_SINCE, up_crash=_pct(b.get('up_crash')), all_crash=_pct(ALL_CRASH),
+                               ctl=_pts(u.get('ctl26')), t=f"{u.get('t26') or 0:.1f}")
     return (f'<div class="mx" id="trend-base"><h3>{e(t["tb_title"])} <small>({len(hits)})</small></h3>'
             f'{table}<p class="d">{e(note)}</p></div>')
 

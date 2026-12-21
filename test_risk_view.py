@@ -205,8 +205,7 @@ class TopAlarmTest(unittest.TestCase):
         self.assertNotIn('top', out['rows']['B'])
 
 
-PULLBACK = {'base': {'up': {'hit': 0.595, 'crash': 0.136}},
-            'variants': {'C4': {'n': 28051, 'ctl26': 0.012, 't26': 2.1, 'hit': 0.51, 'crash': 0.283}}}
+PULLBACK = {'base': {'up_crash': 0.128}, 'variants': {'U': {'ctl26': 0.0002, 't26': -0.2}}}
 
 
 class TrendBaseTest(unittest.TestCase):
@@ -218,33 +217,25 @@ class TrendBaseTest(unittest.TestCase):
         self.assertFalse(down)
         self.assertEqual(rv.monthly_trend(weeks([10.0] * 20)), (None, None))
 
-    def test_at_trend_base_needs_trend_bottom_score_and_buy_label(self):
+    def test_at_trend_base_needs_trend_band_and_buy_label(self):
         rec = {'A': {'opportunity': {'label': 'Buy', 'score': 7.1}}, 'H': {'opportunity': {'label': 'Hold Positive'}},
                'S': {'opportunity': 'withdrawn'}}
-        self.assertTrue(rv.at_trend_base({'t': 'A', 'mup': True, 'bottom': 4}, rec))
-        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': True, 'bottom': 3}, rec))      # score too low
-        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': True}, rec))                   # no score
-        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': False, 'bottom': 6}, rec))
-        self.assertFalse(rv.at_trend_base({'t': 'H', 'mup': True, 'bottom': 5}, rec))      # no Buy forecast
-        self.assertFalse(rv.at_trend_base({'t': 'S', 'mup': True, 'bottom': 5}, rec))
-
-    def test_snapshot_keeps_bottom_score(self):
-        out = rv.snapshot({'A': weeks(list(np.linspace(10, 30, 120)))}, tops={'A': (2, ['T1'], 4, ['B3', 'B5'])})
-        if 'A' in out['rows']:
-            self.assertEqual((out['rows']['A']['bottom'], out['rows']['A']['bottom_hits']), (4, ['B3', 'B5']))
+        self.assertTrue(rv.at_trend_base({'t': 'A', 'mup': True, 'm10': 0.05}, rec))
+        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': True, 'm10': 0.15}, rec))      # too far above
+        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': True, 'm10': -0.01}, rec))     # below the average
+        self.assertFalse(rv.at_trend_base({'t': 'A', 'mup': False, 'm10': 0.05}, rec))
+        self.assertFalse(rv.at_trend_base({'t': 'H', 'mup': True, 'm10': 0.05}, rec))      # no Buy forecast
+        self.assertFalse(rv.at_trend_base({'t': 'S', 'mup': True, 'm10': 0.05}, rec))
 
     def test_base_box_and_log(self):
-        rows = {'A': {'code': '2l', 'mup': True, 'm10': 0.04, 'bottom': 5, 'bottom_hits': ['B2', 'B5']},
-                'B': {'code': '2e', 'mup': True, 'm10': 0.3, 'bottom': 2}}
+        rows = {'A': {'code': '2l', 'mup': True, 'm10': 0.04}, 'B': {'code': '2e', 'mup': True, 'm10': 0.3}}
         rec = {'A': {'opportunity': {'label': 'Buy', 'score': 7.1}}, 'B': {'opportunity': {'label': 'Buy'}}}
         box = rv.base_box(rows, rec, PULLBACK, 'es')
         self.assertIn('A</td>', box)
         self.assertNotIn('B</td>', box)
-        self.assertIn('B2 B5', box)
+        self.assertIn('+4.0 %', box)
         self.assertIn('manuelle Entscheidung', box)
-        self.assertIn('51.0 %', box)
-        self.assertIn('59.5 %', box)
-        self.assertIn('28051', box)
+        self.assertIn('12.8 %', box)
         self.assertEqual(rv.base_box({'X': {'code': '2l'}}, rec, PULLBACK), '')
         self.assertIn('No Buy-rated stock', rv.base_box({'X': {'mup': False, 'm10': 0.0}}, rec, PULLBACK))
         out = {'week': '2026-12-25', 'rows': rows}
@@ -253,9 +244,9 @@ class TrendBaseTest(unittest.TestCase):
             self.assertEqual(rv.log_bases(path, out, {'A': weeks([9, 10]), 'B': weeks([5, 6])}, rec), 1)
             self.assertEqual(rv.log_bases(path, out, {'A': weeks([9, 10])}, rec), 0)
             line = json.loads(path.read_text().splitlines()[0])
-            self.assertEqual((line['ticker'], line['label'], line['close'], line['bottom']), ('A', 'Buy', 10.0, 5))
+            self.assertEqual((line['ticker'], line['label'], line['close']), ('A', 'Buy', 10.0))
         page = rv.render({'week': '2026-12-18', 'rows': rows}, BACKTEST, rec, 'de', ALARM, PULLBACK)
-        self.assertIn('Boden-Score im Monats-Aufwärtstrend', page)
+        self.assertIn('Basis des Monats-Aufwärtstrends', page)
 
 
 if __name__ == '__main__':
