@@ -19,6 +19,12 @@ crash = worst close within 13 weeks at least 20% below. t is over calendar quart
 events), because events cluster in crashes. Pass for A: at least 30 events, 26-week excess t >= 2.0 and positive in
 2006-2017 and 2018-now, and the owner hit rule (hit rate >= 65% and >= base + 10 points).
 
+Second run (owner's request, 21 Dec 2026, after A found 2 events in 20 years): L = A with a looser base, fixed before
+that run: the base window is the last 13 or the last 26 weeks (either one), its highest high at most 50% above its
+lowest low, the low at least 6 weeks (13-week window) or 8 weeks (26-week window) old; climax, double bottom, depth
+70% and breakout as in A. M = L without the climax and the double bottom (shown, not judged). L is judged with the
+same pass rule as A.
+
 Same universe as top_bottom_score_backtest.py (US filers with a $100M revenue quarter, Yahoo from 2005). Survivorship
 matters most here: stocks that fell 70%+ and then were delisted are missing, so the results flatter the rule.
 Research only: no trading rule reads this.
@@ -40,46 +46,64 @@ OUT_MD = ROOT / 'backtests' / 'bottom_v3.md'
 BASE, LOOK, MED = 26, 156, 52
 VARIANTS = {'A': dict(depth=0.70, climax=True, double=True), 'B': dict(depth=0.70, climax=True, double=False),
             'C': dict(depth=0.70, climax=False, double=True), 'D': dict(depth=0.50, climax=True, double=True),
-            'E': dict(depth=0.70, climax=False, double=False)}
+            'E': dict(depth=0.70, climax=False, double=False),
+            'L': dict(depth=0.70, climax=True, double=True, bases=(13, 26), spread=0.50),
+            'M': dict(depth=0.70, climax=False, double=False, bases=(13, 26), spread=0.50)}
 NAMES = {'A': 'Owner rule: depth 70% + climax + 6-month base + double bottom + breakout',
          'B': 'A without the double bottom', 'C': 'A without the selling climax', 'D': 'A with depth 50%',
-         'E': 'Depth 70% + base + breakout only'}
+         'E': 'Depth 70% + base + breakout only',
+         'L': 'A with a looser base: 13 or 26 weeks within 50%',
+         'M': 'L without climax and double bottom'}
+JUDGED = ('A', 'L')
 MIN_EVENTS, T_PASS = 30, 2.0
 
 
-def events(w, depth=0.70, climax=True, double=True):
+def _base_ok(lo, h, t, base, spread):
+    """(index of the low inside the window, low, top) when the window of `base` weeks before t is a base, else None."""
+    wl, wh = lo[t - base:t], h[t - base:t]
+    il = int(np.argmin(wl))
+    low, top = wl[il], wh.max()
+    old = 8 if base >= 26 else 6
+    if not low > 0 or top > low * (1 + spread) or base - il < old:
+        return None
+    return il, low, top
+
+
+def events(w, depth=0.70, climax=True, double=True, bases=(BASE,), spread=0.25):
     """Indices of event weeks in one stock's weekly OHLCV frame."""
     o, h, lo, c, v = (w[k].to_numpy(float) for k in ('Open', 'High', 'Low', 'Close', 'Volume'))
     n = len(c)
     med = pd.Series(v).shift(1).rolling(MED, min_periods=26).median().to_numpy()
     prev = np.r_[np.nan, c[:-1]]
     red_spike = (v >= 2 * med) & ((c < o) | (c < prev))
+
+    def fits(t, base):
+        got = _base_ok(lo, h, t, base, spread)
+        if got is None:
+            return False
+        il, low, top = got
+        if c[t] <= top or low > (1 - depth) * h[t - LOOK:t].max():
+            return False
+        j = t - base + il
+        if climax and not red_spike[max(0, j - 4):j + 3].any():
+            return False
+        if double:
+            wl, wh = lo[t - base:t], h[t - base:t]
+            for k in range(base):
+                if abs(k - il) >= 4 and wl[k] <= low * 1.05:
+                    a, b = sorted((k, il))
+                    if wh[a:b + 1].max() >= low * 1.10:
+                        return True
+            return False
+        return True
+
     out, last = [], -10 ** 9
     for t in range(LOOK, n):
         if t - last < 52 or not c[t] > 0:
             continue
-        wl, wh = lo[t - BASE:t], h[t - BASE:t]
-        il = int(np.argmin(wl))
-        low, top = wl[il], wh.max()
-        if not low > 0 or c[t] <= top or top > low * 1.25 or BASE - il < 8:
-            continue
-        if low > (1 - depth) * h[t - LOOK:t].max():
-            continue
-        j = t - BASE + il
-        if climax and not red_spike[max(0, j - 4):j + 3].any():
-            continue
-        if double:
-            ok = False
-            for k in range(BASE):
-                if abs(k - il) >= 4 and wl[k] <= low * 1.05:
-                    a, b = sorted((k, il))
-                    if wh[a:b + 1].max() >= low * 1.10:
-                        ok = True
-                        break
-            if not ok:
-                continue
-        out.append(t)
-        last = t
+        if any(fits(t, base) for base in bases):
+            out.append(t)
+            last = t
     return out
 
 
@@ -147,16 +171,22 @@ def study(bars):
             r['events'] = [dict(sym=s, date=d.date().isoformat(), fwd26=None if pd.isna(x) else round(float(x), 4))
                            for s, d, x in g.sort_values('date')[['sym', 'date', 'fwd26']].itertuples(index=False)][-40:]
         out['variants'][key] = r
-    a = out['variants']['A']
-    checks = dict(enough=a['n'] >= MIN_EVENTS,
+    out['checks_by'] = {}
+    for key in JUDGED:
+        out['checks_by'][key] = _checks(out['variants'][key], base_hit)
+    out['checks'] = out['checks_by']['A']
+    out['passes'] = all(out['checks'].values())
+    out['passes_L'] = all(out['checks_by']['L'].values())
+    return out
+
+
+def _checks(a, base_hit):
+    return dict(enough=a['n'] >= MIN_EVENTS,
                   edge=bool(a.get('t26') is not None and a['t26'] >= T_PASS
                             and all((h['ex26'] or 0) > 0 for h in a.get('halves', {}).values())
                             and len(a.get('halves', {})) == 2),
                   hit=bool(a.get('hit') is not None and base_hit is not None and a['hit'] >= 0.65
                            and a['hit'] >= base_hit + 0.10))
-    out['checks'] = checks
-    out['passes'] = all(checks.values())
-    return out
 
 
 def report(r):
@@ -174,14 +204,17 @@ def report(r):
             continue
         L.append(f"| {key}: {NAMES[key]} | {v['n']} | {p(v['ex13'])} | {p(v['ex26'])} | {n(v['t26'], 1)} | "
                  f"{p(v['ex52'])} | {p(v['med26'])} | {p(v['hit'])} | {p(v['crash'])} |")
-    a = r['variants']['A']
-    if a['n']:
-        L += ['', 'Variant A by half: ' + '; '.join(
-            f"{k}: {h['n']} events, excess 26w {p(h['ex26'])}, hit {p(h['hit'])} (base {p(r['base_hit_halves'].get(k))})"
-            for k, h in a['halves'].items()) + '.', f"Events by year: {a['by_year']}.", '',
-              'Latest events: ' + ', '.join(f"{e['sym']} {e['date']} ({p(e['fwd26'])})" for e in a['events'][-15:]) + '.']
-    L += ['', f"Checks (A): {', '.join(f'{k} {chr(10003) if v else chr(10007)}' for k, v in r['checks'].items())} -> "
-              f"**{'PASSES' if r['passes'] else 'NOT CONFIRMED'}**", '',
+    for key in JUDGED:
+        a = r['variants'][key]
+        if a['n']:
+            L += ['', f'Variant {key} by half: ' + '; '.join(
+                f"{k}: {h['n']} events, excess 26w {p(h['ex26'])}, hit {p(h['hit'])} (base {p(r['base_hit_halves'].get(k))})"
+                for k, h in a['halves'].items()) + '.', f"Events by year: {a['by_year']}.", '',
+                  'Latest events: ' + ', '.join(f"{e['sym']} {e['date']} ({p(e['fwd26'])})" for e in a['events'][-15:]) + '.']
+        ch = r['checks_by'][key]
+        L += ['', f"Checks ({key}): {', '.join(f'{k} {chr(10003) if v else chr(10007)}' for k, v in ch.items())} -> "
+                  f"**{'PASSES' if all(ch.values()) else 'NOT CONFIRMED'}**"]
+    L += ['',
           'Survivorship: stocks that fell 70%+ and were then delisted are missing, which flatters every variant.']
     if r.get('coverage'):
         L += ['', f"Coverage: {r['coverage']}"]

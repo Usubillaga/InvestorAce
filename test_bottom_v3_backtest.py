@@ -52,6 +52,17 @@ class EventTests(unittest.TestCase):
         self.assertEqual(len(b3.events(frame(single, v, red=[climax]), double=False)), 1)
 
 
+class LooseBaseTests(unittest.TestCase):
+    def test_wide_short_base_fires_only_in_the_loose_variant(self):
+        c, v, climax = textbook()
+        wide = c[:160] + [21, 26, 29, 24, 21.5, 27, 29, 25, 22, 27, 29, 28, 29] + [31, 33, 35]   # 13 weeks, ~40%
+        vv = v[:len(wide)]
+        self.assertEqual(b3.events(frame(wide, vv, red=[climax])), [])
+        ev = b3.events(frame(wide, vv, red=[climax]), bases=(13, 26), spread=0.50)
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(wide[ev[0]], 31)
+
+
 class StudyTests(unittest.TestCase):
     def test_study_and_report(self):
         c, v, climax = textbook()
@@ -65,6 +76,8 @@ class StudyTests(unittest.TestCase):
         self.assertGreater(r['variants']['A']['ex26'], 0)
         self.assertFalse(r['checks']['enough'])
         self.assertIn('NOT CONFIRMED', b3.report(r))
+        self.assertIn('Checks (L)', b3.report(r))
+        self.assertFalse(r['passes_L'])
 
 
 if __name__ == '__main__':
