@@ -12,14 +12,14 @@
 | 2 early | 9.7% | 3.6% (4269) | 7.6% (4205) | 21.4% (3003) |
 | 3 early | 10.9% | 3.6% (3880) | 9.3% (3945) | 23.6% (2725) |
 | 2 late | 10.9% | 3.8% (21179) | 8.7% (17051) | 23.3% (15451) |
-| 1 early | 13.7% | 4.8% (1152) | 9.6% (1943) | 26.0% (1481) |
+| 1 early | 13.7% | 4.8% (1152) | 9.6% (1943) | 25.9% (1481) |
 | 4 early | 18.2% | 3.2% (1613) | 12.9% (2760) | 28.9% (3627) |
 | sideways early | 21.5% | 0.0% (16) | 19.4% (31) | 34.4% (32) |
 | 4 late | 25.2% | 8.9% (2112) | 15.7% (5307) | 32.9% (10883) |
 
 Cells: crash rate (stock-weeks).
 
-All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.53% (t 10.0); 2010-17 +17.40%, 2018-now +25.32%; before 2010 +20.44%.
+All sub-stages: low vol 4.0%, mid 10.1%, high 26.4%. High minus low per week +21.52% (t 10.0); 2010-17 +17.39%, 2018-now +25.32%; before 2010 +20.41%.
 
 **Volatility SEPARATES crash risk** (pass: t ≥ 2.0 and both halves positive): the site shows a crash rate per stock (sub-stage x tercile).
 
@@ -29,11 +29,11 @@ Volatility = standard deviation of weekly log returns over 26 weeks, annualised 
 
 | Rank | Sub-stage | Volatility | Crash rate | 2010-17 | 2018-now | Before 2010 | Median worst close 13w | Mean 13w excess | Stock-weeks |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 late | low volatility | 3.0% | 0.0% | 4.1% | 8.1% | -4.01% | -2.12% | 658 |
+| 1 | 1 late | low volatility | 3.0% | 0.0% | 4.1% | 8.4% | -4.01% | -2.12% | 658 |
 | 2 | 4 early | low volatility | 3.2% | 0.0% | 4.0% | 13.6% | -4.03% | -2.61% | 1613 |
 | 3 | 3 early | low volatility | 3.6% | 1.4% | 4.8% | 7.3% | -3.30% | -1.48% | 3880 |
 | 4 | 2 early | low volatility | 3.6% | 1.1% | 5.2% | 5.9% | -3.26% | -1.86% | 4269 |
-| 5 | 2 late | low volatility | 3.8% | 1.6% | 5.7% | 4.0% | -3.54% | -1.62% | 21179 |
+| 5 | 2 late | low volatility | 3.8% | 1.6% | 5.7% | 4.1% | -3.54% | -1.62% | 21179 |
 | 6 | 3 late | low volatility | 3.9% | 0.3% | 5.8% | 6.5% | -3.87% | -1.24% | 2636 |
 | 7 | 1 early | low volatility | 4.8% | 2.3% | 5.5% | 9.2% | -4.36% | -2.75% | 1152 |
 | 8 | 2 early | mid volatility | 7.6% | 6.4% | 8.6% | 11.2% | -4.71% | -1.15% | 4205 |
@@ -43,16 +43,16 @@ Volatility = standard deviation of weekly log returns over 26 weeks, annualised 
 | 12 | 1 early | mid volatility | 9.6% | 6.0% | 11.1% | 17.5% | -5.54% | -1.45% | 1943 |
 | 13 | 3 late | mid volatility | 10.4% | 5.8% | 14.3% | 8.9% | -6.08% | -2.07% | 2086 |
 | 14 | 1 late | mid volatility | 11.4% | 12.3% | 10.9% | 16.1% | -6.12% | -4.37% | 563 |
-| 15 | 4 early | mid volatility | 12.9% | 6.3% | 15.3% | 19.5% | -5.98% | -2.26% | 2760 |
+| 15 | 4 early | mid volatility | 12.9% | 6.3% | 15.3% | 19.6% | -5.98% | -2.26% | 2760 |
 | 16 | 4 late | mid volatility | 15.7% | 8.2% | 17.9% | 18.9% | -7.72% | -1.52% | 5307 |
 | 17 | 1 late | high volatility | 17.3% | 12.0% | 25.3% | 16.4% | -7.41% | +3.06% | 249 |
 | 18 | 3 late | high volatility | 19.6% | 15.4% | 25.6% | 15.4% | -8.36% | -1.59% | 731 |
-| 19 | 2 early | high volatility | 21.4% | 17.0% | 24.8% | 21.7% | -8.25% | +0.36% | 3003 |
-| 20 | 2 late | high volatility | 23.3% | 16.5% | 28.0% | 22.8% | -8.65% | +4.94% | 15451 |
+| 19 | 2 early | high volatility | 21.4% | 17.0% | 24.8% | 21.6% | -8.25% | +0.36% | 3003 |
+| 20 | 2 late | high volatility | 23.3% | 16.5% | 28.0% | 22.9% | -8.65% | +4.94% | 15451 |
 | 21 | 3 early | high volatility | 23.6% | 20.0% | 26.5% | 25.4% | -8.47% | -0.40% | 2725 |
-| 22 | 1 early | high volatility | 26.0% | 16.9% | 34.1% | 23.5% | -9.21% | -0.40% | 1481 |
+| 22 | 1 early | high volatility | 25.9% | 16.8% | 34.1% | 23.5% | -9.21% | -0.40% | 1481 |
 | 23 | 4 early | high volatility | 28.9% | 19.7% | 35.1% | 32.4% | -10.41% | +1.35% | 3627 |
-| 24 | 4 late | high volatility | 32.9% | 23.3% | 38.0% | 31.9% | -11.97% | +2.91% | 10883 |
+| 24 | 4 late | high volatility | 32.9% | 23.3% | 38.0% | 31.8% | -11.97% | +2.91% | 10883 |
 
 Cells under 200 stock-weeks left out: sideways early low volatility (16), sideways early mid volatility (31), sideways early high volatility (32), sideways late low volatility (39), sideways late mid volatility (12), sideways late high volatility (1).
 
@@ -81,7 +81,7 @@ Up/down volume ratio over 13 weeks: volume of weeks that closed up over volume o
 | 4 early | 19.9% (1367) | 15.4% (1667) | 18.5% (4934) |
 | 4 late | 24.7% (5515) | 23.8% (4181) | 26.0% (8558) |
 
-D minus A per week -0.09% (t 0.7); 2010-17 +0.69%, 2018-now -0.00%; before 2010 -2.14%.
+D minus A per week -0.09% (t 0.7); 2010-17 +0.69%, 2018-now -0.00%; before 2010 -2.15%.
 
 **Distribution DOES NOT ADD crash information beyond stage and volatility** (pass: t ≥ 2.0 and both halves positive): the site shows the A/D mark only as a description.
 
