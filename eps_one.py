@@ -1,4 +1,4 @@
-"""GAAP diluted EPS (TTM) vs. price for stocks outside the universe, on request (BlackBerry, 21 Dec 2026).
+"""GAAP diluted EPS (TTM) vs. price for stocks outside the universe, on request (BlackBerry, Red Cat; 21 Dec 2026).
 
 Same data and rules as eps_history.fetch (SEC companyfacts, 10-Q three-month facts, Q4 derived, split-adjusted;
 Yahoo month-end closes), for the tickers in TICKERS. Writes backtests/eps-one/<TICKER>.json (the research workflow commits backtests/); the chart is rendered with
@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import eps_history as eh
 
-TICKERS = ('BB',)
+TICKERS = ('RCAT',)
 OUT = eh.ROOT / 'backtests' / 'eps-one'
 
 
