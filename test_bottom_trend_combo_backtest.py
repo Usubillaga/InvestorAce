@@ -43,6 +43,8 @@ class ComboTest(unittest.TestCase):
         self.assertGreater(r['base']['all']['weeks'], r['base']['up']['weeks'])
         self.assertIn('passes', r)
         self.assertIn('NOT CONFIRMED' if not r['passes'] else 'PASSES', bc.report(r))
+        self.assertIn('Checks (TB)', bc.report(r))
+        self.assertEqual(set(r['judged']), {'C4', 'TB'})
 
     def test_m10_distance_uses_completed_months(self):
         b = bars(200)

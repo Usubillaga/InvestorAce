@@ -12,6 +12,8 @@ Signals at week t (one per stock per 13 weeks, from that week's bar and earlier)
   CB           bottom score >= 4, monthly uptrend and close 0-10% above the 10-month average (the trend-base bot's
                price rule; the bot's Buy label cannot be tested back in time)
   V4           bottom score >= 4 without the trend filter (for comparison)
+  TB (judged)  monthly uptrend and close 0-10% above the 10-month average, no bottom score: the trend-base bot's
+               rule without its Buy label (added 21 Dec 2026 on the owner's request, same pass rule as C4)
 Control: the mean 26-week return of all stock-weeks in a monthly uptrend that week (V4 also against all stock-weeks).
 Pass for C4: at least 30 events; 26-week return over the control with t >= 2.0 (calendar-quarter means) and positive
 in 1995-2009 and 2010-now; higher after 26 weeks in >= 65% of events and >= the uptrend weeks' rate + 10 points.
@@ -38,9 +40,11 @@ FIRST = pd.Timestamp('1995-01-01')
 SPLIT = pd.Timestamp('2010-01-01')
 MIN_PRICE = 1.0
 COOLDOWN = 13
-VARIANTS = ('C4', 'C5', 'CB', 'V4')
+VARIANTS = ('C4', 'C5', 'CB', 'V4', 'TB')
+JUDGED = ('C4', 'TB')
 NAMES = {'C4': 'Bottom score >= 4 + monthly uptrend (judged)', 'C5': 'Bottom score >= 5 + monthly uptrend',
-         'CB': 'C4 + close 0-10% above the 10-month average (bot price rule)', 'V4': 'Bottom score >= 4, no trend filter'}
+         'CB': 'C4 + close 0-10% above the 10-month average (bot price rule)', 'V4': 'Bottom score >= 4, no trend filter',
+         'TB': 'Monthly uptrend + close 0-10% above the 10-month average, no bottom score (trend-base bot, judged)'}
 MIN_EVENTS, T_PASS = 30, 2.0
 TIME_BUDGET = 34 * 60
 
@@ -74,7 +78,7 @@ def stock(w):
         worst[:len(win)] = win / a[:len(win)] - 1
     f['worst13'] = worst
     rules = {'C4': (s >= 4) & up, 'C5': (s >= 5) & up, 'CB': (s >= 4) & up & (d10 >= 0) & (d10 <= 0.10),
-             'V4': s >= 4}
+             'V4': s >= 4, 'TB': up & (d10 >= 0) & (d10 <= 0.10)}
     events = {}
     for key, flag in rules.items():
         flag = np.nan_to_num(flag.astype(float)) > 0
@@ -177,14 +181,18 @@ def study(rows, ctl):
             r['latest'] = [dict(sym=s, date=d.date().isoformat(), fwd26=None if pd.isna(x) else round(float(x), 4))
                            for s, d, x in g.sort_values('date')[['sym', 'date', 'fwd26']].itertuples(index=False)][-15:]
         out['variants'][key] = r
-    c, base = out['variants']['C4'], out['base']['up']['hit']
-    out['checks'] = dict(
+    out['judged'] = {key: _checks(out['variants'][key], out['base']['up']['hit']) for key in JUDGED}
+    out['checks'], out['passes'] = out['judged']['C4']['checks'], out['judged']['C4']['passes']
+    return out
+
+
+def _checks(c, base):
+    checks = dict(
         enough=c['n'] >= MIN_EVENTS,
         edge=bool(c.get('t26') is not None and c['t26'] >= T_PASS and len(c.get('halves', {})) == 2
                   and all((h['ctl26'] or 0) > 0 for h in c['halves'].values())),
         hit=bool(c.get('hit') is not None and base is not None and c['hit'] >= 0.65 and c['hit'] >= base + 0.10))
-    out['passes'] = all(out['checks'].values())
-    return out
+    return dict(checks=checks, passes=all(checks.values()))
 
 
 def report(r):
@@ -204,15 +212,18 @@ def report(r):
             continue
         L.append(f"| {key}: {NAMES[key]} | {v['n']} | {p(v['ctl13'])} | {p(v['ctl26'])} | {n(v['t26'], 1)} | "
                  f"{p(v['ctl52'])} | {p(v['ex26'])} | {p(v['med26'])} | {p(v['hit'])} | {p(v['crash'])} |")
-    c = r['variants']['C4']
-    if c['n']:
-        L += ['', 'C4 by half: ' + '; '.join(
-            f"{k}: {h['n']} events, vs uptrend 26w {p(h['ctl26'])}, hit {p(h['hit'])} "
-            f"(uptrend base {p(b['up_halves'][k]['hit'])})" for k, h in c['halves'].items()) + '.',
-              f"Events by year: {c['by_year']}.", '',
-              'Latest: ' + ', '.join(f"{e['sym']} {e['date']} ({p(e['fwd26'])})" for e in c['latest']) + '.']
-    L += ['', f"Checks (C4): {', '.join(f'{k} {chr(10003) if v else chr(10007)}' for k, v in r['checks'].items())} -> "
-              f"**{'PASSES' if r['passes'] else 'NOT CONFIRMED'}**", '',
+    for key in JUDGED:
+        c = r['variants'][key]
+        if c['n']:
+            L += ['', f'{key} by half: ' + '; '.join(
+                f"{k}: {h['n']} events, vs uptrend 26w {p(h['ctl26'])}, hit {p(h['hit'])} "
+                f"(uptrend base {p(b['up_halves'][k]['hit'])})" for k, h in c['halves'].items()) + '.',
+                  f"Events by year: {c['by_year']}.", '',
+                  'Latest: ' + ', '.join(f"{e['sym']} {e['date']} ({p(e['fwd26'])})" for e in c['latest']) + '.']
+        j = r.get('judged', {}).get(key) or dict(checks=r['checks'], passes=r['passes'])
+        L += ['', f"Checks ({key}): {', '.join(f'{k} {chr(10003) if v else chr(10007)}' for k, v in j['checks'].items())}"
+                  f" -> **{'PASSES' if j['passes'] else 'NOT CONFIRMED'}**"]
+    L += ['',
           'Survivorship: listed stocks only. The trend-base bot\'s Buy label cannot be tested back in time.']
     if r.get('coverage'):
         L += ['', f"Coverage: {r['coverage']}"]
