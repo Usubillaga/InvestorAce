@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "issue_date": "2026-12-21",
+  "period_start": "2026-12-14",
+  "period_end": "2026-12-21",
+  "data_cutoff": "2026-12-21T07:50:00+01:00",
+  "summary": "[Sicher] The InvestorAce regime label stayed at STAGFLATION and its margin widened to 0.09 from 0.01, while the recession score fell to 25 from 40 and the thermometer moved to Neutral. [Sicher] The ECB hiked to a 2.75% deposit rate and the Banco de la República to 12.50%, following last week's Fed hike; euro area inflation was confirmed at 3.7%. [Sicher] A chip-led rally lifted the S&P 500 3.33% on the week while the 10-year yield rose to 4.98%; [Wahrscheinlich] US services prices rose 0.5% and core retail sales held up.",
+  "priority_review": "1) The margin widened to 0.09 while the S&P 500 rose 3.33%: which labels changed since 13 December, and is STAGFLATION now stable enough for regime fit? 2) With the 10-year at 4.98%, did any DCF base fall enough to move a name below its buy threshold? 3) With the Fed, ECB and Banco de la República all hiking in December, does the regime fit of rate-sensitive sectors need a review?",
+  "items": [
+    {
+      "section": "regime",
+      "authors": "InvestorAce build (BLS, Yahoo); InvestorAce repository",
+      "source_url": "https://usubillaga.github.io/InvestorAce/",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Sicher",
+      "sources": [
+        {
+          "title": "InvestorAce build of 20 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-20"
+        }
+      ],
+      "title": "STAGFLATION holds and its margin widens to 0.09; the recession score falls back to 25 from 40",
+      "publication_date": "14 – 20 December 2026",
+      "what_changed": "[Sicher] The 20 December build (market data to 18 December) still reads STAGFLATION, now with a margin of 0.09 against 0.01 a week earlier. Weights: STAGFLATION 61%, INFLATION 20%, REFLATION 13%, RECESSION 3%, GOLDILOCKS 2%. The growth score fell to −0.09 from −0.01 as the market component weakened to −0.92 from −0.70; the inflation score rose to 0.56 from 0.52 as its market component turned positive at 0.10 from −0.01. CPI inputs are unchanged (November). [Sicher] The recession score fell to 25 from 40: staples no longer beat discretionary, while transports stay below their 200-day average. The thermometer rose to 47.3 (Neutral) from 29.9 (Fear); the S&P 500 closed 1.06% below its 200-day average against 4.18%. The VIX closed at 17.39 on 18 December against 23.25. WTI rose 4.52% to 80.69 USD and gold fell 1.76% to 3677.9 USD.",
+      "investorace_implication": "[Sicher] Last week's risk was that a 0.01 margin could flip back without new data; it did not, and the margin widened even though stocks rallied, because the label rests on 21-session averages and on oil, not on one week of prices. [Wahrscheinlich] The lower recession score removes one market leg but leaves the label untouched; it is a sentiment improvement, not new growth data.",
+      "review_question": "Does the margin keep widening once Q3 GDP and November PCE (23 December) enter the inputs, and do transports regain their 200-day average?",
+      "limitations": "The build uses Yahoo closes and BLS series that can be revised; in this build FRED refused the CPI request and BLS supplied it. The thermometer and VIX describe 18 December, not a forecast."
+    },
+    {
+      "section": "usa",
+      "authors": "U.S. Census Bureau; U.S. Bureau of Labor Statistics; InvestorAce build (Yahoo); press reports",
+      "source_url": "https://www.bls.gov/news.release/ppi.nr0.htm",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "Producer Price Index News Release summary - 2026 M11 Results",
+          "url": "https://www.bls.gov/news.release/ppi.nr0.htm",
+          "publication_date": "2026-12-15"
+        },
+        {
+          "title": "Advance Monthly Sales for Retail and Food Services, November 2026",
+          "url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+          "publication_date": "2026-12-16"
+        },
+        {
+          "title": "Release Schedule",
+          "url": "https://www.bea.gov/news/schedule",
+          "publication_date": "2026-12-21"
+        },
+        {
+          "title": "Stocks notch best day in 3 weeks as chips rally",
+          "url": "https://finviz.com/news/435049/stocks-notch-best-day-in-3-weeks-as-chips-rally",
+          "publication_date": "2026-12-17"
+        },
+        {
+          "title": "InvestorAce build of 20 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-20"
+        }
+      ],
+      "title": "Retail sales flat but control group up 0.7%; services PPI rises 0.5%; a chip rally lifts the S&P 500 3.33% on the week",
+      "publication_date": "14 – 18 December 2026",
+      "what_changed": "[Sicher] BLS (15 December): final demand producer prices fell 0.1% in November; goods −1.4% (energy −6.8%), services +0.5%; 5.7% over 12 months, unadjusted. [Wahrscheinlich] Census (16 December, advance): retail and food services sales were flat at 748.7 billion USD and up 6.2% on the year; excluding gasoline stations +0.5%; the control group rose 0.7%; October was revised to +0.3%. [Sicher] Week to 18 December (InvestorAce build, Yahoo): S&P 500 +3.33% at 7301.33, Nasdaq 100 +5.75%, Dow +1.19%, Russell 2000 +1.55%. SPY gained 3.30% on 17 December alone; [Wahrscheinlich] press reports put Nvidia up about 12% that day and the semiconductor index up more than 7%. [Sicher] The 10-year yield rose to 4.98% from 4.88%.",
+      "investorace_implication": "[Wahrscheinlich] Falling goods prices with services prices still rising, plus solid control-group sales, keep the Fed's 2027 hike signal credible; that matches STAGFLATION better than a recession read. [Sicher] The build's risk-free rate rose to 4.98%, so DCF bases fall slightly, reversing last week's small rise. [Vermutung] A rally led by one chip group is narrow; equal-weight RSP rose 1.48% against 3.13% for SPY over the same closes.",
+      "review_question": "Next: Q3 GDP third estimate and November PCE on 23 December (BEA schedule), then December payrolls on 8 January.",
+      "limitations": "Retail sales figures come from reports on the Census release, not read in the PDF. The Nvidia and semiconductor moves come from press reports, not exchange data. RSP and SPY changes use build closes of 11 and 18 December."
+    },
+    {
+      "section": "eu",
+      "authors": "European Central Bank; Eurostat; InvestorAce build (Yahoo)",
+      "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Sicher",
+      "sources": [
+        {
+          "title": "Monetary policy decisions",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+          "publication_date": "2026-12-17"
+        },
+        {
+          "title": "Annual inflation down to 3.7% in the euro area",
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap",
+          "publication_date": "2026-12-17"
+        },
+        {
+          "title": "InvestorAce build of 20 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-20"
+        }
+      ],
+      "title": "The ECB hikes 25 basis points to a 2.75% deposit rate; euro area inflation confirmed at 3.7%",
+      "publication_date": "14 – 19 December 2026",
+      "what_changed": "[Sicher] On 17 December the ECB raised its three key rates by 25 basis points, effective 23 December: deposit facility 2.75%, main refinancing 2.90%, marginal lending 3.15%. It cites an energy shock that began in March and has lasted longer than expected, and keeps a meeting-by-meeting approach. [Wahrscheinlich] Staff now see inflation at 3.1% in 2026 and 2027, 2.3% in 2028 and 2.0% in 2029; growth 1.1% in 2026 and 1.4% in 2027 to 2029. [Sicher] Eurostat (17 December): euro area inflation 3.7% in November, final, from 4.0% in October; energy 17.9%, services 3.1%, food 1.6%, non-energy goods 1.1%. [Sicher] Week to 18 December: Euro Stoxx 50 +0.74%, DAX +0.59%, IBEX −0.20%. Yahoo: 1 EUR = 1.0669 USD on 19 December against 1.0762 on 11 December, a 0.86% weaker euro.",
+      "investorace_implication": "[Sicher] Last week this report judged a hold more likely; that was wrong. The ECB followed the Fed because energy keeps headline inflation near 3.7%. [Wahrscheinlich] The euro weakened despite the hike, so markets read it as a reaction to energy rather than strength; European indices lagged the US rally, which was led by US chips.",
+      "review_question": "Next: flash euro area HICP for December on 7 January and whether energy inflation keeps falling from 17.9%.",
+      "limitations": "The staff projections come from a summary of the release in another language version and were not checked against the projections document. The euro move uses Yahoo closes of 11 and 19 December."
+    },
+    {
+      "section": "colombia",
+      "authors": "Banco de la República (press); Congreso de la República (press); Dólar Colombia (TRM); InvestorAce build (Yahoo)",
+      "source_url": "https://www.elcolombiano.com/negocios/aumento-tasa-de-interes-banco-de-la-republica-diciembre-DF45044744",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "neither",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "Banco de la República subió las tasas de interés a 12,5%",
+          "url": "https://www.elcolombiano.com/negocios/aumento-tasa-de-interes-banco-de-la-republica-diciembre-DF45044744",
+          "publication_date": "2026-12-18"
+        },
+        {
+          "title": "Gobierno anunció que salario mínimo aumentará 10.1 % para 2027",
+          "url": "https://www.semana.com/economia/macroeconomia/articulo/gobierno-anuncio-que-salario-minimo-aumentara-1010-para-2027-este-es-el-valor-fijado-tras-varios-dias-de-discusion/202619/",
+          "publication_date": "2026-12-15"
+        },
+        {
+          "title": "Inició la conciliación de la ley de rescate económico",
+          "url": "https://www.infobae.com/colombia/2026/12/20/inicio-la-conciliacion-de-la-ley-de-rescate-economico-la-razon-por-la-que-el-congreso-corre-a-contrarreloj-antes-de-la-sancion-presidencial/",
+          "publication_date": "2026-12-20"
+        },
+        {
+          "title": "TRM vigente el Lunes 21 de Diciembre del 2026",
+          "url": "https://www.dolar-colombia.com/2026-12-21",
+          "publication_date": "2026-12-19"
+        },
+        {
+          "title": "InvestorAce build of 20 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-20"
+        }
+      ],
+      "title": "Banco de la República hikes to 12.50% in a split vote; the minimum wage rises 10.1% and the rescue law reaches conciliation",
+      "publication_date": "14 – 21 December 2026",
+      "what_changed": "[Wahrscheinlich] On 18 December the Banco de la República raised its policy rate by 25 basis points to 12.50%; four members voted to hike, two to hold and one to cut by 50 basis points. Most analysts had expected a hold. The next decision is on 29 January 2027. [Wahrscheinlich] On 15 December government, employers and unions agreed a 10.1% rise in the 2027 minimum wage to 1927746 pesos a month; the transport allowance rises 18.13% to 294254 pesos; the decree is still pending. [Wahrscheinlich] The Senate approved the Ley de Rescate 56–24 and the House 102–40 (18–19 December); conciliation of more than 30 differing articles began on 20 December, with the final vote expected early on 21 December, the last day of extra sessions. [Wahrscheinlich] TRM for 21 December: 3445.69 COP per dollar against 3507.07 for 12–14 December, a peso 1.75% stronger. [Sicher] Yahoo: 1 USD = 3427.49 COP on 20 December against 3538.68 on 11 December. Derived from Yahoo EUR/USD (19 December, 1.0669) and USD/COP (20 December): 1 EUR = 3656.8 COP against 3808.3 on 11 December, a peso 3.98% stronger against the euro.",
+      "investorace_implication": "[Wahrscheinlich] Last week this report said a hike was possible; it came, but the split vote shows the board is divided. A minimum wage rise of 10.1% against 6.62% inflation adds indexation pressure into 2027. [Vermutung] The stronger peso fits a wider rate gap to the Fed and a fiscal law close to passing; it reverses if conciliation fails.",
+      "review_question": "Next: whether conciliation of the Ley de Rescate passed on 21 December and goes to presidential sanction, the minimum wage decree, and December inflation in early January.",
+      "limitations": "The rate decision, vote split, wage agreement and law votes come from press reports, not the Banco de la República statement, the decree or the Gazette. The TRM comes from a TRM site, not the Superintendencia Financiera. The Yahoo USD/COP quote of 20 December is a weekend quote; the EUR/COP figure mixes 19 and 20 December."
+    }
+  ],
+  "translations": {
+    "es": {
+      "summary": "[Sicher] La etiqueta de régimen de InvestorAce se mantuvo en ESTANFLACIÓN y su margen se amplió a 0,09 desde 0,01, mientras la puntuación de recesión bajó a 25 desde 40 y el termómetro pasó a Neutral. [Sicher] El BCE subió la tasa de depósito a 2,75 % y el Banco de la República a 12,50 %, siguiendo la subida de la Fed de la semana anterior; la inflación de la eurozona se confirmó en 3,7 %. [Sicher] Un rally liderado por los semiconductores subió el S&P 500 un 3,33 % en la semana mientras el bono a 10 años subió a 4,98 %; [Wahrscheinlich] los precios de servicios en EE. UU. subieron 0,5 % y las ventas minoristas subyacentes se sostuvieron.",
+      "priority_review": "1) El margen se amplió a 0,09 mientras el S&P 500 subió 3,33 %: ¿qué etiquetas cambiaron desde el 13 de diciembre y es ESTANFLACIÓN ya lo bastante estable para el encaje de régimen? 2) Con el bono a 10 años en 4,98 %, ¿bajó alguna base DCF lo suficiente como para llevar un nombre por debajo de su umbral de compra? 3) Con la Fed, el BCE y el Banco de la República subiendo tasas en diciembre, ¿hay que revisar el encaje de régimen de los sectores sensibles a tasas?",
+      "items": [
+        {
+          "title": "ESTANFLACIÓN se mantiene y su margen se amplía a 0,09; la puntuación de recesión baja a 25 desde 40",
+          "publication_date": "14 – 20 de diciembre de 2026",
+          "what_changed": "[Sicher] El build del 20 de diciembre (datos de mercado hasta el 18 de diciembre) sigue leyendo ESTANFLACIÓN, ahora con un margen de 0,09 frente a 0,01 una semana antes. Pesos: ESTANFLACIÓN 61 %, INFLACIÓN 20 %, REFLACIÓN 13 %, RECESIÓN 3 %, GOLDILOCKS 2 %. La puntuación de crecimiento bajó a −0,09 desde −0,01 porque el componente de mercado se debilitó a −0,92 desde −0,70; la de inflación subió a 0,56 desde 0,52 porque su componente de mercado pasó a positivo, 0,10 desde −0,01. Los datos de IPC no cambian (noviembre). [Sicher] La puntuación de recesión bajó a 25 desde 40: los básicos ya no superan al consumo discrecional, mientras el transporte sigue por debajo de su media de 200 días. El termómetro subió a 47,3 (Neutral) desde 29,9 (Miedo); el S&P 500 cerró 1,06 % por debajo de su media de 200 días frente a 4,18 %. El VIX cerró en 17,39 el 18 de diciembre frente a 23,25. El WTI subió 4,52 % a 80,69 USD y el oro bajó 1,76 % a 3677,9 USD.",
+          "investorace_implication": "[Sicher] El riesgo de la semana pasada era que un margen de 0,01 se revirtiera sin datos nuevos; no ocurrió, y el margen se amplió aunque las bolsas subieron, porque la etiqueta se basa en medias de 21 sesiones y en el petróleo, no en una semana de precios. [Wahrscheinlich] La menor puntuación de recesión quita una pata de mercado pero no toca la etiqueta; es una mejora de sentimiento, no un dato nuevo de crecimiento.",
+          "review_question": "¿Sigue ampliándose el margen cuando el PIB del T3 y el PCE de noviembre (23 de diciembre) entren en los datos, y recupera el transporte su media de 200 días?",
+          "limitations": "El build usa cierres de Yahoo y series del BLS que pueden revisarse; en este build FRED rechazó la petición del IPC y la suministró el BLS. El termómetro y el VIX describen el 18 de diciembre, no son una previsión.",
+          "source_url": "https://usubillaga.github.io/InvestorAce/"
+        },
+        {
+          "title": "Ventas minoristas planas pero el grupo de control sube 0,7 %; el PPI de servicios sube 0,5 %; un rally de chips sube el S&P 500 un 3,33 % en la semana",
+          "publication_date": "14 – 18 de diciembre de 2026",
+          "what_changed": "[Sicher] BLS (15 de diciembre): los precios al productor de demanda final bajaron 0,1 % en noviembre; bienes −1,4 % (energía −6,8 %), servicios +0,5 %; 5,7 % en 12 meses, sin ajustar. [Wahrscheinlich] Census (16 de diciembre, avance): las ventas minoristas y de restauración quedaron planas en 748,7 mil millones de USD y subieron 6,2 % en el año; sin gasolineras +0,5 %; el grupo de control subió 0,7 %; octubre se revisó a +0,3 %. [Sicher] Semana al 18 de diciembre (build de InvestorAce, Yahoo): S&P 500 +3,33 % en 7301,33, Nasdaq 100 +5,75 %, Dow +1,19 %, Russell 2000 +1,55 %. El SPY ganó 3,30 % solo el 17 de diciembre; [Wahrscheinlich] la prensa sitúa a Nvidia en torno a +12 % ese día y al índice de semiconductores en más de +7 %. [Sicher] El bono a 10 años subió a 4,98 % desde 4,88 %.",
+          "investorace_implication": "[Wahrscheinlich] Precios de bienes a la baja con servicios aún al alza, más ventas sólidas del grupo de control, mantienen creíble la señal de subidas de la Fed para 2027; eso encaja mejor con ESTANFLACIÓN que con una lectura de recesión. [Sicher] La tasa libre de riesgo del build subió a 4,98 %, así que las bases DCF bajan ligeramente y revierten la pequeña subida de la semana pasada. [Vermutung] Un rally liderado por un solo grupo de chips es estrecho; el RSP de igual ponderación subió 1,48 % frente a 3,13 % del SPY con los mismos cierres.",
+          "review_question": "Próximo: tercera estimación del PIB del T3 y PCE de noviembre el 23 de diciembre (calendario del BEA), y luego las nóminas de diciembre el 8 de enero.",
+          "limitations": "Las cifras de ventas minoristas provienen de reportes sobre el comunicado del Census, no leídas en el PDF. Los movimientos de Nvidia y de los semiconductores provienen de la prensa, no de datos de bolsa. Las variaciones de RSP y SPY usan cierres del build del 11 y 18 de diciembre.",
+          "source_url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+        },
+        {
+          "title": "El BCE sube 25 puntos básicos hasta una tasa de depósito de 2,75 %; la inflación de la eurozona se confirma en 3,7 %",
+          "publication_date": "14 – 19 de diciembre de 2026",
+          "what_changed": "[Sicher] El 17 de diciembre el BCE subió sus tres tasas oficiales 25 puntos básicos, con efecto el 23 de diciembre: facilidad de depósito 2,75 %, operaciones principales de financiación 2,90 %, facilidad marginal de crédito 3,15 %. Cita un choque energético que comenzó en marzo y ha durado más de lo previsto, y mantiene un enfoque reunión a reunión. [Wahrscheinlich] Sus técnicos ven ahora una inflación de 3,1 % en 2026 y 2027, 2,3 % en 2028 y 2,0 % en 2029; crecimiento de 1,1 % en 2026 y 1,4 % de 2027 a 2029. [Sicher] Eurostat (17 de diciembre): inflación de la eurozona 3,7 % en noviembre, definitiva, desde 4,0 % en octubre; energía 17,9 %, servicios 3,1 %, alimentos 1,6 %, bienes no energéticos 1,1 %. [Sicher] Semana al 18 de diciembre: Euro Stoxx 50 +0,74 %, DAX +0,59 %, IBEX −0,20 %. Yahoo: 1 EUR = 1,0669 USD el 19 de diciembre frente a 1,0762 el 11 de diciembre, un euro 0,86 % más débil.",
+          "investorace_implication": "[Sicher] La semana pasada este informe consideró más probable una pausa; fue un error. El BCE siguió a la Fed porque la energía mantiene la inflación general cerca de 3,7 %. [Wahrscheinlich] El euro se debilitó pese a la subida, así que el mercado la leyó como reacción a la energía y no como fortaleza; los índices europeos quedaron rezagados frente al rally de EE. UU., liderado por los chips estadounidenses.",
+          "review_question": "Próximo: IPCA preliminar de la eurozona para diciembre el 7 de enero y si la inflación energética sigue bajando desde 17,9 %.",
+          "limitations": "Las proyecciones de los técnicos provienen de un resumen del comunicado en otra versión lingüística y no se cotejaron con el documento de proyecciones. El movimiento del euro usa cierres de Yahoo del 11 y 19 de diciembre.",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+        },
+        {
+          "title": "El Banco de la República sube a 12,50 % en votación dividida; el salario mínimo sube 10,1 % y la Ley de Rescate llega a conciliación",
+          "publication_date": "14 – 21 de diciembre de 2026",
+          "what_changed": "[Wahrscheinlich] El 18 de diciembre el Banco de la República subió su tasa de política 25 puntos básicos a 12,50 %; cuatro miembros votaron por subir, dos por mantener y uno por recortar 50 puntos básicos. La mayoría de analistas esperaba una pausa. La próxima decisión es el 29 de enero de 2027. [Wahrscheinlich] El 15 de diciembre Gobierno, gremios y centrales obreras acordaron una subida de 10,1 % del salario mínimo de 2027 a 1927746 pesos al mes; el auxilio de transporte sube 18,13 % a 294254 pesos; el decreto sigue pendiente. [Wahrscheinlich] El Senado aprobó la Ley de Rescate 56–24 y la Cámara 102–40 (18–19 de diciembre); la conciliación de más de 30 artículos con diferencias empezó el 20 de diciembre, con la votación final prevista en la madrugada del 21 de diciembre, último día de sesiones extraordinarias. [Wahrscheinlich] TRM del 21 de diciembre: 3445,69 COP por dólar frente a 3507,07 del 12–14 de diciembre, un peso 1,75 % más fuerte. [Sicher] Yahoo: 1 USD = 3427,49 COP el 20 de diciembre frente a 3538,68 el 11 de diciembre. Derivado de Yahoo EUR/USD (19 de diciembre, 1,0669) y USD/COP (20 de diciembre): 1 EUR = 3656,8 COP frente a 3808,3 el 11 de diciembre, un peso 3,98 % más fuerte frente al euro.",
+          "investorace_implication": "[Wahrscheinlich] La semana pasada este informe dijo que una subida era posible; llegó, pero la votación dividida muestra una Junta dividida. Un salario mínimo 10,1 % más alto frente a una inflación de 6,62 % añade presión de indexación en 2027. [Vermutung] El peso más fuerte encaja con un diferencial de tasas mayor frente a la Fed y una ley fiscal cerca de aprobarse; se revierte si la conciliación fracasa.",
+          "review_question": "Próximo: si la conciliación de la Ley de Rescate se aprobó el 21 de diciembre y pasa a sanción presidencial, el decreto del salario mínimo y la inflación de diciembre a comienzos de enero.",
+          "limitations": "La decisión de tasas, la votación, el acuerdo salarial y las votaciones de la ley provienen de la prensa, no del comunicado del Banco de la República, del decreto ni del Diario Oficial. La TRM proviene de un sitio de TRM, no de la Superintendencia Financiera. La cotización USD/COP de Yahoo del 20 de diciembre es de fin de semana; la cifra EUR/COP mezcla el 19 y el 20 de diciembre.",
+          "source_url": "https://www.elcolombiano.com/negocios/aumento-tasa-de-interes-banco-de-la-republica-diciembre-DF45044744"
+        }
+      ]
+    },
+    "de": {
+      "summary": "[Sicher] Das InvestorAce-Regime-Label blieb bei STAGFLATION, und sein Abstand wuchs auf 0,09 von 0,01, während der Rezessionswert auf 25 von 40 fiel und das Thermometer auf Neutral stieg. [Sicher] Die EZB erhöhte den Einlagensatz auf 2,75 % und die Banco de la República auf 12,50 %, nach der Fed-Erhöhung der Vorwoche; die Inflation im Euroraum wurde mit 3,7 % bestätigt. [Sicher] Eine von Chipwerten getragene Rally hob den S&P 500 in der Woche um 3,33 %, während die 10-jährige Rendite auf 4,98 % stieg; [Wahrscheinlich] die US-Dienstleistungspreise stiegen um 0,5 %, und der Kern-Einzelhandel hielt sich.",
+      "priority_review": "1) Der Abstand wuchs auf 0,09, während der S&P 500 um 3,33 % stieg: Welche Labels änderten sich seit dem 13. Dezember, und ist STAGFLATION jetzt stabil genug für den Regime-Fit? 2) Fiel bei einer 10-jährigen Rendite von 4,98 % ein DCF-Basiswert so weit, dass ein Titel unter seine Kaufschwelle rutscht? 3) Muss der Regime-Fit zinssensitiver Sektoren überprüft werden, nachdem Fed, EZB und Banco de la República im Dezember alle erhöht haben?",
+      "items": [
+        {
+          "title": "STAGFLATION hält, der Abstand wächst auf 0,09; der Rezessionswert fällt auf 25 von 40",
+          "publication_date": "14. – 20. Dezember 2026",
+          "what_changed": "[Sicher] Der Build vom 20. Dezember (Marktdaten bis 18. Dezember) zeigt weiter STAGFLATION, jetzt mit einem Abstand von 0,09 gegenüber 0,01 eine Woche zuvor. Gewichte: STAGFLATION 61 %, INFLATION 20 %, REFLATION 13 %, REZESSION 3 %, GOLDILOCKS 2 %. Der Wachstumswert fiel auf −0,09 von −0,01, weil die Marktkomponente auf −0,92 von −0,70 nachgab; der Inflationswert stieg auf 0,56 von 0,52, weil seine Marktkomponente mit 0,10 von −0,01 ins Positive drehte. Die VPI-Daten sind unverändert (November). [Sicher] Der Rezessionswert fiel auf 25 von 40: Basiskonsumgüter schlagen zyklischen Konsum nicht mehr, während Transportwerte unter ihrem 200-Tage-Durchschnitt bleiben. Das Thermometer stieg auf 47,3 (Neutral) von 29,9 (Angst); der S&P 500 schloss 1,06 % unter seinem 200-Tage-Durchschnitt gegenüber 4,18 %. Der VIX schloss am 18. Dezember bei 17,39 gegenüber 23,25. WTI stieg um 4,52 % auf 80,69 USD, Gold fiel um 1,76 % auf 3677,9 USD.",
+          "investorace_implication": "[Sicher] Das Risiko der Vorwoche war, dass ein Abstand von 0,01 ohne neue Daten zurückkippt; das geschah nicht, und der Abstand wuchs trotz steigender Kurse, weil das Label auf 21-Sitzungs-Durchschnitten und auf Öl beruht, nicht auf einer Woche Kurse. [Wahrscheinlich] Der niedrigere Rezessionswert entfernt ein Marktsignal, lässt das Label aber unberührt; es ist eine Stimmungsverbesserung, keine neue Wachstumsangabe.",
+          "review_question": "Wächst der Abstand weiter, wenn das BIP des 3. Quartals und der PCE für November (23. Dezember) in die Daten eingehen, und erobern Transportwerte ihren 200-Tage-Durchschnitt zurück?",
+          "limitations": "Der Build nutzt Yahoo-Schlusskurse und BLS-Reihen, die revidiert werden können; in diesem Build lehnte FRED die VPI-Abfrage ab, und das BLS lieferte sie. Thermometer und VIX beschreiben den 18. Dezember, keine Prognose.",
+          "source_url": "https://usubillaga.github.io/InvestorAce/"
+        },
+        {
+          "title": "Einzelhandel stagniert, aber die Kontrollgruppe steigt um 0,7 %; der Dienstleistungs-PPI steigt um 0,5 %; eine Chip-Rally hebt den S&P 500 in der Woche um 3,33 %",
+          "publication_date": "14. – 18. Dezember 2026",
+          "what_changed": "[Sicher] BLS (15. Dezember): Die Erzeugerpreise der Endnachfrage fielen im November um 0,1 %; Güter −1,4 % (Energie −6,8 %), Dienstleistungen +0,5 %; 5,7 % über 12 Monate, unbereinigt. [Wahrscheinlich] Census (16. Dezember, vorläufig): Die Umsätze von Einzelhandel und Gastronomie blieben bei 748,7 Mrd. USD unverändert und lagen 6,2 % über dem Vorjahr; ohne Tankstellen +0,5 %; die Kontrollgruppe stieg um 0,7 %; der Oktober wurde auf +0,3 % revidiert. [Sicher] Woche bis 18. Dezember (InvestorAce-Build, Yahoo): S&P 500 +3,33 % auf 7301,33, Nasdaq 100 +5,75 %, Dow +1,19 %, Russell 2000 +1,55 %. Der SPY gewann allein am 17. Dezember 3,30 %; [Wahrscheinlich] laut Presseberichten stieg Nvidia an dem Tag um etwa 12 % und der Halbleiterindex um mehr als 7 %. [Sicher] Die 10-jährige Rendite stieg auf 4,98 % von 4,88 %.",
+          "investorace_implication": "[Wahrscheinlich] Fallende Güterpreise bei weiter steigenden Dienstleistungspreisen und solide Umsätze der Kontrollgruppe halten das Fed-Signal für Erhöhungen 2027 glaubwürdig; das passt besser zu STAGFLATION als zu einer Rezessionslesart. [Sicher] Der risikofreie Zins des Builds stieg auf 4,98 %, die DCF-Basiswerte sinken also leicht und kehren den kleinen Anstieg der Vorwoche um. [Vermutung] Eine Rally, die von einer einzigen Chipgruppe getragen wird, ist schmal; der gleichgewichtete RSP stieg um 1,48 % gegenüber 3,13 % beim SPY bei denselben Schlusskursen.",
+          "review_question": "Als Nächstes: dritte Schätzung des BIP für das 3. Quartal und PCE für November am 23. Dezember (BEA-Kalender), danach die Dezember-Beschäftigtenzahlen am 8. Januar.",
+          "limitations": "Die Einzelhandelszahlen stammen aus Berichten über die Census-Veröffentlichung, nicht aus dem PDF gelesen. Die Bewegungen von Nvidia und Halbleitern stammen aus der Presse, nicht aus Börsendaten. Die Veränderungen von RSP und SPY nutzen Build-Schlusskurse vom 11. und 18. Dezember.",
+          "source_url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+        },
+        {
+          "title": "Die EZB erhöht um 25 Basispunkte auf einen Einlagensatz von 2,75 %; Inflation im Euroraum mit 3,7 % bestätigt",
+          "publication_date": "14. – 19. Dezember 2026",
+          "what_changed": "[Sicher] Am 17. Dezember erhöhte die EZB ihre drei Leitzinsen um 25 Basispunkte mit Wirkung zum 23. Dezember: Einlagefazilität 2,75 %, Hauptrefinanzierung 2,90 %, Spitzenrefinanzierung 3,15 %. Sie verweist auf einen im März begonnenen Energieschock, der länger anhält als erwartet, und entscheidet weiter von Sitzung zu Sitzung. [Wahrscheinlich] Die Stäbe erwarten nun 3,1 % Inflation 2026 und 2027, 2,3 % 2028 und 2,0 % 2029; Wachstum 1,1 % 2026 und 1,4 % 2027 bis 2029. [Sicher] Eurostat (17. Dezember): Inflation im Euroraum im November endgültig 3,7 % nach 4,0 % im Oktober; Energie 17,9 %, Dienstleistungen 3,1 %, Lebensmittel 1,6 %, Industriegüter ohne Energie 1,1 %. [Sicher] Woche bis 18. Dezember: Euro Stoxx 50 +0,74 %, DAX +0,59 %, IBEX −0,20 %. Yahoo: 1 EUR = 1,0669 USD am 19. Dezember gegenüber 1,0762 am 11. Dezember, ein um 0,86 % schwächerer Euro.",
+          "investorace_implication": "[Sicher] Vorige Woche hielt dieser Bericht eine Pause für wahrscheinlicher; das war falsch. Die EZB folgte der Fed, weil Energie die Gesamtinflation nahe 3,7 % hält. [Wahrscheinlich] Der Euro schwächte sich trotz der Erhöhung ab; der Markt las sie also als Reaktion auf Energie, nicht als Stärke. Europäische Indizes blieben hinter der US-Rally zurück, die von US-Chipwerten getragen wurde.",
+          "review_question": "Als Nächstes: der vorläufige HVPI des Euroraums für Dezember am 7. Januar und ob die Energieinflation weiter von 17,9 % fällt.",
+          "limitations": "Die Projektionen der Stäbe stammen aus einer Zusammenfassung der Mitteilung in einer anderen Sprachfassung und wurden nicht mit dem Projektionsdokument abgeglichen. Die Euro-Bewegung nutzt Yahoo-Schlusskurse vom 11. und 19. Dezember.",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+        },
+        {
+          "title": "Banco de la República erhöht in geteilter Abstimmung auf 12,50 %; der Mindestlohn steigt um 10,1 %, das Rettungsgesetz geht in die Vermittlung",
+          "publication_date": "14. – 21. Dezember 2026",
+          "what_changed": "[Wahrscheinlich] Am 18. Dezember erhöhte die Banco de la República den Leitzins um 25 Basispunkte auf 12,50 %; vier Mitglieder stimmten für die Erhöhung, zwei fürs Halten und eines für eine Senkung um 50 Basispunkte. Die meisten Analysten hatten ein Halten erwartet. Die nächste Entscheidung fällt am 29. Januar 2027. [Wahrscheinlich] Am 15. Dezember einigten sich Regierung, Arbeitgeber und Gewerkschaften auf eine Erhöhung des Mindestlohns 2027 um 10,1 % auf 1927746 Pesos im Monat; der Transportzuschuss steigt um 18,13 % auf 294254 Pesos; das Dekret steht noch aus. [Wahrscheinlich] Der Senat billigte die Ley de Rescate mit 56–24 und die Kammer mit 102–40 (18.–19. Dezember); die Vermittlung über mehr als 30 abweichende Artikel begann am 20. Dezember, die Schlussabstimmung wird für den frühen 21. Dezember erwartet, den letzten Tag der Sondersitzungen. [Wahrscheinlich] TRM für den 21. Dezember: 3445,69 COP je Dollar gegenüber 3507,07 für 12.–14. Dezember, ein um 1,75 % stärkerer Peso. [Sicher] Yahoo: 1 USD = 3427,49 COP am 20. Dezember gegenüber 3538,68 am 11. Dezember. Abgeleitet aus Yahoo-EUR/USD (19. Dezember, 1,0669) und -USD/COP (20. Dezember): 1 EUR = 3656,8 COP gegenüber 3808,3 am 11. Dezember, ein um 3,98 % stärkerer Peso gegenüber dem Euro.",
+          "investorace_implication": "[Wahrscheinlich] Vorige Woche nannte dieser Bericht eine Erhöhung möglich; sie kam, aber die geteilte Abstimmung zeigt einen gespaltenen Vorstand. Ein um 10,1 % höherer Mindestlohn bei 6,62 % Inflation erhöht den Indexierungsdruck für 2027. [Vermutung] Der stärkere Peso passt zu einem größeren Zinsabstand zur Fed und einem Fiskalgesetz kurz vor der Verabschiedung; scheitert die Vermittlung, dreht das.",
+          "review_question": "Als Nächstes: ob die Vermittlung der Ley de Rescate am 21. Dezember angenommen wurde und zur Unterzeichnung durch den Präsidenten geht, das Mindestlohndekret und die Dezember-Inflation Anfang Januar.",
+          "limitations": "Zinsentscheidung, Stimmverteilung, Lohneinigung und Gesetzesabstimmungen stammen aus der Presse, nicht aus der Mitteilung der Banco de la República, dem Dekret oder dem Amtsblatt. Die TRM stammt von einer TRM-Website, nicht von der Superintendencia Financiera. Der Yahoo-Kurs USD/COP vom 20. Dezember ist ein Wochenendkurs; die EUR/COP-Zahl mischt den 19. und 20. Dezember.",
+          "source_url": "https://www.elcolombiano.com/negocios/aumento-tasa-de-interes-banco-de-la-republica-diciembre-DF45044744"
+        }
+      ]
+    }
+  }
+}
