@@ -30,6 +30,7 @@ T = {
         usd='USD', local='Local currency', signal='88 % signal', none='No 88 % crossing in the last 7 days.',
         crossed='Crossed 88 % on {dates} ({kind}).',
         gap='The gap between the two lines is the dollar: when the dollar rises, country funds fall in USD even if the markets hold in their own currency.',
+        dl='Weekly report ({date}):', 
         note='Watched and logged from {since}, not a buy rule. Tested 2001-now (country_breadth_v2.py): after an 88 % crossing in USD ({n} signals) the global proxy rose {mean} in three months vs {d10} on days after any 10 % fall (p {p}); 2013-now {h2} vs {h2d}, so not confirmed. In {fell} of signals it fell another 10 %+ within three months first. Local-currency breadth: {lmean} vs {ld10} (p {lp}).'),
     'de': dict(
         title='Globale Marktbreite: Länder unter ihrem 50- und 200-Tage-Durchschnitt',
@@ -38,6 +39,7 @@ T = {
         usd='USD', local='Landeswährung', signal='88-%-Signal', none='Kein Anstieg über 88 % in den letzten 7 Tagen.',
         crossed='Über 88 % gestiegen am {dates} ({kind}).',
         gap='Der Abstand zwischen den Linien ist der Dollar: steigt der Dollar, fallen die Länderfonds in USD, auch wenn die Börsen in eigener Währung halten.',
+        dl='Wochenbericht ({date}):', 
         note='Beobachtet und protokolliert ab {since}, keine Kaufregel. Getestet 2001-heute (country_breadth_v2.py): nach einem Anstieg über 88 % in USD ({n} Signale) stieg der globale Index in drei Monaten {mean}, gegenüber {d10} an Tagen nach einem beliebigen Fall um 10 % (p {p}); 2013-heute {h2} gegenüber {h2d}, also nicht bestätigt. Bei {fell} der Signale fiel er zuerst noch um 10 %+ binnen drei Monaten. Breite in Landeswährung: {lmean} gegenüber {ld10} (p {lp}).'),
     'es': dict(
         title='Amplitud global: países por debajo de su media de 50 y de 200 días',
@@ -46,6 +48,7 @@ T = {
         usd='USD', local='Moneda local', signal='señal 88 %', none='Ningún cruce del 88 % en los últimos 7 días.',
         crossed='Cruzó el 88 % el {dates} ({kind}).',
         gap='La distancia entre las dos líneas es el dólar: cuando sube el dólar, los fondos de países caen en USD aunque las bolsas aguanten en su moneda.',
+        dl='Informe semanal ({date}):', 
         note='Vigilado y registrado desde {since}, no es una regla de compra. Probado 2001-hoy (country_breadth_v2.py): tras un cruce del 88 % en USD ({n} señales) el índice global subió {mean} en tres meses frente a {d10} en días tras cualquier caída del 10 % (p {p}); 2013-hoy {h2} frente a {h2d}, así que no confirmado. En el {fell} de las señales cayó antes otro 10 %+ en tres meses. Amplitud en moneda local: {lmean} frente a {ld10} (p {lp}).'),
 }
 
@@ -159,4 +162,17 @@ def box(b, study, lang='en'):
     return (f'<div class="mx" id="global-breadth"><h3>{e(t["title"])}</h3>{head}'
             f'<p class="d">{e(t["what"].format(n_usd=b.get("n_usd"), n_loc=b.get("n_local"), date=b.get("date")))}</p>'
             f'{chart(b.get("series") or [])}<p class="d">{cross}</p><p class="d">{e(t["gap"])}</p>'
-            f'<p class="d">{e(note)}</p></div>')
+            f'<p class="d">{e(note)}</p>{_downloads(study, lang)}</div>')
+
+
+def _downloads(study, lang):
+    """Links to the newest weekly report in every language (HTML and PDF), from breadth_report.latest."""
+    reports = (study or {}).get('reports') or {}
+    if not reports:
+        return ''
+    e = html.escape
+    date = (reports.get(lang) or next(iter(reports.values())))[0]
+    links = ' · '.join(f'{code.upper()} <a href="global-breadth/{e(h, quote=True)}">HTML</a> '
+                       f'<a href="global-breadth/{e(p, quote=True)}" download>PDF</a>'
+                       for code in ('en', 'de', 'es') if code in reports for _, h, p in [reports[code]])
+    return f'<p class="d">{e(T[lang]["dl"].format(date=date))} {links}</p>'

@@ -184,7 +184,13 @@ def fetch(root=ROOT, log=print):
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     if out['breadth']:
         import breadth_view
+        import breadth_report
         breadth_view.log(Path(root) / breadth_view.LOG, out['breadth'])
+        try:                                            # weekly EN/DE/ES report, HTML + PDF
+            breadth_report.write(root, out['breadth'], _load(Path(root) / breadth_report.V1),
+                                 _load(Path(root) / breadth_view.STUDY))
+        except Exception as exc:
+            log(f'risk-view: breadth report skipped: {type(exc).__name__}: {exc}')
     closes = {t: b['Close'] for t, b in bars.items() if b is not None}
     logged = log_alarms(Path(root) / ALARM_LOG, out, closes)
     try:
@@ -621,7 +627,10 @@ def site_pages(root, build):
                                        _load(root / PULLBACK))
     import breadth_view
     study = _load(root / breadth_view.STUDY)
-    return [(page_path(lang), render(data, backtest, record, lang, alarm, pullback, study)) for lang in LANGS]
+    import breadth_report
+    study = dict(study or {}, reports=breadth_report.latest(root))
+    pages = [(page_path(lang), render(data, backtest, record, lang, alarm, pullback, study)) for lang in LANGS]
+    return pages + [(str(path), body) for path, body in breadth_report.site_files(root)]
 
 
 def main():
