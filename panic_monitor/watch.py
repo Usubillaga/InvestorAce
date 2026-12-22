@@ -55,7 +55,7 @@ def notice(event, weights, owner):
     lag = max(0, int((datetime.fromisoformat(event['checked_at']) - stamp).total_seconds()))
     delay = "verzögert" if lag >= 60 else "beobachtetes Kursalter"
     name = "Market Thermometer" if event.get('indicator') == 'market-pulse-v1' else "Index-Leader-Thermometer"
-    lines = [f"@{owner} **InvestorAce · {name} {event['heat']:.3f} / 100**",
+    lines = [f"@{owner} **InvestorAce™ · {name} {event['heat']:.3f} / 100**",
              f"Vergleichswert {prior:.3f}" if prior is not None else 'Erste Beobachtung unter 20, Übergangszeit unbekannt.',
              f"Kursstand {stamp.astimezone(NY):%d.%m.%Y %H:%M %Z} · {stamp.astimezone(BERLIN):%H:%M %Z}.",
              f"Berechnet {event['checked_at']} · ältester Indexkurs {lag // 60} min {lag % 60} s zuvor ({delay}). "
@@ -63,7 +63,7 @@ def notice(event, weights, owner):
              f"{model} · "
              f"{event['breadth_count']} Titel mit gültigem 200-Tage-Mittel."
              + (" Marktbreite fehlt in der Strategieformel." if event['components'] == 3 else ""),
-             f"[S&P 500]({event['source']}) · [VIX]({event['source'].replace('%5EGSPC', '%5EVIX')}) · [InvestorAce-Formel]({event['method']})"]
+             f"[S&P 500]({event['source']}) · [VIX]({event['source'].replace('%5EGSPC', '%5EVIX')}) · [InvestorAce™-Formel]({event['method']})"]
     if event.get('scores', {}).get('fear_greed'):
         fear = event['scores']['fear_greed']
         flag = " · verzögert" if fear.get('date') and fear['date'] < event['session'] else ""

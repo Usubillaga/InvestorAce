@@ -1,4 +1,4 @@
-"""Buy-zone map: every InvestorAce stock on one page, ordered by Weinstein stage and buy-price cushion.
+"""Buy-zone map: every InvestorAce™ stock on one page, ordered by Weinstein stage and buy-price cushion.
 
 Rebuilds the user's "204 stocks. One buy-zone map." page (Dec 11, 2026 close) from data instead of an image, so it
 can be checked and corrected:

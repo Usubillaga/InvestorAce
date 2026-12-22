@@ -83,7 +83,7 @@ def build(d):
     ia = d.get('investorace')
     # one model reading, or a list of them shown one above the other (e.g. official vs issuer-checked window)
     ia_html = ''.join(
-        f'<div class="side ia"><small>{esc(x.get("titulo", "InvestorAce"))}</small>'
+        f'<div class="side ia"><small>{esc(x.get("titulo", "InvestorAce™"))}</small>'
         f'<b>{esc(x.get("etiqueta"))} · {esc(x.get("nota"))}</b>'
         f'{"<span>Umbral de compra " + esc(x["umbral"]) + "</span>" if x.get("umbral") else ""}'
         f'{"<span>" + esc(x["nota_extra"]) + "</span>" if x.get("nota_extra") else ""}</div>'
@@ -151,7 +151,7 @@ h1 .twist{{color:var(--red);display:block}}
   </div>
 </div>
 <div class="keys">{keys}</div>
-<div class="foot"><span><b>Fuente:</b> {esc(d["fuentes"])}{" · " + esc(d["notas"]) if d.get("notas") else ""}</span><span>No es asesoramiento financiero · InvestorAce</span></div>
+<div class="foot"><span><b>Fuente:</b> {esc(d["fuentes"])}{" · " + esc(d["notas"]) if d.get("notas") else ""}</span><span>No es asesoramiento financiero · InvestorAce™</span></div>
 </body></html>'''
 
 

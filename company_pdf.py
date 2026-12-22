@@ -489,13 +489,13 @@ def render_pdf(packet, language='es') -> bytes:
     stream = BytesIO()
     document = SimpleDocTemplate(stream, pagesize=A4, leftMargin=40, rightMargin=40,
         topMargin=47, bottomMargin=43, title=f'{company} ({ticker}) - {r.tr("title")}',
-        author='InvestorAce', pageCompression=1)
+        author='InvestorAce™', pageCompression=1)
 
     def page(canvas, doc):
         canvas.saveState()
         canvas.setFillColor(_NAVY)
         canvas.setFont('InvestorVeraBold', 8)
-        canvas.drawString(40, A4[1]-28, 'InvestorAce')
+        canvas.drawString(40, A4[1]-28, 'InvestorAce™')
         canvas.setFont('InvestorVera', 8)
         canvas.drawRightString(A4[0]-40, A4[1]-28, _safe(ticker))
         canvas.setStrokeColor(_TEAL)

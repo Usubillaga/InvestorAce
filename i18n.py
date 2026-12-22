@@ -25,7 +25,7 @@ _NOTICE = {
     'es': 'Texto original: las notas de fuentes y los títulos de documentos conservan su idioma original.',
 }
 _NEUTRAL_WORDS = (
-    'InvestorAce', 'Yahoo', 'Finance', 'yfinance', 'GitHub', 'NGV', 'EPV', 'FCF',
+    'InvestorAce', 'InvestorAce™', 'Yahoo', 'Finance', 'yfinance', 'GitHub', 'NGV', 'EPV', 'FCF',
     'FCFE', 'FCFF', 'WACC', 'SMA', 'EMA', 'ATR', 'OHLC', 'TR', 'VIX', 'UTC', 'USD',
     'EUR', 'GBP', 'GBp', 'CAD', 'CHF', 'JPY', 'AUD', 'HKD', 'CNY', 'SEK',
     'NOK', 'DKK', 'REIT', 'S&P', 'SPY', '10Y', '6m', '10y', '1y', '3y',

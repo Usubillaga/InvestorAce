@@ -101,7 +101,7 @@ def main():
             ]
         )
     reports, coverage, controls = [], [], []
-    for sample, label in [("core", "InvestorAce"), ("external", "Réplica S&P 500")]:
+    for sample, label in [("core", "InvestorAce™"), ("external", "Réplica S&P 500")]:
         res = pd.read_csv(OUT / f"{sample}_events.csv")
         q = res[res.variant == "quality_confirm"].sort_values("period")
         cs = pd.read_csv(OUT / f"{sample}_controls.csv")
