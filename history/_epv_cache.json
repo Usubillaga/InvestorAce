@@ -8150,5 +8150,56 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "RFIL": {
+  "asof": "2026-12-22",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    80586000.0,
+    64857000.0,
+    72168000.0,
+    85254000.0
+   ],
+   "gross_profit": [
+    26736000.0,
+    18871000.0,
+    19537000.0,
+    24549000.0
+   ],
+   "rd": [
+    2982000.0,
+    2782000.0,
+    3151000.0,
+    2913000.0
+   ],
+   "rd_source": "reported",
+   "sga": [
+    21969000.0,
+    18912000.0,
+    20183000.0,
+    19448000.0
+   ],
+   "capex": [
+    235000.0,
+    738000.0,
+    2483000.0,
+    2675000.0
+   ],
+   "dep_amort": [
+    2463000.0,
+    2536000.0,
+    2433000.0,
+    1690000.0
+   ],
+   "tax_rate": 0.6,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 18739000.0,
+   "shares": 10847761.0,
+   "balance_asof": "2026-07-31",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }
