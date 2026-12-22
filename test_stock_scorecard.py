@@ -48,11 +48,11 @@ class ScorecardTests(unittest.TestCase):
 
     def test_model_line_comes_from_the_build(self):
         built = '2026-12-08T17:45:47+00:00'
-        self.assertEqual(sc.model_line(None, built), 'InvestorAce Dec 8 build: not listed; no official score.')
+        self.assertEqual(sc.model_line(None, built), 'InvestorAce™ Dec 8 build: not listed; no official score.')
         self.assertEqual(sc.model_line(None, built, blocker='valuation cash flow is not positive'),
-                         'InvestorAce Dec 8 build: scored, no label (valuation cash flow is not positive).')
+                         'InvestorAce™ Dec 8 build: scored, no label (valuation cash flow is not positive).')
         sig = dict(label='Buy', score=7.064, review='REVIEW_REQUIRED')
-        self.assertEqual(sc.model_line(sig, built), 'InvestorAce Dec 8 build: Buy 7.06; review required.')
+        self.assertEqual(sc.model_line(sig, built), 'InvestorAce™ Dec 8 build: Buy 7.06; review required.')
         self.assertIn('Buy 7.06; review required', sc.page(sc.load('LULU'), sig, built=built))
 
     def test_spanish_card_translates_labels_and_uses_decimal_comma(self):
@@ -72,7 +72,7 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(sc.num(1234.5, 1, 'es'), '1.234,5')
         self.assertEqual(sc.pct(0.085, 'es'), '8,5%')
         self.assertEqual(sc.model_line(None, '2026-12-09T17:00:00+00:00', 'es'),
-                         'Build InvestorAce del 9 dic: no incluida; sin nota oficial.')
+                         'Build InvestorAce™ del 9 dic: no incluida; sin nota oficial.')
         self.assertIn('HOLD NEGATIVE', sc.page(sc.load('CHWY'), None))          # English unchanged
 
 

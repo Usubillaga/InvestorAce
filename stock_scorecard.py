@@ -1,4 +1,4 @@
-"""InvestorAce stock scorecard: independent score, cycle-normalized cash valuation and the model line.
+"""InvestorAce™ stock scorecard: independent score, cycle-normalized cash valuation and the model line.
 
 A landscape card (1728 px wide) for one stock after its latest report. The independent score is an input,
 but its label is always derived from the score scale, so a card can never show 5.5 as Hold Negative.
@@ -107,19 +107,19 @@ def model_line(sig, built, lang='en', blocker=None):
     if lang == 'es':
         day = f'{int(built[8:10])} {MONTHS_ES[int(built[5:7]) - 1]}' if built else 'último'
         if not sig and blocker:
-            return f'Build InvestorAce del {day}: incluida sin etiqueta ({blocker}).'
+            return f'Build InvestorAce™ del {day}: incluida sin etiqueta ({blocker}).'
         if not sig:
-            return f'Build InvestorAce del {day}: no incluida; sin nota oficial.'
+            return f'Build InvestorAce™ del {day}: no incluida; sin nota oficial.'
         review = '; revisión pendiente' if sig.get('review') == 'REVIEW_REQUIRED' else ''
         label = TEXT['es']['labels'].get(sig['label'], sig['label'])
-        return f'Build InvestorAce del {day}: {label} {num(sig["score"], 2, "es")}{review}.'
+        return f'Build InvestorAce™ del {day}: {label} {num(sig["score"], 2, "es")}{review}.'
     day = f'{datetime.fromisoformat(built.replace("Z", "+00:00")):%b} {int(built[8:10])}' if built else 'latest'
     if not sig and blocker:
-        return f'InvestorAce {day} build: scored, no label ({blocker}).'
+        return f'InvestorAce™ {day} build: scored, no label ({blocker}).'
     if not sig:
-        return f'InvestorAce {day} build: not listed; no official score.'
+        return f'InvestorAce™ {day} build: not listed; no official score.'
     review = '; review required' if sig.get('review') == 'REVIEW_REQUIRED' else ''
-    return f'InvestorAce {day} build: {sig["label"]} {sig["score"]:.2f}{review}.'
+    return f'InvestorAce™ {day} build: {sig["label"]} {sig["score"]:.2f}{review}.'
 
 
 def _txt(item):

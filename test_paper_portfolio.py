@@ -36,7 +36,7 @@ class PaperPortfolioTests(unittest.TestCase):
         self.assertAlmostEqual(r['control_return_pct'], 20.0)
         self.assertAlmostEqual(r['excess_vs_benchmark_pct'], 4.0)
         self.assertTrue(r['final'])
-        self.assertIn('InvestorAce Buy portfolio +5.00%', pp.report(r))
+        self.assertIn('InvestorAce™ Buy portfolio +5.00%', pp.report(r))
 
     def test_interim_valuation_never_looks_past_its_date(self):
         r = pp.evaluate(doc(), self.series(), as_of=date(2026, 11, 20))

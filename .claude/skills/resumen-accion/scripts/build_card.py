@@ -83,7 +83,7 @@ def build(d):
     ia = d.get('investorace')
     # one model reading, or a list of them shown one above the other (e.g. official vs issuer-checked window)
     ia_html = ''.join(
-        f'<div class="side ia"><small>{esc(x.get("titulo", "InvestorAce"))}</small>'
+        f'<div class="side ia"><small>{esc(x.get("titulo", "InvestorAce™"))}</small>'
         f'<b>{esc(x.get("etiqueta"))} · {esc(x.get("nota"))}</b>'
         f'{"<span>Umbral de compra " + esc(x["umbral"]) + "</span>" if x.get("umbral") else ""}'
         f'{"<span>" + esc(x["nota_extra"]) + "</span>" if x.get("nota_extra") else ""}</div>'
@@ -137,7 +137,7 @@ h1 .twist{{color:var(--red);display:block}}
 .foot b{{color:var(--ink)}}.ia{{font-size:12.5px;color:var(--ink);background:#FFF7E0;border:1px solid #F1D48A;border-radius:8px;padding:3px 10px}}
 </style></head><body>
 <div class="top"><div class="logo"><i style="height:10px"></i><i style="height:16px"></i><i style="height:22px"></i></div><div class="sep"></div>
-<div class="brand">Investor<b>Ace</b> · Resumen de resultados</div></div>
+<div class="brand">Investor<b>Ace</b><sup style="font-size:.5em">™</sup> · Resumen de resultados</div></div>
 <div class="rule"></div>
 <h1>{esc(d["titular"])} <span class="twist">{esc(d["giro"])}</span></h1>
 <div class="main">
@@ -151,7 +151,7 @@ h1 .twist{{color:var(--red);display:block}}
   </div>
 </div>
 <div class="keys">{keys}</div>
-<div class="foot"><span><b>Fuente:</b> {esc(d["fuentes"])}{" · " + esc(d["notas"]) if d.get("notas") else ""}</span><span>No es asesoramiento financiero · InvestorAce</span></div>
+<div class="foot"><span><b>Fuente:</b> {esc(d["fuentes"])}{" · " + esc(d["notas"]) if d.get("notas") else ""}</span><span>No es asesoramiento financiero · InvestorAce™</span></div>
 </body></html>'''
 
 

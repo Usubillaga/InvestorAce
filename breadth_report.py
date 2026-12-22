@@ -38,8 +38,8 @@ T = {
         t2_note='By period (USD): 2001-2012 {a} vs {b}; 2013-now {c} vs {d}. Threshold chosen on 2001-2012 ({x}) and scored on 2013-now: {e} over all days; chosen on 2013-now ({y}) and scored on 2001-2012: {f}.',
         how_h='Method', how='Country proxy: 42 US-listed iShares MSCI country funds plus SPY (dividend-adjusted, USD) and 30 national price indices in local currency (Yahoo). Net breadth = share of countries below both averages minus the share above both. Global return: 60 % SPY + 40 % equal-weight other countries, a stand-in for MSCI ACWI. Permutation test: 10,000 random sets of dates, at least two months apart. All rules were fixed before each run.',
         lim_h='Limits', lim='Funds and price indices, not MSCI country indices; fewer countries before 2008; 17-19 signals are few and cluster in crises (2001-03, 2008-09, 2011, 2015-16, 2020, 2022).',
-        use_h='How InvestorAce uses it', use='Shown on the crash-risk page in both currencies and logged every week from 22 Dec 2026 for a prospective check. This report is regenerated every Saturday with the crash-risk data. Not a buy rule and not used by any label or score.',
-        foot='InvestorAce research · country_breadth_study.py, country_breadth_v2.py · not investment advice'),
+        use_h='How InvestorAce™ uses it', use='Shown on the crash-risk page in both currencies and logged every week from 22 Dec 2026 for a prospective check. This report is regenerated every Saturday with the crash-risk data. Not a buy rule and not used by any label or score.',
+        foot='InvestorAce™ research · country_breadth_study.py, country_breadth_v2.py · not investment advice'),
     'de': dict(
         title='Globales Breite-Signal: wöchentliche Prüfung', dated='Datenstand {date}',
         lead='Die "Global Breadth Rule" (Bank of America, 15.12.2026): Liegen 88 % oder mehr der Länderindizes unter ihrem 50- und 200-Tage-Durchschnitt, stiegen globale Aktien danach meist. Behauptet: 24 Signale seit 2001, nach einem Monat in 18 von 24 Fällen gleich oder höher.',
@@ -60,8 +60,8 @@ T = {
         t2_note='Nach Zeitraum (USD): 2001-2012 {a} gegenüber {b}; 2013-heute {c} gegenüber {d}. Schwelle auf 2001-2012 gewählt ({x}) und auf 2013-heute geprüft: {e} über allen Tagen; auf 2013-heute gewählt ({y}) und auf 2001-2012 geprüft: {f}.',
         how_h='Methode', how='Länder-Stellvertreter: 42 in den USA gelistete iShares-MSCI-Länderfonds plus SPY (dividendenbereinigt, USD) und 30 nationale Kursindizes in Landeswährung (Yahoo). Netto-Breite = Anteil der Länder unter beiden Durchschnitten minus Anteil über beiden. Globale Rendite: 60 % SPY + 40 % gleichgewichtete übrige Länder, als Ersatz für MSCI ACWI. Permutationstest: 10.000 zufällige Datumsreihen, mindestens zwei Monate Abstand. Alle Regeln standen vor jedem Lauf fest.',
         lim_h='Grenzen', lim='Fonds und Kursindizes, keine MSCI-Länderindizes; vor 2008 weniger Länder; 17-19 Signale sind wenige und ballen sich in Krisen (2001-03, 2008-09, 2011, 2015-16, 2020, 2022).',
-        use_h='Wie InvestorAce es nutzt', use='Auf der Crash-Risiko-Seite in beiden Währungen angezeigt und ab 22.12.2026 wöchentlich für eine prospektive Prüfung protokolliert. Dieser Bericht wird jeden Samstag mit den Crash-Risiko-Daten neu erstellt. Keine Kaufregel und von keinem Label oder Score verwendet.',
-        foot='InvestorAce Research · country_breadth_study.py, country_breadth_v2.py · keine Anlageberatung'),
+        use_h='Wie InvestorAce™ es nutzt', use='Auf der Crash-Risiko-Seite in beiden Währungen angezeigt und ab 22.12.2026 wöchentlich für eine prospektive Prüfung protokolliert. Dieser Bericht wird jeden Samstag mit den Crash-Risiko-Daten neu erstellt. Keine Kaufregel und von keinem Label oder Score verwendet.',
+        foot='InvestorAce™ Research · country_breadth_study.py, country_breadth_v2.py · keine Anlageberatung'),
     'es': dict(
         title='Señal de amplitud global: revisión semanal', dated='Datos a {date}',
         lead='La "Global Breadth Rule" (Bank of America, 15-12-2026): cuando el 88 % o más de los índices de países cotiza por debajo de su media de 50 y de 200 días, la bolsa global suele subir después. Se afirma: 24 señales desde 2001, igual o más alta al mes en 18 de 24.',
@@ -82,8 +82,8 @@ T = {
         t2_note='Por periodo (USD): 2001-2012 {a} frente a {b}; 2013-hoy {c} frente a {d}. Umbral elegido con 2001-2012 ({x}) y medido en 2013-hoy: {e} sobre todos los días; elegido con 2013-hoy ({y}) y medido en 2001-2012: {f}.',
         how_h='Método', how='Aproximación por países: 42 fondos iShares MSCI de países cotizados en EE. UU. más SPY (con dividendos, en USD) y 30 índices nacionales de precios en moneda local (Yahoo). Amplitud neta = porcentaje de países bajo ambas medias menos el porcentaje sobre ambas. Rentabilidad global: 60 % SPY + 40 % resto de países a partes iguales, en lugar del MSCI ACWI. Test de permutación: 10.000 conjuntos de fechas al azar, separadas al menos dos meses. Todas las reglas se fijaron antes de cada corrida.',
         lim_h='Límites', lim='Fondos e índices de precios, no índices MSCI de países; menos países antes de 2008; 17-19 señales son pocas y se agrupan en crisis (2001-03, 2008-09, 2011, 2015-16, 2020, 2022).',
-        use_h='Cómo lo usa InvestorAce', use='Se muestra en la página de riesgo de desplome en ambas monedas y se registra cada semana desde el 22-12-2026 para un estudio prospectivo. Este informe se regenera cada sábado con los datos de riesgo de desplome. No es una regla de compra y ninguna etiqueta ni score lo usa.',
-        foot='InvestorAce research · country_breadth_study.py, country_breadth_v2.py · no es asesoramiento de inversión'),
+        use_h='Cómo lo usa InvestorAce™', use='Se muestra en la página de riesgo de desplome en ambas monedas y se registra cada semana desde el 22-12-2026 para un estudio prospectivo. Este informe se regenera cada sábado con los datos de riesgo de desplome. No es una regla de compra y ninguna etiqueta ni score lo usa.',
+        foot='InvestorAce™ research · country_breadth_study.py, country_breadth_v2.py · no es asesoramiento de inversión'),
 }
 
 
@@ -156,7 +156,7 @@ def to_html(lang, blocks):
         kind = blk[0]
         if kind == 'title':
             title = blk[1]
-            parts.append(f'<header><h1>{e(blk[1])}</h1><span class="brand">InvestorAce</span></header>')
+            parts.append(f'<header><h1>{e(blk[1])}</h1><span class="brand">InvestorAce™</span></header>')
         elif kind == 'meta':
             parts.append(f'<p class="meta">{e(blk[1])}</p>')
         elif kind == 'verdict':
@@ -174,7 +174,7 @@ def to_html(lang, blocks):
         else:
             parts.append(f'<p>{e(blk[1])}</p>')
     return (f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · InvestorAce</title>'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · InvestorAce™</title>'
             f'<style>{CSS}</style></head><body><main>{"".join(parts)}</main></body></html>')
 
 
@@ -206,7 +206,7 @@ def to_pdf(blocks):
     for blk in blocks:
         kind = blk[0]
         if kind == 'title':
-            story.append(Table([[Paragraph(safe(blk[1]), st['title']), Paragraph('InvestorAce', st['brand'])]],
+            story.append(Table([[Paragraph(safe(blk[1]), st['title']), Paragraph('InvestorAce™', st['brand'])]],
                                colWidths=[width * 0.78, width * 0.22],
                                style=TableStyle([('VALIGN', (0, 0), (-1, -1), 'BOTTOM'),
                                                  ('LINEBELOW', (0, 0), (-1, 0), 2, blue),
@@ -223,7 +223,7 @@ def to_pdf(blocks):
             story.append(Paragraph(safe(blk[1]), st.get(kind, st['p'])))
     buf = io.BytesIO()
     SimpleDocTemplate(buf, pagesize=A4, leftMargin=40, rightMargin=40, topMargin=36, bottomMargin=36,
-                      title='Global breadth · InvestorAce').build(story)
+                      title='Global breadth · InvestorAce™').build(story)
     return buf.getvalue()
 
 

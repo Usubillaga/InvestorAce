@@ -886,7 +886,9 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     if market_folder.exists() and 'market' in published:
         pages.extend(market_redirects(market_config, market_issues, issues))
     output.mkdir(parents=True, exist_ok=True)
+    from brand import mark_page                       # InvestorAce™ on every visible mention (owner, 22 Dec 2026)
     for path, page in scoreboards + pages:
+        page = mark_page(path, page)
         (atomic_bytes if isinstance(page, bytes) else atomic_text)(output / path, page)
     if (root / 'tickers.js').exists():
         shutil.copyfile(root / 'tickers.js', output / 'tickers.js')

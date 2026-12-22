@@ -1,4 +1,4 @@
-"""Oversold Watch alarm for the watchlist "Blue", which also holds the whole InvestorAce universe (user's request,
+"""Oversold Watch alarm for the watchlist "Blue", which also holds the whole InvestorAce™ universe (user's request,
 29 Nov 2026).
 
 After each US close: weekly RSI 14 of COMPLETED weeks (a week counts once its Friday has closed) and daily RSI 14.
@@ -72,7 +72,7 @@ def message(snapshot):
         return ''
     lines = ['Oversold Watch (watchlist Blue)',
              'Buy-watch, weekly RSI closed below 30: ' + ', '.join(f"{n['symbol']} ({n['rsi']})" for n in weekly)]
-    lines.append('Review the company (InvestorAce label, news) before buying; backtest: weekly +4% vs a normal day over '
+    lines.append('Review the company (InvestorAce™ label, news) before buying; backtest: weekly +4% vs a normal day over '
                  '20 sessions, not proven to the full standard. Not an order.')
     return '\n'.join(lines)
 

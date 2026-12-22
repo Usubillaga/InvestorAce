@@ -1,4 +1,4 @@
-"""InvestorAce stock snapshot card: the published model signal next to a separate 5-year DCF.
+"""InvestorAce™ stock snapshot card: the published model signal next to a separate 5-year DCF.
 
 One or two stocks per card. The signal, price thresholds and quote come from the latest nightly build
 in history/runs (never typed by hand); the quarter, guidance, DCF inputs and watch line come from

@@ -1,4 +1,4 @@
-"""Paper portfolios that test the automatic InvestorAce labels out of sample.
+"""Paper portfolios that test the automatic InvestorAce™ labels out of sample.
 
 A portfolio file in paper_trades/ freezes its holdings, weights, entry and
 exit dates before the entry date. The nightly build records the recent
@@ -482,7 +482,7 @@ def report(result):
     legacy = control == 'Earnings-IV basket'
     lines = [f"**{result['name']}** · {result['entry_date']} → {result['valued_to']}"
              + ('' if result['final'] else ' (interim)'),
-             f"InvestorAce Buy portfolio {pct(result['portfolio_return_pct'])} · "
+             f"InvestorAce™ Buy portfolio {pct(result['portfolio_return_pct'])} · "
              f"S&P 500 {pct(result['benchmark_return_pct'])} · "
              f"{'earnings-IV basket' if legacy else control} {pct(result['control_return_pct'])}",
              f"Excess vs S&P 500 {pct(result['excess_vs_benchmark_pct'])} · "
@@ -593,7 +593,7 @@ def render(results, docs, *, now):
     from html import escape
     from war_scenario import shell, label
     body = ['<h1>Paper test</h1><p class="lead">A fictitious portfolio that checks whether the automatic '
-            'InvestorAce Buy labels beat the market out of sample. Holdings, weights and dates were frozen '
+            'InvestorAce™ Buy labels beat the market out of sample. Holdings, weights and dates were frozen '
             'before the entry date; prices come only from the nightly builds, never from hindsight. '
             f'Updated {escape(now.strftime("%Y-%m-%d %H:%M"))} UTC.</p>']
     legacy = []
@@ -636,7 +636,7 @@ def render(results, docs, *, now):
         cols = comparison(results, docs)
         names = lambda hs: ', '.join(f'{h["ticker"]} {h["return_pct"]:+.1f}%' for h in hs) or '—'
         money_cell = lambda v: '—' if v is None else signed(v, cur, money0)
-        spec = [('InvestorAce Buys (model)', lambda c: _pct(c['model'])),
+        spec = [('InvestorAce™ Buys (model)', lambda c: _pct(c['model'])),
                 ('S&P 500, same dates', lambda c: _pct(c['bench'])),
                 ('Earnings-IV control basket', lambda c: _pct(c['control'])),
                 ('Your pick (OXY)', lambda c: _pct(c['pick'])),
@@ -678,7 +678,7 @@ def render(results, docs, *, now):
                  'RUNNING': f"Running: valued to {result['valued_to']} (interim)",
                  'FINAL': f"Final: {result['entry_date']} → {result['valued_to']}"}[status]
         sleeve = result.get('discretionary_sleeve_pct') or 0.
-        tiles = [('InvestorAce Buy portfolio', result['portfolio_return_pct']),
+        tiles = [('InvestorAce™ Buy portfolio', result['portfolio_return_pct']),
                  ('S&P 500', result['benchmark_return_pct']),
                  ('Excess vs S&P 500', result['excess_vs_benchmark_pct']),
                  ((result.get('control_label') or 'Earnings-IV basket') + ' (control)', result['control_return_pct'])]
@@ -760,7 +760,7 @@ def render(results, docs, *, now):
                        for h in sorted(result['control'], key=lambda h: h['ticker']))
         if result['control']:
             body.append('<h2>Control basket</h2><div class="tw"><table><thead><tr><th>Ticker</th><th>Implied move</th>'
-                        '<th class="l">InvestorAce label</th><th>Entry close</th><th>Latest close</th><th>Return</th>'
+                        '<th class="l">InvestorAce™ label</th><th>Entry close</th><th>Latest close</th><th>Return</th>'
                         '</tr></thead><tbody>' + rows + '</tbody></table></div>')
         missing = [h['ticker'] for h in result['holdings'] + result['control'] + result.get('discretionary', [])
                    if h['status'] == 'NO_PRICE']
