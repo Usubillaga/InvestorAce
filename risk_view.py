@@ -179,6 +179,12 @@ def fetch(root=ROOT, log=print):
     except Exception as exc:                            # the breadth panel must not stop the weekly snapshot
         log(f'risk-view: breadth skipped: {type(exc).__name__}: {exc}')
         out['breadth'] = None
+    try:
+        import sector_corr
+        out['sector_corr'] = sector_corr.fetch()
+    except Exception as exc:                            # the correlation panel must not stop the weekly snapshot
+        log(f'risk-view: sector correlation skipped: {type(exc).__name__}: {exc}')
+        out['sector_corr'] = None
     path = Path(root) / DATA
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
@@ -191,6 +197,9 @@ def fetch(root=ROOT, log=print):
                                  _load(Path(root) / breadth_view.STUDY))
         except Exception as exc:
             log(f'risk-view: breadth report skipped: {type(exc).__name__}: {exc}')
+    if out['sector_corr']:
+        import sector_corr
+        sector_corr.log(Path(root) / sector_corr.LOG, out['sector_corr'])
     closes = {t: b['Close'] for t, b in bars.items() if b is not None}
     logged = log_alarms(Path(root) / ALARM_LOG, out, closes)
     try:
@@ -574,7 +583,7 @@ def render(data, backtest, record, lang='en', alarm=None, pullback=None, breadth
     foot = (e(t['foot_risk']) + ' ' + e(t['note_cell'] if per_stock else t['note_stage']) + '<br>'
             + e(t['foot_stage']) + '<br>'
             + (e(t['missing'].format(names=', '.join(missing))) + '<br>' if missing else '') + e(t['only']))
-    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}{base_box(rows, record or {}, pullback, lang)}{alarm_box(rows, alarm, lang)}{_breadth(data, breadth_study, lang)}{zones_box(rows, backtest, lang)}'
+    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}{base_box(rows, record or {}, pullback, lang)}{alarm_box(rows, alarm, lang)}{_breadth(data, breadth_study, lang)}{_sector_corr(data, lang)}{zones_box(rows, backtest, lang)}'
             f'<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
     return _page(body, sub, lang)
 
@@ -582,6 +591,11 @@ def render(data, backtest, record, lang='en', alarm=None, pullback=None, breadth
 def _breadth(data, study, lang):
     import breadth_view
     return breadth_view.box((data or {}).get('breadth'), study, lang)
+
+
+def _sector_corr(data, lang):
+    import sector_corr
+    return sector_corr.box((data or {}).get('sector_corr'), lang)
 
 
 def _languages(lang):
