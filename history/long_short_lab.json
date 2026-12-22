@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261221T104009567626-1840a8eafd6d494eac61b10aeb36cfd2",
- "as_of": "2026-12-21T05:40:09.567626-05:00",
+ "archive_build": "20261222T014629219294-747e57fab1d948a2883e40be549d3f9f",
+ "as_of": "2026-12-21T20:46:29.219294-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 245,
+ "verified_builds": 246,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,14 +1017,14 @@
   }
  },
  "paper": {
-  "sessions": 19,
-  "decision_sessions": 17,
+  "sessions": 20,
+  "decision_sessions": 18,
   "first": "2026-11-23",
-  "last": "2026-12-18",
-  "final_equity": 9978.235483424603,
-  "return_pct": -0.21764516575396575,
+  "last": "2026-12-21",
+  "final_equity": null,
+  "return_pct": null,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 0,
+  "gap_sessions": 1,
   "execution_fees": 6.571025843635867,
   "borrow_cost": 1.6682818645639796,
   "borrow_stress_cost": 4.170704661409949,
@@ -1032,12 +1032,12 @@
    "LONG": {
     "entries": 3,
     "exits": 3,
-    "net_pnl": -26.856183241411884
+    "net_pnl": null
    },
    "SHORT": {
     "entries": 5,
     "exits": 2,
-    "net_pnl": 5.091666666014902
+    "net_pnl": null
    }
   },
   "fundamental_sides": [
@@ -1084,41 +1084,7 @@
     "net_return_pct": -3.128092263445406
    }
   },
-  "pending": [
-   {
-    "ticker": "RIVN",
-    "symbol": "RIVN",
-    "signal_session": "2026-12-18",
-    "submitted_at": "2026-12-19T10:37:30.497096-05:00",
-    "signal_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
-    "signal_close": 12.569999694824219,
-    "sma36": 12.213611125946045,
-    "sma50": 12.299800033569335,
-    "sma200": 14.929699988365174,
-    "side": "SHORT",
-    "action": "CLOSE",
-    "reason": "Close reversed through SMA36",
-    "status": "PENDING"
-   },
-   {
-    "ticker": "RMD",
-    "symbol": "RMD",
-    "signal_session": "2026-12-18",
-    "submitted_at": "2026-12-19T10:37:30.497096-05:00",
-    "signal_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
-    "signal_close": 240.82000732421875,
-    "sma36": 237.8703498840332,
-    "sma50": 239.2328695678711,
-    "sma200": 220.4529288482666,
-    "side": "LONG",
-    "action": "OPEN",
-    "entry_basis": "FUNDAMENTAL_AND_TECHNICAL",
-    "fundamental_score": 7.551840526291031,
-    "quality_score": 9.122222222222222,
-    "reason": "Trend and SMA36 crossing",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1403,6 +1369,41 @@
     "execution_close": 237.10000610351562,
     "turnover": 499.4102309136698,
     "fee": 0.4994102309136698
+   },
+   {
+    "ticker": "RIVN",
+    "symbol": "RIVN",
+    "signal_session": "2026-12-18",
+    "submitted_at": "2026-12-19T10:37:30.497096-05:00",
+    "signal_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
+    "signal_close": 12.569999694824219,
+    "sma36": 12.213611125946045,
+    "sma50": 12.299800033569335,
+    "sma200": 14.929699988365174,
+    "side": "SHORT",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "execution_session": "2026-12-21",
+    "status": "MISSED_PRICE"
+   },
+   {
+    "ticker": "RMD",
+    "symbol": "RMD",
+    "signal_session": "2026-12-18",
+    "submitted_at": "2026-12-19T10:37:30.497096-05:00",
+    "signal_build": "20261219T153730497096-61bd970a3acd402f86fa4b21ff392ea7",
+    "signal_close": 240.82000732421875,
+    "sma36": 237.8703498840332,
+    "sma50": 239.2328695678711,
+    "sma200": 220.4529288482666,
+    "side": "LONG",
+    "action": "OPEN",
+    "entry_basis": "FUNDAMENTAL_AND_TECHNICAL",
+    "fundamental_score": 7.551840526291031,
+    "quality_score": 9.122222222222222,
+    "reason": "Trend and SMA36 crossing",
+    "execution_session": "2026-12-21",
+    "status": "MISSED_PRICE"
    }
   ],
   "daily_equity": [
@@ -1500,6 +1501,15 @@
     "session": "2026-12-18",
     "equity": 9978.235483424603,
     "missing": []
+   },
+   {
+    "session": "2026-12-21",
+    "equity": null,
+    "missing": [
+     "GIS",
+     "LULU",
+     "RIVN"
+    ]
    }
   ]
  }
