@@ -205,7 +205,8 @@ class TopAlarmTest(unittest.TestCase):
         self.assertNotIn('top', out['rows']['B'])
 
 
-PULLBACK = {'base': {'up_crash': 0.128}, 'variants': {'U': {'ctl26': 0.0002, 't26': -0.2}}}
+PULLBACK = {'base': {'up': {'hit': 0.595, 'crash': 0.136}, 'all': {'hit': 0.559, 'crash': 0.206}},
+            'variants': {'TB': {'n': 112481, 'ctl26': -0.0072, 't26': -4.1, 'hit': 0.608, 'crash': 0.112}}}
 
 
 class TrendBaseTest(unittest.TestCase):
@@ -235,7 +236,10 @@ class TrendBaseTest(unittest.TestCase):
         self.assertNotIn('B</td>', box)
         self.assertIn('+4.0 %', box)
         self.assertIn('manuelle Entscheidung', box)
-        self.assertIn('12.8 %', box)
+        self.assertIn('60.8 %', box)
+        self.assertIn('11.2 %', box)
+        self.assertIn('112481', box)
+        self.assertIn('t -4.1', box)
         self.assertEqual(rv.base_box({'X': {'code': '2l'}}, rec, PULLBACK), '')
         self.assertIn('No Buy-rated stock', rv.base_box({'X': {'mup': False, 'm10': 0.0}}, rec, PULLBACK))
         out = {'week': '2026-12-25', 'rows': rows}
