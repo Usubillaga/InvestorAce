@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261222T210820495250-7c0a0628b6734511bc10769eaa92270b",
- "as_of": "2026-12-22T16:08:20.495250-05:00",
+ "archive_build": "20261222T214702897748-bfcf4052153e4b91b3490182dcb1afb5",
+ "as_of": "2026-12-22T16:47:02.897748-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 251,
+ "verified_builds": 252,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,27 +1017,27 @@
   }
  },
  "paper": {
-  "sessions": 20,
-  "decision_sessions": 18,
+  "sessions": 21,
+  "decision_sessions": 19,
   "first": "2026-11-23",
-  "last": "2026-12-21",
-  "final_equity": 9925.503007185891,
-  "return_pct": -0.7449699281410926,
+  "last": "2026-12-22",
+  "final_equity": 9907.631895616667,
+  "return_pct": -0.9236810438333354,
   "drawdown_pct": -1.4941641369892844,
   "gap_sessions": 0,
-  "execution_fees": 7.638593395328174,
-  "borrow_cost": 1.8975540681730587,
-  "borrow_stress_cost": 4.743885170432647,
+  "execution_fees": 8.138593395328174,
+  "borrow_cost": 1.9456969352093876,
+  "borrow_stress_cost": 4.86424233802347,
   "by_side": {
    "LONG": {
     "entries": 4,
     "exits": 3,
-    "net_pnl": -27.356183241411884
+    "net_pnl": -32.454642741411874
    },
    "SHORT": {
-    "entries": 5,
+    "entries": 6,
     "exits": 3,
-    "net_pnl": -47.14080957269652
+    "net_pnl": -59.91346164192098
    }
   },
   "fundamental_sides": [
@@ -1049,61 +1049,55 @@
     "side": "SHORT",
     "opened_on": "2026-12-01",
     "entry_close": 103.88999938964844,
-    "mark_close": 89.94000244140625,
-    "marked_on": "2026-12-21",
-    "marked_notional": 432.86169483888193,
+    "mark_close": 91.70999908447266,
+    "marked_on": "2026-12-22",
+    "marked_notional": 441.3803042151672,
     "entry_fee": 0.5,
-    "borrow_cost": 0.5093321897820612,
-    "gross_return_pct": 13.427661032223615,
-    "net_return_pct": 13.225794594267203
+    "borrow_cost": 0.5330506388143287,
+    "gross_return_pct": 11.72393915696656,
+    "net_return_pct": 11.517329029203694
    },
    "GIS": {
     "symbol": "GIS",
     "side": "SHORT",
     "opened_on": "2026-12-02",
     "entry_close": 33.72999954223633,
-    "mark_close": 30.06999969482422,
-    "marked_on": "2026-12-21",
-    "marked_notional": 445.7456285741176,
+    "mark_close": 30.31999969482422,
+    "marked_on": "2026-12-22",
+    "marked_notional": 449.45152840002044,
     "entry_fee": 0.5,
-    "borrow_cost": 0.4914693312615923,
-    "gross_return_pct": 10.850874285176486,
-    "net_return_pct": 10.652580418924167
+    "borrow_cost": 0.5158937492656536,
+    "gross_return_pct": 10.109694319995914,
+    "net_return_pct": 9.906515570142783
    },
    "RMD": {
     "symbol": "RMD",
     "side": "LONG",
     "opened_on": "2026-12-21",
     "entry_close": 241.25,
-    "mark_close": 241.25,
-    "marked_on": "2026-12-21",
+    "mark_close": 238.7899932861328,
+    "marked_on": "2026-12-22",
+    "marked_notional": 494.9015405,
+    "entry_fee": 0.5,
+    "borrow_cost": 0.0,
+    "gross_return_pct": -1.019691899999998,
+    "net_return_pct": -1.119691899999998
+   },
+   "BKNG": {
+    "symbol": "BKNG",
+    "side": "SHORT",
+    "opened_on": "2026-12-22",
+    "entry_close": 152.8300018310547,
+    "mark_close": 152.8300018310547,
+    "marked_on": "2026-12-22",
     "marked_notional": 500.0,
     "entry_fee": 0.5,
     "borrow_cost": 0.0,
-    "gross_return_pct": 0.0,
+    "gross_return_pct": -0.0,
     "net_return_pct": -0.1
    }
   },
-  "pending": [
-   {
-    "ticker": "BKNG",
-    "symbol": "BKNG",
-    "signal_session": "2026-12-21",
-    "submitted_at": "2026-12-22T10:10:27.091584-05:00",
-    "signal_build": "20261222T151027091584-c2ecd66bda1547aaa8ee2e2c38f6bd03",
-    "signal_close": 151.25,
-    "sma36": 152.9972097608778,
-    "sma50": 154.2225555419922,
-    "sma200": 170.92732383728028,
-    "side": "SHORT",
-    "action": "OPEN",
-    "entry_basis": "TECHNICAL_ONLY",
-    "fundamental_score": null,
-    "quality_score": null,
-    "reason": "Trend and SMA36 crossing",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1431,6 +1425,29 @@
     "execution_close": 241.25,
     "turnover": 500.0,
     "fee": 0.5
+   },
+   {
+    "ticker": "BKNG",
+    "symbol": "BKNG",
+    "signal_session": "2026-12-21",
+    "submitted_at": "2026-12-22T10:10:27.091584-05:00",
+    "signal_build": "20261222T151027091584-c2ecd66bda1547aaa8ee2e2c38f6bd03",
+    "signal_close": 151.25,
+    "sma36": 152.9972097608778,
+    "sma50": 154.2225555419922,
+    "sma200": 170.92732383728028,
+    "side": "SHORT",
+    "action": "OPEN",
+    "entry_basis": "TECHNICAL_ONLY",
+    "fundamental_score": null,
+    "quality_score": null,
+    "reason": "Trend and SMA36 crossing",
+    "execution_session": "2026-12-22",
+    "status": "FILLED",
+    "price_build": "20261222T214702897748-bfcf4052153e4b91b3490182dcb1afb5",
+    "execution_close": 152.8300018310547,
+    "turnover": 500.0,
+    "fee": 0.5
    }
   ],
   "daily_equity": [
@@ -1532,6 +1549,11 @@
    {
     "session": "2026-12-21",
     "equity": 9925.503007185891,
+    "missing": []
+   },
+   {
+    "session": "2026-12-22",
+    "equity": 9907.631895616667,
     "missing": []
    }
   ]
