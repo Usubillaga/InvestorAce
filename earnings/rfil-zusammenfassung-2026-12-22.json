@@ -1,0 +1,143 @@
+{
+ "ticker": "RFIL",
+ "sigla": "RFI",
+ "empresa": "RF Industries, Ltd.",
+ "periodo": "Q4 GJ26 (Okt. 2026)",
+ "color": "#2E8B57",
+ "reaccion": {
+  "cambio": "−7,0 %",
+  "tono": "neg",
+  "detalle": "US$ 8,95 → 8,32 am 22. Dez. (Handel läuft; Tief 6,65)"
+ },
+ "titular": "RF Industries Q4 GJ26: Rekordumsatz +10 % und EPS ×23,",
+ "giro": "aber nur dank Steuergutschrift: bereinigt flach",
+ "titulo_resultados": "Ergebnisse Q4 GJ26",
+ "resultados": [
+  {
+   "icono": "ingresos",
+   "nombre": "Umsatz",
+   "valor": "US$ 24,9 Mio.",
+   "var": "+10%",
+   "tono": "pos"
+  },
+  {
+   "icono": "margen",
+   "nombre": "Bruttomarge",
+   "detalle": "mehr Kühlsysteme im Mix",
+   "valor": "33,1 %",
+   "var": "−3,7 Pp.",
+   "tono": "neg"
+  },
+  {
+   "icono": "beneficio",
+   "nombre": "EPS (GAAP)",
+   "detalle": "inkl. Steuergutschrift US$ 3,7 Mio.",
+   "valor": "US$ 0,46",
+   "var": "×23",
+   "tono": "neu"
+  },
+  {
+   "icono": "acciones",
+   "nombre": "EPS bereinigt",
+   "valor": "US$ 0,20",
+   "var": "0%",
+   "tono": "neu"
+  },
+  {
+   "icono": "margen",
+   "nombre": "Bereinigtes EBITDA",
+   "valor": "US$ 2,6 Mio.",
+   "var": "+1%",
+   "tono": "neu"
+  },
+  {
+   "icono": "cartera",
+   "nombre": "Auftragsbestand",
+   "detalle": "18,6 Mio. in Q3; 16,6 Mio. am 21. Dez.",
+   "valor": "US$ 17,1 Mio.",
+   "var": "+10%",
+   "tono": "neu"
+  },
+  {
+   "icono": "caja",
+   "nombre": "Nettoliquidität",
+   "detalle": "Kasse − Kreditlinie, Mio., 31. Okt.",
+   "valor": "US$ 6,1 Mio.",
+   "var": "vs −2,8",
+   "tono": "pos"
+  }
+ ],
+ "guia": {
+  "titulo": "Ausblick GJ27",
+  "filas": [
+   {
+    "icono": "ingresos",
+    "nombre": "Umsatz GJ27",
+    "valor": "keine Zahl"
+   },
+   {
+    "icono": "beneficio",
+    "nombre": "Aussage",
+    "valor": "profitabel wachsen"
+   },
+   {
+    "icono": "cartera",
+    "nombre": "Abhängig von",
+    "valor": "Zeitplan der Kunden"
+   }
+  ]
+ },
+ "grafico": {
+  "titulo": "Umsatz",
+  "unidad": "US$ Mio.",
+  "barras": [
+   {
+    "etiqueta": "Q4 GJ25",
+    "valor": 22.686,
+    "texto": "22,7"
+   },
+   {
+    "etiqueta": "Q3 GJ26",
+    "valor": 23.96,
+    "texto": "24,0"
+   },
+   {
+    "etiqueta": "Q4 GJ26",
+    "valor": 24.896,
+    "texto": "24,9"
+   }
+  ],
+  "cambio": "+10%",
+  "tono": "pos"
+ },
+ "claves": [
+  {
+   "texto": "Rekordjahr: Umsatz +10 %, operatives Ergebnis ×2,7, Nettokasse positiv",
+   "tono": "pos"
+  },
+  {
+   "texto": "Q4: bereinigter EPS flach, Bruttomarge −3,7 Pp. durch den Mix",
+   "tono": "neg"
+  },
+  {
+   "texto": "Auftragsbestand sinkt seit Q3, Ausblick ohne Zahlen; Stufe 4",
+   "tono": "neg"
+  }
+ ],
+ "investorace": [
+  {
+   "titulo": "InvestorAce™",
+   "etiqueta": "Keine Note",
+   "nota": "nicht im Universum",
+   "nota_extra": "Aufnahme beantragt am 22. Dez. 2026"
+  },
+  {
+   "titulo": "Weinstein-Stufe (Wochenchart)",
+   "etiqueta": "Stufe 4",
+   "nota": "unter fallender SMA30",
+   "nota_extra": "SMA30 US$ 10,99; 52-W-Hoch 22,30"
+  }
+ ],
+ "fuentes": "RF Industries, 8-K EX-99.1 (21. Dez. 2026) und (14. Sep. 2026); Kurse TradingView",
+ "notas": "Nettokasse und EPS ×23 aus der Mitteilung berechnet. Kursreaktion: Handelstag 22. Dez. noch offen."
+}
