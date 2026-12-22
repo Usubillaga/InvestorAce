@@ -173,9 +173,24 @@ def fetch(root=ROOT, log=print):
     out = snapshot({t: None if b is None else b['Close'] for t, b in bars.items()},
                    {t: b['Volume'] for t, b in bars.items() if b is not None},
                    {t: top_alarm(b) for t, b in bars.items() if b is not None})
+    try:
+        import breadth_view
+        out['breadth'] = breadth_view.fetch()
+    except Exception as exc:                            # the breadth panel must not stop the weekly snapshot
+        log(f'risk-view: breadth skipped: {type(exc).__name__}: {exc}')
+        out['breadth'] = None
     path = Path(root) / DATA
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    if out['breadth']:
+        import breadth_view
+        import breadth_report
+        breadth_view.log(Path(root) / breadth_view.LOG, out['breadth'])
+        try:                                            # weekly EN/DE/ES report, HTML + PDF
+            breadth_report.write(root, out['breadth'], _load(Path(root) / breadth_report.V1),
+                                 _load(Path(root) / breadth_view.STUDY))
+        except Exception as exc:
+            log(f'risk-view: breadth report skipped: {type(exc).__name__}: {exc}')
     closes = {t: b['Close'] for t, b in bars.items() if b is not None}
     logged = log_alarms(Path(root) / ALARM_LOG, out, closes)
     try:
@@ -516,7 +531,7 @@ def _row(r, lang):
             f'<span class="vo" style="color:{vtone}">{vol}</span><span class="wk">{e(weeks)}</span></div>')
 
 
-def render(data, backtest, record, lang='en', alarm=None, pullback=None):
+def render(data, backtest, record, lang='en', alarm=None, pullback=None, breadth_study=None):
     e, t = html.escape, T[lang]
     backtest = backtest or {}
     subs = backtest.get('test13', {}).get('subs', {})
@@ -557,9 +572,14 @@ def render(data, backtest, record, lang='en', alarm=None, pullback=None):
     foot = (e(t['foot_risk']) + ' ' + e(t['note_cell'] if per_stock else t['note_stage']) + '<br>'
             + e(t['foot_stage']) + '<br>'
             + (e(t['missing'].format(names=', '.join(missing))) + '<br>' if missing else '') + e(t['only']))
-    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}{base_box(rows, record or {}, pullback, lang)}{alarm_box(rows, alarm, lang)}{zones_box(rows, backtest, lang)}'
+    body = (f'<p class="warn">{t["warn"]}</p>{matrix(backtest, today_cutoffs(rows), lang)}{base_box(rows, record or {}, pullback, lang)}{alarm_box(rows, alarm, lang)}{_breadth(data, breadth_study, lang)}{zones_box(rows, backtest, lang)}'
             f'<div class="grid">{"".join(sections)}</div><footer>{foot}</footer>')
     return _page(body, sub, lang)
+
+
+def _breadth(data, study, lang):
+    import breadth_view
+    return breadth_view.box((data or {}).get('breadth'), study, lang)
 
 
 def _languages(lang):
@@ -605,7 +625,12 @@ def site_pages(root, build):
     record = (build or {}).get('record') if isinstance(build, dict) else None
     data, backtest, alarm, pullback = (_load(root / DATA), _load(root / BACKTEST), _load(root / ALARM),
                                        _load(root / PULLBACK))
-    return [(page_path(lang), render(data, backtest, record, lang, alarm, pullback)) for lang in LANGS]
+    import breadth_view
+    study = _load(root / breadth_view.STUDY)
+    import breadth_report
+    study = dict(study or {}, reports=breadth_report.latest(root))
+    pages = [(page_path(lang), render(data, backtest, record, lang, alarm, pullback, study)) for lang in LANGS]
+    return pages + [(str(path), body) for path, body in breadth_report.site_files(root)]
 
 
 def main():
