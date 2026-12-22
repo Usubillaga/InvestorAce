@@ -32,13 +32,18 @@ on:
       - 'sell_stage4_backtest.py'
       - 'epv_capex_backtest.py'
       - 'substage_backtest.py'
+      - 'top_bottom_score_backtest.py'
+      - 'top_bottom_v2_backtest.py'
+      - 'bottom_v3_backtest.py'
+      - 'pullback_uptrend_backtest.py'
+      - 'bottom_trend_combo_backtest.py'
       - '.github/workflows/research-study.yml'
   workflow_dispatch:
     inputs:
       script:
         description: 'Study to run'
         type: choice
-        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py, breadth_top_study.py, divergence_backtest.py, regime_nowcast_study.py, vix_oscillator_study.py, hammer_backtest.py, weinstein_backtest.py, owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py, panic_growth_backtest.py, sector_dispersion_study.py, ttm_study.py, pit_growth_backtest.py, knife_filter_backtest.py, stooq_probe.py, trend_gate_backtest.py, sell_stage4_backtest.py, substage_backtest.py, epv_capex_backtest.py]
+        options: [light_ct_backtest.py, tsmom_backtest.py, signal_lab.py, equal_weight_study.py, entry_time_study.py, breadth_top_study.py, divergence_backtest.py, regime_nowcast_study.py, vix_oscillator_study.py, hammer_backtest.py, weinstein_backtest.py, owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py, panic_growth_backtest.py, sector_dispersion_study.py, ttm_study.py, pit_growth_backtest.py, knife_filter_backtest.py, stooq_probe.py, trend_gate_backtest.py, sell_stage4_backtest.py, substage_backtest.py, epv_capex_backtest.py, top_bottom_score_backtest.py, top_bottom_v2_backtest.py, bottom_v3_backtest.py, pullback_uptrend_backtest.py, bottom_trend_combo_backtest.py]
         default: light_ct_backtest.py
 
 permissions:
@@ -76,7 +81,7 @@ jobs:
       - name: Run the study
         env:
           SCRIPT: ${{ github.event.inputs.script }}
-          # SEC fair access needs the declared agent (owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py panic_growth_backtest.py and epv_capex_backtest.py read SEC XBRL frames)
+          # SEC fair access needs the declared agent (owner_earnings_backtest.py, buffettology_backtest.py, growth_base_backtest.py, growth_persistence_backtest.py, growth_quality_backtest.py, growth_value_backtest.py panic_growth_backtest.py, epv_capex_backtest.py, top_bottom_score_backtest.py, top_bottom_v2_backtest.py, bottom_v3_backtest.py and pullback_uptrend_backtest.py read SEC XBRL frames; bottom_trend_combo_backtest.py reads the SEC ticker list)
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
           BEFORE: ${{ github.event.before }}
         run: |
@@ -86,7 +91,7 @@ jobs:
             if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
               BEFORE=$(git merge-base origin/main HEAD 2>/dev/null || true)
             fi
-            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study|vix_oscillator_study|hammer_backtest|weinstein_backtest|owner_earnings_backtest|buffettology_backtest|growth_base_backtest|growth_persistence_backtest|growth_quality_backtest|growth_value_backtest|panic_growth_backtest|sector_dispersion_study|ttm_study|pit_growth_backtest|knife_filter_backtest|stooq_probe|trend_gate_backtest|sell_stage4_backtest|substage_backtest|epv_capex_backtest)\.py$' || true)
+            SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study|vix_oscillator_study|hammer_backtest|weinstein_backtest|owner_earnings_backtest|buffettology_backtest|growth_base_backtest|growth_persistence_backtest|growth_quality_backtest|growth_value_backtest|panic_growth_backtest|sector_dispersion_study|ttm_study|pit_growth_backtest|knife_filter_backtest|stooq_probe|trend_gate_backtest|sell_stage4_backtest|substage_backtest|epv_capex_backtest|top_bottom_score_backtest|top_bottom_v2_backtest|bottom_v3_backtest|pullback_uptrend_backtest|bottom_trend_combo_backtest)\.py$' || true)
             [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
           fi
           : > study.md
