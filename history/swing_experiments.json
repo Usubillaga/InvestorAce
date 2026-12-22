@@ -1,41 +1,41 @@
 {
  "schema": "swing-experiments-v1",
  "as_of": "2026-12-21",
- "first_session": "2026-11-09",
- "session_count": 30,
- "archive_build": "20261222T044952185322-4b6ff50fa6fc406286bde94940bb9f3a",
+ "first_session": "2026-11-10",
+ "session_count": 29,
+ "archive_build": "20261222T151027091584-c2ecd66bda1547aaa8ee2e2c38f6bd03",
  "price_source": "Yahoo Finance adjusted daily OHLC",
  "source_hashes": {
   "AR": "3dbe48b5e2ab1ff00c674a6734b1830d79c8f00c962e5735b72af77cd58e12e8",
-  "CMCSA": "1853dbab52c33f3ba286fc8d0709931c986696671bd6b58e920ef27233431f1b",
+  "CMCSA": "3f463c5fccaa1a86a4742273cbe9806af62c862594b0605e37877f0d425742d2",
   "CNX": "c3a209cd590aa6f667ecc861c152d460cdc1f2d4a5f74bdeed552478842d08d3",
   "GDDY": "576bea61da4ee7dde41e0c62cf12775d7f505d866dda97637d4a575d2714a783",
-  "GEN": "42824cf1050b915ac75a0af1d9adfc5872151dbb01e0d1ca0c25b8c986458dc8",
-  "MO": "de619c59bbf9e3f4ca56de76e69fe6359f33c863416405870b7696149da1d260",
-  "WKL.AS": "dd8b3fb13642ef1272f7d56d38eaba9e9659f6f5bc6b0ed626dc6d9a80811dce"
+  "GEN": "d44f0cbf848618a065a0c760f6dc0ee551667ea9741dc47dfefb329740ebd9d3",
+  "MO": "2eddd0208d4f9e507a626782abff34d0f952c9ca82f129b4f6e78a9055496350",
+  "WKL.AS": "20c0ab6d81a54a127f918bcc050a59fab3886a37d973629f02750731d515393b"
  },
  "gap": {
   "control": {
-   "ending_pct": 1.326,
+   "ending_pct": 1.3825,
    "max_drawdown_pct": -2.1477,
-   "incomplete_marks": 1,
+   "incomplete_marks": 0,
    "buys": 7,
    "capped": 0,
    "sizing_coverage": 7,
    "max_weight_pct": 12.0,
    "worst_observed_open_pct": -0.4654,
-   "observed_opens": 22
+   "observed_opens": 23
   },
   "capped": {
-   "ending_pct": 1.326,
+   "ending_pct": 1.3825,
    "max_drawdown_pct": -2.1477,
-   "incomplete_marks": 1,
+   "incomplete_marks": 0,
    "buys": 7,
    "capped": 0,
    "sizing_coverage": 7,
    "max_weight_pct": 12.0,
    "worst_observed_open_pct": -0.4654,
-   "observed_opens": 22
+   "observed_opens": 23
   },
   "scenarios": [
    {

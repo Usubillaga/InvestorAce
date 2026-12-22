@@ -3,7 +3,7 @@
  "entries": {
   "ADBE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ADBE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -159,8 +159,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.394,
-   "quote_price": 202.61,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 205.655,
+   "quote_observed_at": "2026-12-22T15:02:42+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.12,
@@ -282,7 +282,7 @@
   },
   "ASML.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ASML.AS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -438,8 +438,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 1.367,
-   "quote_price": 1295.4,
-   "quote_observed_at": "2026-12-21T16:39:10+00:00",
+   "quote_price": 1246.2,
+   "quote_observed_at": "2026-12-22T14:47:43+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -569,7 +569,7 @@
   },
   "RIVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "RIVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -722,8 +722,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.614,
-   "quote_price": 13.86,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 13.665,
+   "quote_observed_at": "2026-12-22T15:02:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 15.03,
@@ -1023,8 +1023,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.984,
-   "quote_price": 74.23,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 74.0351,
+   "quote_observed_at": "2026-12-22T15:02:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.99,
@@ -1148,6 +1148,7 @@
     "https://finance.yahoo.com/quote/ROAD/financials/",
     "https://finance.yahoo.com/quote/ROAD/balance-sheet/",
     "https://finance.yahoo.com/quote/ROAD/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
@@ -1340,8 +1341,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.271,
-   "quote_price": 155.35,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 154.74,
+   "quote_observed_at": "2026-12-22T15:02:47+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.2899998,
@@ -1473,6 +1474,8 @@
     "https://finance.yahoo.com/quote/CRM/financials/",
     "https://finance.yahoo.com/quote/CRM/balance-sheet/",
     "https://finance.yahoo.com/quote/CRM/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
+    "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
     "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
     "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
     "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
@@ -1690,8 +1693,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.318,
-   "quote_price": 141.44,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 135.94,
+   "quote_observed_at": "2026-12-22T15:02:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.4400001,
@@ -1879,6 +1882,8 @@
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/",
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/"
    ],
    "last_earnings": "2026-11-17",
@@ -1888,7 +1893,7 @@
   },
   "SPGI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SPGI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2041,8 +2046,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.024,
-   "quote_price": 465.43,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 468.73,
+   "quote_observed_at": "2026-12-22T15:02:33+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.8800000999999997,
@@ -2185,7 +2190,7 @@
   },
   "SAN.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SAN.PA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2341,8 +2346,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.175,
-   "quote_price": 97.62,
-   "quote_observed_at": "2026-12-21T16:35:13+00:00",
+   "quote_price": 98.58,
+   "quote_observed_at": "2026-12-22T14:47:37+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -2472,7 +2477,7 @@
   },
   "APP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "APP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2628,8 +2633,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.212,
-   "quote_price": 496.16,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 498.145,
+   "quote_observed_at": "2026-12-22T15:02:47+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.2700000000000005,
@@ -2792,8 +2797,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.53,
-   "quote_price": 105.55,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 107.375,
+   "quote_observed_at": "2026-12-22T15:02:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.11,
@@ -2935,6 +2940,8 @@
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/",
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/",
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/",
+    "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/",
+    "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/",
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/"
    ],
    "last_earnings": "2026-10-21",
@@ -2944,7 +2951,7 @@
   },
   "WKL.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "WKL.AS",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3072,8 +3079,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.194,
-   "quote_price": 95.5,
-   "quote_observed_at": "2026-12-21T16:37:34+00:00",
+   "quote_price": 97.6,
+   "quote_observed_at": "2026-12-22T14:47:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -3203,7 +3210,7 @@
   },
   "MC.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MC.PA",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3331,8 +3338,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.874,
-   "quote_price": 369.8,
-   "quote_observed_at": "2026-12-21T16:37:40+00:00",
+   "quote_price": 368.25,
+   "quote_observed_at": "2026-12-22T14:47:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -3462,7 +3469,7 @@
   },
   "UBER": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "UBER",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3615,8 +3622,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.292,
-   "quote_price": 60.42,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 60.4321,
+   "quote_observed_at": "2026-12-22T15:02:48+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.25,
@@ -3914,8 +3921,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.503,
-   "quote_price": 399.79,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 380.6601,
+   "quote_observed_at": "2026-12-22T15:02:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.2899999500000001,
@@ -4075,6 +4082,7 @@
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
+    "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/"
    ],
    "last_earnings": "2026-12-09",
@@ -4084,7 +4092,7 @@
   },
   "ONON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ONON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4240,8 +4248,8 @@
    "financial_currency": "CHF",
    "currency": "USD",
    "beta": 2.084,
-   "quote_price": 28.5,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 28.06,
+   "quote_observed_at": "2026-12-22T15:02:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.9099996,
@@ -4371,7 +4379,7 @@
   },
   "PFE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PFE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4552,8 +4560,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.312,
-   "quote_price": 26.11,
-   "quote_observed_at": "2026-12-21T21:01:52+00:00",
+   "quote_price": 26.185,
+   "quote_observed_at": "2026-12-22T15:02:55+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.8399997999999997,
@@ -4691,7 +4699,7 @@
   },
   "ROL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ROL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4844,8 +4852,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.684,
-   "quote_price": 37.8,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 37.92,
+   "quote_observed_at": "2026-12-22T15:02:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.8,
@@ -5141,8 +5149,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.843,
-   "quote_price": 89.94,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 89.8,
+   "quote_observed_at": "2026-12-22T15:02:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 12.280000000000001,
@@ -5276,6 +5284,8 @@
     "https://finance.yahoo.com/quote/LULU/key-statistics/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000127/",
+    "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
+    "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
@@ -5521,8 +5531,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.295,
-   "quote_price": 14.14,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 13.67,
+   "quote_observed_at": "2026-12-22T15:02:52+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 12.2,
@@ -5698,6 +5708,8 @@
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/",
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/",
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/",
+    "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/",
+    "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/",
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/"
    ],
    "last_earnings": "2026-12-10",
@@ -5711,7 +5723,7 @@
   },
   "MSFT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MSFT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5864,8 +5876,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.057,
-   "quote_price": 458.76,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 459.72,
+   "quote_observed_at": "2026-12-22T15:02:59+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.08,
@@ -6000,7 +6012,7 @@
   },
   "AAPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AAPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6156,8 +6168,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.071,
-   "quote_price": 342.01,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 343.22,
+   "quote_observed_at": "2026-12-22T15:03:01+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.1400000000000001,
@@ -6320,8 +6332,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.262,
-   "quote_price": 92.78,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 93.4,
+   "quote_observed_at": "2026-12-22T15:03:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.38,
@@ -6457,6 +6469,8 @@
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/",
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
+    "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/",
+    "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/"
    ],
    "last_earnings": "2026-10-27",
@@ -6468,7 +6482,7 @@
   },
   "CVX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CVX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6621,8 +6635,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.486,
-   "quote_price": 204.29,
-   "quote_observed_at": "2026-12-21T21:02:39+00:00",
+   "quote_price": 208.21,
+   "quote_observed_at": "2026-12-22T15:02:58+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.4099999,
@@ -6913,8 +6927,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.711,
-   "quote_price": 317.75,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 294.95,
+   "quote_observed_at": "2026-12-22T15:03:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.78,
@@ -7031,6 +7045,7 @@
     "https://finance.yahoo.com/quote/AMAT/financials/",
     "https://finance.yahoo.com/quote/AMAT/balance-sheet/",
     "https://finance.yahoo.com/quote/AMAT/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
@@ -7238,8 +7253,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.715,
-   "quote_price": 11.41,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 11.36,
+   "quote_observed_at": "2026-12-22T15:01:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.260000000000001,
@@ -7426,6 +7441,8 @@
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/",
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/",
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/",
+    "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/",
+    "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/",
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/"
    ],
    "last_earnings": "2026-12-02",
@@ -7437,7 +7454,7 @@
   },
   "RCAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "RCAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -7590,8 +7607,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.844,
-   "quote_price": 2.5,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 2.425,
+   "quote_observed_at": "2026-12-22T15:03:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 24.959999999999997,
@@ -7874,8 +7891,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.242,
-   "quote_price": 215.97,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 218.93,
+   "quote_observed_at": "2026-12-22T15:03:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.82,
@@ -8054,6 +8071,8 @@
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/",
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/",
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/",
+    "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/",
+    "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/",
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/"
    ],
    "last_earnings": "2026-11-24",
@@ -8170,7 +8189,7 @@
   },
   "GILD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GILD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8323,8 +8342,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.364,
-   "quote_price": 155.66,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 161.82,
+   "quote_observed_at": "2026-12-22T15:03:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.78,
@@ -8459,7 +8478,7 @@
   },
   "AG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8615,8 +8634,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.221,
-   "quote_price": 11.5,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 11.4,
+   "quote_observed_at": "2026-12-22T15:03:05+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -8754,7 +8773,7 @@
   },
   "BABA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BABA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8910,8 +8929,8 @@
    "financial_currency": "CNY",
    "currency": "USD",
    "beta": 0.431,
-   "quote_price": 84.72,
-   "quote_observed_at": "2026-12-21T21:02:34+00:00",
+   "quote_price": 83.61,
+   "quote_observed_at": "2026-12-22T15:03:10+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.67,
@@ -9045,7 +9064,7 @@
   },
   "BYRN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BYRN",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -9198,8 +9217,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.847,
-   "quote_price": 2.75,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 2.65,
+   "quote_observed_at": "2026-12-22T15:03:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.23,
@@ -9329,7 +9348,7 @@
   },
   "FSLR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "FSLR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9482,8 +9501,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.745,
-   "quote_price": 153.15,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 151.74,
+   "quote_observed_at": "2026-12-22T15:03:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 14.280000000000001,
@@ -9628,7 +9647,7 @@
   },
   "SITE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SITE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9784,8 +9803,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.269,
-   "quote_price": 110.91,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 110.53,
+   "quote_observed_at": "2026-12-22T15:00:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 11.05,
@@ -9915,7 +9934,7 @@
   },
   "TSLA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TSLA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10068,8 +10087,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.713,
-   "quote_price": 391.54,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 388.6316,
+   "quote_observed_at": "2026-12-22T15:03:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.95,
@@ -10215,7 +10234,7 @@
   },
   "PG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10368,8 +10387,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.334,
-   "quote_price": 173.06,
-   "quote_observed_at": "2026-12-21T21:02:26+00:00",
+   "quote_price": 174.27,
+   "quote_observed_at": "2026-12-22T15:03:08+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.21,
@@ -10504,7 +10523,7 @@
   },
   "CSGP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CSGP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10657,8 +10676,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.731,
-   "quote_price": 33.13,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 32.49,
+   "quote_observed_at": "2026-12-22T15:02:53+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.5099998,
@@ -10803,7 +10822,7 @@
   },
   "OXY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "OXY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10956,8 +10975,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.201,
-   "quote_price": 50.98,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 52.245,
+   "quote_observed_at": "2026-12-22T15:03:10+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.01,
@@ -11103,7 +11122,7 @@
   },
   "SPCX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SPCX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11234,8 +11253,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 151.77,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 149.39,
+   "quote_observed_at": "2026-12-22T15:03:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.3,
@@ -11341,7 +11360,7 @@
   },
   "REP.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "REP.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11497,8 +11516,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": -0.147,
-   "quote_price": 27.9,
-   "quote_observed_at": "2026-12-21T16:41:49+00:00",
+   "quote_price": 27.98,
+   "quote_observed_at": "2026-12-22T14:47:44+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -11620,7 +11639,7 @@
   },
   "AWK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AWK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11773,8 +11792,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.518,
-   "quote_price": 151.5,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 153.48,
+   "quote_observed_at": "2026-12-22T15:03:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 10.5900005,
@@ -12072,8 +12091,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.396,
-   "quote_price": 174.9,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 159.9506,
+   "quote_observed_at": "2026-12-22T15:03:21+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.79,
@@ -12262,6 +12281,8 @@
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/",
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/",
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/",
+    "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/",
+    "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/",
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/"
    ],
    "last_earnings": "2026-12-01",
@@ -12273,7 +12294,7 @@
   },
   "AR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12426,8 +12447,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.52,
-   "quote_price": 32.76,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 33.69781,
+   "quote_observed_at": "2026-12-22T15:03:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.9600000000000004,
@@ -12573,7 +12594,7 @@
   },
   "DVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "DVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12726,8 +12747,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.528,
-   "quote_price": 42.06,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 43.04,
+   "quote_observed_at": "2026-12-22T15:03:20+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.2800000000000002,
@@ -12872,7 +12893,7 @@
   },
   "CNX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CNX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13028,8 +13049,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.603,
-   "quote_price": 33.21,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 33.96,
+   "quote_observed_at": "2026-12-22T15:03:05+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 17.860001,
@@ -13167,7 +13188,7 @@
   },
   "MRNA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MRNA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13320,8 +13341,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.123,
-   "quote_price": 245.66,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 248.07,
+   "quote_observed_at": "2026-12-22T15:03:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.0100005,
@@ -13459,7 +13480,7 @@
   },
   "BNTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BNTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13615,8 +13636,8 @@
    "financial_currency": "EUR",
    "currency": "USD",
    "beta": 1.294,
-   "quote_price": 84.43,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 84.26,
+   "quote_observed_at": "2026-12-22T15:03:15+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.94,
@@ -13754,7 +13775,7 @@
   },
   "INTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "INTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13910,8 +13931,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.437,
-   "quote_price": 59.2,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 55.535,
+   "quote_observed_at": "2026-12-22T15:03:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.37,
@@ -14041,7 +14062,7 @@
   },
   "CRWV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CRWV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14194,8 +14215,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 54.86,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 52.86,
+   "quote_observed_at": "2026-12-22T15:03:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 30.629998000000004,
@@ -14326,7 +14347,7 @@
   },
   "NBIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "NBIS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14507,8 +14528,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.659,
-   "quote_price": 99.37,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 94.47,
+   "quote_observed_at": "2026-12-22T15:03:26+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 21.620001,
@@ -14646,7 +14667,7 @@
   },
   "OPEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "OPEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14799,8 +14820,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 3.864,
-   "quote_price": 1.15,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 1.12,
+   "quote_observed_at": "2026-12-22T15:03:26+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 27.650000000000002,
@@ -14971,8 +14992,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.315,
-   "quote_price": 161.18,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 160.235,
+   "quote_observed_at": "2026-12-22T15:03:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.029999999000000003,
@@ -15108,6 +15129,8 @@
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/",
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/",
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/",
+    "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/",
+    "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/",
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/"
    ],
    "last_earnings": null,
@@ -15117,7 +15140,7 @@
   },
   "TEM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TEM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15295,8 +15318,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 3.698,
-   "quote_price": 71.22,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 69.81,
+   "quote_observed_at": "2026-12-22T15:03:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 25.46,
@@ -15443,7 +15466,7 @@
   },
   "ISRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ISRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15596,8 +15619,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.426,
-   "quote_price": 429.9,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 432.34,
+   "quote_observed_at": "2026-12-22T15:03:20+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.1300000999999997,
@@ -15736,7 +15759,7 @@
   },
   "VST": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "VST",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15889,8 +15912,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.399,
-   "quote_price": 148.9,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 146.715,
+   "quote_observed_at": "2026-12-22T15:03:16+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.1300000000000003,
@@ -16033,7 +16056,7 @@
   },
   "SE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16190,7 +16213,7 @@
    "currency": "USD",
    "beta": 1.557,
    "quote_price": 75.74,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_observed_at": "2026-12-22T15:03:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.15,
@@ -16320,7 +16343,7 @@
   },
   "UNH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "UNH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16473,8 +16496,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.557,
-   "quote_price": 348.73,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 347.75,
+   "quote_observed_at": "2026-12-22T15:03:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.55,
@@ -16617,7 +16640,7 @@
   },
   "CMCSA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CMCSA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16770,8 +16793,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.66,
-   "quote_price": 26.23,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 26.545,
+   "quote_observed_at": "2026-12-22T15:03:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.8199999,
@@ -16917,7 +16940,7 @@
   },
   "NVO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "NVO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17073,8 +17096,8 @@
    "financial_currency": "DKK",
    "currency": "USD",
    "beta": 0.345,
-   "quote_price": 38.14,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 38.7099,
+   "quote_observed_at": "2026-12-22T15:03:25+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.17999995,
@@ -17204,7 +17227,7 @@
   },
   "META": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "META",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17357,8 +17380,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.258,
-   "quote_price": 722.49,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 726.65,
+   "quote_observed_at": "2026-12-22T15:03:27+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.6800001,
@@ -17656,8 +17679,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.353,
-   "quote_price": 130.73,
-   "quote_observed_at": "2026-12-21T21:01:47+00:00",
+   "quote_price": 131.54,
+   "quote_observed_at": "2026-12-22T15:03:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.4199998999999999,
@@ -17800,6 +17823,7 @@
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
+    "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/"
    ],
    "last_earnings": "2026-11-17",
@@ -17809,7 +17833,7 @@
   },
   "PEP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PEP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17965,8 +17989,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.305,
-   "quote_price": 136.83,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 138.11,
+   "quote_observed_at": "2026-12-22T15:03:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.41,
@@ -18104,7 +18128,7 @@
   },
   "BSX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BSX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18282,8 +18306,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.556,
-   "quote_price": 45.54,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 46.13,
+   "quote_observed_at": "2026-12-22T15:03:32+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.15,
@@ -18428,7 +18452,7 @@
   },
   "WIX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "WIX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18584,8 +18608,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.063,
-   "quote_price": 57.8,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 57.75,
+   "quote_observed_at": "2026-12-22T15:02:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 18.990000000000002,
@@ -18715,7 +18739,7 @@
   },
   "GRAB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GRAB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18871,8 +18895,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.797,
-   "quote_price": 2.69,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 2.675,
+   "quote_observed_at": "2026-12-22T15:03:35+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.81,
@@ -19010,7 +19034,7 @@
   },
   "NOW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "NOW",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19163,8 +19187,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.019,
-   "quote_price": 78.59,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 78.05,
+   "quote_observed_at": "2026-12-22T15:03:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.5,
@@ -19309,7 +19333,7 @@
   },
   "MCD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MCD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19462,8 +19486,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.399,
-   "quote_price": 281.54,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 284.42,
+   "quote_observed_at": "2026-12-22T15:03:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.7500000000000002,
@@ -19601,7 +19625,7 @@
   },
   "TTD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TTD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19754,8 +19778,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.951,
-   "quote_price": 15.29,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 15.55,
+   "quote_observed_at": "2026-12-22T15:03:33+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 18.93,
@@ -19902,7 +19926,7 @@
   },
   "NKE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "NKE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -20055,8 +20079,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.031,
-   "quote_price": 32.39,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 32.11,
+   "quote_observed_at": "2026-12-22T15:03:36+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.9899994,
@@ -20203,7 +20227,7 @@
   },
   "ZTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ZTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20356,8 +20380,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.658,
-   "quote_price": 81.68,
-   "quote_observed_at": "2026-12-21T21:03:26+00:00",
+   "quote_price": 82.8629,
+   "quote_observed_at": "2026-12-22T15:03:15+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.83,
@@ -20495,7 +20519,7 @@
   },
   "IBST.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "IBST.L",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -20623,8 +20647,8 @@
    "financial_currency": "GBP",
    "currency": "GBp",
    "beta": 0.849,
-   "quote_price": 68.75,
-   "quote_observed_at": "2026-12-21T16:35:21+00:00",
+   "quote_price": 69.4006,
+   "quote_observed_at": "2026-12-22T14:46:21+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -20754,7 +20778,7 @@
   },
   "NFLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "NFLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20907,8 +20931,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.59,
-   "quote_price": 63.07,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 63.365,
+   "quote_observed_at": "2026-12-22T15:03:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.26,
@@ -21054,7 +21078,7 @@
   },
   "AMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21210,8 +21234,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.573,
-   "quote_price": 504.94,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 465.0546,
+   "quote_observed_at": "2026-12-22T15:03:41+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.73,
@@ -21349,7 +21373,7 @@
   },
   "GOOGL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GOOGL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21502,8 +21526,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.197,
-   "quote_price": 290.16,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 288.15,
+   "quote_observed_at": "2026-12-22T15:03:41+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.49,
@@ -21641,7 +21665,7 @@
   },
   "INTU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "INTU",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -21794,8 +21818,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.978,
-   "quote_price": 276.47,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 279.495,
+   "quote_observed_at": "2026-12-22T15:03:39+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.09,
@@ -21938,7 +21962,7 @@
   },
   "CLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22094,8 +22118,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.48,
-   "quote_price": 104.45,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 106.37,
+   "quote_observed_at": "2026-12-22T15:03:42+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.2100004,
@@ -22386,8 +22410,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": -0.015,
-   "quote_price": 30.07,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 30.68,
+   "quote_observed_at": "2026-12-22T15:03:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.520000000000001,
@@ -22533,6 +22557,8 @@
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/",
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/",
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/",
+    "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/",
+    "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/",
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/"
    ],
    "last_earnings": "2026-12-17",
@@ -22544,7 +22570,7 @@
   },
   "O": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "O",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22697,8 +22723,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.624,
-   "quote_price": 58.23,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 58.678,
+   "quote_observed_at": "2026-12-22T15:03:43+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.4099998000000005,
@@ -22998,8 +23024,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.073,
-   "quote_price": 19.69,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 20.17,
+   "quote_observed_at": "2026-12-22T15:03:11+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 28.660000000000004,
@@ -23186,6 +23212,8 @@
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926012501/",
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926039303/",
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926012501/",
+    "https://www.sec.gov/Archives/edgar/data/1113809/000143774926039303/",
+    "https://www.sec.gov/Archives/edgar/data/1113809/000143774926012501/",
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926039303/"
    ],
    "last_earnings": "2026-12-03",
@@ -23198,7 +23226,7 @@
   },
   "BKNG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BKNG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23351,8 +23379,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.138,
-   "quote_price": 151.25,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 152.17,
+   "quote_observed_at": "2026-12-22T15:03:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.15,
@@ -23495,7 +23523,7 @@
   },
   "MO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23648,8 +23676,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.469,
-   "quote_price": 75.8,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 76.16,
+   "quote_observed_at": "2026-12-22T15:04:19+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.26,
@@ -23792,7 +23820,7 @@
   },
   "SMCI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SMCI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23945,8 +23973,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.27,
-   "quote_price": 26.45,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 25.4551,
+   "quote_observed_at": "2026-12-22T15:04:48+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 16.09,
@@ -24084,7 +24112,7 @@
   },
   "CEG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CEG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24240,8 +24268,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.154,
-   "quote_price": 280.73,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 279.87,
+   "quote_observed_at": "2026-12-22T15:03:55+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.66,
@@ -24379,7 +24407,7 @@
   },
   "CSCO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CSCO",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -24535,8 +24563,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.014,
-   "quote_price": 131.5,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 130.465,
+   "quote_observed_at": "2026-12-22T15:04:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.8399999999999999,
@@ -24666,7 +24694,7 @@
   },
   "HIMS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "HIMS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24819,8 +24847,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.639,
-   "quote_price": 13.5,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 13.645,
+   "quote_observed_at": "2026-12-22T15:04:10+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 27.939999999999998,
@@ -24967,7 +24995,7 @@
   },
   "MNDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MNDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25123,8 +25151,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.105,
-   "quote_price": 66.14,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 66.74,
+   "quote_observed_at": "2026-12-22T15:03:21+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 11.66,
@@ -25262,7 +25290,7 @@
   },
   "NRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "NRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25415,8 +25443,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.194,
-   "quote_price": 109.08,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 106.77,
+   "quote_observed_at": "2026-12-22T15:03:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.95,
@@ -25561,7 +25589,7 @@
   },
   "TTWO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TTWO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25714,8 +25742,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.823,
-   "quote_price": 209.97,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 210.0,
+   "quote_observed_at": "2026-12-22T15:04:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.6199998,
@@ -25861,7 +25889,7 @@
   },
   "B": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "B",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26017,8 +26045,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.199,
-   "quote_price": 35.01,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 35.04,
+   "quote_observed_at": "2026-12-22T15:03:51+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -26308,8 +26336,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 7.76,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 7.535,
+   "quote_observed_at": "2026-12-22T15:04:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.3100004,
@@ -26468,6 +26496,8 @@
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/",
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/",
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/",
+    "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/",
+    "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/",
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/"
    ],
    "last_earnings": "2026-11-11",
@@ -26479,7 +26509,7 @@
   },
   "FNV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "FNV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26635,8 +26665,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.861,
-   "quote_price": 251.72,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 253.4,
+   "quote_observed_at": "2026-12-22T15:04:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -26774,7 +26804,7 @@
   },
   "FICO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "FICO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26927,8 +26957,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.329,
-   "quote_price": 614.04,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 616.73,
+   "quote_observed_at": "2026-12-22T15:03:58+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 13.99,
@@ -27072,7 +27102,7 @@
   },
   "GDDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GDDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27225,8 +27255,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.974,
-   "quote_price": 101.27,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 102.75,
+   "quote_observed_at": "2026-12-22T15:04:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.48,
@@ -27524,8 +27554,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.213,
-   "quote_price": 32.26,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 32.44,
+   "quote_observed_at": "2026-12-22T15:04:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.79,
@@ -27658,6 +27688,8 @@
     "https://finance.yahoo.com/quote/GEN/financials/",
     "https://finance.yahoo.com/quote/GEN/balance-sheet/",
     "https://finance.yahoo.com/quote/GEN/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/849399/000084939926000017/",
+    "https://www.sec.gov/Archives/edgar/data/849399/000084939926000083/",
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000017/",
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000083/",
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000017/",
@@ -27873,8 +27905,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.46,
-   "quote_price": 800.0,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 763.49,
+   "quote_observed_at": "2026-12-22T15:04:27+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.16,
@@ -28043,6 +28075,8 @@
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
+    "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
+    "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/"
    ],
    "last_earnings": "2026-12-17",
@@ -28052,7 +28086,7 @@
   },
   "TPR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TPR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28208,8 +28242,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.408,
-   "quote_price": 123.14,
-   "quote_observed_at": "2026-12-21T21:03:00+00:00",
+   "quote_price": 122.85,
+   "quote_observed_at": "2026-12-22T15:03:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.58,
@@ -28347,7 +28381,7 @@
   },
   "ALM.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ALM.MC",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -28503,8 +28537,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.076,
-   "quote_price": 10.56,
-   "quote_observed_at": "2026-12-21T16:35:08+00:00",
+   "quote_price": 10.64,
+   "quote_observed_at": "2026-12-22T14:25:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -28626,7 +28660,7 @@
   },
   "ELE.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ELE.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28782,8 +28816,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.5,
-   "quote_price": 43.42,
-   "quote_observed_at": "2026-12-21T16:35:08+00:00",
+   "quote_price": 43.95,
+   "quote_observed_at": "2026-12-22T14:48:19+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -28913,7 +28947,7 @@
   },
   "LMT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "LMT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29069,8 +29103,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.099,
-   "quote_price": 609.81,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 614.065,
+   "quote_observed_at": "2026-12-22T15:04:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.6500000000000001,
@@ -29208,7 +29242,7 @@
   },
   "OKLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "OKLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29364,8 +29398,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.363,
-   "quote_price": 21.88,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 20.9157,
+   "quote_observed_at": "2026-12-22T15:04:29+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 20.79,
@@ -29503,7 +29537,7 @@
   },
   "TEAM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TEAM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29656,8 +29690,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.211,
-   "quote_price": 129.55,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 128.32,
+   "quote_observed_at": "2026-12-22T15:04:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.0,
@@ -29804,7 +29838,7 @@
   },
   "ALC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ALC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29960,8 +29994,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.676,
-   "quote_price": 76.8,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 77.775,
+   "quote_observed_at": "2026-12-22T15:03:43+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -30095,7 +30129,7 @@
   },
   "CAE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CAE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30251,8 +30285,8 @@
    "financial_currency": "CAD",
    "currency": "USD",
    "beta": 0.939,
-   "quote_price": 29.86,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 29.83,
+   "quote_observed_at": "2026-12-22T15:03:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -30390,7 +30424,7 @@
   },
   "DLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "DLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30546,8 +30580,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.864,
-   "quote_price": 12.83,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 12.77,
+   "quote_observed_at": "2026-12-22T15:03:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 13.469999999999999,
@@ -30838,8 +30872,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.249,
-   "quote_price": 136.43,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 132.92,
+   "quote_observed_at": "2026-12-22T15:03:11+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 10.97,
@@ -30998,6 +31032,8 @@
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026036900/",
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026073034/",
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026036900/",
+    "https://www.sec.gov/Archives/edgar/data/1289308/000162828026073034/",
+    "https://www.sec.gov/Archives/edgar/data/1289308/000162828026036900/",
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026073034/"
    ],
    "last_earnings": "2026-11-11",
@@ -31009,7 +31045,7 @@
   },
   "GIB-A.TO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GIB-A.TO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31165,16 +31201,16 @@
    "financial_currency": "CAD",
    "currency": "CAD",
    "beta": 0.151,
-   "quote_price": 120.1,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 120.41,
+   "quote_observed_at": "2026-12-22T15:03:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
-    "days_to_cover": 6.6,
-    "shares": 4449674.0,
-    "prior_month_shares": 4878406.0,
-    "settlement_date": "2026-11-16",
-    "change_pct": -8.788362428219376,
+    "days_to_cover": 5.36,
+    "shares": 3423559.0,
+    "prior_month_shares": 4449674.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -23.060453417486315,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -31296,7 +31332,7 @@
   },
   "INMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "INMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31453,7 +31489,7 @@
    "currency": "USD",
    "beta": 1.94,
    "quote_price": 12.14,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_observed_at": "2026-12-22T14:59:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.45,
@@ -31744,8 +31780,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.655,
-   "quote_price": 32.61,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 31.975,
+   "quote_observed_at": "2026-12-22T15:04:01+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 19.459999,
@@ -31912,6 +31948,8 @@
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000013/",
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/",
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000013/",
+    "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/",
+    "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000013/",
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/"
    ],
    "last_earnings": "2026-11-12",
@@ -31924,7 +31962,7 @@
   },
   "CAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32077,8 +32115,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.654,
-   "quote_price": 581.44,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 568.65,
+   "quote_observed_at": "2026-12-22T15:03:55+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.52,
@@ -32223,7 +32261,7 @@
   },
   "PAYX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PAYX",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -32376,8 +32414,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.777,
-   "quote_price": 107.46,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 108.69,
+   "quote_observed_at": "2026-12-22T15:04:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.370000000000001,
@@ -32512,7 +32550,7 @@
   },
   "SSD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SSD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32665,8 +32703,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.339,
-   "quote_price": 181.94,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 181.43,
+   "quote_observed_at": "2026-12-22T15:04:30+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.61,
@@ -32809,7 +32847,7 @@
   },
   "PTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32962,8 +33000,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.901,
-   "quote_price": 196.57,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 196.83,
+   "quote_observed_at": "2026-12-22T15:04:25+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.0900003,
@@ -33107,7 +33145,7 @@
   },
   "CPAY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CPAY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33285,8 +33323,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.871,
-   "quote_price": 458.63,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 464.0999,
+   "quote_observed_at": "2026-12-22T15:04:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.8999999999999995,
@@ -33431,7 +33469,7 @@
   },
   "SSNC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SSNC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33584,8 +33622,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.031,
-   "quote_price": 81.28,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 81.495,
+   "quote_observed_at": "2026-12-22T15:04:14+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.5,
@@ -33720,7 +33758,7 @@
   },
   "RMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "RMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33873,8 +33911,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.739,
-   "quote_price": 241.25,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 240.79,
+   "quote_observed_at": "2026-12-22T15:03:01+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.659999599999999,
@@ -34170,8 +34208,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.551,
-   "quote_price": 198.4,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 195.1,
+   "quote_observed_at": "2026-12-22T15:04:16+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.1799998,
@@ -34358,6 +34396,8 @@
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/",
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/",
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/",
+    "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/",
+    "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/",
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/"
    ],
    "last_earnings": "2026-12-01",
@@ -34367,7 +34407,7 @@
   },
   "ROK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ROK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34520,8 +34560,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.529,
-   "quote_price": 398.02,
-   "quote_observed_at": "2026-12-21T21:01:59+00:00",
+   "quote_price": 394.39,
+   "quote_observed_at": "2026-12-22T15:04:20+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.74,
@@ -34657,7 +34697,7 @@
   },
   "VOW3.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "VOW3.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34838,8 +34878,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.95,
-   "quote_price": 67.3,
-   "quote_observed_at": "2026-12-21T16:36:43+00:00",
+   "quote_price": 68.66,
+   "quote_observed_at": "2026-12-22T14:49:12+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -34973,7 +35013,7 @@
   },
   "MKC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MKC",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -35126,8 +35166,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.652,
-   "quote_price": 45.56,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 46.4,
+   "quote_observed_at": "2026-12-22T15:04:20+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
@@ -35256,7 +35296,7 @@
   },
   "ANT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ANT",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -35359,8 +35399,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 148.5,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 142.265,
+   "quote_observed_at": "2026-12-22T15:03:51+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.52,
@@ -35461,7 +35501,7 @@
   },
   "MELI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MELI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35639,8 +35679,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.393,
-   "quote_price": 1488.75,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 1511.605,
+   "quote_observed_at": "2026-12-22T15:04:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.6800001,
@@ -35785,7 +35825,7 @@
   },
   "ADT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ADT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35938,8 +35978,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.958,
-   "quote_price": 9.95,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 9.955,
+   "quote_observed_at": "2026-12-22T15:03:36+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.79,
@@ -36085,7 +36125,7 @@
   },
   "ALLE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ALLE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36238,8 +36278,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.808,
-   "quote_price": 180.44,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 180.61,
+   "quote_observed_at": "2026-12-22T15:01:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.7,
@@ -36535,8 +36575,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.021,
-   "quote_price": 42.95,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 42.805,
+   "quote_observed_at": "2026-12-22T15:04:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.0599998,
@@ -36722,6 +36762,8 @@
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026007648/",
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026070789/",
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026007648/",
+    "https://www.sec.gov/Archives/edgar/data/1786842/000162828026070789/",
+    "https://www.sec.gov/Archives/edgar/data/1786842/000162828026007648/",
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026070789/"
    ],
    "last_earnings": "2026-11-05",
@@ -36731,7 +36773,7 @@
   },
   "VIS.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "VIS.MC",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -36859,8 +36901,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.121,
-   "quote_price": 52.5,
-   "quote_observed_at": "2026-12-21T16:35:08+00:00",
+   "quote_price": 53.7,
+   "quote_observed_at": "2026-12-22T14:46:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -36982,7 +37024,7 @@
   },
   "JD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "JD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37138,8 +37180,8 @@
    "financial_currency": "CNY",
    "currency": "USD",
    "beta": 0.279,
-   "quote_price": 26.25,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 26.55,
+   "quote_observed_at": "2026-12-22T15:04:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.68,
@@ -37281,7 +37323,7 @@
   },
   "BIDU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BIDU",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37437,8 +37479,8 @@
    "financial_currency": "CNY",
    "currency": "USD",
    "beta": 0.625,
-   "quote_price": 63.15,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 62.43,
+   "quote_observed_at": "2026-12-22T15:04:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.83,
@@ -37568,7 +37610,7 @@
   },
   "FPS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "FPS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37696,8 +37738,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 25.54,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 24.419,
+   "quote_observed_at": "2026-12-22T15:04:27+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.43,
@@ -37964,8 +38006,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.813,
-   "quote_price": 120.98,
-   "quote_observed_at": "2026-12-21T21:04:06+00:00",
+   "quote_price": 117.43,
+   "quote_observed_at": "2026-12-22T15:04:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.5999999,
@@ -38098,6 +38140,8 @@
     "https://finance.yahoo.com/quote/ORCL/financials/",
     "https://finance.yahoo.com/quote/ORCL/balance-sheet/",
     "https://finance.yahoo.com/quote/ORCL/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/",
     "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
     "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/",
     "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
@@ -38291,8 +38335,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 91.85,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 85.695,
+   "quote_observed_at": "2026-12-22T15:04:52+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.12,
@@ -38462,6 +38506,8 @@
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/",
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/",
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/",
+    "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/",
+    "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/",
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/"
    ],
    "last_earnings": null,
@@ -38474,7 +38520,7 @@
   },
   "APLD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "APLD",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -38652,8 +38698,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 5.569,
-   "quote_price": 11.38,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 10.7799,
+   "quote_observed_at": "2026-12-22T15:03:49+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 26.27,
@@ -38667,9 +38713,9 @@
    "dividends_basis": "CASH_FLOW_STATEMENT",
    "cash_dividend_per_listed_share": null,
    "earnings": {
-    "date": "2027-01-06",
+    "date": "2027-01-07",
     "date_end": null,
-    "estimated": true,
+    "estimated": false,
     "source": "YAHOO"
    },
    "shares_basis": "SEC_COVER_PAGE",
@@ -38799,7 +38845,7 @@
   },
   "COHR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "COHR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38952,8 +38998,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.164,
-   "quote_price": 284.54,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 248.92,
+   "quote_observed_at": "2026-12-22T15:04:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.9699997,
@@ -39091,7 +39137,7 @@
   },
   "AMGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AMGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39244,8 +39290,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.417,
-   "quote_price": 470.13,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 474.17,
+   "quote_observed_at": "2026-12-22T15:03:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.75,
@@ -39388,7 +39434,7 @@
   },
   "ASTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "ASTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39541,8 +39587,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.942,
-   "quote_price": 32.83,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 30.3586,
+   "quote_observed_at": "2026-12-22T15:03:50+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 25.319999999999997,
@@ -39689,7 +39735,7 @@
   },
   "AWR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AWR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -39845,8 +39891,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.519,
-   "quote_price": 87.38,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 87.64,
+   "quote_observed_at": "2026-12-22T15:00:01+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.93,
@@ -39976,7 +40022,7 @@
   },
   "CDE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CDE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40129,8 +40175,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.438,
-   "quote_price": 12.5,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 12.25,
+   "quote_observed_at": "2026-12-22T15:03:51+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.9499998,
@@ -40280,7 +40326,7 @@
   },
   "DT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "DT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40433,8 +40479,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.795,
-   "quote_price": 51.57,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 51.275,
+   "quote_observed_at": "2026-12-22T15:04:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.829999999999999,
@@ -40580,7 +40626,7 @@
   },
   "GEHC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GEHC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40733,8 +40779,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.682,
-   "quote_price": 77.82,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 78.71,
+   "quote_observed_at": "2026-12-22T15:04:04+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.5700002,
@@ -40877,7 +40923,7 @@
   },
   "INGR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "INGR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41030,8 +41076,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.64,
-   "quote_price": 84.42,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 85.595,
+   "quote_observed_at": "2026-12-22T15:04:03+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.55,
@@ -41166,7 +41212,7 @@
   },
   "LUNR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "LUNR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41319,8 +41365,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.889,
-   "quote_price": 11.2,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 10.64,
+   "quote_observed_at": "2026-12-22T15:04:18+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 24.4,
@@ -41467,7 +41513,7 @@
   },
   "MP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41620,8 +41666,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.108,
-   "quote_price": 35.83,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 39.9201,
+   "quote_observed_at": "2026-12-22T15:04:25+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 22.16,
@@ -41766,7 +41812,7 @@
   },
   "PTON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PTON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41919,8 +41965,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.427,
-   "quote_price": 5.93,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 5.915,
+   "quote_observed_at": "2026-12-22T15:04:23+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 13.04,
@@ -42066,7 +42112,7 @@
   },
   "REGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "REGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42219,8 +42265,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.082,
-   "quote_price": 1029.86,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 1037.17,
+   "quote_observed_at": "2026-12-22T15:04:17+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.8099999,
@@ -42367,7 +42413,7 @@
   },
   "RHM.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "RHM.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42523,8 +42569,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": 0.549,
-   "quote_price": 791.5,
-   "quote_observed_at": "2026-12-21T16:37:34+00:00",
+   "quote_price": 801.9,
+   "quote_observed_at": "2026-12-22T14:49:22+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -42650,7 +42696,7 @@
   },
   "RKLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "RKLB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42803,8 +42849,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 3.157,
-   "quote_price": 61.12,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 57.42,
+   "quote_observed_at": "2026-12-22T15:04:41+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 7.76,
@@ -42949,7 +42995,7 @@
   },
   "SNAP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SNAP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43102,8 +43148,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.205,
-   "quote_price": 5.81,
-   "quote_observed_at": "2026-12-21T21:03:12+00:00",
+   "quote_price": 5.835,
+   "quote_observed_at": "2026-12-22T15:04:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.98,
@@ -43241,7 +43287,7 @@
   },
   "SZU.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SZU.DE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -43422,8 +43468,8 @@
    "financial_currency": "EUR",
    "currency": "EUR",
    "beta": -0.23,
-   "quote_price": 10.82,
-   "quote_observed_at": "2026-12-21T16:35:13+00:00",
+   "quote_price": 10.72,
+   "quote_observed_at": "2026-12-22T14:44:58+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": null,
@@ -43553,7 +43599,7 @@
   },
   "VG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "VG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43706,8 +43752,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 11.17,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 11.47,
+   "quote_observed_at": "2026-12-22T15:04:40+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 71.440005,
@@ -43852,7 +43898,7 @@
   },
   "VRTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "VRTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44005,8 +44051,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.309,
-   "quote_price": 524.14,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 517.28,
+   "quote_observed_at": "2026-12-22T15:04:53+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.74,
@@ -44151,7 +44197,7 @@
   },
   "IREN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "IREN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44304,8 +44350,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 4.426,
-   "quote_price": 13.5,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 12.575,
+   "quote_observed_at": "2026-12-22T15:04:19+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 31.680000000000003,
@@ -44452,7 +44498,7 @@
   },
   "PYPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PYPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44605,8 +44651,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.282,
-   "quote_price": 55.42,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 55.47,
+   "quote_observed_at": "2026-12-22T15:04:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.9,
@@ -44745,7 +44791,7 @@
   },
   "CBRS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CBRS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44901,8 +44947,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": null,
-   "quote_price": 141.38,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 129.24,
+   "quote_observed_at": "2026-12-22T15:03:59+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 16.11,
@@ -45177,8 +45223,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.981,
-   "quote_price": 53.65,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 54.18,
+   "quote_observed_at": "2026-12-22T15:03:36+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 8.709999999999999,
@@ -45364,6 +45410,8 @@
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/",
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/",
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/",
+    "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/",
+    "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/",
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/"
    ],
    "last_earnings": null,
@@ -45376,7 +45424,7 @@
   },
   "AAOI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "AAOI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -45529,8 +45577,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 4.107,
-   "quote_price": 34.4,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 31.37,
+   "quote_observed_at": "2026-12-22T15:03:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 23.0,
@@ -45675,7 +45723,7 @@
   },
   "TTMI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "TTMI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -45831,8 +45879,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 2.309,
-   "quote_price": 74.77,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 69.8774,
+   "quote_observed_at": "2026-12-22T15:04:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.98,
@@ -45970,7 +46018,7 @@
   },
   "BIRK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "BIRK",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -46126,8 +46174,8 @@
    "financial_currency": "EUR",
    "currency": "USD",
    "beta": 1.167,
-   "quote_price": 26.92,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 26.885,
+   "quote_observed_at": "2026-12-22T15:03:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 12.189999,
@@ -46249,7 +46297,7 @@
   },
   "CROX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "CROX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -46427,8 +46475,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.457,
-   "quote_price": 144.07,
-   "quote_observed_at": "2026-12-21T21:00:01+00:00",
+   "quote_price": 144.28,
+   "quote_observed_at": "2026-12-22T15:03:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.45,
@@ -46566,7 +46614,7 @@
   },
   "DECK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "DECK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -46719,8 +46767,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.089,
-   "quote_price": 75.68,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 74.94,
+   "quote_observed_at": "2026-12-22T15:04:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 9.15,
@@ -46858,7 +46906,7 @@
   },
   "HCA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "HCA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47011,8 +47059,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.08,
-   "quote_price": 492.43,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 497.485,
+   "quote_observed_at": "2026-12-22T15:04:09+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 3.34,
@@ -47149,7 +47197,7 @@
   },
   "MOH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "MOH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47302,8 +47350,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.728,
-   "quote_price": 220.09,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 219.635,
+   "quote_observed_at": "2026-12-22T15:04:06+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 6.16,
@@ -47449,7 +47497,7 @@
   },
   "PAYC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "PAYC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47602,8 +47650,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.749,
-   "quote_price": 241.71,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 244.53,
+   "quote_observed_at": "2026-12-22T15:03:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 5.92,
@@ -47748,7 +47796,7 @@
   },
   "SFM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "SFM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47904,8 +47952,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.785,
-   "quote_price": 47.91,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 48.275,
+   "quote_observed_at": "2026-12-22T15:04:31+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 13.08,
@@ -48043,7 +48091,7 @@
   },
   "VEEV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "VEEV",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -48199,8 +48247,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.923,
-   "quote_price": 268.92,
-   "quote_observed_at": "2026-12-21T21:00:03+00:00",
+   "quote_price": 270.34,
+   "quote_observed_at": "2026-12-22T15:04:34+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.4400001000000002,
@@ -48516,8 +48564,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.998,
-   "quote_price": 87.75,
-   "quote_observed_at": "2026-12-21T21:00:00+00:00",
+   "quote_price": 87.84,
+   "quote_observed_at": "2026-12-22T15:04:56+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.3699999,
@@ -48703,6 +48751,8 @@
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/",
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/",
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/",
+    "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/",
+    "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/",
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/"
    ],
    "last_earnings": null,
@@ -48716,7 +48766,7 @@
   },
   "LYB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "LYB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -48869,8 +48919,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 0.371,
-   "quote_price": 47.3,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 47.33,
+   "quote_observed_at": "2026-12-22T15:04:18+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 4.5,
@@ -49007,7 +49057,7 @@
   },
   "GAW.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "GAW.L",
    "financial_period": "2026-05-31",
    "period_ends": [
@@ -49136,7 +49186,7 @@
    "currency": "GBp",
    "beta": 0.889,
    "quote_price": 14790.0,
-   "quote_observed_at": "2026-12-21T16:35:24+00:00",
+   "quote_observed_at": "2026-12-22T14:47:54+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -49250,7 +49300,7 @@
   },
   "3750.HK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-22T04:44:37.069130+00:00",
+   "fetched_at": "2026-12-22T15:04:59.524780+00:00",
    "symbol": "3750.HK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -49406,8 +49456,8 @@
    "financial_currency": "CNY",
    "currency": "HKD",
    "beta": 0.584,
-   "quote_price": 303.4,
-   "quote_observed_at": "2026-12-22T03:59:46+00:00",
+   "quote_price": 300.6,
+   "quote_observed_at": "2026-12-22T08:08:06+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -49682,8 +49732,8 @@
    "financial_currency": "USD",
    "currency": "USD",
    "beta": 1.322,
-   "quote_price": 28.1,
-   "quote_observed_at": "2026-12-21T21:00:02+00:00",
+   "quote_price": 28.03,
+   "quote_observed_at": "2026-12-22T15:03:46+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 12.0699994,
@@ -49816,6 +49866,8 @@
     "https://finance.yahoo.com/quote/CHWY/financials/",
     "https://finance.yahoo.com/quote/CHWY/balance-sheet/",
     "https://finance.yahoo.com/quote/CHWY/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/",
+    "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/",
     "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/",
     "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/",
     "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/",
