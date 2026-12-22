@@ -1,0 +1,50 @@
+{
+  "ticker": "RFIL",
+  "sigla": "RFI",
+  "empresa": "RF Industries, Ltd.",
+  "periodo": "T4 FY26 (oct. 2026)",
+  "color": "#2E8B57",
+  "reaccion": {"cambio": "−7,0 %", "tono": "neg", "detalle": "US$ 8,95 → 8,32 el 22 dic. (sesión en curso; mínimo 6,65)"},
+  "titular": "RF Industries T4 FY26: ventas récord +10 % y BPA ×23,",
+  "giro": "pero el BPA es un crédito fiscal: el ajustado no crece y el margen cae",
+  "titulo_resultados": "Resultados T4 FY26",
+  "resultados": [
+    {"icono": "ingresos", "nombre": "Ventas", "valor": "US$ 24,9 M", "var": "+10%", "tono": "pos"},
+    {"icono": "margen", "nombre": "Margen bruto", "detalle": "más sistemas de refrigeración", "valor": "33,1 %", "var": "−3,7 pp", "tono": "neg"},
+    {"icono": "beneficio", "nombre": "BPA GAAP", "detalle": "incl. crédito fiscal de US$ 3,7 M", "valor": "US$ 0,46", "var": "×23", "tono": "neu"},
+    {"icono": "acciones", "nombre": "BPA ajustado", "valor": "US$ 0,20", "var": "0%", "tono": "neu"},
+    {"icono": "margen", "nombre": "EBITDA ajustado", "valor": "US$ 2,6 M", "var": "+1%", "tono": "neu"},
+    {"icono": "cartera", "nombre": "Cartera de pedidos", "detalle": "18,6 M en T3; 16,6 M a 21 dic.", "valor": "US$ 17,1 M", "var": "+10%", "tono": "neu"},
+    {"icono": "caja", "nombre": "Caja neta", "detalle": "caja − línea de crédito, 31 oct.", "valor": "US$ 6,1 M", "var": "vs −2,8 M", "tono": "pos"}
+  ],
+  "guia": {
+    "titulo": "Guía FY27",
+    "filas": [
+      {"icono": "ingresos", "nombre": "Ventas FY27", "valor": "sin cifra"},
+      {"icono": "beneficio", "nombre": "Mensaje", "valor": "crecer con beneficio"},
+      {"icono": "cartera", "nombre": "Depende de", "valor": "calendario de despliegues"}
+    ]
+  },
+  "grafico": {
+    "titulo": "Ventas",
+    "unidad": "US$ millones",
+    "barras": [
+      {"etiqueta": "T4 FY25", "valor": 22.686, "texto": "22,7"},
+      {"etiqueta": "T3 FY26", "valor": 23.96, "texto": "24,0"},
+      {"etiqueta": "T4 FY26", "valor": 24.896, "texto": "24,9"}
+    ],
+    "cambio": "+10%",
+    "tono": "pos"
+  },
+  "claves": [
+    {"texto": "Año récord: ventas +10 %, beneficio operativo ×2,7 y caja neta positiva", "tono": "pos"},
+    {"texto": "T4: BPA ajustado plano y margen bruto −3,7 pp por la mezcla", "tono": "neg"},
+    {"texto": "Cartera bajando desde T3 y guía sin cifras; Fase 4 semanal", "tono": "neg"}
+  ],
+  "investorace": [
+    {"titulo": "InvestorAce™", "etiqueta": "Sin nota", "nota": "fuera del universo", "nota_extra": "alta solicitada 22 dic. 2026"},
+    {"titulo": "Fase Weinstein (semanal)", "etiqueta": "Fase 4", "nota": "bajo SMA30 bajista", "nota_extra": "SMA30 US$ 10,99; máx. 52 sem. 22,30"}
+  ],
+  "fuentes": "RF Industries, 8-K EX-99.1 (21 dic. 2026) y (14 sep. 2026); cotización TradingView",
+  "notas": "Caja neta y BPA ×23 calculados con el comunicado. La reacción es de la sesión del 22 dic. aún abierta."
+}
