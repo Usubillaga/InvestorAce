@@ -137,7 +137,7 @@ h1 .twist{{color:var(--red);display:block}}
 .foot b{{color:var(--ink)}}.ia{{font-size:12.5px;color:var(--ink);background:#FFF7E0;border:1px solid #F1D48A;border-radius:8px;padding:3px 10px}}
 </style></head><body>
 <div class="top"><div class="logo"><i style="height:10px"></i><i style="height:16px"></i><i style="height:22px"></i></div><div class="sep"></div>
-<div class="brand">Investor<b>Ace</b> · Resumen de resultados</div></div>
+<div class="brand">Investor<b>Ace</b><sup style="font-size:.5em">™</sup> · Resumen de resultados</div></div>
 <div class="rule"></div>
 <h1>{esc(d["titular"])} <span class="twist">{esc(d["giro"])}</span></h1>
 <div class="main">
