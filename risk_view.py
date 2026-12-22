@@ -24,7 +24,7 @@ BACKTEST = Path('backtests') / 'substage.json'
 ALARM = Path('backtests') / 'top_bottom_v2.json'
 ALARM_LOG = Path('risk-view') / 'top-alarm-log.jsonl'
 ALARM_SINCE = '2026-12-21'      # prospective record starts with the owner's approval
-PULLBACK = Path('backtests') / 'pullback_uptrend.json'
+PULLBACK = Path('backtests') / 'bottom_trend_combo.json'   # rule TB: the trend-base rule tested without the label
 BASE_LOG = Path('risk-view') / 'trend-base-log.jsonl'
 BASE_BAND = (0.0, 0.10)         # close 0-10% above the 10-month average: the base of the monthly uptrend
 BASE_LABELS = ('Strong Buy', 'Buy')   # a positive model forecast (owner decision, 21 Dec 2026)
@@ -235,7 +235,7 @@ T = {
     'en': dict(
         tb_title='Base of the monthly uptrend, with a Buy forecast',
         tb_cols=('Stock', 'Model', 'Score', 'Above 10-month avg.', 'Stage'),
-        tb_note='Approved by the owner, not a passed test (nicht getestet / manuelle Entscheidung, 21 Dec 2026); every stock listed is logged from {since} for a prospective check. Rule: monthly close above its 10-month average and the average higher than 3 months ago, price 0-10 % above that average, model label Buy or Strong Buy. Tested so far (2006-now): stocks in a monthly uptrend fell 20 %+ within 13 weeks {up_crash} of the time vs {all_crash} for all stocks; buying the bottom of a pullback inside the uptrend did not beat simply holding uptrend stocks ({ctl} at 26 weeks, t {t}). The model label has its own record.',
+        tb_note='Approved by the owner, not a passed test (nicht getestet / manuelle Entscheidung, 21 Dec 2026); every stock listed is logged from {since} for a prospective check of whether the Buy label lifts the hit rate. Rule: monthly close above its 10-month average and the average higher than 3 months ago, price 0-10 % above that average, model label Buy or Strong Buy. Tested without the label (rule TB, 1995-now, {n} signals, all SEC-listed stocks): higher after 26 weeks in {hit} of cases vs {base} for any stock in a monthly uptrend, a 20 %+ fall within 13 weeks in {crash} vs {up_crash} ({all_crash} for all stocks), but {ctl} % return vs uptrend stocks at 26 weeks (t {t}). Less risk, slightly less return; the pass rule needs a 65 % hit rate and base + 10 points.',
         tb_none='No Buy-rated stock is at the base of a monthly uptrend this week.',
         al_title='Top alarm: top score ≥ {n} of 7',
         al_cols=('Stock', 'Top score', 'Volatility', 'Crash ≥20 % in 13 wk with alarm (vs without)'),
@@ -276,7 +276,7 @@ T = {
     'de': dict(
         tb_title='Basis des Monats-Aufwärtstrends, mit Kaufprognose',
         tb_cols=('Aktie', 'Modell', 'Score', 'Über 10-Monats-Schnitt', 'Stufe'),
-        tb_note='Vom Eigentümer freigegeben, kein bestandener Test (nicht getestet / manuelle Entscheidung, 21.12.2026); jede gelistete Aktie wird ab {since} für eine prospektive Prüfung protokolliert. Regel: Monatsschluss über dem 10-Monats-Durchschnitt, der Durchschnitt höher als vor 3 Monaten, Kurs 0-10 % über dem Durchschnitt, Modell-Label Buy oder Strong Buy. Bisher getestet (2006-heute): Aktien im Monats-Aufwärtstrend fielen in {up_crash} der Fälle um 20 %+ innerhalb von 13 Wochen, alle Aktien in {all_crash}; der Kauf am Tief eines Rücksetzers im Trend schlug das bloße Halten von Trend-Aktien nicht ({ctl} nach 26 Wochen, t {t}). Das Modell-Label hat seine eigene Bilanz.',
+        tb_note='Vom Eigentümer freigegeben, kein bestandener Test (nicht getestet / manuelle Entscheidung, 21.12.2026); jede gelistete Aktie wird ab {since} protokolliert, um prospektiv zu prüfen, ob das Buy-Label die Trefferquote hebt. Regel: Monatsschluss über dem 10-Monats-Durchschnitt, der Durchschnitt höher als vor 3 Monaten, Kurs 0-10 % über dem Durchschnitt, Modell-Label Buy oder Strong Buy. Ohne Label getestet (Regel TB, 1995-heute, {n} Signale, alle SEC-gelisteten Aktien): nach 26 Wochen höher in {hit} der Fälle gegenüber {base} bei jeder Aktie im Monats-Aufwärtstrend, ein Fall um 20 %+ binnen 13 Wochen in {crash} gegenüber {up_crash} ({all_crash} bei allen Aktien), aber {ctl} % Rendite gegenüber Trend-Aktien nach 26 Wochen (t {t}). Weniger Risiko, etwas weniger Rendite; bestanden wäre ab 65 % Trefferquote und Basis + 10 Punkte.',
         tb_none='Diese Woche liegt keine Aktie mit Buy-Label an der Basis eines Monats-Aufwärtstrends.',
         al_title='Top-Alarm: Top-Score ≥ {n} von 7',
         al_cols=('Aktie', 'Top-Score', 'Volatilität', 'Absturz ≥20 % in 13 Wo. mit Alarm (ohne)'),
@@ -318,7 +318,7 @@ T = {
     'es': dict(
         tb_title='Base de la tendencia mensual alcista, con pronóstico de compra',
         tb_cols=('Acción', 'Modelo', 'Score', 'Sobre media 10 meses', 'Fase'),
-        tb_note='Aprobado por el propietario, no es un test superado (nicht getestet / manuelle Entscheidung, 21-12-2026); cada acción listada se registra desde {since} para un estudio prospectivo. Regla: cierre mensual sobre su media de 10 meses, la media más alta que hace 3 meses, precio 0-10 % sobre esa media, etiqueta del modelo Buy o Strong Buy. Probado hasta ahora (2006-hoy): las acciones en tendencia mensual alcista cayeron 20 %+ en 13 semanas el {up_crash} de las veces frente al {all_crash} de todas; comprar el suelo de un retroceso dentro de la tendencia no superó a simplemente tener acciones en tendencia ({ctl} a 26 semanas, t {t}). La etiqueta del modelo tiene su propio historial.',
+        tb_note='Aprobado por el propietario, no es un test superado (nicht getestet / manuelle Entscheidung, 21-12-2026); cada acción listada se registra desde {since} para comprobar de forma prospectiva si la etiqueta Buy sube el acierto. Regla: cierre mensual sobre su media de 10 meses, la media más alta que hace 3 meses, precio 0-10 % sobre esa media, etiqueta del modelo Buy o Strong Buy. Probado sin la etiqueta (regla TB, 1995-hoy, {n} señales, todas las acciones de la SEC): subió a 26 semanas en el {hit} de los casos frente al {base} de cualquier acción en tendencia mensual, una caída del 20 %+ en 13 semanas en el {crash} frente al {up_crash} ({all_crash} en todas las acciones), pero {ctl} % de rentabilidad frente a acciones en tendencia a 26 semanas (t {t}). Menos riesgo y algo menos de rentabilidad; para aprobar haría falta un 65 % de acierto y base + 10 puntos.',
         tb_none='Esta semana ninguna acción con etiqueta Buy está en la base de una tendencia mensual alcista.',
         al_title='Alarma de techo: score de techo ≥ {n} de 7',
         al_cols=('Acción', 'Score techo', 'Volatilidad', 'Desplome ≥20 % en 13 sem. con alarma (sin)'),
@@ -460,8 +460,11 @@ def base_box(rows, record, pullback, lang='en'):
                   f'<td>{100 * r["m10"]:+.1f} %</td><td>{e(heading(r["code"], lang)) if r.get("code") else ""}</td></tr>')
     table = f'<table><tr>{head}</tr>{lines}</table>' if hits else f'<p class="d">{e(t["tb_none"])}</p>'
     b = (pullback or {}).get('base') or {}
-    u = ((pullback or {}).get('variants') or {}).get('U') or {}
-    note = t['tb_note'].format(since=ALARM_SINCE, up_crash=_pct(b.get('up_crash')), all_crash=_pct(ALL_CRASH),
+    u = ((pullback or {}).get('variants') or {}).get('TB') or {}
+    note = t['tb_note'].format(since=ALARM_SINCE, n=u.get('n', '–'), hit=_pct(u.get('hit')),
+                               base=_pct((b.get('up') or {}).get('hit')), crash=_pct(u.get('crash')),
+                               up_crash=_pct((b.get('up') or {}).get('crash')),
+                               all_crash=_pct((b.get('all') or {}).get('crash')),
                                ctl=_pts(u.get('ctl26')), t=f"{u.get('t26') or 0:.1f}")
     return (f'<div class="mx" id="trend-base"><h3>{e(t["tb_title"])} <small>({len(hits)})</small></h3>'
             f'{table}<p class="d">{e(note)}</p></div>')
@@ -471,7 +474,6 @@ def _pct(x):
     return '–' if x is None else f'{100 * x:.1f} %'
 
 
-ALL_CRASH = 0.170               # all stock-weeks, 13-week crash rate (backtests/pullback_uptrend.md, bottom_v3.md)
 
 
 def alarm_box(rows, alarm, lang='en'):
