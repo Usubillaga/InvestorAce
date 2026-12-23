@@ -1,0 +1,51 @@
+name: volume-spike-watch
+
+# Volume Spike Watch (volume_spike_watch.py): every Saturday, the study's SPIKE signal (volume >= 3x the 10-week mean
+# on an up week, above a rising 30-week average) and the V2 volume breakouts of the last completed week are logged to
+# volume-spike/; entries are scored against RSP once 26 weeks have passed. Log only, never an order (owner's decision,
+# 23 Dec 2026). Needs the SEC_USER_AGENT secret, like market-scan.
+on:
+  schedule:
+    - cron: '41 9 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: volume-spike-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-research.txt
+      - name: Log the week
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: python volume_spike_watch.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the log
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add volume-spike/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "volume spike watch: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true
