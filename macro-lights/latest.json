@@ -1,0 +1,51 @@
+{
+ "schema": "macro-lights-v1",
+ "run": "2026-12-23T14:18Z",
+ "overall": "mixed",
+ "lights": {
+  "five_year": {
+   "state": "green",
+   "value": 4.86,
+   "change_3m": 0.03,
+   "as_of": "2026-12-21",
+   "compared_with": "2026-09-21",
+   "source": "Fed H.15 (RIFLGFCY05_N.B)"
+  },
+  "inflation": {
+   "state": "red",
+   "value": 3.7,
+   "as_of": "2026-11",
+   "change_6m": null,
+   "source": "FRED CPIAUCSL"
+  },
+  "breadth": {
+   "state": "green",
+   "value": 0.6,
+   "countries": {
+    "cn": {
+     "change_3m": -1.22,
+     "as_of": "2026-11"
+    },
+    "de": {
+     "change_3m": 0.23,
+     "as_of": "2026-11"
+    },
+    "gb": {
+     "change_3m": 0.03,
+     "as_of": "2026-11"
+    },
+    "jp": {
+     "change_3m": -0.15,
+     "as_of": "2026-11"
+    },
+    "us": {
+     "change_3m": 0.07,
+     "as_of": "2026-11"
+    }
+   },
+   "as_of": "2026-11",
+   "source": "OECD SDMX DF_CLI"
+  }
+ },
+ "errors": []
+}
