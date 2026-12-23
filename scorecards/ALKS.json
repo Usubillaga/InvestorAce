@@ -1,0 +1,36 @@
+{
+ "ticker": "ALKS", "exchange": "Nasdaq", "currency": "USD", "tag": "V2 BREAKOUT",
+ "name": "Alkermes",
+ "headline": "Up 30% in the week of positive phase 2 sleep data; the price now rests on the orexin pipeline, not on cash.",
+ "price": 65.4,
+ "price_line": "$65.40  •  Dec 22, 2026 close  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.6,
+ "stage": {"value": 2, "asof": "Dec 18"},
+ "fx_eur": {"per_eur": 1.06853, "asof": "Dec 23"},
+ "results": {"title": "Q3 2026 RESULTS", "rows": [
+  {"metric": "Total revenue", "value": "$480.1M", "change": "+22%", "tone": "pos"},
+  {"metric": "LUMRYZ (from Avadel)", "value": "$89.9M", "change": "new", "tone": "pos"},
+  {"metric": "LYBALVI", "value": "$95.9M", "change": "−2%", "tone": "neg"},
+  {"metric": "Adjusted EBITDA", "value": "$120.1M", "change": "−1%", "tone": "neg"},
+  {"metric": "Diluted EPS (GAAP)", "value": "$0.09", "change": "vs $0.49", "tone": "neg"},
+  {"metric": "Operating cash, 9 months", "value": "$72.9M", "change": "vs $350.7M", "tone": "neg"}],
+  "note": "R&D +48% to $121.1M. Avadel deal costs and working capital weighed on 9-month cash."},
+ "valuation": {"title": "NORMALIZED CASH VALUATION", "shares_m": 176.4, "scenarios": [
+  {"name": "Bear", "fcf_bn": 0.10, "rate": 0.09},
+  {"name": "Base", "fcf_bn": 0.15, "rate": 0.09},
+  {"name": "Bull", "fcf_bn": 0.25, "rate": 0.085}],
+  "condition": "Base ≈ adj. EBITDA run rate $455M − stock pay ≈ $120M − interest ≈ $105M − capex ≈ $25M − tax ≈ $50M (all derived). Pipeline not valued."},
+ "chart": {"title": "WHAT THE PRICE PAYS FOR", "subtitle": "USD bn", "kind": "bars", "items": [
+  {"label": "Market value (176.4M shares × $65.40)", "value": 11.54, "text": "$11.5B"},
+  {"label": "Base cash value (no growth)", "value": 1.67, "text": "$1.7B"},
+  {"label": "Gap = pipeline and growth", "value": 9.87, "text": "$9.9B", "highlight": true}],
+  "note": "Derived: market value and the Base value at 9%; the gap is what the orexin programs must earn."},
+ "watch": {"title": "BALANCE SHEET & WHAT TO WATCH", "lines": [
+  "Catalyst  •  Dec 16: alixorexton met primary and secondary endpoints in the Vibrance-3 phase 2 study in idiopathic hypersomnia.",
+  "Balance  •  term loans $1.50B vs. cash and investments $0.79B (Sep 30), after buying Avadel.",
+  "Risk  •  phase 3 still ahead; orexin rivals; LYBALVI sales fell 2%.",
+  "Watch  •  phase 3 start, Q4 results in February, LUMRYZ patients (≈4,100)."]},
+ "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 176.4M diluted shares; no growth, no pipeline value.",
+ "sources": "Alkermes Q3 2026 release (8-K EX-99.1, Nov 3, 2026), Q3 2026 Form 10-Q, Vibrance-3 release (8-K EX-99.1, Dec 16, 2026), TradingView weekly closes, TradingView FX (Dec 23).",
+ "notes": "Independent score 4.6: the commercial business does not carry $11.5B on cash; the price is a pipeline bet after one phase 2 result. Interest, tax and the adj. EBITDA run rate (9 months $339.5M ÷ 3 × 4) are derived. The 2026 guidance of Jul 28 was reiterated but not re-read here. V2 hit week to Dec 18: +30% on ≈2.8× the 10-week volume."
+}
