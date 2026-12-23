@@ -1,0 +1,129 @@
+{
+ "ticker": "MGNI",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "SPIKE WEEK",
+ "name": "Magnite",
+ "headline": "CTV +39% and EBITDA +46%; the 3.2× volume week was the S&P SmallCap 600 entry. The price is ~3x Base.",
+ "price": 32.05,
+ "price_line": "$32.05  •  Dec 22, 2026 close  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.8,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06853,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$204.2M",
+    "change": "+14%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Contribution ex-TAC",
+    "value": "$200.6M",
+    "change": "+20%",
+    "tone": "pos"
+   },
+   {
+    "metric": "of which CTV",
+    "value": "$105.4M",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$83.4M",
+    "change": "+46%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$34.0M",
+    "change": "+70%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash, 9 months",
+    "value": "$168.8M",
+    "change": "+57%",
+    "tone": "pos"
+   }
+  ],
+  "note": "9M: capex and capitalized software $44.1M; stock pay $55.8M. Payables rose $131M, which flatters 9-month cash."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 150.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.09,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.14,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base ≈ FY26 adj. EBITDA ≈ $300M − stock pay ≈ $75M − capex ≈ $60M − interest ≈ $25M (all derived)."
+ },
+ "chart": {
+  "title": "9-MONTH CASH BRIDGE",
+  "subtitle": "USD M  |  9 months to Sep 30, 2026, derived",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash",
+    "value": 168.8,
+    "text": "$169M"
+   },
+   {
+    "label": "− capex and capitalized software",
+    "value": 44.1,
+    "text": "$44M"
+   },
+   {
+    "label": "− stock pay",
+    "value": 55.8,
+    "text": "$56M"
+   },
+   {
+    "label": "= free cash after stock pay",
+    "value": 68.9,
+    "text": "$69M"
+   },
+   {
+    "label": "of which: rise in payables",
+    "value": 131.3,
+    "text": "$131M",
+    "highlight": true
+   }
+  ],
+  "note": "Without the payables rise, 9-month cash after stock pay was negative."
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  FY26 ex-TAC ≈ +17%, adj. EBITDA margin ≈ 38.5%; 2027 ex-TAC +10% reported (+15% ex political).",
+   "Spike  •  week to Dec 18 on 3.2× volume: S&P SmallCap 600 entry effective Dec 21 (index buying, not news).",
+   "Deal  •  buying Yospace (dynamic ad insertion), closing expected early January.",
+   "Risk  •  political ads fall away in 2027; DV+ seen roughly flat; debt $350M vs cash $393M."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 150.8M diluted shares; no growth. Ad-tech cash swings with payables to publishers.",
+ "sources": "Magnite Q3 2026 release (8-K EX-99.1, Nov 4, 2026), S&P index notice (Dec 4, via TradingView news headline), TradingView weekly closes, TradingView FX (Dec 23).",
+ "notes": "Independent score 4.8: strong quarter, but at $32 the price asks ~3× the Base cash value and 2027 slows. The S&P entry is from a news headline, not re-read in S&P's own notice. Normalized FCF items are derived. SPIKE hit week to Dec 18: +5.6% on 3.2× 10-week volume."
+}
