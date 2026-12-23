@@ -1,0 +1,36 @@
+{
+ "ticker": "SPWH", "exchange": "Nasdaq", "currency": "USD", "tag": "TAKEOVER OFFER",
+ "name": "Sportsman's Warehouse",
+ "headline": "A $3.05 cash offer from the buyer the FTC stopped in 2021; the stock trades 12% below it.",
+ "price": 2.72,
+ "price_line": "$2.72  •  Dec 22, 2026 close  |  Q3 FY26 ended Oct 31, 2026",
+ "score": 4.0,
+ "stage": {"value": 2, "asof": "Dec 18"},
+ "fx_eur": {"per_eur": 1.06853, "asof": "Dec 23"},
+ "results": {"title": "Q3 FY26 RESULTS", "rows": [
+  {"metric": "Net sales", "value": "$327.1M", "change": "−1.3%", "tone": "neg"},
+  {"metric": "Same store sales", "value": "−1.8%", "change": "Nov: double-digit up", "tone": "pos"},
+  {"metric": "Gross margin", "value": "31.3%", "change": "−1.5 pts", "tone": "neg"},
+  {"metric": "Adjusted EBITDA", "value": "$19.1M", "change": "+3%", "tone": "pos"},
+  {"metric": "Diluted EPS", "value": "$0.16", "change": "vs $0.00", "tone": "pos"},
+  {"metric": "Operating cash, 9 months", "value": "$(55.4)M", "change": "vs $(70.5)M", "tone": "neg"}],
+  "note": "FY26 guide: same store sales +1–2%, adjusted EBITDA $32–35M, capex < $20M."},
+ "valuation": {"title": "STAND-ALONE CASH VALUATION", "shares_m": 39.3, "scenarios": [
+  {"name": "Bear", "fcf_bn": 0.0, "rate": 0.12},
+  {"name": "Base", "fcf_bn": 0.005, "rate": 0.12},
+  {"name": "Bull", "fcf_bn": 0.015, "rate": 0.12}],
+  "condition": "Without the offer. Base ≈ adj. EBITDA $33M − capex ≈ $18M − interest ≈ $10M (derived) − stock pay ≈ $3.5M. Rough."},
+ "chart": {"title": "PRICE VS OFFER", "subtitle": "USD per share", "kind": "bars", "items": [
+  {"label": "Close before the Dec 14 offer (Dec 11)", "value": 1.40, "text": "$1.40"},
+  {"label": "Close Dec 22", "value": 2.72, "text": "$2.72"},
+  {"label": "Cash offer", "value": 3.05, "text": "$3.05", "highlight": true}],
+  "note": "At $2.72 the market prices a deal probability of ≈80% if a failed deal sends the stock back to $1.20–1.40 (derived)."},
+ "watch": {"title": "DEAL TERMS & WHAT TO WATCH", "lines": [
+  "Offer  •  Great Outdoors Group (Bass Pro Shops), cash tender offer, no financing condition; outside date Apr 14, 2027.",
+  "Risk  •  the same buyer dropped its 2020 merger in Dec 2021 after FTC feedback; this time a $15M reverse fee applies if antitrust blocks it.",
+  "Balance  •  revolver $123.7M + term loan $44.0M vs. cash $2.3M (Oct 31).",
+  "Watch  •  tender offer start, any FTC second request, and the minimum tender."]},
+ "footnote": "Value = stand-alone FCF after stock pay ÷ rate ÷ 39.3M diluted shares; no growth. The cash offer, not this value, sets the price while the deal is pending.",
+ "sources": "SPWH 8-K Dec 14, 2026 (merger agreement), Q3 FY26 release (8-K EX-99.1, Dec 9, 2026), 8-K Dec 2, 2021 (termination of the 2020 merger), TradingView quotes and weekly closes, TradingView FX (Dec 23).",
+ "notes": "Independent score 4.0: upside to the offer is $0.33 (+12%); downside if the deal fails is roughly −50% to the pre-offer price. Interest, the deal-probability estimate and the stand-alone FCF are derived, not reported. Volume spike week of Dec 18 (≈20× the 10-week mean) was the offer announcement. Earnings call not reviewed."
+}
