@@ -2,19 +2,19 @@
  "ticker": "CRTO",
  "exchange": "Nasdaq",
  "currency": "USD",
- "tag": "Q3 2026",
+ "tag": "TAKEOVER",
  "name": "Criteo",
- "headline": "Revenue −11%, EBITDA −39%, free cash ~zero this year. The price is ~1.7x Base.",
- "price": 24.59,
- "price_line": "$24.59  •  Dec 11, 2026 (weekly close)  |  Q3 2026 ended Sep 30, 2026",
+ "headline": "AppLovin offers $27.50 cash; at $26.68 the spread is 3.1%. The card now prices the deal, not the business.",
+ "price": 26.68,
+ "price_line": "$26.68  •  Dec 22, 2026 close  |  Q3 2026 ended Sep 30, 2026",
  "score": 4.0,
  "stage": {
   "value": 2,
-  "asof": "Dec 11"
+  "asof": "Dec 18"
  },
  "fx_eur": {
-  "per_eur": 1.082,
-  "asof": "Dec 11"
+  "per_eur": 1.06853,
+  "asof": "Dec 23"
  },
  "results": {
   "title": "Q3 RESULTS",
@@ -104,15 +104,15 @@
   ]
  },
  "watch": {
-  "title": "OUTLOOK & WHAT TO WATCH",
+  "title": "DEAL & WHAT TO WATCH",
   "lines": [
-   "Watch  •  whether Contribution ex-TAC stops falling.",
-   "Watch  •  ad-tech pricing and AI agents in shopping.",
-   "Buybacks  •  authorisation raised in Feb 2026.",
-   "Data note  •  French company (S.A.); shares trade on Nasdaq."
+   "Deal  •  Dec 16: AppLovin binding offer, $27.50 cash a share (≈$1.5B equity), via a put option agreement (8-K).",
+   "Steps  •  consultation process, U.S. redomiciliation (from Luxembourg), put exercise within 4 months, vote, HSR.",
+   "Break  •  $30M put termination fee in some cases; without the deal the Base cash value is ~$14.",
+   "Spike  •  week to Dec 18 on 7.8× volume: the takeover, not a breakout."
   ]
  },
  "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 50.4 diluted shares; no growth. TTM free cash = FY25 ($311M operating − $101M capex) + 9M $0M − 9M $76M ≈ $134M; stock pay ~$50M.",
- "sources": "Criteo Q3 2026 release (8-K EX-99.1, Nov 4, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
- "notes": "Independent score 4.0: falling revenue and cash at a price well above Base. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+ "sources": "Criteo 8-K with put option agreement and joint release (EX-99.1, Dec 16, 2026), Q3 2026 release (Nov 4, 2026), Q3 2026 Form 10-Q, FY25 Form 10-K, TradingView weekly closes, TradingView FX (Dec 23).",
+ "notes": "Independent score 4.0 kept: the upside is capped at $27.50 (+3.1%) and the downside without a deal is toward the Base value. Criteo has not yet exercised the put; the board has not approved the merger itself. SPIKE hit week to Dec 18: +7.6% on 7.8× 10-week volume."
 }
