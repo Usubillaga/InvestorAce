@@ -10,7 +10,16 @@ Each light is a monitoring rule, never an order and never an input to the Invest
   breadth    share of OECD leading indicators (US, China, Germany, Japan, UK) up over 3 months:
              >= 60% green, <= 40% red, else amber.     2001-2026: 6m +6.1% vs +2.3%, but REVERSED 1985-2000
 
-Sources: Fed H.15 data download (5y, daily), FRED CPIAUCSL (CPI index), OECD SDMX API (CLIs, amplitude adjusted).
+Two more lights added on the owner's request (23 Dec 2026, "Füge ISM und Zinskurve als Ampeln zur Startseite hinzu").
+They are NOT TESTED as signals ("nicht getestet / manuelle Entscheidung"); the backtest found no stable edge, and they
+do not count towards the overall reading:
+  business   OECD business confidence for the US (BCICP, built from the ISM manufacturing survey) < 99.3 -> red.
+             99.3 matches "ISM < 50" in 94% of months 1985-2026 (threshold set on that same sample). ISM > 50 in the
+             backtest, 6m S&P 500: 1985-2000 +6.6% vs +6.9%; 2001-2026 +3.9% vs +5.0%.
+  curve      10-year minus 3-month Treasury < 0 (inverted) -> red. 6m: 1976-2000 +0.5% vs +6.6%; 2001-2026 +8.3% vs
+             +3.4% (reversed).
+
+Sources: Fed H.15 data download (3m, 5y, 10y, daily), FRED CPIAUCSL (CPI index), OECD SDMX API (CLIs, amplitude adjusted).
 A source that fails falls back to the dated snapshot in data/, and the light says so. Output: macro-lights/latest.json
 and one line per run in macro-lights/log.jsonl.
 
@@ -36,7 +45,11 @@ OECD = ('https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/{
         '?startPeriod={start}&dimensionAtObservation=AllDimensions&format=csvfilewithlabels')
 AREAS = {'USA': 'us', 'CHN': 'cn', 'DEU': 'de', 'JPN': 'jp', 'GBR': 'gb'}
 UA = 'InvestorAce macro lights/1.0'
+BCI = ('https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/USA.M.BCICP......'
+       '?startPeriod={start}&dimensionAtObservation=AllDimensions&format=csvfilewithlabels')
 INFLATION_LIMIT, RISE_LIMIT, GREEN, RED = 3.0, 0.75, 0.6, 0.4
+BCI_LIMIT = 99.3          # OECD US business confidence equivalent of ISM 50 (94% agreement 1985-2026, in-sample)
+TESTED = ('inflation', 'five_year', 'breadth')    # only these count towards the overall reading
 
 
 def download(url, limit=4_000_000, tries=3):
@@ -63,6 +76,39 @@ def parse_h15(body):
         if len(r) > col and r[col] not in ('', 'ND'):
             out.append((r[0], float(r[col])))
     return out
+
+
+def parse_h15_curve(body):
+    """[(date, 3m, 10y)] from the H.15 package CSV; days without both values are skipped."""
+    rows = list(csv.reader(io.StringIO(body)))
+    head = next(r for r in rows if r and r[0].startswith('Time Period'))
+    a, b = head.index('RIFLGFCM03_N.B'), head.index('RIFLGFCY10_N.B')
+    return [(r[0], float(r[a]), float(r[b])) for r in rows[rows.index(head) + 1:]
+            if len(r) > max(a, b) and r[a] not in ('', 'ND') and r[b] not in ('', 'ND')]
+
+
+def curve(series):
+    """10y minus 3m on the latest day; red when inverted."""
+    if not series:
+        return None
+    day, y3m, y10 = series[-1]
+    spread = round(y10 - y3m, 2)
+    return dict(state='red' if spread < 0 else 'green', value=spread, y3m=y3m, y10=y10, as_of=day)
+
+
+def parse_bci(body):
+    """[(month, value)] of the OECD US business confidence index (one series expected)."""
+    return sorted((r['TIME_PERIOD'][:7], float(r['OBS_VALUE'])) for r in csv.DictReader(io.StringIO(body))
+                  if r.get('REF_AREA') == 'USA' and r.get('MEASURE') == 'BCICP' and r.get('OBS_VALUE'))
+
+
+def business(series):
+    """Latest OECD US business confidence and its 3-month change; red below the ISM-50 equivalent."""
+    if len(series) < 4:
+        return None
+    month, value = series[-1]
+    return dict(state='red' if value < BCI_LIMIT else 'green', value=round(value, 2),
+                change_3m=round(value - series[-4][1], 2), as_of=month)
 
 
 def parse_fred(body):
@@ -151,6 +197,12 @@ def snapshot_cpi():
                 change_6m=None if six is None else round(v - six, 1))
 
 
+def snapshot_curve():
+    rows = [ln for ln in (ROOT / 'data' / 'h15-monthly.csv').read_text().splitlines() if not ln.startswith('#')]
+    last = [r for r in csv.DictReader(rows) if r['y3m'] and r['y10']][-1]
+    return curve([(last['date'], float(last['y3m']), float(last['y10']))])
+
+
 def snapshot_clis():
     rows = [ln for ln in (ROOT / 'data' / 'oecd-breadth-monthly.csv').read_text().splitlines() if not ln.startswith('#')]
     out = {}
@@ -180,8 +232,16 @@ def gather(offline=False, today=None):
         got = fallback()
         lights[name] = dict(got, source=snap, fallback=True) if got else dict(state='unknown', source=snap)
 
-    attempt('five_year', lambda: five_year(parse_h15(download(H15))),
+    h15 = {}
+
+    def h15_body():
+        if 'body' not in h15:
+            h15['body'] = download(H15)
+        return h15['body']
+    attempt('five_year', lambda: five_year(parse_h15(h15_body())),
             lambda: None, 'Fed H.15 (RIFLGFCY05_N.B)', 'no snapshot')
+    attempt('curve', lambda: curve(parse_h15_curve(h15_body())), snapshot_curve,
+            'Fed H.15 (10y RIFLGFCY10_N.B − 3m RIFLGFCM03_N.B)', 'repo snapshot data/h15-monthly.csv')
 
     def cpi_live():
         start = (today - timedelta(days=800)).isoformat()   # 6m-ago YoY needs ~19 months
@@ -198,11 +258,13 @@ def gather(offline=False, today=None):
         return breadth(parse_oecd(download(OECD.format(areas='+'.join(AREAS), start=start))))
     attempt('breadth', cli_live, lambda: breadth(snapshot_clis()), 'OECD SDMX DF_CLI',
             'repo snapshot data/oecd-breadth-monthly.csv')
+    attempt('business', lambda: business(parse_bci(download(BCI.format(start=f'{today.year - 1}-01')))),
+            lambda: None, 'OECD SDMX DF_CLI (BCICP, USA)', 'no snapshot')
     return lights, errors
 
 
 def summary(lights):
-    reds = [k for k, v in lights.items() if v.get('state') == 'red']
+    reds = [k for k, v in lights.items() if k in TESTED and v.get('state') == 'red']
     return 'risk' if len(reds) >= 2 else 'mixed' if reds else 'calm'
 
 
