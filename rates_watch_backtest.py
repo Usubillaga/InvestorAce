@@ -24,6 +24,12 @@ first prints, so the recession and inflation filters look slightly better than t
   real 5y yield     5y yield minus CPI YoY
   Sahm-type rule    3-month mean unemployment >= 0.5 pp above its low of the prior 12 months
 
+Growth regime (asked 23 Dec 2026: good global growth outlook + falling oil/raw materials = risk-on, "lo que paso
+entre 2022 y 2024"): UN/UNDP forecast vintages cannot be fetched here, so growth is proxied by the OECD composite
+leading indicator for the US (data/global-proxies-monthly.csv, used with a two-month publication lag; revised data,
+so it looks better than it was in real time). Disinflation = WTI or CPI YoY lower than six months earlier.
+Oil data start 1985, so the split for this section is 1985-08..2000-12 / 2001-01..2026-11.
+
 Usage: python rates_watch_backtest.py [--out research/rates-watch-backtest-<date>.md]
 """
 import argparse
@@ -94,6 +100,40 @@ def rules(d):
         'E 5y 3m rise>=0.75': d3_5 >= 0.75,
         'F curve 10y-3m inverted': inv,
         'G A or F': ((y10 >= 5) & (d3 >= 0.75)) | inv,
+    }
+
+
+def proxies(months, path=ROOT / 'data' / 'global-proxies-monthly.csv', cli_lag=2):
+    """WTI and copper month-end closes (known at month-end) and the US OECD CLI known with a publication lag."""
+    raw = {r['month']: r for r in
+           csv.DictReader(ln for ln in Path(path).read_text().splitlines() if not ln.startswith('#'))}
+
+    def ser(k, lag=0):
+        out = []
+        for i in range(len(months)):
+            v = raw.get(months[i - lag], {}).get(k, '') if i >= lag else ''
+            out.append(float(v) if v else np.nan)
+        return np.array(out)
+    return dict(wti=ser('wti'), copper=ser('copper'), cli=ser('us_cli', cli_lag))
+
+
+def growth(d):
+    """Risk-on = growth outlook improving and disinflation; plus the parts and the opposite regime."""
+    p = proxies(d['m'])
+    with np.errstate(invalid='ignore'):
+        up = chg(p['cli'], 3) > 0
+        oil_dn = chg(np.log(p['wti']), 6) < 0
+        cpi_dn = chg(d['cpi'], 6) < 0
+        cu_up = chg(np.log(p['copper']), 6) > 0
+    return {
+        'growth up (CLI rising 3m)': up,
+        'oil down 6m': oil_dn,
+        'CPI down 6m': cpi_dn,
+        'copper up 6m': cu_up,
+        'RISK-ON growth up & oil down': up & oil_dn,
+        'RISK-ON growth up & (oil or CPI down)': up & (oil_dn | cpi_dn),
+        'growth up & CPI up': up & ~cpi_dn,
+        'RISK-OFF growth down & CPI up': ~up & ~cpi_dn,
     }
 
 
@@ -232,6 +272,14 @@ def report(d):
     oos, res = table(d, sigs_oos, '2001-01', hi)
     now = len(d['m']) - 1
     cx = cross(d)
+    gr, gp = growth(d), proxies(d['m'])
+    gr_tables = [table(d, gr, '1985-08', SPLIT)[0], table(d, gr, '2001-01', hi)[0]]
+    gr_switch = []
+    for a, z in (('1985-08', SPLIT), ('2001-01', hi)):
+        r = stats(d, ~gr['RISK-ON growth up & (oil or CPI down)'], a, z)
+        gr_switch.append(f'- {a} to {z}: invested only while risk-on: CAGR {pct(r["cagr"])} vs buy and hold '
+                         f'{pct(r["cagr_bh"])}, max DD {pct(r["mdd"], 0)} vs {pct(r["mdd_bh"], 0)}, '
+                         f'{r["on"]} months out of stocks')
     cross_tables = [table(d, cx, lo, hi)[0], table(d, cx, lo, SPLIT)[0], table(d, cx, '2001-01', hi)[0]]
     cur = {k: bool(v[now]) for k, v in sigs_oos.items()}
     last = {k: next((d['m'][i] for i in range(now, -1, -1) if v[i]), None) for k, v in sigs_oos.items()}
@@ -256,6 +304,20 @@ def report(d):
         f"Sahm-type gap {d['sahm'][now]:+.2f} pp.", '',
         '\n'.join(f"- {k}: {'ON' if v[now] else 'off'}; last alarm "
                   f"{next((d['m'][i] for i in range(now, -1, -1) if v[i]), 'never')}" for k, v in cx.items()), '',
+        '## Growth regime: risk-on = growth outlook up and disinflation', '',
+        'Read the risk-on rows as "6m return in / out of the regime". The switch columns treat the regime as '
+        '"alarm", i.e. out of stocks WHILE the row is on; for risk-on rows the useful switch is the opposite '
+        '(only invested while on), reported below the tables.', '',
+        f'1985-08 to {SPLIT}:', '', gr_tables[0], '', f'2001-01 to {hi}:', '', gr_tables[1], '',
+        '\n'.join(gr_switch), '',
+        f"Now: CLI known {gp['cli'][now]:.2f} (3m {gp['cli'][now] - gp['cli'][now - 3]:+.2f}), "
+        f"WTI {gp['wti'][now]:.1f} ({gp['wti'][now] / gp['wti'][now - 6] - 1:+.0%} in 6m), "
+        f"copper {gp['copper'][now]:.2f} ({gp['copper'][now] / gp['copper'][now - 6] - 1:+.0%} in 6m).", '',
+        '\n'.join(f"- {k}: {'ON' if v[now] else 'off'}" for k, v in gr.items()), '',
+        'Regime by month since 2021-06 (R = risk-on, g = growth up, o = oil down, c = CPI down): '
+        + ' '.join(f"{d['m'][i]}:{'R' if gr['RISK-ON growth up & (oil or CPI down)'][i] else '-'}"
+                   f"{'g' if gr['growth up (CLI rising 3m)'][i] else ''}{'o' if gr['oil down 6m'][i] else ''}"
+                   f"{'c' if gr['CPI down 6m'][i] else ''}" for i in range(len(d['m'])) if d['m'][i] >= '2021-06'), '',
         f"## Now ({d['m'][now]}): 10y {d['y10'][now]:.2f}%, 3-month change "
         f"{d['y10'][now] - d['y10'][now - 3]:+.2f} pp", '',
         '\n'.join(f"- {k}: {'ON' if v else 'off'}; last alarm {last.get(k) or 'never'}" for k, v in cur.items()), '',

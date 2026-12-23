@@ -98,6 +98,52 @@ Now: CPI YoY known 3.7%, CPI 6-month change -0.1 pp, real 5y yield +1.06%, unemp
 - R Sahm-type rule (unemployment +0.5pp): off; last alarm 2024-10
 - E or Sahm: off; last alarm 2026-09
 
+## Growth regime: risk-on = growth outlook up and disinflation
+
+Read the risk-on rows as "6m return in / out of the regime". The switch columns treat the regime as "alarm", i.e. out of stocks WHILE the row is on; for risk-on rows the useful switch is the opposite (only invested while on), reported below the tables.
+
+1985-08 to 2000-12:
+
+| Rule | Alarm months | 6m return on / off | 12m on / off | 6m loss on / off | 15% drop on / off | Switch CAGR / B&H | Max DD switch / B&H | Improves |
+|---|---|---|---|---|---|---|---|---|
+| growth up (CLI rising 3m) | 96 of 185 | +5.2% / +8.2% | +12.7% / +12.6% | 21% / 25% | 10% / 13% | +10.5% / +13.7% | -18% / -30% | no |
+| oil down 6m | 89 of 185 | +6.1% / +7.2% | +14.8% / +10.7% | 24% / 22% | 6% / 18% | +8.1% / +13.7% | -30% / -30% | no |
+| CPI down 6m | 81 of 185 | +6.7% / +6.7% | +13.2% / +12.2% | 21% / 24% | 6% / 16% | +10.4% / +13.7% | -30% / -30% | no |
+| copper up 6m | 59 of 185 | +6.8% / +6.6% | +12.8% / +12.6% | 19% / 25% | 14% / 11% | +12.3% / +13.7% | -30% / -30% | no |
+| RISK-ON growth up & oil down | 42 of 185 | +5.7% / +6.9% | +15.8% / +11.7% | 19% / 24% | 2% / 15% | +11.0% / +13.7% | -30% / -30% | no |
+| RISK-ON growth up & (oil or CPI down) | 54 of 185 | +6.3% / +6.8% | +14.7% / +11.8% | 17% / 25% | 4% / 15% | +10.3% / +13.7% | -30% / -30% | no |
+| growth up & CPI up | 57 of 185 | +4.7% / +7.5% | +12.1% / +12.9% | 23% / 23% | 16% / 10% | +12.4% / +13.7% | -18% / -30% | no |
+| RISK-OFF growth down & CPI up | 47 of 185 | +9.1% / +5.9% | +12.4% / +12.8% | 26% / 22% | 17% / 10% | +10.1% / +13.7% | -30% / -30% | no |
+
+2001-01 to 2026-11:
+
+| Rule | Alarm months | 6m return on / off | 12m on / off | 6m loss on / off | 15% drop on / off | Switch CAGR / B&H | Max DD switch / B&H | Improves |
+|---|---|---|---|---|---|---|---|---|
+| growth up (CLI rising 3m) | 160 of 311 | +5.7% / +2.7% | +10.7% / +7.0% | 21% / 35% | 9% / 22% | +1.9% / +6.7% | -53% / -53% | no |
+| oil down 6m | 129 of 311 | +6.2% / +2.8% | +12.1% / +6.6% | 21% / 32% | 14% / 17% | +4.2% / +6.7% | -35% / -53% | no |
+| CPI down 6m | 144 of 311 | +6.2% / +2.5% | +10.8% / +7.1% | 21% / 33% | 14% / 16% | +1.8% / +6.7% | -48% / -53% | no |
+| copper up 6m | 183 of 311 | +4.6% / +3.8% | +8.5% / +9.3% | 24% / 33% | 13% / 19% | +1.7% / +6.7% | -53% / -53% | no |
+| RISK-ON growth up & oil down | 42 of 311 | +7.9% / +3.7% | +13.1% / +8.2% | 8% / 31% | 8% / 17% | +5.5% / +6.7% | -53% / -53% | no |
+| RISK-ON growth up & (oil or CPI down) | 91 of 311 | +6.8% / +3.1% | +12.2% / +7.5% | 13% / 33% | 9% / 18% | +4.4% / +6.7% | -53% / -53% | no |
+| growth up & CPI up | 86 of 311 | +5.4% / +3.8% | +10.5% / +8.3% | 25% / 28% | 7% / 18% | +4.1% / +6.7% | -53% / -53% | no |
+| RISK-OFF growth down & CPI up | 81 of 311 | -0.6% / +5.9% | +3.5% / +10.7% | 42% / 23% | 26% / 12% | +9.4% / +6.7% | -32% / -53% | yes |
+
+- 1985-08 to 2000-12: invested only while risk-on: CAGR +9.0% vs buy and hold +13.7%, max DD -8% vs -30%, 131 months out of stocks
+- 2001-01 to 2026-11: invested only while risk-on: CAGR +4.1% vs buy and hold +6.7%, max DD -21% vs -53%, 220 months out of stocks
+
+Now: CLI known 101.00 (3m +0.20), WTI 82.5 (-6% in 6m), copper 5.55 (-13% in 6m).
+
+- growth up (CLI rising 3m): ON
+- oil down 6m: ON
+- CPI down 6m: ON
+- copper up 6m: off
+- RISK-ON growth up & oil down: ON
+- RISK-ON growth up & (oil or CPI down): ON
+- growth up & CPI up: off
+- RISK-OFF growth down & CPI up: off
+
+Regime by month since 2021-06 (R = risk-on, g = growth up, o = oil down, c = CPI down): 2021-06:-g 2021-07:-g 2021-08:-g 2021-09:-g 2021-10:- 2021-11:- 2021-12:- 2022-01:- 2022-02:- 2022-03:- 2022-04:- 2022-05:- 2022-06:- 2022-07:- 2022-08:-o 2022-09:-o 2022-10:-oc 2022-11:-oc 2022-12:-oc 2023-01:-oc 2023-02:-oc 2023-03:-oc 2023-04:-oc 2023-05:-oc 2023-06:Rgoc 2023-07:Rgc 2023-08:Rgc 2023-09:Rgc 2023-10:Rgc 2023-11:Rgc 2023-12:Rgc 2024-01:Rgo 2024-02:Rgoc 2024-03:Rgoc 2024-04:Rgc 2024-05:-g 2024-06:-g 2024-07:Rgc 2024-08:Rgoc 2024-09:-oc 2024-10:-oc 2024-11:-oc 2024-12:Rgoc 2025-01:Rgoc 2025-02:Rgo 2025-03:-g 2025-04:Rgo 2025-05:-oc 2025-06:-oc 2025-07:-oc 2025-08:-oc 2025-09:Rgo 2025-10:- 2025-11:-o 2025-12:-o 2026-01:-o 2026-02:Rgc 2026-03:Rgc 2026-04:-g 2026-05:-g 2026-06:-g 2026-07:- 2026-08:-g 2026-09:-o 2026-10:Rgo 2026-11:Rgoc
+
 ## Now (2026-11): 10y 4.93%, 3-month change +0.18 pp
 
 - A level>=5 & 3m rise>=0.75 (proposal): off; last alarm 2026-09
