@@ -89,3 +89,54 @@ over the next 50 trading days.
 - Nasdaq-100: volatility passes: no; direction passes: no; by stage: stage 1 n=7 mean +6.1% rises 71%, stage 2 n=67 mean +2.9% rises 67%, stage 3 n=2 mean +1.3% rises 50%, stage 4 n=9 mean -2.3% rises 44%
 - S&P 500: volatility passes: no; direction passes: yes; by stage: stage 2 n=12 mean +1.5% rises 58%, stage 4 n=2 mean -2.4% rises 50%
 - Dow Jones: volatility passes: no; direction passes: no; by stage: stage 1 n=2 mean -1.0% rises 50%, stage 2 n=14 mean -0.8% rises 50%
+
+## Leading indicators: housing, claims, credit spreads, financial conditions, temp help
+
+Asked 23 Dec 2026 after a market comment on the US housing and labour slowdown ("Backtest de indicadores
+adelantados?", then "Sí, calcula los tres"). Script: `leading_indicators_backtest.py`. Data:
+`data/fred-leading-monthly.csv`, monthly FRED series. The rules were fixed before the run and are in the script
+docstring.
+
+**Result: none of the seven signals passes for stocks. Some warn of recessions, all with false alarms or with
+little lead time.**
+
+- **Permits and housing starts −10% y/y** warned of 6 of 8 recessions since 1970, often 9–12 months ahead. They
+  missed 2001 and 2020, and 8–11 of their 17–19 episodes were false alarms (1966, 1987, 1995, 2011, 2022, 2024…).
+  S&P 500: no effect before 2001. Weaker after 2001 (+0.1% vs +5.1% over 6 months), but on 3 episodes that are
+  mostly 2006–2008.
+- **Initial claims +15% y/y**: no false alarms, but late (0–4 months ahead, or none). The S&P 500 then did *better*
+  than average before 2001 (+10.3% vs +4.9%). For stocks it behaves as a lagging sign.
+- **NFCI above 0** came before all 7 recessions since 1973, 0–12 months ahead, but 7 of its 13 episodes were false
+  alarms. For stocks it was weak only after 2001 (−1.4% vs +4.8%, 3 episodes).
+- **Baa spread +1 pt in 6 months**: coincident with 2008 and 2020, not ahead of them. The S&P 500 did better
+  afterwards.
+- **Temp help −3% y/y** (from 1990): warned of 2 of 3 recessions, 1–3 months ahead, with 3 false alarms.
+- **Now (November 2026) all seven are off.** Permits are the closest, at −8.6% against the −10% threshold.
+
+| Signal | now | period | months on | episodes | 6m on / off | 12m on / off | 6m losses on / off | stocks pass |
+|---|---|---|---|---|---|---|---|---|
+| A Building permits -10% y/y | off (2026-11) | 1976-2000 | 56 | 8 | +5.6% / +5.6% | +13.8% / +10.8% | +28.6% / +28.3% | no |
+| A Building permits -10% y/y | off (2026-11) | 2001-2026 | 54 | 3 | +0.1% / +5.1% | +1.8% / +10.4% | +42.6% / +24.3% | no |
+| B Housing starts -10% y/y | off (2026-11) | 1976-2000 | 63 | 8 | +5.8% / +5.6% | +14.6% / +10.5% | +25.4% / +29.1% | no |
+| B Housing starts -10% y/y | off (2026-11) | 2001-2026 | 55 | 5 | +0.8% / +5.0% | +2.9% / +10.2% | +40.0% / +24.8% | no |
+| C Initial claims +15% y/y | off (2026-11) | 1976-2000 | 41 | 5 | +10.3% / +4.9% | +18.5% / +10.2% | +14.6% / +30.5% | no |
+| C Initial claims +15% y/y | off (2026-11) | 2001-2026 | 44 | 2 | +2.6% / +4.5% | +7.2% / +9.2% | +40.9% / +25.3% | no |
+| D Permits and claims together | off (2026-11) | 1976-2000 | 29 | 3 | +11.3% / +5.0% | +20.2% / +10.4% | +10.3% / +30.3% | no |
+| D Permits and claims together | off (2026-11) | 2001-2026 | 18 | 1 | +0.7% / +4.4% | +9.3% / +8.8% | +33.3% / +27.2% | no |
+| E Baa spread +1 pt in 6 months | off (2026-11) | 2001-2026 | 13 | 3 | +7.2% / +4.1% | +11.8% / +8.7% | +38.5% / +27.1% | no |
+| F NFCI above 0 | off (2026-11) | 1976-2000 | 117 | 7 | +4.9% / +6.1% | +11.1% / +11.5% | +33.3% / +25.1% | no |
+| F NFCI above 0 | off (2026-11) | 2001-2026 | 29 | 3 | -1.4% / +4.8% | -0.1% / +9.8% | +51.7% / +25.0% | no |
+| G Temp help -3% y/y | off (2026-11) | 1976-2000 | 7 | 1 | +4.3% / +6.7% | +8.1% / +13.3% | +14.3% / +19.6% | no |
+| G Temp help -3% y/y | off (2026-11) | 2001-2026 | 92 | 6 | +3.3% / +4.6% | +8.5% / +9.0% | +35.9% / +23.9% | no |
+
+| Signal | recessions warned (lead) | episodes | false alarms | still open |
+|---|---|---|---|---|
+| A Building permits -10% y/y | 6 of 8 (1970 2m, 1973 3m, 1980 10m, 1981 12m, 1990 11m, 2001 no, 2008 12m, 2020 no) | 17 | 8 (1964, 1965, 1965, 1966, 1987, 1991, 2011, 2022) | – |
+| B Housing starts -10% y/y | 6 of 8 (1970 1m, 1973 2m, 1980 9m, 1981 12m, 1990 9m, 2001 no, 2008 12m, 2020 no) | 19 | 11 (1964, 1965, 1966, 1985, 1987, 1988, 1995, 2011, 2020, 2022, 2024) | – |
+| C Initial claims +15% y/y | 6 of 8 (1970 0m, 1973 no, 1980 4m, 1981 12m, 1990 9m, 2001 4m, 2008 no, 2020 0m) | 9 | 0 (–) | – |
+| D Permits and claims together | 3 of 8 (1970 0m, 1973 no, 1980 2m, 1981 12m, 1990 no, 2001 no, 2008 no, 2020 no) | 6 | 0 (–) | – |
+| E Baa spread +1 pt in 6 months | 2 of 4 (1990 no, 2001 no, 2008 0m, 2020 0m) | 3 | 0 (–) | – |
+| F NFCI above 0 | 7 of 7 (1973 11m, 1980 12m, 1981 12m, 1990 12m, 2001 11m, 2008 5m, 2020 0m) | 13 | 7 (1971, 1975, 1978, 1983, 1984, 1987, 1998) | – |
+| G Temp help -3% y/y | 2 of 3 (2001 1m, 2008 3m, 2020 no) | 7 | 3 (2003, 2020, 2023) | – |
+
+Latest: permits -8.6%, starts -6.2%, claims -13.6% (3m y/y); Baa spread 1.55 (6m change -0.07); NFCI -0.43; temp help +1.8% y/y
