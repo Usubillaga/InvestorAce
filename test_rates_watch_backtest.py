@@ -58,5 +58,7 @@ class BreadthTest(unittest.TestCase):
         m = d['m']
         ok = ~np.isnan(br)
         self.assertTrue(((br[ok] >= 0) & (br[ok] <= 1)).all())
-        self.assertTrue(np.isnan(br[m.index('1985-06')]))   # CLIs from 1985-01, 2-month lag + 3-month change
+        # CLIs from 1985-01: with a 2-month lag and a 3-month change the first value is 1985-06
+        self.assertTrue(np.isnan(br[m.index('1985-05')]))
+        self.assertFalse(np.isnan(br[m.index('1985-06')]))
         self.assertEqual(ism[m.index('2026-11')], 55.5)     # Oct 2026 ISM known at end of Nov (one-month lag)
