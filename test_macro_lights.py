@@ -36,6 +36,8 @@ class Parsers(unittest.TestCase):
         self.assertEqual((r['as_of'], r['value'], r['state']), ('2026-11', 3.1, 'red'))
         self.assertEqual(r['change_6m'], 0.6)                # 3.1% now vs 2.5% in 2026-05
         self.assertIsNone(ml.inflation([('2026-11', 1.0)]))  # no year-earlier month
+        gap = [m for m in cpi if m[0] != '2026-10']             # FRED skipped a month: still 2026-05, not 2026-04
+        self.assertEqual(ml.inflation(gap)['change_6m'], 0.6)
 
     def test_oecd_breadth_ignores_other_areas_and_needs_four(self):
         clis = ml.parse_oecd(OECD)

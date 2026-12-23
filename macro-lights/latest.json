@@ -1,6 +1,6 @@
 {
  "schema": "macro-lights-v1",
- "run": "2026-12-23T14:18Z",
+ "run": "2026-12-23T16:58Z",
  "overall": "mixed",
  "lights": {
   "five_year": {
@@ -15,7 +15,7 @@
    "state": "red",
    "value": 3.7,
    "as_of": "2026-11",
-   "change_6m": null,
+   "change_6m": -0.5,
    "source": "FRED CPIAUCSL"
   },
   "breadth": {
