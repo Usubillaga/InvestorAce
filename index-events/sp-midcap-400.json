@@ -1,0 +1,8 @@
+{
+ "index": "S&P MidCap 400",
+ "note": "From a Dow Jones headline of Dec 4, 2026 seen in TradingView news (Life Time Group Holdings, TG Therapeutics to Join S&P MidCap 400 Effective Dec. 21); not re-checked against S&P Dow Jones Indices' own notice. Added for the Volume Spike Watch tags (owner's decision, Dec 23, 2026).",
+ "events": [
+  {"ticker": "LTH", "action": "add", "announced": "2026-12-04", "effective": "2026-12-21", "kind": "quarterly rebalance"},
+  {"ticker": "TGTX", "action": "add", "announced": "2026-12-04", "effective": "2026-12-21", "kind": "quarterly rebalance"}
+ ]
+}
