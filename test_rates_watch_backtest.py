@@ -49,3 +49,14 @@ class MacroLagTest(unittest.TestCase):
         self.assertEqual(out['cpi'][1], 1)
         self.assertEqual(out['cpi'][15], 14)              # Mar 2001 CPI missing -> last known (Feb)
         self.assertAlmostEqual(out['sahm'][15], 1.0)      # unemployment 4 -> 5 for three known months
+
+
+class BreadthTest(unittest.TestCase):
+    def test_breadth_bounds_and_lags(self):
+        d = rw.frame()
+        br, ism = rw.breadth(d)
+        m = d['m']
+        ok = ~np.isnan(br)
+        self.assertTrue(((br[ok] >= 0) & (br[ok] <= 1)).all())
+        self.assertTrue(np.isnan(br[m.index('1985-06')]))   # CLIs from 1985-01, 2-month lag + 3-month change
+        self.assertEqual(ism[m.index('2026-11')], 55.5)     # Oct 2026 ISM known at end of Nov (one-month lag)

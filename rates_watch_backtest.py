@@ -30,6 +30,10 @@ leading indicator for the US (data/global-proxies-monthly.csv, used with a two-m
 so it looks better than it was in real time). Disinflation = WTI or CPI YoY lower than six months earlier.
 Oil data start 1985, so the split for this section is 1985-08..2000-12 / 2001-01..2026-11.
 
+Global breadth and ISM (asked 23 Dec 2026): share of OECD leading indicators (US, China from 1992, Germany, Japan,
+UK; two-month lag) that rose over three months, from data/oecd-breadth-monthly.csv, and the US ISM manufacturing
+PMI (one-month lag; revised only for seasonal factors, so the most real-time-honest series here).
+
 Usage: python rates_watch_backtest.py [--out research/rates-watch-backtest-<date>.md]
 """
 import argparse
@@ -135,6 +139,42 @@ def growth(d):
         'growth up & CPI up': up & ~cpi_dn,
         'RISK-OFF growth down & CPI up': ~up & ~cpi_dn,
     }
+
+
+def breadth(d, path=ROOT / 'data' / 'oecd-breadth-monthly.csv'):
+    """Global CLI breadth (share of countries with a rising CLI, needs >= 4) and the ISM, publication-lagged."""
+    m = d['m']
+    raw = {r['month']: r for r in
+           csv.DictReader(ln for ln in Path(path).read_text().splitlines() if not ln.startswith('#'))}
+
+    def ser(k, lag):
+        return np.array([float(raw.get(m[i - lag], {}).get(k, '') or 'nan') if i >= lag else np.nan
+                         for i in range(len(m))])
+    clis = [ser(f'{c}_cli', 2) for c in ('cn', 'de', 'jp', 'gb')] + [proxies(m)['cli']]
+    with np.errstate(invalid='ignore'):
+        up = np.array([np.where(np.isnan(chg(v, 3)), np.nan, chg(v, 3) > 0) for v in clis], dtype=float)
+        n = np.sum(~np.isnan(up), axis=0)
+        br = np.where(n >= 4, np.nansum(up, axis=0) / np.maximum(n, 1), np.nan)
+    return br, ser('ism', 1)
+
+
+def breadth_rules(d):
+    br, ism = breadth(d)
+    gr = growth(d)
+    dis = gr['oil down 6m'] | gr['CPI down 6m']
+    with np.errstate(invalid='ignore'):
+        return {
+            'breadth >= 60%': br >= 0.6,
+            'breadth <= 40%': br <= 0.4,
+            'breadth rising 3m': chg(br, 3) > 0,
+            'ISM > 50': ism > 50,
+            'ISM < 50 & falling 3m': (ism < 50) & (chg(ism, 3) < 0),
+            'ISM rising 3m': chg(ism, 3) > 0,
+            'US CLI up & disinflation (previous)': gr['RISK-ON growth up & (oil or CPI down)'],
+            'breadth >= 60% & disinflation': (br >= 0.6) & dis,
+            'ISM rising & disinflation': (chg(ism, 3) > 0) & dis,
+            'breadth <= 40% & ISM < 50': (br <= 0.4) & (ism < 50),
+        }
 
 
 def cross(d):
@@ -274,6 +314,15 @@ def report(d):
     cx = cross(d)
     gr, gp = growth(d), proxies(d['m'])
     gr_tables = [table(d, gr, '1985-08', SPLIT)[0], table(d, gr, '2001-01', hi)[0]]
+    brr = breadth_rules(d)
+    bw, bi = breadth(d)
+    br_tables = [table(d, brr, '1985-08', SPLIT)[0], table(d, brr, '2001-01', hi)[0]]
+    br_switch = []
+    for k in ('breadth >= 60%', 'breadth >= 60% & disinflation', 'ISM > 50'):
+        for a, z in (('1985-08', SPLIT), ('2001-01', hi)):
+            r = stats(d, ~brr[k], a, z)
+            br_switch.append(f'- {k}, {a} to {z}: invested only while on: CAGR {pct(r["cagr"])} vs '
+                             f'{pct(r["cagr_bh"])}, max DD {pct(r["mdd"], 0)} vs {pct(r["mdd_bh"], 0)}')
     gr_switch = []
     for a, z in (('1985-08', SPLIT), ('2001-01', hi)):
         r = stats(d, ~gr['RISK-ON growth up & (oil or CPI down)'], a, z)
@@ -318,6 +367,15 @@ def report(d):
         + ' '.join(f"{d['m'][i]}:{'R' if gr['RISK-ON growth up & (oil or CPI down)'][i] else '-'}"
                    f"{'g' if gr['growth up (CLI rising 3m)'][i] else ''}{'o' if gr['oil down 6m'][i] else ''}"
                    f"{'c' if gr['CPI down 6m'][i] else ''}" for i in range(len(d['m'])) if d['m'][i] >= '2021-06'), '',
+        '## Global breadth of OECD leading indicators and the ISM', '',
+        'Same reading as the growth section: "6m return on / off" per row; the switch columns are "out while on". '
+        'The lines below each table give "invested only while on".', '',
+        f'1985-08 to {SPLIT}:', '', br_tables[0], '', f'2001-01 to {hi}:', '', br_tables[1], '',
+        '\n'.join(br_switch), '',
+        f"Now: breadth {bw[now]:.0%} of leading indicators rising, ISM known {bi[now]:.1f}.", '',
+        'Breadth / ISM by month 2022-2023: ' + ' '.join(
+            f"{d['m'][i]}:{bw[i]:.0%}/{bi[i]:.0f}" for i in range(len(d['m'])) if '2022-01' <= d['m'][i] <= '2023-12'),
+        '',
         f"## Now ({d['m'][now]}): 10y {d['y10'][now]:.2f}%, 3-month change "
         f"{d['y10'][now] - d['y10'][now - 3]:+.2f} pp", '',
         '\n'.join(f"- {k}: {'ON' if v else 'off'}; last alarm {last.get(k) or 'never'}" for k, v in cur.items()), '',
