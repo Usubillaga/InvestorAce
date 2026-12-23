@@ -2,62 +2,65 @@
  "ticker": "PAYX",
  "exchange": "NASDAQ",
  "currency": "USD",
- "tag": "Q1 FY27 UPDATE",
+ "tag": "Q2 FY27 UPDATE",
  "name": "Paychex",
- "headline": "EPS +14% and wider margins, but the dividend takes almost all of the profit.",
- "price": 112.75,
- "price_line": "$112.75  •  Dec 10, 2026 (InvestorAce build)  |  Q1 FY27 ended Aug 31",
- "score": 5.6,
- "stage": {"value": 2, "asof": "Dec 11"},
+ "headline": "Steady quarter, but the core payroll outlook was cut.",
+ "price": 109.5,
+ "price_line": "$109.50  •  Dec 22, 2026 (InvestorAce build)  |  Q2 FY27 ended Nov 30",
+ "score": 5.3,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 22"
+ },
  "fx_eur": {
-  "per_eur": 1.0756,
-  "asof": "Dec 10"
+  "per_eur": 1.06853,
+  "asof": "Dec 23"
  },
  "results": {
-  "title": "Q1 FY27 RESULTS",
+  "title": "Q2 FY27 RESULTS",
   "rows": [
    {
     "metric": "Revenue",
     "value": "$1.63B",
-    "change": "+6%",
-    "tone": "pos"
-   },
-   {
-    "metric": "Management Solutions",
-    "value": "$1.21B",
     "change": "+4%",
     "tone": "pos"
    },
    {
     "metric": "PEO and Insurance Solutions",
-    "value": "$368M",
-    "change": "+12%",
+    "value": "$375M",
+    "change": "+11%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Management Solutions",
+    "value": "$1.20B",
+    "change": "+3%",
     "tone": "pos"
    },
    {
     "metric": "Adjusted operating margin",
-    "value": "42.0%",
-    "change": "+1.3 pts",
-    "tone": "pos"
+    "value": "40.4%",
+    "change": "−1.3 pts",
+    "tone": "neg"
    },
    {
     "metric": "Diluted EPS",
-    "value": "$1.21",
-    "change": "+14%",
+    "value": "$1.13",
+    "change": "+3%",
     "tone": "pos"
    },
    {
-    "metric": "Operating cash flow",
-    "value": "$414M",
-    "change": "−42%",
+    "metric": "Operating cash flow, 6 months",
+    "value": "$795M",
+    "change": "−32%",
     "tone": "neg"
    }
   ],
-  "note": "Adjusted EPS $1.34 (+10%). Cash flow fell on working-capital timing. Dividends $424M vs. net income $430M."
+  "note": "Adjusted EPS $1.30 (+3%). Prior-year gains cost ≈1.5 pts of growth. H1 dividends $848M vs. net income $831M."
  },
  "valuation": {
   "title": "NORMALIZED CASH VALUATION",
-  "shares_m": 355,
+  "shares_m": 357,
   "scenarios": [
    {
     "name": "Bear",
@@ -75,42 +78,42 @@
     "rate": 0.075
    }
   ],
-  "condition": "Base = net income run rate ≈$1.75B plus non-cash amortization less capex and stock pay. Not Q1 cash."
+  "condition": "Base = net income run rate ≈$1.7B plus non-cash amortization less capex and stock pay. Not H1 cash."
  },
  "chart": {
   "title": "CASH FLOW QUALITY",
-  "subtitle": "Q1 FY27 cash bridge, USD bn",
+  "subtitle": "H1 FY27 cash bridge, USD bn",
   "kind": "bars",
   "items": [
    {
     "label": "Operating cash flow",
-    "value": 0.4135,
-    "text": "$0.41B"
+    "value": 0.7951,
+    "text": "$0.80B"
    },
    {
     "label": "Less capex",
-    "value": 0.3574,
-    "text": "$0.36B"
+    "value": 0.6704,
+    "text": "$0.67B"
    },
    {
     "label": "Less stock compensation",
-    "value": 0.3381,
-    "text": "$0.34B",
+    "value": 0.6355,
+    "text": "$0.64B",
     "highlight": true
    }
   ],
-  "note": "Q1 dividends $0.42B exceeded free cash flow after stock pay."
+  "note": "H1 dividends $0.85B exceeded free cash flow after stock pay."
  },
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
   "lines": [
-   "Guide  •  FY27 revenue +5–6%, adjusted EPS +7–9%, adjusted operating margin ≈44%.",
-   "Balance  •  Long-term debt $4.6B vs. cash and corporate investments $1.0B (Aug 31).",
-   "Risk  •  Small-business hiring and AI payroll tools; ≈$205M of client-fund interest falls with rates.",
-   "Watch  •  Q2 FY27 results due in December, Management Solutions growth (+4%)."
+   "Guide  •  FY27 revenue +5–6% kept; Management Solutions cut to +4–4.5% (was +5–6%); PEO raised to +8.5–9.5%; adj. EPS +8–9%.",
+   "Balance  •  Borrowings $4.6B vs. cash and corporate investments $0.86B (Nov 30). No buybacks in H1.",
+   "Risk  •  Core payroll slowing while PEO carries growth; a $20M asset write-off in Q2.",
+   "Watch  •  Q3 FY27 in late March: Management Solutions growth and the ≈44% margin guide."
   ]
  },
- "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈355M diluted shares (net income ÷ EPS); no growth. Scenarios are normalized estimates.",
- "sources": "Paychex Q1 FY27 release (8-K EX-99.1, Sep 23, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
- "notes": "Diluted shares derived as $429.7M ÷ $1.21. Management Solutions revenue derived as total less PEO and Insurance and client-fund interest ($49.8M)."
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ ≈357M diluted shares; no growth. Scenarios are normalized estimates.",
+ "sources": "Paychex Q2 FY27 release (8-K EX-99.1, Dec 22, 2026), InvestorAce build Dec 22, TradingView FX (Dec 23).",
+ "notes": "Management Solutions $1.20B derived as total less PEO and Insurance ($374.5M) and client-fund interest ($49.9M). H1 capex = purchases of property and equipment ($124.7M); stock pay $34.9M. No consensus figures used. Earnings-call content not reviewed."
 }
