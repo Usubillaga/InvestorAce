@@ -16,6 +16,15 @@ weeks. The study measured against the mean of all stocks; RSP is the nearest pri
 Fixed now, judged when at least 30 SPIKE entries have matured: mean excess > 0 with t >= 2.0 across entry weeks,
 and the crash share (worst close within 13 weeks <= -20%) reported next to it. Passing would justify a scanner
 page, still as a reason to look, never an order.
+
+Event tags (owner's decision, 23 Dec 2026: "Übernahmen und Index-Aufnahmen markieren"). A spike can be a cash
+takeover or index-fund buying rather than demand. Each entry gets `events`, from 4 weeks before its week to the day
+after it:
+  merger  an 8-K, 425, SC TO-T, SC 14D9, PREM14A or DEFM14A of the company mentioning "Agreement and Plan of
+          Merger" (SEC full-text search). Buyer or target is not told apart.
+  index   an add or remove in index-events/*.json announced or effective in the window (hand-kept files).
+Tags never drop an entry and never change the pass rule above (that would be a model change); the verdict reports
+the untagged entries next to all of them. A failed SEC search leaves `sec_checked` false and is retried for 8 weeks.
 """
 import json
 import math
@@ -27,6 +36,11 @@ import numpy as np
 import pandas as pd
 
 import volume_breakout_backtest as vb
+from stock_scorecard import index_events
+
+FTS = ('https://efts.sec.gov/LATEST/search-index?q=%22Agreement%20and%20Plan%20of%20Merger%22&ciks={cik:010d}'
+       '&forms=8-K,425,SC%20TO-T,SC%2014D9,PREM14A,DEFM14A&dateRange=custom&startdt={start}&enddt={end}')
+WINDOW_BEFORE, WINDOW_AFTER, RECHECK_WEEKS = 28, 1, 8
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'volume-spike'
@@ -38,11 +52,14 @@ MIN_MATURED, T_PASS = 30, 2.0
 WATCHED = ('SPIKE', 'V2')
 TEXT = {
     'en': 'Volume Spike Watch, week to {week}: {spike} spike(s), {v2} volume breakout(s). Matured: {n} of {need} '
-          'spike entries; mean 26-week excess vs RSP {ex}. Log only, not a buy signal.',
+          'spike entries; mean 26-week excess vs RSP {ex}. This week {tagged} hit(s) tagged takeover or index change. '
+          'Log only, not a buy signal.',
     'de': 'Volume Spike Watch, Woche bis {week}: {spike} Spike(s), {v2} Volumen-Ausbruch/-brüche. Ausgewertet: {n} von '
-          '{need} Spike-Einträgen; mittlere 26-Wochen-Mehrrendite gegen RSP {ex}. Nur Protokoll, kein Kaufsignal.',
+          '{need} Spike-Einträgen; mittlere 26-Wochen-Mehrrendite gegen RSP {ex}. Diese Woche {tagged} Treffer als Übernahme '
+          'oder Indexänderung markiert. Nur Protokoll, kein Kaufsignal.',
     'es': 'Volume Spike Watch, semana hasta {week}: {spike} pico(s), {v2} ruptura(s) con volumen. Evaluadas: {n} de '
-          '{need} entradas de pico; exceso medio a 26 semanas frente a RSP {ex}. Solo registro, no es señal de compra.',
+          '{need} entradas de pico; exceso medio a 26 semanas frente a RSP {ex}. Esta semana {tagged} entrada(s) marcadas '
+          'como adquisición o cambio de índice. Solo registro, no es señal de compra.',
 }
 
 
@@ -81,6 +98,53 @@ def new_entries(found, log):
     return keep
 
 
+def window(e):
+    week = pd.Timestamp(e['week'])
+    return week - pd.Timedelta(days=WINDOW_BEFORE), week + pd.Timedelta(days=WINDOW_AFTER)
+
+
+def index_tags(e, folder=None):
+    lo, hi = window(e)
+    out = []
+    for ev in (index_events(e['ticker']) if folder is None else index_events(e['ticker'], folder)):
+        dates = [pd.Timestamp(d) for d in (ev.get('announced'), ev.get('effective')) if d]
+        if any(lo <= d <= hi for d in dates):
+            out.append(dict(kind='index', index=ev['index'], action=ev['action'],
+                            announced=ev.get('announced'), effective=ev.get('effective')))
+    return out
+
+
+def merger_tags(e, cik, get_json):
+    """[] or [{kind: merger, form, filed}] from SEC full-text search; None when the search failed."""
+    lo, hi = window(e)
+    try:
+        data = get_json(FTS.format(cik=int(cik), start=lo.date().isoformat(), end=hi.date().isoformat()))
+        rows = data['hits']['hits']
+    except Exception:
+        return None
+    seen, out = set(), []
+    for r in rows:
+        src = r.get('_source', {})
+        key = (src.get('form'), src.get('file_date'))
+        if key not in seen:
+            seen.add(key)
+            out.append(dict(kind='merger', form=key[0], filed=key[1]))
+    return sorted(out, key=lambda x: (x['filed'] or '', x['form'] or ''))
+
+
+def tag(log, ciks, get_json, today, folder=None):
+    """Set events and sec_checked on entries not yet checked (new ones, or failed searches up to 8 weeks old)."""
+    for e in log:
+        if e.get('sec_checked') or (pd.Timestamp(today) - pd.Timestamp(e['week'])).days > RECHECK_WEEKS * 7:
+            continue
+        found = index_tags(e, folder)
+        cik = ciks.get(e['ticker'])
+        merger = None if cik is None else merger_tags(e, cik, get_json)
+        e['events'] = (merger or []) + found
+        e['sec_checked'] = merger is not None
+    return log
+
+
 def mature(log, closes, bench):
     """Fill fwd26, bench26, excess26 and crash for entries whose 26 weeks have passed (weekly closes by ticker)."""
     for e in log:
@@ -114,6 +178,10 @@ def verdict(log, variant='SPIKE'):
              mean_excess26=None if not done else round(float(by_week.mean()), 4),
              t_weeks=None if t is None else round(t, 2),
              crash13=None if not done else round(float(np.mean([e['crash13'] for e in done])), 3))
+    clean = [e['excess26'] for e in done if not e.get('events')]
+    r['tagged'] = sum(1 for e in log if e['variant'] == variant and e.get('events'))
+    r['untagged_matured'] = len(clean)
+    r['untagged_mean_excess26'] = None if not clean else round(float(np.mean(clean)), 4)
     r['status'] = ('collecting' if len(done) < MIN_MATURED else
                    'passes' if (r['mean_excess26'] or 0) > 0 and t is not None and t >= T_PASS else 'not confirmed')
     return r
@@ -122,7 +190,8 @@ def verdict(log, variant='SPIKE'):
 def summary(week, found, spike):
     ex = '–' if spike['mean_excess26'] is None else f"{spike['mean_excess26'] * 100:+.1f}%"
     args = dict(week=week, spike=sum(e['variant'] == 'SPIKE' for e in found),
-                v2=sum(e['variant'] == 'V2' for e in found), n=spike['matured'], need=MIN_MATURED, ex=ex)
+                v2=sum(e['variant'] == 'V2' for e in found), n=spike['matured'], need=MIN_MATURED, ex=ex,
+                tagged=sum(1 for e in found if e.get('events')))
     return {lang: s.format(**args) for lang, s in TEXT.items()}
 
 
@@ -138,7 +207,8 @@ def write(log, week, found, now):
     v = {k: verdict(log, k) for k in WATCHED}
     latest = dict(updated=now, week=week, hits=found, verdict=v, text=summary(week, found, v['SPIKE']),
                   rule=f'SPIKE judged after {MIN_MATURED} matured entries: mean 26-week excess vs {BENCH} > 0, '
-                       f't >= {T_PASS} across entry weeks. Log only.')
+                       f't >= {T_PASS} across entry weeks, on all entries; untagged entries reported next to it. '
+                       'Log only.')
     LATEST.write_text(json.dumps(latest, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     return latest
 
@@ -151,6 +221,7 @@ def main():
     sec = mu.SecClient(os.environ.get('SEC_USER_AGENT'), log=lambda *a: None)
     universe = mu.parse_universe(sec.get_json(mu.TICKERS_URL))
     tickers = {row['cik']: row['yahoo'] for row in universe}
+    ciks = {y: c for c, y in tickers.items()}
     quarters = gb.collect(lambda tag, unit, period: sec.get_json(mu.frame_url(tag, unit, period), tries=2),
                           range(gb.LAST_YEAR - 1, gb.LAST_YEAR + 1), fields=(('rev', gb.REVENUE, 'USD'),))
     log = read_log()
@@ -172,12 +243,14 @@ def main():
     bench = bars.pop(BENCH, None)
     week, found = hits(bars)
     found = new_entries(found, log)
-    log = mature(log + found, {s: w['Close'] for s, w in bars.items()},
+    log = tag(log + found, ciks, lambda url: sec.get_json(url, tries=2), datetime.now(timezone.utc).date())
+    log = mature(log, {s: w['Close'] for s, w in bars.items()},
                  None if bench is None else bench['Close'])
     latest = write(log, week, found, datetime.now(timezone.utc).isoformat(timespec='seconds'))
     print(latest['text']['en'])
     for e in found:
-        print(f"- {e['variant']} {e['ticker']} close {e['close']} volume {e['ratio']}x")
+        tags = ', '.join(x.get('index') or x.get('form') for x in e.get('events', []))
+        print(f"- {e['variant']} {e['ticker']} close {e['close']} volume {e['ratio']}x" + (f' [{tags}]' if tags else ''))
     print(f"Coverage: priced {len(bars)} of {len(wanted)}; SEC calls {sec.calls}, failures {sec.failures}.")
 
 

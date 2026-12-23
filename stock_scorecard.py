@@ -195,7 +195,7 @@ def index_events(ticker, folder=INDEX_EVENTS):
         for ev in data.get('events', []):
             if ev.get('ticker', '').upper() == ticker.upper():
                 found.append(dict(ev, index=data.get('index', path.stem)))
-    return sorted(found, key=lambda ev: ev.get('effective', ''), reverse=True)
+    return sorted(found, key=lambda ev: ev.get('effective') or ev.get('announced') or '', reverse=True)
 
 
 def index_text(events, lang='en'):
@@ -206,8 +206,12 @@ def index_text(events, lang='en'):
     fmt = lambda d: datetime.strptime(d, '%Y-%m-%d').strftime('%b %-d, %Y') if d else '?'
     if lang == 'es':
         verb = 'entra' if ev['action'] == 'add' else 'sale'
+        if not ev.get('effective'):
+            return f'{ev["index"]}: {verb} (anunciado {ev.get("announced") or "?"}; sin fecha efectiva)'
         return f'{ev["index"]}: {verb} el {ev.get("effective", "?")} (anunciado {ev.get("announced", "?")})'
     verb = 'joins' if ev['action'] == 'add' else 'leaves'
+    if not ev.get('effective'):
+        return f'{ev["index"].upper()}: {verb} (announced {fmt(ev.get("announced"))}; effective date not stated)'
     return f'{ev["index"].upper()}: {verb} {fmt(ev.get("effective"))} (announced {fmt(ev.get("announced"))})'
 
 

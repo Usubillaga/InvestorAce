@@ -1,0 +1,11 @@
+{
+ "index": "S&P SmallCap 600",
+ "note": "From Dow Jones headlines of Dec 4, 2026 seen in TradingView news (Americold Realty Trust, Garrett Motion, Magnite to Join S&P SmallCap 600; CareDX, Figure Technology Solutions to Join S&P SmallCap 600). The headlines give no effective date; not re-checked against S&P Dow Jones Indices' own notice. Added for the Volume Spike Watch tags (owner's decision, Dec 23, 2026).",
+ "events": [
+  {"ticker": "COLD", "action": "add", "announced": "2026-12-04", "effective": null, "kind": "quarterly rebalance"},
+  {"ticker": "GTX", "action": "add", "announced": "2026-12-04", "effective": null, "kind": "quarterly rebalance"},
+  {"ticker": "MGNI", "action": "add", "announced": "2026-12-04", "effective": null, "kind": "quarterly rebalance"},
+  {"ticker": "CDNA", "action": "add", "announced": "2026-12-04", "effective": null, "kind": "quarterly rebalance"},
+  {"ticker": "FIGR", "action": "add", "announced": "2026-12-04", "effective": null, "kind": "quarterly rebalance"}
+ ]
+}
