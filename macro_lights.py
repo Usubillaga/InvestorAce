@@ -114,7 +114,9 @@ def inflation(cpi):
     if not months or yoy(months[-1]) is None:
         return None
     last = months[-1]
-    six = months[-7] if len(months) >= 7 else None
+    k = int(months[-1][:4]) * 12 + int(months[-1][5:7]) - 1 - 6
+    six = f'{k // 12}-{k % 12 + 1:02d}'          # the calendar month six months back (FRED can skip a month)
+    six = six if six in idx else None
     now = yoy(last)
     before = yoy(six) if six else None
     return dict(state='red' if now >= INFLATION_LIMIT else 'green', value=now, as_of=last,
@@ -182,7 +184,7 @@ def gather(offline=False, today=None):
             lambda: None, 'Fed H.15 (RIFLGFCY05_N.B)', 'no snapshot')
 
     def cpi_live():
-        start = (today - timedelta(days=500)).isoformat()
+        start = (today - timedelta(days=800)).isoformat()   # 6m-ago YoY needs ~19 months
         key = os.getenv('FRED_API_KEY')
         if key:
             q = urlencode(dict(series_id='CPIAUCSL', api_key=key, file_type='json', observation_start=start))
