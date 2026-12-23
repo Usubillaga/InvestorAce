@@ -15,9 +15,19 @@ Out of sample: the threshold grid is chosen on 1976-2000 only and then judged on
 A rule "improves the watch" only if, in 2001-2026, its alarm months have lower 6-month returns than other months
 AND the switch keeps at least buy-and-hold CAGR minus 0.5 pp while cutting max drawdown by at least 1 pp.
 
+Cross with inflation and recession (asked 23 Dec 2026: "cruzalo con la curva de inflacion y los factores de
+recesion"): data/us-macro-monthly.csv holds US CPI inflation YoY and the unemployment rate by reference month
+(TradingView ECONOMICS:USIRYY / USUR, latest revised values). They are used with a one-month lag: the value for
+month M only counts from the end of month M+1 (release about two weeks after the month). Revised data, not the
+first prints, so the recession and inflation filters look slightly better than they would have in real time.
+  inflation rising  CPI YoY up more than 0.5 pp over 6 months;  inflation high  CPI YoY >= 3%
+  real 5y yield     5y yield minus CPI YoY
+  Sahm-type rule    3-month mean unemployment >= 0.5 pp above its low of the prior 12 months
+
 Usage: python rates_watch_backtest.py [--out research/rates-watch-backtest-<date>.md]
 """
 import argparse
+import csv
 import math
 from pathlib import Path
 
@@ -34,8 +44,35 @@ def frame():
     y, c = ycs.load_yields(), ycs.load_spx()
     months = [m for m in sorted(c) if m in y and 'y10' in y[m] and 'y5' in y[m]][:-1]  # drop forming month
     get = lambda k: np.array([y[m].get(k, np.nan) for m in months], dtype=float)
-    return dict(m=months, c=np.array([c[m] for m in months], dtype=float), y10=get('y10'), y5=get('y5'),
-                y2=get('y2'), y3m=get('y3m'))
+    d = dict(m=months, c=np.array([c[m] for m in months], dtype=float), y10=get('y10'), y5=get('y5'),
+             y2=get('y2'), y3m=get('y3m'))
+    d.update(macro(months))
+    return d
+
+
+def macro(months, path=ROOT / 'data' / 'us-macro-monthly.csv'):
+    """CPI YoY and unemployment known at each month-end (one-month publication lag), plus derived series."""
+    raw = {}
+    for row in csv.DictReader(ln for ln in Path(path).read_text().splitlines() if not ln.startswith('#')):
+        raw[row['month']] = (float(row['cpi_yoy']) if row['cpi_yoy'] else np.nan,
+                             float(row['unemployment']) if row['unemployment'] else np.nan)
+    keys = sorted(raw)
+
+    def known(m, k):
+        """Latest value of field k for a reference month <= m minus one month."""
+        y, mo = int(m[:4]), int(m[5:7]) - 1
+        if mo == 0:
+            y, mo = y - 1, 12
+        ref = f'{y}-{mo:02d}'
+        for key in reversed([x for x in keys if x <= ref]):
+            if not np.isnan(raw[key][k]):
+                return raw[key][k]
+        return np.nan
+    cpi = np.array([known(m, 0) for m in months])
+    ur = np.array([known(m, 1) for m in months])
+    ur3 = np.array([np.nanmean(ur[max(0, i - 2):i + 1]) for i in range(len(ur))])
+    sahm = np.array([ur3[i] - np.nanmin(ur3[i - 12:i]) if i >= 12 else np.nan for i in range(len(ur))])
+    return dict(cpi=cpi, ur=ur, sahm=sahm)
 
 
 def chg(a, k):
@@ -57,6 +94,26 @@ def rules(d):
         'E 5y 3m rise>=0.75': d3_5 >= 0.75,
         'F curve 10y-3m inverted': inv,
         'G A or F': ((y10 >= 5) & (d3 >= 0.75)) | inv,
+    }
+
+
+def cross(d):
+    """The 5y rule (E) crossed with inflation and recession filters, and those filters alone."""
+    e = chg(d['y5'], 3) >= 0.75
+    up = chg(d['cpi'], 6) > 0.5
+    high = d['cpi'] >= 3
+    real = d['y5'] - d['cpi']
+    sahm = d['sahm'] >= 0.5
+    return {
+        'E 5y 3m rise>=0.75': e,
+        'I1 inflation rising (CPI +0.5pp in 6m)': up,
+        'I2 inflation high (CPI>=3%)': high,
+        'E & inflation rising': e & up,
+        'E & inflation not rising': e & ~up,
+        'E & inflation high': e & high,
+        'E & real 5y yield >= 2%': e & (real >= 2),
+        'R Sahm-type rule (unemployment +0.5pp)': sahm,
+        'E or Sahm': e | sahm,
     }
 
 
@@ -174,6 +231,8 @@ def report(d):
     ins, _ = table(d, sigs_oos, lo, SPLIT)
     oos, res = table(d, sigs_oos, '2001-01', hi)
     now = len(d['m']) - 1
+    cx = cross(d)
+    cross_tables = [table(d, cx, lo, hi)[0], table(d, cx, lo, SPLIT)[0], table(d, cx, '2001-01', hi)[0]]
     cur = {k: bool(v[now]) for k, v in sigs_oos.items()}
     last = {k: next((d['m'][i] for i in range(now, -1, -1) if v[i]), None) for k, v in sigs_oos.items()}
     lines = [
@@ -189,6 +248,14 @@ def report(d):
         '"Improves" = alarm months have lower 6-month returns than other months, and the switch keeps at least '
         'buy-and-hold CAGR minus 0.5 pp while cutting the max drawdown by at least 1 pp. Months overlap, so on/off gaps are not '
         'independent; treat small gaps as noise.', '',
+        '## Cross with inflation and recession (full period / in sample / out of sample)', '',
+        cross_tables[0], '', f'In sample {lo} to {SPLIT}:', '', cross_tables[1], '',
+        f'Out of sample 2001-01 to {hi}:', '', cross_tables[2], '',
+        f"Now: CPI YoY known {d['cpi'][now]:.1f}%, CPI 6-month change {d['cpi'][now] - d['cpi'][now - 6]:+.1f} pp, "
+        f"real 5y yield {d['y5'][now] - d['cpi'][now]:+.2f}%, unemployment {d['ur'][now]:.1f}%, "
+        f"Sahm-type gap {d['sahm'][now]:+.2f} pp.", '',
+        '\n'.join(f"- {k}: {'ON' if v[now] else 'off'}; last alarm "
+                  f"{next((d['m'][i] for i in range(now, -1, -1) if v[i]), 'never')}" for k, v in cx.items()), '',
         f"## Now ({d['m'][now]}): 10y {d['y10'][now]:.2f}%, 3-month change "
         f"{d['y10'][now] - d['y10'][now - 3]:+.2f} pp", '',
         '\n'.join(f"- {k}: {'ON' if v else 'off'}; last alarm {last.get(k) or 'never'}" for k, v in cur.items()), '',

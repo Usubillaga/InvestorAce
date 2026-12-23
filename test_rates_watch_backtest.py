@@ -32,3 +32,20 @@ class RatesWatchTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MacroLagTest(unittest.TestCase):
+    def test_one_month_lag_and_sahm(self):
+        import tempfile
+        from pathlib import Path
+        rows = ['month,cpi_yoy,unemployment'] + [f'2000-{m:02d},{m},4' for m in range(1, 13)] + \
+               ['2001-01,13,5', '2001-02,14,5', '2001-03,,5']
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d, 'm.csv')
+            p.write_text('\n'.join(rows))
+            months = [f'2000-{m:02d}' for m in range(1, 13)] + ['2001-01', '2001-02', '2001-03', '2001-04']
+            out = rw.macro(months, p)
+        self.assertTrue(np.isnan(out['cpi'][0]))          # Jan 2000 value only known at end of Feb
+        self.assertEqual(out['cpi'][1], 1)
+        self.assertEqual(out['cpi'][15], 14)              # Mar 2001 CPI missing -> last known (Feb)
+        self.assertAlmostEqual(out['sahm'][15], 1.0)      # unemployment 4 -> 5 for three known months
