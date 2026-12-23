@@ -1,6 +1,6 @@
 {
  "schema": "macro-lights-v1",
- "run": "2026-12-23T14:04Z",
+ "run": "2026-12-23T14:18Z",
  "overall": "mixed",
  "lights": {
   "five_year": {
@@ -15,42 +15,37 @@
    "state": "red",
    "value": 3.7,
    "as_of": "2026-11",
-   "change_6m": -0.5,
-   "source": "repo snapshot data/us-macro-monthly.csv",
-   "fallback": true
+   "change_6m": null,
+   "source": "FRED CPIAUCSL"
   },
   "breadth": {
    "state": "green",
-   "value": 0.8,
+   "value": 0.6,
    "countries": {
     "cn": {
-     "change_3m": -1.16,
-     "as_of": "2026-09"
+     "change_3m": -1.22,
+     "as_of": "2026-11"
     },
     "de": {
-     "change_3m": 0.29,
-     "as_of": "2026-09"
+     "change_3m": 0.23,
+     "as_of": "2026-11"
     },
     "gb": {
-     "change_3m": 1.09,
-     "as_of": "2026-09"
+     "change_3m": 0.03,
+     "as_of": "2026-11"
     },
     "jp": {
-     "change_3m": 0.05,
-     "as_of": "2026-09"
+     "change_3m": -0.15,
+     "as_of": "2026-11"
     },
     "us": {
-     "change_3m": 0.2,
-     "as_of": "2026-09"
+     "change_3m": 0.07,
+     "as_of": "2026-11"
     }
    },
-   "as_of": "2026-09",
-   "source": "repo snapshot data/oecd-breadth-monthly.csv",
-   "fallback": true
+   "as_of": "2026-11",
+   "source": "OECD SDMX DF_CLI"
   }
  },
- "errors": [
-  "inflation: URLError",
-  "breadth: URLError"
- ]
+ "errors": []
 }
