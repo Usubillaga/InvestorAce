@@ -1,0 +1,115 @@
+{
+ "ticker": "RFIL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q4 FY26 UPDATE",
+ "name": "RF Industries",
+ "headline": "GAAP EPS jumped, but most of it was a one-off tax credit.",
+ "price": 9.41,
+ "price_line": "$9.41  •  Dec 22, 2026 (InvestorAce build)  |  Q4 FY26 ended Oct 31",
+ "score": 4.6,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 22"
+ },
+ "fx_eur": {
+  "per_eur": 1.06853,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q4 FY26 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$24.9M",
+    "change": "+10%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "33.1%",
+    "change": "−3.7 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$1.7M",
+    "change": "+89%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$0.46",
+    "change": "incl. ≈$0.32 tax credit",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-GAAP EPS",
+    "value": "$0.20",
+    "change": "flat",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow, FY26",
+    "value": "$9.1M",
+    "change": "+98%",
+    "tone": "pos"
+   }
+  ],
+  "note": "FY26 sales $88.5M (+10%). Backlog $17.1M (Q3 $18.6M). No numeric FY27 guidance."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 11.47,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.0025,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.0041,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.006,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = FY25–26 mean OCF − capex without working-capital swings ($5.2M) less stock pay (≈$1.1M). Bear = FY25, Bull = FY26 ex working capital."
+ },
+ "chart": {
+  "title": "OCF LESS CAPEX¹",
+  "subtitle": "USD M, before stock pay  |  FY26 includes ≈$1.5M working-capital release",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 4.34
+   },
+   {
+    "label": "FY26",
+    "value": 8.6,
+    "highlight": true
+   },
+   {
+    "label": "FY26 ex WC",
+    "value": 7.1
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Guide  •  No numeric FY27 outlook; backlog $16.6M on Dec 21 vs. $17.1M at Oct 31.",
+   "Balance  •  Cash $11.6M vs. line of credit $5.4M (Oct 31): net cash ≈$6.1M.",
+   "Risk  •  Gross margin fell 3.7 pts; Stage 4, price below a falling 40-week average ($11.92).",
+   "Watch  •  Q1 FY27 in March: gross margin back above 35% and backlog growth."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex. Value = annual equity FCF after stock pay ÷ rate ÷ 11.47M diluted shares; no growth.",
+ "sources": "RF Industries Q4 FY26 release (8-K EX-99.1, Dec 21, 2026), FY26 10-K (Dec 21, 2026), InvestorAce build Dec 22, TradingView FX (Dec 23).",
+ "notes": "Tax credit per share ≈$3.7M ÷ 11.47M shares (derived). FY26 ex working capital ≈ derived from the 10-K cash-flow statement. No consensus figures used. Earnings-call content not reviewed."
+}
