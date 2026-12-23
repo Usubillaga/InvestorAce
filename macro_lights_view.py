@@ -14,8 +14,9 @@ L = {
     'en': dict(
         title='Macro lights · weekly', intro='Three observation rules from the InvestorAce™ rates backtest. '
         'They never change a score or place an order.',
-        names={'inflation': 'Inflation', 'five_year': '5-year yield', 'breadth': 'Global growth (OECD breadth)'},
-        rules={'inflation': 'red when US CPI ≥ 3% year on year',
+        names={'inflation': 'Inflation', 'five_year': '5-year yield', 'breadth': 'Global growth (OECD breadth)', 'business': 'Industry (ISM equivalent)', 'curve': 'Yield curve 10y − 3m'},
+        untested='Also watched · not tested, owner’s decision (23 Dec 2026); not counted above. Backtest, S&P 500 next 6 months on vs off: ISM > 50 1985–2000 +6.6% vs +6.9%, 2001–2026 +3.9% vs +5.0%; inverted curve 1976–2000 +0.5% vs +6.6%, 2001–2026 +8.3% vs +3.4% (reversed).',
+        rules={'business': 'OECD US business confidence (from the ISM survey) < 99.3 ≈ ISM < 50: red', 'curve': 'red when inverted (10y below 3m)', 'inflation': 'red when US CPI ≥ 3% year on year',
                'five_year': 'red when the 5-year Treasury rose ≥ 0.75 pp in 3 months',
                'breadth': 'share of 5 OECD leading indicators rising: ≥ 60% green, ≤ 40% red'},
         states={'red': 'RED', 'green': 'GREEN', 'amber': 'AMBER', 'unknown': 'NO DATA'},
@@ -29,8 +30,9 @@ L = {
     'es': dict(
         title='Semáforos macro · semanal', intro='Tres reglas de observación del backtest de tipos de InvestorAce™. '
         'Nunca cambian una nota ni lanzan una orden.',
-        names={'inflation': 'Inflación', 'five_year': 'Bono a 5 años', 'breadth': 'Crecimiento global (amplitud OCDE)'},
-        rules={'inflation': 'rojo si el IPC de EE. UU. ≥ 3 % interanual',
+        names={'inflation': 'Inflación', 'five_year': 'Bono a 5 años', 'breadth': 'Crecimiento global (amplitud OCDE)', 'business': 'Industria (equivalente ISM)', 'curve': 'Curva de tipos 10 años − 3 meses'},
+        untested='También vigilado · no probado, decisión del propietario (23 dic 2026); no cuenta arriba. Backtest, S&P 500 6 meses con / sin señal: ISM > 50 1985–2000 +6,6 % / +6,9 %, 2001–2026 +3,9 % / +5,0 %; curva invertida 1976–2000 +0,5 % / +6,6 %, 2001–2026 +8,3 % / +3,4 % (al revés).',
+        rules={'business': 'confianza empresarial OCDE de EE. UU. (de la encuesta ISM) < 99,3 ≈ ISM < 50: rojo', 'curve': 'rojo si está invertida (10 años por debajo de 3 meses)', 'inflation': 'rojo si el IPC de EE. UU. ≥ 3 % interanual',
                'five_year': 'rojo si el bono a 5 años subió ≥ 0,75 pt en 3 meses',
                'breadth': 'parte de 5 indicadores adelantados OCDE al alza: ≥ 60 % verde, ≤ 40 % rojo'},
         states={'red': 'ROJO', 'green': 'VERDE', 'amber': 'ÁMBAR', 'unknown': 'SIN DATO'},
@@ -44,8 +46,9 @@ L = {
     'de': dict(
         title='Makro-Ampeln · wöchentlich', intro='Drei Beobachtungsregeln aus dem Zins-Backtest von InvestorAce™. '
         'Sie ändern nie eine Bewertung und lösen keine Order aus.',
-        names={'inflation': 'Inflation', 'five_year': '5-jährige Rendite', 'breadth': 'Weltwachstum (OECD-Breite)'},
-        rules={'inflation': 'rot bei US-Inflation ≥ 3 % zum Vorjahr',
+        names={'inflation': 'Inflation', 'five_year': '5-jährige Rendite', 'breadth': 'Weltwachstum (OECD-Breite)', 'business': 'Industrie (ISM-Äquivalent)', 'curve': 'Zinskurve 10 J − 3 M'},
+        untested='Zusätzlich beobachtet · nicht getestet / manuelle Entscheidung (23.12.2026); zählt oben nicht mit. Backtest, S&P 500 folgende 6 Monate an / aus: ISM > 50 1985–2000 +6,6 % / +6,9 %, 2001–2026 +3,9 % / +5,0 %; inverse Kurve 1976–2000 +0,5 % / +6,6 %, 2001–2026 +8,3 % / +3,4 % (umgekehrt).',
+        rules={'business': 'OECD-Geschäftsklima USA (aus der ISM-Umfrage) < 99,3 ≈ ISM < 50: rot', 'curve': 'rot bei inverser Kurve (10 J unter 3 M)', 'inflation': 'rot bei US-Inflation ≥ 3 % zum Vorjahr',
                'five_year': 'rot bei Anstieg der 5-jährigen Rendite um ≥ 0,75 Pp. in 3 Monaten',
                'breadth': 'Anteil steigender OECD-Frühindikatoren (5 Länder): ≥ 60 % grün, ≤ 40 % rot'},
         states={'red': 'ROT', 'green': 'GRÜN', 'amber': 'GELB', 'unknown': 'KEINE DATEN'},
@@ -65,7 +68,8 @@ CSS = ('.ia-lights{margin:18px 0;padding:16px;border:1px solid #394c61;border-ra
        '.ia-lights li{border:1px solid #3b5065;border-radius:8px;padding:8px;min-width:0}'
        '.ia-lights .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}'
        '.ia-lights .red{background:#e5484d}.ia-lights .green{background:#30a46c}.ia-lights .amber{background:#f5a524}'
-       '.ia-lights .unknown{background:#6b7a8c}.ia-lights strong{font-variant-numeric:tabular-nums}')
+       '.ia-lights .unknown{background:#6b7a8c}.ia-lights ul.untested{grid-template-columns:repeat(2,minmax(0,1fr))}'
+       '.ia-lights ul.untested li{border-style:dashed}.ia-lights strong{font-variant-numeric:tabular-nums}')
 
 NAV_END = re.compile(r'<nav\b[^>]*\bid=["\']investorace-research-nav["\'][^>]*>.*?</nav>', re.IGNORECASE | re.DOTALL)
 STUDY = 'https://github.com/Usubillaga/InvestorAce/blob/main/research/rates-watch-backtest-2026-12-23.md'
@@ -84,6 +88,11 @@ def _value(key, v, lang, t):
         return f"{_num(v['value'], lang)} %{extra}"
     if key == 'five_year':
         return f"{_num(v['value'], lang, 2)} % ({'+' if v['change_3m'] >= 0 else ''}{_num(v['change_3m'], lang, 2)} pt / 3m)"
+    if key == 'business':
+        return f"{_num(v['value'], lang, 2)} ({'+' if v['change_3m'] >= 0 else ''}{_num(v['change_3m'], lang, 2)} / 3m)"
+    if key == 'curve':
+        return (f"{'+' if v['value'] >= 0 else ''}{_num(v['value'], lang, 2)} pt "
+                f"({_num(v['y10'], lang, 2)} % − {_num(v['y3m'], lang, 2)} %)")
     up = sum(1 for c in v.get('countries', {}).values() if c['change_3m'] > 0)
     return f"{up}/{len(v.get('countries', {}))} {t['countries']} ({round(v['value'] * 100)} %)"
 
@@ -99,24 +108,32 @@ def panel(language, data=None, now=None):
     head = (f'<section id="macro-lights" class="ia-lights" data-ia-lights="{lang}" aria-labelledby="macro-lights-title">'
             f'<style>{CSS}</style><h2 id="macro-lights-title">{escape(t["title"])}</h2><p>{escape(t["intro"])}</p>')
     tail = (f'<details><summary>Backtest</summary><p class="meta">{escape(t["evidence"])}</p></details>'
-            f'<p class="meta"><a href="{STUDY}">{escape(t["more"])}</a> · Fed H.15 · FRED CPIAUCSL · OECD CLI</p></section>')
+            f'<p class="meta"><a href="{STUDY}">{escape(t["more"])}</a> · Fed H.15 · FRED CPIAUCSL · OECD CLI / BCI</p></section>')
     if not data or data.get('schema') != 'macro-lights-v1':
         return head + f'<p class="meta">{escape(t["missing"])}</p>' + tail
     now = now or datetime.now(timezone.utc)
     run = datetime.strptime(data['run'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
-    items = ''
-    for key in ('inflation', 'five_year', 'breadth'):
+    items = extra = ''
+    for key in ('inflation', 'five_year', 'breadth', 'business', 'curve'):
+        if key not in data['lights'] and key in ('business', 'curve'):
+            continue                                   # readings from before these lights existed
         v = data['lights'].get(key, {'state': 'unknown'})
         state = v.get('state') if v.get('state') in t['states'] else 'unknown'
         note = f' · {escape(t["fallback"])}' if v.get('fallback') else ''
         asof = f' · {escape(t["asof"])} {escape(str(v["as_of"]))}' if v.get('as_of') else ''
-        items += (f'<li><span class="dot {state}" aria-hidden="true"></span><b>{escape(t["names"][key])}</b>: '
-                  f'<strong>{escape(t["states"][state])}</strong><br><span>{escape(_value(key, v, lang, t))}</span>'
-                  f'<br><span class="meta">{escape(t["rules"][key])}{asof}{note}</span></li>')
+        li = (f'<li><span class="dot {state}" aria-hidden="true"></span><b>{escape(t["names"][key])}</b>: '
+              f'<strong>{escape(t["states"][state])}</strong><br><span>{escape(_value(key, v, lang, t))}</span>'
+              f'<br><span class="meta">{escape(t["rules"][key])}{asof}{note}</span></li>')
+        if key in ('business', 'curve'):
+            extra += li
+        else:
+            items += li
     stale = f' <strong>{escape(t["stale"])}</strong>' if (now - run).days > STALE_DAYS else ''
     overall = escape(t['overall'].get(data.get('overall'), ''))
     return (head + f'<p><strong>{overall}</strong> · <span class="meta">{escape(t["updated"])} {escape(data["run"])}</span>'
-            f'{stale}</p><ul>{items}</ul>' + tail)
+            f'{stale}</p><ul>{items}</ul>'
+            + (f'<p class="meta">{escape(t["untested"])}</p><ul class="untested">{extra}</ul>' if extra else '')
+            + tail)
 
 
 def embed(html, language, data=None, now=None):

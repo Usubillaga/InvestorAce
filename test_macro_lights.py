@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import datetime, timezone
 from unittest import mock
@@ -55,12 +56,27 @@ class Sources(unittest.TestCase):
         self.assertEqual(lights['five_year']['state'], 'unknown')
         self.assertTrue(lights['inflation']['fallback'])
         self.assertTrue(lights['breadth']['fallback'])
-        self.assertEqual(len(errors), 3)
+        self.assertTrue(lights['curve']['fallback'])
+        self.assertEqual(lights['business']['state'], 'unknown')
+        self.assertEqual(len(errors), 5)
 
     def test_overall(self):
-        self.assertEqual(ml.summary({'a': {'state': 'red'}, 'b': {'state': 'red'}}), 'risk')
-        self.assertEqual(ml.summary({'a': {'state': 'red'}, 'b': {'state': 'amber'}}), 'mixed')
-        self.assertEqual(ml.summary({'a': {'state': 'green'}}), 'calm')
+        self.assertEqual(ml.summary({'inflation': {'state': 'red'}, 'breadth': {'state': 'red'}}), 'risk')
+        self.assertEqual(ml.summary({'inflation': {'state': 'red'}, 'breadth': {'state': 'amber'}}), 'mixed')
+        self.assertEqual(ml.summary({'inflation': {'state': 'green'}}), 'calm')
+        # the untested lights never count towards the overall reading
+        self.assertEqual(ml.summary({'business': {'state': 'red'}, 'curve': {'state': 'red'}}), 'calm')
+
+    def test_curve_and_business(self):
+        body = '\n'.join(['"Time Period","RIFLGFCM03_N.B","RIFLGFCY05_N.B","RIFLGFCY10_N.B"',
+                          '2026-12-18,4.40,4.80,4.90', '2026-12-21,4.45,ND,4.40', '2026-12-22,ND,4.8,4.9'])
+        r = ml.curve(ml.parse_h15_curve(body))
+        self.assertEqual((r['as_of'], r['value'], r['state']), ('2026-12-21', -0.05, 'red'))
+        bci = 'REF_AREA,MEASURE,TIME_PERIOD,OBS_VALUE\n' + '\n'.join(
+            f'USA,BCICP,2026-0{m},{v}' for m, v in ((6, 99.8), (7, 99.6), (8, 99.4), (9, 99.2))) + '\nDEU,BCICP,2026-09,90'
+        r = ml.business(ml.parse_bci(bci))
+        self.assertEqual((r['as_of'], r['value'], r['change_3m'], r['state']), ('2026-09', 99.2, -0.6, 'red'))
+        self.assertIsNone(ml.business([('2026-09', 100.0)]))
 
 
 DATA = {'schema': 'macro-lights-v1', 'run': '2026-12-23T14:04Z', 'overall': 'mixed', 'lights': {
@@ -79,6 +95,17 @@ class View(unittest.TestCase):
         for text in ('Semáforos macro', 'ROJO', '3,7 %', '4,86 %', '4/5 al alza', 'copia guardada', 'Una alarma'):
             self.assertIn(text, html)
         self.assertNotIn('Lectura de hace más', html)
+
+    def test_untested_row_only_when_present(self):
+        data = json.loads(json.dumps(DATA))
+        self.assertNotIn('nicht getestet', view.panel('de', data, NOW))
+        data['lights']['curve'] = {'state': 'green', 'value': 0.57, 'y3m': 4.45, 'y10': 5.02, 'as_of': '2026-12-21'}
+        data['lights']['business'] = {'state': 'red', 'value': 99.2, 'change_3m': -0.6, 'as_of': '2026-11'}
+        html = view.panel('de', data, NOW)
+        self.assertIn('nicht getestet / manuelle Entscheidung', html)
+        self.assertIn('+0,57 pt (5,02 % − 4,45 %)', html)
+        self.assertIn('99,20 (-0,60 / 3m)', html)
+        self.assertIn('Ein Alarm', html)       # the red business light does not change the overall reading
 
     def test_stale_missing_and_languages(self):
         late = datetime(2027, 1, 10, tzinfo=timezone.utc)
