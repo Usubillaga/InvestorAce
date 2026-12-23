@@ -79,3 +79,52 @@ class Build(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class StageChanges(unittest.TestCase):
+    @staticmethod
+    def file(as_of, rows):
+        return dict(as_of=as_of, indexes=[dict(index=ix, fund='F', members=[dict(symbol=s, name=s, stage=st, sma40_gap_pct=1.0)
+                                                                  for s, st in members])
+                                          for ix, members in rows])
+
+    def test_changes_one_per_symbol_new_members_and_missing_stages_left_out(self):
+        before = self.file('2026-12-18', [('S&P 500', [('AAPL', 2), ('NVDA', 4), ('TSLA', 1), ('X', None)]),
+                                          ('Nasdaq-100', [('NVDA', 4)])])
+        now = self.file('2026-12-25', [('S&P 500', [('AAPL', 2), ('NVDA', 1), ('TSLA', 3), ('NEW', 4), ('X', 2)]),
+                                       ('Nasdaq-100', [('NVDA', 1)])])
+        changes = iw.stage_changes(before, now)
+        self.assertEqual([(c['symbol'], c['before'], c['now']) for c in changes], [('NVDA', 4, 1), ('TSLA', 1, 3)])
+        self.assertEqual(changes[0]['indexes'], ['S&P 500', 'Nasdaq-100'])
+        self.assertEqual(iw.stage_changes(None, now), [])
+
+    def test_html_section(self):
+        data = dict(previous_as_of='2026-12-18', stage_changes=[dict(symbol='NVDA', name='Nvidia', indexes=['S&P 500'],
+                                                                     before=4, now=1, sma40_gap_pct=-2.5)])
+        html = iw.changes_block(data)
+        self.assertIn('Stufenwechsel seit 2026-12-18', html)
+        self.assertIn('Stufe 4', html)
+        self.assertIn('-2.5%', html)
+        self.assertIn('Keine.', iw.changes_block(dict(previous_as_of='x', stage_changes=[])))
+        self.assertEqual(iw.changes_block({}), '')
+
+    def test_main_compares_with_the_previous_week_and_keeps_it_on_a_rerun(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        old = self.file('2026-12-18', [('S&P 500', [('NVDA', 4)])])
+        new = self.file('2026-12-25', [('S&P 500', [('NVDA', 1)])])
+        new.update(errors=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'w.json'
+            out.write_text(json.dumps(old))
+            with mock.patch.object(iw, 'build', return_value=json.loads(json.dumps(new))):
+                iw.main(['--output', str(out)])
+                first = json.loads(out.read_text())
+                iw.main(['--output', str(out)])
+            second = json.loads(out.read_text())
+        self.assertEqual(first['previous_as_of'], '2026-12-18')
+        self.assertEqual([c['symbol'] for c in first['stage_changes']], ['NVDA'])
+        self.assertEqual(second['stage_changes'], first['stage_changes'])
+        self.assertEqual(second['previous_as_of'], '2026-12-18')
