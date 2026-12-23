@@ -1,0 +1,104 @@
+{
+ "updated": "2026-12-23T11:11:31+00:00",
+ "week": "2026-12-18",
+ "hits": [
+  {
+   "ticker": "ALKS",
+   "variant": "V2",
+   "week": "2026-12-18",
+   "close": 69.58,
+   "ratio": 2.95,
+   "level": 55.67
+  },
+  {
+   "ticker": "CRTO",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "close": 26.45,
+   "ratio": 7.78,
+   "level": 25.29
+  },
+  {
+   "ticker": "CSCO",
+   "variant": "V2",
+   "week": "2026-12-18",
+   "close": 130.97,
+   "ratio": 2.13,
+   "level": 124.2284
+  },
+  {
+   "ticker": "GM",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "close": 85.1,
+   "ratio": 3.31,
+   "level": 93.4933
+  },
+  {
+   "ticker": "IMMR",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "close": 9.43,
+   "ratio": 6.53,
+   "level": 7.9654
+  },
+  {
+   "ticker": "IMMR",
+   "variant": "V2",
+   "week": "2026-12-18",
+   "close": 9.43,
+   "ratio": 6.53,
+   "level": 7.9654
+  },
+  {
+   "ticker": "MGNI",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "close": 32.88,
+   "ratio": 3.21,
+   "level": 31.65
+  },
+  {
+   "ticker": "SPWH",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "close": 2.58,
+   "ratio": 19.76,
+   "level": 1.69
+  },
+  {
+   "ticker": "TGTX",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "close": 65.02,
+   "ratio": 3.26,
+   "level": 71.71
+  }
+ ],
+ "verdict": {
+  "SPIKE": {
+   "variant": "SPIKE",
+   "matured": 0,
+   "open": 6,
+   "mean_excess26": null,
+   "t_weeks": null,
+   "crash13": null,
+   "status": "collecting"
+  },
+  "V2": {
+   "variant": "V2",
+   "matured": 0,
+   "open": 3,
+   "mean_excess26": null,
+   "t_weeks": null,
+   "crash13": null,
+   "status": "collecting"
+  }
+ },
+ "text": {
+  "en": "Volume Spike Watch, week to 2026-12-18: 6 spike(s), 3 volume breakout(s). Matured: 0 of 30 spike entries; mean 26-week excess vs RSP –. Log only, not a buy signal.",
+  "de": "Volume Spike Watch, Woche bis 2026-12-18: 6 Spike(s), 3 Volumen-Ausbruch/-brüche. Ausgewertet: 0 von 30 Spike-Einträgen; mittlere 26-Wochen-Mehrrendite gegen RSP –. Nur Protokoll, kein Kaufsignal.",
+  "es": "Volume Spike Watch, semana hasta 2026-12-18: 6 pico(s), 3 ruptura(s) con volumen. Evaluadas: 0 de 30 entradas de pico; exceso medio a 26 semanas frente a RSP –. Solo registro, no es señal de compra."
+ },
+ "rule": "SPIKE judged after 30 matured entries: mean 26-week excess vs RSP > 0, t >= 2.0 across entry weeks. Log only."
+}
