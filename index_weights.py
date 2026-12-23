@@ -134,12 +134,55 @@ def build(fetch_holdings, fetch_closes, now=None):
                 indexes=indexes, errors=errors)
 
 
+def stage_map(data):
+    """{symbol: stage} of a weights file, members without a stage left out."""
+    return {m['symbol']: m['stage'] for ix in (data or {}).get('indexes', []) for m in ix['members'] if m.get('stage')}
+
+
+def stage_changes(previous, current):
+    """Members whose Weinstein stage differs from the previous week (owner's request, 23 Dec 2026).
+
+    previous is a {symbol: stage} map (stage_map of the previous file). One entry per symbol, with every index it
+    leads; members new to a top ten have no previous stage and are left out, as are members without a stage."""
+    def stages(data):
+        out = {}
+        for ix in (data or {}).get('indexes', []):
+            for m in ix['members']:
+                if m.get('stage'):
+                    row = out.setdefault(m['symbol'], dict(symbol=m['symbol'], name=m['name'], stage=m['stage'],
+                                                           gap=m.get('sma40_gap_pct'), indexes=[]))
+                    row['indexes'].append(ix['index'])
+        return out
+    before, now = previous or {}, stages(current)
+    changes = [dict(symbol=s, name=r['name'], indexes=r['indexes'], before=before[s], now=r['stage'],
+                    sma40_gap_pct=r['gap'])
+               for s, r in now.items() if s in before and before[s] != r['stage']]
+    return sorted(changes, key=lambda c: (c['now'], c['symbol']))
+
+
 def stage_counts(index):
     counts = {s: 0 for s in (1, 2, 3, 4)}
     counts[None] = 0
     for m in index['members']:
         counts[m['stage']] = counts.get(m['stage'], 0) + 1
     return counts
+
+
+def changes_block(data):
+    """Section listing the stage changes against the previous week, if the file carries them."""
+    if 'stage_changes' not in data:
+        return ''
+    rows = ''.join(f"<tr><td><b>{escape(c['symbol'])}</b></td><td>{escape(c['name'])}</td>"
+                   f"<td>{escape(', '.join(c['indexes']))}</td><td class='st s{c['before']}'>Stufe {c['before']}</td>"
+                   f"<td class='st s{c['now']}'>Stufe {c['now']}</td><td class=n>"
+                   f"{'' if c['sma40_gap_pct'] is None else format(c['sma40_gap_pct'], '+.1f') + '%'}</td></tr>"
+                   for c in data['stage_changes'])
+    since = escape(str(data.get('previous_as_of') or '–'))
+    if not rows:
+        return f'<section><h2>Stufenwechsel seit {since}</h2><p class=sub>Keine.</p></section>'
+    return (f'<section><h2>Stufenwechsel seit {since}</h2><table><thead><tr><th>Ticker</th><th>Name</th>'
+            f'<th>Index</th><th>vorher</th><th>jetzt</th><th>Abstand 40-W-Ø</th></tr></thead><tbody>{rows}'
+            '</tbody></table></section>')
 
 
 def render_html(data):
@@ -175,7 +218,7 @@ section{{break-inside:avoid}} footer{{margin-top:16px;color:#4a5d7a;font-size:10
 </style></head><body><h1>InvestorAce · Index-Leader nach Gewicht</h1>
 <p class=lead>Die zehn größten Positionen je Index (über einen ETF auf den Index) mit Weinstein-Stufe.
 Woche bis {escape(str(data.get('as_of') or '–'))} · erstellt {escape(data['generated_at'])}</p>
-{''.join(blocks)}
+{changes_block(data)}{''.join(blocks)}
 <footer>Quelle: {escape(data['source'])}. Methode: {escape(data['method'])}. Gewichte sind ETF-Gewichte;
 bei ETFs mit Stichprobe oder Kappung (MSCI) können sie vom Index abweichen. Keine Anlageempfehlung.
 {f'<p>Lücken:</p><ul>{errors}</ul>' if errors else ''}</footer></body></html>"""
@@ -209,6 +252,20 @@ def main(argv=None):
     else:
         data = build(fetch_holdings, fetch_closes)
         out = Path(args.output)
+        try:
+            previous = json.loads(out.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            previous = None
+        if previous and previous.get('as_of') and previous.get('as_of') != data.get('as_of'):
+            data['previous_as_of'] = previous['as_of']
+            data['previous_stages'] = stage_map(previous)
+        elif previous and previous.get('as_of') == data.get('as_of') and 'previous_stages' in previous:
+            # A second run in the same week (or one after a mid-week run) compares with the week before again,
+            # with this run's fresh stages, not with itself.
+            data['previous_as_of'] = previous.get('previous_as_of')
+            data['previous_stages'] = previous['previous_stages']
+        if 'previous_stages' in data:
+            data['stage_changes'] = stage_changes(data['previous_stages'], data)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         print(out)
@@ -217,6 +274,10 @@ def main(argv=None):
         print(f"{ix['index']} [{ix['fund']}] {stages}")
     for e in data.get('errors') or []:
         print('gap:', e)
+    if 'stage_changes' in data:
+        print(f"stage changes since {data.get('previous_as_of')}: {len(data['stage_changes'])}")
+        for c in data['stage_changes']:
+            print(f"  {c['symbol']} ({', '.join(c['indexes'])}): stage {c['before']} -> {c['now']}")
     if args.html:
         Path(args.html).write_text(render_html(data), encoding='utf-8')
         print(args.html)
