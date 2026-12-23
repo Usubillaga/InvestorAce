@@ -1,0 +1,56 @@
+{
+ "schema": "macro-lights-v1",
+ "run": "2026-12-23T14:04Z",
+ "overall": "mixed",
+ "lights": {
+  "five_year": {
+   "state": "green",
+   "value": 4.86,
+   "change_3m": 0.03,
+   "as_of": "2026-12-21",
+   "compared_with": "2026-09-21",
+   "source": "Fed H.15 (RIFLGFCY05_N.B)"
+  },
+  "inflation": {
+   "state": "red",
+   "value": 3.7,
+   "as_of": "2026-11",
+   "change_6m": -0.5,
+   "source": "repo snapshot data/us-macro-monthly.csv",
+   "fallback": true
+  },
+  "breadth": {
+   "state": "green",
+   "value": 0.8,
+   "countries": {
+    "cn": {
+     "change_3m": -1.16,
+     "as_of": "2026-09"
+    },
+    "de": {
+     "change_3m": 0.29,
+     "as_of": "2026-09"
+    },
+    "gb": {
+     "change_3m": 1.09,
+     "as_of": "2026-09"
+    },
+    "jp": {
+     "change_3m": 0.05,
+     "as_of": "2026-09"
+    },
+    "us": {
+     "change_3m": 0.2,
+     "as_of": "2026-09"
+    }
+   },
+   "as_of": "2026-09",
+   "source": "repo snapshot data/oecd-breadth-monthly.csv",
+   "fallback": true
+  }
+ },
+ "errors": [
+  "inflation: URLError",
+  "breadth: URLError"
+ ]
+}

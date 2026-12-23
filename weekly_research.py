@@ -26,6 +26,7 @@ import i18n
 import market_breadth_view
 import credit_regime
 import macro_pressure_view
+import macro_lights_view
 from codex_heat.native import Panel as PanicPanel
 from integrity import atomic_text, atomic_bytes
 
@@ -834,6 +835,8 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                               if language != 'en' else 'href="swing-experiments.html"'))
         # Mount a native observational card after the scoreboard research navigation.
         localized = market_breadth_view.embed_scoreboard(localized, language)
+        # Weekly macro lights (owner's request, 23 Dec 2026): inserted after the nav, so it sits above the breadth card.
+        localized = macro_lights_view.embed(localized, language)
         scoreboards.append((Path(i18n.homepage(language)), panic.embed(localized, language, round2_html=round2_panels.get(language), radar_html=radar_panels[language],
                                                                        round3_html=round3_panels.get(language))))
     # Validate all content before creating an uploadable site.
