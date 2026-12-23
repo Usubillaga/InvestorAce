@@ -93,7 +93,7 @@ class StageChanges(unittest.TestCase):
                                           ('Nasdaq-100', [('NVDA', 4)])])
         now = self.file('2026-12-25', [('S&P 500', [('AAPL', 2), ('NVDA', 1), ('TSLA', 3), ('NEW', 4), ('X', 2)]),
                                        ('Nasdaq-100', [('NVDA', 1)])])
-        changes = iw.stage_changes(before, now)
+        changes = iw.stage_changes(iw.stage_map(before), now)
         self.assertEqual([(c['symbol'], c['before'], c['now']) for c in changes], [('NVDA', 4, 1), ('TSLA', 1, 3)])
         self.assertEqual(changes[0]['indexes'], ['S&P 500', 'Nasdaq-100'])
         self.assertEqual(iw.stage_changes(None, now), [])
@@ -114,17 +114,21 @@ class StageChanges(unittest.TestCase):
         from pathlib import Path
         from unittest import mock
         old = self.file('2026-12-18', [('S&P 500', [('NVDA', 4)])])
-        new = self.file('2026-12-25', [('S&P 500', [('NVDA', 1)])])
-        new.update(errors=[])
+        midweek = self.file('2026-12-25', [('S&P 500', [('NVDA', 1)])])
+        saturday = self.file('2026-12-25', [('S&P 500', [('NVDA', 2)])])
+        for d in (midweek, saturday):
+            d.update(errors=[])
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'w.json'
             out.write_text(json.dumps(old))
-            with mock.patch.object(iw, 'build', return_value=json.loads(json.dumps(new))):
+            with mock.patch.object(iw, 'build', return_value=midweek):
                 iw.main(['--output', str(out)])
-                first = json.loads(out.read_text())
+            first = json.loads(out.read_text())
+            with mock.patch.object(iw, 'build', return_value=saturday):
                 iw.main(['--output', str(out)])
             second = json.loads(out.read_text())
         self.assertEqual(first['previous_as_of'], '2026-12-18')
-        self.assertEqual([c['symbol'] for c in first['stage_changes']], ['NVDA'])
-        self.assertEqual(second['stage_changes'], first['stage_changes'])
+        self.assertEqual([(c['symbol'], c['before'], c['now']) for c in first['stage_changes']], [('NVDA', 4, 1)])
+        # the Saturday run of the same week recomputes against the week before with its own stages
         self.assertEqual(second['previous_as_of'], '2026-12-18')
+        self.assertEqual([(c['symbol'], c['before'], c['now']) for c in second['stage_changes']], [('NVDA', 4, 2)])

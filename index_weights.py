@@ -134,11 +134,16 @@ def build(fetch_holdings, fetch_closes, now=None):
                 indexes=indexes, errors=errors)
 
 
-def stage_changes(previous, current):
-    """Members whose Weinstein stage differs from the previous weekly file (owner's request, 23 Dec 2026).
+def stage_map(data):
+    """{symbol: stage} of a weights file, members without a stage left out."""
+    return {m['symbol']: m['stage'] for ix in (data or {}).get('indexes', []) for m in ix['members'] if m.get('stage')}
 
-    One entry per symbol, with every index it leads; members new to a top ten have no previous stage and are
-    left out, as are members without a stage in either file."""
+
+def stage_changes(previous, current):
+    """Members whose Weinstein stage differs from the previous week (owner's request, 23 Dec 2026).
+
+    previous is a {symbol: stage} map (stage_map of the previous file). One entry per symbol, with every index it
+    leads; members new to a top ten have no previous stage and are left out, as are members without a stage."""
     def stages(data):
         out = {}
         for ix in (data or {}).get('indexes', []):
@@ -148,10 +153,10 @@ def stage_changes(previous, current):
                                                            gap=m.get('sma40_gap_pct'), indexes=[]))
                     row['indexes'].append(ix['index'])
         return out
-    before, now = stages(previous), stages(current)
-    changes = [dict(symbol=s, name=r['name'], indexes=r['indexes'], before=before[s]['stage'], now=r['stage'],
+    before, now = previous or {}, stages(current)
+    changes = [dict(symbol=s, name=r['name'], indexes=r['indexes'], before=before[s], now=r['stage'],
                     sma40_gap_pct=r['gap'])
-               for s, r in now.items() if s in before and before[s]['stage'] != r['stage']]
+               for s, r in now.items() if s in before and before[s] != r['stage']]
     return sorted(changes, key=lambda c: (c['now'], c['symbol']))
 
 
@@ -253,11 +258,14 @@ def main(argv=None):
             previous = None
         if previous and previous.get('as_of') and previous.get('as_of') != data.get('as_of'):
             data['previous_as_of'] = previous['as_of']
-            data['stage_changes'] = stage_changes(previous, data)
-        elif previous and previous.get('as_of') == data.get('as_of') and 'stage_changes' in previous:
-            # A second run in the same week keeps the comparison with the week before, not with itself.
+            data['previous_stages'] = stage_map(previous)
+        elif previous and previous.get('as_of') == data.get('as_of') and 'previous_stages' in previous:
+            # A second run in the same week (or one after a mid-week run) compares with the week before again,
+            # with this run's fresh stages, not with itself.
             data['previous_as_of'] = previous.get('previous_as_of')
-            data['stage_changes'] = previous['stage_changes']
+            data['previous_stages'] = previous['previous_stages']
+        if 'previous_stages' in data:
+            data['stage_changes'] = stage_changes(data['previous_stages'], data)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         print(out)
