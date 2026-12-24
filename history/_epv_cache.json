@@ -8201,5 +8201,58 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "AMZN": {
+  "asof": "2026-12-24",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    716924000000.0,
+    637959000000.0,
+    574785000000.0,
+    513983000000.0
+   ],
+   "gross_profit": [
+    360510000000.0,
+    311671000000.0,
+    270046000000.0,
+    225152000000.0
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    58301000000.0,
+    55266000000.0,
+    56186000000.0,
+    54129000000.0
+   ],
+   "capex": [
+    131819000000.0,
+    82999000000.0,
+    52729000000.0,
+    63645000000.0,
+    null
+   ],
+   "dep_amort": [
+    65756000000.0,
+    52795000000.0,
+    48663000000.0,
+    41921000000.0,
+    null
+   ],
+   "tax_rate": null,
+   "tax_source": "default-21%",
+   "net_debt": 216166000000.0,
+   "shares": 10811000000.0,
+   "balance_asof": "2026-09-30",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }

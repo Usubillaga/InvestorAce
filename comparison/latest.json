@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-24T14:12:10.866013+00:00",
- "universe_count": 175,
+ "generated_at": "2026-12-24T16:45:11.756317+00:00",
+ "universe_count": 176,
  "rows": [
   {
    "ticker": "3750",
@@ -1948,7 +1948,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -2101,6 +2101,23 @@
    ]
   },
   {
+   "ticker": "AMZN",
+   "listing": "AMZN",
+   "name": "AMZN",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "ANT",
    "listing": "ANT",
    "name": "Anthropic, PBC",
@@ -2108,7 +2125,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -2238,7 +2255,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -2878,7 +2895,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -3358,7 +3375,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -3998,7 +4015,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -6272,7 +6289,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -6432,7 +6449,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -13547,7 +13564,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -17423,7 +17440,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -18543,7 +18560,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -20001,7 +20018,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -21908,7 +21925,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -22068,7 +22085,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -24485,7 +24502,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-06T22:27:31.395298+00:00",
-   "attempted_at": "2026-12-23T04:10:15.282731+00:00",
+   "attempted_at": "2026-12-24T16:45:11.756317+00:00",
    "status": "CACHED",
    "annual": [
     {
