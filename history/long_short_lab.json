@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261224T204344959637-b6047613a524421ab8c17e06e09eaddf",
- "as_of": "2026-12-24T15:43:44.959637-05:00",
+ "archive_build": "20261224T214506461248-2b36ead22b964646b1b2ea24e5b6fa6d",
+ "as_of": "2026-12-24T16:45:06.461248-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 265,
+ "verified_builds": 266,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,14 +1017,14 @@
   }
  },
  "paper": {
-  "sessions": 22,
-  "decision_sessions": 19,
+  "sessions": 23,
+  "decision_sessions": 20,
   "first": "2026-11-23",
-  "last": "2026-12-23",
+  "last": "2026-12-24",
   "final_equity": null,
   "return_pct": null,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 1,
+  "gap_sessions": 2,
   "execution_fees": 8.138593395328174,
   "borrow_cost": 1.9456969352093876,
   "borrow_stress_cost": 4.86424233802347,
@@ -1558,6 +1558,16 @@
    },
    {
     "session": "2026-12-23",
+    "equity": null,
+    "missing": [
+     "BKNG",
+     "GIS",
+     "LULU",
+     "RMD"
+    ]
+   },
+   {
+    "session": "2026-12-24",
     "equity": null,
     "missing": [
      "BKNG",
