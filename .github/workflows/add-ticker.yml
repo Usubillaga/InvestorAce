@@ -2,7 +2,8 @@ name: add-ticker
 
 # Triggered by an issue titled  add-ticker: MSFT
 # Several tickers at once: title  add-ticker: batch  and the symbols in the issue
-# body, separated by spaces, commas or new lines (at most 150). One draft PR.
+# body, separated by spaces, commas or new lines (at most 150), above any "---"
+# line (a footer below it is ignored). One draft PR.
 # The gate is TITLE-based: labels are silently dropped on issues opened by
 # some clients, so a label gate skips runs with no visible reason.
 # Only repo owner/members/collaborators can trigger it. The job proposes a
@@ -58,7 +59,10 @@ jobs:
           fi
           first="$(printf '%s' "$raw" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')"
           if [ "$first" = "BATCH" ]; then
-            list="$(printf '%s' "$RAW_BODY" | tr ',;' '  ' | tr '[:lower:]' '[:upper:]')"
+            # Symbols end at the first markdown rule (a "---" line), so a signature or
+            # footer under it is not read as tickers.
+            list="$(printf '%s\n' "$RAW_BODY" | tr -d '\r' | sed '/^[[:space:]]*---[[:space:]]*$/,$d' \
+              | tr ',;' '  ' | tr '[:lower:]' '[:upper:]')"
           else
             list="$first"
           fi
