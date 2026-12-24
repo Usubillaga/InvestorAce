@@ -1,387 +1,378 @@
 {
  "schema": "market-trend-v1",
- "as_of": "2026-12-22",
- "population": 2292,
- "uptrend_count": 484,
- "new_uptrend_count": 225,
+ "as_of": "2026-12-23",
+ "population": 2285,
+ "uptrend_count": 514,
+ "new_uptrend_count": 228,
  "breadth": [
   {
-   "date": "2026-07-06",
-   "pct50": 66.5,
-   "pct200": 68.0,
-   "uptrend": 39.1,
-   "highs": 135.0,
-   "lows": 8.0,
-   "count": 2262.0
-  },
-  {
    "date": "2026-07-07",
-   "pct50": 64.7,
-   "pct200": 66.9,
-   "uptrend": 37.7,
+   "pct50": 64.8,
+   "pct200": 67.1,
+   "uptrend": 37.8,
    "highs": 125.0,
    "lows": 7.0,
-   "count": 2263.0
+   "count": 2256.0
   },
   {
    "date": "2026-07-08",
-   "pct50": 62.0,
-   "pct200": 64.6,
-   "uptrend": 37.6,
+   "pct50": 62.1,
+   "pct200": 64.7,
+   "uptrend": 37.7,
    "highs": 45.0,
    "lows": 13.0,
-   "count": 2264.0
+   "count": 2257.0
   },
   {
    "date": "2026-07-09",
-   "pct50": 63.8,
-   "pct200": 66.2,
+   "pct50": 63.9,
+   "pct200": 66.3,
    "uptrend": 38.7,
    "highs": 98.0,
    "lows": 7.0,
-   "count": 2264.0
+   "count": 2257.0
   },
   {
    "date": "2026-07-10",
-   "pct50": 65.5,
-   "pct200": 66.7,
-   "uptrend": 39.5,
+   "pct50": 65.6,
+   "pct200": 66.8,
+   "uptrend": 39.6,
    "highs": 75.0,
    "lows": 6.0,
-   "count": 2264.0
+   "count": 2257.0
   },
   {
    "date": "2026-07-13",
-   "pct50": 64.3,
-   "pct200": 66.0,
-   "uptrend": 38.1,
+   "pct50": 64.4,
+   "pct200": 66.1,
+   "uptrend": 38.2,
    "highs": 89.0,
    "lows": 10.0,
-   "count": 2264.0
+   "count": 2257.0
   },
   {
    "date": "2026-07-14",
    "pct50": 63.6,
-   "pct200": 66.0,
-   "uptrend": 39.1,
+   "pct200": 66.1,
+   "uptrend": 39.2,
    "highs": 95.0,
    "lows": 14.0,
-   "count": 2264.0
+   "count": 2257.0
   },
   {
    "date": "2026-07-15",
-   "pct50": 65.1,
+   "pct50": 65.2,
    "pct200": 66.9,
-   "uptrend": 39.0,
+   "uptrend": 39.1,
    "highs": 114.0,
    "lows": 9.0,
-   "count": 2264.0
+   "count": 2257.0
   },
   {
    "date": "2026-07-16",
-   "pct50": 67.9,
-   "pct200": 69.1,
-   "uptrend": 39.8,
+   "pct50": 68.1,
+   "pct200": 69.2,
+   "uptrend": 39.9,
    "highs": 238.0,
    "lows": 8.0,
-   "count": 2265.0
+   "count": 2258.0
   },
   {
    "date": "2026-07-17",
-   "pct50": 65.4,
-   "pct200": 67.2,
-   "uptrend": 39.6,
+   "pct50": 65.5,
+   "pct200": 67.4,
+   "uptrend": 39.7,
    "highs": 129.0,
    "lows": 14.0,
-   "count": 2265.0
+   "count": 2258.0
   },
   {
    "date": "2026-07-20",
-   "pct50": 62.9,
-   "pct200": 65.8,
-   "uptrend": 37.9,
+   "pct50": 63.0,
+   "pct200": 65.9,
+   "uptrend": 38.1,
    "highs": 49.0,
    "lows": 21.0,
-   "count": 2266.0
+   "count": 2259.0
   },
   {
    "date": "2026-07-21",
-   "pct50": 63.9,
+   "pct50": 64.0,
    "pct200": 66.2,
-   "uptrend": 40.4,
+   "uptrend": 40.5,
    "highs": 89.0,
    "lows": 16.0,
-   "count": 2266.0
+   "count": 2259.0
   },
   {
    "date": "2026-07-22",
    "pct50": 63.8,
-   "pct200": 65.8,
-   "uptrend": 41.3,
+   "pct200": 65.9,
+   "uptrend": 41.4,
    "highs": 61.0,
    "lows": 13.0,
-   "count": 2266.0
+   "count": 2259.0
   },
   {
    "date": "2026-07-23",
-   "pct50": 59.6,
+   "pct50": 59.7,
    "pct200": 64.2,
-   "uptrend": 39.7,
+   "uptrend": 39.8,
    "highs": 51.0,
    "lows": 32.0,
-   "count": 2266.0
+   "count": 2259.0
   },
   {
    "date": "2026-07-24",
-   "pct50": 62.0,
-   "pct200": 65.2,
-   "uptrend": 39.5,
+   "pct50": 62.1,
+   "pct200": 65.3,
+   "uptrend": 39.6,
    "highs": 104.0,
    "lows": 20.0,
-   "count": 2266.0
+   "count": 2259.0
   },
   {
    "date": "2026-07-27",
-   "pct50": 65.1,
-   "pct200": 67.4,
-   "uptrend": 38.9,
-   "highs": 115.0,
+   "pct50": 65.2,
+   "pct200": 67.5,
+   "uptrend": 39.0,
+   "highs": 114.0,
    "lows": 5.0,
-   "count": 2266.0
+   "count": 2259.0
   },
   {
    "date": "2026-07-28",
-   "pct50": 67.2,
-   "pct200": 69.0,
-   "uptrend": 38.7,
-   "highs": 211.0,
+   "pct50": 67.3,
+   "pct200": 69.1,
+   "uptrend": 38.8,
+   "highs": 210.0,
    "lows": 8.0,
-   "count": 2267.0
+   "count": 2260.0
   },
   {
    "date": "2026-07-29",
-   "pct50": 61.4,
-   "pct200": 66.5,
+   "pct50": 61.5,
+   "pct200": 66.6,
    "uptrend": 35.5,
-   "highs": 107.0,
+   "highs": 106.0,
    "lows": 21.0,
-   "count": 2267.0
+   "count": 2260.0
   },
   {
    "date": "2026-07-30",
    "pct50": 61.8,
-   "pct200": 67.4,
-   "uptrend": 36.8,
+   "pct200": 67.5,
+   "uptrend": 36.9,
    "highs": 79.0,
    "lows": 17.0,
-   "count": 2267.0
+   "count": 2260.0
   },
   {
    "date": "2026-07-31",
    "pct50": 60.0,
-   "pct200": 67.0,
-   "uptrend": 36.3,
+   "pct200": 67.1,
+   "uptrend": 36.4,
    "highs": 43.0,
    "lows": 22.0,
-   "count": 2267.0
+   "count": 2260.0
   },
   {
    "date": "2026-08-03",
-   "pct50": 64.3,
-   "pct200": 69.3,
-   "uptrend": 38.1,
+   "pct50": 64.4,
+   "pct200": 69.4,
+   "uptrend": 38.2,
    "highs": 103.0,
    "lows": 5.0,
-   "count": 2267.0
+   "count": 2260.0
   },
   {
    "date": "2026-08-04",
    "pct50": 68.9,
-   "pct200": 71.8,
-   "uptrend": 40.7,
+   "pct200": 71.9,
+   "uptrend": 40.8,
    "highs": 173.0,
-   "lows": 10.0,
-   "count": 2267.0
+   "lows": 9.0,
+   "count": 2260.0
   },
   {
    "date": "2026-08-05",
-   "pct50": 68.2,
-   "pct200": 70.9,
-   "uptrend": 39.0,
+   "pct50": 68.3,
+   "pct200": 71.0,
+   "uptrend": 39.1,
    "highs": 114.0,
-   "lows": 17.0,
-   "count": 2267.0
+   "lows": 16.0,
+   "count": 2260.0
   },
   {
    "date": "2026-08-06",
-   "pct50": 64.6,
-   "pct200": 70.0,
-   "uptrend": 37.5,
-   "highs": 88.0,
+   "pct50": 64.7,
+   "pct200": 70.1,
+   "uptrend": 37.6,
+   "highs": 87.0,
    "lows": 17.0,
-   "count": 2268.0
+   "count": 2261.0
   },
   {
    "date": "2026-08-07",
-   "pct50": 67.7,
-   "pct200": 71.7,
+   "pct50": 67.8,
+   "pct200": 71.9,
    "uptrend": 38.9,
    "highs": 110.0,
    "lows": 7.0,
-   "count": 2268.0
+   "count": 2261.0
   },
   {
    "date": "2026-08-10",
-   "pct50": 65.3,
-   "pct200": 70.9,
-   "uptrend": 38.0,
+   "pct50": 65.4,
+   "pct200": 71.1,
+   "uptrend": 38.1,
    "highs": 101.0,
    "lows": 15.0,
-   "count": 2268.0
+   "count": 2261.0
   },
   {
    "date": "2026-08-11",
-   "pct50": 64.6,
-   "pct200": 71.2,
-   "uptrend": 37.3,
+   "pct50": 64.7,
+   "pct200": 71.3,
+   "uptrend": 37.4,
    "highs": 112.0,
-   "lows": 10.0,
-   "count": 2268.0
+   "lows": 9.0,
+   "count": 2261.0
   },
   {
    "date": "2026-08-12",
-   "pct50": 64.8,
-   "pct200": 70.7,
+   "pct50": 64.9,
+   "pct200": 70.8,
    "uptrend": 38.6,
    "highs": 140.0,
    "lows": 13.0,
-   "count": 2268.0
+   "count": 2261.0
   },
   {
    "date": "2026-08-13",
    "pct50": 66.8,
-   "pct200": 72.0,
-   "uptrend": 39.8,
+   "pct200": 72.1,
+   "uptrend": 39.9,
    "highs": 140.0,
-   "lows": 9.0,
-   "count": 2269.0
+   "lows": 8.0,
+   "count": 2262.0
   },
   {
    "date": "2026-08-14",
    "pct50": 68.4,
-   "pct200": 72.3,
-   "uptrend": 41.5,
+   "pct200": 72.5,
+   "uptrend": 41.6,
    "highs": 119.0,
    "lows": 6.0,
-   "count": 2270.0
+   "count": 2263.0
   },
   {
    "date": "2026-08-17",
-   "pct50": 64.9,
-   "pct200": 70.2,
-   "uptrend": 39.5,
+   "pct50": 65.0,
+   "pct200": 70.3,
+   "uptrend": 39.6,
    "highs": 78.0,
-   "lows": 18.0,
-   "count": 2270.0
+   "lows": 17.0,
+   "count": 2263.0
   },
   {
    "date": "2026-08-18",
-   "pct50": 60.9,
-   "pct200": 69.4,
-   "uptrend": 36.8,
+   "pct50": 61.0,
+   "pct200": 69.5,
+   "uptrend": 36.9,
    "highs": 67.0,
-   "lows": 21.0,
-   "count": 2271.0
+   "lows": 19.0,
+   "count": 2264.0
   },
   {
    "date": "2026-08-19",
    "pct50": 61.0,
-   "pct200": 72.5,
+   "pct200": 72.7,
    "uptrend": 34.8,
    "highs": 117.0,
    "lows": 6.0,
-   "count": 2271.0
+   "count": 2264.0
   },
   {
    "date": "2026-08-20",
-   "pct50": 56.2,
-   "pct200": 70.4,
+   "pct50": 56.3,
+   "pct200": 70.5,
    "uptrend": 32.6,
    "highs": 65.0,
    "lows": 17.0,
-   "count": 2271.0
+   "count": 2264.0
   },
   {
    "date": "2026-08-21",
    "pct50": 58.8,
-   "pct200": 70.6,
+   "pct200": 70.8,
    "uptrend": 34.1,
    "highs": 108.0,
    "lows": 9.0,
-   "count": 2272.0
+   "count": 2265.0
   },
   {
    "date": "2026-08-24",
-   "pct50": 57.8,
-   "pct200": 70.5,
+   "pct50": 57.9,
+   "pct200": 70.6,
    "uptrend": 34.2,
    "highs": 91.0,
    "lows": 16.0,
-   "count": 2272.0
+   "count": 2265.0
   },
   {
    "date": "2026-08-25",
    "pct50": 57.7,
-   "pct200": 70.7,
+   "pct200": 70.8,
    "uptrend": 34.2,
    "highs": 88.0,
    "lows": 11.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-08-26",
    "pct50": 57.5,
-   "pct200": 70.1,
-   "uptrend": 34.5,
+   "pct200": 70.3,
+   "uptrend": 34.6,
    "highs": 46.0,
    "lows": 8.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-08-27",
    "pct50": 55.0,
-   "pct200": 69.4,
+   "pct200": 69.5,
    "uptrend": 33.8,
    "highs": 61.0,
    "lows": 21.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-08-28",
-   "pct50": 52.4,
-   "pct200": 67.8,
+   "pct50": 52.5,
+   "pct200": 67.9,
    "uptrend": 31.4,
    "highs": 35.0,
-   "lows": 19.0,
-   "count": 2273.0
+   "lows": 18.0,
+   "count": 2266.0
   },
   {
    "date": "2026-08-31",
-   "pct50": 49.1,
-   "pct200": 66.1,
+   "pct50": 49.2,
+   "pct200": 66.2,
    "uptrend": 29.4,
    "highs": 34.0,
-   "lows": 31.0,
-   "count": 2273.0
+   "lows": 30.0,
+   "count": 2266.0
   },
   {
    "date": "2026-09-01",
    "pct50": 44.8,
-   "pct200": 63.8,
+   "pct200": 63.9,
    "uptrend": 26.6,
    "highs": 43.0,
    "lows": 46.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-09-02",
@@ -390,16 +381,16 @@
    "uptrend": 29.4,
    "highs": 82.0,
    "lows": 20.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-09-03",
-   "pct50": 50.9,
+   "pct50": 51.0,
    "pct200": 66.5,
    "uptrend": 31.6,
    "highs": 89.0,
    "lows": 10.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-09-04",
@@ -408,16 +399,16 @@
    "uptrend": 32.3,
    "highs": 46.0,
    "lows": 12.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-09-08",
-   "pct50": 46.1,
+   "pct50": 46.0,
    "pct200": 64.2,
    "uptrend": 29.7,
    "highs": 38.0,
    "lows": 27.0,
-   "count": 2273.0
+   "count": 2266.0
   },
   {
    "date": "2026-09-09",
@@ -425,17 +416,17 @@
    "pct200": 61.3,
    "uptrend": 27.2,
    "highs": 48.0,
-   "lows": 67.0,
-   "count": 2274.0
+   "lows": 66.0,
+   "count": 2267.0
   },
   {
    "date": "2026-09-10",
    "pct50": 37.0,
-   "pct200": 58.1,
-   "uptrend": 25.2,
+   "pct200": 58.2,
+   "uptrend": 25.3,
    "highs": 40.0,
-   "lows": 77.0,
-   "count": 2275.0
+   "lows": 76.0,
+   "count": 2268.0
   },
   {
    "date": "2026-09-11",
@@ -444,97 +435,97 @@
    "uptrend": 26.9,
    "highs": 53.0,
    "lows": 41.0,
-   "count": 2275.0
+   "count": 2268.0
   },
   {
    "date": "2026-09-14",
    "pct50": 39.3,
    "pct200": 58.5,
-   "uptrend": 26.4,
+   "uptrend": 26.5,
    "highs": 50.0,
    "lows": 55.0,
-   "count": 2275.0
+   "count": 2268.0
   },
   {
    "date": "2026-09-15",
    "pct50": 35.9,
-   "pct200": 55.6,
-   "uptrend": 24.5,
+   "pct200": 55.7,
+   "uptrend": 24.6,
    "highs": 91.0,
-   "lows": 95.0,
-   "count": 2275.0
+   "lows": 94.0,
+   "count": 2268.0
   },
   {
    "date": "2026-09-16",
    "pct50": 32.8,
    "pct200": 53.8,
-   "uptrend": 23.2,
+   "uptrend": 23.3,
    "highs": 44.0,
-   "lows": 73.0,
-   "count": 2275.0
+   "lows": 72.0,
+   "count": 2268.0
   },
   {
    "date": "2026-09-17",
    "pct50": 35.0,
-   "pct200": 54.0,
+   "pct200": 54.1,
    "uptrend": 24.2,
    "highs": 66.0,
    "lows": 53.0,
-   "count": 2275.0
+   "count": 2268.0
   },
   {
    "date": "2026-09-18",
    "pct50": 32.5,
-   "pct200": 52.7,
-   "uptrend": 23.0,
+   "pct200": 52.8,
+   "uptrend": 23.1,
    "highs": 24.0,
-   "lows": 85.0,
-   "count": 2275.0
+   "lows": 84.0,
+   "count": 2268.0
   },
   {
    "date": "2026-09-21",
    "pct50": 34.2,
-   "pct200": 53.3,
+   "pct200": 53.4,
    "uptrend": 23.4,
    "highs": 35.0,
    "lows": 47.0,
-   "count": 2276.0
+   "count": 2269.0
   },
   {
    "date": "2026-09-22",
    "pct50": 34.7,
-   "pct200": 53.4,
+   "pct200": 53.5,
    "uptrend": 23.5,
    "highs": 41.0,
    "lows": 46.0,
-   "count": 2276.0
+   "count": 2269.0
   },
   {
    "date": "2026-09-23",
    "pct50": 30.1,
-   "pct200": 50.8,
+   "pct200": 50.9,
    "uptrend": 21.2,
    "highs": 23.0,
    "lows": 105.0,
-   "count": 2276.0
+   "count": 2269.0
   },
   {
    "date": "2026-09-24",
    "pct50": 28.1,
-   "pct200": 49.7,
+   "pct200": 49.8,
    "uptrend": 20.5,
    "highs": 48.0,
    "lows": 132.0,
-   "count": 2277.0
+   "count": 2270.0
   },
   {
    "date": "2026-09-25",
    "pct50": 29.9,
-   "pct200": 50.6,
+   "pct200": 50.7,
    "uptrend": 21.5,
    "highs": 29.0,
    "lows": 58.0,
-   "count": 2277.0
+   "count": 2270.0
   },
   {
    "date": "2026-09-28",
@@ -543,34 +534,34 @@
    "uptrend": 19.8,
    "highs": 22.0,
    "lows": 107.0,
-   "count": 2278.0
+   "count": 2271.0
   },
   {
    "date": "2026-09-29",
    "pct50": 25.2,
-   "pct200": 47.4,
-   "uptrend": 19.0,
+   "pct200": 47.5,
+   "uptrend": 19.1,
    "highs": 29.0,
    "lows": 90.0,
-   "count": 2278.0
+   "count": 2271.0
   },
   {
    "date": "2026-09-30",
-   "pct50": 23.4,
+   "pct50": 23.5,
    "pct200": 46.0,
-   "uptrend": 17.7,
+   "uptrend": 17.8,
    "highs": 23.0,
    "lows": 117.0,
-   "count": 2278.0
+   "count": 2271.0
   },
   {
    "date": "2026-10-01",
-   "pct50": 24.4,
-   "pct200": 46.8,
-   "uptrend": 17.9,
+   "pct50": 24.5,
+   "pct200": 46.9,
+   "uptrend": 18.0,
    "highs": 36.0,
    "lows": 86.0,
-   "count": 2280.0
+   "count": 2273.0
   },
   {
    "date": "2026-10-02",
@@ -579,394 +570,394 @@
    "uptrend": 20.1,
    "highs": 45.0,
    "lows": 64.0,
-   "count": 2281.0
+   "count": 2274.0
   },
   {
    "date": "2026-10-05",
    "pct50": 29.7,
-   "pct200": 49.5,
+   "pct200": 49.6,
    "uptrend": 21.5,
    "highs": 82.0,
    "lows": 63.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-06",
    "pct50": 30.2,
-   "pct200": 49.8,
+   "pct200": 50.0,
    "uptrend": 21.5,
    "highs": 43.0,
    "lows": 31.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-07",
    "pct50": 27.1,
-   "pct200": 47.0,
-   "uptrend": 19.0,
-   "highs": 24.0,
+   "pct200": 47.1,
+   "uptrend": 19.1,
+   "highs": 23.0,
    "lows": 104.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-08",
    "pct50": 28.8,
-   "pct200": 48.5,
+   "pct200": 48.6,
    "uptrend": 19.9,
-   "highs": 46.0,
+   "highs": 45.0,
    "lows": 34.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-09",
-   "pct50": 30.9,
-   "pct200": 48.7,
+   "pct50": 31.0,
+   "pct200": 48.8,
    "uptrend": 20.7,
    "highs": 55.0,
    "lows": 57.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-12",
    "pct50": 31.7,
-   "pct200": 49.0,
+   "pct200": 49.1,
    "uptrend": 20.9,
    "highs": 64.0,
    "lows": 65.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-13",
-   "pct50": 32.8,
-   "pct200": 48.6,
+   "pct50": 32.9,
+   "pct200": 48.7,
    "uptrend": 21.4,
-   "highs": 75.0,
+   "highs": 74.0,
    "lows": 67.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-14",
-   "pct50": 29.4,
-   "pct200": 45.9,
+   "pct50": 29.3,
+   "pct200": 46.0,
    "uptrend": 18.7,
    "highs": 48.0,
    "lows": 120.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-15",
    "pct50": 35.9,
-   "pct200": 49.0,
+   "pct200": 49.1,
    "uptrend": 21.1,
    "highs": 82.0,
    "lows": 12.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-16",
-   "pct50": 33.8,
-   "pct200": 48.2,
+   "pct50": 33.7,
+   "pct200": 48.3,
    "uptrend": 19.4,
-   "highs": 69.0,
+   "highs": 68.0,
    "lows": 53.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-19",
    "pct50": 33.6,
-   "pct200": 47.0,
+   "pct200": 47.1,
    "uptrend": 19.6,
    "highs": 39.0,
    "lows": 76.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-20",
    "pct50": 40.7,
-   "pct200": 50.7,
+   "pct200": 50.8,
    "uptrend": 22.8,
-   "highs": 100.0,
+   "highs": 99.0,
    "lows": 27.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-21",
    "pct50": 42.7,
    "pct200": 51.1,
-   "uptrend": 24.6,
+   "uptrend": 24.7,
    "highs": 87.0,
    "lows": 35.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-22",
    "pct50": 47.4,
-   "pct200": 52.1,
-   "uptrend": 26.2,
-   "highs": 125.0,
-   "lows": 56.0,
-   "count": 2283.0
+   "pct200": 52.2,
+   "uptrend": 26.3,
+   "highs": 124.0,
+   "lows": 55.0,
+   "count": 2276.0
   },
   {
    "date": "2026-10-23",
    "pct50": 45.8,
-   "pct200": 50.8,
+   "pct200": 50.9,
    "uptrend": 25.8,
-   "highs": 98.0,
-   "lows": 68.0,
-   "count": 2283.0
+   "highs": 97.0,
+   "lows": 67.0,
+   "count": 2276.0
   },
   {
    "date": "2026-10-26",
-   "pct50": 46.9,
-   "pct200": 51.6,
+   "pct50": 47.0,
+   "pct200": 51.7,
    "uptrend": 27.0,
    "highs": 88.0,
-   "lows": 56.0,
-   "count": 2283.0
+   "lows": 54.0,
+   "count": 2276.0
   },
   {
    "date": "2026-10-27",
-   "pct50": 48.3,
-   "pct200": 53.0,
-   "uptrend": 27.6,
+   "pct50": 48.4,
+   "pct200": 53.1,
+   "uptrend": 27.7,
    "highs": 56.0,
    "lows": 30.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-28",
    "pct50": 48.0,
-   "pct200": 53.0,
+   "pct200": 53.1,
    "uptrend": 27.6,
    "highs": 72.0,
    "lows": 34.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-29",
-   "pct50": 55.0,
-   "pct200": 56.5,
-   "uptrend": 29.9,
+   "pct50": 55.1,
+   "pct200": 56.7,
+   "uptrend": 30.0,
    "highs": 124.0,
    "lows": 24.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-10-30",
-   "pct50": 50.5,
-   "pct200": 53.1,
-   "uptrend": 26.9,
+   "pct50": 50.6,
+   "pct200": 53.3,
+   "uptrend": 27.0,
    "highs": 93.0,
-   "lows": 61.0,
-   "count": 2283.0
+   "lows": 60.0,
+   "count": 2276.0
   },
   {
    "date": "2026-11-02",
-   "pct50": 54.9,
-   "pct200": 55.7,
-   "uptrend": 26.6,
-   "highs": 114.0,
-   "lows": 56.0,
-   "count": 2283.0
+   "pct50": 55.0,
+   "pct200": 55.8,
+   "uptrend": 26.7,
+   "highs": 113.0,
+   "lows": 55.0,
+   "count": 2276.0
   },
   {
    "date": "2026-11-03",
-   "pct50": 53.6,
-   "pct200": 54.9,
+   "pct50": 53.7,
+   "pct200": 55.0,
    "uptrend": 26.8,
    "highs": 42.0,
    "lows": 35.0,
-   "count": 2283.0
+   "count": 2276.0
   },
   {
    "date": "2026-11-04",
-   "pct50": 60.0,
-   "pct200": 58.8,
+   "pct50": 60.1,
+   "pct200": 59.0,
    "uptrend": 28.0,
    "highs": 223.0,
-   "lows": 50.0,
-   "count": 2283.0
+   "lows": 49.0,
+   "count": 2276.0
   },
   {
    "date": "2026-11-05",
-   "pct50": 50.5,
-   "pct200": 52.3,
+   "pct50": 50.6,
+   "pct200": 52.4,
    "uptrend": 23.2,
    "highs": 60.0,
-   "lows": 123.0,
-   "count": 2283.0
+   "lows": 121.0,
+   "count": 2276.0
   },
   {
    "date": "2026-11-06",
-   "pct50": 50.9,
-   "pct200": 52.3,
+   "pct50": 51.0,
+   "pct200": 52.4,
    "uptrend": 23.8,
    "highs": 47.0,
    "lows": 49.0,
-   "count": 2284.0
+   "count": 2277.0
   },
   {
    "date": "2026-11-09",
    "pct50": 59.3,
-   "pct200": 57.3,
+   "pct200": 57.4,
    "uptrend": 27.3,
    "highs": 119.0,
    "lows": 13.0,
-   "count": 2284.0
+   "count": 2277.0
   },
   {
    "date": "2026-11-10",
    "pct50": 57.4,
-   "pct200": 56.4,
+   "pct200": 56.5,
    "uptrend": 27.4,
    "highs": 106.0,
-   "lows": 30.0,
-   "count": 2284.0
+   "lows": 29.0,
+   "count": 2277.0
   },
   {
    "date": "2026-11-11",
    "pct50": 59.0,
-   "pct200": 57.3,
+   "pct200": 57.4,
    "uptrend": 29.0,
    "highs": 86.0,
-   "lows": 19.0,
-   "count": 2284.0
+   "lows": 18.0,
+   "count": 2277.0
   },
   {
    "date": "2026-11-12",
-   "pct50": 54.9,
-   "pct200": 54.7,
-   "uptrend": 28.1,
+   "pct50": 55.0,
+   "pct200": 54.9,
+   "uptrend": 28.2,
    "highs": 34.0,
-   "lows": 57.0,
-   "count": 2285.0
+   "lows": 56.0,
+   "count": 2278.0
   },
   {
    "date": "2026-11-13",
-   "pct50": 55.7,
-   "pct200": 54.8,
-   "uptrend": 28.3,
+   "pct50": 55.8,
+   "pct200": 55.0,
+   "uptrend": 28.4,
    "highs": 59.0,
    "lows": 37.0,
-   "count": 2285.0
+   "count": 2278.0
   },
   {
    "date": "2026-11-16",
    "pct50": 51.6,
-   "pct200": 51.8,
-   "uptrend": 26.3,
-   "highs": 63.0,
+   "pct200": 51.9,
+   "uptrend": 26.4,
+   "highs": 62.0,
    "lows": 117.0,
-   "count": 2285.0
+   "count": 2278.0
   },
   {
    "date": "2026-11-17",
    "pct50": 45.0,
-   "pct200": 49.0,
+   "pct200": 49.1,
    "uptrend": 22.8,
    "highs": 12.0,
-   "lows": 129.0,
-   "count": 2285.0
+   "lows": 127.0,
+   "count": 2278.0
   },
   {
    "date": "2026-11-18",
    "pct50": 45.0,
-   "pct200": 48.9,
+   "pct200": 49.0,
    "uptrend": 22.6,
    "highs": 37.0,
-   "lows": 130.0,
-   "count": 2286.0
+   "lows": 128.0,
+   "count": 2279.0
   },
   {
    "date": "2026-11-19",
    "pct50": 38.5,
-   "pct200": 44.4,
-   "uptrend": 19.4,
+   "pct200": 44.5,
+   "uptrend": 19.5,
    "highs": 3.0,
-   "lows": 173.0,
-   "count": 2288.0
+   "lows": 170.0,
+   "count": 2281.0
   },
   {
    "date": "2026-11-20",
    "pct50": 32.6,
-   "pct200": 40.1,
+   "pct200": 40.2,
    "uptrend": 16.8,
    "highs": 8.0,
-   "lows": 292.0,
-   "count": 2288.0
+   "lows": 289.0,
+   "count": 2281.0
   },
   {
    "date": "2026-11-23",
-   "pct50": 41.0,
-   "pct200": 45.3,
+   "pct50": 41.1,
+   "pct200": 45.4,
    "uptrend": 21.1,
-   "highs": 30.0,
+   "highs": 29.0,
    "lows": 17.0,
-   "count": 2289.0
+   "count": 2282.0
   },
   {
    "date": "2026-11-24",
-   "pct50": 43.9,
-   "pct200": 46.7,
+   "pct50": 44.0,
+   "pct200": 46.8,
    "uptrend": 22.6,
    "highs": 66.0,
    "lows": 41.0,
-   "count": 2289.0
+   "count": 2282.0
   },
   {
    "date": "2026-11-25",
-   "pct50": 47.4,
-   "pct200": 48.8,
-   "uptrend": 23.4,
+   "pct50": 47.5,
+   "pct200": 48.9,
+   "uptrend": 23.5,
    "highs": 79.0,
    "lows": 16.0,
-   "count": 2289.0
+   "count": 2282.0
   },
   {
    "date": "2026-11-27",
    "pct50": 52.1,
-   "pct200": 51.8,
+   "pct200": 51.9,
    "uptrend": 26.1,
    "highs": 114.0,
    "lows": 3.0,
-   "count": 2290.0
+   "count": 2283.0
   },
   {
    "date": "2026-11-30",
-   "pct50": 50.1,
-   "pct200": 50.6,
+   "pct50": 50.2,
+   "pct200": 50.7,
    "uptrend": 25.7,
    "highs": 37.0,
    "lows": 17.0,
-   "count": 2290.0
+   "count": 2283.0
   },
   {
    "date": "2026-12-01",
    "pct50": 50.7,
-   "pct200": 51.2,
-   "uptrend": 25.9,
+   "pct200": 51.4,
+   "uptrend": 26.0,
    "highs": 51.0,
    "lows": 16.0,
-   "count": 2291.0
+   "count": 2284.0
   },
   {
    "date": "2026-12-02",
    "pct50": 52.3,
-   "pct200": 51.6,
+   "pct200": 51.7,
    "uptrend": 27.4,
    "highs": 97.0,
    "lows": 20.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-03",
-   "pct50": 53.3,
-   "pct200": 51.1,
+   "pct50": 53.4,
+   "pct200": 51.2,
    "uptrend": 27.6,
    "highs": 99.0,
    "lows": 35.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-04",
@@ -975,135 +966,1474 @@
    "uptrend": 28.5,
    "highs": 121.0,
    "lows": 46.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-07",
    "pct50": 49.0,
-   "pct200": 48.5,
+   "pct200": 48.6,
    "uptrend": 27.9,
    "highs": 60.0,
-   "lows": 76.0,
-   "count": 2292.0
+   "lows": 75.0,
+   "count": 2285.0
   },
   {
    "date": "2026-12-08",
    "pct50": 48.1,
-   "pct200": 48.6,
+   "pct200": 48.7,
    "uptrend": 27.8,
    "highs": 76.0,
-   "lows": 70.0,
-   "count": 2292.0
+   "lows": 69.0,
+   "count": 2285.0
   },
   {
    "date": "2026-12-09",
    "pct50": 49.5,
-   "pct200": 49.1,
-   "uptrend": 28.0,
+   "pct200": 49.2,
+   "uptrend": 28.1,
    "highs": 42.0,
    "lows": 38.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-10",
-   "pct50": 37.4,
-   "pct200": 43.1,
-   "uptrend": 22.2,
+   "pct50": 37.5,
+   "pct200": 43.2,
+   "uptrend": 22.3,
    "highs": 10.0,
    "lows": 139.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-11",
    "pct50": 36.8,
-   "pct200": 41.8,
+   "pct200": 41.9,
    "uptrend": 21.1,
    "highs": 14.0,
-   "lows": 104.0,
-   "count": 2292.0
+   "lows": 103.0,
+   "count": 2285.0
   },
   {
    "date": "2026-12-14",
    "pct50": 34.3,
-   "pct200": 40.6,
+   "pct200": 40.7,
    "uptrend": 19.4,
    "highs": 12.0,
-   "lows": 145.0,
-   "count": 2292.0
+   "lows": 143.0,
+   "count": 2285.0
   },
   {
    "date": "2026-12-15",
    "pct50": 28.3,
-   "pct200": 36.9,
+   "pct200": 37.0,
    "uptrend": 16.3,
    "highs": 10.0,
-   "lows": 212.0,
-   "count": 2292.0
+   "lows": 211.0,
+   "count": 2285.0
   },
   {
    "date": "2026-12-16",
-   "pct50": 28.9,
+   "pct50": 29.0,
    "pct200": 37.6,
-   "uptrend": 16.8,
+   "uptrend": 16.9,
    "highs": 26.0,
    "lows": 132.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-17",
-   "pct50": 34.6,
+   "pct50": 34.7,
    "pct200": 41.1,
-   "uptrend": 18.5,
+   "uptrend": 18.6,
    "highs": 35.0,
    "lows": 22.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-18",
    "pct50": 39.6,
    "pct200": 42.8,
-   "uptrend": 21.3,
+   "uptrend": 21.4,
    "highs": 55.0,
    "lows": 28.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-21",
    "pct50": 41.0,
-   "pct200": 43.8,
-   "uptrend": 21.2,
+   "pct200": 43.9,
+   "uptrend": 21.3,
    "highs": 55.0,
    "lows": 26.0,
-   "count": 2292.0
+   "count": 2285.0
   },
   {
    "date": "2026-12-22",
-   "pct50": 41.0,
-   "pct200": 43.7,
-   "uptrend": 21.1,
-   "highs": 55.0,
-   "lows": 32.0,
-   "count": 2292.0
+   "pct50": 40.4,
+   "pct200": 44.0,
+   "uptrend": 21.8,
+   "highs": 34.0,
+   "lows": 31.0,
+   "count": 2285.0
+  },
+  {
+   "date": "2026-12-23",
+   "pct50": 42.1,
+   "pct200": 44.6,
+   "uptrend": 22.5,
+   "highs": 36.0,
+   "lows": 29.0,
+   "count": 2285.0
   }
  ],
- "event_jumps": 24,
+ "event_jumps": 23,
  "opportunity_trends": [
   {
-   "ticker": "BH-A",
+   "ticker": "AMZN",
    "new_uptrend": true,
+   "rs3": 13.8
+  },
+  {
+   "ticker": "BRK-B",
+   "new_uptrend": false,
+   "rs3": 20.1
+  },
+  {
+   "ticker": "AMD",
+   "new_uptrend": true,
+   "rs3": -18.3
+  },
+  {
+   "ticker": "V",
+   "new_uptrend": false,
+   "rs3": 24.2
+  },
+  {
+   "ticker": "MA",
+   "new_uptrend": false,
+   "rs3": 23.4
+  },
+  {
+   "ticker": "CSCO",
+   "new_uptrend": true,
+   "rs3": 27.3
+  },
+  {
+   "ticker": "COST",
+   "new_uptrend": false,
+   "rs3": 24.4
+  },
+  {
+   "ticker": "PG",
+   "new_uptrend": false,
+   "rs3": 25.2
+  },
+  {
+   "ticker": "TXN",
+   "new_uptrend": true,
+   "rs3": 13.3
+  },
+  {
+   "ticker": "RTX",
+   "new_uptrend": true,
+   "rs3": 15.7
+  },
+  {
+   "ticker": "TMO",
+   "new_uptrend": false,
+   "rs3": 10.4
+  },
+  {
+   "ticker": "IBM",
+   "new_uptrend": true,
+   "rs3": 28.4
+  },
+  {
+   "ticker": "AMGN",
+   "new_uptrend": false,
+   "rs3": 21.6
+  },
+  {
+   "ticker": "DIS",
+   "new_uptrend": false,
+   "rs3": 33.1
+  },
+  {
+   "ticker": "VZ",
+   "new_uptrend": true,
+   "rs3": 13.4
+  },
+  {
+   "ticker": "APH",
+   "new_uptrend": true,
+   "rs3": -1.3
+  },
+  {
+   "ticker": "WELL",
+   "new_uptrend": false,
+   "rs3": 17.1
+  },
+  {
+   "ticker": "DHR",
+   "new_uptrend": false,
+   "rs3": 10.3
+  },
+  {
+   "ticker": "SONY",
+   "new_uptrend": false,
+   "rs3": 19.0
+  },
+  {
+   "ticker": "FTNT",
+   "new_uptrend": true,
+   "rs3": 15.8
+  },
+  {
+   "ticker": "SPGI",
+   "new_uptrend": true,
+   "rs3": 20.7
+  },
+  {
+   "ticker": "IBN",
+   "new_uptrend": false,
+   "rs3": 36.3
+  },
+  {
+   "ticker": "MO",
+   "new_uptrend": false,
+   "rs3": 15.8
+  },
+  {
+   "ticker": "SNY",
+   "new_uptrend": true,
+   "rs3": 35.7
+  },
+  {
+   "ticker": "ADP",
+   "new_uptrend": false,
+   "rs3": 23.7
+  },
+  {
+   "ticker": "MCK",
+   "new_uptrend": false,
+   "rs3": 29.3
+  },
+  {
+   "ticker": "SBUX",
+   "new_uptrend": false,
+   "rs3": 17.4
+  },
+  {
+   "ticker": "CME",
+   "new_uptrend": false,
+   "rs3": 23.6
+  },
+  {
+   "ticker": "REGN",
+   "new_uptrend": false,
+   "rs3": 35.4
+  },
+  {
+   "ticker": "SO",
+   "new_uptrend": true,
+   "rs3": 17.9
+  },
+  {
+   "ticker": "MRSH",
+   "new_uptrend": false,
+   "rs3": 29.6
+  },
+  {
+   "ticker": "ICE",
+   "new_uptrend": false,
+   "rs3": 19.4
+  },
+  {
+   "ticker": "GD",
+   "new_uptrend": true,
+   "rs3": 17.5
+  },
+  {
+   "ticker": "DUK",
+   "new_uptrend": true,
+   "rs3": 17.9
+  },
+  {
+   "ticker": "MMM",
+   "new_uptrend": false,
+   "rs3": 15.4
+  },
+  {
+   "ticker": "UPS",
+   "new_uptrend": true,
+   "rs3": 29.9
+  },
+  {
+   "ticker": "WM",
+   "new_uptrend": true,
+   "rs3": 19.6
+  },
+  {
+   "ticker": "MSI",
+   "new_uptrend": false,
+   "rs3": 28.6
+  },
+  {
+   "ticker": "AMT",
+   "new_uptrend": false,
+   "rs3": 25.8
+  },
+  {
+   "ticker": "CTAS",
+   "new_uptrend": false,
+   "rs3": 18.4
+  },
+  {
+   "ticker": "EMR",
+   "new_uptrend": true,
+   "rs3": 9.9
+  },
+  {
+   "ticker": "ECL",
+   "new_uptrend": false,
+   "rs3": 15.2
+  },
+  {
+   "ticker": "SPG",
+   "new_uptrend": false,
+   "rs3": 14.0
+  },
+  {
+   "ticker": "CP",
+   "new_uptrend": false,
+   "rs3": 10.7
+  },
+  {
+   "ticker": "RSG",
+   "new_uptrend": false,
+   "rs3": 20.4
+  },
+  {
+   "ticker": "AMX",
+   "new_uptrend": true,
+   "rs3": 20.8
+  },
+  {
+   "ticker": "KMI",
+   "new_uptrend": true,
+   "rs3": 12.6
+  },
+  {
+   "ticker": "GM",
+   "new_uptrend": true,
+   "rs3": 16.9
+  },
+  {
+   "ticker": "AJG",
+   "new_uptrend": false,
+   "rs3": 29.0
+  },
+  {
+   "ticker": "RELX",
+   "new_uptrend": false,
+   "rs3": 30.8
+  },
+  {
+   "ticker": "NSC",
+   "new_uptrend": true,
+   "rs3": 10.0
+  },
+  {
+   "ticker": "FDX",
+   "new_uptrend": true,
+   "rs3": 14.9
+  },
+  {
+   "ticker": "NXPI",
+   "new_uptrend": true,
+   "rs3": 21.9
+  },
+  {
+   "ticker": "URI",
+   "new_uptrend": true,
+   "rs3": 15.2
+  },
+  {
+   "ticker": "GWW",
+   "new_uptrend": false,
+   "rs3": 15.9
+  },
+  {
+   "ticker": "TAK",
+   "new_uptrend": false,
+   "rs3": 19.8
+  },
+  {
+   "ticker": "TRGP",
+   "new_uptrend": true,
+   "rs3": 14.6
+  },
+  {
+   "ticker": "ALL",
+   "new_uptrend": false,
+   "rs3": 19.5
+  },
+  {
+   "ticker": "LNG",
+   "new_uptrend": false,
+   "rs3": 16.5
+  },
+  {
+   "ticker": "NDAQ",
+   "new_uptrend": false,
+   "rs3": 25.4
+  },
+  {
+   "ticker": "CAH",
+   "new_uptrend": false,
+   "rs3": 29.4
+  },
+  {
+   "ticker": "EW",
+   "new_uptrend": false,
+   "rs3": 27.6
+  },
+  {
+   "ticker": "PSA",
+   "new_uptrend": false,
+   "rs3": 19.8
+  },
+  {
+   "ticker": "NUE",
+   "new_uptrend": true,
+   "rs3": 15.0
+  },
+  {
+   "ticker": "D",
+   "new_uptrend": true,
+   "rs3": 15.6
+  },
+  {
+   "ticker": "OKE",
+   "new_uptrend": true,
+   "rs3": 7.6
+  },
+  {
+   "ticker": "BDX",
+   "new_uptrend": false,
+   "rs3": 22.3
+  },
+  {
+   "ticker": "IDXX",
+   "new_uptrend": true,
+   "rs3": 45.3
+  },
+  {
+   "ticker": "AME",
+   "new_uptrend": true,
+   "rs3": 1.7
+  },
+  {
+   "ticker": "DAL",
+   "new_uptrend": false,
+   "rs3": 5.5
+  },
+  {
+   "ticker": "BIP",
+   "new_uptrend": false,
+   "rs3": 52.0
+  },
+  {
+   "ticker": "A",
+   "new_uptrend": false,
+   "rs3": 10.7
+  },
+  {
+   "ticker": "HUM",
+   "new_uptrend": true,
+   "rs3": 18.8
+  },
+  {
+   "ticker": "VMRK",
+   "new_uptrend": true,
+   "rs3": 16.2
+  },
+  {
+   "ticker": "CCEP",
+   "new_uptrend": false,
+   "rs3": 21.3
+  },
+  {
+   "ticker": "HEI",
+   "new_uptrend": true,
+   "rs3": 17.3
+  },
+  {
+   "ticker": "UI",
+   "new_uptrend": true,
+   "rs3": 53.7
+  },
+  {
+   "ticker": "WAB",
+   "new_uptrend": true,
+   "rs3": 4.1
+  },
+  {
+   "ticker": "VTR",
+   "new_uptrend": true,
+   "rs3": 10.5
+  },
+  {
+   "ticker": "WAT",
+   "new_uptrend": false,
+   "rs3": 16.2
+  },
+  {
+   "ticker": "MSCI",
+   "new_uptrend": false,
+   "rs3": 20.3
+  },
+  {
+   "ticker": "CMG",
+   "new_uptrend": true,
+   "rs3": 19.9
+  },
+  {
+   "ticker": "LYV",
+   "new_uptrend": false,
+   "rs3": 18.7
+  },
+  {
+   "ticker": "YUM",
+   "new_uptrend": true,
+   "rs3": 25.4
+  },
+  {
+   "ticker": "BIIB",
+   "new_uptrend": false,
+   "rs3": 37.0
+  },
+  {
+   "ticker": "HMC",
+   "new_uptrend": true,
+   "rs3": 16.2
+  },
+  {
+   "ticker": "TKO",
+   "new_uptrend": true,
+   "rs3": 25.6
+  },
+  {
+   "ticker": "NTAP",
+   "new_uptrend": true,
+   "rs3": 7.3
+  },
+  {
+   "ticker": "CCI",
+   "new_uptrend": true,
+   "rs3": 39.7
+  },
+  {
+   "ticker": "WEC",
+   "new_uptrend": true,
+   "rs3": 20.8
+  },
+  {
+   "ticker": "INSM",
+   "new_uptrend": true,
+   "rs3": 44.0
+  },
+  {
+   "ticker": "ILMN",
+   "new_uptrend": true,
+   "rs3": -11.1
+  },
+  {
+   "ticker": "EXR",
+   "new_uptrend": false,
+   "rs3": 24.8
+  },
+  {
+   "ticker": "WTW",
+   "new_uptrend": false,
+   "rs3": 23.9
+  },
+  {
+   "ticker": "LH",
+   "new_uptrend": false,
+   "rs3": 27.4
+  },
+  {
+   "ticker": "AWK",
+   "new_uptrend": false,
+   "rs3": 20.7
+  },
+  {
+   "ticker": "CPAY",
+   "new_uptrend": false,
+   "rs3": 20.6
+  },
+  {
+   "ticker": "TS",
+   "new_uptrend": true,
+   "rs3": 17.8
+  },
+  {
+   "ticker": "FTS",
+   "new_uptrend": false,
+   "rs3": 16.4
+  },
+  {
+   "ticker": "VRSN",
+   "new_uptrend": false,
+   "rs3": 20.4
+  },
+  {
+   "ticker": "DGX",
+   "new_uptrend": false,
+   "rs3": 19.0
+  },
+  {
+   "ticker": "PBA",
+   "new_uptrend": false,
+   "rs3": 19.9
+  },
+  {
+   "ticker": "ATI",
+   "new_uptrend": true,
+   "rs3": 23.4
+  },
+  {
+   "ticker": "DLTR",
+   "new_uptrend": false,
+   "rs3": 34.7
+  },
+  {
+   "ticker": "DRI",
+   "new_uptrend": false,
+   "rs3": 22.6
+  },
+  {
+   "ticker": "VRSK",
+   "new_uptrend": true,
+   "rs3": 30.5
+  },
+  {
+   "ticker": "HPQ",
+   "new_uptrend": true,
+   "rs3": 8.1
+  },
+  {
+   "ticker": "CHD",
+   "new_uptrend": false,
+   "rs3": 20.1
+  },
+  {
+   "ticker": "AER",
+   "new_uptrend": false,
+   "rs3": 24.8
+  },
+  {
+   "ticker": "EXPD",
+   "new_uptrend": false,
+   "rs3": 14.3
+  },
+  {
+   "ticker": "ENTG",
+   "new_uptrend": true,
+   "rs3": 2.7
+  },
+  {
+   "ticker": "STE",
+   "new_uptrend": true,
+   "rs3": 24.5
+  },
+  {
+   "ticker": "BRO",
+   "new_uptrend": true,
+   "rs3": 25.6
+  },
+  {
+   "ticker": "THC",
+   "new_uptrend": false,
+   "rs3": 29.0
+  },
+  {
+   "ticker": "OMC",
+   "new_uptrend": false,
+   "rs3": 25.2
+  },
+  {
+   "ticker": "VTRS",
+   "new_uptrend": false,
+   "rs3": 17.0
+  },
+  {
+   "ticker": "BR",
+   "new_uptrend": true,
+   "rs3": 26.0
+  },
+  {
+   "ticker": "TSN",
+   "new_uptrend": true,
+   "rs3": 28.6
+  },
+  {
+   "ticker": "PTC",
+   "new_uptrend": false,
+   "rs3": 47.2
+  },
+  {
+   "ticker": "DD",
+   "new_uptrend": true,
+   "rs3": 20.7
+  },
+  {
+   "ticker": "ITT",
+   "new_uptrend": false,
+   "rs3": 12.0
+  },
+  {
+   "ticker": "ZBH",
+   "new_uptrend": false,
+   "rs3": 22.8
+  },
+  {
+   "ticker": "SSNC",
+   "new_uptrend": true,
+   "rs3": 7.7
+  },
+  {
+   "ticker": "GEN",
+   "new_uptrend": false,
+   "rs3": 44.5
+  },
+  {
+   "ticker": "ESS",
+   "new_uptrend": false,
+   "rs3": 7.6
+  },
+  {
+   "ticker": "NDSN",
+   "new_uptrend": true,
+   "rs3": 4.9
+  },
+  {
+   "ticker": "CHKP",
+   "new_uptrend": true,
+   "rs3": 40.0
+  },
+  {
+   "ticker": "RVTY",
+   "new_uptrend": true,
+   "rs3": 9.0
+  },
+  {
+   "ticker": "GIB",
+   "new_uptrend": true,
+   "rs3": 28.0
+  },
+  {
+   "ticker": "CRL",
+   "new_uptrend": false,
+   "rs3": 24.0
+  },
+  {
+   "ticker": "KIM",
+   "new_uptrend": false,
+   "rs3": 17.2
+  },
+  {
+   "ticker": "HTHT",
+   "new_uptrend": false,
+   "rs3": 30.6
+  },
+  {
+   "ticker": "NBIX",
+   "new_uptrend": true,
+   "rs3": 23.3
+  },
+  {
+   "ticker": "TYL",
+   "new_uptrend": false,
+   "rs3": 28.2
+  },
+  {
+   "ticker": "CACI",
+   "new_uptrend": true,
+   "rs3": 20.4
+  },
+  {
+   "ticker": "ICLR",
+   "new_uptrend": false,
+   "rs3": 27.6
+  },
+  {
+   "ticker": "JLL",
+   "new_uptrend": false,
+   "rs3": 14.3
+  },
+  {
+   "ticker": "CSL",
+   "new_uptrend": true,
+   "rs3": 32.6
+  },
+  {
+   "ticker": "JAZZ",
+   "new_uptrend": false,
+   "rs3": 5.3
+  },
+  {
+   "ticker": "OHI",
+   "new_uptrend": false,
+   "rs3": 11.3
+  },
+  {
+   "ticker": "COKE",
+   "new_uptrend": false,
+   "rs3": 22.3
+  },
+  {
+   "ticker": "DOC",
+   "new_uptrend": false,
+   "rs3": 7.8
+  },
+  {
+   "ticker": "PAG",
+   "new_uptrend": false,
+   "rs3": 7.8
+  },
+  {
+   "ticker": "UDR",
+   "new_uptrend": true,
+   "rs3": 18.8
+  },
+  {
+   "ticker": "BAX",
+   "new_uptrend": false,
+   "rs3": 16.7
+  },
+  {
+   "ticker": "WTRG",
+   "new_uptrend": false,
+   "rs3": 21.5
+  },
+  {
+   "ticker": "CCK",
+   "new_uptrend": false,
+   "rs3": 19.0
+  },
+  {
+   "ticker": "BAH",
+   "new_uptrend": true,
+   "rs3": 49.2
+  },
+  {
+   "ticker": "BMRN",
+   "new_uptrend": true,
+   "rs3": 8.2
+  },
+  {
+   "ticker": "RDY",
+   "new_uptrend": false,
+   "rs3": 24.1
+  },
+  {
+   "ticker": "AEG",
+   "new_uptrend": true,
+   "rs3": 1.7
+  },
+  {
+   "ticker": "ALKS",
+   "new_uptrend": false,
+   "rs3": 66.7
+  },
+  {
+   "ticker": "MOH",
+   "new_uptrend": true,
+   "rs3": 19.3
+  },
+  {
+   "ticker": "RGEN",
+   "new_uptrend": true,
+   "rs3": -0.3
+  },
+  {
+   "ticker": "GSAT",
+   "new_uptrend": false,
+   "rs3": 10.5
+  },
+  {
+   "ticker": "BXP",
+   "new_uptrend": false,
+   "rs3": 7.0
+  },
+  {
+   "ticker": "SIRI",
+   "new_uptrend": false,
+   "rs3": 29.7
+  },
+  {
+   "ticker": "FRO",
+   "new_uptrend": true,
+   "rs3": 14.9
+  },
+  {
+   "ticker": "R",
+   "new_uptrend": false,
+   "rs3": 21.2
+  },
+  {
+   "ticker": "OGE",
+   "new_uptrend": false,
+   "rs3": 18.7
+  },
+  {
+   "ticker": "TGTX",
+   "new_uptrend": false,
+   "rs3": 19.0
+  },
+  {
+   "ticker": "CUBE",
+   "new_uptrend": false,
+   "rs3": 22.9
+  },
+  {
+   "ticker": "MTCH",
+   "new_uptrend": true,
+   "rs3": 8.7
+  },
+  {
+   "ticker": "HSIC",
+   "new_uptrend": false,
+   "rs3": 4.7
+  },
+  {
+   "ticker": "ORKA",
+   "new_uptrend": false,
+   "rs3": 46.5
+  },
+  {
+   "ticker": "EAT",
+   "new_uptrend": true,
+   "rs3": 8.5
+  },
+  {
+   "ticker": "KMX",
+   "new_uptrend": true,
+   "rs3": 10.3
+  },
+  {
+   "ticker": "ALV",
+   "new_uptrend": true,
+   "rs3": 10.2
+  },
+  {
+   "ticker": "VNO",
+   "new_uptrend": true,
+   "rs3": 14.2
+  },
+  {
+   "ticker": "SLAB",
+   "new_uptrend": true,
+   "rs3": 5.6
+  },
+  {
+   "ticker": "BB",
+   "new_uptrend": true,
+   "rs3": 54.9
+  },
+  {
+   "ticker": "CVLT",
+   "new_uptrend": true,
+   "rs3": 25.6
+  },
+  {
+   "ticker": "G",
+   "new_uptrend": true,
+   "rs3": 34.1
+  },
+  {
+   "ticker": "EXLS",
+   "new_uptrend": false,
+   "rs3": 31.9
+  },
+  {
+   "ticker": "CLF",
+   "new_uptrend": true,
+   "rs3": 12.1
+  },
+  {
+   "ticker": "MSM",
+   "new_uptrend": true,
+   "rs3": 5.1
+  },
+  {
+   "ticker": "TFX",
+   "new_uptrend": false,
+   "rs3": 41.5
+  },
+  {
+   "ticker": "TXNM",
+   "new_uptrend": false,
+   "rs3": 6.7
+  },
+  {
+   "ticker": "CHDN",
+   "new_uptrend": true,
+   "rs3": 22.1
+  },
+  {
+   "ticker": "CPA",
+   "new_uptrend": false,
+   "rs3": 29.4
+  },
+  {
+   "ticker": "CWST",
+   "new_uptrend": true,
+   "rs3": 20.0
+  },
+  {
+   "ticker": "HAE",
+   "new_uptrend": false,
+   "rs3": 30.5
+  },
+  {
+   "ticker": "SIGI",
+   "new_uptrend": false,
+   "rs3": 23.5
+  },
+  {
+   "ticker": "SBRA",
+   "new_uptrend": false,
+   "rs3": 19.2
+  },
+  {
+   "ticker": "MIDD",
+   "new_uptrend": true,
+   "rs3": 25.5
+  },
+  {
+   "ticker": "FCN",
+   "new_uptrend": false,
+   "rs3": 61.8
+  },
+  {
+   "ticker": "MAIN",
+   "new_uptrend": true,
+   "rs3": 14.7
+  },
+  {
+   "ticker": "BCO",
+   "new_uptrend": true,
+   "rs3": 26.8
+  },
+  {
+   "ticker": "CHEF",
+   "new_uptrend": true,
+   "rs3": 11.2
+  },
+  {
+   "ticker": "TPC",
+   "new_uptrend": false,
+   "rs3": 26.8
+  },
+  {
+   "ticker": "SKY",
+   "new_uptrend": false,
+   "rs3": 12.2
+  },
+  {
+   "ticker": "NSIT",
+   "new_uptrend": true,
+   "rs3": 12.1
+  },
+  {
+   "ticker": "CVCO",
+   "new_uptrend": false,
+   "rs3": 24.3
+  },
+  {
+   "ticker": "HRI",
+   "new_uptrend": true,
+   "rs3": 20.5
+  },
+  {
+   "ticker": "TNL",
+   "new_uptrend": true,
+   "rs3": 31.3
+  },
+  {
+   "ticker": "CUZ",
+   "new_uptrend": false,
+   "rs3": 9.9
+  },
+  {
+   "ticker": "TAC",
+   "new_uptrend": true,
+   "rs3": 37.1
+  },
+  {
+   "ticker": "SYNA",
+   "new_uptrend": false,
+   "rs3": 25.4
+  },
+  {
+   "ticker": "RDN",
+   "new_uptrend": true,
+   "rs3": 15.5
+  },
+  {
+   "ticker": "BMI",
+   "new_uptrend": true,
+   "rs3": 26.3
+  },
+  {
+   "ticker": "GEO",
+   "new_uptrend": true,
+   "rs3": 11.7
+  },
+  {
+   "ticker": "EXPO",
+   "new_uptrend": false,
+   "rs3": 49.0
+  },
+  {
+   "ticker": "ITRI",
+   "new_uptrend": true,
+   "rs3": 13.9
+  },
+  {
+   "ticker": "EXTR",
+   "new_uptrend": false,
+   "rs3": 57.6
+  },
+  {
+   "ticker": "EPR",
+   "new_uptrend": false,
+   "rs3": 11.4
+  },
+  {
+   "ticker": "VAC",
+   "new_uptrend": false,
    "rs3": 26.6
+  },
+  {
+   "ticker": "CNK",
+   "new_uptrend": false,
+   "rs3": 10.6
+  },
+  {
+   "ticker": "ICUI",
+   "new_uptrend": false,
+   "rs3": 7.4
+  },
+  {
+   "ticker": "OPLN",
+   "new_uptrend": true,
+   "rs3": 9.5
+  },
+  {
+   "ticker": "DHT",
+   "new_uptrend": true,
+   "rs3": 20.8
+  },
+  {
+   "ticker": "AXGN",
+   "new_uptrend": false,
+   "rs3": 59.0
+  },
+  {
+   "ticker": "SLG",
+   "new_uptrend": true,
+   "rs3": 8.3
+  },
+  {
+   "ticker": "HNI",
+   "new_uptrend": false,
+   "rs3": 12.2
+  },
+  {
+   "ticker": "AWR",
+   "new_uptrend": false,
+   "rs3": 11.6
+  },
+  {
+   "ticker": "UNFI",
+   "new_uptrend": false,
+   "rs3": 23.0
+  },
+  {
+   "ticker": "WOR",
+   "new_uptrend": true,
+   "rs3": 15.7
+  },
+  {
+   "ticker": "ACHC",
+   "new_uptrend": false,
+   "rs3": 35.0
+  },
+  {
+   "ticker": "SBLK",
+   "new_uptrend": true,
+   "rs3": 3.7
+  },
+  {
+   "ticker": "ATRC",
+   "new_uptrend": true,
+   "rs3": 2.8
+  },
+  {
+   "ticker": "BHC",
+   "new_uptrend": false,
+   "rs3": 58.0
+  },
+  {
+   "ticker": "VCEL",
+   "new_uptrend": false,
+   "rs3": 64.6
+  },
+  {
+   "ticker": "TNK",
+   "new_uptrend": true,
+   "rs3": 4.7
+  },
+  {
+   "ticker": "CALY",
+   "new_uptrend": true,
+   "rs3": 22.2
+  },
+  {
+   "ticker": "MGRC",
+   "new_uptrend": false,
+   "rs3": 15.0
+  },
+  {
+   "ticker": "HTGC",
+   "new_uptrend": true,
+   "rs3": 2.0
+  },
+  {
+   "ticker": "CXW",
+   "new_uptrend": true,
+   "rs3": -0.7
+  },
+  {
+   "ticker": "PLUS",
+   "new_uptrend": false,
+   "rs3": 20.5
+  },
+  {
+   "ticker": "DAC",
+   "new_uptrend": true,
+   "rs3": 1.9
+  },
+  {
+   "ticker": "IMAX",
+   "new_uptrend": true,
+   "rs3": -5.4
+  },
+  {
+   "ticker": "NMM",
+   "new_uptrend": true,
+   "rs3": 8.4
+  },
+  {
+   "ticker": "STGW",
+   "new_uptrend": false,
+   "rs3": 33.0
+  },
+  {
+   "ticker": "UFPT",
+   "new_uptrend": false,
+   "rs3": 11.0
+  },
+  {
+   "ticker": "LTC",
+   "new_uptrend": false,
+   "rs3": 8.0
+  },
+  {
+   "ticker": "NEO",
+   "new_uptrend": true,
+   "rs3": -2.3
+  },
+  {
+   "ticker": "PRGO",
+   "new_uptrend": false,
+   "rs3": 19.0
+  },
+  {
+   "ticker": "AZTA",
+   "new_uptrend": false,
+   "rs3": 51.0
+  },
+  {
+   "ticker": "RDWR",
+   "new_uptrend": false,
+   "rs3": 63.6
+  },
+  {
+   "ticker": "WWW",
+   "new_uptrend": false,
+   "rs3": 24.1
+  },
+  {
+   "ticker": "HLF",
+   "new_uptrend": true,
+   "rs3": 52.9
+  },
+  {
+   "ticker": "UPBD",
+   "new_uptrend": false,
+   "rs3": 101.4
+  },
+  {
+   "ticker": "WEN",
+   "new_uptrend": true,
+   "rs3": 54.4
+  },
+  {
+   "ticker": "PRG",
+   "new_uptrend": true,
+   "rs3": 44.1
+  },
+  {
+   "ticker": "CTS",
+   "new_uptrend": true,
+   "rs3": 6.2
+  },
+  {
+   "ticker": "HCSG",
+   "new_uptrend": false,
+   "rs3": 26.9
+  },
+  {
+   "ticker": "JJSF",
+   "new_uptrend": false,
+   "rs3": 22.8
+  },
+  {
+   "ticker": "ENOV",
+   "new_uptrend": true,
+   "rs3": 63.1
+  },
+  {
+   "ticker": "CRAI",
+   "new_uptrend": false,
+   "rs3": 45.6
+  },
+  {
+   "ticker": "USPH",
+   "new_uptrend": false,
+   "rs3": 20.9
+  },
+  {
+   "ticker": "NAT",
+   "new_uptrend": true,
+   "rs3": 8.3
+  },
+  {
+   "ticker": "BJRI",
+   "new_uptrend": false,
+   "rs3": 9.4
+  },
+  {
+   "ticker": "SENEA",
+   "new_uptrend": false,
+   "rs3": 1.1
+  },
+  {
+   "ticker": "NPK",
+   "new_uptrend": true,
+   "rs3": 13.9
+  },
+  {
+   "ticker": "IRWD",
+   "new_uptrend": true,
+   "rs3": 53.4
+  },
+  {
+   "ticker": "TRNS",
+   "new_uptrend": false,
+   "rs3": 27.8
+  },
+  {
+   "ticker": "CYRX",
+   "new_uptrend": false,
+   "rs3": 15.1
+  },
+  {
+   "ticker": "OSPN",
+   "new_uptrend": false,
+   "rs3": 53.7
+  },
+  {
+   "ticker": "SWBI",
+   "new_uptrend": false,
+   "rs3": 24.0
+  },
+  {
+   "ticker": "EVC",
+   "new_uptrend": false,
+   "rs3": 34.4
+  },
+  {
+   "ticker": "RGR",
+   "new_uptrend": false,
+   "rs3": 32.5
+  },
+  {
+   "ticker": "MLAB",
+   "new_uptrend": false,
+   "rs3": 13.1
+  },
+  {
+   "ticker": "PAYS",
+   "new_uptrend": true,
+   "rs3": 27.1
+  },
+  {
+   "ticker": "HELE",
+   "new_uptrend": false,
+   "rs3": 20.8
+  },
+  {
+   "ticker": "DIN",
+   "new_uptrend": false,
+   "rs3": 29.0
+  },
+  {
+   "ticker": "PNRG",
+   "new_uptrend": false,
+   "rs3": 18.7
+  },
+  {
+   "ticker": "TX",
+   "new_uptrend": true,
+   "rs3": 1.9
+  },
+  {
+   "ticker": "UUP",
+   "new_uptrend": false,
+   "rs3": 7.9
+  },
+  {
+   "ticker": "TRP",
+   "new_uptrend": true,
+   "rs3": 20.1
   }
  ],
  "new_uptrends": [
   {
    "ticker": "VRDN",
    "name": "Viridian Therapeutics, Inc.\\DE",
-   "close": 39.55,
-   "vs50": 27.0,
-   "vs200": 75.6,
-   "rs3": 89.6,
-   "rs6": 128.9,
-   "from_high": -2.6,
+   "close": 40.43,
+   "vs50": 27.9,
+   "vs200": 79.1,
+   "rs3": 99.9,
+   "rs6": 132.2,
+   "from_high": -0.4,
    "value_musd": 62.4,
    "uptrend": true,
    "new_uptrend": true,
@@ -1112,13 +2442,13 @@
   {
    "ticker": "ATEN",
    "name": "A10 Networks, Inc.",
-   "close": 45.69,
-   "vs50": 47.4,
-   "vs200": 57.8,
-   "rs3": 76.2,
-   "rs6": 34.8,
-   "from_high": 0.0,
-   "value_musd": 34.5,
+   "close": 45.31,
+   "vs50": 44.6,
+   "vs200": 55.8,
+   "rs3": 78.9,
+   "rs6": 30.7,
+   "from_high": -0.8,
+   "value_musd": 36.3,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1126,13 +2456,13 @@
   {
    "ticker": "PRCT",
    "name": "PROCEPT BioRobotics Corp",
-   "close": 30.14,
-   "vs50": 27.7,
-   "vs200": 32.0,
-   "rs3": 71.6,
-   "rs6": 45.1,
-   "from_high": -13.2,
-   "value_musd": 29.5,
+   "close": 29.94,
+   "vs50": 25.8,
+   "vs200": 30.9,
+   "rs3": 75.3,
+   "rs6": 39.0,
+   "from_high": -13.7,
+   "value_musd": 26.3,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1140,41 +2470,13 @@
   {
    "ticker": "CRTO",
    "name": "Criteo S.A.",
-   "close": 26.49,
-   "vs50": 40.4,
-   "vs200": 44.1,
-   "rs3": 65.1,
-   "rs6": 46.7,
-   "from_high": -0.1,
-   "value_musd": 11.8,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "BB",
-   "name": "BLACKBERRY Ltd",
-   "close": 13.39,
-   "vs50": 40.5,
-   "vs200": 67.6,
-   "rs3": 64.8,
-   "rs6": 55.9,
+   "close": 26.68,
+   "vs50": 39.7,
+   "vs200": 44.8,
+   "rs3": 65.3,
+   "rs6": 52.3,
    "from_high": 0.0,
-   "value_musd": 111.9,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "TGLS",
-   "name": "Tecnoglass Holdings Inc.",
-   "close": 55.94,
-   "vs50": 17.5,
-   "vs200": 29.3,
-   "rs3": 64.5,
-   "rs6": 24.9,
-   "from_high": -5.7,
-   "value_musd": 19.9,
+   "value_musd": 12.1,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1182,97 +2484,41 @@
   {
    "ticker": "ENOV",
    "name": "Enovis CORP",
-   "close": 28.19,
-   "vs50": 11.1,
-   "vs200": 18.4,
-   "rs3": 59.6,
-   "rs6": 32.4,
-   "from_high": -10.3,
-   "value_musd": 30.0,
+   "close": 29.03,
+   "vs50": 13.5,
+   "vs200": 21.8,
+   "rs3": 63.1,
+   "rs6": 31.6,
+   "from_high": -7.6,
+   "value_musd": 29.8,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "HLF",
-   "name": "HERBALIFE LTD.",
-   "close": 18.27,
+   "ticker": "TGLS",
+   "name": "Tecnoglass Holdings Inc.",
+   "close": 54.9,
    "vs50": 14.5,
-   "vs200": 31.3,
-   "rs3": 57.4,
-   "rs6": 47.1,
-   "from_high": -8.5,
-   "value_musd": 25.0,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "IRWD",
-   "name": "IRONWOOD PHARMACEUTICALS INC",
-   "close": 6.5,
-   "vs50": 35.9,
-   "vs200": 57.0,
-   "rs3": 57.3,
-   "rs6": 66.8,
-   "from_high": 0.0,
-   "value_musd": 13.7,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "LIND",
-   "name": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
-   "close": 40.44,
-   "vs50": 11.2,
-   "vs200": 46.0,
-   "rs3": 53.5,
-   "rs6": 50.4,
-   "from_high": -0.3,
-   "value_musd": 31.3,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "YOU",
-   "name": "Clear Secure, Inc.",
-   "close": 57.14,
-   "vs50": 10.0,
-   "vs200": 12.9,
-   "rs3": 52.3,
-   "rs6": 9.1,
+   "vs200": 26.7,
+   "rs3": 62.7,
+   "rs6": 25.2,
    "from_high": -7.5,
-   "value_musd": 77.8,
+   "value_musd": 19.9,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "VERX",
-   "name": "Vertex, Inc.",
-   "close": 17.1,
-   "vs50": 2.4,
-   "vs200": 25.6,
-   "rs3": 51.0,
-   "rs6": 54.2,
-   "from_high": -15.8,
-   "value_musd": 22.4,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "KD",
-   "name": "Kyndryl Holdings, Inc.",
-   "close": 17.65,
-   "vs50": 12.8,
-   "vs200": 32.6,
-   "rs3": 50.8,
-   "rs6": 59.6,
-   "from_high": -35.8,
-   "value_musd": 48.3,
+   "ticker": "RBLX",
+   "name": "Roblox Corp",
+   "close": 75.43,
+   "vs50": 33.5,
+   "vs200": 49.7,
+   "rs3": 58.7,
+   "rs6": 62.3,
+   "from_high": -13.6,
+   "value_musd": 532.8,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1280,13 +2526,27 @@
   {
    "ticker": "REAL",
    "name": "TheRealReal, Inc.",
-   "close": 13.31,
-   "vs50": 10.3,
-   "vs200": 22.1,
-   "rs3": 50.4,
-   "rs6": 4.0,
-   "from_high": -21.2,
+   "close": 13.69,
+   "vs50": 12.7,
+   "vs200": 25.4,
+   "rs3": 58.2,
+   "rs6": 9.9,
+   "from_high": -19.0,
    "value_musd": 43.3,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "BB",
+   "name": "BLACKBERRY Ltd",
+   "close": 13.15,
+   "vs50": 36.8,
+   "vs200": 63.6,
+   "rs3": 54.9,
+   "rs6": 26.9,
+   "from_high": -1.8,
+   "value_musd": 112.6,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1295,54 +2555,82 @@
    "ticker": "WEN",
    "name": "Wendy's Co",
    "close": 9.7,
-   "vs50": 18.5,
-   "vs200": 30.6,
-   "rs3": 50.3,
-   "rs6": 26.0,
+   "vs50": 17.5,
+   "vs200": 30.4,
+   "rs3": 54.4,
+   "rs6": 34.2,
    "from_high": -0.1,
-   "value_musd": 49.9,
+   "value_musd": 51.4,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "INSM",
-   "name": "INSMED Inc",
-   "close": 170.12,
-   "vs50": 26.5,
-   "vs200": 36.6,
-   "rs3": 48.8,
-   "rs6": 65.0,
-   "from_high": -4.4,
-   "value_musd": 560.3,
+   "ticker": "VERX",
+   "name": "Vertex, Inc.",
+   "close": 17.47,
+   "vs50": 3.9,
+   "vs200": 28.1,
+   "rs3": 53.8,
+   "rs6": 60.9,
+   "from_high": -14.0,
+   "value_musd": 22.4,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "BAH",
-   "name": "Booz Allen Hamilton Holding Corp",
-   "close": 107.32,
-   "vs50": 20.3,
-   "vs200": 39.0,
-   "rs3": 47.9,
-   "rs6": 74.2,
-   "from_high": -2.2,
-   "value_musd": 188.3,
+   "ticker": "UI",
+   "name": "Ubiquiti Inc.",
+   "close": 840.35,
+   "vs50": 26.1,
+   "vs200": 26.3,
+   "rs3": 53.7,
+   "rs6": 55.5,
+   "from_high": -22.2,
+   "value_musd": 54.9,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "PRVA",
-   "name": "Privia Health Group, Inc.",
-   "close": 27.18,
-   "vs50": 10.9,
-   "vs200": 17.5,
-   "rs3": 47.3,
-   "rs6": 11.4,
-   "from_high": -3.3,
-   "value_musd": 32.8,
+   "ticker": "IRWD",
+   "name": "IRONWOOD PHARMACEUTICALS INC",
+   "close": 6.25,
+   "vs50": 29.2,
+   "vs200": 50.5,
+   "rs3": 53.4,
+   "rs6": 62.5,
+   "from_high": -4.6,
+   "value_musd": 13.7,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "HLF",
+   "name": "HERBALIFE LTD.",
+   "close": 18.15,
+   "vs50": 13.3,
+   "vs200": 30.4,
+   "rs3": 52.9,
+   "rs6": 51.3,
+   "from_high": -9.1,
+   "value_musd": 24.8,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "KD",
+   "name": "Kyndryl Holdings, Inc.",
+   "close": 17.39,
+   "vs50": 10.4,
+   "vs200": 30.4,
+   "rs3": 52.4,
+   "rs6": 60.9,
+   "from_high": -36.8,
+   "value_musd": 48.2,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1350,55 +2638,55 @@
   {
    "ticker": "EPAM",
    "name": "EPAM Systems, Inc.",
-   "close": 156.07,
-   "vs50": 4.2,
-   "vs200": 31.6,
-   "rs3": 46.8,
-   "rs6": 99.6,
-   "from_high": -29.5,
-   "value_musd": 163.4,
+   "close": 157.21,
+   "vs50": 4.4,
+   "vs200": 32.4,
+   "rs3": 51.2,
+   "rs6": 102.9,
+   "from_high": -29.0,
+   "value_musd": 164.6,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "PRG",
-   "name": "PROG Holdings, Inc.",
-   "close": 45.42,
-   "vs50": 17.8,
-   "vs200": 23.5,
-   "rs3": 46.3,
-   "rs6": 11.2,
-   "from_high": -3.8,
-   "value_musd": 22.2,
+   "ticker": "YOU",
+   "name": "Clear Secure, Inc.",
+   "close": 56.28,
+   "vs50": 7.8,
+   "vs200": 11.1,
+   "rs3": 50.6,
+   "rs6": 6.2,
+   "from_high": -8.9,
+   "value_musd": 80.0,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "RLAY",
-   "name": "Relay Therapeutics, Inc.",
-   "close": 25.37,
-   "vs50": 33.5,
-   "vs200": 50.0,
-   "rs3": 45.7,
-   "rs6": 41.3,
-   "from_high": 0.0,
-   "value_musd": 50.1,
+   "ticker": "LIND",
+   "name": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
+   "close": 40.38,
+   "vs50": 10.8,
+   "vs200": 45.2,
+   "rs3": 50.6,
+   "rs6": 40.9,
+   "from_high": -0.4,
+   "value_musd": 32.2,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "TLN",
-   "name": "Talen Energy Corp",
-   "close": 422.12,
-   "vs50": 16.4,
-   "vs200": 20.3,
-   "rs3": 45.6,
-   "rs6": 4.5,
-   "from_high": -3.7,
-   "value_musd": 350.4,
+   "ticker": "BAH",
+   "name": "Booz Allen Hamilton Holding Corp",
+   "close": 106.32,
+   "vs50": 18.3,
+   "vs200": 37.4,
+   "rs3": 49.2,
+   "rs6": 80.4,
+   "from_high": -3.1,
+   "value_musd": 187.8,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1406,251 +2694,69 @@
   {
    "ticker": "IDXX",
    "name": "IDEXX LABORATORIES INC /DE",
-   "close": 719.28,
-   "vs50": 8.8,
-   "vs200": 23.7,
-   "rs3": 42.8,
-   "rs6": 31.5,
-   "from_high": -0.8,
-   "value_musd": 315.6,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "RELY",
-   "name": "Remitly Global, Inc.",
-   "close": 27.49,
-   "vs50": 15.4,
-   "vs200": 24.2,
-   "rs3": 41.2,
-   "rs6": 28.7,
-   "from_high": 0.0,
-   "value_musd": 65.7,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "ERAS",
-   "name": "Erasca, Inc.",
-   "close": 18.95,
-   "vs50": 18.3,
-   "vs200": 19.8,
-   "rs3": 40.9,
-   "rs6": 26.5,
-   "from_high": -15.7,
-   "value_musd": 88.1,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "BBIO",
-   "name": "BridgeBio Pharma, Inc.",
-   "close": 88.71,
-   "vs50": 11.4,
-   "vs200": 18.5,
-   "rs3": 40.0,
-   "rs6": 28.4,
-   "from_high": -3.7,
-   "value_musd": 189.4,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "ATEX",
-   "name": "Anterix Inc.",
-   "close": 111.61,
-   "vs50": 25.5,
-   "vs200": 46.3,
-   "rs3": 37.9,
-   "rs6": 41.7,
-   "from_high": -3.0,
-   "value_musd": 23.2,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "LIFE",
-   "name": "Ethos Technologies Inc.",
-   "close": 44.58,
-   "vs50": 17.6,
-   "vs200": 65.6,
-   "rs3": 36.5,
-   "rs6": 146.8,
-   "from_high": -1.1,
-   "value_musd": 51.6,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "VVV",
-   "name": "VALVOLINE INC",
-   "close": 37.76,
-   "vs50": 6.9,
-   "vs200": 9.4,
-   "rs3": 36.4,
-   "rs6": -4.1,
-   "from_high": -6.2,
-   "value_musd": 96.9,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "PAYS",
-   "name": "Paysign, Inc.",
-   "close": 16.55,
-   "vs50": 26.2,
-   "vs200": 67.5,
-   "rs3": 35.7,
-   "rs6": 115.8,
-   "from_high": 0.0,
-   "value_musd": 13.1,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "CCI",
-   "name": "CROWN CASTLE INC.",
-   "close": 89.96,
-   "vs50": 6.2,
-   "vs200": 12.4,
-   "rs3": 34.7,
-   "rs6": 13.1,
-   "from_high": -1.2,
-   "value_musd": 306.6,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "TAC",
-   "name": "TRANSALTA CORP",
-   "close": 15.4,
-   "vs50": 14.5,
-   "vs200": 18.9,
-   "rs3": 34.4,
-   "rs6": 13.9,
-   "from_high": 0.0,
-   "value_musd": 18.8,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "ARQT",
-   "name": "Arcutis Biotherapeutics, Inc.",
-   "close": 34.01,
-   "vs50": 13.2,
-   "vs200": 31.2,
-   "rs3": 34.0,
-   "rs6": 24.8,
+   "close": 724.43,
+   "vs50": 8.9,
+   "vs200": 24.5,
+   "rs3": 45.3,
+   "rs6": 30.3,
    "from_high": -0.1,
-   "value_musd": 49.3,
+   "value_musd": 312.3,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "ALH",
-   "name": "Alliance Laundry Holdings Inc.",
-   "close": 27.1,
-   "vs50": 12.7,
-   "vs200": 13.1,
-   "rs3": 33.7,
-   "rs6": 4.3,
-   "from_high": -3.2,
-   "value_musd": 29.4,
+   "ticker": "TLN",
+   "name": "Talen Energy Corp",
+   "close": 421.49,
+   "vs50": 16.0,
+   "vs200": 20.0,
+   "rs3": 44.7,
+   "rs6": 0.8,
+   "from_high": -3.8,
+   "value_musd": 350.4,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "RYAN",
-   "name": "RYAN SPECIALTY HOLDINGS, INC.",
-   "close": 46.22,
-   "vs50": 0.6,
-   "vs200": 17.3,
-   "rs3": 33.2,
-   "rs6": 32.3,
-   "from_high": -11.5,
-   "value_musd": 84.9,
+   "ticker": "PRG",
+   "name": "PROG Holdings, Inc.",
+   "close": 45.36,
+   "vs50": 16.7,
+   "vs200": 23.1,
+   "rs3": 44.1,
+   "rs6": 4.9,
+   "from_high": -3.9,
+   "value_musd": 22.2,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "MANE",
-   "name": "Veradermics, Inc",
-   "close": 147.35,
-   "vs50": 10.5,
-   "vs200": 37.9,
-   "rs3": 32.3,
-   "rs6": 26.2,
-   "from_high": -5.9,
-   "value_musd": 69.8,
+   "ticker": "INSM",
+   "name": "INSMED Inc",
+   "close": 169.85,
+   "vs50": 25.0,
+   "vs200": 36.2,
+   "rs3": 44.0,
+   "rs6": 62.3,
+   "from_high": -4.5,
+   "value_musd": 552.1,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "LOAR",
-   "name": "Loar Holdings Inc.",
-   "close": 80.8,
-   "vs50": 15.8,
-   "vs200": 20.3,
-   "rs3": 32.0,
-   "rs6": 10.0,
-   "from_high": -0.6,
-   "value_musd": 57.8,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "CVNA",
-   "name": "CARVANA CO.",
-   "close": 81.05,
-   "vs50": 16.3,
-   "vs200": 18.1,
-   "rs3": 31.8,
-   "rs6": 19.9,
-   "from_high": -15.3,
-   "value_musd": 575.0,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "G",
-   "name": "Genpact LTD",
-   "close": 42.55,
-   "vs50": 1.9,
-   "vs200": 19.6,
-   "rs3": 31.3,
-   "rs6": 51.1,
-   "from_high": -10.5,
-   "value_musd": 90.3,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "PACS",
-   "name": "PACS Group, Inc.",
-   "close": 51.76,
-   "vs50": 8.7,
-   "vs200": 24.4,
-   "rs3": 31.1,
-   "rs6": 33.8,
-   "from_high": 0.0,
-   "value_musd": 36.3,
+   "ticker": "PRVA",
+   "name": "Privia Health Group, Inc.",
+   "close": 26.76,
+   "vs50": 8.8,
+   "vs200": 15.6,
+   "rs3": 42.2,
+   "rs6": 8.8,
+   "from_high": -4.8,
+   "value_musd": 32.7,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1658,13 +2764,83 @@
   {
    "ticker": "CHKP",
    "name": "CHECK POINT SOFTWARE TECHNOLOGIES LTD",
-   "close": 177.69,
-   "vs50": 13.1,
-   "vs200": 27.5,
-   "rs3": 30.9,
-   "rs6": 43.1,
-   "from_high": -7.8,
-   "value_musd": 229.0,
+   "close": 185.06,
+   "vs50": 17.0,
+   "vs200": 32.7,
+   "rs3": 40.0,
+   "rs6": 50.4,
+   "from_high": -3.9,
+   "value_musd": 229.2,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "CCI",
+   "name": "CROWN CASTLE INC.",
+   "close": 90.51,
+   "vs50": 6.5,
+   "vs200": 13.0,
+   "rs3": 39.7,
+   "rs6": 16.6,
+   "from_high": -0.6,
+   "value_musd": 302.7,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "BBIO",
+   "name": "BridgeBio Pharma, Inc.",
+   "close": 88.78,
+   "vs50": 10.8,
+   "vs200": 18.5,
+   "rs3": 38.2,
+   "rs6": 27.1,
+   "from_high": -3.6,
+   "value_musd": 189.4,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "TAC",
+   "name": "TRANSALTA CORP",
+   "close": 15.58,
+   "vs50": 15.4,
+   "vs200": 20.1,
+   "rs3": 37.1,
+   "rs6": 13.4,
+   "from_high": 0.0,
+   "value_musd": 19.6,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "MANE",
+   "name": "Veradermics, Inc",
+   "close": 152.58,
+   "vs50": 13.7,
+   "vs200": 42.1,
+   "rs3": 36.1,
+   "rs6": 27.5,
+   "from_high": -2.5,
+   "value_musd": 69.8,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "ATEX",
+   "name": "Anterix Inc.",
+   "close": 107.02,
+   "vs50": 19.9,
+   "vs200": 39.7,
+   "rs3": 35.8,
+   "rs6": 31.8,
+   "from_high": -7.0,
+   "value_musd": 22.9,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1672,83 +2848,69 @@
   {
    "ticker": "SNY",
    "name": "Sanofi",
-   "close": 52.29,
-   "vs50": 9.1,
-   "vs200": 17.5,
-   "rs3": 30.6,
-   "rs6": 27.1,
-   "from_high": -4.3,
-   "value_musd": 178.6,
+   "close": 53.81,
+   "vs50": 11.5,
+   "vs200": 20.7,
+   "rs3": 35.7,
+   "rs6": 28.4,
+   "from_high": -1.5,
+   "value_musd": 177.1,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "PANW",
-   "name": "Palo Alto Networks Inc",
-   "close": 493.26,
-   "vs50": 28.0,
-   "vs200": 58.9,
-   "rs3": 30.5,
-   "rs6": 73.5,
+   "ticker": "VVV",
+   "name": "VALVOLINE INC",
+   "close": 37.11,
+   "vs50": 4.7,
+   "vs200": 7.5,
+   "rs3": 35.1,
+   "rs6": -6.9,
+   "from_high": -7.8,
+   "value_musd": 96.9,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "LIFE",
+   "name": "Ethos Technologies Inc.",
+   "close": 45.9,
+   "vs50": 20.6,
+   "vs200": 69.4,
+   "rs3": 34.2,
+   "rs6": 146.2,
    "from_high": 0.0,
-   "value_musd": 2578.6,
+   "value_musd": 54.5,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "TNL",
-   "name": "Travel & Leisure Co.",
-   "close": 78.58,
-   "vs50": 3.7,
-   "vs200": 11.4,
-   "rs3": 30.5,
-   "rs6": 4.7,
-   "from_high": -7.7,
-   "value_musd": 63.9,
+   "ticker": "G",
+   "name": "Genpact LTD",
+   "close": 43.17,
+   "vs50": 2.9,
+   "vs200": 21.3,
+   "rs3": 34.1,
+   "rs6": 57.2,
+   "from_high": -8.7,
+   "value_musd": 89.9,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "P",
-   "name": "Everpure, Inc.",
-   "close": 137.17,
-   "vs50": 18.4,
-   "vs200": 48.0,
-   "rs3": 30.1,
-   "rs6": 89.0,
-   "from_high": -12.6,
-   "value_musd": 344.1,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "CSCO",
-   "name": "CISCO SYSTEMS, INC.",
-   "close": 131.5,
-   "vs50": 22.9,
-   "vs200": 24.5,
-   "rs3": 29.1,
-   "rs6": 11.2,
-   "from_high": 0.0,
-   "value_musd": 2255.0,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "PTON",
-   "name": "PELOTON INTERACTIVE, INC.",
-   "close": 5.93,
-   "vs50": 8.4,
-   "vs200": 10.9,
-   "rs3": 28.6,
-   "rs6": 4.0,
-   "from_high": -15.3,
-   "value_musd": 49.1,
+   "ticker": "ZETA",
+   "name": "Zeta Global Holdings Corp.",
+   "close": 38.05,
+   "vs50": 11.8,
+   "vs200": 49.2,
+   "rs3": 32.9,
+   "rs6": 112.5,
+   "from_high": -2.2,
+   "value_musd": 158.0,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1756,13 +2918,139 @@
   {
    "ticker": "CSL",
    "name": "CARLISLE COMPANIES INC",
-   "close": 395.64,
-   "vs50": 3.2,
-   "vs200": 11.8,
-   "rs3": 27.6,
-   "rs6": 5.8,
-   "from_high": -6.0,
-   "value_musd": 148.5,
+   "close": 401.85,
+   "vs50": 4.5,
+   "vs200": 13.5,
+   "rs3": 32.6,
+   "rs6": 3.9,
+   "from_high": -4.5,
+   "value_musd": 146.2,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "TNL",
+   "name": "Travel & Leisure Co.",
+   "close": 79.28,
+   "vs50": 4.2,
+   "vs200": 12.3,
+   "rs3": 31.3,
+   "rs6": 5.4,
+   "from_high": -6.8,
+   "value_musd": 63.7,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "QLYS",
+   "name": "QUALYS, INC.",
+   "close": 232.23,
+   "vs50": 10.6,
+   "vs200": 52.0,
+   "rs3": 31.2,
+   "rs6": 99.6,
+   "from_high": -7.6,
+   "value_musd": 171.9,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks Inc",
+   "close": 492.88,
+   "vs50": 27.3,
+   "vs200": 58.0,
+   "rs3": 30.6,
+   "rs6": 67.9,
+   "from_high": -0.1,
+   "value_musd": 2595.5,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "CVNA",
+   "name": "CARVANA CO.",
+   "close": 81.02,
+   "vs50": 15.5,
+   "vs200": 18.0,
+   "rs3": 30.5,
+   "rs6": 22.1,
+   "from_high": -15.3,
+   "value_musd": 575.0,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "VRSK",
+   "name": "Verisk Analytics, Inc.",
+   "close": 212.48,
+   "vs50": 5.6,
+   "vs200": 14.1,
+   "rs3": 30.5,
+   "rs6": 20.3,
+   "from_high": -4.5,
+   "value_musd": 268.5,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "UPS",
+   "name": "UNITED PARCEL SERVICE INC",
+   "close": 113.98,
+   "vs50": 5.3,
+   "vs200": 11.7,
+   "rs3": 29.9,
+   "rs6": 7.2,
+   "from_high": -4.3,
+   "value_musd": 543.6,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "ERAS",
+   "name": "Erasca, Inc.",
+   "close": 18.23,
+   "vs50": 13.4,
+   "vs200": 15.2,
+   "rs3": 29.8,
+   "rs6": 21.7,
+   "from_high": -18.9,
+   "value_musd": 88.1,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "RELY",
+   "name": "Remitly Global, Inc.",
+   "close": 26.47,
+   "vs50": 11.0,
+   "vs200": 19.4,
+   "rs3": 29.3,
+   "rs6": 21.5,
+   "from_high": -3.7,
+   "value_musd": 66.8,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "ALH",
+   "name": "Alliance Laundry Holdings Inc.",
+   "close": 26.72,
+   "vs50": 10.7,
+   "vs200": 11.4,
+   "rs3": 29.3,
+   "rs6": 1.0,
+   "from_high": -4.6,
+   "value_musd": 29.7,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1770,27 +3058,69 @@
   {
    "ticker": "TSN",
    "name": "TYSON FOODS, INC.",
-   "close": 62.22,
-   "vs50": 3.9,
-   "vs200": 6.5,
-   "rs3": 27.2,
-   "rs6": 10.1,
-   "from_high": -7.1,
-   "value_musd": 218.3,
+   "close": 63.1,
+   "vs50": 5.0,
+   "vs200": 7.9,
+   "rs3": 28.6,
+   "rs6": 10.8,
+   "from_high": -5.8,
+   "value_musd": 219.8,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "SHOP",
-   "name": "SHOPIFY INC.",
-   "close": 173.65,
-   "vs50": 12.2,
-   "vs200": 29.9,
-   "rs3": 27.0,
-   "rs6": 52.6,
-   "from_high": -3.1,
-   "value_musd": 1167.2,
+   "ticker": "IBM",
+   "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+   "close": 280.08,
+   "vs50": 10.8,
+   "vs200": 15.1,
+   "rs3": 28.4,
+   "rs6": 9.7,
+   "from_high": -13.7,
+   "value_musd": 1286.6,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "GIB",
+   "name": "CGI INC",
+   "close": 84.23,
+   "vs50": 3.1,
+   "vs200": 16.0,
+   "rs3": 28.0,
+   "rs6": 35.5,
+   "from_high": -10.5,
+   "value_musd": 36.8,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "LOAR",
+   "name": "Loar Holdings Inc.",
+   "close": 80.95,
+   "vs50": 15.4,
+   "vs200": 20.4,
+   "rs3": 27.9,
+   "rs6": 4.3,
+   "from_high": -0.4,
+   "value_musd": 60.0,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "BH-A",
+   "name": "Biglari Holdings Inc.",
+   "close": 2126.91,
+   "vs50": 10.5,
+   "vs200": 17.8,
+   "rs3": 27.8,
+   "rs6": 13.1,
+   "from_high": -13.6,
+   "value_musd": 40.8,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -1800,27 +3130,13 @@
   {
    "ticker": "NTSK",
    "name": "Netskope Inc",
-   "close": 38.73,
-   "vs50": 43.9,
-   "vs200": 141.3,
-   "rs3": 113.6,
-   "rs6": 308.2,
-   "from_high": -1.4,
-   "value_musd": 187.3,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "RPD",
-   "name": "Rapid7, Inc.",
-   "close": 20.63,
-   "vs50": 28.0,
-   "vs200": 91.6,
-   "rs3": 62.6,
-   "rs6": 191.9,
-   "from_high": 0.0,
-   "value_musd": 26.4,
+   "close": 38.89,
+   "vs50": 42.6,
+   "vs200": 140.3,
+   "rs3": 113.7,
+   "rs6": 293.3,
+   "from_high": -1.0,
+   "value_musd": 190.7,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
@@ -1828,13 +3144,27 @@
   {
    "ticker": "AMPL",
    "name": "Amplitude, Inc.",
-   "close": 19.39,
-   "vs50": 10.6,
-   "vs200": 70.4,
+   "close": 19.41,
+   "vs50": 10.2,
+   "vs200": 69.6,
    "rs3": 46.0,
-   "rs6": 184.4,
-   "from_high": -4.6,
+   "rs6": 186.8,
+   "from_high": -4.5,
    "value_musd": 33.7,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "RPD",
+   "name": "Rapid7, Inc.",
+   "close": 20.19,
+   "vs50": 24.3,
+   "vs200": 86.4,
+   "rs3": 61.3,
+   "rs6": 185.3,
+   "from_high": -2.1,
+   "value_musd": 26.5,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
@@ -1842,11 +3172,11 @@
   {
    "ticker": "XERS",
    "name": "Xeris Biopharma Holdings, Inc.",
-   "close": 20.74,
-   "vs50": 34.6,
-   "vs200": 121.2,
-   "rs3": 144.5,
-   "rs6": 180.8,
+   "close": 20.93,
+   "vs50": 34.0,
+   "vs200": 121.4,
+   "rs3": 138.1,
+   "rs6": 182.6,
    "from_high": 0.0,
    "value_musd": 42.6,
    "uptrend": true,
@@ -1854,43 +3184,29 @@
    "event_jump": false
   },
   {
-   "ticker": "VIA",
-   "name": "Via Transportation, Inc.",
-   "close": 42.0,
-   "vs50": 3.7,
-   "vs200": 67.6,
-   "rs3": 47.2,
-   "rs6": 178.7,
-   "from_high": -12.8,
-   "value_musd": 32.7,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "XNCR",
-   "name": "Xencor Inc",
-   "close": 38.06,
-   "vs50": 10.9,
-   "vs200": 76.9,
-   "rs3": 61.9,
-   "rs6": 163.9,
-   "from_high": -11.2,
-   "value_musd": 44.1,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
    "ticker": "APPN",
    "name": "APPIAN CORP",
-   "close": 54.56,
-   "vs50": 4.8,
-   "vs200": 61.0,
-   "rs3": 48.8,
-   "rs6": 162.5,
-   "from_high": -5.4,
+   "close": 56.92,
+   "vs50": 8.5,
+   "vs200": 67.1,
+   "rs3": 55.6,
+   "rs6": 175.6,
+   "from_high": -1.3,
    "value_musd": 51.4,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "VIA",
+   "name": "Via Transportation, Inc.",
+   "close": 42.2,
+   "vs50": 3.7,
+   "vs200": 67.6,
+   "rs3": 45.0,
+   "rs6": 174.3,
+   "from_high": -12.3,
+   "value_musd": 32.7,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
@@ -1898,27 +3214,27 @@
   {
    "ticker": "LIFE",
    "name": "Ethos Technologies Inc.",
-   "close": 44.58,
-   "vs50": 17.6,
-   "vs200": 65.6,
-   "rs3": 36.5,
-   "rs6": 146.8,
-   "from_high": -1.1,
-   "value_musd": 51.6,
+   "close": 45.9,
+   "vs50": 20.6,
+   "vs200": 69.4,
+   "rs3": 34.2,
+   "rs6": 146.2,
+   "from_high": 0.0,
+   "value_musd": 54.5,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "SAIL",
-   "name": "SailPoint, Inc.",
-   "close": 28.73,
-   "vs50": 29.3,
-   "vs200": 65.3,
-   "rs3": 39.2,
-   "rs6": 129.1,
-   "from_high": 0.0,
-   "value_musd": 102.2,
+   "ticker": "XNCR",
+   "name": "Xencor Inc",
+   "close": 36.04,
+   "vs50": 4.4,
+   "vs200": 66.6,
+   "rs3": 55.1,
+   "rs6": 144.2,
+   "from_high": -16.0,
+   "value_musd": 44.1,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
@@ -1926,139 +3242,55 @@
   {
    "ticker": "VRDN",
    "name": "Viridian Therapeutics, Inc.\\DE",
-   "close": 39.55,
-   "vs50": 27.0,
-   "vs200": 75.6,
-   "rs3": 89.6,
-   "rs6": 128.9,
-   "from_high": -2.6,
+   "close": 40.43,
+   "vs50": 27.9,
+   "vs200": 79.1,
+   "rs3": 99.9,
+   "rs6": 132.2,
+   "from_high": -0.4,
    "value_musd": 62.4,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "S",
-   "name": "SentinelOne, Inc.",
-   "close": 34.05,
-   "vs50": 31.3,
-   "vs200": 70.3,
-   "rs3": 46.3,
-   "rs6": 125.7,
-   "from_high": 0.0,
-   "value_musd": 299.1,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
    "ticker": "ZS",
    "name": "Zscaler, Inc.",
-   "close": 286.19,
-   "vs50": 20.4,
-   "vs200": 61.2,
-   "rs3": 38.5,
-   "rs6": 125.4,
-   "from_high": -5.5,
-   "value_musd": 581.4,
+   "close": 282.74,
+   "vs50": 18.5,
+   "vs200": 58.7,
+   "rs3": 36.0,
+   "rs6": 128.1,
+   "from_high": -6.6,
+   "value_musd": 549.3,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
-   "ticker": "ATRC",
-   "name": "AtriCure, Inc.",
-   "close": 62.49,
-   "vs50": 6.6,
-   "vs200": 47.6,
-   "rs3": 9.3,
-   "rs6": 121.5,
-   "from_high": -5.3,
-   "value_musd": 36.5,
+   "ticker": "S",
+   "name": "SentinelOne, Inc.",
+   "close": 34.02,
+   "vs50": 30.2,
+   "vs200": 69.3,
+   "rs3": 46.1,
+   "rs6": 127.1,
+   "from_high": -0.1,
+   "value_musd": 297.5,
    "uptrend": true,
-   "new_uptrend": true,
+   "new_uptrend": false,
    "event_jump": false
   },
   {
    "ticker": "RSKD",
    "name": "RISKIFIED LTD.",
-   "close": 10.64,
-   "vs50": 11.5,
-   "vs200": 66.9,
-   "rs3": 54.1,
-   "rs6": 118.6,
-   "from_high": -2.9,
+   "close": 10.92,
+   "vs50": 13.8,
+   "vs200": 70.4,
+   "rs3": 42.3,
+   "rs6": 122.1,
+   "from_high": -0.4,
    "value_musd": 18.1,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "AZTA",
-   "name": "Azenta, Inc.",
-   "close": 51.35,
-   "vs50": 17.6,
-   "vs200": 66.0,
-   "rs3": 55.7,
-   "rs6": 115.8,
-   "from_high": 0.0,
-   "value_musd": 34.0,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "PAYS",
-   "name": "Paysign, Inc.",
-   "close": 16.55,
-   "vs50": 26.2,
-   "vs200": 67.5,
-   "rs3": 35.7,
-   "rs6": 115.8,
-   "from_high": 0.0,
-   "value_musd": 13.1,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "TXG",
-   "name": "10x Genomics, Inc.",
-   "close": 73.09,
-   "vs50": 12.9,
-   "vs200": 52.5,
-   "rs3": 1.7,
-   "rs6": 111.8,
-   "from_high": -25.2,
-   "value_musd": 167.1,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "ZETA",
-   "name": "Zeta Global Holdings Corp.",
-   "close": 38.8,
-   "vs50": 14.3,
-   "vs200": 52.7,
-   "rs3": 35.3,
-   "rs6": 106.5,
-   "from_high": -0.3,
-   "value_musd": 159.3,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "PUBM",
-   "name": "PubMatic, Inc.",
-   "close": 24.53,
-   "vs50": 25.4,
-   "vs200": 69.4,
-   "rs3": 45.6,
-   "rs6": 106.3,
-   "from_high": 0.0,
-   "value_musd": 13.4,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
@@ -2066,26 +3298,152 @@
   {
    "ticker": "GCT",
    "name": "GigaCloud Technology Inc",
-   "close": 68.56,
-   "vs50": 8.0,
-   "vs200": 41.2,
-   "rs3": 35.6,
-   "rs6": 106.0,
-   "from_high": -4.4,
+   "close": 69.19,
+   "vs50": 8.5,
+   "vs200": 42.1,
+   "rs3": 32.6,
+   "rs6": 117.8,
+   "from_high": -3.5,
    "value_musd": 37.5,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
+   "ticker": "SAIL",
+   "name": "SailPoint, Inc.",
+   "close": 27.64,
+   "vs50": 23.6,
+   "vs200": 58.5,
+   "rs3": 29.2,
+   "rs6": 117.5,
+   "from_high": -3.8,
+   "value_musd": 106.3,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "ATRC",
+   "name": "AtriCure, Inc.",
+   "close": 59.92,
+   "vs50": 2.2,
+   "vs200": 41.0,
+   "rs3": 2.8,
+   "rs6": 112.7,
+   "from_high": -9.2,
+   "value_musd": 36.7,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "ZETA",
+   "name": "Zeta Global Holdings Corp.",
+   "close": 38.05,
+   "vs50": 11.8,
+   "vs200": 49.2,
+   "rs3": 32.9,
+   "rs6": 112.5,
+   "from_high": -2.2,
+   "value_musd": 158.0,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "PUBM",
+   "name": "PubMatic, Inc.",
+   "close": 24.35,
+   "vs50": 23.8,
+   "vs200": 67.2,
+   "rs3": 35.5,
+   "rs6": 111.3,
+   "from_high": -0.7,
+   "value_musd": 13.4,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "PAYS",
+   "name": "Paysign, Inc.",
+   "close": 15.92,
+   "vs50": 21.5,
+   "vs200": 60.2,
+   "rs3": 27.1,
+   "rs6": 105.9,
+   "from_high": -3.8,
+   "value_musd": 13.6,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "FIGS",
+   "name": "FIGS, Inc.",
+   "close": 22.61,
+   "vs50": 6.0,
+   "vs200": 48.7,
+   "rs3": 85.3,
+   "rs6": 103.6,
+   "from_high": -3.4,
+   "value_musd": 65.9,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "AZTA",
+   "name": "Azenta, Inc.",
+   "close": 50.19,
+   "vs50": 14.4,
+   "vs200": 61.6,
+   "rs3": 51.0,
+   "rs6": 103.5,
+   "from_high": -2.3,
+   "value_musd": 34.0,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "EPAM",
+   "name": "EPAM Systems, Inc.",
+   "close": 157.21,
+   "vs50": 4.4,
+   "vs200": 32.4,
+   "rs3": 51.2,
+   "rs6": 102.9,
+   "from_high": -29.0,
+   "value_musd": 164.6,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "ECO",
+   "name": "Okeanis Eco Tankers Corp.",
+   "close": 87.61,
+   "vs50": 7.0,
+   "vs200": 48.9,
+   "rs3": 26.5,
+   "rs6": 100.9,
+   "from_high": -5.9,
+   "value_musd": 59.0,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
    "ticker": "GMAB",
    "name": "GENMAB A/S",
-   "close": 52.48,
-   "vs50": 2.1,
-   "vs200": 50.9,
-   "rs3": 56.1,
-   "rs6": 103.4,
-   "from_high": -12.4,
+   "close": 52.56,
+   "vs50": 1.6,
+   "vs200": 50.6,
+   "rs3": 55.1,
+   "rs6": 100.8,
+   "from_high": -12.3,
    "value_musd": 187.4,
    "uptrend": true,
    "new_uptrend": false,
@@ -2094,27 +3452,69 @@
   {
    "ticker": "QLYS",
    "name": "QUALYS, INC.",
-   "close": 233.96,
-   "vs50": 11.7,
-   "vs200": 53.9,
-   "rs3": 31.6,
-   "rs6": 103.4,
-   "from_high": -6.9,
+   "close": 232.23,
+   "vs50": 10.6,
+   "vs200": 52.0,
+   "rs3": 31.2,
+   "rs6": 99.6,
+   "from_high": -7.6,
    "value_musd": 171.9,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "TENB",
+   "name": "Tenable Holdings, Inc.",
+   "close": 54.62,
+   "vs50": 15.5,
+   "vs200": 61.5,
+   "rs3": 56.5,
+   "rs6": 98.8,
+   "from_high": -5.1,
+   "value_musd": 142.6,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
-   "ticker": "CERT",
-   "name": "Certara, Inc.",
-   "close": 11.0,
-   "vs50": 1.4,
-   "vs200": 40.0,
-   "rs3": 32.3,
-   "rs6": 103.1,
-   "from_high": -10.0,
-   "value_musd": 27.0,
+   "ticker": "RBRK",
+   "name": "Rubrik, Inc.",
+   "close": 140.37,
+   "vs50": 21.0,
+   "vs200": 61.1,
+   "rs3": 27.6,
+   "rs6": 97.4,
+   "from_high": 0.0,
+   "value_musd": 352.7,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "PD",
+   "name": "PagerDuty, Inc.",
+   "close": 16.88,
+   "vs50": 3.8,
+   "vs200": 46.7,
+   "rs3": 17.1,
+   "rs6": 96.9,
+   "from_high": -6.0,
+   "value_musd": 24.6,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "PCOR",
+   "name": "PROCORE TECHNOLOGIES, INC.",
+   "close": 75.37,
+   "vs50": 5.4,
+   "vs200": 32.6,
+   "rs3": 56.5,
+   "rs6": 96.5,
+   "from_high": -7.3,
+   "value_musd": 179.7,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
@@ -2122,26 +3522,54 @@
   {
    "ticker": "OSPN",
    "name": "OneSpan Inc.",
-   "close": 26.92,
-   "vs50": 19.0,
-   "vs200": 66.5,
-   "rs3": 55.4,
-   "rs6": 102.4,
-   "from_high": 0.0,
+   "close": 26.27,
+   "vs50": 15.3,
+   "vs200": 61.7,
+   "rs3": 53.7,
+   "rs6": 96.5,
+   "from_high": -2.4,
    "value_musd": 13.1,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
+   "ticker": "GTLB",
+   "name": "Gitlab Inc.",
+   "close": 53.6,
+   "vs50": 5.6,
+   "vs200": 42.9,
+   "rs3": 14.5,
+   "rs6": 94.7,
+   "from_high": -7.5,
+   "value_musd": 164.4,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
+   "ticker": "TXG",
+   "name": "10x Genomics, Inc.",
+   "close": 69.07,
+   "vs50": 6.9,
+   "vs200": 43.5,
+   "rs3": -13.7,
+   "rs6": 93.0,
+   "from_high": -29.3,
+   "value_musd": 166.9,
+   "uptrend": true,
+   "new_uptrend": true,
+   "event_jump": false
+  },
+  {
    "ticker": "GKOS",
    "name": "GLAUKOS Corp",
-   "close": 275.0,
-   "vs50": 18.0,
-   "vs200": 65.8,
-   "rs3": 84.2,
-   "rs6": 100.2,
-   "from_high": 0.0,
+   "close": 274.96,
+   "vs50": 16.9,
+   "vs200": 64.9,
+   "rs3": 81.8,
+   "rs6": 92.6,
+   "from_high": -0.0,
    "value_musd": 222.6,
    "uptrend": true,
    "new_uptrend": false,
@@ -2150,124 +3578,68 @@
   {
    "ticker": "U",
    "name": "Unity Software Inc.",
-   "close": 54.13,
-   "vs50": 14.9,
-   "vs200": 51.7,
-   "rs3": 27.8,
-   "rs6": 99.9,
-   "from_high": -0.0,
-   "value_musd": 476.0,
+   "close": 51.5,
+   "vs50": 9.2,
+   "vs200": 43.7,
+   "rs3": 28.6,
+   "rs6": 92.5,
+   "from_high": -4.9,
+   "value_musd": 482.5,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
-   "ticker": "TENB",
-   "name": "Tenable Holdings, Inc.",
-   "close": 55.64,
-   "vs50": 18.2,
-   "vs200": 65.3,
-   "rs3": 58.6,
-   "rs6": 99.8,
-   "from_high": -3.3,
-   "value_musd": 142.6,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "EPAM",
-   "name": "EPAM Systems, Inc.",
-   "close": 156.07,
-   "vs50": 4.2,
-   "vs200": 31.6,
-   "rs3": 46.8,
-   "rs6": 99.6,
-   "from_high": -29.5,
-   "value_musd": 163.4,
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc.",
+   "close": 205.75,
+   "vs50": 14.1,
+   "vs200": 29.7,
+   "rs3": 11.1,
+   "rs6": 91.5,
+   "from_high": -1.6,
+   "value_musd": 3514.9,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "FIGS",
-   "name": "FIGS, Inc.",
-   "close": 22.67,
-   "vs50": 6.7,
-   "vs200": 49.4,
-   "rs3": 94.4,
-   "rs6": 93.0,
-   "from_high": -3.1,
-   "value_musd": 66.5,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "CHYM",
-   "name": "Chime Financial, Inc.",
-   "close": 33.24,
-   "vs50": 3.8,
-   "vs200": 29.9,
-   "rs3": 30.7,
-   "rs6": 91.8,
-   "from_high": -9.5,
-   "value_musd": 171.0,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "PCOR",
-   "name": "PROCORE TECHNOLOGIES, INC.",
-   "close": 74.56,
-   "vs50": 4.8,
-   "vs200": 31.4,
-   "rs3": 51.1,
-   "rs6": 91.7,
-   "from_high": -8.3,
-   "value_musd": 179.7,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "PD",
-   "name": "PagerDuty, Inc.",
-   "close": 16.9,
-   "vs50": 4.0,
-   "vs200": 47.5,
-   "rs3": 19.0,
-   "rs6": 91.1,
-   "from_high": -5.8,
-   "value_musd": 24.6,
+   "ticker": "P",
+   "name": "Everpure, Inc.",
+   "close": 136.57,
+   "vs50": 18.3,
+   "vs200": 46.7,
+   "rs3": 16.3,
+   "rs6": 90.2,
+   "from_high": -13.0,
+   "value_musd": 337.6,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
-   "ticker": "GTLB",
-   "name": "Gitlab Inc.",
-   "close": 53.65,
-   "vs50": 5.8,
-   "vs200": 43.6,
-   "rs3": 14.5,
-   "rs6": 90.3,
-   "from_high": -7.5,
-   "value_musd": 164.4,
+   "ticker": "DOCU",
+   "name": "DOCUSIGN, INC.",
+   "close": 80.69,
+   "vs50": 0.5,
+   "vs200": 33.8,
+   "rs3": 21.2,
+   "rs6": 89.8,
+   "from_high": -9.1,
+   "value_musd": 193.4,
    "uptrend": true,
-   "new_uptrend": true,
+   "new_uptrend": false,
    "event_jump": false
   },
   {
    "ticker": "ARDT",
    "name": "Ardent Health, Inc.",
-   "close": 17.82,
-   "vs50": 17.3,
-   "vs200": 57.5,
-   "rs3": 72.5,
-   "rs6": 90.1,
-   "from_high": -2.0,
+   "close": 17.77,
+   "vs50": 16.1,
+   "vs200": 56.5,
+   "rs3": 73.8,
+   "rs6": 89.6,
+   "from_high": -2.3,
    "value_musd": 13.8,
    "uptrend": true,
    "new_uptrend": false,
@@ -2276,125 +3648,13 @@
   {
    "ticker": "OKTA",
    "name": "Okta, Inc.",
-   "close": 224.23,
-   "vs50": 10.6,
-   "vs200": 54.1,
-   "rs3": 14.2,
-   "rs6": 89.6,
-   "from_high": -3.4,
+   "close": 225.95,
+   "vs50": 11.5,
+   "vs200": 54.5,
+   "rs3": 13.6,
+   "rs6": 89.2,
+   "from_high": -2.7,
    "value_musd": 673.5,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "HNGE",
-   "name": "Hinge Health, Inc.",
-   "close": 133.05,
-   "vs50": 15.2,
-   "vs200": 64.0,
-   "rs3": 49.2,
-   "rs6": 89.1,
-   "from_high": 0.0,
-   "value_musd": 174.2,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "P",
-   "name": "Everpure, Inc.",
-   "close": 137.17,
-   "vs50": 18.4,
-   "vs200": 48.0,
-   "rs3": 30.1,
-   "rs6": 89.0,
-   "from_high": -12.6,
-   "value_musd": 344.1,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "RBRK",
-   "name": "Rubrik, Inc.",
-   "close": 139.4,
-   "vs50": 20.6,
-   "vs200": 60.7,
-   "rs3": 25.7,
-   "rs6": 87.6,
-   "from_high": 0.0,
-   "value_musd": 352.4,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "BILL",
-   "name": "BILL Holdings, Inc.",
-   "close": 61.78,
-   "vs50": 10.1,
-   "vs200": 36.9,
-   "rs3": 39.6,
-   "rs6": 85.2,
-   "from_high": -6.4,
-   "value_musd": 105.7,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "HAE",
-   "name": "HAEMONETICS CORP",
-   "close": 134.36,
-   "vs50": 9.3,
-   "vs200": 50.2,
-   "rs3": 30.8,
-   "rs6": 84.9,
-   "from_high": 0.0,
-   "value_musd": 64.3,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "ECO",
-   "name": "Okeanis Eco Tankers Corp.",
-   "close": 84.08,
-   "vs50": 2.7,
-   "vs200": 43.5,
-   "rs3": 22.7,
-   "rs6": 84.6,
-   "from_high": -9.7,
-   "value_musd": 61.0,
-   "uptrend": true,
-   "new_uptrend": true,
-   "event_jump": false
-  },
-  {
-   "ticker": "AVPT",
-   "name": "AvePoint, Inc.",
-   "close": 19.11,
-   "vs50": 12.5,
-   "vs200": 46.9,
-   "rs3": 50.7,
-   "rs6": 84.3,
-   "from_high": -0.9,
-   "value_musd": 37.5,
-   "uptrend": true,
-   "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "PLTR",
-   "name": "Palantir Technologies Inc.",
-   "close": 207.04,
-   "vs50": 14.7,
-   "vs200": 30.7,
-   "rs3": 13.0,
-   "rs6": 83.0,
-   "from_high": -1.0,
-   "value_musd": 3514.9,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
@@ -2402,102 +3662,172 @@
   {
    "ticker": "MGNI",
    "name": "MAGNITE, INC.",
-   "close": 33.19,
-   "vs50": 22.7,
-   "vs200": 62.9,
-   "rs3": 43.0,
-   "rs6": 82.0,
-   "from_high": 0.0,
-   "value_musd": 66.1,
+   "close": 32.05,
+   "vs50": 18.0,
+   "vs200": 56.6,
+   "rs3": 37.4,
+   "rs6": 84.8,
+   "from_high": -3.4,
+   "value_musd": 66.7,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
-   "ticker": "SN",
-   "name": "SharkNinja, Inc.",
-   "close": 253.36,
-   "vs50": 12.8,
-   "vs200": 55.4,
-   "rs3": 55.4,
-   "rs6": 81.3,
-   "from_high": -4.1,
-   "value_musd": 344.2,
+   "ticker": "AVPT",
+   "name": "AvePoint, Inc.",
+   "close": 19.16,
+   "vs50": 12.1,
+   "vs200": 46.8,
+   "rs3": 49.8,
+   "rs6": 84.8,
+   "from_high": -0.7,
+   "value_musd": 37.5,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
-   "ticker": "PRCH",
-   "name": "Porch Group, Inc.",
-   "close": 23.66,
-   "vs50": 13.9,
-   "vs200": 62.7,
-   "rs3": 47.5,
-   "rs6": 80.5,
-   "from_high": -0.9,
-   "value_musd": 34.4,
+   "ticker": "BILL",
+   "name": "BILL Holdings, Inc.",
+   "close": 61.66,
+   "vs50": 9.2,
+   "vs200": 36.3,
+   "rs3": 41.3,
+   "rs6": 84.4,
+   "from_high": -6.6,
+   "value_musd": 111.9,
    "uptrend": true,
    "new_uptrend": false,
-   "event_jump": false
-  },
-  {
-   "ticker": "NET",
-   "name": "Cloudflare, Inc.",
-   "close": 398.0,
-   "vs50": 25.4,
-   "vs200": 45.8,
-   "rs3": 18.0,
-   "rs6": 78.6,
-   "from_high": 0.0,
-   "value_musd": 1307.8,
-   "uptrend": true,
-   "new_uptrend": true,
    "event_jump": false
   },
   {
    "ticker": "BOX",
    "name": "BOX INC",
-   "close": 45.25,
-   "vs50": 2.5,
-   "vs200": 39.6,
-   "rs3": 43.2,
-   "rs6": 78.3,
-   "from_high": -9.7,
+   "close": 45.91,
+   "vs50": 3.6,
+   "vs200": 41.1,
+   "rs3": 46.3,
+   "rs6": 83.9,
+   "from_high": -8.4,
    "value_musd": 115.3,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   },
   {
-   "ticker": "BBNX",
-   "name": "Beta Bionics, Inc.",
-   "close": 26.09,
-   "vs50": 45.4,
-   "vs200": 68.2,
-   "rs3": 22.6,
-   "rs6": 77.7,
-   "from_high": -18.4,
-   "value_musd": 18.9,
+   "ticker": "KNSA",
+   "name": "Kiniksa Pharmaceuticals International, plc",
+   "close": 104.32,
+   "vs50": 8.8,
+   "vs200": 47.8,
+   "rs3": 42.7,
+   "rs6": 83.1,
+   "from_high": -5.9,
+   "value_musd": 58.5,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "CHYM",
+   "name": "Chime Financial, Inc.",
+   "close": 33.27,
+   "vs50": 3.6,
+   "vs200": 29.7,
+   "rs3": 27.1,
+   "rs6": 81.8,
+   "from_high": -9.4,
+   "value_musd": 164.6,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "BAH",
+   "name": "Booz Allen Hamilton Holding Corp",
+   "close": 106.32,
+   "vs50": 18.3,
+   "vs200": 37.4,
+   "rs3": 49.2,
+   "rs6": 80.4,
+   "from_high": -3.1,
+   "value_musd": 187.8,
    "uptrend": true,
    "new_uptrend": true,
    "event_jump": false
   },
   {
+   "ticker": "PRCH",
+   "name": "Porch Group, Inc.",
+   "close": 23.22,
+   "vs50": 11.2,
+   "vs200": 58.9,
+   "rs3": 45.2,
+   "rs6": 79.3,
+   "from_high": -2.7,
+   "value_musd": 34.4,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "EXLS",
+   "name": "ExlService Holdings, Inc.",
+   "close": 44.88,
+   "vs50": 4.3,
+   "vs200": 30.2,
+   "rs3": 31.9,
+   "rs6": 77.7,
+   "from_high": -2.4,
+   "value_musd": 82.4,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
    "ticker": "PRGO",
    "name": "PERRIGO Co plc",
-   "close": 16.48,
-   "vs50": 4.0,
-   "vs200": 32.8,
-   "rs3": 26.3,
-   "rs6": 76.0,
-   "from_high": -2.3,
-   "value_musd": 30.7,
+   "close": 16.55,
+   "vs50": 4.3,
+   "vs200": 33.0,
+   "rs3": 19.0,
+   "rs6": 77.4,
+   "from_high": -1.9,
+   "value_musd": 30.8,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "PCTY",
+   "name": "Paylocity Holding Corp",
+   "close": 177.32,
+   "vs50": 0.9,
+   "vs200": 29.7,
+   "rs3": 27.7,
+   "rs6": 76.2,
+   "from_high": -5.9,
+   "value_musd": 104.8,
+   "uptrend": true,
+   "new_uptrend": false,
+   "event_jump": false
+  },
+  {
+   "ticker": "HNGE",
+   "name": "Hinge Health, Inc.",
+   "close": 131.51,
+   "vs50": 13.4,
+   "vs200": 61.3,
+   "rs3": 47.2,
+   "rs6": 74.7,
+   "from_high": -1.2,
+   "value_musd": 174.2,
    "uptrend": true,
    "new_uptrend": false,
    "event_jump": false
   }
  ],
- "generated_at": "2026-12-23T03:25+00:00",
+ "generated_at": "2026-12-24T03:20+00:00",
  "listings": 5997
 }
