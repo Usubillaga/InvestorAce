@@ -2,7 +2,7 @@
  "ticker": "PANW",
  "exchange": "Nasdaq",
  "currency": "USD",
- "tag": "CONGRESS FLAG",
+ "tag": "Q1 FY27 / CONGRESS",
  "name": "Palo Alto Networks",
  "headline": "Revenue +39% with CyberArk, NGS ARR +66%. Two House members bought in November; the price is 12× the Base cash value.",
  "price": 496.6,
@@ -111,15 +111,16 @@
   "note": "Derived: market value and the Base value at 8.5%; the gap is what future growth must earn."
  },
  "watch": {
-  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
   "lines": [
-   "Congress  •  buys by Jonathan Jackson (Nov 17 and 19, up to $150K) and Jared Moskowitz (Nov 27); public by Dec 21.",
+   "Congress buys (flag)  •  Jackson (Nov 17, Nov 19; $65K–150K) and Moskowitz, child (Nov 27, $1K–15K); public Dec 21.",
+   "Congress sells (flag)  •  Hageman, spouse (Oct 14) and Keating (Nov 6), $1K–15K each; public Dec 1.",
+   "Traded  •  53 trades by 16 members in 2025–26, 30 buys / 23 sells (without managed accounts).",
    "Guide  •  FY27 revenue $14.52–14.57B (+26–27%), NGS ARR $11.5B, adjusted FCF margin 38%.",
-   "Balance  •  cash and investments $9.1B vs $1.93B convertible notes now due within a year.",
-   "Risk  •  integration of CyberArk and Applied Compute; stock pay and share count keep rising."
+   "Balance  •  cash and investments $9.1B vs $1.93B convertible notes due within a year; CyberArk integration."
   ]
  },
  "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 838M diluted shares; no growth.",
- "sources": "Palo Alto Networks Q1 FY27 release (8-K EX-99.1, Nov 18, 2026), House Clerk PTRs (Congress tracker), TradingView weekly closes and FX (Dec 23).",
- "notes": "Independent score 4.0: top-quality growth and cash conversion, but stock pay takes ~45% of adjusted FCF and the price is ~12× the Base value after a +174% year. Annual FCF after stock pay is derived from guidance."
+ "sources": "Palo Alto Networks Q1 FY27 release (8-K EX-99.1, Nov 18, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
+ "notes": "Independent score 4.0: top-quality growth and cash conversion, but stock pay takes ~45% of adjusted FCF and the price is ~12× the Base value after a +174% year. Annual FCF after stock pay is derived from guidance. Congress flags and counts from congress-trades/latest.json and reports.jsonl (Dec 24); they do not move the score."
 }
