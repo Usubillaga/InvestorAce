@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 FOLDER = Path(__file__).with_name('earnings')
+SCORECARDS = Path(__file__).with_name('scorecards')
 FORMATS = ('html', 'pdf', 'png')
 LABELS = {'html': 'Open', 'pdf': 'PDF', 'png': 'PNG'}
 # Names that do not start with the ticker.
@@ -54,6 +55,26 @@ def items(folder=FOLDER):
     out = [dict(stem=stem, tickers=_tickers(stem), kind=_kind(stem), date=_date(stem), formats=formats)
            for stem, formats in grouped.items()]
     return sorted(out, key=lambda item: (item['date'], item['stem']), reverse=True)
+
+
+def buy_gap(ticker, folder=SCORECARDS):
+    """Card price against the card's Buy line: {price, buy, ratio, currency}, or None without a usable Buy.
+
+    Uses the scorecard's own arithmetic (Base value less 20%, rounded down) and the price written on the
+    card, so the ratio is as of the card's date, not a live quote."""
+    import json
+    import stock_scorecard
+    path = Path(folder) / f'{ticker}.json'
+    if not path.is_file():
+        return None
+    facts = json.loads(path.read_text(encoding='utf-8'))
+    try:
+        buy = stock_scorecard.valuation(facts['valuation'], facts['price'])['buy']
+    except (KeyError, TypeError, ValueError, StopIteration):
+        return None
+    if buy <= 0 or not facts.get('price'):
+        return None
+    return dict(price=facts['price'], buy=buy, ratio=facts['price'] / buy, currency=facts.get('currency', ''))
 
 
 def for_ticker(ticker, folder=FOLDER, catalogue=None):

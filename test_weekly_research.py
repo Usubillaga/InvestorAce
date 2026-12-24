@@ -222,6 +222,25 @@ class ResearchPublicationTests(unittest.TestCase):
         self.assertIn('href="earnings.html"', research.add_research_link(self.html, include_earnings=True))
         self.assertNotIn('href="earnings.html"', research.add_research_link(self.html))
 
+    def test_scorecards_come_first_closest_to_buy(self):
+        import json
+        folder, cards = self.root / 'earnings', self.root / 'scorecards'
+        folder.mkdir(); cards.mkdir()
+        # Base = 1bn / 10% / 100m shares = $100, Buy = $80.
+        val = {'shares_m': 100, 'scenarios': [{'name': 'Base', 'fcf_bn': 1.0, 'rate': 0.1}]}
+        for ticker, price in (('FAR', 160.0), ('NEAR', 84.0), ('UNDER', 60.0)):
+            (cards / f'{ticker}.json').write_text(json.dumps({'ticker': ticker, 'currency': 'USD', 'price': price, 'valuation': val}))
+            (folder / f'{ticker.lower()}-scorecard-2026-12-20.png').write_bytes(b'png')
+        (folder / 'near-scorecard-2026-11-01.png').write_bytes(b'older card')
+        (folder / 'aaa-q3-2026.html').write_text('<html><head><title>AAA report</title></head><body></body></html>')
+        ((_, html),) = research.earnings_index(folder)
+        order = [html.index(s) for s in ('under-scorecard-2026-12-20', 'near-scorecard-2026-12-20',
+                                          'far-scorecard-2026-12-20', 'AAA report', 'near-scorecard-2026-11-01')]
+        self.assertEqual(order, sorted(order))
+        self.assertIn('25.0% below Buy', html)
+        self.assertIn('5.0% above Buy', html)
+        self.assertIn('100.0% above Buy', html)
+
     def test_monday_and_friday_keep_separate_latest_issues_and_archives(self):
         friday = {**example(), 'summary': 'Friday research only.'}
         self.write('2026-10-16.json', friday)
