@@ -115,12 +115,12 @@
   "lines": [
    "Congress buys (flag)  •  Jackson (Nov 17, Nov 19; $65K–150K) and Moskowitz, child (Nov 27, $1K–15K); public Dec 21.",
    "Congress sells (flag)  •  Hageman, spouse (Oct 14) and Keating (Nov 6), $1K–15K each; public Dec 1.",
-   "Traded  •  53 trades by 16 members in 2025–26, 30 buys / 23 sells (without managed accounts).",
+   "Traded  •  36 trades by 15 members in 2025–26, 20 buys / 16 sells (stocks, without managed accounts).",
    "Guide  •  FY27 revenue $14.52–14.57B (+26–27%), NGS ARR $11.5B, adjusted FCF margin 38%.",
    "Balance  •  cash and investments $9.1B vs $1.93B convertible notes due within a year; CyberArk integration."
   ]
  },
  "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 838M diluted shares; no growth.",
  "sources": "Palo Alto Networks Q1 FY27 release (8-K EX-99.1, Nov 18, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
- "notes": "Independent score 4.0: top-quality growth and cash conversion, but stock pay takes ~45% of adjusted FCF and the price is ~12× the Base value after a +174% year. Annual FCF after stock pay is derived from guidance. Congress flags and counts from congress-trades/latest.json and reports.jsonl (Dec 24); they do not move the score."
+ "notes": "Independent score 4.0: top-quality growth and cash conversion, but stock pay takes ~45% of adjusted FCF and the price is ~12× the Base value after a +174% year. Annual FCF after stock pay is derived from guidance. Congress flags and counts (stock trades, managed accounts excluded, same count as the NVDA card) from the tracker on Dec 24; they do not move the score."
 }

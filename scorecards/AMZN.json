@@ -2,9 +2,9 @@
  "ticker": "AMZN",
  "exchange": "Nasdaq",
  "currency": "USD",
- "tag": "CONGRESS FLAG",
+ "tag": "Q3 2026 / CONGRESS",
  "name": "Amazon",
- "headline": "AWS +39% and a record 13.9% margin, but the AI build-out turned 12-month free cash flow to −$42B. Two House members bought.",
+ "headline": "AWS +39% and a record 13.9% margin, but the AI build-out turned 12-month free cash flow to −$42B. Congress bought and sold in November.",
  "price": 273.24,
  "price_line": "$273.24  •  Dec 23, 2026 close  |  Q3 2026 ended Sep 30, 2026",
  "score": 4.5,
@@ -126,15 +126,16 @@
   "note": "From the release's trailing-twelve-month table; 2026 cash capex guided at about $220B."
  },
  "watch": {
-  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
   "lines": [
-   "Congress  •  buys by Maria Elvira Salazar (Nov 5) and John McGuire (Nov 20), $1K–15K each; public by Dec 8.",
+   "Congress buys (flag)  •  Salazar (Nov 5) and McGuire, spouse (Nov 20), $1K–15K each; public Dec 8.",
+   "Congress sells (flag)  •  Keating (Nov 6, $15K–50K) and Moskowitz (Nov 6, $101K–265K); public Dec 21.",
+   "Traded  •  98 trades by 32 members in 2025–26, 64 buys / 34 sells (stocks, without managed accounts).",
    "Guide  •  Q4 sales $240–247B (+12–16%), operating income $28.5–33.5B; 2026 capex ≈ $220B.",
-   "Balance  •  long-term debt $173B (from $66B at end-2025); cash $55.8B.",
-   "Risk  •  AI capex has to earn its return; retail growth slowed to 5–6% in Q3 (Prime Day shift)."
+   "Balance  •  long-term debt $173B (from $66B at end-2025); cash $55.8B."
   ]
  },
  "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 10,929M diluted shares; no growth.",
- "sources": "Amazon Q3 2026 release (8-K EX-99.1, Oct 29, 2026), House Clerk PTRs (Congress tracker), TradingView weekly closes and FX (Dec 23).",
- "notes": "Independent score 4.5: AWS growth and margins are strong, but reported free cash flow is negative, debt has nearly tripled and the price is ~4.6× the Base value. The normalized FCF is a judgment, not a reported figure."
+ "sources": "Amazon Q3 2026 release (8-K EX-99.1, Oct 29, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
+ "notes": "Independent score 4.5: AWS growth and margins are strong, but reported free cash flow is negative, debt has nearly tripled and the price is ~4.6× the Base value. The normalized FCF is a judgment, not a reported figure. Congress flags and counts (stock trades, managed accounts excluded, same count as the NVDA card) from the tracker on Dec 24; they do not move the score."
 }
