@@ -12,6 +12,7 @@ on:
       - 'claude-briefings/**'
       - 'market-scan/**'
       - 'weekly_research.py'
+      - 'congress-trades/**'
       - 'codex_heat/**'
       - 'low_radar/**'
       - 'paper_trades/round2-settlement.json'
