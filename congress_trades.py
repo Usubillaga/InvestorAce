@@ -311,9 +311,10 @@ def legislators(cache=None):
     for p in people:
         term = p['terms'][-1]
         info = dict(party=term['party'], committees=sorted(set(seats.get(p['id']['bioguide'], []))),
-                    state=term['state'])
+                    state=term['state'], last=p['name']['last'].lower())
         if term['type'] == 'rep':
             house['%s%02d' % (term['state'], term.get('district') or 0)] = info
+            house.setdefault('by_last', {}).setdefault(info['last'], []).append(info)
         else:
             senate[p['name']['last'].lower()].append(info)
     return house, senate
@@ -321,9 +322,27 @@ def legislators(cache=None):
 
 def who(report, house, senate):
     if report['chamber'] == 'house':
-        return house.get(report['district'])
+        # The district in the filing index can be an old one (McBath filed as GA07 after moving to GA-06), so
+        # the seat counts only when its holder has the filer's last name; otherwise a unique last name decides.
+        seat = house.get(report['district'])
+        name = ' %s ' % plain(person(report['member']))
+        if seat and (not seat.get('last') or ' %s ' % plain(seat['last']) in name):
+            return seat
+        found = [last for last in house.get('by_last', {}) if ' %s ' % plain(last) in name]
+        if not found:
+            return None
+        longest = max(found, key=len)  # 'mcclain delaney' before 'mcclain'
+        match = house['by_last'][longest]
+        return match[0] if len(match) == 1 else None
     match = senate.get(report.get('last', '').lower(), [])
     return match[0] if len(match) == 1 else None
+
+
+def plain(text):
+    """Lower case without accents or punctuation: 'Sánchez' -> 'sanchez'."""
+    import unicodedata
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+    return ' '.join(re.findall(r"[a-z']+", text))
 
 
 def person(name):

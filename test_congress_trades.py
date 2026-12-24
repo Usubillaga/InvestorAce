@@ -115,6 +115,16 @@ class Flags(unittest.TestCase):
         self.assertEqual(c.summarize(self.store(), self.today, known={'LOW'}, proposed=old)['to_add'], ['PANW'])
 
 
+class Members(unittest.TestCase):
+    def test_old_district_falls_back_to_last_name(self):
+        r = dict(state='GA', committees=[], party='Republican', last='mccormick')
+        d = dict(state='GA', committees=['Armed Services'], party='Democrat', last='mcbath')
+        house = {'GA07': r, 'GA06': d, 'by_last': {'mccormick': [r], 'mcbath': [d]}}
+        report = dict(chamber='house', district='GA07', member='Lucia Kay Ms McBath')
+        self.assertEqual(c.who(report, house, {})['party'], 'Democrat')
+        report = dict(chamber='house', district='GA07', member='Rich Mr McCormick')
+        self.assertEqual(c.who(report, house, {})['party'], 'Republican')
+
 class Senate(unittest.TestCase):
     def setUp(self):
         self.saved = (c.senate_opener, c.senate_index, c.senate_report, c.house_index, c.sleep, c.time.sleep)
