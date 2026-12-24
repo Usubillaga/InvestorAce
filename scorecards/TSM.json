@@ -1,0 +1,125 @@
+{
+ "ticker": "TSM",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 / CONGRESS",
+ "name": "TSMC (ADR)",
+ "headline": "Revenue +51%, operating margin 58.7%. The no-growth value covers a third of the price.",
+ "price": 350.41,
+ "price_line": "$350.41 Dec 24 intraday  •  Q3 reported Oct 15  •  Q3 ended Sep 30",
+ "score": 6.8,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06963,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q3 RESULTS (NT$)",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "NT$1,494B",
+    "change": "+50.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue in USD",
+    "value": "$46.72B",
+    "change": "+41.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "66.4%",
+    "change": "Q4: 65–67%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "NT$876.4B",
+    "change": "+75.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EPS per ADR",
+    "value": "$4.60",
+    "change": "+68.7% (NT$)",
+    "tone": "pos"
+   },
+   {
+    "metric": "9M capex",
+    "value": "NT$1,290B",
+    "change": "+40.9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "9M FCF¹",
+    "value": "NT$1,112B",
+    "change": "+75.5%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Q4 guide: revenue $52.3–54.3B, operating margin 56.5–58.5% at NT$31.8 per USD."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 5186,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 38.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 46.4,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 65.0,
+    "rate": 0.08
+   }
+  ],
+  "condition": "No-growth value is about a third of the price: buying it is a bet on years of AI-driven growth."
+ },
+ "chart": {
+  "title": "CASH FLOW QUALITY",
+  "subtitle": "9M 2026 cash bridge, NT$ bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Operating cash flow",
+    "value": 2402.1,
+    "text": "NT$2,402B"
+   },
+   {
+    "label": "Less capex",
+    "value": 1112.1,
+    "text": "NT$1,112B"
+   },
+   {
+    "label": "Less stock compensation",
+    "value": 1111.8,
+    "text": "NT$1,112B",
+    "highlight": true
+   }
+  ],
+  "note": "Capex takes 54% of operating cash; stock pay is only NT$0.3B. 9M 2025 FCF was NT$634B."
+ },
+ "watch": {
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
+  "lines": [
+   "Congress buys (flag)  •  Hageman, spouse (Mar 31) and Fields (Apr 9), $1K–15K each; public Nov 23 (Hageman filed 7 months late).",
+   "Q4 2026  •  report mid-January; guide $52.3–54.3B, 2-nm ramp; watch the 2027 capex budget.",
+   "Trend  •  price below a falling 40-week SMA (stage 4) after the ~33% drop from the $487 high.",
+   "Risks  •  Taiwan geopolitics, US tariffs and export rules, NT$ strength against margins."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex (property, plant and equipment). Base = 9M 2026 FCF × 4/3 = NT$1,483B ÷ NT$31.98 per USD (Q3 revenue rate) = $46.4B. Bull is an assumption on Q4 guide growth, not reported. Value = FCF ÷ discount rate ÷ 5,186M ADR units (25,932M shares ÷ 5); no growth.",
+ "sources": "TSMC Q3 2026 earnings release (6-K EX-99.1, Oct 15, 2026) and Q3 2026 consolidated financial statements (6-K EX-99.1, Nov 13, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes, quote (Dec 24) and FX (Dec 23).",
+ "notes": "Independent score 6.8: best-in-class growth, margins and cash, against a price that implies ~$154B of no-growth FCF (3.3x the Base), capex that rises with revenue, and geopolitical risk. Stage 4: 355.06 below a falling 40-week SMA (401.70 vs 402.31). Base annualizes 9M because Q4 2025 cash flow was not read."
+}

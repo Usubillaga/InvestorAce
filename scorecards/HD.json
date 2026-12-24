@@ -1,0 +1,131 @@
+{
+ "ticker": "HD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 FY2026 / CONGRESS",
+ "name": "Home Depot",
+ "headline": "Sales grow through acquisitions, margin slips. The price already pays for growth.",
+ "price": 332.71,
+ "price_line": "$332.71 Dec 24 intraday  •  Q3 reported Nov 17  •  Q3 ended Nov 2",
+ "score": 5.3,
+ "stage": {
+  "value": 1,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06963,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$43.40B",
+    "change": "+4.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales",
+    "value": "+2.2%",
+    "change": "US +2.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$5.48B",
+    "change": "+2.4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP diluted EPS",
+    "value": "$3.72",
+    "change": "+2.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "TTM FCF after SBC¹",
+    "value": "$14.53B",
+    "change": "FY25 $12.12B",
+    "tone": "pos"
+   },
+   {
+    "metric": "Debt (incl. current)",
+    "value": "$46.87B",
+    "change": "cash $1.97B",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "997M",
+    "change": "+0.2%",
+    "tone": "neg"
+   }
+  ],
+  "note": "FY26 guide: sales ~+4.5%, comps ~+1.4%, operating margin ~12.4% (FY24 13.5%)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 997,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 12.1,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 14.5,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 17.6,
+    "rate": 0.075
+   }
+  ],
+  "condition": "No-growth value is well below the price: the price needs a housing recovery and margin back."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW AFTER SBC",
+  "subtitle": "Fiscal years and TTM to Nov 2, 2026, USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 17.566,
+    "text": "$17.57B"
+   },
+   {
+    "label": "FY24",
+    "value": 15.883,
+    "text": "$15.88B"
+   },
+   {
+    "label": "FY25",
+    "value": 12.124,
+    "text": "$12.12B"
+   },
+   {
+    "label": "TTM to Nov 2026",
+    "value": 14.531,
+    "text": "$14.53B",
+    "highlight": true
+   }
+  ],
+  "note": "FY24 and FY25 carried $17.6B and $5.4B of acquisitions (SRS, GMS), paid partly with debt; not deducted here."
+ },
+ "watch": {
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
+  "lines": [
+   "Congress buys (flag)  •  Taylor (Apr 27) and Hageman, spouse (Apr 29), $1K–15K each; public Nov 23 (Hageman filed 7 months late).",
+   "Congress sells (flag)  •  Taylor (Nov 5, Nov 24) and Hern (Nov 27), $17K–80K in total; public Dec 22.",
+   "Margin  •  FY26 operating margin ~12.4% guided, down from 13.5% (FY24) and 14.2% (FY23).",
+   "Debt  •  $46.9B; repaid $4.9B in 9M, no buybacks since FY24, dividends $7.0B in 9M.",
+   "Q4 FY26  •  report around Feb 2027; watch comps vs the ~1.4% FY guide and housing turnover."
+  ]
+ },
+ "footnote": "¹ Operating cash flow less capex and stock compensation. TTM = FY25 10-K + 9M FY26 − 9M FY25: OCF 18,843 − capex 3,737 − SBC 575 = 14,531 ($M). Bear = FY25, Bull = FY23–24 average. Value = FCF ÷ discount rate ÷ 997M diluted shares; no growth.",
+ "sources": "Home Depot Q3 FY2026 release (8-K EX-99.1, Nov 17, 2026), FY2025 Form 10-K (Mar 18, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes, quote (Dec 24) and FX (Dec 23).",
+ "notes": "Independent score 5.3: high-quality franchise and steady cash, against a price that implies ~$26.6B of no-growth FCF (1.8x the Base), a falling operating margin, sales growth mostly bought (SRS, GMS) and $46.9B of debt. Stage 1: price just above a 40-week SMA that is still falling (328.17 vs 329.74 four weeks earlier)."
+}
