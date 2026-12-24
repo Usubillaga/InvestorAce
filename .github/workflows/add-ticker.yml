@@ -155,17 +155,21 @@ jobs:
             await core.summary.addLink('Review ticker draft', pr.html_url).write();
 
       - name: Report
-        if: github.event_name == 'issues'
+        if: always() && github.event_name == 'issues'
         uses: actions/github-script@v8
         env:
           SYM: ${{ steps.t.outputs.sym }}
           PR_URL: ${{ steps.pr.outputs.url }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         with:
           script: |
             const fs = require('fs');
             const log = fs.existsSync('add-ticker.log') ? fs.readFileSync('add-ticker.log', 'utf8') : '';
             const failed = log.split('\n').filter(l => l.startsWith('FAILED ')).map(l => l.slice(7).trim());
-            let body = process.env.PR_URL
+            let body = process.env.JOB_STATUS !== 'success' && !process.env.PR_URL
+              ? `The run for \`${process.env.SYM || 'this issue'}\` failed before a draft PR was opened: ${process.env.RUN_URL}. Nothing was committed.`
+              : process.env.PR_URL
               ? `Draft inputs for \`${process.env.SYM}\`: ${process.env.PR_URL}. Review and merge the PR before the ticker can enter a published report.`
               : `\`${process.env.SYM}\` is already in the model. No candidate or report was changed.`;
             if (failed.length) {

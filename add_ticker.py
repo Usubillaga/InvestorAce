@@ -131,6 +131,18 @@ def repair_negative_fcf(row, warning_list):
         )
 
 
+def scorecard_name(key, folder=None):
+    """Company name from the stock's scorecard facts file, when Yahoo returns none: every universe
+    member must be searchable by company name (test_dashboard_search)."""
+    import json
+    path = Path(folder or TARGET.resolve().parent / "scorecards") / f"{key}.json"
+    try:
+        name = json.loads(path.read_text(encoding="utf-8")).get("name")
+    except (OSError, ValueError):
+        return ""
+    return name.strip() if isinstance(name, str) else ""
+
+
 def main(argv=None):
     """Draft one or more tickers. Several symbols are drafted one after another into the same
     engine.py; a symbol that fails is reported (FAILED line) and skipped, the others still go in."""
@@ -186,6 +198,11 @@ def add_one(raw):
 
     row["yf"] = symbol
     row["built"] = "auto"
+    if not row.get("name"):
+        name = scorecard_name(key)
+        if name:
+            row["name"] = name
+            warnings.append(f"Yahoo gave no company name; taken from scorecards/{key}.json")
 
     # Normalize currency for London listings.
     if symbol.endswith(LONDON_PENCE_SUFFIX) and str(row.get("cur") or "").upper() == "GBP":

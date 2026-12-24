@@ -71,5 +71,16 @@ class BatchTests(unittest.TestCase):
         self.assertIn('FAILED BAD', out.getvalue())
 
 
+class ScorecardNameTests(unittest.TestCase):
+    def test_name_comes_from_the_scorecard_when_yahoo_has_none(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'EFOR.json').write_text(json.dumps({'ticker': 'EFOR', 'name': ' Example Corp '}))
+            self.assertEqual(add_ticker.scorecard_name('EFOR', tmp), 'Example Corp')
+            self.assertEqual(add_ticker.scorecard_name('NONE', tmp), '')
+        self.assertTrue(add_ticker.scorecard_name('MTCH'))
+
+
 if __name__ == '__main__':
     unittest.main()
