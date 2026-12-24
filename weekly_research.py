@@ -659,11 +659,12 @@ def earnings_index(folder):
     # Owner request (24 Dec 2026): scorecards first, closest to their Buy line first; the newest card
     # per stock is ranked, everything else keeps the alphabetical order below.
     ranked, seen = [], set()
+    quotes = stock_files.latest_quotes(folder.parent / 'history' / 'runs')
     for item in found:                                   # newest first
         ticker = item['tickers'][0] if len(item['tickers']) == 1 else None
         if item['kind'] != 'Scorecard' or not ticker or ticker in seen or '-es-' in item['stem']:
             continue
-        gap = stock_files.buy_gap(ticker, folder.parent / 'scorecards')
+        gap = stock_files.buy_gap(ticker, folder.parent / 'scorecards', quotes.get(ticker))
         if gap:
             seen.add(ticker)
             ranked.append((gap['ratio'], ticker, item, gap))
@@ -694,16 +695,17 @@ def earnings_index(folder):
             diff = (gap['ratio'] - 1) * 100
             where = ('%.1f%% below Buy' % -diff) if diff < 0 else ('at Buy' if diff == 0 else '%.1f%% above Buy' % diff)
             gap_line = ('<div style="color:%s;font-weight:700;margin:4px 0" data-buy-gap="%.4f">'
-                        'Price %s%s vs Buy ≤ %s%s · %s (card date)</div>'
+                        'Price %s%s vs Buy ≤ %s%s · %s (%s)</div>'
                         % ('#7fd6a4' if diff <= 0 else '#e6c27a', gap['ratio'], gap['currency'] + ' ' if gap['currency'] else '',
-                           f"{gap['price']:,.2f}", gap['currency'] + ' ' if gap['currency'] else '', f"{gap['buy']:,.2f}", where))
+                           f"{gap['price']:,.2f}", gap['currency'] + ' ' if gap['currency'] else '', f"{gap['buy']:,.2f}", where,
+                           escape('quote ' + gap['asof']) if gap['live'] else 'card date'))
         rows.append('<div style="padding:14px 0;border-bottom:1px solid #2a3040" data-stock="'
                     + escape(' '.join(item['tickers']), quote=True) + f'"><strong>{name}</strong>' + gap_line +
                     f'<div style="color:#9aa3b5;margin:4px 0 6px">{detail}</div>'
                     + stock_files.link_list(item) + thumb + '</div>')
     body = ('<h1>Earnings reports and cards</h1><div class="note">Scorecards come first, ordered by how close '
-            'the price on the card is to its Buy line (below Buy first); price and Buy are as of each card\'s date, '
-            'not a live quote. All other reports follow, grouped by stock. PDF and PNG links download the file. Figures come from the sources named on each page; '
+            'the price is to the card\'s Buy line (below Buy first). Stocks in the universe use the latest model-build '
+            'quote; the others use the price on the card, as of its date. All other reports follow, grouped by stock. PDF and PNG links download the file. Figures come from the sources named on each page; '
             'the InvestorAce label shown there is the automatic model label of that day, not an approved '
             'purchase recommendation.</div>' + ''.join(rows))
     return [(Path('earnings.html'), shell('Earnings reports', body))]
