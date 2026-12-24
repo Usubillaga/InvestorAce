@@ -2,14 +2,20 @@
  "ticker": "NVDA",
  "exchange": "NASDAQ",
  "currency": "USD",
- "tag": "Q3 FY2027",
+ "tag": "Q3 FY2027 / CONGRESS",
  "name": "NVIDIA",
- "headline": "Cash doubled in a year. The price needs it to double again.",
- "price": 129.86,
- "price_line": "$129.86 Dec 8 close  •  Q3 reported Nov 17  •  Q3 ended Oct 25",
+ "headline": "Cash doubled in a year. In November Congress bought and sold it at the same time.",
+ "price": 140.81,
+ "price_line": "$140.81 Dec 23 close  •  Q3 reported Nov 17  •  Q3 ended Oct 25",
  "score": 6.4,
- "stage": {"value": 4, "asof": "Dec 11"},
- "fx_eur": {"per_eur": 1.08926, "asof": "Dec 9"},
+ "stage": {
+  "value": 4,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06963,
+  "asof": "Dec 23"
+ },
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -105,15 +111,15 @@
   "note": "Q3 cash was twice Q2 ($21.3B FCF): part of the jump is timing, so Base uses the Q2+Q3 average."
  },
  "watch": {
-  "title": "GUIDANCE & WHAT TO WATCH",
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
   "lines": [
-   "Q4 guide  •  Revenue $130B ±3% (one extra week); gross margin 71–72%.",
-   "Capital  •  Q3 buybacks $22.1B + dividends $6.0B; $227B authorization left.",
-   "Balance  •  Debt $32.4B (Jan: $8.5B); marketable equity stakes $44.2B.",
-   "Watch  •  Margin step-down, China, customer capex and the circular stakes."
+   "Congress buys (flag)  •  Salazar (Nov 10, Nov 30) and Sen. Boozman (Nov 19), $1K–15K each; public Dec 22.",
+   "Congress sells (flag)  •  Jackson (Nov 2, $15K–50K) and McGuire (Nov 12, $1K–15K); public Dec 14.",
+   "Most traded  •  151 trades by 34 members in 2025–26, 93 buys / 58 sells (without managed accounts).",
+   "Q4 guide  •  revenue $130B ±3%, gross margin 71–72%; watch China, customer capex, the $44B stakes."
   ]
  },
  "footnote": "¹ Operating cash flow less capex, principal payments and stock compensation. Base 121.9B = (Q2 + Q3 FCF) × 2 − Q3 SBC × 4; Bull = Q3 × 4. Value = FCF ÷ equity discount rate ÷ 24,186M diluted shares; no growth.",
- "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), Nasdaq quote feed, InvestorAce build, TradingView FX (Dec 9).",
- "notes": "Independent score 6.4: exceptional growth, margins and cash, against a price that implies ~$314B of no-growth FCF (2.6x the Base), a guided 3-4 pp gross margin step-down, debt up ~$24B since January and $44B of equity stakes. Q2 FY27 FCF 21,341 from the same release."
+ "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), House Clerk and Senate eFD PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
+ "notes": "Independent score 6.4 (unchanged; Congress trades do not move it): exceptional growth, margins and cash, against a price that implies ~$314B of no-growth FCF (2.6x the Base), a guided 3-4 pp gross margin step-down, debt up ~$24B since January and $44B of equity stakes. Q2 FY27 FCF 21,341 from the same release."
 }

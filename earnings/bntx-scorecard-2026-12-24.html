@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BioNTech scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.idx{margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.03em;color:#f2c46b}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; Nasdaq: BNTX &nbsp;/&nbsp; 52-WEEK LOW</div>
+<h1>BioNTech</h1><div class="head">Q3 back in profit and the revenue guide raised, but the stock sits near its 52-week low: cash is 84% of the market value, so the pipeline is priced at about $3.4B.</div><div class="px">$83.29  •  Dec 23, 2026 close  |  Q3 2026 ended Sep 30, 2026  |  reports in EUR</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">4.0 / 10</div><div class="l">HOLD NEGATIVE</div>
+<div class="stg s4">STAGE 4  •  below a falling 40-week average (Dec 18)</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill">Hold Positive</div><div class="pill on">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q3 2026 RESULTS (EUR)</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Revenue</td><td class="v">€1,289M</td><td class="c neg">−15%</td></tr><tr><td>R&amp;D expense (IFRS)</td><td class="v">€748M</td><td class="c neg">+32%</td></tr><tr><td>Net profit (IFRS)</td><td class="v">€184.5M</td><td class="c pos">vs −€28.7M</td></tr><tr><td>Adjusted net profit</td><td class="v">€440.9M</td><td class="c neg">−41%</td></tr><tr><td>Operating cash flow, 9 months</td><td class="v">−€540M</td><td class="c neg">vs +€147M</td></tr><tr><td>Operating cash less capex, 9 months</td><td class="v">−€723M</td><td class="c neg">derived</td></tr><tr><td>Cash and securities</td><td class="v">€16.16B</td><td class="c pos">€65/share</td></tr></table>
+<div class="note">9-month revenue €1,513M (−23%), net loss €1,168M. R&amp;D includes impairments of programs outside the strategic focus.</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$-1.00B</td><td>11%</td><td class="v">$-36.67</td></tr><tr class="base"><td>Base</td><td>$0.30B</td><td>10.5%</td><td class="v">$11.53</td></tr><tr class=""><td>Bull</td><td>$2.00B</td><td>10%</td><td class="v">$80.68</td></tr></table>
+<div class="zones"><span>Buy ≤ $9.22</span><span>Strong Buy ≤ $8.06</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="eur">In euros (1 € = 1.0696 USD, Dec 23): Base €10.78  •  Buy ≤ €8.61  •  Strong Buy ≤ €7.53  •  Price €77.87</div>
+<div class="plain">Price implies $2.17B annual FCF at 10.5%, no growth.</div>
+<div class="warn">Estimates, not reported cash. Bear = 9-month burn annualized (≈ −€0.96B). Base = interest on €16B cash roughly offsets the operating burn. Bull = oncology launches. Net cash of ≈ $70/share comes on top.</div></div>
+<div class="box low"><h3>WHAT THE PRICE PAYS FOR</h3><div class="sub">USD bn  |  EUR at 1.0696</div><div class="hbars"><div class="hrow"><span>Market value (247.9M shares × $83.29)</span><div class="track"><div class="hbar" style="width:100%"></div></div><b>$20.6B</b></div><div class="hrow"><span>Cash and securities (€16.16B)</span><div class="track"><div class="hbar" style="width:84%"></div></div><b>$17.3B</b></div><div class="hrow"><span>Gap = value given to the pipeline</span><div class="track"><div class="hbar hi" style="width:17%"></div></div><b>$3.4B</b></div></div>
+<div class="small" style="margin-top:8px;font-size:16px">Derived from the Q3 balance sheet; debt is small and not deducted here.</div></div>
+<div class="box low"><h3>OUTLOOK &amp; WHAT TO WATCH</h3><div class="lines"><div>2026 guide  •  revenue €1.7–1.9B (raised midpoint); adjusted R&amp;D €2.0–2.3B, SG&amp;A €0.7–0.8B.</div><div>Pipeline  •  pumitamig (PD-L1×VEGF, with BMS) Phase 3 with an ADC; gotistobart nearly doubled survival in squamous lung cancer.</div><div>Capital  •  $1B buyback: 5.0M ADSs bought for $463M by Sep 30; 247.9M shares outstanding.</div><div>Moderna by contrast  •  Stage 2 after a positive Phase 3 (intismeran); BioNTech has no comparable readout yet. Next report Mar 2, 2027.</div><div class="model">InvestorAce™ Dec 23 build: scored, no label (valuation cash flow is not positive).</div></div></div>
+</div>
+<footer>Value = normalized FCF after stock pay ÷ rate ÷ 247.9M shares (1 ADS = 1 share); no growth, cash not included. Stock pay 9M: €63.7M.<br>Sources: BioNTech Q3 2026 release (6-K EX-99.1, Nov 3, 2026), InvestorAce source review of the Q3 report (cash flow), TradingView weekly closes and FX (Dec 23).</footer></body></html>
