@@ -143,6 +143,15 @@ def trade_table(rows, t):
                                       escape(t['filed']), escape(t['lag']), escape(t['amount']), body))
 
 
+SENATE_WARN = {
+    'en': 'Senate data incomplete: the Senate site refused requests in the last run. Last complete reading: {d}. '
+          'The job retries on Sunday and Monday; flags may miss Senate trades until then.',
+    'de': 'Senatsdaten unvollständig: Die Senats-Seite hat im letzten Lauf Anfragen abgelehnt. Letzte vollständige '
+          'Lesung: {d}. Der Lauf wird Sonntag und Montag wiederholt; bis dahin können Senats-Trades in den Signalen fehlen.',
+    'es': 'Datos del Senado incompletos: el sitio del Senado rechazó solicitudes en la última ejecución. Última lectura '
+          'completa: {d}. Se reintenta el domingo y el lunes; hasta entonces pueden faltar operaciones del Senado.',
+}
+
 def render(data, lang):
     t = T[lang]
     nav = ''.join('<a href="%s"%s>%s</a>' % (FILES[k], ' aria-current="page"' if k == lang else '', k.upper())
@@ -156,6 +165,9 @@ def render(data, lang):
     body = [head, '<p class="mu">%s</p>' % escape(t['intro'].format(m=rule['min_members'], w=rule['window_days'],
                                                                      p=rule.get('max_proposals', 3))),
             '<p class="note">%s</p>' % escape(t['caution'])]
+    if any(p.startswith('Senate') for p in data.get('problems', [])):
+        body.append('<p class="note"><b>%s</b></p>' % escape(SENATE_WARN[lang].format(
+            d=data.get('senate_complete') or '—')))
     for key, side in (('buys', 'buy'), ('sells', 'sell')):
         body.append('<h2 class="%s">%s (%d)</h2>' % ('b' if side == 'buy' else 's', escape(t[key]), len(data[key])))
         body.append(flag_table(data[key], t, lang, side, rule['active_days']))

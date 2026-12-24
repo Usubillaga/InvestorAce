@@ -105,6 +105,53 @@ class Flags(unittest.TestCase):
         self.assertEqual(again['to_add'], [])                            # never proposed twice
         self.assertEqual(c.yahoo('BRK.B'), 'BRK-B')
 
+    def test_weekly_cap_counts_retry_runs(self):
+        week = {'AAA': (self.today - dt.timedelta(days=1)).isoformat(),
+                'BBB': (self.today - dt.timedelta(days=2)).isoformat(),
+                'CCC': (self.today - dt.timedelta(days=1)).isoformat()}
+        data = c.summarize(self.store(), self.today, known={'LOW'}, proposed=week)
+        self.assertEqual(data['to_add'], [])                             # three already this week
+        old = {k: '2026-01-01' for k in week}
+        self.assertEqual(c.summarize(self.store(), self.today, known={'LOW'}, proposed=old)['to_add'], ['PANW'])
+
+
+class Senate(unittest.TestCase):
+    def setUp(self):
+        self.saved = (c.senate_opener, c.senate_index, c.senate_report, c.house_index, c.sleep, c.time.sleep)
+        c.house_index = lambda year: []
+        c.senate_opener = lambda: (None, None)
+        c.sleep = c.time.sleep = lambda s: None
+        self.rows = [dict(id='S%d' % i, kind='ptr') for i in range(4)]
+        c.senate_index = lambda start, opener, jar: [dict(r) for r in self.rows]
+
+    def tearDown(self):
+        (c.senate_opener, c.senate_index, c.senate_report, c.house_index, c.sleep, c.time.sleep) = self.saved
+
+    def test_refusal_pauses_and_resumes(self):
+        calls = []
+        def report(row, opener):
+            calls.append(row['id'])
+            if len(calls) in (2, 3):
+                raise OSError('HTTP Error 403: Forbidden')
+            return 'ok', []
+        c.senate_report = report
+        store = {}
+        added, problems = c.update(store, dt.date(2026, 12, 26), log=lambda *a: None)
+        self.assertEqual((added, problems), (4, []))                     # two refusals, then all four read
+        self.assertFalse(c.senate_incomplete(problems))
+
+    def test_lasting_refusal_is_reported(self):
+        def report(row, opener):
+            if row['id'] != 'S0':
+                raise OSError('HTTP Error 403: Forbidden')
+            return 'ok', []
+        c.senate_report = report
+        store = {}
+        added, problems = c.update(store, dt.date(2026, 12, 26), log=lambda *a: None)
+        self.assertEqual(added, 1)
+        self.assertTrue(c.senate_incomplete(problems))
+        self.assertIn('3 of 4', problems[0])
+
 
 class View(unittest.TestCase):
     def test_pages_and_tab_first(self):
