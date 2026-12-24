@@ -27,6 +27,7 @@ import market_breadth_view
 import credit_regime
 import macro_pressure_view
 import macro_lights_view
+import trend_bot_view
 from codex_heat.native import Panel as PanicPanel
 from integrity import atomic_text, atomic_bytes
 
@@ -837,6 +838,8 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
         localized = market_breadth_view.embed_scoreboard(localized, language)
         # Weekly macro lights (owner's request, 23 Dec 2026): inserted after the nav, so it sits above the breadth card.
         localized = macro_lights_view.embed(localized, language)
+        # V6/V7 paper bot as a big homepage tab (owner's request, 24 Dec 2026).
+        localized = trend_bot_view.embed(localized, language)
         scoreboards.append((Path(i18n.homepage(language)), panic.embed(localized, language, round2_html=round2_panels.get(language), radar_html=radar_panels[language],
                                                                        round3_html=round3_panels.get(language))))
     # Validate all content before creating an uploadable site.
@@ -845,6 +848,7 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     pages += heat_pages
     pages.extend(credit_regime.pages(refresh=os.getenv('GITHUB_ACTIONS') == 'true'))
     pages.extend(macro_pressure_view.pages())
+    pages.extend(trend_bot_view.pages())
     pages.append((Path('market-breadth.js'), (Path(__file__).parent / 'market-breadth.js').read_text(encoding='utf-8')))
     pages += stress_pages + codex + experiment_pages + long_short_pages + desk_pages + report_pages
     atlas = Path(__file__).parent / 'correction_study'

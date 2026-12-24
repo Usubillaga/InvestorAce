@@ -1,0 +1,83 @@
+{
+ "generated": "2026-12-24T00:28:07Z",
+ "inception": "2026-12-24",
+ "indices": {
+  "nasdaqcom": {
+   "books": {
+    "V6": {
+     "equity": 100000.0,
+     "weeks": []
+    },
+    "V7": {
+     "equity": 100000.0,
+     "weeks": []
+    },
+    "hold": {
+     "equity": 100000.0,
+     "weeks": []
+    }
+   },
+   "changes": [],
+   "name": "Nasdaq Composite",
+   "state": {
+    "V6": 0.5,
+    "V7": 0.5,
+    "above200": false,
+    "bill12": 3.7685584519856263,
+    "close": 24888.18,
+    "golden": false,
+    "last_day": "2026-12-18",
+    "month": "2026-11-30",
+    "month_close": 24479.21,
+    "sma10_month": 25085.95,
+    "sma200": 25272.371399999975,
+    "sma50": 25028.00100000002,
+    "tsmom12": 4.765620018069239,
+    "v2": true,
+    "week": "2026-12-18"
+   }
+  },
+  "sp500": {
+   "books": {
+    "V6": {
+     "equity": 100000.0,
+     "weeks": []
+    },
+    "V7": {
+     "equity": 100000.0,
+     "weeks": []
+    },
+    "hold": {
+     "equity": 100000.0,
+     "weeks": []
+    }
+   },
+   "changes": [],
+   "name": "S&P 500",
+   "state": {
+    "V6": 0.5,
+    "V7": 1.0,
+    "above200": false,
+    "bill12": 3.7685584519856263,
+    "close": 7301.33,
+    "golden": true,
+    "last_day": "2026-12-18",
+    "month": "2026-11-30",
+    "month_close": 7344.73,
+    "sma10_month": 7344.803,
+    "sma200": 7379.414499999998,
+    "sma50": 7439.022600000005,
+    "tsmom12": 7.236581794077734,
+    "v2": true,
+    "week": "2026-12-18"
+   }
+  }
+ },
+ "sources": {
+  "bill": "FRED TB3MS",
+  "nasdaqcom": "FRED NASDAQCOM",
+  "sp500": "FRED SP500"
+ },
+ "start_equity": 100000.0,
+ "today": "2026-12-24"
+}
