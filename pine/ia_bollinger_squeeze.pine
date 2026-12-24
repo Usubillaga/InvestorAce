@@ -1,0 +1,62 @@
+//@version=6
+// InvestorAce™ Bollinger squeeze detector. Observation only: it marks a squeeze, it is not a buy or sell signal.
+// Rule (same as the InvestorAce backtest, 23-24 Dec 2026): the 20-bar Bollinger bandwidth (4·sd / mean) closes below
+// the lowest bandwidth of the previous 120 bars; after an event, a new one needs a 20-bar pause.
+// Backtest result: no edge. On the S&P 500, Nasdaq, Nasdaq-100 and six large stocks, the 50-day move after a squeeze
+// was not larger than usual (0.75-1.23x) and the direction was not stable across halves.
+indicator("InvestorAce Bollinger squeeze", shorttitle="IA squeeze", overlay=true, max_labels_count=500)
+
+len      = input.int(20, "Bollinger length", minval=5)
+mult     = input.float(2.0, "Standard deviations", minval=0.5, step=0.1)
+lookback = input.int(120, "Squeeze: lowest bandwidth of the previous N bars", minval=20)
+cooldown = input.int(20, "Bars between two squeezes", minval=0)
+nearPct  = input.float(10.0, "'Near squeeze' when within this % of the minimum", minval=0)
+showBands = input.bool(true, "Show bands")
+showTable = input.bool(true, "Show status table")
+
+basis = ta.sma(close, len)
+dev   = mult * ta.stdev(close, len)
+upper = basis + dev
+lower = basis - dev
+bbw   = (upper - lower) / basis
+floorBw = ta.lowest(bbw, lookback)[1]
+
+var int lastEvent = na
+ready   = not na(floorBw)
+squeeze = ready and bbw < floorBw and (na(lastEvent) or bar_index - lastEvent >= cooldown)
+if squeeze
+    lastEvent := bar_index
+inZone  = ready and bbw < floorBw                      // below the minimum, also during the pause
+near    = ready and not inZone and bbw <= floorBw * (1 + nearPct / 100)
+pctRank = ta.percentrank(bbw, 250)
+
+// Weinstein stage, InvestorAce method: 40-week average of weekly closes, slope over 4 weeks.
+[wClose, wMa, wMa4] = request.security(syminfo.tickerid, "W", [close, ta.sma(close, 40), ta.sma(close, 40)[4]], lookahead=barmerge.lookahead_off)
+stage = na(wMa4) ? na : wClose > wMa ? (wMa > wMa4 ? 2 : 1) : (wMa > wMa4 ? 3 : 4)
+
+bandColor = inZone ? color.new(color.orange, 0) : near ? color.new(color.yellow, 0) : color.new(color.gray, 40)
+pU = plot(showBands ? upper : na, "Upper", bandColor)
+pL = plot(showBands ? lower : na, "Lower", bandColor)
+plot(showBands ? basis : na, "Basis", color.new(color.gray, 60))
+fill(pU, pL, inZone ? color.new(color.orange, 85) : na, title="Squeeze zone")
+plotshape(squeeze, "Squeeze", shape.diamond, location.belowbar, color.orange, size=size.small, text="SQ")
+bgcolor(squeeze ? color.new(color.orange, 85) : na, title="Squeeze bar")
+
+alertcondition(squeeze, "Bollinger squeeze", "{{ticker}}: Bollinger squeeze (bandwidth below its 120-bar minimum). Observation only.")
+alertcondition(near and not near[1], "Near squeeze", "{{ticker}}: bandwidth within the set % of its 120-bar minimum.")
+
+var table t = table.new(position.top_right, 2, 6, bgcolor=color.new(#141821, 0), border_width=1, border_color=color.new(#2a3040, 0))
+if showTable and barstate.islast
+    state = inZone ? "SQUEEZE" : near ? "NEAR" : "no"
+    table.cell(t, 0, 0, "InvestorAce™ squeeze", text_color=color.white)
+    table.cell(t, 1, 0, state, text_color=inZone ? color.orange : near ? color.yellow : color.silver)
+    table.cell(t, 0, 1, "Bandwidth", text_color=color.silver)
+    table.cell(t, 1, 1, str.tostring(bbw * 100, "#.##") + "%", text_color=color.white)
+    table.cell(t, 0, 2, "Min prev " + str.tostring(lookback), text_color=color.silver)
+    table.cell(t, 1, 2, str.tostring(floorBw * 100, "#.##") + "% (" + str.tostring(bbw / floorBw, "#.##") + "x)", text_color=color.white)
+    table.cell(t, 0, 3, "Percentile 250", text_color=color.silver)
+    table.cell(t, 1, 3, str.tostring(pctRank, "#") + "%", text_color=color.white)
+    table.cell(t, 0, 4, "Bars since squeeze", text_color=color.silver)
+    table.cell(t, 1, 4, na(lastEvent) ? "-" : str.tostring(bar_index - lastEvent), text_color=color.white)
+    table.cell(t, 0, 5, "Weinstein stage (40W)", text_color=color.silver)
+    table.cell(t, 1, 5, na(stage) ? "-" : str.tostring(stage), text_color=stage == 2 ? color.lime : stage == 4 ? color.red : color.yellow)

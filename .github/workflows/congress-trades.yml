@@ -1,0 +1,85 @@
+name: congress-trades
+
+# Weekly Congress trade tracker (congress_trades.py), the owner's top priority (24 Dec 2026). Reads the STOCK Act
+# periodic transaction reports of the House Clerk and the Senate eFD, flags tickers that two or more members bought
+# or sold within 30 days (rule set by the owner: not tested in advance / manual decision), commits
+# congress-trades/, publishes the pages and proposes up to three flagged tickers outside the universe through the
+# add-ticker workflow (each proposal is a branch the owner reviews). No score, label or trading rule changes.
+# Non-commercial use only (5 U.S.C. 13107), confirmed by the owner.
+on:
+  schedule:
+    - cron: '7 8 * * 6'          # Saturday 08:07 UTC, before the trend bot and the weekly review
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'congress_*.py'
+      - 'test_congress_trades.py'
+      - '.github/workflows/congress-trades.yml'
+
+permissions: {}
+
+concurrency:
+  group: congress-trades
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install 'pypdf>=5,<7' 'PyYAML>=6,<7'
+      - run: python -m unittest -v test_congress_trades
+
+  run:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: write               # dispatch add-ticker and the page build
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements-research.txt 'PyYAML>=6,<7'
+      - name: Read new reports and flag clusters
+        run: python congress_trades.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the reading
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add congress-trades/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "congress trades: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"     # only this workflow writes congress-trades/
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true
+      - name: Publish the pages and propose flagged tickers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          gh workflow run research-pages.yml --ref "$BRANCH"
+          while read -r sym; do
+            if printf '%s' "$sym" | grep -Eq '^[A-Z0-9][A-Z0-9.^=-]{0,19}$'; then
+              gh workflow run add-ticker.yml --ref "$BRANCH" -f ticker="$sym"
+              echo "proposed $sym" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done < congress-trades/to_add.txt

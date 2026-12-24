@@ -1,0 +1,69 @@
+name: trend-bot
+
+# Weekly V6 / V7 paper bot (trend_bot.py) on the S&P 500 and the Nasdaq Composite. Paper only: no broker, no order,
+# no score or trading-rule change (owner's request, 24 Dec 2026; rules frozen as alarms, not tested in advance /
+# manual decision; evidence in research/trend-spx-1976-2026-12-23.md). The result is committed to trend-bot/ and
+# shown on the trend-bot pages by the next build. A failing FRED source falls back to the snapshots in data/.
+on:
+  schedule:
+    - cron: '37 10 * * 6'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'trend_bot*.py'
+      - 'test_trend_bot.py'
+      - '.github/workflows/trend-bot.yml'
+
+permissions: {}
+
+concurrency:
+  group: trend-bot
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_trend_bot
+
+  run:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Weekly V6 / V7 reading and paper books
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python trend_bot.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the reading
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add trend-bot/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "trend bot: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true

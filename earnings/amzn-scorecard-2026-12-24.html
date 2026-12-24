@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Amazon scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.idx{margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.03em;color:#f2c46b}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; Nasdaq: AMZN &nbsp;/&nbsp; CONGRESS FLAG</div>
+<h1>Amazon</h1><div class="head">AWS +39% and a record 13.9% margin, but the AI build-out turned 12-month free cash flow to −$42B. Two House members bought.</div><div class="px">$273.24  •  Dec 23, 2026 close  |  Q3 2026 ended Sep 30, 2026</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">4.5 / 10</div><div class="l">HOLD NEGATIVE</div>
+<div class="stg s2">STAGE 2  •  above a rising 40-week average (Dec 18)</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill">Hold Positive</div><div class="pill on">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q3 2026 RESULTS</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Net sales</td><td class="v">$201.9B</td><td class="c pos">+12%</td></tr><tr><td>AWS sales</td><td class="v">$46.0B</td><td class="c pos">+39%</td></tr><tr><td>Operating income</td><td class="v">$28.1B</td><td class="c pos">+61%</td></tr><tr><td>Net income</td><td class="v">$20.7B</td><td class="c neg">−2%</td></tr><tr><td>Operating cash flow, 12 months</td><td class="v">$168.3B</td><td class="c pos">+29%</td></tr><tr><td>Capex net, 12 months</td><td class="v">$210.7B</td><td class="c neg">+82%</td></tr><tr><td>Free cash flow, 12 months</td><td class="v">−$42.4B</td><td class="c neg">vs $14.8B</td></tr></table>
+<div class="note">Stock pay $19.9B in 12 months comes on top. 9-month net income holds $68B of non-operating gains, mainly Anthropic.</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$30.00B</td><td>9%</td><td class="v">$30.50</td></tr><tr class="base"><td>Base</td><td>$55.00B</td><td>8.5%</td><td class="v">$59.21</td></tr><tr class=""><td>Bull</td><td>$80.00B</td><td>8%</td><td class="v">$91.50</td></tr></table>
+<div class="zones"><span>Buy ≤ $47.36</span><span>Strong Buy ≤ $41.44</span></div>
+<div class="small">20% / 30% below base, rounded down to cents.</div>
+<div class="eur">In euros (1 € = 1.0696 USD, Dec 23): Base €55.35  •  Buy ≤ €44.27  •  Strong Buy ≤ €38.74  •  Price €255.45</div>
+<div class="plain">Price implies $253.83B annual FCF at 8.5%, no growth.</div>
+<div class="warn">Base ≈ 12-month operating cash $168B − depreciation as upkeep capex $79B − stock pay $20B − part of the AI build-out ≈ $14B (derived).</div></div>
+<div class="box low"><h3>FREE CASH FLOW, 12 MONTHS (REPORTED)</h3><div class="sub">USD bn  |  operating cash less net capex, before stock pay</div><div class="hbars"><div class="hrow"><span>12 months to Q2 25</span><div class="track"><div class="hbar" style="width:43%"></div></div><b>$18.2B</b></div><div class="hrow"><span>12 months to Q3 25</span><div class="track"><div class="hbar" style="width:35%"></div></div><b>$14.8B</b></div><div class="hrow"><span>12 months to Q4 25</span><div class="track"><div class="hbar" style="width:26%"></div></div><b>$11.2B</b></div><div class="hrow"><span>12 months to Q1 26</span><div class="track"><div class="hbar" style="width:3%"></div></div><b>$1.2B</b></div><div class="hrow"><span>12 months to Q2 26</span><div class="track"><div class="hbar ng" style="width:18%"></div></div><b>−$7.6B</b></div><div class="hrow"><span>12 months to Q3 26</span><div class="track"><div class="hbar hi ng" style="width:100%"></div></div><b>−$42.4B</b></div></div>
+<div class="small" style="margin-top:8px;font-size:16px">From the release&#x27;s trailing-twelve-month table; 2026 cash capex guided at about $220B.</div></div>
+<div class="box low"><h3>BALANCE SHEET &amp; WHAT TO WATCH</h3><div class="lines"><div>Congress  •  buys by Maria Elvira Salazar (Nov 5) and John McGuire (Nov 20), $1K–15K each; public by Dec 8.</div><div>Guide  •  Q4 sales $240–247B (+12–16%), operating income $28.5–33.5B; 2026 capex ≈ $220B.</div><div>Balance  •  long-term debt $173B (from $66B at end-2025); cash $55.8B.</div><div>Risk  •  AI capex has to earn its return; retail growth slowed to 5–6% in Q3 (Prime Day shift).</div><div class="model">InvestorAce™ Dec 23 build: not listed; no official score.</div></div></div>
+</div>
+<footer>Value = normalized FCF after stock pay ÷ rate ÷ 10,929M diluted shares; no growth.<br>Sources: Amazon Q3 2026 release (8-K EX-99.1, Oct 29, 2026), House Clerk PTRs (Congress tracker), TradingView weekly closes and FX (Dec 23).</footer></body></html>
