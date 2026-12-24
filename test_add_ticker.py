@@ -54,5 +54,22 @@ class InsertionPointTests(unittest.TestCase):
         self.assertLess(candidate.index("'ZZZTEST'"), candidate.index('# ---------------- engine'))
 
 
+class BatchTests(unittest.TestCase):
+    def test_batch_skips_failures_and_reports_them(self):
+        from unittest import mock
+        import io, contextlib
+        calls = []
+        def fake(raw):
+            calls.append(raw)
+            return 1 if raw == 'BAD' else 0
+        out = io.StringIO()
+        with mock.patch.object(add_ticker, 'add_one', fake), contextlib.redirect_stdout(out):
+            self.assertEqual(add_ticker.main(['AAA', 'BAD', 'CCC']), 0)
+            self.assertEqual(add_ticker.main(['BAD']), 1)
+        self.assertEqual(calls, ['AAA', 'BAD', 'CCC', 'BAD'])
+        self.assertIn('BATCH: 2 of 3 drafted or already present', out.getvalue())
+        self.assertIn('FAILED BAD', out.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()

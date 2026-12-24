@@ -132,13 +132,28 @@ def repair_negative_fcf(row, warning_list):
 
 
 def main(argv=None):
+    """Draft one or more tickers. Several symbols are drafted one after another into the same
+    engine.py; a symbol that fails is reported (FAILED line) and skipped, the others still go in."""
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
-        print("usage: python add_ticker.py <YAHOO_TICKER>", file=sys.stderr)
+        print("usage: python add_ticker.py <YAHOO_TICKER> [<YAHOO_TICKER> ...]", file=sys.stderr)
         return 2
+    if len(argv) == 1:
+        return add_one(argv[0])
+    codes = {}
+    for raw in argv:
+        print(f"\n=== {raw} ===")
+        codes[raw] = add_one(raw)
+    failed = [raw for raw, code in codes.items() if code]
+    print(f"\nBATCH: {len(argv) - len(failed)} of {len(argv)} drafted or already present")
+    for raw in failed:
+        print(f"FAILED {raw}")
+    return 1 if len(failed) == len(argv) else 0
 
+
+def add_one(raw):
     try:
-        symbol = normalize_symbol(argv[0])
+        symbol = normalize_symbol(raw)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
