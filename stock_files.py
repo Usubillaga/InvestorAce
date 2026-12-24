@@ -57,11 +57,35 @@ def items(folder=FOLDER):
     return sorted(out, key=lambda item: (item['date'], item['stem']), reverse=True)
 
 
-def buy_gap(ticker, folder=SCORECARDS):
-    """Card price against the card's Buy line: {price, buy, ratio, currency}, or None without a usable Buy.
+def latest_quotes(runs):
+    """{ticker: (price, ts, currency)} from the newest model build in history/runs; {} when there is none.
 
-    Uses the scorecard's own arithmetic (Base value less 20%, rounded down) and the price written on the
-    card, so the ratio is as of the card's date, not a live quote."""
+    The currency is the universe row's listing currency (engine.DATA), so a card in GBP is not compared
+    with a quote in pence."""
+    import json
+    files = sorted(Path(runs).glob('*.json')) if Path(runs).is_dir() else []
+    if not files:
+        return {}
+    try:
+        build = json.loads(files[-1].read_text(encoding='utf-8'))
+        import engine
+        rows = engine.DATA
+    except (ValueError, ImportError):
+        return {}
+    out = {}
+    for ticker, row in build.items():
+        price = row.get('price') if isinstance(row, dict) else None
+        if isinstance(price, (int, float)) and price > 0:
+            out[ticker] = (float(price), row.get('ts', ''), (rows.get(ticker) or {}).get('cur', ''))
+    return out
+
+
+def buy_gap(ticker, folder=SCORECARDS, quote=None):
+    """Price against the card's Buy line: {price, buy, ratio, currency, asof, live}, or None without a Buy.
+
+    Uses the scorecard's own arithmetic (Base value less 20%, rounded down). The price is the latest
+    model-build quote when one is given in the card's currency (owner request, 24 Dec 2026: universe
+    members use the current quote); otherwise the price written on the card, as of the card's date."""
     import json
     import stock_scorecard
     path = Path(folder) / f'{ticker}.json'
@@ -74,7 +98,15 @@ def buy_gap(ticker, folder=SCORECARDS):
         return None
     if buy <= 0 or not facts.get('price'):
         return None
-    return dict(price=facts['price'], buy=buy, ratio=facts['price'] / buy, currency=facts.get('currency', ''))
+    currency = facts.get('currency', '')
+    price, asof, live = facts['price'], '', False
+    if quote:
+        q_price, q_ts, q_cur = quote
+        if q_cur == 'GBp' and currency == 'GBP':
+            q_price, q_cur = q_price / 100, 'GBP'
+        if q_cur == currency:
+            price, asof, live = q_price, q_ts, True
+    return dict(price=price, buy=buy, ratio=price / buy, currency=currency, asof=asof, live=live)
 
 
 def for_ticker(ticker, folder=FOLDER, catalogue=None):

@@ -62,5 +62,20 @@ class StockFilesTests(unittest.TestCase):
         self.assertEqual(stock_files._kind('tka-zusammenfassung-2026-12-10'), 'Zusammenfassung (DE)')
 
 
+class BuyGapTests(unittest.TestCase):
+    def test_live_quote_is_used_only_in_the_card_currency(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            val = {'shares_m': 100, 'scenarios': [{'name': 'Base', 'fcf_bn': 1.0, 'rate': 0.1}]}   # Buy = 80
+            Path(tmp, 'XX.json').write_text(json.dumps({'ticker': 'XX', 'currency': 'GBP', 'price': 100.0, 'valuation': val}))
+            card = stock_files.buy_gap('XX', tmp)
+            self.assertEqual((card['price'], card['live']), (100.0, False))
+            pence = stock_files.buy_gap('XX', tmp, (7000.0, '2026-12-24 20:34 UTC', 'GBp'))
+            self.assertEqual((pence['price'], pence['live'], pence['asof']), (70.0, True, '2026-12-24 20:34 UTC'))
+            self.assertAlmostEqual(pence['ratio'], 70 / 80)
+            other = stock_files.buy_gap('XX', tmp, (90.0, 'ts', 'USD'))
+            self.assertEqual((other['price'], other['live']), (100.0, False))
+
+
 if __name__ == '__main__':
     unittest.main()
