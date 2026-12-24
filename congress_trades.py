@@ -43,7 +43,9 @@ MANAGED_MIN = 300         # stock trades in the last 365 days that mark a manage
 ACTIVE_DAYS = 120         # a flag stays listed this long after it became public
 MAX_PROPOSALS = 3         # add-ticker proposals per weekly run
 PAUSE = 0.3               # seconds between House requests
-SENATE_PAUSE = 2.0        # the Senate site refused requests at a faster pace (24 Dec 2026)
+SENATE_PAUSE = 3.0        # the Senate site refused requests at a faster pace (24 Dec 2026)
+SENATE_BACKOFF = (60, 300, 900)  # seconds to wait before re-opening the Senate session after a refusal
+RETRY_DAYS = (6, 0)       # Sunday and Monday runs retry only when the Senate was not fully read
 
 TYPES = {'P': 'buy', 'S': 'sell', 'S (partial)': 'sell', 'E': 'exchange',
          'Purchase': 'buy', 'Sale (Full)': 'sell', 'Sale (Partial)': 'sell', 'Sale': 'sell', 'Exchange': 'exchange'}
@@ -249,26 +251,45 @@ def update(store, today, log=print, save=None):
     except Exception as error:
         problems.append('Senate eFD: %s' % error)
         return added, problems
-    failed = 0
-    for row in index:
-        if row['id'] in store:
-            continue
+    todo = [row for row in index if row['id'] not in store]
+    position, backoff = 0, 0
+    while position < len(todo):
+        row = todo[position]
         try:
             row['status'], row['trades'] = senate_report(row, opener)
         except Exception as error:
-            failed += 1
             log('senate %s: %s' % (row['id'], error))
-            if failed >= 5:
-                problems.append('Senate eFD: stopped after 5 failed reports (%s)' % error)
+            if backoff >= len(SENATE_BACKOFF):
+                problems.append('Senate eFD: %d of %d new reports not read after %d pauses (%s)' % (
+                    len(todo) - position, len(todo), backoff, error))
                 break
+            wait = SENATE_BACKOFF[backoff]
+            backoff += 1
+            log('senate: waiting %d s, then a new session (%d/%d)' % (wait, backoff, len(SENATE_BACKOFF)))
+            save()
+            sleep(wait)
+            try:
+                opener, jar = senate_opener()
+            except Exception as again:
+                log('senate session: %s' % again)
             continue
         store[row['id']] = row
         added += 1
+        position += 1
+        backoff = 0
         if added % 50 == 0:
             save()
         time.sleep(SENATE_PAUSE)
     save()
     return added, problems
+
+
+def sleep(seconds):  # separate so the tests can skip the waits
+    time.sleep(seconds)
+
+
+def senate_incomplete(problems):
+    return any(p.startswith('Senate') for p in problems)
 
 
 # ---------------------------------------------------------------- enrich and flag
@@ -290,9 +311,10 @@ def legislators(cache=None):
     for p in people:
         term = p['terms'][-1]
         info = dict(party=term['party'], committees=sorted(set(seats.get(p['id']['bioguide'], []))),
-                    state=term['state'])
+                    state=term['state'], last=p['name']['last'].lower())
         if term['type'] == 'rep':
             house['%s%02d' % (term['state'], term.get('district') or 0)] = info
+            house.setdefault('by_last', {}).setdefault(info['last'], []).append(info)
         else:
             senate[p['name']['last'].lower()].append(info)
     return house, senate
@@ -300,9 +322,27 @@ def legislators(cache=None):
 
 def who(report, house, senate):
     if report['chamber'] == 'house':
-        return house.get(report['district'])
+        # The district in the filing index can be an old one (McBath filed as GA07 after moving to GA-06), so
+        # the seat counts only when its holder has the filer's last name; otherwise a unique last name decides.
+        seat = house.get(report['district'])
+        name = ' %s ' % plain(person(report['member']))
+        if seat and (not seat.get('last') or ' %s ' % plain(seat['last']) in name):
+            return seat
+        found = [last for last in house.get('by_last', {}) if ' %s ' % plain(last) in name]
+        if not found:
+            return None
+        longest = max(found, key=len)  # 'mcclain delaney' before 'mcclain'
+        match = house['by_last'][longest]
+        return match[0] if len(match) == 1 else None
     match = senate.get(report.get('last', '').lower(), [])
     return match[0] if len(match) == 1 else None
+
+
+def plain(text):
+    """Lower case without accents or punctuation: 'Sánchez' -> 'sanchez'."""
+    import unicodedata
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+    return ' '.join(re.findall(r"[a-z']+", text))
 
 
 def person(name):
@@ -400,7 +440,8 @@ def summarize(store, today, house=None, senate=None, known=None, proposed=None, 
     for flag in found:
         if not flag['in_universe'] and not flag['proposed'] and flag['ticker'] not in queue:
             queue.append(flag['ticker'])
-    to_add = queue[:MAX_PROPOSALS] if propose else []
+    this_week = sum(1 for day in proposed.values() if 0 <= (today - dt.date.fromisoformat(day)).days < 7)
+    to_add = queue[:max(0, MAX_PROPOSALS - this_week)] if propose else []
     for ticker in to_add:
         proposed[ticker] = today.isoformat()
     stock = [r for r in rows if r['ticker'] and r['atype'] == 'ST']
@@ -427,10 +468,23 @@ def summarize(store, today, house=None, senate=None, known=None, proposed=None, 
         sources={'House': HOUSE, 'Senate': SENATE + '/search/', 'Members and committees': LEGISLATORS})
 
 
-def run(out=OUT, today=None, offline=False, cache=None, log=print):
+def needs_retry(out=OUT):
+    """A retry run (Sunday, Monday) is needed only when the last run did not read the Senate completely."""
+    previous = Path(out) / 'latest.json'
+    if not previous.exists():
+        return True
+    return senate_incomplete(json.loads(previous.read_text(encoding='utf-8')).get('problems', []))
+
+
+def run(out=OUT, today=None, offline=False, cache=None, log=print, retry=False):
     today = today or dt.date.today()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    if retry and not needs_retry(out):
+        log('retry run: the last run read the Senate completely; nothing to do')
+        return None
+    previous = out / 'latest.json'
+    before = json.loads(previous.read_text(encoding='utf-8')) if previous.exists() else {}
     store = load_store(out)
     problems = []
     if not offline:
@@ -438,8 +492,7 @@ def run(out=OUT, today=None, offline=False, cache=None, log=print):
         log('new reports: %d' % added)
         for problem in problems:
             log('PROBLEM: ' + problem)
-    previous = out / 'latest.json'
-    proposed = json.loads(previous.read_text(encoding='utf-8')).get('proposed', {}) if previous.exists() else {}
+    proposed = before.get('proposed', {})
     try:
         house, senate = legislators(cache)
     except Exception as error:
@@ -447,6 +500,12 @@ def run(out=OUT, today=None, offline=False, cache=None, log=print):
         house, senate = {}, {}
     data = summarize(store, today, house, senate, proposed=proposed, propose=not offline)
     data['problems'] = problems
+    if senate_incomplete(problems):  # the date the Senate was last read completely stays visible
+        data['senate_complete'] = before.get('senate_complete') if before else None
+    elif not offline:
+        data['senate_complete'] = data['generated']
+    else:
+        data['senate_complete'] = before.get('senate_complete')
     previous.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (out / 'to_add.txt').write_text(''.join(yahoo(t) + '\n' for t in data['to_add']), encoding='utf-8')
     log(text(data))
@@ -473,8 +532,9 @@ def main(argv=None):
     p.add_argument('--today', type=dt.date.fromisoformat)
     p.add_argument('--out', default=str(OUT))
     p.add_argument('--cache', help='directory with the congress-legislators YAML files')
+    p.add_argument('--retry', action='store_true', help='run only if the last run did not read the Senate fully')
     a = p.parse_args(argv)
-    run(a.out, a.today, a.offline, a.cache)
+    run(a.out, a.today, a.offline, a.cache, retry=a.retry)
 
 
 if __name__ == '__main__':
