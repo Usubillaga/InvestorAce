@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-24T16:45:11.756317+00:00",
- "universe_count": 176,
+ "generated_at": "2026-12-24T20:47:17.863631+00:00",
+ "universe_count": 179,
  "rows": [
   {
    "ticker": "3750",
@@ -668,7 +668,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -3535,7 +3535,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T20:15:06.910593+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -4352,7 +4352,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T20:15:06.910593+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -5472,7 +5472,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -7923,7 +7923,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -9043,7 +9043,7 @@
    "financial_currency": null,
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -9831,7 +9831,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -11122,6 +11122,23 @@
    "sources": []
   },
   {
+   "ticker": "HD",
+   "listing": "HD",
+   "name": "HD",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "HIMS",
    "listing": "HIMS",
    "name": "Hims & Hers Health, Inc.",
@@ -11449,7 +11466,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -13066,7 +13083,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -14382,7 +14399,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -17416,6 +17433,23 @@
    ]
   },
   {
+   "ticker": "PANW",
+   "listing": "PANW",
+   "name": "PANW",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "PAYC",
    "listing": "PAYC",
    "name": "PAYC",
@@ -18720,7 +18754,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -19200,7 +19234,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T19:44:42.632255+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -23038,6 +23072,23 @@
    ]
   },
   {
+   "ticker": "TSM",
+   "listing": "TSM",
+   "name": "TSM",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "TTD",
    "listing": "TTD",
    "name": "The Trade Desk, Inc.",
@@ -25303,7 +25354,7 @@
    "financial_currency": "EUR",
    "quote_currency": "EUR",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-23T10:51:28.925644+00:00",
+   "attempted_at": "2026-12-24T20:47:17.863631+00:00",
    "status": "CACHED",
    "annual": [
     {
