@@ -45,6 +45,14 @@ OUT_JSON = ROOT / 'backtests' / 'nasdaq_stage2.json'
 OUT_MD = ROOT / 'backtests' / 'nasdaq_stage2.md'
 COST = 0.001
 VARIANTS = ['A', 'B', 'C', 'D', 'E', 'F']
+# Sensitivity of F, asked for on 25 Dec 2026 ("backtest the 5 strongest in stage 2"): other list sizes and look-backs,
+# and the same ranking without the stage filter. Reported next to F, not a search for the best setting.
+SENS = ['F3/6', 'F10/6', 'F5/3', 'F5/12', 'F5/6nf', 'F10/12']
+
+
+def sens_name(v):
+    top, months, filt = parse_f(v)
+    return f"{top} strongest, {months}-month return" + (", stage 2 only" if filt else ", no stage filter")
 NAMES = {'A': 'QQQ buy and hold', 'B': 'Top 20 by index weight', 'C': 'Top 20, stage 2 only (rest cash)',
          'D': 'Top 20, stage 2 only, renormalised', 'E': 'D with newcomers at double weight',
          'F': '5 strongest of the 20 in stage 2'}
@@ -89,23 +97,36 @@ def targets(variant, day, snap, prev, close, stage2, snap_day=None):
         raw = {t: base[t] * (2.0 if variant == 'E' and prev is not None and t not in prev else 1.0) for t in ok}
         s = sum(raw.values())
         return {t: v / s for t, v in raw.items()} if s else {}
-    if variant == 'F':
+    if variant.startswith('F'):
+        top, months, filt = parse_f(variant)
+        back = months * 21 + 1
         hist = close.loc[:day]
-        if len(hist) < 127:
+        if len(hist) < back:
             return {}
-        mom = {t: hist[t].iloc[-22] / hist[t].iloc[-127] - 1 for t in ok
-               if not (math.isnan(hist[t].iloc[-127]) or math.isnan(hist[t].iloc[-22]))}
-        pick = sorted(mom, key=lambda t: -mom[t])[:5]
-        return {t: 1 / 5 for t in pick}
+        pool = ok if filt else names
+        mom = {t: hist[t].iloc[-22] / hist[t].iloc[-back] - 1 for t in pool
+               if not (math.isnan(hist[t].iloc[-back]) or math.isnan(hist[t].iloc[-22]))}
+        pick = sorted(mom, key=lambda t: -mom[t])[:top]
+        return {t: 1 / top for t in pick}
     raise ValueError(variant)
 
 
-def simulate(close, cash_rate, snaps, start, end=None):
+def parse_f(variant):
+    """'F' = 5 names, 6 months, stage-2 only; 'F3/12' = 3 names, 12 months; a trailing 'nf' drops the stage filter."""
+    if variant == 'F':
+        return 5, 6, True
+    body = variant[1:]
+    filt = not body.endswith('nf')
+    top, months = body.rstrip('nf').split('/')
+    return int(top), int(months), filt
+
+
+def simulate(close, cash_rate, snaps, start, end=None, variants=None):
     days = close.loc[start:end].index
     snap_days = sorted(snaps)
     rets = close.pct_change()
     out = {}
-    for v in VARIANTS:
+    for v in variants or VARIANTS:
         eq, peak, mdd, w, turn, inv = 1.0, 1.0, 0.0, {}, 0.0, []
         curve, last_snap = [], None
         for i in range(len(days) - 1):
@@ -139,7 +160,7 @@ def simulate(close, cash_rate, snaps, start, end=None):
         cs = pd.Series({k: x for k, x in curve})
         yearly = {str(y): round(float(g.iloc[-1] / cs[cs.index < g.index[0]].iloc[-1] - 1) if (cs.index < g.index[0]).any()
                                 else float(g.iloc[-1] - 1), 4) for y, g in cs.groupby(cs.index.year)}
-        out[v] = dict(name=NAMES[v], cagr=cagr, mdd=mdd, ratio=cagr / abs(mdd) if mdd < 0 else None,
+        out[v] = dict(name=NAMES[v] if v in NAMES else sens_name(v), cagr=cagr, mdd=mdd, ratio=cagr / abs(mdd) if mdd < 0 else None,
                       invested=float(np.mean(inv)), turnover=turn / yrs, multiple=eq, yearly=yearly)
     return out
 
@@ -158,7 +179,10 @@ def today_picks(close, snaps):
     st = stage2_flags(close[[t for t in snap if t in close.columns]], d)
     return dict(date=str(d.date()), snapshot=str(cur.date()), stage2=sorted(t for t, f in st.items() if f),
                 not_stage2=sorted(t for t, f in st.items() if not f),
-                D={k: round(v, 4) for k, v in targets('D', d, snap, None, close, dict(st), snap_day=cur).items()})
+                D={k: round(v, 4) for k, v in targets('D', d, snap, None, close, dict(st), snap_day=cur).items()},
+                F=sorted(targets('F', d, snap, None, close, dict(st), snap_day=cur)),
+                momentum={t: round(float(close.loc[:d, t].iloc[-22] / close.loc[:d, t].iloc[-127] - 1), 3) for t in snap
+                          if t in close.columns and st.get(t, False)})
 
 
 def with_proxies(close, snaps):
@@ -194,6 +218,16 @@ def report(r):
         h = r[k]
         out += ['', f"{k.replace('_', ' ').title()} ({h['range']}): " + '; '.join(
             f"{v} x{h['res'][v]['multiple']:.2f}, {h['res'][v]['cagr']*100:.1f}% / {h['res'][v]['mdd']*100:.0f}%" for v in VARIANTS)]
+    out += ['', '## The 5 strongest in stage 2 (F) and its sensitivity', '',
+            '| Variant | Whole period | 2004-2019 | 2019-2026 | Max drawdown (whole) | Turnover / yr |', '|---|---|---|---|---|---|']
+    for v in ['B', 'F'] + SENS:
+        a, n, o = r['all_sens'][v], r['new_sens'][v], r['seen_sens'][v]
+        out.append(f"| {v} {a['name']} | x{a['multiple']:.1f}, {a['cagr']*100:.1f}% | x{n['multiple']:.2f}, {n['cagr']*100:.1f}% | "
+                   f"x{o['multiple']:.2f}, {o['cagr']*100:.1f}% | {a['mdd']*100:.0f}% | {a['turnover']:.1f}x |")
+    yrs = sorted(r['all']['F']['yearly'])
+    beat = [y for y in yrs if r['all']['F']['yearly'][y] > r['all']['B']['yearly'][y]]
+    out += ['', f"F beat B in {len(beat)} of {len(yrs)} calendar years: {', '.join(beat)}.",
+            "F without its best year: " + r['f_without_best']]
     vd, vn = r['verdict'], r['verdict_new']
     out += ['', f"Verdict on the whole period (rule fixed before the first run): {'PASSES' if vd['passed'] else 'FAILS'}"
             + (f" ({', '.join(vd['variants'])})" if vd['variants'] else ''),
@@ -201,6 +235,7 @@ def report(r):
             + (f" ({', '.join(vn['variants'])})" if vn['variants'] else ''),
             '', 'Weight share of the top 20 replaced by QQQ (no Yahoo history): ' + ', '.join(
                 f"{d} {v*100:.0f}%" for d, v in r['proxy_share'].items() if v > 0),
+            '', f"F today: {', '.join(r['today']['F'])}.",
             '', f"Today ({r['today']['date']}, list of {r['today']['snapshot']}): stage 2 = {', '.join(r['today']['stage2'])}; "
             f"not stage 2 = {', '.join(r['today']['not_stage2'])}.",
             '', f"Coverage: {r['coverage']}", '', 'Paper research only; no InvestorAce rule reads this.']
@@ -222,7 +257,16 @@ def main():
     res = simulate(close, cash, snaps, start)
     cut = pd.Timestamp('2019-10-01')
     new = simulate(close, cash, snaps, start, cut)
+    sv = ['B', 'F'] + SENS
+    all_s = simulate(close, cash, snaps, start, variants=sv)
+    new_s = simulate(close, cash, snaps, start, cut, variants=sv)
+    seen_s = simulate(close, cash, snaps, cut, variants=sv)
+    fy = res['F']['yearly']
+    best = max(fy, key=fy.get)
+    rest = np.prod([1 + x for y, x in fy.items() if y != best]) ** (1 / max(1, (len(fy) - 1))) - 1
     r = dict(start=str(close.loc[start:].index[0].date()), end=str(close.index[-1].date()), all=res,
+             all_sens=all_s, new_sens=new_s, seen_sens=seen_s,
+             f_without_best=f"{best} ({fy[best]*100:+.0f}%) left out, the other years compound to {rest*100:.1f}% a year",
              new_2004_2019=dict(range=f'{start.date()} to 2019-09-30', res=new),
              seen_2019_2026=dict(range='2019-10-01 to end (the first run)', res=simulate(close, cash, snaps, cut)),
              verdict=verdict(res), verdict_new=verdict(new), today=today_picks(close, snaps),
