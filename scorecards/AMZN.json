@@ -1,0 +1,141 @@
+{
+ "ticker": "AMZN",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q3 2026 / CONGRESS",
+ "name": "Amazon",
+ "headline": "AWS +39% and a record 13.9% margin, but the AI build-out turned 12-month free cash flow to −$42B. Congress bought and sold in November.",
+ "price": 273.24,
+ "price_line": "$273.24  •  Dec 23, 2026 close  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.5,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06963,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$201.9B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "AWS sales",
+    "value": "$46.0B",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$28.1B",
+    "change": "+61%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$20.7B",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow, 12 months",
+    "value": "$168.3B",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Capex net, 12 months",
+    "value": "$210.7B",
+    "change": "+82%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Free cash flow, 12 months",
+    "value": "−$42.4B",
+    "change": "vs $14.8B",
+    "tone": "neg"
+   }
+  ],
+  "note": "Stock pay $19.9B in 12 months comes on top. 9-month net income holds $68B of non-operating gains, mainly Anthropic."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 10929,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 30,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 55,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 80,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base ≈ 12-month operating cash $168B − depreciation as upkeep capex $79B − stock pay $20B − part of the AI build-out ≈ $14B (derived)."
+ },
+ "chart": {
+  "title": "FREE CASH FLOW, 12 MONTHS (REPORTED)",
+  "subtitle": "USD bn  |  operating cash less net capex, before stock pay",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "12 months to Q2 25",
+    "value": 18.2,
+    "text": "$18.2B"
+   },
+   {
+    "label": "12 months to Q3 25",
+    "value": 14.8,
+    "text": "$14.8B"
+   },
+   {
+    "label": "12 months to Q4 25",
+    "value": 11.2,
+    "text": "$11.2B"
+   },
+   {
+    "label": "12 months to Q1 26",
+    "value": 1.2,
+    "text": "$1.2B"
+   },
+   {
+    "label": "12 months to Q2 26",
+    "value": -7.6,
+    "text": "−$7.6B"
+   },
+   {
+    "label": "12 months to Q3 26",
+    "value": -42.4,
+    "text": "−$42.4B",
+    "highlight": true
+   }
+  ],
+  "note": "From the release's trailing-twelve-month table; 2026 cash capex guided at about $220B."
+ },
+ "watch": {
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
+  "lines": [
+   "Congress buys (flag)  •  Salazar (Nov 5) and McGuire, spouse (Nov 20), $1K–15K each; public Dec 8.",
+   "Congress sells (flag)  •  Keating (Nov 6, $15K–50K) and Moskowitz (Nov 6, $101K–265K); public Dec 21.",
+   "Traded  •  98 trades by 32 members in 2025–26, 64 buys / 34 sells (stocks, without managed accounts).",
+   "Guide  •  Q4 sales $240–247B (+12–16%), operating income $28.5–33.5B; 2026 capex ≈ $220B.",
+   "Balance  •  long-term debt $173B (from $66B at end-2025); cash $55.8B."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 10,929M diluted shares; no growth.",
+ "sources": "Amazon Q3 2026 release (8-K EX-99.1, Oct 29, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
+ "notes": "Independent score 4.5: AWS growth and margins are strong, but reported free cash flow is negative, debt has nearly tripled and the price is ~4.6× the Base value. The normalized FCF is a judgment, not a reported figure. Congress flags and counts (stock trades, managed accounts excluded, same count as the NVDA card) from the tracker on Dec 24; they do not move the score."
+}

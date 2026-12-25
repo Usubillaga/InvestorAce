@@ -1,0 +1,119 @@
+{
+ "ticker": "TGTX",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "SPIKE WEEK",
+ "name": "TG Therapeutics",
+ "headline": "BRIUMVI +52%, guidance ~$1B; the 3.3× volume week was the S&P MidCap 400 entry. After stock pay, 9-month cash is negative.",
+ "price": 65.78,
+ "price_line": "$65.78  •  Dec 22, 2026 close  |  Q3 2026 ended Sep 30, 2026",
+ "score": 4.5,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06853,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$259.9M",
+    "change": "+61%",
+    "tone": "pos"
+   },
+   {
+    "metric": "BRIUMVI U.S. net sales",
+    "value": "$232.6M",
+    "change": "+52%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$85.9M",
+    "change": "+186%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$55.5M",
+    "change": "vs $390.9M*",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash, 9 months",
+    "value": "$66.6M",
+    "change": "vs −$44.4M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock pay, 9 months",
+    "value": "$72.5M",
+    "change": "+49%",
+    "tone": "neg"
+   }
+  ],
+  "note": "*Q3 2025 held a one-off $365M tax benefit. Receivables +$111M and inventory +$74M in 9 months absorbed cash."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 155.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.2,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.32,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base ≈ Q3 operating income × 4 ≈ $345M (after stock pay) − interest ≈ $60M − tax ≈ $60M − working capital ≈ $25M (all derived)."
+ },
+ "chart": {
+  "title": "WHAT THE PRICE PAYS FOR",
+  "subtitle": "USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Market value (155.9M shares × $65.78)",
+    "value": 10.26,
+    "text": "$10.3B"
+   },
+   {
+    "label": "Base cash value (no growth)",
+    "value": 2.0,
+    "text": "$2.0B"
+   },
+   {
+    "label": "Gap = growth, subcutaneous BRIUMVI",
+    "value": 8.26,
+    "text": "$8.3B",
+    "highlight": true
+   }
+  ],
+  "note": "Derived: market value and the Base value at 10%; the gap is what growth and the pipeline must earn."
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Catalyst  •  phase 3 subcutaneous BRIUMVI top-line data expected around year-end 2026 / early 2027.",
+   "Spike  •  week to Dec 18 on 3.3× volume, price +0.5%: S&P MidCap 400 entry effective Dec 21.",
+   "Balance  •  loans $746M (new 2026 facility) vs cash and investments $557M; $300M buybacks to Q3.",
+   "Risk  •  one product; anti-CD20 rivals in MS; simplified IV start not before mid-2027."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 155.9M diluted shares; no growth, no pipeline value.",
+ "sources": "TG Therapeutics Q3 2026 release (8-K EX-99.1, Nov 9, 2026), Q3 2026 Form 10-Q, S&P index notice (Dec 4, via TradingView news headline), TradingView weekly closes, TradingView FX (Dec 23).",
+ "notes": "Independent score 4.5: fast growth, but one drug and a price ~5× the Base cash value; the phase 3 readout is binary. Interest, tax and run-rate figures are derived. The S&P entry is from a news headline. SPIKE hit week to Dec 18: +0.5% on 3.3× 10-week volume."
+}

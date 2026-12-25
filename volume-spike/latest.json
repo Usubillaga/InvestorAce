@@ -1,0 +1,169 @@
+{
+ "updated": "2026-12-23T11:11:31+00:00",
+ "week": "2026-12-18",
+ "hits": [
+  {
+   "close": 69.58,
+   "level": 55.67,
+   "ratio": 2.95,
+   "ticker": "ALKS",
+   "variant": "V2",
+   "week": "2026-12-18",
+   "events": [],
+   "sec_checked": true
+  },
+  {
+   "close": 26.45,
+   "level": 25.29,
+   "ratio": 7.78,
+   "ticker": "CRTO",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "events": [
+    {
+     "kind": "merger",
+     "form": "425",
+     "filed": "2026-12-16"
+    },
+    {
+     "kind": "merger",
+     "form": "8-K",
+     "filed": "2026-12-16"
+    }
+   ],
+   "sec_checked": true
+  },
+  {
+   "close": 130.97,
+   "level": 124.2284,
+   "ratio": 2.13,
+   "ticker": "CSCO",
+   "variant": "V2",
+   "week": "2026-12-18",
+   "events": [],
+   "sec_checked": true
+  },
+  {
+   "close": 85.1,
+   "level": 93.4933,
+   "ratio": 3.31,
+   "ticker": "GM",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "events": [
+    {
+     "kind": "index",
+     "index": "Nasdaq-100",
+     "action": "add",
+     "announced": "2026-12-11",
+     "effective": "2026-12-21"
+    }
+   ],
+   "sec_checked": true
+  },
+  {
+   "close": 9.43,
+   "level": 7.9654,
+   "ratio": 6.53,
+   "ticker": "IMMR",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "events": [],
+   "sec_checked": true
+  },
+  {
+   "close": 9.43,
+   "level": 7.9654,
+   "ratio": 6.53,
+   "ticker": "IMMR",
+   "variant": "V2",
+   "week": "2026-12-18",
+   "events": [],
+   "sec_checked": true
+  },
+  {
+   "close": 32.88,
+   "level": 31.65,
+   "ratio": 3.21,
+   "ticker": "MGNI",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "events": [
+    {
+     "kind": "index",
+     "index": "S&P SmallCap 600",
+     "action": "add",
+     "announced": "2026-12-04",
+     "effective": null
+    }
+   ],
+   "sec_checked": true
+  },
+  {
+   "close": 2.58,
+   "level": 1.69,
+   "ratio": 19.76,
+   "ticker": "SPWH",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "events": [
+    {
+     "kind": "merger",
+     "form": "8-K",
+     "filed": "2026-12-14"
+    }
+   ],
+   "sec_checked": true
+  },
+  {
+   "close": 65.02,
+   "level": 71.71,
+   "ratio": 3.26,
+   "ticker": "TGTX",
+   "variant": "SPIKE",
+   "week": "2026-12-18",
+   "events": [
+    {
+     "kind": "index",
+     "index": "S&P MidCap 400",
+     "action": "add",
+     "announced": "2026-12-04",
+     "effective": "2026-12-21"
+    }
+   ],
+   "sec_checked": true
+  }
+ ],
+ "verdict": {
+  "SPIKE": {
+   "variant": "SPIKE",
+   "matured": 0,
+   "open": 6,
+   "mean_excess26": null,
+   "t_weeks": null,
+   "crash13": null,
+   "tagged": 5,
+   "untagged_matured": 0,
+   "untagged_mean_excess26": null,
+   "status": "collecting"
+  },
+  "V2": {
+   "variant": "V2",
+   "matured": 0,
+   "open": 3,
+   "mean_excess26": null,
+   "t_weeks": null,
+   "crash13": null,
+   "tagged": 0,
+   "untagged_matured": 0,
+   "untagged_mean_excess26": null,
+   "status": "collecting"
+  }
+ },
+ "text": {
+  "en": "Volume Spike Watch, week to 2026-12-18: 6 spike(s), 3 volume breakout(s). Matured: 0 of 30 spike entries; mean 26-week excess vs RSP –. This week 5 hit(s) tagged takeover or index change. Log only, not a buy signal.",
+  "de": "Volume Spike Watch, Woche bis 2026-12-18: 6 Spike(s), 3 Volumen-Ausbruch/-brüche. Ausgewertet: 0 von 30 Spike-Einträgen; mittlere 26-Wochen-Mehrrendite gegen RSP –. Diese Woche 5 Treffer als Übernahme oder Indexänderung markiert. Nur Protokoll, kein Kaufsignal.",
+  "es": "Volume Spike Watch, semana hasta 2026-12-18: 6 pico(s), 3 ruptura(s) con volumen. Evaluadas: 0 de 30 entradas de pico; exceso medio a 26 semanas frente a RSP –. Esta semana 5 entrada(s) marcadas como adquisición o cambio de índice. Solo registro, no es señal de compra."
+ },
+ "rule": "SPIKE judged after 30 matured entries: mean 26-week excess vs RSP > 0, t >= 2.0 across entry weeks, on all entries; untagged entries reported next to it. Log only."
+}

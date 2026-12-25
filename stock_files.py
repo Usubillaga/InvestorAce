@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 FOLDER = Path(__file__).with_name('earnings')
+SCORECARDS = Path(__file__).with_name('scorecards')
 FORMATS = ('html', 'pdf', 'png')
 LABELS = {'html': 'Open', 'pdf': 'PDF', 'png': 'PNG'}
 # Names that do not start with the ticker.
@@ -54,6 +55,58 @@ def items(folder=FOLDER):
     out = [dict(stem=stem, tickers=_tickers(stem), kind=_kind(stem), date=_date(stem), formats=formats)
            for stem, formats in grouped.items()]
     return sorted(out, key=lambda item: (item['date'], item['stem']), reverse=True)
+
+
+def latest_quotes(runs):
+    """{ticker: (price, ts, currency)} from the newest model build in history/runs; {} when there is none.
+
+    The currency is the universe row's listing currency (engine.DATA), so a card in GBP is not compared
+    with a quote in pence."""
+    import json
+    files = sorted(Path(runs).glob('*.json')) if Path(runs).is_dir() else []
+    if not files:
+        return {}
+    try:
+        build = json.loads(files[-1].read_text(encoding='utf-8'))
+        import engine
+        rows = engine.DATA
+    except (ValueError, ImportError):
+        return {}
+    out = {}
+    for ticker, row in build.items():
+        price = row.get('price') if isinstance(row, dict) else None
+        if isinstance(price, (int, float)) and price > 0:
+            out[ticker] = (float(price), row.get('ts', ''), (rows.get(ticker) or {}).get('cur', ''))
+    return out
+
+
+def buy_gap(ticker, folder=SCORECARDS, quote=None):
+    """Price against the card's Buy line: {price, buy, ratio, currency, asof, live}, or None without a Buy.
+
+    Uses the scorecard's own arithmetic (Base value less 20%, rounded down). The price is the latest
+    model-build quote when one is given in the card's currency (owner request, 24 Dec 2026: universe
+    members use the current quote); otherwise the price written on the card, as of the card's date."""
+    import json
+    import stock_scorecard
+    path = Path(folder) / f'{ticker}.json'
+    if not path.is_file():
+        return None
+    facts = json.loads(path.read_text(encoding='utf-8'))
+    try:
+        buy = stock_scorecard.valuation(facts['valuation'], facts['price'])['buy']
+    except (KeyError, TypeError, ValueError, StopIteration):
+        return None
+    if buy <= 0 or not facts.get('price'):
+        return None
+    currency = facts.get('currency', '')
+    price, asof, live = facts['price'], '', False
+    if quote:
+        q_price, q_ts, q_cur = quote
+        if q_cur == 'GBp' and currency == 'GBP':
+            q_price, q_cur = q_price / 100, 'GBP'
+        if q_cur == currency:
+            price, asof, live = q_price, q_ts, True
+    return dict(price=price, buy=buy, ratio=price / buy, currency=currency, asof=asof, live=live)
 
 
 def for_ticker(ticker, folder=FOLDER, catalogue=None):

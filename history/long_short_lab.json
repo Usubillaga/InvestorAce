@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261223T040659598938-5cae6bfc281c466d92154829f3af5dac",
- "as_of": "2026-12-22T23:06:59.598938-05:00",
+ "archive_build": "20261225T002128985104-81017d531e974cc4920532f321239d62",
+ "as_of": "2026-12-24T19:21:28.985104-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 253,
+ "verified_builds": 269,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,14 +1017,14 @@
   }
  },
  "paper": {
-  "sessions": 21,
-  "decision_sessions": 19,
+  "sessions": 23,
+  "decision_sessions": 20,
   "first": "2026-11-23",
-  "last": "2026-12-22",
-  "final_equity": 9907.631895616667,
-  "return_pct": -0.9236810438333354,
+  "last": "2026-12-24",
+  "final_equity": null,
+  "return_pct": null,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 0,
+  "gap_sessions": 2,
   "execution_fees": 8.138593395328174,
   "borrow_cost": 1.9456969352093876,
   "borrow_stress_cost": 4.86424233802347,
@@ -1032,12 +1032,12 @@
    "LONG": {
     "entries": 4,
     "exits": 3,
-    "net_pnl": -32.454642741411874
+    "net_pnl": null
    },
    "SHORT": {
     "entries": 6,
     "exits": 3,
-    "net_pnl": -59.91346164192098
+    "net_pnl": null
    }
   },
   "fundamental_sides": [
@@ -1555,6 +1555,26 @@
     "session": "2026-12-22",
     "equity": 9907.631895616667,
     "missing": []
+   },
+   {
+    "session": "2026-12-23",
+    "equity": null,
+    "missing": [
+     "BKNG",
+     "GIS",
+     "LULU",
+     "RMD"
+    ]
+   },
+   {
+    "session": "2026-12-24",
+    "equity": null,
+    "missing": [
+     "BKNG",
+     "GIS",
+     "LULU",
+     "RMD"
+    ]
    }
   ]
  }

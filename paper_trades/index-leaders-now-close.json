@@ -201,6 +201,16 @@
    "date": "2026-12-22",
    "equity": 9864.5,
    "heat": 52.41
+  },
+  {
+   "date": "2026-12-23",
+   "equity": 9907.0,
+   "heat": 58.65
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 9987.58,
+   "heat": 63.34
   }
  ],
  "basket": "half the ten largest S&P 500 holdings by weight, half RSP (as the account under 20)",
@@ -210,6 +220,6 @@
  "buy_on": "2026-11-30",
  "fill_at": "close",
  "pending": null,
- "sessions_held": 16,
+ "sessions_held": 18,
  "fx_buy": null
 }

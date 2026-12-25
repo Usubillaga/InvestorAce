@@ -1,0 +1,125 @@
+{
+ "ticker": "BNTX",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "52-WEEK LOW",
+ "name": "BioNTech",
+ "headline": "Q3 back in profit and the revenue guide raised, but the stock sits near its 52-week low: cash is 84% of the market value, so the pipeline is priced at about $3.4B.",
+ "price": 83.29,
+ "price_line": "$83.29  •  Dec 23, 2026 close  |  Q3 2026 ended Sep 30, 2026  |  reports in EUR",
+ "score": 4.0,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06963,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q3 2026 RESULTS (EUR)",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "€1,289M",
+    "change": "−15%",
+    "tone": "neg"
+   },
+   {
+    "metric": "R&D expense (IFRS)",
+    "value": "€748M",
+    "change": "+32%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net profit (IFRS)",
+    "value": "€184.5M",
+    "change": "vs −€28.7M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted net profit",
+    "value": "€440.9M",
+    "change": "−41%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow, 9 months",
+    "value": "−€540M",
+    "change": "vs +€147M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash less capex, 9 months",
+    "value": "−€723M",
+    "change": "derived",
+    "tone": "neg"
+   },
+   {
+    "metric": "Cash and securities",
+    "value": "€16.16B",
+    "change": "€65/share",
+    "tone": "pos"
+   }
+  ],
+  "note": "9-month revenue €1,513M (−23%), net loss €1,168M. R&D includes impairments of programs outside the strategic focus."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 247.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": -1.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.3,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.0,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Estimates, not reported cash. Bear = 9-month burn annualized (≈ −€0.96B). Base = interest on €16B cash roughly offsets the operating burn. Bull = oncology launches. Net cash of ≈ $70/share comes on top."
+ },
+ "chart": {
+  "title": "WHAT THE PRICE PAYS FOR",
+  "subtitle": "USD bn  |  EUR at 1.0696",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Market value (247.9M shares × $83.29)",
+    "value": 20.6,
+    "text": "$20.6B"
+   },
+   {
+    "label": "Cash and securities (€16.16B)",
+    "value": 17.3,
+    "text": "$17.3B"
+   },
+   {
+    "label": "Gap = value given to the pipeline",
+    "value": 3.4,
+    "text": "$3.4B",
+    "highlight": true
+   }
+  ],
+  "note": "Derived from the Q3 balance sheet; debt is small and not deducted here."
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "2026 guide  •  revenue €1.7–1.9B (raised midpoint); adjusted R&D €2.0–2.3B, SG&A €0.7–0.8B.",
+   "Pipeline  •  pumitamig (PD-L1×VEGF, with BMS) Phase 3 with an ADC; gotistobart nearly doubled survival in squamous lung cancer.",
+   "Capital  •  $1B buyback: 5.0M ADSs bought for $463M by Sep 30; 247.9M shares outstanding.",
+   "Moderna by contrast  •  Stage 2 after a positive Phase 3 (intismeran); BioNTech has no comparable readout yet. Next report Mar 2, 2027."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 247.9M shares (1 ADS = 1 share); no growth, cash not included. Stock pay 9M: €63.7M.",
+ "sources": "BioNTech Q3 2026 release (6-K EX-99.1, Nov 3, 2026), InvestorAce source review of the Q3 report (cash flow), TradingView weekly closes and FX (Dec 23).",
+ "notes": "Independent score 4.0: a large cash cushion limits the downside, but revenue is shrinking, the business burns cash, and the stage is 4 (below a falling 40-week average). The Bull case depends on trial results that are not yet in."
+}

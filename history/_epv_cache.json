@@ -8201,5 +8201,284 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "AMZN": {
+  "asof": "2026-12-24",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    716924000000.0,
+    637959000000.0,
+    574785000000.0,
+    513983000000.0
+   ],
+   "gross_profit": [
+    360510000000.0,
+    311671000000.0,
+    270046000000.0,
+    225152000000.0
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    58301000000.0,
+    55266000000.0,
+    56186000000.0,
+    54129000000.0
+   ],
+   "capex": [
+    131819000000.0,
+    82999000000.0,
+    52729000000.0,
+    63645000000.0,
+    null
+   ],
+   "dep_amort": [
+    65756000000.0,
+    52795000000.0,
+    48663000000.0,
+    41921000000.0,
+    null
+   ],
+   "tax_rate": null,
+   "tax_source": "default-21%",
+   "net_debt": 216166000000.0,
+   "shares": 10811000000.0,
+   "balance_asof": "2026-09-30",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "HD": {
+  "asof": "2026-12-24",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    164683000000.0,
+    159514000000.0,
+    152669000000.0,
+    157403000000.0,
+    null
+   ],
+   "gross_profit": [
+    54865000000.0,
+    53308000000.0,
+    50960000000.0,
+    52778000000.0,
+    null
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    30702000000.0,
+    28748000000.0,
+    26598000000.0,
+    26284000000.0,
+    null
+   ],
+   "capex": [
+    3679000000.0,
+    3485000000.0,
+    3226000000.0,
+    3119000000.0,
+    null
+   ],
+   "dep_amort": [
+    4121000000.0,
+    3761000000.0,
+    3247000000.0,
+    2975000000.0,
+    null
+   ],
+   "tax_rate": 0.23900655843457694,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 60003000000.0,
+   "shares": 998000000.0,
+   "balance_asof": "2026-10-31",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "PANW": {
+  "asof": "2026-12-24",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    11480000000.0,
+    9221000000.0,
+    8027000000.0,
+    6892700000.0,
+    null
+   ],
+   "gross_profit": [
+    8077000000.0,
+    6770000000.0,
+    5968000000.0,
+    4983000000.0,
+    null
+   ],
+   "rd": [
+    2552000000.0,
+    1984000000.0,
+    1810000000.0,
+    1604000000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    4830000000.0,
+    3543000000.0,
+    3474000000.0,
+    2991700000.0,
+    null
+   ],
+   "capex": [
+    440000000.0,
+    247000000.0,
+    157000000.0,
+    146300000.0,
+    null
+   ],
+   "dep_amort": [
+    855000000.0,
+    343000000.0,
+    284000000.0,
+    282200000.0,
+    null
+   ],
+   "tax_rate": 0.42723880597014924,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 47000000.0,
+   "shares": 818771631.0,
+   "balance_asof": "2026-10-31",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "TSM": {
+  "asof": "2026-12-24",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    3809054300000.0,
+    2894307700000.0,
+    2161735800000.0,
+    2263891300000.0,
+    null
+   ],
+   "gross_profit": [
+    2281294000000.0,
+    1624353600000.0,
+    1175110600000.0,
+    1348354800000.0,
+    null
+   ],
+   "rd": [
+    246427200000.0,
+    204181800000.0,
+    182370200000.0,
+    163262200000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    99222400000.0,
+    96888600000.0,
+    71463500000.0,
+    63445300000.0,
+    null
+   ],
+   "capex": [
+    1282597200000.0,
+    964981600000.0,
+    955398400000.0,
+    1089626400000.0,
+    null
+   ],
+   "dep_amort": [
+    688096400000.0,
+    662796600000.0,
+    532190900000.0,
+    437254300000.0,
+    null
+   ],
+   "tax_rate": 0.1697298764575616,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -2555905629000.0,
+   "shares": 25932370067.0,
+   "balance_asof": "2026-09-30",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "0700.HK": {
+  "asof": "2026-12-24",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    751766000000.0,
+    660257000000.0,
+    609015000000.0,
+    554552000000.0,
+    null
+   ],
+   "gross_profit": [
+    422593000000.0,
+    349246000000.0,
+    293109000000.0,
+    238746000000.0,
+    null
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    177854000000.0,
+    149149000000.0,
+    137736000000.0,
+    135925000000.0,
+    null
+   ],
+   "capex": [
+    112881000000.0,
+    96048000000.0,
+    47407000000.0,
+    50850000000.0
+   ],
+   "dep_amort": [
+    66028000000.0,
+    56213000000.0,
+    59008000000.0,
+    61216000000.0
+   ],
+   "tax_rate": 0.17113857939974536,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 264898000000.0,
+   "shares": 9002014613.0,
+   "balance_asof": "2026-06-30",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }

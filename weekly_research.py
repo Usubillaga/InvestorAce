@@ -26,6 +26,9 @@ import i18n
 import market_breadth_view
 import credit_regime
 import macro_pressure_view
+import macro_lights_view
+import trend_bot_view
+import congress_view
 from codex_heat.native import Panel as PanicPanel
 from integrity import atomic_text, atomic_bytes
 
@@ -653,8 +656,25 @@ def earnings_index(folder):
     found = stock_files.items(folder)
     if not found:
         return []
+    # Owner request (24 Dec 2026): scorecards first, closest to their Buy line first; the newest card
+    # per stock is ranked, everything else keeps the alphabetical order below.
+    ranked, seen = [], set()
+    quotes = stock_files.latest_quotes(folder.parent / 'history' / 'runs')
+    for item in found:                                   # newest first
+        ticker = item['tickers'][0] if len(item['tickers']) == 1 else None
+        if item['kind'] != 'Scorecard' or not ticker or ticker in seen or '-es-' in item['stem']:
+            continue
+        gap = stock_files.buy_gap(ticker, folder.parent / 'scorecards', quotes.get(ticker))
+        if gap:
+            seen.add(ticker)
+            ranked.append((gap['ratio'], ticker, item, gap))
+    ranked.sort(key=lambda r: (r[0], r[1]))
+    first = {id(r[2]) for r in ranked}
+    rest = sorted((i for i in found if id(i) not in first),
+                  key=lambda i: (i['tickers'][0] if i['tickers'] else '', i['stem']))
+    order = [(r[2], r[3]) for r in ranked] + [(i, None) for i in rest]
     rows = []
-    for item in sorted(found, key=lambda i: (i['tickers'][0] if i['tickers'] else '', i['stem'])):
+    for item, gap in order:
         name, detail = item['stem'], ''
         if 'html' in item['formats']:
             text = (folder / item['formats']['html']).read_text(encoding='utf-8')
@@ -670,12 +690,22 @@ def earnings_index(folder):
                  '<img src="earnings/' + escape(png, quote=True) + '" loading="lazy" decoding="async" alt="'
                  + escape(re.sub(r'<[^>]+>', '', name), quote=True) + '" style="max-width:min(100%,360px);'
                  'height:auto;border:1px solid #2a3040;border-radius:6px"></a>') if png else ''
+        gap_line = ''
+        if gap:
+            diff = (gap['ratio'] - 1) * 100
+            where = ('%.1f%% below Buy' % -diff) if diff < 0 else ('at Buy' if diff == 0 else '%.1f%% above Buy' % diff)
+            gap_line = ('<div style="color:%s;font-weight:700;margin:4px 0" data-buy-gap="%.4f">'
+                        'Price %s%s vs Buy ≤ %s%s · %s (%s)</div>'
+                        % ('#7fd6a4' if diff <= 0 else '#e6c27a', gap['ratio'], gap['currency'] + ' ' if gap['currency'] else '',
+                           f"{gap['price']:,.2f}", gap['currency'] + ' ' if gap['currency'] else '', f"{gap['buy']:,.2f}", where,
+                           escape('quote ' + gap['asof']) if gap['live'] else 'card date'))
         rows.append('<div style="padding:14px 0;border-bottom:1px solid #2a3040" data-stock="'
-                    + escape(' '.join(item['tickers']), quote=True) + f'"><strong>{name}</strong>'
+                    + escape(' '.join(item['tickers']), quote=True) + f'"><strong>{name}</strong>' + gap_line +
                     f'<div style="color:#9aa3b5;margin:4px 0 6px">{detail}</div>'
                     + stock_files.link_list(item) + thumb + '</div>')
-    body = ('<h1>Earnings reports and cards</h1><div class="note">One entry per report or card, grouped by '
-            'stock. PDF and PNG links download the file. Figures come from the sources named on each page; '
+    body = ('<h1>Earnings reports and cards</h1><div class="note">Scorecards come first, ordered by how close '
+            'the price is to the card\'s Buy line (below Buy first). Stocks in the universe use the latest model-build '
+            'quote; the others use the price on the card, as of its date. All other reports follow, grouped by stock. PDF and PNG links download the file. Figures come from the sources named on each page; '
             'the InvestorAce label shown there is the automatic model label of that day, not an approved '
             'purchase recommendation.</div>' + ''.join(rows))
     return [(Path('earnings.html'), shell('Earnings reports', body))]
@@ -834,6 +864,12 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
                               if language != 'en' else 'href="swing-experiments.html"'))
         # Mount a native observational card after the scoreboard research navigation.
         localized = market_breadth_view.embed_scoreboard(localized, language)
+        # Weekly macro lights (owner's request, 23 Dec 2026): inserted after the nav, so it sits above the breadth card.
+        localized = macro_lights_view.embed(localized, language)
+        # V6/V7 paper bot as a big homepage tab (owner's request, 24 Dec 2026).
+        localized = trend_bot_view.embed(localized, language)
+        # Congress trade tracker as the first big tab: the owner's top priority (24 Dec 2026).
+        localized = congress_view.embed(localized, language)
         scoreboards.append((Path(i18n.homepage(language)), panic.embed(localized, language, round2_html=round2_panels.get(language), radar_html=radar_panels[language],
                                                                        round3_html=round3_panels.get(language))))
     # Validate all content before creating an uploadable site.
@@ -842,6 +878,8 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
     pages += heat_pages
     pages.extend(credit_regime.pages(refresh=os.getenv('GITHUB_ACTIONS') == 'true'))
     pages.extend(macro_pressure_view.pages())
+    pages.extend(trend_bot_view.pages())
+    pages.extend(congress_view.pages())
     pages.append((Path('market-breadth.js'), (Path(__file__).parent / 'market-breadth.js').read_text(encoding='utf-8')))
     pages += stress_pages + codex + experiment_pages + long_short_pages + desk_pages + report_pages
     atlas = Path(__file__).parent / 'correction_study'

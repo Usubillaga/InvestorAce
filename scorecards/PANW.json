@@ -1,0 +1,126 @@
+{
+ "ticker": "PANW",
+ "exchange": "Nasdaq",
+ "currency": "USD",
+ "tag": "Q1 FY27 / CONGRESS",
+ "name": "Palo Alto Networks",
+ "headline": "Revenue +39% with CyberArk, NGS ARR +66%. Two House members bought in November; the price is 12× the Base cash value.",
+ "price": 496.6,
+ "price_line": "$496.60  •  Dec 23, 2026 close  |  Q1 FY27 ended Oct 31, 2026",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 18"
+ },
+ "fx_eur": {
+  "per_eur": 1.06963,
+  "asof": "Dec 23"
+ },
+ "results": {
+  "title": "Q1 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Total revenue",
+    "value": "$3.45B",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Next-Gen Security ARR",
+    "value": "$9.73B",
+    "change": "+66%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Remaining performance obligations",
+    "value": "$21.0B",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income (GAAP)",
+    "value": "$96M",
+    "change": "−69%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "$1.94B",
+    "change": "+13%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock pay (related charges)",
+    "value": "$622M",
+    "change": "+61%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "838M",
+    "change": "+18%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Growth includes the CyberArk acquisition (stock deal). GAAP net income $482M (+44%) only after a $457M tax benefit."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 838,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.4,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 3.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.8,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base ≈ FY27 guide: revenue $14.55B × 38% adjusted FCF margin ≈ $5.5B − stock pay ≈ $2.5B (Q1 × 4) (derived)."
+ },
+ "chart": {
+  "title": "WHAT THE PRICE PAYS FOR",
+  "subtitle": "USD bn",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "Market value (838M shares × $496.60)",
+    "value": 416.2,
+    "text": "$416B"
+   },
+   {
+    "label": "Base cash value (no growth)",
+    "value": 35.3,
+    "text": "$35B"
+   },
+   {
+    "label": "Gap = growth the price assumes",
+    "value": 380.9,
+    "text": "$381B",
+    "highlight": true
+   }
+  ],
+  "note": "Derived: market value and the Base value at 8.5%; the gap is what future growth must earn."
+ },
+ "watch": {
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
+  "lines": [
+   "Congress buys (flag)  •  Jackson (Nov 17, Nov 19; $65K–150K) and Moskowitz, child (Nov 27, $1K–15K); public Dec 21.",
+   "Congress sells (flag)  •  Hageman, spouse (Oct 14) and Keating (Nov 6), $1K–15K each; public Dec 1.",
+   "Traded  •  36 trades by 15 members in 2025–26, 20 buys / 16 sells (stocks, without managed accounts).",
+   "Guide  •  FY27 revenue $14.52–14.57B (+26–27%), NGS ARR $11.5B, adjusted FCF margin 38%.",
+   "Balance  •  cash and investments $9.1B vs $1.93B convertible notes due within a year; CyberArk integration."
+  ]
+ },
+ "footnote": "Value = normalized FCF after stock pay ÷ rate ÷ 838M diluted shares; no growth.",
+ "sources": "Palo Alto Networks Q1 FY27 release (8-K EX-99.1, Nov 18, 2026), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
+ "notes": "Independent score 4.0: top-quality growth and cash conversion, but stock pay takes ~45% of adjusted FCF and the price is ~12× the Base value after a +174% year. Annual FCF after stock pay is derived from guidance. Congress flags and counts (stock trades, managed accounts excluded, same count as the NVDA card) from the tracker on Dec 24; they do not move the score."
+}
