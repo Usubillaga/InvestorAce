@@ -1,37 +1,55 @@
 # Stage-2 filter on the Nasdaq-100 leaders (out of sample, point-in-time weights)
 
-Period 2019-10-01 to 2026-12-24. Universe: QQQ's top 20 at each quarter end (SEC N-PORT).
+Period 2004-10-01 to 2026-12-24. Universe: QQQ's top 20 each 30 Sep 2004-2018 (annual reports) and each quarter end since (N-PORT), SEC.
 
 | Variant | CAGR | Max drawdown | CAGR / maxDD | Avg invested | Turnover / yr |
 |---|---|---|---|---|---|
-| A QQQ buy and hold | 20.25% | -35.1% | 0.58 | 100% | 0.1x |
-| B Top 20 by index weight | 22.68% | -41.1% | 0.55 | 100% | 1.3x |
-| C Top 20, stage 2 only (rest cash) | 19.10% | -23.6% | 0.81 | 70% | 2.3x |
-| D Top 20, stage 2 only, renormalised | 25.01% | -35.1% | 0.71 | 100% | 5.5x |
-| E D with newcomers at double weight | 24.47% | -36.5% | 0.67 | 100% | 5.6x |
-| F 5 strongest of the 20 in stage 2 | 31.56% | -42.9% | 0.74 | 96% | 8.0x |
+| A QQQ buy and hold | 15.02% | -53.4% | 0.28 | 100% | 0.0x |
+| B Top 20 by index weight | 17.65% | -49.7% | 0.36 | 100% | 0.9x |
+| C Top 20, stage 2 only (rest cash) | 11.27% | -30.1% | 0.37 | 65% | 2.2x |
+| D Top 20, stage 2 only, renormalised | 15.77% | -54.7% | 0.29 | 99% | 5.6x |
+| E D with newcomers at double weight | 15.61% | -56.4% | 0.28 | 99% | 5.7x |
+| F 5 strongest of the 20 in stage 2 | 18.82% | -46.0% | 0.41 | 95% | 7.4x |
 
 Calendar years:
 
 | Year | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|
-| 2019 | +13.7% | +14.3% | +12.0% | +16.3% | +16.3% | +9.6% |
-| 2020 | +48.4% | +54.9% | +38.6% | +56.1% | +58.0% | +108.1% |
+| 2004 | +11.5% | +11.6% | +6.5% | +12.8% | +12.8% | +17.6% |
+| 2005 | +1.6% | +2.7% | -7.0% | +2.2% | +3.0% | +5.5% |
+| 2006 | +7.1% | +9.9% | +3.1% | +2.1% | +2.9% | +8.6% |
+| 2007 | +19.0% | +27.0% | +26.3% | +35.2% | +35.1% | +34.8% |
+| 2008 | -41.7% | -39.2% | -24.7% | -42.1% | -44.4% | -38.2% |
+| 2009 | +54.7% | +64.1% | +12.3% | +5.1% | +5.3% | +7.0% |
+| 2010 | +20.1% | +17.3% | +8.4% | +18.5% | +18.1% | +1.9% |
+| 2011 | +3.5% | +9.0% | +7.4% | +12.4% | +11.5% | +11.6% |
+| 2012 | +18.1% | +21.8% | +16.0% | +24.8% | +23.9% | +20.6% |
+| 2013 | +36.6% | +30.9% | +22.4% | +36.6% | +37.8% | +40.9% |
+| 2014 | +19.2% | +19.2% | +17.0% | +21.4% | +21.9% | +18.4% |
+| 2015 | +9.4% | +15.4% | +2.9% | +15.2% | +14.4% | +21.1% |
+| 2016 | +7.1% | +8.6% | +1.7% | +5.9% | +6.5% | +14.4% |
+| 2017 | +32.7% | +35.4% | +30.4% | +34.6% | +34.7% | +22.5% |
+| 2018 | -0.1% | +1.1% | +4.7% | +0.7% | +2.9% | +10.6% |
+| 2019 | +39.0% | +45.3% | +13.2% | +35.6% | +36.1% | +35.4% |
+| 2020 | +48.4% | +54.9% | +38.6% | +56.1% | +57.9% | +108.1% |
 | 2021 | +27.4% | +32.7% | +30.9% | +34.9% | +34.2% | +20.5% |
 | 2022 | -32.6% | -38.2% | -15.2% | -25.6% | -26.8% | -28.5% |
 | 2023 | +54.9% | +70.0% | +29.6% | +43.5% | +41.5% | +48.3% |
 | 2024 | +25.6% | +39.4% | +35.9% | +44.0% | +41.9% | +37.9% |
 | 2025 | +20.8% | +22.0% | +13.4% | +21.4% | +23.6% | +30.5% |
-| 2026 | +11.4% | +4.3% | +2.8% | +9.8% | +8.6% | +38.5% |
+| 2026 | +11.4% | +4.3% | +2.4% | +10.1% | +9.3% | +38.5% |
 
-First Half (2019-10-01 to 2022-12-31): A 12.1% / -35%; B 12.2% / -41%; C 18.3% / -24%; D 20.3% / -35%; E 19.9% / -36%; F 23.2% / -38%
+New 2004 2019 (2004-10-01 to 2019-09-30): A 12.6% / -53%; B 15.3% / -50%; C 7.7% / -30%; D 11.5% / -55%; E 11.5% / -56%; F 13.1% / -46%
 
-Second Half (2023-01-01 to end): A 27.6% / -23%; B 32.4% / -25%; C 19.9% / -15%; D 29.3% / -25%; E 28.5% / -25%; F 39.2% / -42%
+Seen 2019 2026 (2019-10-01 to end (the first run)): A 20.2% / -35%; B 22.7% / -41%; C 19.0% / -24%; D 25.1% / -35%; E 24.5% / -36%; F 31.6% / -43%
 
-Verdict (rule fixed before the run): PASSES (D)
+Verdict on the whole period (rule fixed before the first run): FAILS
+Verdict on 2004-2019 only (data the rule had not seen): FAILS
 
-Today (2026-12-24, list of 2026-09-30): stage 2 = AAPL, AMD, AMZN, AVGO, COST, CSCO, META, MSFT, PANW, PLTR, WMT; not stage 2 = AMAT, GOOG, GOOGL, INTC, LRCX, MU, NVDA, SPCX, TSLA.
+Weight share of the top 20 replaced by QQQ (no Yahoo history): 2004-09-30 24%, 2005-09-30 18%, 2006-09-30 9%, 2007-09-30 5%, 2008-09-30 11%, 2009-09-30 11%, 2010-09-30 9%, 2011-09-30 7%, 2012-09-30 7%, 2013-09-30 7%, 2014-09-30 3%, 2015-09-30 6%, 2016-09-30 5%, 2017-09-30 4%
 
-Coverage: {'wanted': 42, 'priced': 42, 'missing': []}
+Today (2026-12-24, list of 2026-09-30): stage 2 = AAPL, AMD, AMZN, AVGO, COST, CSCO, META, MSFT, PANW, PLTR, SPCX, WMT; not stage 2 = AMAT, GOOG, GOOGL, INTC, LRCX, MU, NVDA, TSLA.
+
+Coverage: {'wanted': 70, 'priced': 54, 'replaced_by_qqq': ['X:ATVI', 'X:BBBY', 'X:BMET', 'X:CELG', 'X:DELL-old', 'X:DTV', 'X:ESRX', 'X:FOXA-old', 'X:GENZ', 'X:IACI-old', 'X:MXIM', 'X:NWSA-old', 'X:NXTL', 'X:SHLD', 'X:WBA', 'X:YHOO']}
 
 Paper research only; no InvestorAce rule reads this.
