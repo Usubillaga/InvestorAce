@@ -3,20 +3,20 @@
  "as_of": "2026-12-24",
  "first_session": "2026-11-12",
  "session_count": 30,
- "archive_build": "20261224T234124409134-731e24f822294e5bb270d6019e0aed26",
+ "archive_build": "20261225T002128985104-81017d531e974cc4920532f321239d62",
  "price_source": "Yahoo Finance adjusted daily OHLC",
  "source_hashes": {
   "AR": "6d663e965efb0a867f02e37c0760c8d5d8bd0643b7235c9f185527bb1436b868",
-  "CMCSA": "7e3a2a2148c9286302e600cf141fc857ce6b3460c36a1d3ef761b9bd7316f76d",
+  "CMCSA": "c6c4e5cbad8d4f7c91f7c67bf73d710ccf101c8a89f63b8c35b7a00dd16a8190",
   "CNX": "576313ac59bfd53f686a07adf7af30151da81cea5e72a5cf80e8191a21b677b0",
   "GDDY": "162bf46f3e12b1fa6a9bd4049e8de486b811062f0609223a45c518e576ad674a",
-  "GEN": "8334161c150b6f7349bf78ae64e700fb390327119690ce247dc8034f1bbac265",
-  "MO": "c2b6abf07dfe637427d29c49f919adc598301407376d8cbd35c6f25612ea7088",
-  "WKL.AS": "b38328d79c49b57e4516827e782ea42c2d488f5eab44c34054e47a43679b6c35"
+  "GEN": "0870c601840e6ad64304a25eaf80bee5e4a13104a86c9e13a7bd018e7beafb0a",
+  "MO": "f236762812ebf413f7f17627af3812448f58139507e6664ca05b7a546d5648a6",
+  "WKL.AS": "cf149f4f8e937103f0275cf1f9eb4d94511c065c14fd3b8ab85dade4cb9eb22f"
  },
  "gap": {
   "control": {
-   "ending_pct": 2.5129,
+   "ending_pct": 2.6001,
    "max_drawdown_pct": -2.1477,
    "incomplete_marks": 1,
    "buys": 7,
@@ -27,7 +27,7 @@
    "observed_opens": 25
   },
   "capped": {
-   "ending_pct": 2.5129,
+   "ending_pct": 2.6001,
    "max_drawdown_pct": -2.1477,
    "incomplete_marks": 1,
    "buys": 7,
