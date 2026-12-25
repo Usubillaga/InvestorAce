@@ -44,6 +44,7 @@ WEIGHTS = ROOT / 'research' / 'nasdaq100_top20.json'
 OUT_JSON = ROOT / 'backtests' / 'nasdaq_stage2.json'
 OUT_MD = ROOT / 'backtests' / 'nasdaq_stage2.md'
 COST = 0.001
+BENCH = 'QQQ'   # the index fund: variant A, and the stand-in for names without prices (other indices set it)
 VARIANTS = ['A', 'B', 'C', 'D', 'E', 'F']
 # Sensitivity of F, asked for on 25 Dec 2026 ("backtest the 5 strongest in stage 2"): other list sizes and look-backs,
 # and the same ranking without the stage filter. Reported next to F, not a search for the best setting.
@@ -81,7 +82,7 @@ def targets(variant, day, snap, prev, close, stage2, snap_day=None):
     """Target weights on `day`. Index weights move with prices between two lists, as in the index itself: a name's
     weight is its weight on the list date times its price change since then (snap_day), normalised."""
     if variant == 'A':
-        return {'QQQ': 1.0}
+        return {BENCH: 1.0}
     names = [t for t in snap if t in close.columns and not math.isnan(close.loc[:day, t].iloc[-1])]
     if snap_day is not None:
         now, then = close.loc[:day].iloc[-1], close.loc[:snap_day].iloc[-1]
@@ -201,11 +202,11 @@ def with_proxies(close, snaps):
     out = close.copy()
     for t in sorted({t for s in snaps.values() for t in s}):
         if t not in out.columns or out[t].isna().all():
-            out[t] = out['QQQ']
-        elif t != 'QQQ':
+            out[t] = out[BENCH]
+        elif t != BENCH:
             first = out[t].first_valid_index()
             # a listing younger than the snapshot (e.g. a spin-off) is QQQ until its own history starts
-            out.loc[:first, t] = out.loc[:first, t].fillna(out.loc[:first, 'QQQ'] / out.at[first, 'QQQ'] * out.at[first, t])
+            out.loc[:first, t] = out.loc[:first, t].fillna(out.loc[:first, BENCH] / out.at[first, BENCH] * out.at[first, t])
     return out
 
 
