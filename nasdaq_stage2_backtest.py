@@ -6,10 +6,14 @@ Why out of sample: the stage-2 filter was found on two hand-made lists of large 
 (scratch study, 25 Dec 2026). This run uses a different index (Nasdaq-100), a list nobody chose with hindsight and
 a period with its own crashes (2020, 2022).
 
-Universe, point in time: the 20 largest holdings of QQQ at every quarter end since Sep 2019, from Invesco's N-PORT-P
-filings at the SEC (research/nasdaq100_top20.json, % of net assets). A quarter's list is used from the first session
-after the quarter end (index weights are public every day; the filing itself comes ~60 days later). Every one of the
-41 names that was ever in the top 20 still trades, so no delisted company is missing.
+Universe, point in time: the 20 largest holdings of QQQ at every 30 Sep from 2004 to 2018 (annual reports,
+N-30B-2) and at every quarter end since Sep 2019 (N-PORT-P), all from the SEC (research/nasdaq100_top20.json).
+A list is used from the first session after its date (index weights are public every day; the filing comes later).
+A company with no Yahoo history any more (acquired or delisted: Yahoo!, Dell before 2013, Celgene, DirecTV, ...)
+is marked "X:" and replaced by QQQ itself, for every variant alike; the report gives the weight share affected.
+
+Extension (25 Dec 2026, the user: "use the longest sample available"): the first run covered Oct 2019 - Dec 2026
+only. 2004-2019 is new data for this rule, so it is reported on its own and the verdict is taken there too.
 
 Rules, fixed before the run:
   stage 2      daily close above the 40-week average of completed weekly closes, the average above its value
@@ -22,7 +26,7 @@ Rules, fixed before the run:
   D  B, stage 2 only, renormal.  the stage-2 names share 100% by their index weights; cash only if none qualifies
   E  D, newcomers x2             a name that was not in the previous quarter's top 20 gets double weight
   F  5 strongest in stage 2      6-month return skipping the last month, equal weight
-Passes (decided before the run): C or D beats B on CAGR / |max drawdown| and loses at most 1 point of CAGR.
+Passes (decided before the first run): C or D beats B on CAGR / |max drawdown| and loses at most 1 point of CAGR.
 Prices: Yahoo adjusted closes (dividends included), so A and B are comparable. Paper research only; no rule in
 InvestorAce reads this.
 """
@@ -148,9 +152,27 @@ def today_picks(close, snaps):
                 D={k: round(v, 4) for k, v in targets('D', d, snap, None, close, dict(st)).items()})
 
 
+def with_proxies(close, snaps):
+    """A top-20 name without a price history (marked X:, or missing at Yahoo) trades as QQQ, before it existed too."""
+    out = close.copy()
+    for t in sorted({t for s in snaps.values() for t in s}):
+        if t not in out.columns or out[t].isna().all():
+            out[t] = out['QQQ']
+        elif t != 'QQQ':
+            first = out[t].first_valid_index()
+            # a listing younger than the snapshot (e.g. a spin-off) is QQQ until its own history starts
+            out.loc[:first, t] = out.loc[:first, t].fillna(out.loc[:first, 'QQQ'] / out.at[first, 'QQQ'] * out.at[first, t])
+    return out
+
+
+def proxy_share(snaps, missing):
+    miss = set(missing)
+    return {str(d.date()): round(sum(w for t, w in s.items() if t in miss) / sum(s.values()), 4) for d, s in snaps.items()}
+
+
 def report(r):
     out = ['# Stage-2 filter on the Nasdaq-100 leaders (out of sample, point-in-time weights)', '',
-           f"Period {r['start']} to {r['end']}. Universe: QQQ's top 20 at each quarter end (SEC N-PORT).", '',
+           f"Period {r['start']} to {r['end']}. Universe: QQQ's top 20 each 30 Sep 2004-2018 (annual reports) and each quarter end since (N-PORT), SEC.", '',
            '| Variant | CAGR | Max drawdown | CAGR / maxDD | Avg invested | Turnover / yr |', '|---|---|---|---|---|---|']
     for v in VARIANTS:
         x = r['all'][v]
@@ -159,13 +181,17 @@ def report(r):
     out += ['', 'Calendar years:', '', '| Year | ' + ' | '.join(VARIANTS) + ' |', '|---' * (len(VARIANTS) + 1) + '|']
     for y in sorted(r['all']['A']['yearly']):
         out.append(f'| {y} | ' + ' | '.join(f"{r['all'][v]['yearly'].get(y, 0)*100:+.1f}%" for v in VARIANTS) + ' |')
-    for k in ('first_half', 'second_half'):
+    for k in ('new_2004_2019', 'seen_2019_2026'):
         h = r[k]
         out += ['', f"{k.replace('_', ' ').title()} ({h['range']}): " + '; '.join(
             f"{v} {h['res'][v]['cagr']*100:.1f}% / {h['res'][v]['mdd']*100:.0f}%" for v in VARIANTS)]
-    vd = r['verdict']
-    out += ['', f"Verdict (rule fixed before the run): {'PASSES' if vd['passed'] else 'FAILS'}"
+    vd, vn = r['verdict'], r['verdict_new']
+    out += ['', f"Verdict on the whole period (rule fixed before the first run): {'PASSES' if vd['passed'] else 'FAILS'}"
             + (f" ({', '.join(vd['variants'])})" if vd['variants'] else ''),
+            f"Verdict on 2004-2019 only (data the rule had not seen): {'PASSES' if vn['passed'] else 'FAILS'}"
+            + (f" ({', '.join(vn['variants'])})" if vn['variants'] else ''),
+            '', 'Weight share of the top 20 replaced by QQQ (no Yahoo history): ' + ', '.join(
+                f"{d} {v*100:.0f}%" for d, v in r['proxy_share'].items() if v > 0),
             '', f"Today ({r['today']['date']}, list of {r['today']['snapshot']}): stage 2 = {', '.join(r['today']['stage2'])}; "
             f"not stage 2 = {', '.join(r['today']['not_stage2'])}.",
             '', f"Coverage: {r['coverage']}", '', 'Paper research only; no InvestorAce rule reads this.']
@@ -176,19 +202,23 @@ def main():
     import yfinance as yf
     snaps = load_snapshots()
     tickers = sorted({t for s in snaps.values() for t in s}) + ['QQQ']
-    raw = yf.download(tickers + ['^IRX'], start='2018-06-01', auto_adjust=False, progress=False, threads=True)
+    real = [t for t in tickers if not t.startswith('X:')]
+    raw = yf.download(real + ['^IRX'], start='2003-06-01', auto_adjust=False, progress=False, threads=True)
     adj = raw['Adj Close']
-    close = adj[[t for t in tickers if t in adj.columns]].dropna(how='all')
+    close = adj[[t for t in real if t in adj.columns]].dropna(how='all')
     cash = adj['^IRX'].ffill()
+    missing = sorted(t for t in tickers if t not in close.columns or close[t].isna().all())
+    close = with_proxies(close, snaps)
     start = min(snaps) + pd.Timedelta(days=1)
     res = simulate(close, cash, snaps, start)
-    mid = pd.Timestamp('2023-01-01')
+    cut = pd.Timestamp('2019-10-01')
+    new = simulate(close, cash, snaps, start, cut)
     r = dict(start=str(close.loc[start:].index[0].date()), end=str(close.index[-1].date()), all=res,
-             first_half=dict(range=f'{start.date()} to 2022-12-31', res=simulate(close, cash, snaps, start, mid)),
-             second_half=dict(range='2023-01-01 to end', res=simulate(close, cash, snaps, mid)),
-             verdict=verdict(res), today=today_picks(close, snaps),
-             coverage=dict(wanted=len(tickers), priced=int(close.notna().any().sum()),
-                           missing=sorted(t for t in tickers if t not in close.columns or close[t].isna().all())))
+             new_2004_2019=dict(range=f'{start.date()} to 2019-09-30', res=new),
+             seen_2019_2026=dict(range='2019-10-01 to end (the first run)', res=simulate(close, cash, snaps, cut)),
+             verdict=verdict(res), verdict_new=verdict(new), today=today_picks(close, snaps),
+             proxy_share=proxy_share(snaps, missing),
+             coverage=dict(wanted=len(tickers), priced=len(tickers) - len(missing), replaced_by_qqq=missing))
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, default=str) + '\n', encoding='utf-8')
     OUT_MD.write_text(report(r), encoding='utf-8')
