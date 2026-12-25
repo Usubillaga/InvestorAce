@@ -9,8 +9,10 @@ at the SEC (research/index_top20.json), used from the first session after the da
   Dow Jones   DIA          (price-weighted, as the Dow)
   DAX         EWG's lists  (MSCI Germany; its top 20 are DAX members). Benchmark ^GDAXI, a total-return index,
                            prices in euro.
-Period: Oct 2019 - today for all four, the only span with quarterly lists for every fund. For the Nasdaq-100 this
-is the span in which F did best; 2004-2019, where F lost to B, is in backtests/nasdaq_stage2.md.
+Period: from the first list to today: Oct 2004 for the Nasdaq-100, S&P 500 and Dow (before Sep 2019 the funds'
+annual / semi-annual reports, after it N-PORT), Dec 2019 for the DAX (EWG's N-PORT lists only). Each index is also
+reported for 2004-2019 and 2019-today on their own, because in the Nasdaq-100 F lost in the first and won in the second.
+Extension to 2004 for the S&P 500 and Dow asked for by the user on 25 Dec 2026.
 Variants (fixed in nasdaq_stage2_backtest.py): A the index, B the top 20 by index weight, F the 5 strongest in
 stage 2 (6-month return skipping the last month, monthly), G F plus close above the 200-day average (the user's
 rule), H G held 6 months (January and July).
@@ -30,12 +32,12 @@ OUT_MD = ROOT / 'backtests' / 'indices_stage2.md'
 VARS = ['A', 'B', 'F', 'G', 'H']
 INDICES = [('Nasdaq-100', 'QQQ', None), ('S&P 500', 'SPY', 'SPY'), ('Dow Jones', 'DIA', 'DIA'),
            ('DAX', '^GDAXI', 'EWG')]
-START = pd.Timestamp('2019-10-01')
+CUT = pd.Timestamp('2019-10-01')
 
 
 def load(key):
     if key is None:
-        return {k: v for k, v in ns.load_snapshots().items() if k >= pd.Timestamp('2019-09-01')}
+        return ns.load_snapshots()
     d = json.loads((ROOT / 'research' / 'index_top20.json').read_text())['indices'][key]
     return {pd.Timestamp(k): {t: w for t, w in v} for k, v in sorted(d.items())}
 
@@ -43,18 +45,24 @@ def load(key):
 def run_one(close, cash, snaps, bench):
     ns.BENCH = bench
     close = ns.with_proxies(close, snaps)
-    res = ns.simulate(close, cash, snaps, max(START, min(snaps) + pd.Timedelta(days=1)), variants=VARS)
-    return res, ns.today_picks(close, snaps)
+    start = min(snaps) + pd.Timedelta(days=1)
+    res = ns.simulate(close, cash, snaps, start, variants=VARS)
+    parts = {}
+    if start < CUT:
+        parts['2004-2019'] = ns.simulate(close, cash, snaps, start, CUT, variants=VARS)
+        parts['2019-today'] = ns.simulate(close, cash, snaps, CUT, variants=VARS)
+    return res, parts, ns.today_picks(close, snaps), str(close.loc[start:].index[0].date())
 
 
 def report(r):
     out = ['# The 5 strongest leaders in stage 2, four indices (point-in-time top 20, out of sample)', '',
-           f"Period {r['start']} to {r['end']}. Lists: the index fund's 20 largest holdings each quarter end (SEC N-PORT).", '',
-           '| Index | A index | B top 20 | F 5 strongest, stage 2 | G F + above 200-day | H G held 6 months |',
+           f"To {r['end']}. Lists: the index fund's 20 largest holdings (SEC: annual / semi-annual reports, then N-PORT).", '',
+           '| Index, period | A index | B top 20 | F 5 strongest, stage 2 | G F + above 200-day | H G held 6 months |',
            '|---|---|---|---|---|---|']
     for name, x in r['indices'].items():
-        out.append(f'| {name} | ' + ' | '.join(
-            f"x{x['res'][v]['multiple']:.2f}, {x['res'][v]['cagr']*100:.1f}% / {x['res'][v]['mdd']*100:.0f}%" for v in VARS) + ' |')
+        for lab, res in [(f"whole, from {x['start']}", x['res'])] + list(x['parts'].items()):
+            out.append(f'| {name}, {lab} | ' + ' | '.join(
+                f"x{res[v]['multiple']:.2f}, {res[v]['cagr']*100:.1f}% / {res[v]['mdd']*100:.0f}%" for v in VARS) + ' |')
     out += ['', 'Each cell: growth of 1 (compounded), CAGR / max drawdown.', '', 'Calendar years (A / B / G):', '']
     for name, x in r['indices'].items():
         ys = sorted(x['res']['A']['yearly'])
@@ -75,19 +83,19 @@ def report(r):
 def main():
     import yfinance as yf
     r = dict(indices={})
-    irx = yf.download(['^IRX'], start='2018-06-01', auto_adjust=False, progress=False)['Adj Close']
+    irx = yf.download(['^IRX'], start='2003-06-01', auto_adjust=False, progress=False)['Adj Close']
     irx = irx['^IRX'] if isinstance(irx, pd.DataFrame) else irx
     for name, bench, key in INDICES:
         snaps = load(key)
         tickers = sorted({t for s in snaps.values() for t in s})
         real = [t for t in tickers if not t.startswith('X:')] + [bench]
-        adj = yf.download(real, start='2018-06-01', auto_adjust=False, progress=False, threads=True)['Adj Close']
+        adj = yf.download(real, start='2003-06-01', auto_adjust=False, progress=False, threads=True)['Adj Close']
         close = adj[[t for t in real if t in adj.columns]].dropna(subset=[bench]).ffill(limit=5)
         missing = sorted(t for t in tickers if t not in close.columns or close[t].isna().all())
         cash = irx.reindex(close.index).ffill().bfill()
-        res, today = run_one(close, cash, snaps, bench)
-        r['indices'][name] = dict(benchmark=bench, res=res, today=today, missing=missing)
-        r['start'], r['end'] = str(START.date()), str(close.index[-1].date())
+        res, parts, today, first = run_one(close, cash, snaps, bench)
+        r['indices'][name] = dict(benchmark=bench, start=first, res=res, parts=parts, today=today, missing=missing)
+        r['end'] = str(close.index[-1].date())
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, default=str))
     OUT_MD.write_text(report(r))
