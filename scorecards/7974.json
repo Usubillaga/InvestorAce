@@ -5,13 +5,16 @@
  "tag": "H1 FY3/27",
  "name": "Nintendo",
  "headline": "Switch 2 sells fewer consoles, more profit per sale. The price assumes the next cycle too.",
- "price": 8763,
- "price_line": "¥8,763 Dec 11 close  •  H1 reported Nov 5  •  H1 ended Sep 30",
+ "price": 9330,
+ "price_line": "¥9,330 Dec 24 close  •  H1 reported Nov 5  •  H1 ended Sep 30",
  "score": 4.8,
- "stage": {"value": 2, "asof": "Dec 11"},
- "fx_eur": {
-  "per_eur": 174.704,
+ "stage": {
+  "value": 2,
   "asof": "Dec 11"
+ },
+ "fx_eur": {
+  "per_eur": 172.874,
+  "asof": "Dec 18"
  },
  "results": {
   "title": "H1 FY3/27 RESULTS (JPY)",
@@ -117,6 +120,6 @@
   ]
  },
  "footnote": "Value = scenario equity cash flow ÷ discount rate ÷ 1,152,918,950 period-end shares net of treasury. Base ¥290B is a normalization assumption, not FY27 guidance or measured FCF.",
- "sources": "Nintendo H1 FY3/27 release and briefing (Nov 5), statutory half-year report (cash flow, p. 15), and FY3/26 release (May 8); TSE Dec 11 close and dated TradingView FX.",
- "notes": "Primary sources: https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf ; https://www.nintendo.co.jp/ir/pdf/2026/261105_3e.pdf ; https://www.nintendo.co.jp/ir/pdf/2026/security_q2609.pdf#page=15 ; https://www.nintendo.co.jp/ir/pdf/2026/260508e.pdf . H1 inventory absorbed ¥283.846B; FY26 inventory absorbed ¥27.591B vs ¥333.837B in FY25. TTM OCF = ¥289.789B − ¥137.389B − ¥39.566B = ¥112.834B. H1 capex is not separately disclosed in the cash statement; do not assume all Investing Other is capex. Cash equivalents rose mainly alongside time-deposit withdrawals, not from operating cash. Year-end dividend uses the greater amount under the 40%-operating-profit and 60%-consolidated-profit formulas. Not in the frozen InvestorAce universe; no model signal."
+ "sources": "Nintendo H1 FY3/27 release and briefing (Nov 5), statutory half-year report (cash flow, p. 15), and FY3/26 release (May 8); TSE Dec 24 close (InvestorAce build) and FRED FX (Dec 18).",
+ "notes": "Primary sources: https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf ; https://www.nintendo.co.jp/ir/pdf/2026/261105_3e.pdf ; https://www.nintendo.co.jp/ir/pdf/2026/security_q2609.pdf#page=15 ; https://www.nintendo.co.jp/ir/pdf/2026/260508e.pdf . H1 inventory absorbed ¥283.846B; FY26 inventory absorbed ¥27.591B vs ¥333.837B in FY25. TTM OCF = ¥289.789B − ¥137.389B − ¥39.566B = ¥112.834B. H1 capex is not separately disclosed in the cash statement; do not assume all Investing Other is capex. Cash equivalents rose mainly alongside time-deposit withdrawals, not from operating cash. Year-end dividend uses the greater amount under the 40%-operating-profit and 60%-consolidated-profit formulas. In the universe since 24 Dec 2026 (hand-written row, FCF not established). Dec 25 refresh: price from the Dec 24 InvestorAce build; EUR rate from FRED (DEXUSEU x DEXJPUS, Dec 18); stage not recomputed (last completed-week reading Dec 11); results and valuation unchanged."
 }
