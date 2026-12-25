@@ -47,3 +47,12 @@ class NasdaqStage2Test(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DriftTest(unittest.TestCase):
+    def test_weights_follow_prices_since_the_list_date(self):
+        idx = pd.bdate_range('2020-01-01', periods=5)
+        close = pd.DataFrame({'A': [10, 10, 10, 10, 20.0], 'B': [10.0] * 5}, index=idx)
+        w = ns.targets('B', idx[-1], {'A': 50.0, 'B': 50.0}, None, close, {}, snap_day=idx[0])
+        self.assertAlmostEqual(w['A'], 2 / 3)
+        self.assertAlmostEqual(w['B'], 1 / 3)

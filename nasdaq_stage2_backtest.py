@@ -15,7 +15,9 @@ is marked "X:" and replaced by QQQ itself, for every variant alike; the report g
 Extension (25 Dec 2026, the user: "use the longest sample available"): the first run covered Oct 2019 - Dec 2026
 only. 2004-2019 is new data for this rule, so it is reported on its own and the verdict is taken there too.
 
-Rules, fixed before the run:
+Rules, fixed before the run (weights drifting with prices between two lists added 25 Dec 2026, after the user
+pointed out that the index re-weights itself every day; before, every monthly rebalance reset the weights to the
+list date's, which sold winners between lists):
   stage 2      daily close above the 40-week average of completed weekly closes, the average above its value
                4 weeks earlier (the InvestorAce card method)
   rebalance    first session of every month and the first session after each quarter end; 0.1% per side;
@@ -65,12 +67,19 @@ def stage2_flags(close, day):
     return (px > sma) & (sma > sma4) & wk.iloc[-44:].notna().all()
 
 
-def targets(variant, day, snap, prev, close, stage2):
+def targets(variant, day, snap, prev, close, stage2, snap_day=None):
+    """Target weights on `day`. Index weights move with prices between two lists, as in the index itself: a name's
+    weight is its weight on the list date times its price change since then (snap_day), normalised."""
     if variant == 'A':
         return {'QQQ': 1.0}
     names = [t for t in snap if t in close.columns and not math.isnan(close.loc[:day, t].iloc[-1])]
-    tot = sum(snap[t] for t in names)
-    base = {t: snap[t] / tot for t in names}
+    if snap_day is not None:
+        now, then = close.loc[:day].iloc[-1], close.loc[:snap_day].iloc[-1]
+        cap = {t: snap[t] * (now[t] / then[t] if then[t] == then[t] and then[t] else 1.0) for t in names}
+    else:
+        cap = {t: snap[t] for t in names}
+    tot = sum(cap.values())
+    base = {t: cap[t] / tot for t in names}
     if variant == 'B':
         return base
     ok = [t for t in names if stage2.get(t, False)]
@@ -110,7 +119,7 @@ def simulate(close, cash_rate, snaps, start, end=None):
                 snap = snaps[cur]
                 prev = snaps[past[-2]] if len(past) > 1 else None
                 st = stage2_flags(close[[t for t in snap if t in close.columns]], d) if v != 'A' else {}
-                new = targets(v, d, snap, prev, close, dict(st) if v != 'A' else {})
+                new = targets(v, d, snap, prev, close, dict(st) if v != 'A' else {}, snap_day=cur)
                 t = sum(abs(new.get(k, 0) - w.get(k, 0)) for k in set(w) | set(new))
                 eq *= 1 - COST * t
                 turn += t
@@ -149,7 +158,7 @@ def today_picks(close, snaps):
     st = stage2_flags(close[[t for t in snap if t in close.columns]], d)
     return dict(date=str(d.date()), snapshot=str(cur.date()), stage2=sorted(t for t, f in st.items() if f),
                 not_stage2=sorted(t for t, f in st.items() if not f),
-                D={k: round(v, 4) for k, v in targets('D', d, snap, None, close, dict(st)).items()})
+                D={k: round(v, 4) for k, v in targets('D', d, snap, None, close, dict(st), snap_day=cur).items()})
 
 
 def with_proxies(close, snaps):
@@ -173,10 +182,10 @@ def proxy_share(snaps, missing):
 def report(r):
     out = ['# Stage-2 filter on the Nasdaq-100 leaders (out of sample, point-in-time weights)', '',
            f"Period {r['start']} to {r['end']}. Universe: QQQ's top 20 each 30 Sep 2004-2018 (annual reports) and each quarter end since (N-PORT), SEC.", '',
-           '| Variant | CAGR | Max drawdown | CAGR / maxDD | Avg invested | Turnover / yr |', '|---|---|---|---|---|---|']
+           '| Variant | Growth of 1 (compounded) | CAGR | Max drawdown | CAGR / maxDD | Avg invested | Turnover / yr |', '|---|---|---|---|---|---|---|']
     for v in VARIANTS:
         x = r['all'][v]
-        out.append(f"| {v} {x['name']} | {x['cagr']*100:.2f}% | {x['mdd']*100:.1f}% | "
+        out.append(f"| {v} {x['name']} | x{x['multiple']:.1f} | {x['cagr']*100:.2f}% | {x['mdd']*100:.1f}% | "
                    f"{x['ratio']:.2f} | {x['invested']*100:.0f}% | {x['turnover']:.1f}x |")
     out += ['', 'Calendar years:', '', '| Year | ' + ' | '.join(VARIANTS) + ' |', '|---' * (len(VARIANTS) + 1) + '|']
     for y in sorted(r['all']['A']['yearly']):
@@ -184,7 +193,7 @@ def report(r):
     for k in ('new_2004_2019', 'seen_2019_2026'):
         h = r[k]
         out += ['', f"{k.replace('_', ' ').title()} ({h['range']}): " + '; '.join(
-            f"{v} {h['res'][v]['cagr']*100:.1f}% / {h['res'][v]['mdd']*100:.0f}%" for v in VARIANTS)]
+            f"{v} x{h['res'][v]['multiple']:.2f}, {h['res'][v]['cagr']*100:.1f}% / {h['res'][v]['mdd']*100:.0f}%" for v in VARIANTS)]
     vd, vn = r['verdict'], r['verdict_new']
     out += ['', f"Verdict on the whole period (rule fixed before the first run): {'PASSES' if vd['passed'] else 'FAILS'}"
             + (f" ({', '.join(vd['variants'])})" if vd['variants'] else ''),
