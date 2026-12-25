@@ -47,7 +47,7 @@ COST = 0.001
 VARIANTS = ['A', 'B', 'C', 'D', 'E', 'F']
 # Sensitivity of F, asked for on 25 Dec 2026 ("backtest the 5 strongest in stage 2"): other list sizes and look-backs,
 # and the same ranking without the stage filter. Reported next to F, not a search for the best setting.
-SENS = ['F3/6', 'F10/6', 'F5/3', 'F5/12', 'F5/6nf', 'F10/12']
+SENS = ['F3/6', 'F10/6', 'F5/3', 'F5/12', 'F5/6nf', 'F10/12', 'G', 'H']
 
 
 def sens_name(v):
@@ -55,7 +55,9 @@ def sens_name(v):
     return f"{top} strongest, {months}-month return" + (", stage 2 only" if filt else ", no stage filter")
 NAMES = {'A': 'QQQ buy and hold', 'B': 'Top 20 by index weight', 'C': 'Top 20, stage 2 only (rest cash)',
          'D': 'Top 20, stage 2 only, renormalised', 'E': 'D with newcomers at double weight',
-         'F': '5 strongest of the 20 in stage 2'}
+         'F': '5 strongest of the 20 in stage 2',
+         'G': '5 strongest in stage 2 and above the 200-day average, monthly',
+         'H': 'G, held 6 months (rebalanced January and July)'}
 
 
 def load_snapshots(path=WEIGHTS):
@@ -91,6 +93,11 @@ def targets(variant, day, snap, prev, close, stage2, snap_day=None):
     if variant == 'B':
         return base
     ok = [t for t in names if stage2.get(t, False)]
+    if variant in ('G', 'H'):
+        # the user's rule of 25 Dec 2026: stage 2 and the close above its 200-day average, then the 5 strongest
+        hist = close.loc[:day]
+        ok = [t for t in ok if len(hist) >= 200 and hist[t].iloc[-1] > hist[t].iloc[-200:].mean()]
+        variant = 'F'
     if variant == 'C':
         return {t: base[t] for t in ok}
     if variant in ('D', 'E'):
@@ -135,7 +142,10 @@ def simulate(close, cash_rate, snaps, start, end=None, variants=None):
             if not past:
                 continue
             cur = past[-1]
-            rebalance = not w and not curve or d.month != days[i - 1].month or cur != last_snap
+            if v == 'H':   # held 6 months: rebalanced only in January and July
+                rebalance = not w and not curve or (d.month != days[i - 1].month and d.month in (1, 7))
+            else:
+                rebalance = not w and not curve or d.month != days[i - 1].month or cur != last_snap
             if rebalance:
                 snap = snaps[cur]
                 prev = snaps[past[-2]] if len(past) > 1 else None
@@ -181,6 +191,7 @@ def today_picks(close, snaps):
                 not_stage2=sorted(t for t, f in st.items() if not f),
                 D={k: round(v, 4) for k, v in targets('D', d, snap, None, close, dict(st), snap_day=cur).items()},
                 F=sorted(targets('F', d, snap, None, close, dict(st), snap_day=cur)),
+                G=sorted(targets('G', d, snap, None, close, dict(st), snap_day=cur)),
                 momentum={t: round(float(close.loc[:d, t].iloc[-22] / close.loc[:d, t].iloc[-127] - 1), 3) for t in snap
                           if t in close.columns and st.get(t, False)})
 
@@ -235,7 +246,10 @@ def report(r):
             + (f" ({', '.join(vn['variants'])})" if vn['variants'] else ''),
             '', 'Weight share of the top 20 replaced by QQQ (no Yahoo history): ' + ', '.join(
                 f"{d} {v*100:.0f}%" for d, v in r['proxy_share'].items() if v > 0),
-            '', f"F today: {', '.join(r['today']['F'])}.",
+            '', f"F today: {', '.join(r['today']['F'])}. G/H today: {', '.join(r['today']['G'])}.",
+            '', 'G and H by calendar year (B for reference): ' + '; '.join(
+                f"{y} {r['g_years']['G'].get(y, 0)*100:+.0f}/{r['g_years']['H'].get(y, 0)*100:+.0f}/{r['all']['B']['yearly'].get(y, 0)*100:+.0f}"
+                for y in sorted(r['all']['B']['yearly'])),
             '', f"Today ({r['today']['date']}, list of {r['today']['snapshot']}): stage 2 = {', '.join(r['today']['stage2'])}; "
             f"not stage 2 = {', '.join(r['today']['not_stage2'])}.",
             '', f"Coverage: {r['coverage']}", '', 'Paper research only; no InvestorAce rule reads this.']
@@ -266,6 +280,7 @@ def main():
     rest = np.prod([1 + x for y, x in fy.items() if y != best]) ** (1 / max(1, (len(fy) - 1))) - 1
     r = dict(start=str(close.loc[start:].index[0].date()), end=str(close.index[-1].date()), all=res,
              all_sens=all_s, new_sens=new_s, seen_sens=seen_s,
+             g_years={k: all_s[k]['yearly'] for k in ('G', 'H')},
              f_without_best=f"{best} ({fy[best]*100:+.0f}%) left out, the other years compound to {rest*100:.1f}% a year",
              new_2004_2019=dict(range=f'{start.date()} to 2019-09-30', res=new),
              seen_2019_2026=dict(range='2019-10-01 to end (the first run)', res=simulate(close, cash, snaps, cut)),
