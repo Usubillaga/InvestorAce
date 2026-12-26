@@ -123,7 +123,8 @@ def expectations_html(f, cur):
     eur = ''
     if fx and f['currency'] != 'EUR':
         r = fx['per_eur']
-        eur = f'<div class="eur">{e(f"In euros (1 € = {r:.4f} {f["currency"]}, {fx["asof"]}): price €{f["price"] / r:,.2f}")}</div>'
+        txt = 'In euros (1 € = {:.4f} {}, {}): price €{:,.2f}'.format(r, f['currency'], fx['asof'], f['price'] / r)
+        eur = f'<div class="eur">{e(txt)}</div>'
     note = f['valuation']['expectations'].get('note', '')
     return (f'<table class="val">{head}{body}</table>{line}<div class="plain">{e(implied)}</div>{eur}'
             f'<div class="small" style="margin-top:6px">{e(note)}</div>')
