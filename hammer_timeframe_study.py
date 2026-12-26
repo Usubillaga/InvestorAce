@@ -26,6 +26,9 @@ Universes:
   The Nasdaq-100 and DAX lists hold today's survivors and winners more than a point-in-time list would. Signal and
   baseline use the same stocks and days, so the comparison between them is affected less than the returns are.
 
+Looser rule (owner, 26 Dec 2026, after the first run): the same without the fall filter, green hammers only or
+red ones too; a new test, judged the same way.
+
 Research only: no rule in InvestorAce reads this.
 """
 import json
@@ -47,7 +50,12 @@ FRAMES = {
     'month': {'rule': 'ME', 'sma': 10, 'horizons': (1, 3, 6, 12), 'judge': 3, 'cap': 12, 'unit': 'months'},
 }
 VARIANTS = {'main': 'Green hammer, volume >= 1.5x, after a fall, above the SMA',
-            'main_vol2': 'Same, volume >= 2x (the variant to confirm)'}
+            'main_vol2': 'Same, volume >= 2x (the variant to confirm)',
+            # looser rule (owner, 26 Dec 2026: the fall filter left a few hundred weekly signals at most); fixed
+            # before its run, judged like the others, a new test and not a confirmation
+            'green_vol': 'Green hammer, volume >= 1.5x, above the SMA (no fall filter)',
+            'hammer_vol': 'Any hammer, volume >= 1.5x, above the SMA (no fall filter, red too)'}
+SHORT = {'main': '1.5×', 'main_vol2': '2×', 'green_vol': 'green, 1.5×, no fall', 'hammer_vol': 'any, 1.5×, no fall'}
 UNIVERSES = {'sp500': ('S&P 500', '^GSPC', '2000-01-01'), 'ndx': ('Nasdaq-100', '^NDX', '2004-10-01'),
              'dax': ('DAX', '^GDAXI', '2000-01-01')}
 
@@ -159,6 +167,8 @@ def report(r, asof):
              'same window; baseline = every period of the same stocks above their SMA. Nasdaq-100 and DAX: every '
              'stock that was among the 20 largest at any quarter end (QQQ since 2004, EWG since 2019), so today\'s '
              'winners weigh more than in a point-in-time list. Rules fixed before the run; research only.', '',
+             'Looser rule (asked after the first run, judged the same way): no fall filter, green hammers only '
+             '("green, 1.5×, no fall") or red ones too ("any, 1.5×, no fall").', '',
              '## Confirmation of the S&P 500 result (daily, volume ≥ 2×, 20 days)', '',
              '| Index | Signals | Mean vs index | Median vs index | Baseline mean / median | t | Above baseline |',
              '|---|---:|---:|---:|---:|---:|---|']
@@ -187,7 +197,7 @@ def report(r, asof):
                 peak = '—' if not rs['n'] else f'{rs["peak"]["median"]:.0f} {u}'
                 stop = '—' if rs['stopped'] is None else f'{rs["stopped"] * 100:.0f}%'
                 t = '—' if v['t'] is None else f'{v["t"]:.1f}'
-                lines.append(f'| {name} | {"1.5×" if vn == "main" else "2×"} | {v["n"]:,} | {v["stocks"]} | {cells} | '
+                lines.append(f'| {name} | {SHORT[vn]} | {v["n"]:,} | {v["stocks"]} | {cells} | '
                              f'{_p(res["baseline"][str(j)]["mean"])} | {t} | {_p(rs["gain"].get("median"))} | {peak} | '
                              f'{stop} | {"yes" if v["passes"] else "no"} |')
         lines += ['', 'Means. Peak gain = highest close after the entry until the first close below the hammer\'s low '
