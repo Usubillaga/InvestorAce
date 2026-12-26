@@ -54,6 +54,24 @@ def run_one(close, cash, snaps, bench):
     return res, parts, ns.today_picks(close, snaps), str(close.loc[start:].index[0].date())
 
 
+def g_log(close, snaps, since='2025-12-01'):
+    """Check asked for by the user on 26 Dec 2026 (G lost 32% on the S&P 500 in 2026): G's picks at each month start,
+    each pick's return to the next month start, and any one-day price move beyond +-35% (a sign of a data error)."""
+    days = close.loc[since:].index
+    starts = [d for i, d in enumerate(days) if i == 0 or d.month != days[i - 1].month]
+    rows = []
+    for a, b in zip(starts, starts[1:] + [days[-1]]):
+        cur = [s for s in sorted(snaps) if s < a][-1]
+        snap = snaps[cur]
+        st = ns.stage2_flags(close[[t for t in snap if t in close.columns]], a)
+        pick = ns.targets('G', a, snap, None, close, dict(st), snap_day=cur)
+        rows.append(dict(month=str(a.date())[:7], picks={t: round(float(close.at[b, t] / close.at[a, t] - 1), 3) for t in pick}))
+    held = sorted({t for r in rows for t in r['picks']})
+    ret = close[held].loc[since:].pct_change()
+    jumps = [(str(d.date()), t, round(float(v), 2)) for d, row in ret.iterrows() for t, v in row.items() if abs(v) > 0.35]
+    return dict(months=rows, jumps=jumps)
+
+
 def report(r):
     out = ['# The 5 strongest leaders in stage 2, four indices (point-in-time top 20, out of sample)', '',
            f"To {r['end']}. Lists: the index fund's 20 largest holdings (SEC: annual / semi-annual reports, then N-PORT).", '',
@@ -74,6 +92,15 @@ def report(r):
         t = x['today']
         out.append(f"- {name} (list of {t['snapshot']}): {', '.join(t['G']) or 'none'}; 6-month return skipping the last month: "
                    + ', '.join(f'{k} {v*100:+.0f}%' for k, v in sorted(t['momentum'].items(), key=lambda kv: -kv[1])[:8]))
+    for name, x in r['indices'].items():
+        if 'g_log' not in x:
+            continue
+        out += ['', f'## Check: G on the {name} month by month since Dec 2025', '', '| Month | Picks and return to the next month start | G |', '|---|---|---|']
+        for m in x['g_log']['months']:
+            pk = m['picks']
+            out.append(f"| {m['month']} | " + ', '.join(f'{t} {v*100:+.0f}%' for t, v in pk.items())
+                       + f" | {sum(pk.values()) / max(1, len(pk)) * 100:+.1f}% |")
+        out += ['', 'One-day moves beyond 35% in these names: ' + (', '.join(f'{d} {t} {v*100:+.0f}%' for d, t, v in x['g_log']['jumps']) or 'none')]
     out += ['', 'Names without price history (trade as the benchmark): ' + ', '.join(
         f"{n}: {', '.join(x['missing']) or 'none'}" for n, x in r['indices'].items()),
             '', 'Paper research only; no InvestorAce rule reads this.']
@@ -95,6 +122,8 @@ def main():
         cash = irx.reindex(close.index).ffill().bfill()
         res, parts, today, first = run_one(close, cash, snaps, bench)
         r['indices'][name] = dict(benchmark=bench, start=first, res=res, parts=parts, today=today, missing=missing)
+        if key in ('SPY', None):
+            r['indices'][name]['g_log'] = g_log(ns.with_proxies(close, snaps), snaps)
         r['end'] = str(close.index[-1].date())
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(r, indent=1, default=str))
