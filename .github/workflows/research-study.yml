@@ -116,4 +116,6 @@ jobs:
           git add -A -- backtests/
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "research study: results $(date -u +%F)"
+          # a push to the branch while the study ran would reject this one: put the results on top of it
+          git pull -q --rebase origin "${{ github.ref_name }}" || true
           git push origin "HEAD:refs/heads/${{ github.ref_name }}"

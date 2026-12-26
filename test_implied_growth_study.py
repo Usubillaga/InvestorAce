@@ -52,7 +52,7 @@ class ImpliedGrowthTest(unittest.TestCase):
         self.assertIsNone(ig.implied_growth(1e9, -1.0, 0.085))
 
     def test_report_row(self):
-        row = ig.analyse('X', facts(), 300.0)
+        row = ig.analyse('X', facts(), 300.0, 400e9)
         self.assertIn(row['verdict'], ('below', 'within', 'above'))
         self.assertIn('| X |', ig.report([row, dict(ticker='Y', problem='none')], '2026-12-26', '2026-09-30', '2026-12-24'))
 

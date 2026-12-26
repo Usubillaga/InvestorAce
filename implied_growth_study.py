@@ -183,25 +183,27 @@ def verdict(g, trends):
     return 'below' if g < min(t) - BAND else 'above' if g > max(t) + BAND else 'within'
 
 
-def analyse(ticker, facts, price):
+def analyse(ticker, facts, price, mcap_quote=None):
     fy = fcf_years(facts)
     ends = {k: ttm(durations(facts, TAGS[k])) for k in ('ocf', 'capex', 'sbc', 'rev')}
     if not ends['ocf'][0]:
         return dict(ticker=ticker, problem='no 10-K cash flow in SEC company facts')
     base = ends['ocf'][1] - (ends['capex'][1] or 0) - (ends['sbc'][1] or 0)
     sh, sh_date = shares_out(facts)
-    mcap = price * sh if price and sh else None
+    # market value from the quote service first (split-consistent, all share classes); SEC cover shares x price second
+    mcap = mcap_quote or (price * sh if price and sh else None)
     ft, fnote = fcf_trend(fy)
     rt = rev_trend(facts)
     imp = {f'{r:.3f}': implied_growth(mcap, base, r) for r in RATES} if mcap else {}
     g = imp.get(f'{RATE:.3f}')
     rp, rp_end = rpo(facts)
-    return dict(ticker=ticker, price=price, shares=sh, shares_date=sh_date, mcap=mcap, ttm_end=str(ends['ocf'][0]),
+    return dict(ticker=ticker, price=price, shares=sh, shares_date=sh_date, mcap=mcap,
+                mcap_source='quote' if mcap_quote else 'SEC cover shares x close', ttm_end=str(ends['ocf'][0]),
                 base_fcf=base, ttm_revenue=ends['rev'][1], fcf_yield=base / mcap if mcap else None,
                 implied=g, implied_by_rate=imp, fcf_trend=ft, fcf_trend_note=fnote, sales_trend=rt,
                 verdict=verdict(g, [ft, rt]), gap=(g - max(x for x in (ft, rt) if x is not None))
                 if g is not None and (ft is not None or rt is not None) else None,
-                contracted_years=rp / ends['rev'][1] if rp and ends['rev'][1] else None, rpo=rp, rpo_end=rp_end,
+                contracted_years=rp / ends['rev'][1] if rp and ends['rev'][1] and rp_end >= '2025-06-01' else None, rpo=rp, rpo_end=rp_end,
                 cyclical=ticker in CYCLICAL, fiscal_years=len(fy),
                 fcf_history={str(k): v for k, v in fy.items()})
 
@@ -221,8 +223,16 @@ def universe():
 def closes(tickers):
     import yfinance as yf
     data = yf.download(tickers, period='10d', auto_adjust=False, progress=False, threads=False)['Close']
-    return {t: float(data[t].dropna().iloc[-1]) for t in tickers if t in data and not data[t].dropna().empty}, \
-        str(data.index[-1].date())
+    px = {t: float(data[t].dropna().iloc[-1]) for t in tickers if t in data and not data[t].dropna().empty}
+    caps = {}
+    for t in tickers:
+        try:
+            cap = yf.Ticker(t).fast_info['market_cap']
+            if cap and cap > 0:
+                caps[t] = float(cap)
+        except Exception:  # noqa: BLE001 - falls back to SEC shares
+            pass
+    return px, caps, str(data.index[-1].date())
 
 
 def pct(x, nd=1):
@@ -235,19 +245,22 @@ def report(rows, asof, list_date, px_date):
              'Base FCF = TTM operating cash flow − capex − stock pay (SEC filings). Implied = yearly FCF growth for 10 '
              'years, then 2.5%, at 8.5% (7.5% / 9.5% beside). Trends from 10-K data. Verdict band ±2 points. '
              'Display only, not tested in advance (owner decision 26 Dec 2026); no model rule changes.', '',
-             '| Ticker | Base FCF | FCF yield | Implied 8.5% (7.5 / 9.5) | FCF trend | Sales trend | Verdict | Contracted | Note |',
-             '|---|---|---|---|---|---|---|---|---|']
+             '| Ticker | Market value | Base FCF | FCF yield | Implied 8.5% (7.5 / 9.5) | FCF trend | Sales trend | Verdict | Contracted | Note |',
+             '|---|---|---|---|---|---|---|---|---|---|']
     order = sorted(rows, key=lambda r: (r.get('gap') is None, -(r.get('gap') or 0)))
     for r in order:
         if r.get('problem'):
-            lines.append(f'| {r["ticker"]} | — | — | — | — | — | — | — | {r["problem"]} |')
+            lines.append(f'| {r["ticker"]} | — | — | — | — | — | — | — | — | {r["problem"]} |')
             continue
         ib = r['implied_by_rate']
         note = '; '.join(x for x in (('cyclical: trend crosses a cycle' if r['cyclical'] else ''),
                                        (r['fcf_trend_note'] or ''),
-                                       ('base FCF ≤ 0: no implied growth' if r['base_fcf'] <= 0 else '')) if x)
+                                       ('base FCF ≤ 0 after capex and stock pay: no implied growth' if r['base_fcf'] <= 0 else ''),
+                                       ('no market value' if not r['mcap'] else ''),
+                                       (f'TTM to {r["ttm_end"]}' if r['ttm_end'] < '2026-06-01' else '')) if x)
         cy = '—' if r['contracted_years'] is None else f'{r["contracted_years"]:.1f} yrs'
-        lines.append(f'| {r["ticker"]} | ${r["base_fcf"] / 1e9:,.1f}B | {pct(r["fcf_yield"])} | '
+        mv = '—' if not r['mcap'] else f'${r["mcap"] / 1e9:,.0f}B'
+        lines.append(f'| {r["ticker"]} | {mv} | ${r["base_fcf"] / 1e9:,.1f}B | {pct(r["fcf_yield"])} | '
                      f'{pct(r["implied"])} ({pct(ib.get("0.075"))} / {pct(ib.get("0.095"))}) | {pct(r["fcf_trend"])} | '
                      f'{pct(r["sales_trend"])} | {r["verdict"] or "—"} | '
                      f'{cy} | {note} |')
@@ -264,7 +277,7 @@ def main():
     list_date, tickers = universe()
     cik = {v['ticker'].upper(): int(v['cik_str'])
            for v in get_json('https://www.sec.gov/files/company_tickers.json').values()}
-    prices, px_date = closes(tickers)
+    prices, caps, px_date = closes(tickers)
     rows = []
     for t in tickers:
         if t not in cik:
@@ -272,7 +285,7 @@ def main():
             continue
         try:
             facts = get_json(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]:010d}.json')
-            rows.append(analyse(t, facts, prices.get(t)))
+            rows.append(analyse(t, facts, prices.get(t), caps.get(t)))
         except Exception as exc:  # noqa: BLE001 - one bad company must not stop the table
             rows.append(dict(ticker=t, problem=f'{type(exc).__name__}: {exc}'[:120]))
         time.sleep(0.2)
