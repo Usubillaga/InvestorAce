@@ -3,7 +3,7 @@
  "entries": {
   "ADBE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ADBE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -282,7 +282,7 @@
   },
   "ASML.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ASML.AS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -569,7 +569,7 @@
   },
   "RIVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "RIVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -1197,6 +1197,7 @@
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
+    "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/",
     "https://www.sec.gov/Archives/edgar/data/1718227/000162828026075744/"
    ],
    "last_earnings": "2026-11-19",
@@ -1366,12 +1367,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.2899998,
-    "days_to_cover": 3.08,
-    "shares": 22535240.0,
-    "prior_month_shares": 26242468.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -14.126826790833846,
+    "pct_float": 2.9899999999999998,
+    "days_to_cover": 2.15,
+    "shares": 20460741.0,
+    "prior_month_shares": 22161030.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -7.672427680482363,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -1495,6 +1496,8 @@
     "https://finance.yahoo.com/quote/CRM/financials/",
     "https://finance.yahoo.com/quote/CRM/balance-sheet/",
     "https://finance.yahoo.com/quote/CRM/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
+    "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
     "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
     "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
     "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
@@ -1989,6 +1992,8 @@
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/",
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/"
    ],
    "last_earnings": "2026-11-17",
@@ -1998,7 +2003,7 @@
   },
   "SPGI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SPGI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2155,12 +2160,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.8800000999999997,
-    "days_to_cover": 5.81,
-    "shares": 8359082.0,
-    "prior_month_shares": 4408090.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 89.6304748768741,
+    "pct_float": 2.5999999,
+    "days_to_cover": 5.2,
+    "shares": 7547176.0,
+    "prior_month_shares": 4281130.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 76.28934416847888,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -2295,7 +2300,7 @@
   },
   "SAN.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SAN.PA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2582,7 +2587,7 @@
   },
   "APP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "APP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -2906,12 +2911,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.11,
-    "days_to_cover": 2.13,
-    "shares": 17129959.0,
-    "prior_month_shares": 19058208.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -10.117682627873513,
+    "pct_float": 1.27,
+    "days_to_cover": 2.82,
+    "shares": 19663094.0,
+    "prior_month_shares": 18702568.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 5.1357973942401935,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -3089,6 +3094,8 @@
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/",
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/",
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/",
+    "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/",
+    "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/",
     "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/"
    ],
    "last_earnings": "2026-10-21",
@@ -3098,7 +3105,7 @@
   },
   "WKL.AS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "WKL.AS",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3357,7 +3364,7 @@
   },
   "MC.PA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MC.PA",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -3616,7 +3623,7 @@
   },
   "UBER": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "UBER",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -3773,12 +3780,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.25,
-    "days_to_cover": 2.28,
-    "shares": 44157752.0,
-    "prior_month_shares": 45282186.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -2.483170755051445,
+    "pct_float": 2.2800000000000002,
+    "days_to_cover": 2.13,
+    "shares": 44891269.0,
+    "prior_month_shares": 46585636.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -3.6371017881992596,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -4251,6 +4258,7 @@
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
+    "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
     "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/"
    ],
    "last_earnings": "2026-12-09",
@@ -4260,7 +4268,7 @@
   },
   "ONON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ONON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4420,12 +4428,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 8.9099996,
-    "days_to_cover": 2.21,
-    "shares": 22400076.0,
-    "prior_month_shares": 29256251.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -23.43490627011643,
+    "pct_float": 9.950000000000001,
+    "days_to_cover": 3.48,
+    "shares": 25036824.0,
+    "prior_month_shares": 24762153.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 1.1092371491283393,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -4547,7 +4555,7 @@
   },
   "PFE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PFE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -4732,12 +4740,12 @@
    "quote_observed_at": "2026-12-24T18:01:35+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.8399997999999997,
-    "days_to_cover": 4.36,
-    "shares": 162031793.0,
-    "prior_month_shares": 134422620.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 20.53908263356272,
+    "pct_float": 2.97,
+    "days_to_cover": 4.94,
+    "shares": 169525926.0,
+    "prior_month_shares": 147619687.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 14.839646015507402,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -4867,7 +4875,7 @@
   },
   "ROL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ROL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -5024,12 +5032,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 7.8,
-    "days_to_cover": 3.98,
-    "shares": 22623283.0,
-    "prior_month_shares": 26817244.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -15.639045533538043,
+    "pct_float": 8.61,
+    "days_to_cover": 5.52,
+    "shares": 24969998.0,
+    "prior_month_shares": 23333231.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 7.014746478959566,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -5551,6 +5559,8 @@
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
+    "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/",
+    "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/",
     "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/"
    ],
    "last_earnings": "2026-12-08",
@@ -5745,12 +5755,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 12.2,
-    "days_to_cover": 5.18,
-    "shares": 37266741.0,
-    "prior_month_shares": 36389929.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 2.4094908236836687,
+    "pct_float": 13.74,
+    "days_to_cover": 3.97,
+    "shares": 41978571.0,
+    "prior_month_shares": 35151400.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 19.42218802096076,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -5962,6 +5972,8 @@
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/",
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/",
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/",
+    "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/",
+    "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/",
     "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/"
    ],
    "last_earnings": "2026-12-10",
@@ -5975,7 +5987,7 @@
   },
   "MSFT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MSFT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6151,7 +6163,7 @@
    "shares_basis": "SEC_COVER_PAGE",
    "shares_asof": "2026-10-22",
    "revenue_growth_pct": 17.788686799846666,
-   "share_change_pct": -0.07699527634038583,
+   "share_change_pct": -0.09629408426985453,
    "annual_fcf_growth_pct": -6.457108544776635,
    "revenue_growth_periods": [
     "2026-06-30",
@@ -6264,7 +6276,7 @@
   },
   "AAPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AAPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6588,12 +6600,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.38,
-    "days_to_cover": 2.89,
-    "shares": 59045188.0,
-    "prior_month_shares": 47240965.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 24.987260526960032,
+    "pct_float": 1.2999999,
+    "days_to_cover": 2.74,
+    "shares": 55377168.0,
+    "prior_month_shares": 59831289.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -7.444467726576976,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -6765,6 +6777,8 @@
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/",
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
+    "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/",
+    "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/",
     "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/"
    ],
    "last_earnings": "2026-10-27",
@@ -6776,7 +6790,7 @@
   },
   "CVX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CVX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -6933,12 +6947,12 @@
    "quote_observed_at": "2026-12-24T18:02:37+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.4099999,
-    "days_to_cover": 3.06,
-    "shares": 27324086.0,
-    "prior_month_shares": 26190072.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 4.329938459122973,
+    "pct_float": 1.3300001000000001,
+    "days_to_cover": 3.21,
+    "shares": 25869427.0,
+    "prior_month_shares": 23059152.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 12.187243485796873,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -7381,6 +7395,7 @@
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+    "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
     "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/"
    ],
    "last_earnings": "2026-11-12",
@@ -7572,12 +7587,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 6.260000000000001,
-    "days_to_cover": 4.65,
-    "shares": 3184206.0,
-    "prior_month_shares": 3021990.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 5.367853632871045,
+    "pct_float": 6.36,
+    "days_to_cover": 3.7,
+    "shares": 3233435.0,
+    "prior_month_shares": 3220836.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 0.3911717330531639,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -7800,6 +7815,8 @@
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/",
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/",
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/",
+    "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/",
+    "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/",
     "https://www.sec.gov/Archives/edgar/data/1412408/000141240826000276/"
    ],
    "last_earnings": "2026-12-02",
@@ -7811,7 +7828,7 @@
   },
   "RCAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "RCAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8472,6 +8489,8 @@
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/",
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/",
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/",
+    "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/",
+    "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/",
     "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/"
    ],
    "last_earnings": "2026-11-24",
@@ -8588,7 +8607,7 @@
   },
   "GILD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GILD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -8877,7 +8896,7 @@
   },
   "AG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9038,11 +9057,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
-    "days_to_cover": 2.06,
-    "shares": 31392514.0,
-    "prior_month_shares": 27681036.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 13.408016954278734,
+    "days_to_cover": 2.32,
+    "shares": 34594666.0,
+    "prior_month_shares": 32196859.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 7.447332051862565,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -9172,7 +9191,7 @@
   },
   "BABA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BABA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -9333,11 +9352,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 1.67,
-    "days_to_cover": 3.01,
-    "shares": 40910924.0,
-    "prior_month_shares": 37472127.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 9.176946374034234,
+    "days_to_cover": 3.61,
+    "shares": 40858270.0,
+    "prior_month_shares": 40071767.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 1.962736008122623,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
@@ -9463,7 +9482,7 @@
   },
   "BYRN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BYRN",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -9747,7 +9766,7 @@
   },
   "FSLR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "FSLR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10046,7 +10065,7 @@
   },
   "SITE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SITE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10206,12 +10225,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 11.05,
-    "days_to_cover": 3.46,
-    "shares": 4181408.0,
-    "prior_month_shares": 3539772.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 18.12647820255089,
+    "pct_float": 8.3100006,
+    "days_to_cover": 2.8,
+    "shares": 3145245.0,
+    "prior_month_shares": 2769163.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 13.58107124788248,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -10333,7 +10352,7 @@
   },
   "TSLA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TSLA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10633,7 +10652,7 @@
   },
   "PG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -10790,12 +10809,12 @@
    "quote_observed_at": "2026-12-24T18:01:07+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.21,
-    "days_to_cover": 2.83,
-    "shares": 27972795.0,
-    "prior_month_shares": 22369376.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 25.049509651051505,
+    "pct_float": 1.3599999999999999,
+    "days_to_cover": 3.51,
+    "shares": 31589919.0,
+    "prior_month_shares": 27351140.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 15.49763190857858,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -10922,7 +10941,7 @@
   },
   "CSGP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CSGP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11221,7 +11240,7 @@
   },
   "OXY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "OXY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11380,10 +11399,10 @@
    "short_interest": {
     "pct_float": 0.01,
     "days_to_cover": 0.01,
-    "shares": 109144.0,
-    "prior_month_shares": 121011.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -9.80654651230054,
+    "shares": 109577.0,
+    "prior_month_shares": 109013.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 0.5173694880427071,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -11521,7 +11540,7 @@
   },
   "SPCX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SPCX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -11759,7 +11778,7 @@
   },
   "REP.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "REP.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12038,7 +12057,7 @@
   },
   "AWK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AWK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12195,12 +12214,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 10.5900005,
-    "days_to_cover": 7.57,
-    "shares": 16435430.0,
-    "prior_month_shares": 16225581.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 1.2933219463759027,
+    "pct_float": 10.229999600000001,
+    "days_to_cover": 7.62,
+    "shares": 15870175.0,
+    "prior_month_shares": 18377356.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -13.642773204154068,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -12724,6 +12743,8 @@
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/",
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/",
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/",
+    "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/",
+    "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/",
     "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/"
    ],
    "last_earnings": "2026-12-01",
@@ -12735,7 +12756,7 @@
   },
   "AR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -12892,12 +12913,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.9600000000000004,
-    "days_to_cover": 3.31,
-    "shares": 11641041.0,
-    "prior_month_shares": 12213731.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -4.688903005969269,
+    "pct_float": 4.0700004,
+    "days_to_cover": 3.37,
+    "shares": 11964175.0,
+    "prior_month_shares": 11382177.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 5.113239760724153,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -13035,7 +13056,7 @@
   },
   "DVN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "DVN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13192,12 +13213,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.2800000000000002,
-    "days_to_cover": 1.87,
-    "shares": 24831171.0,
-    "prior_month_shares": 26778876.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -7.273288841548087,
+    "pct_float": 2.7199999999999998,
+    "days_to_cover": 2.22,
+    "shares": 29588971.0,
+    "prior_month_shares": 25753104.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 14.894775402607774,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -13334,7 +13355,7 @@
   },
   "CNX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CNX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13494,12 +13515,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 17.860001,
-    "days_to_cover": 10.28,
-    "shares": 18060737.0,
-    "prior_month_shares": 17386267.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 3.8793261371173005,
+    "pct_float": 16.389999,
+    "days_to_cover": 9.13,
+    "shares": 16577304.0,
+    "prior_month_shares": 17621300.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -5.92462531141289,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -13629,7 +13650,7 @@
   },
   "MRNA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MRNA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -13921,7 +13942,7 @@
   },
   "BNTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BNTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14216,7 +14237,7 @@
   },
   "INTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "INTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14503,7 +14524,7 @@
   },
   "CRWV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CRWV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -14788,7 +14809,7 @@
   },
   "NBIS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "NBIS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15108,7 +15129,7 @@
   },
   "OPEN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "OPEN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15437,12 +15458,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 0.029999999000000003,
-    "days_to_cover": 0.03,
-    "shares": 218769.0,
-    "prior_month_shares": 90459.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 141.8432660100156,
+    "pct_float": 0.02,
+    "days_to_cover": 0.02,
+    "shares": 174195.0,
+    "prior_month_shares": 138270.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 25.981774788457358,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -15614,6 +15635,8 @@
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/",
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/",
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/",
+    "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/",
+    "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/",
     "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/"
    ],
    "last_earnings": null,
@@ -15623,7 +15646,7 @@
   },
   "TEM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TEM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -15949,7 +15972,7 @@
   },
   "ISRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ISRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16242,7 +16265,7 @@
   },
   "VST": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "VST",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16399,12 +16422,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.1300000000000003,
-    "days_to_cover": 1.43,
-    "shares": 9185153.0,
-    "prior_month_shares": 10349565.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -11.25083034890838,
+    "pct_float": 3.1,
+    "days_to_cover": 1.96,
+    "shares": 9092251.0,
+    "prior_month_shares": 9273289.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -1.9522523238518663,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -16539,7 +16562,7 @@
   },
   "SE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16699,12 +16722,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.15,
-    "days_to_cover": 1.39,
-    "shares": 10334640.0,
-    "prior_month_shares": 8550022.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 20.872671438740163,
+    "pct_float": 3.6799999999999997,
+    "days_to_cover": 2.22,
+    "shares": 12067363.0,
+    "prior_month_shares": 11440872.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 5.475902536100397,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -16826,7 +16849,7 @@
   },
   "UNH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "UNH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -16983,12 +17006,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.55,
-    "days_to_cover": 1.65,
-    "shares": 12428497.0,
-    "prior_month_shares": 13963759.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -10.994618282942293,
+    "pct_float": 1.67,
+    "days_to_cover": 1.64,
+    "shares": 13438209.0,
+    "prior_month_shares": 12950507.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 3.76589117321815,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -17123,7 +17146,7 @@
   },
   "CMCSA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CMCSA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17423,7 +17446,7 @@
   },
   "NVO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "NVO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -17583,12 +17606,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.17999995,
-    "days_to_cover": 2.83,
-    "shares": 37353098.0,
-    "prior_month_shares": 38286865.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -2.438870354101852,
+    "pct_float": 1.23000005,
+    "days_to_cover": 3.4,
+    "shares": 38786475.0,
+    "prior_month_shares": 40322273.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -3.8088080996822815,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -17710,7 +17733,7 @@
   },
   "META": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "META",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18166,12 +18189,12 @@
    "quote_observed_at": "2026-12-24T18:02:28+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.4199998999999999,
-    "days_to_cover": 2.12,
-    "shares": 24212630.0,
-    "prior_month_shares": 21133406.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 14.570410467673778,
+    "pct_float": 1.8499999999999999,
+    "days_to_cover": 2.38,
+    "shares": 31569276.0,
+    "prior_month_shares": 21779307.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 44.950782869262085,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
@@ -18328,6 +18351,7 @@
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
+    "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/",
     "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/"
    ],
    "last_earnings": "2026-11-17",
@@ -18337,7 +18361,7 @@
   },
   "PEP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PEP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18632,7 +18656,7 @@
   },
   "BSX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-24T23:36:30.381990+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BSX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -18814,12 +18838,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.15,
-    "days_to_cover": 1.88,
-    "shares": 31172737.0,
-    "prior_month_shares": 35113858.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -11.22383362147218,
+    "pct_float": 2.4,
+    "days_to_cover": 2.45,
+    "shares": 34744571.0,
+    "prior_month_shares": 31041636.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 11.928929905627395,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -18945,8 +18969,6 @@
     "https://finance.yahoo.com/quote/BSX/balance-sheet/",
     "https://finance.yahoo.com/quote/BSX/key-statistics/",
     "https://www.sec.gov/Archives/edgar/data/885725/000088572526000010/",
-    "https://www.sec.gov/Archives/edgar/data/885725/000088572526000070/",
-    "https://www.sec.gov/Archives/edgar/data/885725/000088572526000010/",
     "https://www.sec.gov/Archives/edgar/data/885725/000088572526000070/"
    ],
    "last_earnings": "2026-10-28",
@@ -18958,7 +18980,7 @@
   },
   "WIX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "WIX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19245,7 +19267,7 @@
   },
   "GRAB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GRAB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19540,7 +19562,7 @@
   },
   "NOW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "NOW",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19697,12 +19719,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.5,
-    "days_to_cover": 1.47,
-    "shares": 25929949.0,
-    "prior_month_shares": 27126589.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -4.411317619034227,
+    "pct_float": 2.3699999,
+    "days_to_cover": 1.31,
+    "shares": 24577180.0,
+    "prior_month_shares": 25113189.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -2.1343725004418945,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -19839,7 +19861,7 @@
   },
   "MCD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MCD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -19996,12 +20018,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.7500000000000002,
-    "days_to_cover": 1.98,
-    "shares": 11055268.0,
-    "prior_month_shares": 11654270.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -5.1397642237566155,
+    "pct_float": 2.09,
+    "days_to_cover": 2.99,
+    "shares": 13193487.0,
+    "prior_month_shares": 12037272.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 9.605290966258796,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -20131,7 +20153,7 @@
   },
   "TTD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TTD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20432,7 +20454,7 @@
   },
   "NKE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "NKE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -20589,12 +20611,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 8.9899994,
-    "days_to_cover": 3.3,
-    "shares": 85961677.0,
-    "prior_month_shares": 92915888.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -7.484415367154429,
+    "pct_float": 8.229999000000001,
+    "days_to_cover": 3.08,
+    "shares": 78625986.0,
+    "prior_month_shares": 82290318.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -4.45293211772495,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -20733,7 +20755,7 @@
   },
   "ZTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ZTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -20890,12 +20912,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.83,
-    "days_to_cover": 2.81,
-    "shares": 13713096.0,
-    "prior_month_shares": 16722420.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -17.99574463504684,
+    "pct_float": 3.9100002000000003,
+    "days_to_cover": 3.09,
+    "shares": 14019547.0,
+    "prior_month_shares": 15240832.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -8.013243633943345,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -21025,7 +21047,7 @@
   },
   "IBST.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "IBST.L",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -21284,7 +21306,7 @@
   },
   "NFLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "NFLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21584,7 +21606,7 @@
   },
   "AMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -21879,7 +21901,7 @@
   },
   "GOOGL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GOOGL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22171,7 +22193,7 @@
   },
   "INTU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "INTU",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -22468,7 +22490,7 @@
   },
   "CLX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CLX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -22628,12 +22650,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 8.2100004,
-    "days_to_cover": 2.43,
-    "shares": 8632736.0,
-    "prior_month_shares": 10822721.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -20.235068426877124,
+    "pct_float": 8.59,
+    "days_to_cover": 4.19,
+    "shares": 9036156.0,
+    "prior_month_shares": 9473828.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -4.619800992798262,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -22920,12 +22942,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 9.520000000000001,
-    "days_to_cover": 4.55,
-    "shares": 39125056.0,
-    "prior_month_shares": 37485250.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 4.374536651082761,
+    "pct_float": 10.17,
+    "days_to_cover": 4.52,
+    "shares": 41798487.0,
+    "prior_month_shares": 39202619.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 6.621669843027589,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -23107,6 +23129,8 @@
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/",
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/",
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/",
+    "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/",
+    "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/",
     "https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/"
    ],
    "last_earnings": "2026-12-17",
@@ -23118,7 +23142,7 @@
   },
   "O": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "O",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -23275,12 +23299,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 4.4099998000000005,
-    "days_to_cover": 5.4,
-    "shares": 36847012.0,
-    "prior_month_shares": 42281565.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -12.853244670579244,
+    "pct_float": 4.1100003,
+    "days_to_cover": 5.48,
+    "shares": 34369838.0,
+    "prior_month_shares": 45676484.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -24.753757316346856,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -23576,12 +23600,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 28.660000000000004,
-    "days_to_cover": 7.5,
-    "shares": 3003306.0,
-    "prior_month_shares": 2713102.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 10.696391068231126,
+    "pct_float": 38.22,
+    "days_to_cover": 5.14,
+    "shares": 3909381.0,
+    "prior_month_shares": 2654821.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 47.25591668892177,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -23804,6 +23828,8 @@
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926012501/",
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926039303/",
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926012501/",
+    "https://www.sec.gov/Archives/edgar/data/1113809/000143774926039303/",
+    "https://www.sec.gov/Archives/edgar/data/1113809/000143774926012501/",
     "https://www.sec.gov/Archives/edgar/data/1113809/000143774926039303/"
    ],
    "last_earnings": "2026-12-03",
@@ -23816,7 +23842,7 @@
   },
   "BKNG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BKNG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24113,7 +24139,7 @@
   },
   "MO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24270,12 +24296,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.26,
-    "days_to_cover": 4.42,
-    "shares": 37579710.0,
-    "prior_month_shares": 40483939.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -7.173780693622723,
+    "pct_float": 2.41,
+    "days_to_cover": 5.24,
+    "shares": 40007735.0,
+    "prior_month_shares": 39568194.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 1.1108442300904686,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -24410,7 +24436,7 @@
   },
   "SMCI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SMCI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24702,7 +24728,7 @@
   },
   "CEG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CEG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -24997,7 +25023,7 @@
   },
   "CSCO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CSCO",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -25284,7 +25310,7 @@
   },
   "HIMS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "HIMS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25441,12 +25467,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 27.939999999999998,
-    "days_to_cover": 3.32,
-    "shares": 54535687.0,
-    "prior_month_shares": 51657110.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 5.572470082046799,
+    "pct_float": 29.049999999999997,
+    "days_to_cover": 5.02,
+    "shares": 56710263.0,
+    "prior_month_shares": 52253049.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 8.530055346626764,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -25585,7 +25611,7 @@
   },
   "MNDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MNDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -25880,7 +25906,7 @@
   },
   "NRG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "NRG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26037,12 +26063,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.95,
-    "days_to_cover": 1.53,
-    "shares": 6210592.0,
-    "prior_month_shares": 5829751.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 6.532714690558827,
+    "pct_float": 4.099999700000001,
+    "days_to_cover": 1.78,
+    "shares": 6444737.0,
+    "prior_month_shares": 5979419.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 7.7819935348233615,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -26179,7 +26205,7 @@
   },
   "TTWO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TTWO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26479,7 +26505,7 @@
   },
   "B": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "B",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -26640,11 +26666,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
-    "days_to_cover": 2.42,
-    "shares": 27148441.0,
-    "prior_month_shares": 17676308.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 53.58660303950349,
+    "days_to_cover": 1.45,
+    "shares": 18865541.0,
+    "prior_month_shares": 16388839.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 15.112126002336112,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -26930,12 +26956,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 9.3100004,
-    "days_to_cover": 2.05,
-    "shares": 54622996.0,
-    "prior_month_shares": 50977459.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 7.151272486924065,
+    "pct_float": 10.6400006,
+    "days_to_cover": 2.63,
+    "shares": 62414103.0,
+    "prior_month_shares": 44998532.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 38.70253145147047,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -27130,6 +27156,8 @@
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/",
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/",
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/",
+    "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/",
+    "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000004/",
     "https://www.sec.gov/Archives/edgar/data/1755672/000175567226000035/"
    ],
    "last_earnings": "2026-11-11",
@@ -27141,7 +27169,7 @@
   },
   "FNV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "FNV",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27302,11 +27330,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
-    "days_to_cover": 5.45,
-    "shares": 4312249.0,
-    "prior_month_shares": 4463427.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -3.387038703668732,
+    "days_to_cover": 6.35,
+    "shares": 4816344.0,
+    "prior_month_shares": 3957751.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 21.69396205066969,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -27436,7 +27464,7 @@
   },
   "FICO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "FICO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27593,12 +27621,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 13.99,
-    "days_to_cover": 3.95,
-    "shares": 2478117.0,
-    "prior_month_shares": 2531656.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -2.1147817870990404,
+    "pct_float": 13.459999999999999,
+    "days_to_cover": 4.4,
+    "shares": 2383872.0,
+    "prior_month_shares": 2395603.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -0.48968881738752357,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -27734,7 +27762,7 @@
   },
   "GDDY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GDDY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -27891,12 +27919,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 5.48,
-    "days_to_cover": 3.09,
-    "shares": 4782466.0,
-    "prior_month_shares": 6324820.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -24.38573745972218,
+    "pct_float": 11.229999,
+    "days_to_cover": 3.27,
+    "shares": 8957335.0,
+    "prior_month_shares": 5485164.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 63.301133749145876,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -28417,6 +28445,8 @@
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000017/",
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000083/",
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000017/",
+    "https://www.sec.gov/Archives/edgar/data/849399/000084939926000083/",
+    "https://www.sec.gov/Archives/edgar/data/849399/000084939926000017/",
     "https://www.sec.gov/Archives/edgar/data/849399/000084939926000083/"
    ],
    "last_earnings": "2026-10-28",
@@ -28793,6 +28823,8 @@
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
+    "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
+    "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
     "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/"
    ],
    "last_earnings": "2026-12-17",
@@ -28802,7 +28834,7 @@
   },
   "TPR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TPR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -28962,12 +28994,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 8.58,
-    "days_to_cover": 5.64,
-    "shares": 16792033.0,
-    "prior_month_shares": 16838176.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -0.27403799556436903,
+    "pct_float": 8.55,
+    "days_to_cover": 6.76,
+    "shares": 16729962.0,
+    "prior_month_shares": 16926032.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -1.1583931780348777,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -29097,7 +29129,7 @@
   },
   "ALM.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ALM.MC",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -29376,7 +29408,7 @@
   },
   "ELE.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ELE.MC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29663,7 +29695,7 @@
   },
   "LMT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "LMT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -29823,12 +29855,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.6500000000000001,
-    "days_to_cover": 2.38,
-    "shares": 3192758.0,
-    "prior_month_shares": 2905516.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 9.886092521947898,
+    "pct_float": 1.6099999999999999,
+    "days_to_cover": 2.84,
+    "shares": 3124779.0,
+    "prior_month_shares": 2830967.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 10.378503175769982,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -29958,7 +29990,7 @@
   },
   "OKLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "OKLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30118,12 +30150,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 20.79,
-    "days_to_cover": 3.34,
-    "shares": 36017354.0,
-    "prior_month_shares": 37873964.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -4.9020746811714755,
+    "pct_float": 21.100001,
+    "days_to_cover": 4.47,
+    "shares": 36553058.0,
+    "prior_month_shares": 40467978.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -9.674118138544008,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -30253,7 +30285,7 @@
   },
   "TEAM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TEAM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30554,7 +30586,7 @@
   },
   "ALC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ALC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -30715,11 +30747,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": null,
-    "days_to_cover": 4.91,
-    "shares": 15019482.0,
-    "prior_month_shares": 18446259.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -18.577083841227648,
+    "days_to_cover": 5.96,
+    "shares": 14049290.0,
+    "prior_month_shares": 17952843.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -21.74336955990759,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
@@ -30845,7 +30877,7 @@
   },
   "CAE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CAE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31140,7 +31172,7 @@
   },
   "DLO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "DLO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -31592,12 +31624,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 10.97,
-    "days_to_cover": 3.99,
-    "shares": 2863678.0,
-    "prior_month_shares": 2547198.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 12.424632871099938,
+    "pct_float": 11.89,
+    "days_to_cover": 5.3,
+    "shares": 3103685.0,
+    "prior_month_shares": 2687431.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 15.488918599212397,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -31792,6 +31824,8 @@
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026036900/",
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026073034/",
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026036900/",
+    "https://www.sec.gov/Archives/edgar/data/1289308/000162828026073034/",
+    "https://www.sec.gov/Archives/edgar/data/1289308/000162828026036900/",
     "https://www.sec.gov/Archives/edgar/data/1289308/000162828026073034/"
    ],
    "last_earnings": "2026-11-11",
@@ -31803,7 +31837,7 @@
   },
   "GIB-A.TO": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GIB-A.TO",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32090,7 +32124,7 @@
   },
   "INMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "INMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32542,12 +32576,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 19.459999,
-    "days_to_cover": 4.7,
-    "shares": 10831610.0,
-    "prior_month_shares": 8117231.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 33.43971608052057,
+    "pct_float": 18.43,
+    "days_to_cover": 5.99,
+    "shares": 10253288.0,
+    "prior_month_shares": 9449601.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 8.504983437925052,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -32750,6 +32784,8 @@
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000013/",
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/",
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000013/",
+    "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/",
+    "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000013/",
     "https://www.sec.gov/Archives/edgar/data/1670592/000167059226000044/"
    ],
    "last_earnings": "2026-11-12",
@@ -32762,7 +32798,7 @@
   },
   "CAT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CAT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -32919,12 +32955,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.52,
-    "days_to_cover": 2.55,
-    "shares": 10332744.0,
-    "prior_month_shares": 8186379.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 26.218734803262844,
+    "pct_float": 2.5799999000000002,
+    "days_to_cover": 3.09,
+    "shares": 10565863.0,
+    "prior_month_shares": 10154238.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 4.053726138780678,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -33377,6 +33413,8 @@
     "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/",
     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000013/",
     "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/",
+    "https://www.sec.gov/Archives/edgar/data/723531/000072353126000013/",
+    "https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/",
     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000013/"
    ],
    "last_earnings": "2026-12-22",
@@ -33386,7 +33424,7 @@
   },
   "SSD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SSD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33543,12 +33581,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 4.61,
-    "days_to_cover": 5.01,
-    "shares": 1667407.0,
-    "prior_month_shares": 1606888.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 3.7662239060842984,
+    "pct_float": 4.42,
+    "days_to_cover": 4.95,
+    "shares": 1600774.0,
+    "prior_month_shares": 1507779.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 6.167681072624043,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -33683,7 +33721,7 @@
   },
   "PTC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PTC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -33981,7 +34019,7 @@
   },
   "CPAY": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CPAY",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34163,12 +34201,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 5.8999999999999995,
-    "days_to_cover": 6.83,
-    "shares": 3624665.0,
-    "prior_month_shares": 3575249.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 1.3821694656791728,
+    "pct_float": 5.8500000000000005,
+    "days_to_cover": 6.89,
+    "shares": 3596418.0,
+    "prior_month_shares": 3844776.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -6.4596220950193235,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -34305,7 +34343,7 @@
   },
   "SSNC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SSNC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34594,7 +34632,7 @@
   },
   "RMD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "RMD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -34751,12 +34789,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 9.659999599999999,
-    "days_to_cover": 7.95,
-    "shares": 11609452.0,
-    "prior_month_shares": 10471435.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 10.867822796016014,
+    "pct_float": 9.8500006,
+    "days_to_cover": 11.02,
+    "shares": 11839130.0,
+    "prior_month_shares": 12647282.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -6.389926309858518,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -35276,6 +35314,8 @@
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/",
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/",
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/",
+    "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/",
+    "https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/",
     "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483827/"
    ],
    "last_earnings": "2026-12-01",
@@ -35285,7 +35325,7 @@
   },
   "ROK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ROK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35442,12 +35482,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.74,
-    "days_to_cover": 3.05,
-    "shares": 3591179.0,
-    "prior_month_shares": 3614964.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -0.6579595260146398,
+    "pct_float": 3.2899998,
+    "days_to_cover": 3.03,
+    "shares": 3157907.0,
+    "prior_month_shares": 3128103.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 0.9527819256591075,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -35575,7 +35615,7 @@
   },
   "VOW3.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "VOW3.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -35891,7 +35931,7 @@
   },
   "MKC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MKC",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -36050,10 +36090,10 @@
    "short_interest": {
     "pct_float": null,
     "days_to_cover": 0.0,
-    "shares": 2025.0,
-    "prior_month_shares": 2455.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -17.515274949083505,
+    "shares": 1405.0,
+    "prior_month_shares": 1829.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -23.182066703116455,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -36174,7 +36214,7 @@
   },
   "ANT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ANT",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -36379,7 +36419,7 @@
   },
   "MELI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MELI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36703,7 +36743,7 @@
   },
   "ADT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ADT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -36860,12 +36900,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.79,
-    "days_to_cover": 0.36,
-    "shares": 8248241.0,
-    "prior_month_shares": 20797743.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -60.34069177602589,
+    "pct_float": 2.2399999999999998,
+    "days_to_cover": 0.58,
+    "shares": 10343908.0,
+    "prior_month_shares": 11242975.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -7.9967001616565,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -37003,7 +37043,7 @@
   },
   "ALLE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ALLE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -37161,11 +37201,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 2.7,
-    "days_to_cover": 2.62,
-    "shares": 2266048.0,
-    "prior_month_shares": 2489022.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -8.958297676758175,
+    "days_to_cover": 2.75,
+    "shares": 2272671.0,
+    "prior_month_shares": 2297416.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -1.0770796407790328,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -37457,12 +37497,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 6.0599998,
-    "days_to_cover": 3.09,
-    "shares": 6025802.0,
-    "prior_month_shares": 12103491.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -50.214347249070535,
+    "pct_float": 5.2199997,
+    "days_to_cover": 3.05,
+    "shares": 5186042.0,
+    "prior_month_shares": 9027163.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -42.55069948332605,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -37684,6 +37724,8 @@
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026007648/",
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026070789/",
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026007648/",
+    "https://www.sec.gov/Archives/edgar/data/1786842/000162828026070789/",
+    "https://www.sec.gov/Archives/edgar/data/1786842/000162828026007648/",
     "https://www.sec.gov/Archives/edgar/data/1786842/000162828026070789/"
    ],
    "last_earnings": "2026-11-05",
@@ -37693,7 +37735,7 @@
   },
   "VIS.MC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "VIS.MC",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -37944,7 +37986,7 @@
   },
   "JD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "JD",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38243,7 +38285,7 @@
   },
   "BIDU": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BIDU",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38530,7 +38572,7 @@
   },
   "FPS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "FPS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -38662,12 +38704,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 9.43,
-    "days_to_cover": 1.7,
-    "shares": 18036317.0,
-    "prior_month_shares": 13762828.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 31.050951156259465,
+    "pct_float": 8.180001,
+    "days_to_cover": 1.93,
+    "shares": 15634718.0,
+    "prior_month_shares": 17519529.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -10.758342875541915,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -38930,12 +38972,12 @@
    "quote_observed_at": "2026-12-24T18:02:00+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.5999999,
-    "days_to_cover": 1.31,
-    "shares": 51259257.0,
-    "prior_month_shares": 46405138.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 10.460305063633246,
+    "pct_float": 2.7999999,
+    "days_to_cover": 1.53,
+    "shares": 55258790.0,
+    "prior_month_shares": 52367533.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 5.52108689175792,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -39060,6 +39102,8 @@
     "https://finance.yahoo.com/quote/ORCL/financials/",
     "https://finance.yahoo.com/quote/ORCL/balance-sheet/",
     "https://finance.yahoo.com/quote/ORCL/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/",
     "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
     "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/",
     "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
@@ -39512,6 +39556,8 @@
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/",
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/",
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/",
+    "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/",
+    "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/",
     "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/"
    ],
    "last_earnings": null,
@@ -39524,7 +39570,7 @@
   },
   "APLD": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "APLD",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -39849,7 +39895,7 @@
   },
   "COHR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "COHR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40006,12 +40052,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 5.9699997,
-    "days_to_cover": 1.08,
-    "shares": 11727807.0,
-    "prior_month_shares": 10021335.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 17.028389930084174,
+    "pct_float": 6.43,
+    "days_to_cover": 1.48,
+    "shares": 12631485.0,
+    "prior_month_shares": 11808878.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 6.966004729661868,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -40141,7 +40187,7 @@
   },
   "AMGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AMGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40438,7 +40484,7 @@
   },
   "ASTS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "ASTS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40739,7 +40785,7 @@
   },
   "AWR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AWR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -40899,12 +40945,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.93,
-    "days_to_cover": 3.79,
-    "shares": 821999.0,
-    "prior_month_shares": 878857.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -6.469539413124092,
+    "pct_float": 3.37,
+    "days_to_cover": 3.94,
+    "shares": 944069.0,
+    "prior_month_shares": 873393.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 8.092118897220391,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -41026,7 +41072,7 @@
   },
   "CDE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CDE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41183,12 +41229,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 5.9499998,
-    "days_to_cover": 1.55,
-    "shares": 56567035.0,
-    "prior_month_shares": 57024613.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -0.8024219296323798,
+    "pct_float": 6.83,
+    "days_to_cover": 1.71,
+    "shares": 64939725.0,
+    "prior_month_shares": 50235985.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 29.269337507764593,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": null,
@@ -41330,7 +41376,7 @@
   },
   "DT": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "DT",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41487,12 +41533,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 7.829999999999999,
-    "days_to_cover": 2.21,
-    "shares": 17347190.0,
-    "prior_month_shares": 14179750.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 22.337770412031244,
+    "pct_float": 7.75,
+    "days_to_cover": 3.22,
+    "shares": 17171773.0,
+    "prior_month_shares": 15280720.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 12.375418174012754,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -41630,7 +41676,7 @@
   },
   "GEHC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GEHC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -41927,7 +41973,7 @@
   },
   "INGR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "INGR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42084,12 +42130,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 8.55,
-    "days_to_cover": 5.35,
-    "shares": 4739176.0,
-    "prior_month_shares": 4562711.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 3.8675471665858385,
+    "pct_float": 8.83,
+    "days_to_cover": 6.61,
+    "shares": 4897034.0,
+    "prior_month_shares": 4614546.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 6.1216856436147715,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -42216,7 +42262,7 @@
   },
   "LUNR": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "LUNR",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42517,7 +42563,7 @@
   },
   "MP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -42674,12 +42720,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 22.16,
-    "days_to_cover": 5.17,
-    "shares": 36315823.0,
-    "prior_month_shares": 35773741.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 1.5153069957094978,
+    "pct_float": 22.29,
+    "days_to_cover": 5.44,
+    "shares": 36530587.0,
+    "prior_month_shares": 36451114.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 0.21802625840185996,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -42816,7 +42862,7 @@
   },
   "PTON": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PTON",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43116,7 +43162,7 @@
   },
   "REGN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "REGN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43417,7 +43463,7 @@
   },
   "RHM.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "RHM.DE",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43700,7 +43746,7 @@
   },
   "RKLB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "RKLB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -43999,7 +44045,7 @@
   },
   "SNAP": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SNAP",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44156,12 +44202,12 @@
    "quote_observed_at": "2026-12-24T18:00:24+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 6.98,
-    "days_to_cover": 1.74,
-    "shares": 79804191.0,
-    "prior_month_shares": 82496936.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -3.2640545583414116,
+    "pct_float": 6.370000000000001,
+    "days_to_cover": 1.87,
+    "shares": 72904723.0,
+    "prior_month_shares": 80753464.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -9.719386155372856,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -44291,7 +44337,7 @@
   },
   "SZU.DE": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SZU.DE",
    "financial_period": "2026-08-31",
    "period_ends": [
@@ -44603,7 +44649,7 @@
   },
   "VG": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "VG",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -44760,12 +44806,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 71.440005,
-    "days_to_cover": 3.78,
-    "shares": 51278635.0,
-    "prior_month_shares": 48857305.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 4.955922149205727,
+    "pct_float": 73.65,
+    "days_to_cover": 4.71,
+    "shares": 52861306.0,
+    "prior_month_shares": 52139940.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 1.3835190450928847,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -44902,7 +44948,7 @@
   },
   "VRTX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "VRTX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -45201,7 +45247,7 @@
   },
   "IREN": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "IREN",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -45502,7 +45548,7 @@
   },
   "PYPL": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PYPL",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -45795,7 +45841,7 @@
   },
   "CBRS": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CBRS",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -46458,6 +46504,8 @@
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/",
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/",
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/",
+    "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/",
+    "https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/",
     "https://www.sec.gov/Archives/edgar/data/1653482/000162828026076558/"
    ],
    "last_earnings": null,
@@ -46470,7 +46518,7 @@
   },
   "AAOI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "AAOI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -46769,7 +46817,7 @@
   },
   "TTMI": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TTMI",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47064,7 +47112,7 @@
   },
   "BIRK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "BIRK",
    "financial_period": "2026-06-30",
    "period_ends": [
@@ -47224,12 +47272,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 12.189999,
-    "days_to_cover": 3.86,
-    "shares": 5930987.0,
-    "prior_month_shares": 6285937.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -5.646731744209332,
+    "pct_float": 12.91,
+    "days_to_cover": 1.95,
+    "shares": 6283617.0,
+    "prior_month_shares": 6671014.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -5.80716814565222,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -47343,7 +47391,7 @@
   },
   "CROX": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "CROX",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47660,7 +47708,7 @@
   },
   "DECK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "DECK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -47817,12 +47865,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 9.15,
-    "days_to_cover": 2.71,
-    "shares": 10850234.0,
-    "prior_month_shares": 11003752.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -1.3951423114588524,
+    "pct_float": 7.3,
+    "days_to_cover": 1.9,
+    "shares": 8658190.0,
+    "prior_month_shares": 9616172.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -9.962197015610785,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -47952,7 +48000,7 @@
   },
   "HCA": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "HCA",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -48109,12 +48157,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 3.34,
-    "days_to_cover": 3.31,
-    "shares": 4449729.0,
-    "prior_month_shares": 4800941.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -7.315482527279549,
+    "pct_float": 3.6999999999999997,
+    "days_to_cover": 3.8,
+    "shares": 4930224.0,
+    "prior_month_shares": 4866843.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 1.302302128916022,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -48243,7 +48291,7 @@
   },
   "MOH": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "MOH",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -48400,12 +48448,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 6.16,
-    "days_to_cover": 2.86,
-    "shares": 2763716.0,
-    "prior_month_shares": 2916885.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -5.251115487926327,
+    "pct_float": 6.819999999999999,
+    "days_to_cover": 3.92,
+    "shares": 3059169.0,
+    "prior_month_shares": 2952834.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 3.6011167576639913,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -48543,7 +48591,7 @@
   },
   "PAYC": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PAYC",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -48700,12 +48748,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 5.92,
-    "days_to_cover": 2.89,
-    "shares": 2292042.0,
-    "prior_month_shares": 2334660.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -1.8254478168127308,
+    "pct_float": 5.8000002,
+    "days_to_cover": 2.22,
+    "shares": 2245525.0,
+    "prior_month_shares": 1877796.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 19.583011147110764,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -48842,7 +48890,7 @@
   },
   "SFM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "SFM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -49137,7 +49185,7 @@
   },
   "VEEV": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "VEEV",
    "financial_period": "2026-07-31",
    "period_ends": [
@@ -49297,12 +49345,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 2.4400001000000002,
-    "days_to_cover": 2.45,
-    "shares": 3658378.0,
-    "prior_month_shares": 3864293.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": -5.328659084598398,
+    "pct_float": 2.98,
+    "days_to_cover": 2.72,
+    "shares": 4465053.0,
+    "prior_month_shares": 3954499.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 12.910712583313334,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -49841,6 +49889,8 @@
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/",
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/",
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/",
+    "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/",
+    "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/",
     "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/"
    ],
    "last_earnings": null,
@@ -49854,7 +49904,7 @@
   },
   "LYB": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "LYB",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -50011,12 +50061,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 4.5,
-    "days_to_cover": 2.63,
-    "shares": 11626792.0,
-    "prior_month_shares": 10949420.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 6.18637334214962,
+    "pct_float": 4.8800003,
+    "days_to_cover": 2.33,
+    "shares": 12604164.0,
+    "prior_month_shares": 10464350.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 20.44860884813677,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -50145,7 +50195,7 @@
   },
   "GAW.L": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "GAW.L",
    "financial_period": "2026-05-31",
    "period_ends": [
@@ -50388,7 +50438,7 @@
   },
   "3750.HK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "3750.HK",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -50824,12 +50874,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 12.0699994,
-    "days_to_cover": 3.86,
-    "shares": 25888437.0,
-    "prior_month_shares": 24952795.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 3.749648085515078,
+    "pct_float": 11.359999,
+    "days_to_cover": 2.12,
+    "shares": 24437246.0,
+    "prior_month_shares": 24988696.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -2.206797825704876,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "PROVIDER_ZERO_TRAILING_DIVIDEND",
@@ -50954,6 +51004,8 @@
     "https://finance.yahoo.com/quote/CHWY/financials/",
     "https://finance.yahoo.com/quote/CHWY/balance-sheet/",
     "https://finance.yahoo.com/quote/CHWY/key-statistics/",
+    "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/",
+    "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/",
     "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/",
     "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/",
     "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/",
@@ -51352,6 +51404,7 @@
     "https://www.sec.gov/Archives/edgar/data/740664/000143774926040450/",
     "https://www.sec.gov/Archives/edgar/data/740664/000143774926040450/",
     "https://www.sec.gov/Archives/edgar/data/740664/000143774926040450/",
+    "https://www.sec.gov/Archives/edgar/data/740664/000143774926040450/",
     "https://www.sec.gov/Archives/edgar/data/740664/000143774926040450/"
    ],
    "last_earnings": null,
@@ -51628,6 +51681,8 @@
     "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/",
     "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/",
     "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/",
+    "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/",
+    "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/",
     "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/"
    ],
    "last_earnings": null,
@@ -51796,12 +51851,12 @@
    "quote_observed_at": "2026-12-24T18:00:02+00:00",
    "quote_type": "EQUITY",
    "short_interest": {
-    "pct_float": 1.4099999,
-    "days_to_cover": 2.32,
-    "shares": 12626451.0,
-    "prior_month_shares": 11602039.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 8.82958590296068,
+    "pct_float": 1.77,
+    "days_to_cover": 3.24,
+    "shares": 15874684.0,
+    "prior_month_shares": 12998220.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": 22.12967621720512,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -51935,6 +51990,8 @@
     "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/",
     "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/",
     "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/",
+    "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/",
+    "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/",
     "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/"
    ],
    "last_earnings": null,
@@ -51946,7 +52003,7 @@
   },
   "PANW": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "PANW",
    "financial_period": "2026-10-31",
    "period_ends": [
@@ -52246,7 +52303,7 @@
   },
   "TSM": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "TSM",
    "financial_period": "2026-09-30",
    "period_ends": [
@@ -52407,11 +52464,11 @@
    "quote_type": "EQUITY",
    "short_interest": {
     "pct_float": 0.67000003,
-    "days_to_cover": 1.69,
-    "shares": 32411038.0,
-    "prior_month_shares": 32199918.0,
-    "settlement_date": "2026-11-30",
-    "change_pct": 0.6556538435905424,
+    "days_to_cover": 1.87,
+    "shares": 32410950.0,
+    "prior_month_shares": 33382777.0,
+    "settlement_date": "2026-12-15",
+    "change_pct": -2.91116284304328,
     "source": "YAHOO_EXCHANGE_REPORTED"
    },
    "dividends_basis": "CASH_FLOW_STATEMENT",
@@ -52541,7 +52598,7 @@
   },
   "0700.HK": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "0700.HK",
    "financial_period": "2025-12-31",
    "period_ends": [
@@ -52792,7 +52849,7 @@
   },
   "7974.T": {
    "schema": "dynamic-analysis-v1",
-   "fetched_at": "2026-12-25T00:16:59.091183+00:00",
+   "fetched_at": "2026-12-26T03:49:21.279143+00:00",
    "symbol": "7974.T",
    "financial_period": "2026-03-31",
    "period_ends": [
@@ -52920,8 +52977,8 @@
    "financial_currency": "JPY",
    "currency": "JPY",
    "beta": 0.192,
-   "quote_price": 9330.0,
-   "quote_observed_at": "2026-12-25T00:01:40+00:00",
+   "quote_price": 9452.0,
+   "quote_observed_at": "2026-12-25T06:30:00+00:00",
    "quote_type": "EQUITY",
    "short_interest": null,
    "dividends_basis": "CASH_FLOW_STATEMENT",
