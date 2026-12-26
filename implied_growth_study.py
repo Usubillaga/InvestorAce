@@ -58,25 +58,34 @@ def _d(s):
 
 
 def durations(facts, tags):
-    """USD duration facts of the first tag that has 10-K data, de-duplicated by (start, end); latest filing wins."""
+    """USD duration facts merged over all listed tags (companies switch tags over the years; a tag listed earlier
+    wins for the same window), de-duplicated by (start, end); the latest filing wins. Values carry their form."""
     gaap = facts.get('facts', {}).get('us-gaap', {})
-    for tag in tags:
+    merged = {}
+    for tag in reversed(tags):
         rows = (gaap.get(tag) or {}).get('units', {}).get('USD') or []
         rows = [r for r in rows if r.get('start') and r.get('form') in ('10-K', '10-Q', '10-K/A', '10-Q/A')]
-        if any(r['form'].startswith('10-K') for r in rows):
-            best = {}
-            for r in sorted(rows, key=lambda r: r.get('filed', '')):
-                best[(r['start'], r['end'])] = r['val']
-            return {k: v for k, v in best.items()}
-    return {}
+        best = {}
+        for r in sorted(rows, key=lambda r: r.get('filed', '')):
+            prev = best.get((r['start'], r['end']))
+            annual_form = r['form'].startswith('10-K') or (prev is not None and prev[1])
+            best[(r['start'], r['end'])] = (r['val'], annual_form)
+        merged.update(best)
+    return {k: v for k, v in merged.items()}
+
+
+def _v(x):
+    return x[0] if isinstance(x, tuple) else x
 
 
 def annual(series):
-    """Fiscal-year values {end_date: value} from 12-month durations."""
+    """Fiscal-year values {end_date: value}: 12-month windows that a 10-K reported (10-Q trailing-twelve-month
+    tables, as Amazon files them, are not fiscal years)."""
     out = {}
     for (s, e), v in series.items():
-        if 350 <= (_d(e) - _d(s)).days <= 380:
-            out[_d(e)] = v
+        is_10k = v[1] if isinstance(v, tuple) else True
+        if is_10k and 350 <= (_d(e) - _d(s)).days <= 380:
+            out[_d(e)] = _v(v)
     return dict(sorted(out.items()))
 
 
@@ -88,11 +97,12 @@ def ttm(series):
     last_end = max(ann)
     best = (last_end, ann[last_end])
     for (s, e), v in series.items():
+        v = _v(v)
         sd, ed = _d(s), _d(e)
         days = (ed - sd).days
         if ed <= last_end or days >= 350 or days < 80:
             continue
-        prior = [pv for (ps, pe), pv in series.items()
+        prior = [_v(pv) for (ps, pe), pv in series.items()
                  if abs((_d(pe) - ed).days + 365) <= 10 and abs((_d(pe) - _d(ps)).days - days) <= 10]
         base = [av for ae, av in ann.items() if abs((ae - sd).days + 1) <= 10]
         if prior and base and ed > best[0]:

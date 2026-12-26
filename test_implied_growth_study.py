@@ -51,6 +51,19 @@ class ImpliedGrowthTest(unittest.TestCase):
         self.assertEqual(ig.verdict(0.20, [0.10, None]), 'above')
         self.assertIsNone(ig.implied_growth(1e9, -1.0, 0.085))
 
+    def test_ten_q_trailing_twelve_months_are_not_fiscal_years(self):
+        f = facts()
+        f['facts']['us-gaap']['NetCashProvidedByUsedInOperatingActivities']['units']['USD'].append(
+            fact('2025-10-01', '2026-09-30', 99e9, '10-Q'))
+        self.assertEqual(len(ig.fcf_years(f)), 9)
+
+    def test_revenue_tags_are_merged_across_a_tag_switch(self):
+        f = facts()
+        rows = f['facts']['us-gaap'].pop('Revenues')['units']['USD']
+        f['facts']['us-gaap']['Revenues'] = {'units': {'USD': rows[:4]}}
+        f['facts']['us-gaap']['RevenueFromContractWithCustomerExcludingAssessedTax'] = {'units': {'USD': rows[4:]}}
+        self.assertAlmostEqual(ig.rev_trend(f), 0.10, places=6)
+
     def test_report_row(self):
         row = ig.analyse('X', facts(), 300.0, 400e9)
         self.assertIn(row['verdict'], ('below', 'within', 'above'))
