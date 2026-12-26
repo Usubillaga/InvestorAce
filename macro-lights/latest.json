@@ -1,14 +1,14 @@
 {
  "schema": "macro-lights-v1",
- "run": "2026-12-23T18:49Z",
+ "run": "2026-12-26T16:33Z",
  "overall": "mixed",
  "lights": {
   "five_year": {
    "state": "green",
    "value": 4.86,
    "change_3m": 0.03,
-   "as_of": "2026-12-21",
-   "compared_with": "2026-09-21",
+   "as_of": "2026-12-22",
+   "compared_with": "2026-09-22",
    "source": "Fed H.15 (RIFLGFCY05_N.B)"
   },
   "curve": {
@@ -16,7 +16,7 @@
    "value": 0.57,
    "y3m": 4.45,
    "y10": 5.02,
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "source": "Fed H.15 (10y RIFLGFCY10_N.B − 3m RIFLGFCM03_N.B)"
   },
   "inflation": {
