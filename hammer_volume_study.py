@@ -360,7 +360,8 @@ def download(tickers, fetch=_yahoo, sleep=None):
             continue
         for t in batch:
             try:
-                f = raw[t] if len(batch) > 1 else raw
+                # yfinance returns (ticker, field) columns even for one ticker (CI run 52009294662)
+                f = raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw
             except KeyError:
                 continue
             f = f[['Open', 'High', 'Low', 'Close', 'Volume']].astype('float64').dropna(subset=['Close'])

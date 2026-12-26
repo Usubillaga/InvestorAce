@@ -41,6 +41,15 @@ class HammerVolumeTest(unittest.TestCase):
         self.assertTrue(flags['main'][i])
         self.assertTrue(flags['main_vol2'][i])
 
+    def test_download_one_ticker_with_multiindex(self):
+        f = frame(30)
+        raw = pd.concat({'^GSPC': f}, axis=1)                   # what yfinance returns for one ticker
+        out = hv.download(['^GSPC'], fetch=lambda b: (raw, False), sleep=lambda s: None)
+        self.assertEqual(list(out), ['^GSPC'])
+        self.assertEqual(len(out['^GSPC']), 30)
+        flat = hv.download(['X'], fetch=lambda b: (f, False), sleep=lambda s: None)
+        self.assertEqual(len(flat['X']), 30)
+
     def test_rise_stops_below_hammer_low(self):
         o = np.array([10, 10, 10, 10, 10, 10.])
         l = np.array([9, 9, 9, 9, 9, 9.])

@@ -221,7 +221,9 @@ def main():
     tickers = fetch_universe()
     rows = pb.fetch_members()
     ever = {pb.yahoo(t) for _, m in rows for t in m}
-    idx = hv.download(['^GSPC'])['^GSPC']
+    idx = hv.download(['^GSPC']).get('^GSPC')
+    if idx is None or idx.empty:
+        raise SystemExit('no ^GSPC prices from Yahoo: the excess returns need the index')
     acc, events = Acc(), {k: [] for k in VARIANTS}
     got = 0
     step = hv.CHUNK
