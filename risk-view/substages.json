@@ -2,21 +2,11 @@
  "breadth": {
   "crossed_local": [],
   "crossed_usd": [],
-  "date": "2026-12-22",
-  "local": -0.133,
+  "date": "2026-12-24",
+  "local": -0.267,
   "n_local": 30,
   "n_usd": 42,
   "series": [
-   [
-    "2025-12-10",
-    -0.857,
-    -0.786
-   ],
-   [
-    "2025-12-11",
-    -0.857,
-    -0.821
-   ],
    [
     "2025-12-12",
     -0.786,
@@ -1306,40 +1296,83 @@
     "2026-12-22",
     0.69,
     -0.133
+   ],
+   [
+    "2026-12-23",
+    0.524,
+    -0.167
+   ],
+   [
+    "2026-12-24",
+    0.333,
+    -0.267
    ]
   ],
-  "usd": 0.69
+  "usd": 0.333
  },
- "fetched_at": "2026-12-22T19:55:10+00:00",
+ "fetched_at": "2026-12-26T14:12:55+00:00",
  "missing": [
   "ANT",
   "CBRS",
   "SPCX"
  ],
  "rows": {
-  "3750": {
+  "0700": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.4682,
+   "m10": -0.1899,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.229,
+   "ud": 0.609,
    "vb": "M",
-   "vol": 0.0643,
-   "weeks": 14
+   "vol": 0.05437,
+   "weeks": 36
+  },
+  "3750": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.4586,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.283,
+   "vb": "M",
+   "vol": 0.06505,
+   "weeks": 15
+  },
+  "7974": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": 0.1664,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 2.291,
+   "vb": "L",
+   "vol": 0.04682,
+   "weeks": 2
   },
   "AAOI": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.6631,
+   "m10": -0.6936,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -1347,50 +1380,49 @@
     "T6",
     "T7"
    ],
-   "ud": 0.385,
+   "ud": 0.389,
    "vb": "H",
-   "vol": 0.16705,
-   "weeks": 10
+   "vol": 0.16551,
+   "weeks": 11
   },
   "AAPL": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.108,
+   "m10": 0.1339,
    "mup": true,
    "top": 1,
    "top_hits": [
     "T6"
    ],
-   "ud": 0.637,
+   "ud": 0.606,
    "vb": "L",
-   "vol": 0.0347,
-   "weeks": 38
+   "vol": 0.03308,
+   "weeks": 39
   },
   "ABT": {
-   "ad": "N",
+   "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "1e",
-   "m10": 0.0336,
+   "m10": 0.0642,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T4",
     "T7"
    ],
-   "ud": 1.094,
+   "ud": 1.388,
    "vb": "L",
-   "vol": 0.03707,
-   "weeks": 7
+   "vol": 0.03562,
+   "weeks": 8
   },
   "ADBE": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.1687,
+   "m10": -0.1516,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -1398,114 +1430,587 @@
     "T6",
     "T7"
    ],
-   "ud": 0.625,
+   "ud": 0.798,
    "vb": "M",
-   "vol": 0.05834,
-   "weeks": 93
+   "vol": 0.058,
+   "weeks": 94
   },
   "ADSK": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.0507,
+   "m10": -0.0681,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 1.218,
+   "ud": 1.26,
    "vb": "M",
-   "vol": 0.05876,
-   "weeks": 2
+   "vol": 0.05892,
+   "weeks": 3
   },
   "ADT": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.3158,
+   "m10": 0.3238,
    "mup": true,
-   "top": 1,
-   "top_hits": [
-    "T2"
-   ],
-   "ud": 2.164,
+   "top": 0,
+   "top_hits": [],
+   "ud": 2.753,
    "vb": "H",
-   "vol": 0.07753,
-   "weeks": 7
+   "vol": 0.07701,
+   "weeks": 8
   },
   "AG": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.4081,
+   "m10": -0.4065,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.314,
+   "ud": 0.419,
    "vb": "H",
-   "vol": 0.08432,
-   "weeks": 10
+   "vol": 0.08387,
+   "weeks": 11
   },
   "ALC": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "1e",
-   "m10": 0.0418,
+   "m10": 0.0877,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T7"
    ],
-   "ud": 1.652,
+   "ud": 2.078,
    "vb": "L",
-   "vol": 0.03299,
-   "weeks": 6
+   "vol": 0.0328,
+   "weeks": 7
   },
   "ALLE": {
    "ad": "N",
    "bounce": false,
    "capped": false,
-   "code": "2e",
-   "m10": 0.1642,
+   "code": "2l",
+   "m10": 0.1732,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.178,
+   "ud": 1.061,
    "vb": "L",
-   "vol": 0.04393,
-   "weeks": 8
+   "vol": 0.04342,
+   "weeks": 9
   },
   "ALM": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.0709,
+   "m10": -0.0638,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.716,
+   "ud": 0.686,
    "vb": "L",
-   "vol": 0.02876,
-   "weeks": 18
+   "vol": 0.02864,
+   "weeks": 19
   },
   "AMAT": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "m10": -0.3175,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.683,
+   "vb": "H",
+   "vol": 0.08613,
+   "weeks": 8
+  },
+  "AMD": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "m10": 0.1216,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T1",
+    "T4",
+    "T6"
+   ],
+   "ud": 0.743,
+   "vb": "H",
+   "vol": 0.09809,
+   "weeks": 2
+  },
+  "AMGN": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.219,
+   "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 2.079,
+   "vb": "L",
+   "vol": 0.04742,
+   "weeks": 65
+  },
+  "AMZN": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.1152,
+   "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 1.555,
+   "vb": "M",
+   "vol": 0.04744,
+   "weeks": 37
+  },
+  "APLD": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.5833,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.608,
+   "vb": "H",
+   "vol": 0.12773,
+   "weeks": 24
+  },
+  "APP": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "m10": 0.2621,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T1",
+    "T4",
+    "T7"
+   ],
+   "ud": 1.597,
+   "vb": "H",
+   "vol": 0.13999,
+   "weeks": 5
+  },
+  "AR": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": -0.099,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 1.159,
+   "vb": "M",
+   "vol": 0.05838,
+   "weeks": 4
+  },
+  "ASML": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": -0.0667,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 0.987,
+   "vb": "M",
+   "vol": 0.05531,
+   "weeks": 8
+  },
+  "ASTS": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.582,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.545,
+   "vb": "H",
+   "vol": 0.13774,
+   "weeks": 24
+  },
+  "AVGO": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "m10": 0.1098,
+   "mup": false,
+   "top": 0,
+   "top_hits": [],
+   "ud": 2.488,
+   "vb": "M",
+   "vol": 0.07167,
+   "weeks": 2
+  },
+  "AWK": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.1413,
+   "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 1.731,
+   "vb": "L",
+   "vol": 0.0248,
+   "weeks": 11
+  },
+  "AWR": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.0914,
+   "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 1.922,
+   "vb": "L",
+   "vol": 0.0233,
+   "weeks": 38
+  },
+  "B": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1195,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.575,
+   "vb": "H",
+   "vol": 0.07666,
+   "weeks": 10
+  },
+  "BA": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.2132,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.274,
+   "vb": "L",
+   "vol": 0.04388,
+   "weeks": 11
+  },
+  "BABA": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.2619,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.578,
+   "vb": "M",
+   "vol": 0.07175,
+   "weeks": 31
+  },
+  "BBW": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.4096,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.439,
+   "vb": "H",
+   "vol": 0.11005,
+   "weeks": 43
+  },
+  "BIDU": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.3881,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.606,
+   "vb": "M",
+   "vol": 0.06665,
+   "weeks": 25
+  },
+  "BIRK": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.247,
+   "m10": -0.2592,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T3",
+    "T4"
+   ],
+   "ud": 0.856,
+   "vb": "H",
+   "vol": 0.07854,
+   "weeks": 4
+  },
+  "BKNG": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1065,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 0.949,
+   "vb": "M",
+   "vol": 0.04953,
+   "weeks": 14
+  },
+  "BNTX": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1289,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.744,
+   "vb": "M",
+   "vol": 0.07185,
+   "weeks": 9
+  },
+  "BSX": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1044,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 1.313,
+   "vb": "L",
+   "vol": 0.04507,
+   "weeks": 47
+  },
+  "BYRN": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.5716,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 1.323,
+   "vb": "H",
+   "vol": 0.16239,
+   "weeks": 72
+  },
+  "CAE": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "m10": 0.1409,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 3.216,
+   "vb": "L",
+   "vol": 0.03136,
+   "weeks": 4
+  },
+  "CAT": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.2391,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.691,
+   "vb": "M",
+   "vol": 0.06485,
+   "weeks": 10
+  },
+  "CDE": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.3072,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.344,
+   "vb": "H",
+   "vol": 0.10118,
+   "weeks": 11
+  },
+  "CEG": {
+   "ad": "A",
+   "bounce": true,
+   "capped": false,
+   "code": "4e",
+   "m10": 0.0054,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.232,
+   "vb": "H",
+   "vol": 0.08331,
+   "weeks": 5
+  },
+  "CHWY": {
+   "ad": "A",
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "m10": 0.1862,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.378,
+   "vb": "H",
+   "vol": 0.085,
+   "weeks": 49
+  },
+  "CLX": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "m10": 0.0851,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.965,
+   "vb": "M",
+   "vol": 0.05116,
+   "weeks": 3
+  },
+  "CMCSA": {
+   "ad": "A",
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "m10": 0.0879,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 2.234,
+   "vb": "L",
+   "vol": 0.04563,
+   "weeks": 14
+  },
+  "CNX": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "m10": -0.0458,
    "mup": false,
    "top": 2,
    "top_hits": [
@@ -1513,512 +2018,47 @@
     "T7"
    ],
    "ud": 0.848,
-   "vb": "H",
-   "vol": 0.08534,
-   "weeks": 7
-  },
-  "AMD": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": 0.1956,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T1",
-    "T4"
-   ],
-   "ud": 0.924,
-   "vb": "H",
-   "vol": 0.09747,
+   "vb": "L",
+   "vol": 0.04498,
    "weeks": 5
-  },
-  "AMGN": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.2167,
-   "mup": true,
-   "top": 0,
-   "top_hits": [],
-   "ud": 2.214,
-   "vb": "M",
-   "vol": 0.0483,
-   "weeks": 64
-  },
-  "APLD": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.5653,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.619,
-   "vb": "H",
-   "vol": 0.13015,
-   "weeks": 23
-  },
-  "APP": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "1e",
-   "m10": 0.2273,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T1",
-    "T4",
-    "T7"
-   ],
-   "ud": 1.654,
-   "vb": "H",
-   "vol": 0.13992,
-   "weeks": 4
-  },
-  "AR": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": -0.1388,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.264,
-   "vb": "M",
-   "vol": 0.05881,
-   "weeks": 3
-  },
-  "ASML": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": -0.0294,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.163,
-   "vb": "M",
-   "vol": 0.05557,
-   "weeks": 7
-  },
-  "ASTS": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.5776,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.707,
-   "vb": "H",
-   "vol": 0.13862,
-   "weeks": 23
-  },
-  "AVGO": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "3l",
-   "m10": 0.0874,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 1.932,
-   "vb": "M",
-   "vol": 0.0754,
-   "weeks": 16
-  },
-  "AWK": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.1418,
-   "mup": true,
-   "top": 0,
-   "top_hits": [],
-   "ud": 1.62,
-   "vb": "L",
-   "vol": 0.02683,
-   "weeks": 10
-  },
-  "AWR": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.088,
-   "mup": true,
-   "top": 0,
-   "top_hits": [],
-   "ud": 1.444,
-   "vb": "L",
-   "vol": 0.02657,
-   "weeks": 37
-  },
-  "B": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1456,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.461,
-   "vb": "H",
-   "vol": 0.07783,
-   "weeks": 9
-  },
-  "BA": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2417,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.203,
-   "vb": "L",
-   "vol": 0.04283,
-   "weeks": 10
-  },
-  "BABA": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2761,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.445,
-   "vb": "M",
-   "vol": 0.07517,
-   "weeks": 30
-  },
-  "BBW": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.3987,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T3",
-    "T4",
-    "T6"
-   ],
-   "ud": 0.612,
-   "vb": "H",
-   "vol": 0.11006,
-   "weeks": 42
-  },
-  "BIDU": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.4002,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.454,
-   "vb": "M",
-   "vol": 0.06687,
-   "weeks": 24
-  },
-  "BIRK": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.3165,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T3",
-    "T4"
-   ],
-   "ud": 0.843,
-   "vb": "M",
-   "vol": 0.07604,
-   "weeks": 3
-  },
-  "BKNG": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1052,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.81,
-   "vb": "M",
-   "vol": 0.05096,
-   "weeks": 13
-  },
-  "BNTX": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.1114,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 0.917,
-   "vb": "M",
-   "vol": 0.07178,
-   "weeks": 8
-  },
-  "BSX": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1432,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.425,
-   "vb": "L",
-   "vol": 0.04451,
-   "weeks": 46
-  },
-  "BYRN": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.5377,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.21,
-   "vb": "H",
-   "vol": 0.16213,
-   "weeks": 71
-  },
-  "CAE": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "1e",
-   "m10": 0.129,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 3.288,
-   "vb": "L",
-   "vol": 0.03142,
-   "weeks": 3
-  },
-  "CAT": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2619,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.717,
-   "vb": "M",
-   "vol": 0.06437,
-   "weeks": 9
-  },
-  "CDE": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2988,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.323,
-   "vb": "H",
-   "vol": 0.10237,
-   "weeks": 10
-  },
-  "CEG": {
-   "ad": "A",
-   "bounce": true,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.0196,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.259,
-   "vb": "H",
-   "vol": 0.08353,
-   "weeks": 4
-  },
-  "CHWY": {
-   "ad": "N",
-   "bounce": true,
-   "capped": false,
-   "code": "4l",
-   "m10": 0.1619,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 0.999,
-   "vb": "H",
-   "vol": 0.08499,
-   "weeks": 48
-  },
-  "CLX": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "1e",
-   "m10": 0.1192,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 2.528,
-   "vb": "M",
-   "vol": 0.05072,
-   "weeks": 2
-  },
-  "CMCSA": {
-   "ad": "A",
-   "bounce": true,
-   "capped": false,
-   "code": "4l",
-   "m10": 0.0585,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 1.584,
-   "vb": "L",
-   "vol": 0.04573,
-   "weeks": 13
-  },
-  "CNX": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.1031,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.658,
-   "vb": "L",
-   "vol": 0.04374,
-   "weeks": 4
   },
   "COHR": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "1e",
-   "m10": 0.0283,
+   "m10": -0.0977,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 1.127,
+   "ud": 1.144,
    "vb": "H",
-   "vol": 0.13536,
-   "weeks": 2
+   "vol": 0.13737,
+   "weeks": 3
   },
   "CPAY": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.2866,
+   "m10": 0.2849,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 2.622,
+   "ud": 1.918,
    "vb": "L",
-   "vol": 0.04344,
-   "weeks": 32
+   "vol": 0.04234,
+   "weeks": 33
   },
   "CRM": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.2087,
+   "m10": -0.2136,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -2026,245 +2066,239 @@
     "T6",
     "T7"
    ],
-   "ud": 0.487,
+   "ud": 0.526,
    "vb": "H",
-   "vol": 0.07793,
-   "weeks": 2
+   "vol": 0.07749,
+   "weeks": 3
   },
   "CROX": {
-   "ad": "N",
+   "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.1965,
+   "m10": 0.1766,
    "mup": true,
-   "top": 2,
+   "top": 3,
    "top_hits": [
     "T2",
-    "T5"
+    "T5",
+    "T6"
    ],
-   "ud": 1.031,
+   "ud": 0.808,
    "vb": "M",
-   "vol": 0.06703,
-   "weeks": 33
+   "vol": 0.06709,
+   "weeks": 34
   },
   "CRWV": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.3174,
+   "m10": -0.2985,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.08,
+   "ud": 1.071,
    "vb": "H",
-   "vol": 0.15525,
-   "weeks": 10
+   "vol": 0.1516,
+   "weeks": 11
   },
   "CSCO": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.2955,
+   "m10": 0.3179,
    "mup": false,
    "top": 0,
    "top_hits": [],
-   "ud": 1.404,
+   "ud": 2.003,
    "vb": "M",
-   "vol": 0.06098,
-   "weeks": 3
+   "vol": 0.06004,
+   "weeks": 4
   },
   "CSGP": {
-   "ad": "D",
-   "bounce": false,
+   "ad": "N",
+   "bounce": true,
    "capped": false,
    "code": "4l",
-   "m10": -0.0973,
+   "m10": -0.047,
    "mup": false,
-   "top": 3,
+   "top": 1,
    "top_hits": [
-    "T4",
-    "T6",
     "T7"
    ],
-   "ud": 0.757,
+   "ud": 0.991,
    "vb": "M",
-   "vol": 0.06065,
-   "weeks": 60
+   "vol": 0.06156,
+   "weeks": 61
   },
   "CTVA": {
-   "ad": "D",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4e",
    "m10": -0.3306,
    "mup": false,
-   "top": 3,
+   "top": 2,
    "top_hits": [
     "T4",
-    "T6",
     "T7"
    ],
-   "ud": 0.729,
+   "ud": 0.835,
    "vb": "M",
-   "vol": 0.0735,
-   "weeks": 6
+   "vol": 0.07235,
+   "weeks": 7
   },
   "CVX": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.0243,
+   "m10": 0.071,
    "mup": true,
    "top": 2,
    "top_hits": [
     "T4",
-    "T5"
+    "T7"
    ],
-   "ud": 1.464,
+   "ud": 1.951,
    "vb": "L",
-   "vol": 0.04135,
-   "weeks": 50
+   "vol": 0.04178,
+   "weeks": 51
   },
   "DECK": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.22,
+   "m10": -0.2131,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T3",
     "T4"
    ],
-   "ud": 1.4,
+   "ud": 1.349,
    "vb": "M",
-   "vol": 0.04886,
-   "weeks": 17
+   "vol": 0.0487,
+   "weeks": 18
   },
   "DIS": {
    "ad": "A",
    "bounce": false,
    "capped": false,
-   "code": "2e",
-   "m10": 0.2434,
+   "code": "2l",
+   "m10": 0.3123,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.739,
+   "ud": 1.724,
    "vb": "L",
-   "vol": 0.03471,
-   "weeks": 7
+   "vol": 0.03359,
+   "weeks": 8
   },
   "DLO": {
-   "ad": "D",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.0275,
+   "m10": -0.0211,
    "mup": false,
-   "top": 3,
+   "top": 2,
    "top_hits": [
     "T4",
-    "T6",
     "T7"
    ],
-   "ud": 0.761,
+   "ud": 0.915,
    "vb": "M",
-   "vol": 0.06566,
-   "weeks": 5
+   "vol": 0.06565,
+   "weeks": 6
   },
   "DT": {
-   "ad": "A",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.1384,
+   "m10": 0.163,
    "mup": true,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.222,
+   "ud": 1.064,
    "vb": "H",
-   "vol": 0.08232,
-   "weeks": 4
+   "vol": 0.08201,
+   "weeks": 5
   },
   "DVN": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.1053,
+   "m10": -0.0472,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 1.694,
+   "ud": 2.411,
    "vb": "M",
-   "vol": 0.0627,
-   "weeks": 5
+   "vol": 0.06393,
+   "weeks": 6
   },
   "ELE": {
    "ad": "A",
    "bounce": false,
    "capped": true,
    "code": "2l",
-   "m10": 0.1105,
+   "m10": 0.1329,
    "mup": true,
-   "top": 1,
-   "top_hits": [
-    "T5"
-   ],
-   "ud": 2.606,
+   "top": 0,
+   "top_hits": [],
+   "ud": 3.426,
    "vb": "L",
-   "vol": 0.02383,
+   "vol": 0.02295,
    "weeks": 114
   },
   "ENB": {
-   "ad": "N",
+   "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3l",
-   "m10": -0.0303,
+   "m10": -0.0009,
    "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.081,
+   "top": 0,
+   "top_hits": [],
+   "ud": 1.276,
    "vb": "L",
-   "vol": 0.03032,
-   "weeks": 18
+   "vol": 0.03034,
+   "weeks": 19
   },
   "ENG": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.1584,
+   "m10": 0.0864,
    "mup": true,
-   "top": 0,
-   "top_hits": [],
-   "ud": 4.317,
+   "top": 1,
+   "top_hits": [
+    "T5"
+   ],
+   "ud": 3.429,
    "vb": "L",
-   "vol": 0.02105,
-   "weeks": 91
+   "vol": 0.025,
+   "weeks": 92
   },
   "ENS": {
    "ad": "D",
    "bounce": false,
    "capped": false,
-   "code": "4e",
-   "m10": -0.2624,
+   "code": "4l",
+   "m10": -0.2743,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -2272,62 +2306,61 @@
     "T6",
     "T7"
    ],
-   "ud": 0.582,
+   "ud": 0.459,
    "vb": "M",
-   "vol": 0.05121,
-   "weeks": 8
+   "vol": 0.05119,
+   "weeks": 9
   },
   "FICO": {
-   "ad": "D",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.3922,
+   "m10": -0.3903,
    "mup": false,
-   "top": 3,
+   "top": 2,
    "top_hits": [
     "T3",
-    "T4",
-    "T6"
+    "T4"
    ],
-   "ud": 0.74,
+   "ud": 0.85,
    "vb": "H",
-   "vol": 0.09163,
-   "weeks": 48
+   "vol": 0.08964,
+   "weeks": 49
   },
   "FISV": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.1066,
+   "m10": -0.076,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 1.448,
+   "ud": 1.937,
    "vb": "M",
-   "vol": 0.07348,
-   "weeks": 2
+   "vol": 0.0735,
+   "weeks": 3
   },
   "FNV": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "3l",
-   "m10": 0.0364,
+   "m10": 0.0624,
    "mup": true,
    "top": 2,
    "top_hits": [
     "T6",
     "T7"
    ],
-   "ud": 0.402,
+   "ud": 0.479,
    "vb": "M",
-   "vol": 0.06482,
-   "weeks": 9
+   "vol": 0.06474,
+   "weeks": 10
   },
   "FPS": {
    "ad": "D",
@@ -2336,34 +2369,33 @@
    "code": "4e",
    "m10": null,
    "mup": null,
-   "ud": 0.685,
+   "ud": 0.732,
    "vb": "H",
-   "vol": 0.13728,
-   "weeks": 3
+   "vol": 0.13565,
+   "weeks": 4
   },
   "FSLR": {
-   "ad": "D",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.2687,
+   "m10": -0.2674,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T4",
-    "T6"
+    "T4"
    ],
-   "ud": 0.669,
+   "ud": 0.872,
    "vb": "H",
-   "vol": 0.08271,
-   "weeks": 19
+   "vol": 0.08207,
+   "weeks": 20
   },
   "GAW": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.213,
+   "m10": -0.1935,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -2371,90 +2403,523 @@
     "T4",
     "T6"
    ],
-   "ud": 0.476,
+   "ud": 0.643,
    "vb": "L",
-   "vol": 0.0388,
-   "weeks": 2
+   "vol": 0.03535,
+   "weeks": 3
   },
   "GDDY": {
-   "ad": "N",
+   "ad": "A",
    "bounce": false,
    "capped": false,
-   "code": "2e",
-   "m10": 0.1064,
+   "code": "2l",
+   "m10": 0.1413,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.096,
+   "ud": 1.722,
    "vb": "M",
-   "vol": 0.05356,
-   "weeks": 8
+   "vol": 0.05107,
+   "weeks": 9
   },
   "GEHC": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.0861,
+   "m10": 0.11,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T4",
     "T7"
    ],
-   "ud": 1.739,
+   "ud": 1.626,
    "vb": "L",
-   "vol": 0.04745,
-   "weeks": 5
+   "vol": 0.04612,
+   "weeks": 6
   },
   "GEN": {
    "ad": "A",
    "bounce": false,
    "capped": false,
-   "code": "2e",
-   "m10": 0.29,
+   "code": "2l",
+   "m10": 0.3231,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 2.911,
+   "ud": 6.757,
    "vb": "H",
-   "vol": 0.07708,
-   "weeks": 7
+   "vol": 0.07713,
+   "weeks": 8
   },
   "GIB": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.1828,
+   "m10": 0.2093,
    "mup": false,
    "top": 0,
    "top_hits": [],
-   "ud": 0.9,
+   "ud": 1.094,
    "vb": "L",
-   "vol": 0.03344,
-   "weeks": 5
+   "vol": 0.03348,
+   "weeks": 6
   },
   "GILD": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.0923,
+   "m10": 0.1395,
    "mup": true,
    "top": 2,
    "top_hits": [
     "T5",
     "T6"
    ],
-   "ud": 0.646,
+   "ud": 0.633,
    "vb": "L",
-   "vol": 0.03806,
-   "weeks": 20
+   "vol": 0.03834,
+   "weeks": 21
   },
   "GIS": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.135,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 0.972,
+   "vb": "L",
+   "vol": 0.04575,
+   "weeks": 86
+  },
+  "GOOGL": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.0973,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 1.058,
+   "vb": "M",
+   "vol": 0.05368,
+   "weeks": 9
+  },
+  "GRAB": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.2052,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.564,
+   "vb": "H",
+   "vol": 0.08084,
+   "weeks": 48
+  },
+  "GTLB": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.4968,
+   "mup": true,
+   "top": 2,
+   "top_hits": [
+    "T1",
+    "T2"
+   ],
+   "ud": 1.364,
+   "vb": "H",
+   "vol": 0.07571,
+   "weeks": 17
+  },
+  "HCA": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": 0.1669,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 3.152,
+   "vb": "L",
+   "vol": 0.03971,
+   "weeks": 6
+  },
+  "HD": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "m10": 0.0074,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.328,
+   "vb": "L",
+   "vol": 0.03538,
+   "weeks": 5
+  },
+  "HIMS": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.4764,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.271,
+   "vb": "H",
+   "vol": 0.11004,
+   "weeks": 59
+  },
+  "IBST": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.255,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T3",
+    "T4",
+    "T6"
+   ],
+   "ud": 0.566,
+   "vb": "L",
+   "vol": 0.04646,
+   "weeks": 80
+  },
+  "INGR": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1414,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.487,
+   "vb": "L",
+   "vol": 0.02814,
+   "weeks": 12
+  },
+  "INMD": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "m10": -0.1301,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.532,
+   "vb": "L",
+   "vol": 0.02302,
+   "weeks": 6
+  },
+  "INTC": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.3207,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.419,
+   "vb": "H",
+   "vol": 0.10275,
+   "weeks": 9
+  },
+  "INTU": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1536,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 5.255,
+   "vb": "M",
+   "vol": 0.06523,
+   "weeks": 50
+  },
+  "IREN": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.6489,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.373,
+   "vb": "H",
+   "vol": 0.15006,
+   "weeks": 12
+  },
+  "ISRG": {
+   "ad": "A",
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "m10": 0.0286,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.326,
+   "vb": "M",
+   "vol": 0.05865,
+   "weeks": 29
+  },
+  "JD": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "3l",
+   "m10": -0.0212,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.708,
+   "vb": "M",
+   "vol": 0.06268,
+   "weeks": 17
+  },
+  "JEQE": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": -0.0029,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T6",
+    "T7"
+   ],
+   "ud": 0.814,
+   "vb": "L",
+   "vol": 0.02438,
+   "weeks": 8
+  },
+  "KO": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.1179,
+   "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 0.995,
+   "vb": "L",
+   "vol": 0.02447,
+   "weeks": 63
+  },
+  "LMT": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": 0.1043,
+   "mup": true,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.57,
+   "vb": "M",
+   "vol": 0.05747,
+   "weeks": 6
+  },
+  "LULU": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.2485,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T3",
+    "T4"
+   ],
+   "ud": 0.947,
+   "vb": "M",
+   "vol": 0.05679,
+   "weeks": 82
+  },
+  "LUNR": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.4614,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.739,
+   "vb": "H",
+   "vol": 0.1443,
+   "weeks": 18
+  },
+  "LVMH": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1654,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 1.127,
+   "vb": "L",
+   "vol": 0.0345,
+   "weeks": 23
+  },
+  "LYB": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4e",
+   "m10": -0.2465,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 0.88,
+   "vb": "M",
+   "vol": 0.06225,
+   "weeks": 3
+  },
+  "MCD": {
+   "ad": "A",
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "m10": 0.0383,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 2.329,
+   "vb": "L",
+   "vol": 0.0266,
+   "weeks": 17
+  },
+  "MELI": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1166,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.341,
+   "vb": "M",
+   "vol": 0.0549,
+   "weeks": 13
+  },
+  "META": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "2e",
+   "m10": 0.198,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T6"
+   ],
+   "ud": 0.41,
+   "vb": "M",
+   "vol": 0.07022,
+   "weeks": 2
+  },
+  "MKC": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.0701,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 0.953,
+   "vb": "L",
+   "vol": 0.03302,
+   "weeks": 41
+  },
+  "MNDY": {
    "ad": "D",
    "bounce": false,
    "capped": false,
@@ -2467,552 +2932,129 @@
     "T6",
     "T7"
    ],
-   "ud": 0.714,
-   "vb": "L",
-   "vol": 0.0478,
-   "weeks": 85
-  },
-  "GOOGL": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.1294,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 0.856,
-   "vb": "M",
-   "vol": 0.05527,
-   "weeks": 8
-  },
-  "GRAB": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2139,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.667,
+   "ud": 0.615,
    "vb": "H",
-   "vol": 0.08073,
-   "weeks": 47
-  },
-  "GTLB": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.4524,
-   "mup": true,
-   "top": 2,
-   "top_hits": [
-    "T1",
-    "T2"
-   ],
-   "ud": 1.056,
-   "vb": "H",
-   "vol": 0.07685,
-   "weeks": 16
-  },
-  "HCA": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": 0.1099,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 3.267,
-   "vb": "L",
-   "vol": 0.03946,
-   "weeks": 5
-  },
-  "HIMS": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.4745,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.398,
-   "vb": "H",
-   "vol": 0.10985,
-   "weeks": 58
-  },
-  "IBST": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2756,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T3",
-    "T4",
-    "T6"
-   ],
-   "ud": 0.462,
-   "vb": "L",
-   "vol": 0.04719,
-   "weeks": 79
-  },
-  "INGR": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1674,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.367,
-   "vb": "L",
-   "vol": 0.02725,
-   "weeks": 11
-  },
-  "INMD": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.133,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.303,
-   "vb": "L",
-   "vol": 0.02956,
-   "weeks": 5
-  },
-  "INTC": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.3001,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.566,
-   "vb": "H",
-   "vol": 0.10278,
-   "weeks": 8
-  },
-  "INTU": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1734,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 3.191,
-   "vb": "M",
-   "vol": 0.06508,
-   "weeks": 49
-  },
-  "IREN": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.6377,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T3",
-    "T4",
-    "T6"
-   ],
-   "ud": 0.383,
-   "vb": "H",
-   "vol": 0.15463,
-   "weeks": 11
-  },
-  "ISRG": {
-   "ad": "A",
-   "bounce": true,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.0202,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.386,
-   "vb": "M",
-   "vol": 0.05792,
-   "weeks": 28
-  },
-  "JD": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "3l",
-   "m10": -0.0588,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.581,
-   "vb": "M",
-   "vol": 0.06437,
-   "weeks": 16
-  },
-  "JEQE": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": -0.0213,
-   "mup": false,
-   "ud": 0.831,
-   "vb": "L",
-   "vol": 0.02451,
-   "weeks": 7
-  },
-  "KO": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.1097,
-   "mup": true,
-   "top": 2,
-   "top_hits": [
-    "T5",
-    "T6"
-   ],
-   "ud": 0.808,
-   "vb": "L",
-   "vol": 0.0254,
-   "weeks": 62
-  },
-  "LMT": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": 0.0625,
-   "mup": true,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 1.273,
-   "vb": "M",
-   "vol": 0.05721,
-   "weeks": 5
-  },
-  "LULU": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.2916,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T3",
-    "T4"
-   ],
-   "ud": 1.032,
-   "vb": "M",
-   "vol": 0.05641,
-   "weeks": 81
-  },
-  "LUNR": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.4218,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 0.957,
-   "vb": "H",
-   "vol": 0.1459,
-   "weeks": 17
-  },
-  "LVMH": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1769,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 0.901,
-   "vb": "L",
-   "vol": 0.03415,
-   "weeks": 22
-  },
-  "LYB": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.2487,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.715,
-   "vb": "M",
-   "vol": 0.06368,
-   "weeks": 2
-  },
-  "MCD": {
-   "ad": "A",
-   "bounce": true,
-   "capped": false,
-   "code": "4l",
-   "m10": 0.0223,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 1.536,
-   "vb": "L",
-   "vol": 0.02734,
-   "weeks": 16
-  },
-  "MELI": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1589,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.258,
-   "vb": "M",
-   "vol": 0.05416,
-   "weeks": 12
-  },
-  "META": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": 0.1582,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T6",
-    "T7"
-   ],
-   "ud": 0.568,
-   "vb": "M",
-   "vol": 0.071,
-   "weeks": 8
-  },
-  "MKC": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.0877,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.77,
-   "vb": "L",
-   "vol": 0.03746,
-   "weeks": 40
-  },
-  "MNDY": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1948,
-   "mup": false,
-   "top": 3,
-   "top_hits": [
-    "T4",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.514,
-   "vb": "H",
-   "vol": 0.08159,
-   "weeks": 71
+   "vol": 0.08188,
+   "weeks": 72
   },
   "MO": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.101,
+   "m10": 0.1158,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.289,
+   "ud": 1.651,
    "vb": "L",
-   "vol": 0.03523,
-   "weeks": 49
+   "vol": 0.03304,
+   "weeks": 50
   },
   "MOH": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.171,
+   "m10": 0.2295,
    "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 2.101,
+   "vb": "L",
+   "vol": 0.04387,
+   "weeks": 33
+  },
+  "MP": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1878,
+   "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.673,
-   "vb": "M",
-   "vol": 0.0535,
-   "weeks": 32
-  },
-  "MP": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.3139,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.57,
+   "ud": 0.924,
    "vb": "H",
-   "vol": 0.09025,
-   "weeks": 14
+   "vol": 0.09514,
+   "weeks": 15
   },
   "MRNA": {
-   "ad": "A",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 1.1683,
+   "m10": 1.2592,
    "mup": true,
    "top": 2,
    "top_hits": [
     "T1",
     "T2"
    ],
-   "ud": 1.305,
+   "ud": 1.14,
    "vb": "H",
-   "vol": 0.19341,
-   "weeks": 50
+   "vol": 0.19342,
+   "weeks": 51
   },
   "MRVL": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.0348,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T1",
-    "T4"
-   ],
-   "ud": 1.328,
-   "vb": "H",
-   "vol": 0.12828,
-   "weeks": 7
-  },
-  "MSFT": {
    "ad": "N",
    "bounce": false,
    "capped": false,
-   "code": "2l",
-   "m10": 0.0066,
-   "mup": true,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 0.881,
-   "vb": "M",
-   "vol": 0.05345,
-   "weeks": 17
-  },
-  "MU": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "1e",
-   "m10": 0.0421,
+   "code": "4e",
+   "m10": -0.1151,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T1",
     "T4"
    ],
-   "ud": 1.294,
+   "ud": 1.122,
    "vb": "H",
-   "vol": 0.10773,
-   "weeks": 3
+   "vol": 0.12626,
+   "weeks": 8
+  },
+  "MSFT": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.0389,
+   "mup": true,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.817,
+   "vb": "M",
+   "vol": 0.05343,
+   "weeks": 18
+  },
+  "MU": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "m10": -0.0175,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T1",
+    "T4"
+   ],
+   "ud": 1.051,
+   "vb": "H",
+   "vol": 0.10807,
+   "weeks": 4
   },
   "NBIS": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.3722,
+   "m10": -0.4372,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -3020,51 +3062,51 @@
     "T6",
     "T7"
    ],
-   "ud": 0.497,
+   "ud": 0.404,
    "vb": "H",
-   "vol": 0.16147,
-   "weeks": 7
+   "vol": 0.15969,
+   "weeks": 8
   },
   "NFLX": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.2207,
+   "m10": -0.1693,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.531,
-   "vb": "L",
-   "vol": 0.04828,
-   "weeks": 54
+   "ud": 0.67,
+   "vb": "M",
+   "vol": 0.04965,
+   "weeks": 55
   },
   "NKE": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.2578,
+   "m10": -0.2218,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.79,
+   "ud": 0.7,
    "vb": "M",
-   "vol": 0.05491,
-   "weeks": 41
+   "vol": 0.05285,
+   "weeks": 42
   },
   "NOW": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.2837,
+   "m10": -0.2768,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -3072,51 +3114,50 @@
     "T6",
     "T7"
    ],
-   "ud": 0.734,
+   "ud": 0.74,
    "vb": "H",
-   "vol": 0.10885,
-   "weeks": 5
+   "vol": 0.10858,
+   "weeks": 6
   },
   "NRG": {
-   "ad": "D",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.1726,
+   "m10": -0.1548,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T4",
-    "T6"
+    "T4"
    ],
-   "ud": 0.825,
+   "ud": 1.017,
    "vb": "H",
-   "vol": 0.08055,
-   "weeks": 30
+   "vol": 0.0777,
+   "weeks": 31
   },
   "NTAP": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.2618,
+   "m10": 0.3135,
    "mup": true,
    "top": 2,
    "top_hits": [
     "T1",
     "T4"
    ],
-   "ud": 1.042,
+   "ud": 0.99,
    "vb": "H",
-   "vol": 0.08566,
-   "weeks": 34
+   "vol": 0.08512,
+   "weeks": 35
   },
   "NVDA": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.2756,
+   "m10": -0.2725,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -3124,576 +3165,603 @@
     "T6",
     "T7"
    ],
-   "ud": 0.44,
+   "ud": 0.47,
    "vb": "H",
-   "vol": 0.08754,
-   "weeks": 6
+   "vol": 0.08626,
+   "weeks": 7
   },
   "NVO": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "1e",
-   "m10": -0.0727,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.116,
-   "vb": "M",
-   "vol": 0.04931,
-   "weeks": 3
-  },
-  "O": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "3l",
-   "m10": -0.031,
-   "mup": true,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.181,
-   "vb": "L",
-   "vol": 0.02409,
-   "weeks": 15
-  },
-  "OKLO": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.5284,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.431,
-   "vb": "H",
-   "vol": 0.10286,
-   "weeks": 46
-  },
-  "ONON": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1941,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.085,
-   "vb": "M",
-   "vol": 0.06658,
-   "weeks": 44
-  },
-  "OPEN": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.6935,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.404,
-   "vb": "H",
-   "vol": 0.08569,
-   "weeks": 33
-  },
-  "ORCL": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.186,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.669,
-   "vb": "H",
-   "vol": 0.09872,
-   "weeks": 48
-  },
-  "OXY": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "3e",
-   "m10": -0.1161,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.629,
-   "vb": "L",
-   "vol": 0.04762,
-   "weeks": 5
-  },
-  "PAYC": {
-   "ad": "N",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.3782,
-   "mup": true,
-   "top": 4,
-   "top_hits": [
-    "T1",
-    "T2",
-    "T4",
-    "T5"
-   ],
-   "ud": 1.167,
-   "vb": "M",
-   "vol": 0.07187,
-   "weeks": 18
-  },
-  "PAYX": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "2e",
-   "m10": 0.065,
-   "mup": true,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T6"
-   ],
-   "ud": 0.527,
-   "vb": "L",
-   "vol": 0.04664,
-   "weeks": 8
-  },
-  "PDD": {
-   "ad": "D",
-   "bounce": true,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.0072,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T6",
-    "T7"
-   ],
-   "ud": 0.829,
-   "vb": "M",
-   "vol": 0.04882,
-   "weeks": 32
-  },
-  "PEP": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4e",
-   "m10": -0.0191,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T7"
-   ],
-   "ud": 1.83,
-   "vb": "L",
-   "vol": 0.02659,
-   "weeks": 4
-  },
-  "PFE": {
-   "ad": "D",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": -0.0297,
-   "mup": true,
-   "top": 4,
-   "top_hits": [
-    "T4",
-    "T5",
-    "T6",
-    "T7"
-   ],
-   "ud": 0.801,
-   "vb": "L",
-   "vol": 0.0336,
-   "weeks": 20
-  },
-  "PG": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "2l",
-   "m10": 0.1588,
-   "mup": true,
-   "top": 0,
-   "top_hits": [],
-   "ud": 2.783,
-   "vb": "L",
-   "vol": 0.01892,
-   "weeks": 11
-  },
-  "PHR": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "1e",
-   "m10": 0.0128,
-   "mup": false,
-   "top": 2,
-   "top_hits": [
-    "T4",
-    "T7"
-   ],
-   "ud": 1.905,
-   "vb": "M",
-   "vol": 0.0699,
-   "weeks": 5
-  },
-  "PL": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.4733,
+   "m10": -0.0457,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
    "ud": 1.768,
+   "vb": "L",
+   "vol": 0.0444,
+   "weeks": 4
+  },
+  "O": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "3l",
+   "m10": -0.0012,
+   "mup": true,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.625,
+   "vb": "L",
+   "vol": 0.023,
+   "weeks": 16
+  },
+  "OKLO": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.5536,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.308,
    "vb": "H",
-   "vol": 0.1094,
-   "weeks": 18
+   "vol": 0.09749,
+   "weeks": 47
+  },
+  "ONON": {
+   "ad": "N",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1898,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 0.844,
+   "vb": "M",
+   "vol": 0.06625,
+   "weeks": 45
+  },
+  "OPEN": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.6856,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.413,
+   "vb": "H",
+   "vol": 0.08686,
+   "weeks": 34
+  },
+  "ORCL": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.1888,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.71,
+   "vb": "H",
+   "vol": 0.08993,
+   "weeks": 49
+  },
+  "OXY": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "3e",
+   "m10": -0.0738,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 2.15,
+   "vb": "M",
+   "vol": 0.04795,
+   "weeks": 6
+  },
+  "PANW": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.7448,
+   "mup": true,
+   "top": 2,
+   "top_hits": [
+    "T1",
+    "T2"
+   ],
+   "ud": 2.232,
+   "vb": "H",
+   "vol": 0.0978,
+   "weeks": 33
+  },
+  "PAYC": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.3927,
+   "mup": true,
+   "top": 3,
+   "top_hits": [
+    "T1",
+    "T2",
+    "T4"
+   ],
+   "ud": 1.44,
+   "vb": "M",
+   "vol": 0.07191,
+   "weeks": 19
+  },
+  "PAYX": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.0952,
+   "mup": true,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T6"
+   ],
+   "ud": 0.796,
+   "vb": "L",
+   "vol": 0.0468,
+   "weeks": 9
+  },
+  "PDD": {
+   "ad": "N",
+   "bounce": true,
+   "capped": false,
+   "code": "4l",
+   "m10": 0.0226,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 1.023,
+   "vb": "M",
+   "vol": 0.04829,
+   "weeks": 33
+  },
+  "PEP": {
+   "ad": "A",
+   "bounce": true,
+   "capped": false,
+   "code": "4e",
+   "m10": -0.0011,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T7"
+   ],
+   "ud": 2.413,
+   "vb": "L",
+   "vol": 0.02681,
+   "weeks": 5
+  },
+  "PFE": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.0049,
+   "mup": true,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.777,
+   "vb": "L",
+   "vol": 0.0332,
+   "weeks": 21
+  },
+  "PG": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "2l",
+   "m10": 0.1735,
+   "mup": true,
+   "top": 0,
+   "top_hits": [],
+   "ud": 3.629,
+   "vb": "L",
+   "vol": 0.01869,
+   "weeks": 12
+  },
+  "PHR": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "1e",
+   "m10": 0.0038,
+   "mup": false,
+   "top": 2,
+   "top_hits": [
+    "T4",
+    "T7"
+   ],
+   "ud": 1.53,
+   "vb": "M",
+   "vol": 0.06871,
+   "weeks": 6
+  },
+  "PL": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.4996,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 1.317,
+   "vb": "H",
+   "vol": 0.10945,
+   "weeks": 19
   },
   "PTC": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.2968,
+   "m10": 0.3037,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.63,
+   "ud": 1.559,
    "vb": "M",
-   "vol": 0.07388,
-   "weeks": 9
+   "vol": 0.0739,
+   "weeks": 10
   },
   "PTON": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.0913,
+   "m10": 0.08,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 2.075,
+   "ud": 2.453,
    "vb": "M",
-   "vol": 0.05926,
-   "weeks": 4
+   "vol": 0.05927,
+   "weeks": 5
   },
   "PYPL": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.0887,
+   "m10": 0.1241,
    "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.123,
+   "top": 0,
+   "top_hits": [],
+   "ud": 0.955,
    "vb": "M",
-   "vol": 0.06212,
-   "weeks": 7
+   "vol": 0.06197,
+   "weeks": 8
   },
   "RCAT": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.7183,
+   "m10": -0.7262,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.458,
+   "ud": 0.481,
    "vb": "H",
-   "vol": 0.19051,
-   "weeks": 24
+   "vol": 0.18807,
+   "weeks": 25
   },
   "REGN": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.3258,
+   "m10": 0.351,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.801,
+   "ud": 1.733,
    "vb": "M",
-   "vol": 0.05179,
-   "weeks": 8
+   "vol": 0.05168,
+   "weeks": 9
   },
   "REP": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.1046,
+   "m10": 0.1322,
    "mup": true,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.168,
+   "ud": 1.055,
    "vb": "L",
-   "vol": 0.04472,
-   "weeks": 79
+   "vol": 0.04452,
+   "weeks": 80
+  },
+  "RFIL": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.2341,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 1.628,
+   "vb": "H",
+   "vol": 0.11934,
+   "weeks": 16
   },
   "RHM": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.3344,
+   "m10": -0.2933,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.493,
+   "ud": 0.597,
    "vb": "H",
-   "vol": 0.09631,
-   "weeks": 40
+   "vol": 0.08598,
+   "weeks": 41
   },
   "RIVN": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.16,
+   "m10": -0.1213,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 0.932,
+   "ud": 0.948,
    "vb": "H",
-   "vol": 0.08377,
-   "weeks": 13
+   "vol": 0.08394,
+   "weeks": 14
   },
   "RKLB": {
-   "ad": "N",
+   "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.1973,
+   "m10": -0.2441,
    "mup": false,
-   "top": 1,
+   "top": 2,
    "top_hits": [
-    "T4"
+    "T4",
+    "T6"
    ],
-   "ud": 1.098,
+   "ud": 0.815,
    "vb": "H",
-   "vol": 0.14101,
-   "weeks": 11
+   "vol": 0.1343,
+   "weeks": 12
   },
   "RMD": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "1l",
-   "m10": 0.0836,
+   "m10": 0.0944,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T7"
    ],
-   "ud": 1.251,
+   "ud": 1.566,
    "vb": "L",
-   "vol": 0.0408,
-   "weeks": 11
+   "vol": 0.03948,
+   "weeks": 12
   },
   "ROAD": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.3151,
+   "m10": -0.3109,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.628,
+   "ud": 0.772,
    "vb": "M",
-   "vol": 0.07375,
-   "weeks": 14
+   "vol": 0.07381,
+   "weeks": 15
   },
   "ROK": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.0606,
+   "m10": -0.046,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 0.856,
+   "ud": 0.835,
    "vb": "M",
-   "vol": 0.05116,
-   "weeks": 7
+   "vol": 0.05128,
+   "weeks": 8
   },
   "ROL": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.1429,
+   "m10": -0.1093,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.786,
-   "vb": "L",
-   "vol": 0.04814,
-   "weeks": 30
+   "ud": 2.677,
+   "vb": "M",
+   "vol": 0.04849,
+   "weeks": 31
   },
   "SAN": {
    "ad": "A",
    "bounce": false,
    "capped": false,
-   "code": "2e",
-   "m10": 0.2384,
+   "code": "2l",
+   "m10": 0.288,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 2.045,
+   "ud": 2.531,
    "vb": "L",
-   "vol": 0.03801,
-   "weeks": 7
+   "vol": 0.03843,
+   "weeks": 8
   },
   "SE": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.188,
+   "m10": -0.1677,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.512,
+   "ud": 0.584,
    "vb": "H",
-   "vol": 0.07791,
-   "weeks": 49
+   "vol": 0.07815,
+   "weeks": 50
   },
   "SFM": {
-   "ad": "D",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.3423,
+   "m10": -0.3128,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T4",
-    "T6"
+    "T4"
    ],
-   "ud": 0.722,
+   "ud": 0.858,
    "vb": "H",
-   "vol": 0.08137,
-   "weeks": 13
+   "vol": 0.08197,
+   "weeks": 14
   },
   "SITE": {
-   "ad": "N",
+   "ad": "D",
    "bounce": true,
    "capped": false,
    "code": "4l",
    "m10": -0.0341,
    "mup": false,
-   "top": 1,
+   "top": 2,
    "top_hits": [
+    "T6",
     "T7"
    ],
-   "ud": 0.885,
+   "ud": 0.769,
    "vb": "M",
-   "vol": 0.052,
-   "weeks": 31
+   "vol": 0.0507,
+   "weeks": 32
   },
   "SMCI": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.1997,
+   "m10": -0.1499,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 0.95,
+   "ud": 0.857,
    "vb": "H",
-   "vol": 0.12545,
-   "weeks": 6
+   "vol": 0.12613,
+   "weeks": 7
   },
   "SNAP": {
-   "ad": "N",
+   "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.0906,
+   "m10": 0.1475,
    "mup": false,
-   "top": 2,
+   "top": 1,
    "top_hits": [
-    "T4",
-    "T7"
+    "T4"
    ],
-   "ud": 1.14,
+   "ud": 1.393,
    "vb": "M",
-   "vol": 0.07335,
-   "weeks": 2
+   "vol": 0.07272,
+   "weeks": 3
   },
   "SNDK": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.4014,
+   "m10": -0.4329,
    "mup": false,
    "top": 4,
    "top_hits": [
@@ -3702,65 +3770,65 @@
     "T6",
     "T7"
    ],
-   "ud": 0.596,
+   "ud": 0.608,
    "vb": "H",
-   "vol": 0.15928,
-   "weeks": 7
+   "vol": 0.1593,
+   "weeks": 8
   },
   "SPGI": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.1056,
+   "m10": 0.1267,
    "mup": false,
    "top": 0,
    "top_hits": [],
-   "ud": 2.244,
+   "ud": 2.966,
    "vb": "L",
-   "vol": 0.04525,
-   "weeks": 5
+   "vol": 0.04523,
+   "weeks": 6
   },
   "SSD": {
    "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.0325,
+   "m10": -0.0299,
    "mup": true,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 1.15,
+   "ud": 1.083,
    "vb": "L",
-   "vol": 0.03744,
-   "weeks": 3
+   "vol": 0.03595,
+   "weeks": 4
   },
   "SSNC": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "2e",
-   "m10": 0.125,
+   "m10": 0.124,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T6",
     "T7"
    ],
-   "ud": 0.544,
+   "ud": 0.416,
    "vb": "L",
-   "vol": 0.03574,
-   "weeks": 4
+   "vol": 0.03503,
+   "weeks": 5
   },
   "SZU": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "3l",
-   "m10": -0.0366,
+   "m10": -0.033,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -3768,100 +3836,83 @@
     "T6",
     "T7"
    ],
-   "ud": 0.417,
+   "ud": 0.429,
    "vb": "L",
-   "vol": 0.03427,
-   "weeks": 9
+   "vol": 0.03405,
+   "weeks": 10
   },
   "TEAM": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.051,
+   "m10": 0.0591,
    "mup": true,
-   "top": 4,
+   "top": 3,
    "top_hits": [
     "T1",
-    "T2",
     "T4",
     "T6"
    ],
-   "ud": 0.667,
+   "ud": 0.802,
    "vb": "H",
-   "vol": 0.11765,
-   "weeks": 17
+   "vol": 0.1169,
+   "weeks": 18
   },
   "TEM": {
    "ad": "N",
    "bounce": false,
    "capped": false,
-   "code": "3e",
-   "m10": 0.1762,
+   "code": "2e",
+   "m10": 0.1564,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.184,
+   "ud": 0.924,
    "vb": "H",
-   "vol": 0.14284,
-   "weeks": 5
+   "vol": 0.14179,
+   "weeks": 2
   },
   "TPR": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "4e",
-   "m10": -0.1074,
+   "m10": -0.043,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.254,
+   "ud": 1.714,
    "vb": "M",
-   "vol": 0.06725,
-   "weeks": 5
+   "vol": 0.06875,
+   "weeks": 6
   },
   "TSLA": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "1e",
-   "m10": 0.0384,
+   "m10": 0.0389,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T7"
    ],
-   "ud": 1.434,
+   "ud": 1.34,
    "vb": "H",
-   "vol": 0.08256,
-   "weeks": 3
+   "vol": 0.08186,
+   "weeks": 4
   },
-  "TTD": {
-   "ad": "A",
-   "bounce": false,
-   "capped": false,
-   "code": "4l",
-   "m10": -0.1386,
-   "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.646,
-   "vb": "H",
-   "vol": 0.08647,
-   "weeks": 97
-  },
-  "TTMI": {
+  "TSM": {
    "ad": "D",
    "bounce": false,
    "capped": false,
-   "code": "4l",
-   "m10": -0.383,
+   "code": "3e",
+   "m10": -0.1214,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -3869,17 +3920,51 @@
     "T6",
     "T7"
    ],
-   "ud": 0.811,
+   "ud": 0.747,
+   "vb": "M",
+   "vol": 0.06513,
+   "weeks": 8
+  },
+  "TTD": {
+   "ad": "A",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.148,
+   "mup": false,
+   "top": 1,
+   "top_hits": [
+    "T4"
+   ],
+   "ud": 1.916,
    "vb": "H",
-   "vol": 0.1295,
-   "weeks": 10
+   "vol": 0.08647,
+   "weeks": 98
+  },
+  "TTMI": {
+   "ad": "D",
+   "bounce": false,
+   "capped": false,
+   "code": "4l",
+   "m10": -0.4381,
+   "mup": false,
+   "top": 3,
+   "top_hits": [
+    "T4",
+    "T6",
+    "T7"
+   ],
+   "ud": 0.709,
+   "vb": "H",
+   "vol": 0.12889,
+   "weeks": 11
   },
   "TTWO": {
    "ad": "N",
    "bounce": false,
    "capped": false,
-   "code": "2e",
-   "m10": -0.0343,
+   "code": "3e",
+   "m10": -0.0286,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -3887,196 +3972,192 @@
     "T4",
     "T7"
    ],
-   "ud": 0.839,
+   "ud": 1.0,
    "vb": "M",
-   "vol": 0.05458,
-   "weeks": 4
+   "vol": 0.05462,
+   "weeks": 2
   },
   "UBER": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.165,
+   "m10": -0.1393,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.376,
+   "ud": 0.49,
    "vb": "L",
-   "vol": 0.0463,
-   "weeks": 46
+   "vol": 0.04482,
+   "weeks": 47
   },
   "UNH": {
-   "ad": "N",
+   "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.0379,
+   "m10": -0.0294,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.156,
+   "ud": 1.409,
    "vb": "L",
-   "vol": 0.04641,
-   "weeks": 5
+   "vol": 0.04428,
+   "weeks": 6
   },
   "UPST": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.3438,
+   "m10": -0.3289,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T6"
    ],
-   "ud": 0.341,
+   "ud": 0.455,
    "vb": "M",
-   "vol": 0.07392,
-   "weeks": 48
+   "vol": 0.0735,
+   "weeks": 49
   },
   "VEEV": {
-   "ad": "A",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.2257,
+   "m10": 0.2431,
    "mup": true,
-   "top": 3,
+   "top": 2,
    "top_hits": [
     "T2",
-    "T4",
-    "T5"
+    "T4"
    ],
-   "ud": 1.219,
+   "ud": 1.12,
    "vb": "M",
-   "vol": 0.06154,
-   "weeks": 15
+   "vol": 0.05877,
+   "weeks": 16
   },
   "VG": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.1258,
+   "m10": -0.0993,
    "mup": false,
    "top": 2,
    "top_hits": [
     "T4",
     "T7"
    ],
-   "ud": 1.333,
+   "ud": 1.868,
    "vb": "H",
-   "vol": 0.08762,
-   "weeks": 5
+   "vol": 0.08779,
+   "weeks": 6
   },
   "VICI": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.0794,
+   "m10": -0.0555,
    "mup": false,
-   "top": 1,
-   "top_hits": [
-    "T4"
-   ],
-   "ud": 1.626,
+   "top": 0,
+   "top_hits": [],
+   "ud": 2.214,
    "vb": "L",
-   "vol": 0.02414,
-   "weeks": 12
+   "vol": 0.02363,
+   "weeks": 13
   },
   "VIS": {
-   "ad": "N",
+   "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3l",
-   "m10": -0.0522,
+   "m10": -0.0285,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T7"
    ],
-   "ud": 1.184,
+   "ud": 1.538,
    "vb": "L",
-   "vol": 0.02263,
-   "weeks": 15
+   "vol": 0.02281,
+   "weeks": 16
   },
   "VNT": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.248,
+   "m10": 0.2713,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.76,
+   "ud": 1.746,
    "vb": "L",
-   "vol": 0.04682,
-   "weeks": 6
+   "vol": 0.04656,
+   "weeks": 7
   },
   "VOW3": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.1639,
+   "m10": -0.1093,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.637,
+   "ud": 2.321,
    "vb": "L",
-   "vol": 0.04367,
-   "weeks": 29
+   "vol": 0.0433,
+   "weeks": 30
   },
   "VRTX": {
-   "ad": "A",
+   "ad": "N",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.0632,
+   "m10": 0.0641,
    "mup": true,
    "top": 0,
    "top_hits": [],
-   "ud": 1.211,
+   "ud": 1.19,
    "vb": "L",
-   "vol": 0.04373,
-   "weeks": 30
+   "vol": 0.0407,
+   "weeks": 31
   },
   "VST": {
-   "ad": "D",
-   "bounce": false,
+   "ad": "N",
+   "bounce": true,
    "capped": false,
    "code": "4l",
-   "m10": -0.0671,
+   "m10": -0.0064,
    "mup": false,
-   "top": 3,
+   "top": 2,
    "top_hits": [
     "T4",
-    "T6",
     "T7"
    ],
-   "ud": 0.811,
+   "ud": 0.987,
    "vb": "M",
-   "vol": 0.0717,
-   "weeks": 38
+   "vol": 0.07296,
+   "weeks": 39
   },
   "WIX": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.1723,
+   "m10": -0.1452,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -4084,31 +4165,31 @@
     "T6",
     "T7"
    ],
-   "ud": 0.358,
+   "ud": 0.498,
    "vb": "H",
-   "vol": 0.08608,
-   "weeks": 83
+   "vol": 0.08602,
+   "weeks": 84
   },
   "WKL": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "2l",
-   "m10": 0.3862,
+   "m10": 0.4271,
    "mup": false,
    "top": 0,
    "top_hits": [],
-   "ud": 3.428,
+   "ud": 3.263,
    "vb": "L",
-   "vol": 0.03827,
-   "weeks": 7
+   "vol": 0.03686,
+   "weeks": 8
   },
   "YETI": {
    "ad": "D",
    "bounce": false,
    "capped": false,
    "code": "4l",
-   "m10": -0.2415,
+   "m10": -0.2542,
    "mup": false,
    "top": 3,
    "top_hits": [
@@ -4116,60 +4197,52 @@
     "T6",
     "T7"
    ],
-   "ud": 0.463,
+   "ud": 0.321,
    "vb": "M",
-   "vol": 0.05711,
-   "weeks": 10
+   "vol": 0.05578,
+   "weeks": 11
   },
   "ZM": {
    "ad": "A",
    "bounce": false,
    "capped": false,
    "code": "3e",
-   "m10": -0.0205,
+   "m10": -0.0157,
    "mup": false,
    "top": 1,
    "top_hits": [
     "T4"
    ],
-   "ud": 1.891,
+   "ud": 1.789,
    "vb": "M",
    "vol": 0.06568,
-   "weeks": 5
+   "weeks": 6
   },
   "ZTS": {
    "ad": "D",
-   "bounce": false,
+   "bounce": true,
    "capped": false,
    "code": "4l",
-   "m10": -0.1008,
+   "m10": -0.0558,
    "mup": false,
    "top": 2,
    "top_hits": [
-    "T4",
-    "T6"
+    "T6",
+    "T7"
    ],
-   "ud": 0.485,
+   "ud": 0.609,
    "vb": "L",
-   "vol": 0.03422,
-   "weeks": 79
+   "vol": 0.03466,
+   "weeks": 80
   }
  },
  "schema": "risk-view-v4",
  "sector_corr": {
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "mean": 0.558,
   "n": 9,
-  "pct_rank": 0.211,
+  "pct_rank": 0.218,
   "series": [
-   [
-    "2025-12-10",
-    0.339
-   ],
-   [
-    "2025-12-11",
-    0.339
-   ],
    [
     "2025-12-12",
     0.339
@@ -5201,10 +5274,18 @@
    [
     "2026-12-22",
     0.415
+   ],
+   [
+    "2026-12-23",
+    0.418
+   ],
+   [
+    "2026-12-24",
+    0.42
    ]
   ],
   "since": "1999-03-25",
-  "value": 0.415
+  "value": 0.42
  },
- "week": "2026-12-18"
+ "week": "2026-12-25"
 }
