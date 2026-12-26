@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T16:29:06+00:00",
+ "generated_at": "2026-12-26T14:26:24+00:00",
  "as_of": "2026-12-25",
  "source": "Yahoo fund top holdings (ETF per index) and adjusted daily closes",
  "method": "Weinstein stage from signal_checks.falling_trend: 40-week average, slope over 4 weeks",
@@ -16,14 +16,14 @@
      "weight": 0.081514,
      "tradingview": null,
      "trend": {
-      "close": 341.2114,
-      "sma40": 315.338,
+      "close": 345.67,
+      "sma40": 315.4494,
       "sma40_4w_ago": 306.6797,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 8.2,
+     "sma40_gap_pct": 9.6,
      "stage": 2
     },
     {
@@ -33,14 +33,14 @@
      "weight": 0.058247,
      "tradingview": null,
      "trend": {
-      "close": 135.8001,
-      "sma40": 196.457,
+      "close": 141.83,
+      "sma40": 196.6077,
       "sma40_4w_ago": 200.503,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -30.9,
+     "sma40_gap_pct": -27.9,
      "stage": 4
     },
     {
@@ -50,14 +50,14 @@
      "weight": 0.057079,
      "tradingview": null,
      "trend": {
-      "close": 457.22,
-      "sma40": 451.2105,
+      "close": 466.63,
+      "sma40": 451.4458,
       "sma40_4w_ago": 445.4714,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 1.3,
+     "sma40_gap_pct": 3.4,
      "stage": 2
     },
     {
@@ -67,14 +67,14 @@
      "weight": 0.040069,
      "tradingview": null,
      "trend": {
-      "close": 270.75,
-      "sma40": 252.6693,
+      "close": 274.21,
+      "sma40": 252.7558,
       "sma40_4w_ago": 247.5245,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 7.2,
+     "sma40_gap_pct": 8.5,
      "stage": 2
     },
     {
@@ -84,14 +84,14 @@
      "weight": 0.027329,
      "tradingview": null,
      "trend": {
-      "close": 288.1,
-      "sma40": 332.9922,
+      "close": 292.91,
+      "sma40": 333.1125,
       "sma40_4w_ago": 335.1443,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -13.5,
+     "sma40_gap_pct": -12.1,
      "stage": 4
     },
     {
@@ -101,14 +101,14 @@
      "weight": 0.024345,
      "tradingview": null,
      "trend": {
-      "close": 394.165,
-      "sma40": 368.4854,
+      "close": 398.38,
+      "sma40": 368.5908,
       "sma40_4w_ago": 364.0373,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 7.0,
+     "sma40_gap_pct": 8.1,
      "stage": 2
     },
     {
@@ -118,14 +118,14 @@
      "weight": 0.022041,
      "tradingview": null,
      "trend": {
-      "close": 724.72,
-      "sma40": 626.671,
+      "close": 736.89,
+      "sma40": 626.9752,
       "sma40_4w_ago": 620.2553,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 15.6,
+     "sma40_gap_pct": 17.5,
      "stage": 2
     },
     {
@@ -135,14 +135,14 @@
      "weight": 0.021883,
      "tradingview": null,
      "trend": {
-      "close": 284.26,
-      "sma40": 330.4451,
+      "close": 289.2,
+      "sma40": 330.5686,
       "sma40_4w_ago": 332.8925,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -14.0,
+     "sma40_gap_pct": -12.5,
      "stage": 4
     },
     {
@@ -152,14 +152,14 @@
      "weight": 0.018398,
      "tradingview": null,
      "trend": {
-      "close": 390.69,
-      "sma40": 377.298,
+      "close": 393.52,
+      "sma40": 377.3687,
       "sma40_4w_ago": 377.662,
       "falling": false,
       "stage": 1,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 3.5,
+     "sma40_gap_pct": 4.3,
      "stage": 1
     },
     {
@@ -169,14 +169,14 @@
      "weight": 0.017603,
      "tradingview": null,
      "trend": {
-      "close": 1328.5551,
-      "sma40": 1167.7217,
+      "close": 1349.8101,
+      "sma40": 1168.2531,
       "sma40_4w_ago": 1129.5838,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 13.8,
+     "sma40_gap_pct": 15.5,
      "stage": 2
     }
    ]
@@ -192,14 +192,14 @@
      "weight": 0.088038,
      "tradingview": null,
      "trend": {
-      "close": 341.2114,
-      "sma40": 315.338,
+      "close": 345.67,
+      "sma40": 315.4494,
       "sma40_4w_ago": 306.6797,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 8.2,
+     "sma40_gap_pct": 9.6,
      "stage": 2
     },
     {
@@ -209,14 +209,14 @@
      "weight": 0.062649,
      "tradingview": null,
      "trend": {
-      "close": 135.8001,
-      "sma40": 196.457,
+      "close": 141.83,
+      "sma40": 196.6077,
       "sma40_4w_ago": 200.503,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -30.9,
+     "sma40_gap_pct": -27.9,
      "stage": 4
     },
     {
@@ -226,14 +226,14 @@
      "weight": 0.061648,
      "tradingview": null,
      "trend": {
-      "close": 457.22,
-      "sma40": 451.2105,
+      "close": 466.63,
+      "sma40": 451.4458,
       "sma40_4w_ago": 445.4714,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 1.3,
+     "sma40_gap_pct": 3.4,
      "stage": 2
     },
     {
@@ -243,14 +243,14 @@
      "weight": 0.047558,
      "tradingview": null,
      "trend": {
-      "close": 270.75,
-      "sma40": 252.6693,
+      "close": 274.21,
+      "sma40": 252.7558,
       "sma40_4w_ago": 247.5245,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 7.2,
+     "sma40_gap_pct": 8.5,
      "stage": 2
     },
     {
@@ -260,14 +260,14 @@
      "weight": 0.037037,
      "tradingview": null,
      "trend": {
-      "close": 390.69,
-      "sma40": 377.298,
+      "close": 393.52,
+      "sma40": 377.3687,
       "sma40_4w_ago": 377.662,
       "falling": false,
       "stage": 1,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 3.5,
+     "sma40_gap_pct": 4.3,
      "stage": 1
     },
     {
@@ -277,14 +277,14 @@
      "weight": 0.036685,
      "tradingview": null,
      "trend": {
-      "close": 762.9189,
-      "sma40": 820.8071,
+      "close": 760.19,
+      "sma40": 820.7389,
       "sma40_4w_ago": 785.2418,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -7.1,
+     "sma40_gap_pct": -7.4,
      "stage": 3
     },
     {
@@ -294,14 +294,14 @@
      "weight": 0.032853,
      "tradingview": null,
      "trend": {
-      "close": 474.8,
-      "sma40": 468.1203,
+      "close": 481.1,
+      "sma40": 468.2778,
       "sma40_4w_ago": 441.3278,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 1.4,
+     "sma40_gap_pct": 2.7,
      "stage": 2
     },
     {
@@ -311,14 +311,14 @@
      "weight": 0.032099,
      "tradingview": null,
      "trend": {
-      "close": 724.72,
-      "sma40": 626.671,
+      "close": 736.89,
+      "sma40": 626.9752,
       "sma40_4w_ago": 620.2553,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 15.6,
+     "sma40_gap_pct": 17.5,
      "stage": 2
     },
     {
@@ -328,14 +328,14 @@
      "weight": 0.029749,
      "tradingview": null,
      "trend": {
-      "close": 123.25,
-      "sma40": 118.2754,
+      "close": 124.71,
+      "sma40": 118.3119,
       "sma40_4w_ago": 118.2177,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 4.2,
+     "sma40_gap_pct": 5.4,
      "stage": 2
     },
     {
@@ -345,14 +345,14 @@
      "weight": 0.029514,
      "tradingview": null,
      "trend": {
-      "close": 288.1,
-      "sma40": 332.9922,
+      "close": 292.91,
+      "sma40": 333.1125,
       "sma40_4w_ago": 335.1443,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -13.5,
+     "sma40_gap_pct": -12.1,
      "stage": 4
     }
    ]
@@ -368,14 +368,14 @@
      "weight": 0.097022,
      "tradingview": null,
      "trend": {
-      "close": 806.83,
-      "sma40": 937.899,
+      "close": 819.19,
+      "sma40": 938.208,
       "sma40_4w_ago": 937.427,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -14.0,
+     "sma40_gap_pct": -12.7,
      "stage": 3
     },
     {
@@ -385,14 +385,14 @@
      "weight": 0.066853,
      "tradingview": null,
      "trend": {
-      "close": 575.14,
-      "sma40": 780.8152,
+      "close": 588.78,
+      "sma40": 781.1562,
       "sma40_4w_ago": 793.7853,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -26.3,
+     "sma40_gap_pct": -24.6,
      "stage": 4
     },
     {
@@ -402,14 +402,14 @@
      "weight": 0.056914,
      "tradingview": null,
      "trend": {
-      "close": 457.22,
-      "sma40": 451.2105,
+      "close": 466.63,
+      "sma40": 451.4458,
       "sma40_4w_ago": 445.4714,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 1.3,
+     "sma40_gap_pct": 3.4,
      "stage": 2
     },
     {
@@ -419,14 +419,14 @@
      "weight": 0.054498,
      "tradingview": null,
      "trend": {
-      "close": 471.02,
-      "sma40": 393.736,
+      "close": 476.44,
+      "sma40": 393.8715,
       "sma40_4w_ago": 382.2264,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 19.6,
+     "sma40_gap_pct": 21.0,
      "stage": 2
     },
     {
@@ -436,14 +436,14 @@
      "weight": 0.050086,
      "tradingview": null,
      "trend": {
-      "close": 441.09,
-      "sma40": 363.9482,
+      "close": 447.41,
+      "sma40": 364.1062,
       "sma40_4w_ago": 351.6835,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 21.2,
+     "sma40_gap_pct": 22.9,
      "stage": 2
     },
     {
@@ -453,14 +453,14 @@
      "weight": 0.047153,
      "tradingview": null,
      "trend": {
-      "close": 384.35,
-      "sma40": 349.7496,
+      "close": 385.98,
+      "sma40": 349.7903,
       "sma40_4w_ago": 340.9542,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 9.9,
+     "sma40_gap_pct": 10.3,
      "stage": 2
     },
     {
@@ -470,14 +470,14 @@
      "weight": 0.042003,
      "tradingview": null,
      "trend": {
-      "close": 341.92,
-      "sma40": 332.047,
+      "close": 346.83,
+      "sma40": 332.1698,
       "sma40_4w_ago": 329.7577,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 3.0,
+     "sma40_gap_pct": 4.4,
      "stage": 2
     },
     {
@@ -487,14 +487,14 @@
      "weight": 0.041505,
      "tradingview": null,
      "trend": {
-      "close": 329.98,
-      "sma40": 324.5001,
+      "close": 332.4,
+      "sma40": 324.5605,
       "sma40_4w_ago": 324.4764,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 1.7,
+     "sma40_gap_pct": 2.4,
      "stage": 2
     },
     {
@@ -504,14 +504,14 @@
      "weight": 0.041486,
      "tradingview": null,
      "trend": {
-      "close": 348.3451,
-      "sma40": 374.9713,
+      "close": 350.35,
+      "sma40": 375.0214,
       "sma40_4w_ago": 367.8538,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -7.1,
+     "sma40_gap_pct": -6.6,
      "stage": 3
     },
     {
@@ -521,14 +521,14 @@
      "weight": 0.041354,
      "tradingview": null,
      "trend": {
-      "close": 341.2114,
-      "sma40": 315.338,
+      "close": 345.67,
+      "sma40": 315.4494,
       "sma40_4w_ago": 306.6797,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 8.2,
+     "sma40_gap_pct": 9.6,
      "stage": 2
     }
    ]
@@ -544,14 +544,14 @@
      "weight": 0.005213,
      "tradingview": null,
      "trend": {
-      "close": 274.74,
-      "sma40": 171.5932,
+      "close": 279.22,
+      "sma40": 171.7052,
       "sma40_4w_ago": 155.643,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 60.1,
+     "sma40_gap_pct": 62.6,
      "stage": 2
     },
     {
@@ -561,14 +561,14 @@
      "weight": 0.004401,
      "tradingview": null,
      "trend": {
-      "close": 115.07,
-      "sma40": 85.7367,
+      "close": 117.46,
+      "sma40": 85.7965,
       "sma40_4w_ago": 78.3552,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 34.2,
+     "sma40_gap_pct": 36.9,
      "stage": 2
     },
     {
@@ -578,14 +578,14 @@
      "weight": 0.003842,
      "tradingview": null,
      "trend": {
-      "close": 69.09,
-      "sma40": 60.9736,
+      "close": 69.23,
+      "sma40": 60.9771,
       "sma40_4w_ago": 58.1674,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 13.3,
+     "sma40_gap_pct": 13.5,
      "stage": 2
     },
     {
@@ -595,14 +595,14 @@
      "weight": 0.003839,
      "tradingview": null,
      "trend": {
-      "close": 76.47,
-      "sma40": 74.1374,
+      "close": 76.69,
+      "sma40": 74.1429,
       "sma40_4w_ago": 73.3604,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 3.1,
+     "sma40_gap_pct": 3.4,
      "stage": 2
     },
     {
@@ -612,14 +612,14 @@
      "weight": 0.003734,
      "tradingview": null,
      "trend": {
-      "close": 149.835,
-      "sma40": 110.589,
+      "close": 153.23,
+      "sma40": 110.6739,
       "sma40_4w_ago": 103.0204,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 35.5,
+     "sma40_gap_pct": 38.5,
      "stage": 2
     },
     {
@@ -629,14 +629,14 @@
      "weight": 0.003453,
      "tradingview": null,
      "trend": {
-      "close": 65.81,
-      "sma40": 51.727,
+      "close": 65.91,
+      "sma40": 51.7295,
       "sma40_4w_ago": 48.0115,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 27.2,
+     "sma40_gap_pct": 27.4,
      "stage": 2
     },
     {
@@ -646,14 +646,14 @@
      "weight": 0.003369,
      "tradingview": null,
      "trend": {
-      "close": 339.0,
-      "sma40": 357.9502,
+      "close": 340.94,
+      "sma40": 357.9987,
       "sma40_4w_ago": 355.3641,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -5.3,
+     "sma40_gap_pct": -4.8,
      "stage": 3
     },
     {
@@ -663,14 +663,14 @@
      "weight": 0.003278,
      "tradingview": null,
      "trend": {
-      "close": 64.285,
-      "sma40": 68.5939,
+      "close": 60.96,
+      "sma40": 68.5107,
       "sma40_4w_ago": 66.5415,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -6.3,
+     "sma40_gap_pct": -11.0,
      "stage": 3
     },
     {
@@ -680,14 +680,14 @@
      "weight": 0.003273,
      "tradingview": null,
      "trend": {
-      "close": 114.66,
-      "sma40": 131.5914,
+      "close": 115.79,
+      "sma40": 131.6196,
       "sma40_4w_ago": 130.9302,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -12.9,
+     "sma40_gap_pct": -12.0,
      "stage": 3
     },
     {
@@ -697,14 +697,14 @@
      "weight": 0.003199,
      "tradingview": null,
      "trend": {
-      "close": 330.1528,
-      "sma40": 318.8543,
+      "close": 336.0,
+      "sma40": 319.0005,
       "sma40_4w_ago": 314.2985,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 3.5,
+     "sma40_gap_pct": 5.3,
      "stage": 2
     }
    ]
@@ -720,14 +720,14 @@
      "weight": 0.11113,
      "tradingview": "XETR:SAP",
      "trend": {
-      "close": 189.94,
-      "sma40": 169.2781,
+      "close": 189.72,
+      "sma40": 169.2726,
       "sma40_4w_ago": 166.8171,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 12.2,
+     "sma40_gap_pct": 12.1,
      "stage": 2
     },
     {
@@ -737,14 +737,14 @@
      "weight": 0.106688,
      "tradingview": "XETR:SIE",
      "trend": {
-      "close": 263.85,
-      "sma40": 263.9587,
+      "close": 263.55,
+      "sma40": 263.9512,
       "sma40_4w_ago": 260.1787,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -0.0,
+     "sma40_gap_pct": -0.2,
      "stage": 3
     },
     {
@@ -754,14 +754,14 @@
      "weight": 0.102065,
      "tradingview": "XETR:ALV",
      "trend": {
-      "close": 483.6,
-      "sma40": 418.4685,
+      "close": 482.6,
+      "sma40": 418.4435,
       "sma40_4w_ago": 406.0291,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 15.6,
+     "sma40_gap_pct": 15.3,
      "stage": 2
     },
     {
@@ -788,14 +788,14 @@
      "weight": 0.060074,
      "tradingview": "XETR:ENR",
      "trend": {
-      "close": 136.6,
-      "sma40": 148.972,
+      "close": 136.84,
+      "sma40": 148.978,
       "sma40_4w_ago": 150.977,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -8.3,
+     "sma40_gap_pct": -8.1,
      "stage": 4
     },
     {
@@ -805,14 +805,14 @@
      "weight": 0.053883,
      "tradingview": "XETR:DTE",
      "trend": {
-      "close": 29.25,
-      "sma40": 27.5859,
+      "close": 29.17,
+      "sma40": 27.5839,
       "sma40_4w_ago": 27.9903,
       "falling": false,
       "stage": 1,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 6.0,
+     "sma40_gap_pct": 5.8,
      "stage": 1
     },
     {
@@ -822,14 +822,14 @@
      "weight": 0.042574,
      "tradingview": "XETR:MUV2",
      "trend": {
-      "close": 596.4,
-      "sma40": 522.1649,
+      "close": 595.8,
+      "sma40": 522.1499,
       "sma40_4w_ago": 515.1126,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 14.2,
+     "sma40_gap_pct": 14.1,
      "stage": 2
     },
     {
@@ -839,14 +839,14 @@
      "weight": 0.034147,
      "tradingview": "XETR:DB1",
      "trend": {
-      "close": 322.6,
-      "sma40": 276.6581,
+      "close": 324.7,
+      "sma40": 276.7106,
       "sma40_4w_ago": 268.7242,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 16.6,
+     "sma40_gap_pct": 17.3,
      "stage": 2
     },
     {
@@ -856,14 +856,14 @@
      "weight": 0.03346,
      "tradingview": "XETR:DBK",
      "trend": {
-      "close": 30.525,
-      "sma40": 29.9073,
+      "close": 30.52,
+      "sma40": 29.9071,
       "sma40_4w_ago": 29.513,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 2.1,
+     "sma40_gap_pct": 2.0,
      "stage": 2
     },
     {
@@ -873,14 +873,14 @@
      "weight": 0.033341,
      "tradingview": "XETR:IFX",
      "trend": {
-      "close": 49.24,
-      "sma40": 58.3555,
+      "close": 49.22,
+      "sma40": 58.355,
       "sma40_4w_ago": 57.6315,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -15.6,
+     "sma40_gap_pct": -15.7,
      "stage": 3
     }
    ]
@@ -896,14 +896,14 @@
      "weight": 0.084678,
      "tradingview": "EURONEXT:ASML",
      "trend": {
-      "close": 1261.2,
-      "sma40": 1406.1186,
+      "close": 1271.8,
+      "sma40": 1406.3836,
       "sma40_4w_ago": 1396.9283,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -10.3,
+     "sma40_gap_pct": -9.6,
      "stage": 3
     },
     {
@@ -913,14 +913,14 @@
      "weight": 0.044199,
      "tradingview": "XETR:SAP",
      "trend": {
-      "close": 189.94,
-      "sma40": 169.2781,
+      "close": 189.72,
+      "sma40": 169.2726,
       "sma40_4w_ago": 166.8171,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 12.2,
+     "sma40_gap_pct": 12.1,
      "stage": 2
     },
     {
@@ -930,14 +930,14 @@
      "weight": 0.042381,
      "tradingview": "XETR:SIE",
      "trend": {
-      "close": 263.85,
-      "sma40": 263.9587,
+      "close": 263.55,
+      "sma40": 263.9512,
       "sma40_4w_ago": 260.1787,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -0.0,
+     "sma40_gap_pct": -0.2,
      "stage": 3
     },
     {
@@ -947,14 +947,14 @@
      "weight": 0.041227,
      "tradingview": "EURONEXT:TTE",
      "trend": {
-      "close": 79.09,
-      "sma40": 75.9479,
+      "close": 78.89,
+      "sma40": 75.9429,
       "sma40_4w_ago": 75.0122,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 4.1,
+     "sma40_gap_pct": 3.9,
      "stage": 2
     },
     {
@@ -964,14 +964,14 @@
      "weight": 0.040545,
      "tradingview": "XETR:ALV",
      "trend": {
-      "close": 483.6,
-      "sma40": 418.4685,
+      "close": 482.6,
+      "sma40": 418.4435,
       "sma40_4w_ago": 406.0291,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 15.6,
+     "sma40_gap_pct": 15.3,
      "stage": 2
     },
     {
@@ -981,14 +981,14 @@
      "weight": 0.037199,
      "tradingview": "BME:SAN",
      "trend": {
-      "close": 10.648,
-      "sma40": 11.2132,
+      "close": 10.74,
+      "sma40": 11.2155,
       "sma40_4w_ago": 11.1217,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -5.0,
+     "sma40_gap_pct": -4.2,
      "stage": 3
     },
     {
@@ -998,14 +998,14 @@
      "weight": 0.033287,
      "tradingview": "BME:IBE",
      "trend": {
-      "close": 23.88,
-      "sma40": 20.8973,
+      "close": 23.9,
+      "sma40": 20.8978,
       "sma40_4w_ago": 20.4595,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 14.3,
+     "sma40_gap_pct": 14.4,
      "stage": 2
     },
     {
@@ -1015,14 +1015,14 @@
      "weight": 0.029769,
      "tradingview": "EURONEXT:SU",
      "trend": {
-      "close": 234.95,
-      "sma40": 264.0897,
+      "close": 235.85,
+      "sma40": 264.1122,
       "sma40_4w_ago": 265.9039,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -11.0,
+     "sma40_gap_pct": -10.7,
      "stage": 4
     },
     {
@@ -1032,14 +1032,14 @@
      "weight": 0.028225,
      "tradingview": "BME:BBVA",
      "trend": {
-      "close": 21.7,
-      "sma40": 21.6559,
+      "close": 21.81,
+      "sma40": 21.6586,
       "sma40_4w_ago": 21.279,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 0.2,
+     "sma40_gap_pct": 0.7,
      "stage": 2
     },
     {
@@ -1049,14 +1049,14 @@
      "weight": 0.028016,
      "tradingview": "EURONEXT:AI",
      "trend": {
-      "close": 185.06,
-      "sma40": 172.2054,
+      "close": 186.0,
+      "sma40": 172.2289,
       "sma40_4w_ago": 168.7584,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 7.5,
+     "sma40_gap_pct": 8.0,
      "stage": 2
     }
    ]
@@ -1072,14 +1072,14 @@
      "weight": 0.2281,
      "tradingview": "KRX:000660",
      "trend": {
-      "close": 1182000.0,
-      "sma40": 1580635.6859,
+      "close": 1178000.0,
+      "sma40": 1580535.6859,
       "sma40_4w_ago": 1555671.1375,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -25.2,
+     "sma40_gap_pct": -25.5,
      "stage": 3
     },
     {
@@ -1089,14 +1089,14 @@
      "weight": 0.210842,
      "tradingview": "KRX:005930",
      "trend": {
-      "close": 178900.0,
-      "sma40": 243362.5539,
-      "sma40_4w_ago": 244613.268,
+      "close": 183700.0,
+      "sma40": 243482.5539,
+      "sma40_4w_ago": 244613.2668,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -26.5,
+     "sma40_gap_pct": -24.6,
      "stage": 4
     },
     {
@@ -1106,14 +1106,14 @@
      "weight": 0.027701,
      "tradingview": "KRX:402340",
      "trend": {
-      "close": 691000.0,
-      "sma40": 998964.1047,
+      "close": 714000.0,
+      "sma40": 999539.1047,
       "sma40_4w_ago": 985487.9062,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -30.8,
+     "sma40_gap_pct": -28.6,
      "stage": 3
     },
     {
@@ -1123,14 +1123,14 @@
      "weight": 0.021796,
      "tradingview": "KRX:105560",
      "trend": {
-      "close": 140100.0,
-      "sma40": 159151.2629,
+      "close": 143500.0,
+      "sma40": 159236.2629,
       "sma40_4w_ago": 159828.9293,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -12.0,
+     "sma40_gap_pct": -9.9,
      "stage": 4
     },
     {
@@ -1140,14 +1140,14 @@
      "weight": 0.021748,
      "tradingview": "KRX:009150",
      "trend": {
-      "close": 943000.0,
-      "sma40": 1230550.0,
+      "close": 940000.0,
+      "sma40": 1230475.0,
       "sma40_4w_ago": 1179000.0,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -23.4,
+     "sma40_gap_pct": -23.6,
      "stage": 3
     },
     {
@@ -1157,14 +1157,14 @@
      "weight": 0.017,
      "tradingview": "KRX:068270",
      "trend": {
-      "close": 213500.0,
-      "sma40": 191232.8566,
+      "close": 212000.0,
+      "sma40": 191195.3566,
       "sma40_4w_ago": 190160.8328,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 11.6,
+     "sma40_gap_pct": 10.9,
      "stage": 2
     },
     {
@@ -1174,14 +1174,14 @@
      "weight": 0.016535,
      "tradingview": "KRX:055550",
      "trend": {
-      "close": 83900.0,
-      "sma40": 97222.2555,
-      "sma40_4w_ago": 97966.9041,
+      "close": 86000.0,
+      "sma40": 97274.7551,
+      "sma40_4w_ago": 97966.9039,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -13.7,
+     "sma40_gap_pct": -11.6,
      "stage": 4
     },
     {
@@ -1191,14 +1191,14 @@
      "weight": 0.015668,
      "tradingview": "KRX:005380",
      "trend": {
-      "close": 316000.0,
-      "sma40": 424011.8895,
-      "sma40_4w_ago": 451197.9379,
+      "close": 326500.0,
+      "sma40": 424274.3918,
+      "sma40_4w_ago": 451197.9402,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -25.5,
+     "sma40_gap_pct": -23.0,
      "stage": 4
     },
     {
@@ -1208,14 +1208,14 @@
      "weight": 0.015531,
      "tradingview": "KRX:086790",
      "trend": {
-      "close": 111000.0,
-      "sma40": 122144.5988,
-      "sma40_4w_ago": 121728.5486,
+      "close": 113600.0,
+      "sma40": 122209.599,
+      "sma40_4w_ago": 121728.5492,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -9.1,
+     "sma40_gap_pct": -7.0,
      "stage": 3
     },
     {
@@ -1225,14 +1225,14 @@
      "weight": 0.013708,
      "tradingview": "KRX:006400",
      "trend": {
-      "close": 441000.0,
-      "sma40": 513175.0,
+      "close": 427500.0,
+      "sma40": 512837.5,
       "sma40_4w_ago": 509412.5,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -14.1,
+     "sma40_gap_pct": -16.6,
      "stage": 3
     }
    ]
@@ -1248,14 +1248,14 @@
      "weight": 0.126892,
      "tradingview": "HKEX:700",
      "trend": {
-      "close": 344.6,
-      "sma40": 430.2024,
+      "close": 358.8,
+      "sma40": 430.5574,
       "sma40_4w_ago": 447.7324,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -19.9,
+     "sma40_gap_pct": -16.7,
      "stage": 4
     },
     {
@@ -1265,14 +1265,14 @@
      "weight": 0.089193,
      "tradingview": "HKEX:9988",
      "trend": {
-      "close": 81.5,
-      "sma40": 109.462,
+      "close": 83.65,
+      "sma40": 109.5157,
       "sma40_4w_ago": 114.4146,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -25.5,
+     "sma40_gap_pct": -23.6,
      "stage": 4
     },
     {
@@ -1282,14 +1282,14 @@
      "weight": 0.049244,
      "tradingview": "HKEX:939",
      "trend": {
-      "close": 10.24,
-      "sma40": 8.9392,
+      "close": 10.43,
+      "sma40": 8.9439,
       "sma40_4w_ago": 8.6921,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 14.6,
+     "sma40_gap_pct": 16.6,
      "stage": 2
     },
     {
@@ -1299,14 +1299,14 @@
      "weight": 0.028804,
      "tradingview": "HKEX:1398",
      "trend": {
-      "close": 7.885,
-      "sma40": 7.1258,
+      "close": 7.98,
+      "sma40": 7.1282,
       "sma40_4w_ago": 6.9676,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 10.7,
+     "sma40_gap_pct": 11.9,
      "stage": 2
     },
     {
@@ -1316,14 +1316,14 @@
      "weight": 0.026287,
      "tradingview": "HKEX:1810",
      "trend": {
-      "close": 24.46,
-      "sma40": 27.421,
+      "close": 25.22,
+      "sma40": 27.44,
       "sma40_4w_ago": 28.372,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -10.8,
+     "sma40_gap_pct": -8.1,
      "stage": 4
     },
     {
@@ -1333,14 +1333,14 @@
      "weight": 0.02347,
      "tradingview": "HKEX:3988",
      "trend": {
-      "close": 5.98,
-      "sma40": 5.3882,
+      "close": 6.08,
+      "sma40": 5.3907,
       "sma40_4w_ago": 5.2421,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 11.0,
+     "sma40_gap_pct": 12.8,
      "stage": 2
     },
     {
@@ -1350,14 +1350,14 @@
      "weight": 0.020014,
      "tradingview": "HKEX:3690",
      "trend": {
-      "close": 68.35,
-      "sma40": 77.3725,
+      "close": 71.4,
+      "sma40": 77.4487,
       "sma40_4w_ago": 78.4112,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -11.7,
+     "sma40_gap_pct": -7.8,
      "stage": 4
     },
     {
@@ -1367,14 +1367,14 @@
      "weight": 0.019082,
      "tradingview": "HKEX:2318",
      "trend": {
-      "close": 49.86,
-      "sma40": 54.137,
+      "close": 51.25,
+      "sma40": 54.1717,
       "sma40_4w_ago": 55.1605,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -7.9,
+     "sma40_gap_pct": -5.4,
      "stage": 4
     },
     {
@@ -1384,14 +1384,14 @@
      "weight": 0.018399,
      "tradingview": null,
      "trend": {
-      "close": 90.0351,
-      "sma40": 86.8039,
+      "close": 90.13,
+      "sma40": 86.8062,
       "sma40_4w_ago": 88.0923,
       "falling": false,
       "stage": 1,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 3.7,
+     "sma40_gap_pct": 3.8,
      "stage": 1
     },
     {
@@ -1401,14 +1401,14 @@
      "weight": 0.016897,
      "tradingview": "HKEX:9999",
      "trend": {
-      "close": 167.4,
-      "sma40": 185.2072,
+      "close": 176.1,
+      "sma40": 185.4247,
       "sma40_4w_ago": 186.8573,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -9.6,
+     "sma40_gap_pct": -5.0,
      "stage": 4
     }
    ]
@@ -1424,14 +1424,14 @@
      "weight": 0.039277,
      "tradingview": "SSE:600519",
      "trend": {
-      "close": 1530.0,
-      "sma40": 1318.3277,
+      "close": 1531.49,
+      "sma40": 1318.365,
       "sma40_4w_ago": 1304.3093,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 16.1,
+     "sma40_gap_pct": 16.2,
      "stage": 2
     },
     {
@@ -1441,14 +1441,14 @@
      "weight": 0.025471,
      "tradingview": "SSE:601318",
      "trend": {
-      "close": 54.26,
-      "sma40": 53.097,
+      "close": 54.93,
+      "sma40": 53.1138,
       "sma40_4w_ago": 53.5089,
       "falling": false,
       "stage": 1,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 2.2,
+     "sma40_gap_pct": 3.4,
      "stage": 1
     },
     {
@@ -1458,14 +1458,14 @@
      "weight": 0.025469,
      "tradingview": "SZSE:300308",
      "trend": {
-      "close": 401.43,
-      "sma40": 822.2745,
+      "close": 361.74,
+      "sma40": 821.2822,
       "sma40_4w_ago": 835.2052,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -51.2,
+     "sma40_gap_pct": -56.0,
      "stage": 4
     },
     {
@@ -1475,14 +1475,14 @@
      "weight": 0.02487,
      "tradingview": "SZSE:300750",
      "trend": {
-      "close": 207.76,
-      "sma40": 338.4224,
+      "close": 206.4,
+      "sma40": 338.3884,
       "sma40_4w_ago": 354.761,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -38.6,
+     "sma40_gap_pct": -39.0,
      "stage": 4
     },
     {
@@ -1492,14 +1492,14 @@
      "weight": 0.022437,
      "tradingview": "SSE:600036",
      "trend": {
-      "close": 42.93,
-      "sma40": 39.6328,
+      "close": 44.09,
+      "sma40": 39.6618,
       "sma40_4w_ago": 39.2041,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 8.3,
+     "sma40_gap_pct": 11.2,
      "stage": 2
     },
     {
@@ -1509,14 +1509,14 @@
      "weight": 0.019811,
      "tradingview": "SZSE:000333",
      "trend": {
-      "close": 93.7,
-      "sma40": 82.409,
+      "close": 95.7,
+      "sma40": 82.459,
       "sma40_4w_ago": 80.33,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 13.7,
+     "sma40_gap_pct": 16.1,
      "stage": 2
     },
     {
@@ -1526,14 +1526,14 @@
      "weight": 0.017689,
      "tradingview": "SSE:601899",
      "trend": {
-      "close": 24.78,
-      "sma40": 29.7529,
+      "close": 24.86,
+      "sma40": 29.7549,
       "sma40_4w_ago": 30.7926,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -16.7,
+     "sma40_gap_pct": -16.5,
      "stage": 4
     },
     {
@@ -1543,14 +1543,14 @@
      "weight": 0.016459,
      "tradingview": "SSE:603259",
      "trend": {
-      "close": 156.2,
-      "sma40": 131.4183,
+      "close": 154.5,
+      "sma40": 131.3758,
       "sma40_4w_ago": 125.315,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 18.9,
+     "sma40_gap_pct": 17.6,
      "stage": 2
     },
     {
@@ -1560,14 +1560,14 @@
      "weight": 0.016399,
      "tradingview": "SSE:600900",
      "trend": {
-      "close": 30.54,
-      "sma40": 28.1056,
+      "close": 30.91,
+      "sma40": 28.1148,
       "sma40_4w_ago": 27.6555,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 8.7,
+     "sma40_gap_pct": 9.9,
      "stage": 2
     },
     {
@@ -1577,14 +1577,14 @@
      "weight": 0.015584,
      "tradingview": "SSE:688256",
      "trend": {
-      "close": 900.0,
-      "sma40": 1074.5365,
+      "close": 854.0,
+      "sma40": 1073.3865,
       "sma40_4w_ago": 1052.8942,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -16.2,
+     "sma40_gap_pct": -20.4,
      "stage": 3
     }
    ]
@@ -1600,14 +1600,14 @@
      "weight": 0.044048,
      "tradingview": "TSE:8306",
      "trend": {
-      "close": 3042.0,
-      "sma40": 3239.2806,
+      "close": 3040.0,
+      "sma40": 3239.2306,
       "sma40_4w_ago": 3198.0915,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -6.1,
+     "sma40_gap_pct": -6.2,
      "stage": 3
     },
     {
@@ -1617,14 +1617,14 @@
      "weight": 0.041075,
      "tradingview": "TSE:7203",
      "trend": {
-      "close": 3573.0,
-      "sma40": 3056.9683,
+      "close": 3540.0,
+      "sma40": 3056.1433,
       "sma40_4w_ago": 3053.7573,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 16.9,
+     "sma40_gap_pct": 15.8,
      "stage": 2
     },
     {
@@ -1634,14 +1634,14 @@
      "weight": 0.032961,
      "tradingview": "TSE:6758",
      "trend": {
-      "close": 4258.0,
-      "sma40": 3679.3254,
+      "close": 4261.0,
+      "sma40": 3679.4004,
       "sma40_4w_ago": 3605.4626,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 15.7,
+     "sma40_gap_pct": 15.8,
      "stage": 2
     },
     {
@@ -1651,14 +1651,14 @@
      "weight": 0.030947,
      "tradingview": "TSE:6501",
      "trend": {
-      "close": 5896.0,
-      "sma40": 5133.9815,
+      "close": 5897.0,
+      "sma40": 5134.0065,
       "sma40_4w_ago": 5057.9552,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 14.8,
+     "sma40_gap_pct": 14.9,
      "stage": 2
     },
     {
@@ -1668,14 +1668,14 @@
      "weight": 0.028934,
      "tradingview": "TSE:6098",
      "trend": {
-      "close": 16300.0,
-      "sma40": 13432.6889,
+      "close": 16365.0,
+      "sma40": 13434.3139,
       "sma40_4w_ago": 12449.7313,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 21.3,
+     "sma40_gap_pct": 21.8,
      "stage": 2
     },
     {
@@ -1685,14 +1685,14 @@
      "weight": 0.028364,
      "tradingview": "TSE:8316",
      "trend": {
-      "close": 2971.5,
-      "sma40": 3108.1908,
+      "close": 2945.0,
+      "sma40": 3107.5283,
       "sma40_4w_ago": 3073.4398,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -4.4,
+     "sma40_gap_pct": -5.2,
      "stage": 3
     },
     {
@@ -1702,14 +1702,14 @@
      "weight": 0.026199,
      "tradingview": "TSE:6857",
      "trend": {
-      "close": 28885.0,
-      "sma40": 30058.6797,
+      "close": 26625.0,
+      "sma40": 30002.1797,
       "sma40_4w_ago": 29765.8915,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -3.9,
+     "sma40_gap_pct": -11.3,
      "stage": 3
     },
     {
@@ -1719,14 +1719,14 @@
      "weight": 0.02463,
      "tradingview": "TSE:8035",
      "trend": {
-      "close": 8270.0,
-      "sma40": 10518.9435,
+      "close": 8022.0,
+      "sma40": 10512.7435,
       "sma40_4w_ago": 10495.1542,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -21.4,
+     "sma40_gap_pct": -23.7,
      "stage": 3
     },
     {
@@ -1736,14 +1736,14 @@
      "weight": 0.02335,
      "tradingview": "TSE:8411",
      "trend": {
-      "close": 7556.0,
-      "sma40": 7653.8624,
+      "close": 7477.0,
+      "sma40": 7651.8874,
       "sma40_4w_ago": 7532.5029,
       "falling": false,
       "stage": 3,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -1.3,
+     "sma40_gap_pct": -2.3,
      "stage": 3
     },
     {
@@ -1753,15 +1753,15 @@
      "weight": 0.020575,
      "tradingview": "TSE:8058",
      "trend": {
-      "close": 5135.0,
-      "sma40": 4909.5358,
+      "close": 5050.0,
+      "sma40": 4907.4109,
       "sma40_4w_ago": 4907.6243,
       "falling": false,
-      "stage": 2,
+      "stage": 1,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 4.6,
-     "stage": 2
+     "sma40_gap_pct": 2.9,
+     "stage": 1
     }
    ]
   },
@@ -1776,14 +1776,14 @@
      "weight": 0.0698,
      "tradingview": "NSE:HDFCBANK",
      "trend": {
-      "close": 865.0,
-      "sma40": 767.9237,
+      "close": 859.8,
+      "sma40": 767.7937,
       "sma40_4w_ago": 763.3405,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 12.6,
+     "sma40_gap_pct": 12.0,
      "stage": 2
     },
     {
@@ -1793,14 +1793,14 @@
      "weight": 0.062538,
      "tradingview": "NSE:ICICIBANK",
      "trend": {
-      "close": 1632.1,
-      "sma40": 1399.6682,
+      "close": 1630.0,
+      "sma40": 1399.6157,
       "sma40_4w_ago": 1363.2605,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 16.6,
+     "sma40_gap_pct": 16.5,
      "stage": 2
     },
     {
@@ -1810,14 +1810,14 @@
      "weight": 0.055672,
      "tradingview": "NSE:RELIANCE",
      "trend": {
-      "close": 1235.0,
-      "sma40": 1300.1079,
+      "close": 1228.8,
+      "sma40": 1299.9529,
       "sma40_4w_ago": 1311.6268,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -5.0,
+     "sma40_gap_pct": -5.5,
      "stage": 4
     },
     {
@@ -1827,14 +1827,14 @@
      "weight": 0.042174,
      "tradingview": "NSE:BHARTIARTL",
      "trend": {
-      "close": 1990.0,
-      "sma40": 1901.1644,
+      "close": 1940.0,
+      "sma40": 1899.9144,
       "sma40_4w_ago": 1882.2202,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 4.7,
+     "sma40_gap_pct": 2.1,
      "stage": 2
     },
     {
@@ -1844,14 +1844,14 @@
      "weight": 0.025224,
      "tradingview": "NSE:INFY",
      "trend": {
-      "close": 1106.0,
-      "sma40": 1109.7584,
+      "close": 1083.5,
+      "sma40": 1109.1959,
       "sma40_4w_ago": 1117.5618,
       "falling": true,
       "stage": 4,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": -0.3,
+     "sma40_gap_pct": -2.3,
      "stage": 4
     },
     {
@@ -1861,14 +1861,14 @@
      "weight": 0.021318,
      "tradingview": "NSE:M&M",
      "trend": {
-      "close": 3504.6001,
-      "sma40": 3172.2052,
+      "close": 3442.0,
+      "sma40": 3170.6402,
       "sma40_4w_ago": 3141.2861,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 10.5,
+     "sma40_gap_pct": 8.6,
      "stage": 2
     },
     {
@@ -1878,14 +1878,14 @@
      "weight": 0.020498,
      "tradingview": "BSE:AXISBANK",
      "trend": {
-      "close": 1399.55,
-      "sma40": 1298.9777,
+      "close": 1395.85,
+      "sma40": 1298.8852,
       "sma40_4w_ago": 1283.7057,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 7.7,
+     "sma40_gap_pct": 7.5,
      "stage": 2
     },
     {
@@ -1895,14 +1895,14 @@
      "weight": 0.019813,
      "tradingview": "NSE:LT",
      "trend": {
-      "close": 4285.3999,
-      "sma40": 3967.5085,
+      "close": 4220.0,
+      "sma40": 3965.8735,
       "sma40_4w_ago": 3919.294,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 8.0,
+     "sma40_gap_pct": 6.4,
      "stage": 2
     },
     {
@@ -1912,14 +1912,14 @@
      "weight": 0.019584,
      "tradingview": "NSE:KOTAKBANK",
      "trend": {
-      "close": 510.6,
-      "sma40": 420.5981,
+      "close": 510.0,
+      "sma40": 420.5831,
       "sma40_4w_ago": 407.1989,
       "falling": false,
       "stage": 2,
       "week": "2026-12-25"
      },
-     "sma40_gap_pct": 21.4,
+     "sma40_gap_pct": 21.3,
      "stage": 2
     }
    ]
@@ -2028,6 +2028,16 @@
  },
  "stage_changes": [
   {
+   "symbol": "8058.T",
+   "name": "Mitsubishi Corp",
+   "indexes": [
+    "Japan (MSCI Japan)"
+   ],
+   "before": 2,
+   "now": 1,
+   "sma40_gap_pct": 2.9
+  },
+  {
    "symbol": "7203.T",
    "name": "Toyota Motor Corp",
    "indexes": [
@@ -2035,7 +2045,7 @@
    ],
    "before": 1,
    "now": 2,
-   "sma40_gap_pct": 16.9
+   "sma40_gap_pct": 15.8
   },
   {
    "symbol": "BBVA.MC",
@@ -2045,7 +2055,7 @@
    ],
    "before": 3,
    "now": 2,
-   "sma40_gap_pct": 0.2
+   "sma40_gap_pct": 0.7
   },
   {
    "symbol": "DBK.DE",
@@ -2055,7 +2065,7 @@
    ],
    "before": 3,
    "now": 2,
-   "sma40_gap_pct": 2.1
+   "sma40_gap_pct": 2.0
   },
   {
    "symbol": "HD",
@@ -2065,7 +2075,7 @@
    ],
    "before": 1,
    "now": 2,
-   "sma40_gap_pct": 1.7
+   "sma40_gap_pct": 2.4
   },
   {
    "symbol": "PRAX",
@@ -2075,7 +2085,7 @@
    ],
    "before": 3,
    "now": 2,
-   "sma40_gap_pct": 3.5
+   "sma40_gap_pct": 5.3
   },
   {
    "symbol": "8035.T",
@@ -2085,7 +2095,7 @@
    ],
    "before": 4,
    "now": 3,
-   "sma40_gap_pct": -21.4
+   "sma40_gap_pct": -23.7
   },
   {
    "symbol": "GS",
@@ -2095,7 +2105,7 @@
    ],
    "before": 4,
    "now": 3,
-   "sma40_gap_pct": -14.0
+   "sma40_gap_pct": -12.7
   }
  ]
 }
