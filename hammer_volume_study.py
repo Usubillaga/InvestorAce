@@ -56,7 +56,7 @@ VARIANTS = {
 }
 
 
-def features(o, h, l, c, v):
+def features(o, h, l, c, v, sma_window=200):
     """Boolean signal arrays for one stock (numpy, same length); every value uses the day's own bar and earlier."""
     body = c - o
     rng = h - l
@@ -72,7 +72,7 @@ def features(o, h, l, c, v):
         vol2 = v >= 2 * avg
         prior = pd.Series(c).shift(DECLINE).to_numpy()
         decline = c < prior
-        sma = pd.Series(c).rolling(200, min_periods=200).mean().to_numpy()
+        sma = pd.Series(c).rolling(sma_window, min_periods=sma_window).mean().to_numpy()
         above = c > sma
     main = hammer & green & vol & decline
     return {'hammer': hammer, 'hammer_vol': hammer & vol, 'green_vol': hammer & green & vol, 'main': main,
