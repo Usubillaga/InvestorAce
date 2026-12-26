@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-26T03:59:27.993353+00:00",
- "universe_count": 181,
+ "generated_at": "2026-12-26T19:43:43.381762+00:00",
+ "universe_count": 182,
  "rows": [
   {
    "ticker": "0700",
@@ -1182,7 +1182,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-03T10:12:05.501760+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -1502,7 +1502,7 @@
    "financial_currency": "EUR",
    "quote_currency": "EUR",
    "retrieved_at": "2026-12-03T10:12:05.501760+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -6003,7 +6003,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -7621,6 +7621,23 @@
    "quote_currency": null,
    "retrieved_at": null,
    "attempted_at": "2026-12-26T03:59:27.993353+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "DINO",
+   "listing": "DINO",
+   "name": "DINO",
+   "sector": "Energy",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -10505,7 +10522,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T13:16:39.453476+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -13438,7 +13455,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-23T18:37:47.455627+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -13775,7 +13792,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -14416,7 +14433,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-23T18:37:47.455627+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -15073,7 +15090,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-23T18:37:47.455627+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -15233,7 +15250,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -15393,7 +15410,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -15553,7 +15570,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -15713,7 +15730,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -16033,7 +16050,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-23T18:37:47.455627+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -16353,7 +16370,7 @@
    "financial_currency": "DKK",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-23T20:32:51.240241+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -22953,7 +22970,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-03T22:52:05.443497+00:00",
-   "attempted_at": "2026-12-23T18:37:47.455627+00:00",
+   "attempted_at": "2026-12-26T19:43:43.381762+00:00",
    "status": "CACHED",
    "annual": [
     {
