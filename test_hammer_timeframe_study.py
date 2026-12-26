@@ -27,6 +27,10 @@ class TimeframeTest(unittest.TestCase):
         self.assertEqual(w['High'].iloc[1], f['High'].iloc[5:10].max())
         self.assertEqual(w['Open'].iloc[1], f['Open'].iloc[5])
 
+    def test_resample_empty_frame(self):
+        empty = frame(5).iloc[:0]                               # a ticker whose bars are all dropped (CI, 26 Dec)
+        self.assertTrue(ht.resample(empty, 'W-FRI').empty)
+
     def test_study_runs_all_timeframes(self):
         frames = {f'S{i}': frame(seed=i) for i in range(6)}
         idx = frame(seed=99)

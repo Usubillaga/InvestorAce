@@ -55,7 +55,7 @@ UNIVERSES = {'sp500': ('S&P 500', '^GSPC', '2000-01-01'), 'ndx': ('Nasdaq-100', 
 def resample(f, rule, today=None):
     """OHLCV bars of `rule` from daily bars; a last period labelled after the last daily bar (still in progress) is
     dropped."""
-    if rule is None:
+    if rule is None or f.empty:
         return f
     g = f.resample(rule)
     out = pd.DataFrame({'Open': g['Open'].first(), 'High': g['High'].max(), 'Low': g['Low'].min(),
