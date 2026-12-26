@@ -118,8 +118,9 @@ def expectations_html(f, cur):
     line = ''
     if x['verdict']:
         text, tone = VERDICT[x['verdict']]
-        line = (f'<div class="exp {tone}">{text}: implied {_gp(x["implied"])} vs trend '
-                f'{_gp(x["trend_lo"])} to {_gp(x["trend_hi"])}</div>')
+        rng = _gp(x['trend_lo']) if _gp(x['trend_lo']) == _gp(x['trend_hi']) else \
+            f'{_gp(x["trend_lo"])} to {_gp(x["trend_hi"])}'
+        line = f'<div class="exp {tone}">{text}: implied {_gp(x["implied"])} vs trend {rng}</div>'
     fx = f.get('fx_eur')
     eur = ''
     if fx and f['currency'] != 'EUR':

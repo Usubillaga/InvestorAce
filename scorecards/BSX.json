@@ -1,0 +1,153 @@
+{
+ "ticker": "BSX",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 / INSIDERS",
+ "name": "Boston Scientific",
+ "headline": "A cyberattack cut Q3 growth to +1.5% and Q4 sales will fall. The price asks for only +6.2% FCF growth a year; the CEO bought $9M in August.",
+ "price": 47.05,
+ "price_line": "$47.05  •  Dec 24, 2026 close  |  Q3 2026 ended Sep 30, reported Oct 28",
+ "score": 5.6,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 24"
+ },
+ "fx_eur": {
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
+ },
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$5.14B",
+    "change": "+1.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cardiovascular sales",
+    "value": "$3.41B",
+    "change": "+1.9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$582M",
+    "change": "−23%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.73",
+    "change": "−3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "FCF after stock pay, 9 months",
+    "value": "$2.08B",
+    "change": "−14%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "1,452M",
+    "change": "−2.9%",
+    "tone": "pos"
+   }
+  ],
+  "note": "August cybersecurity incident disrupted manufacturing and shipping. Q4 guide: sales −3% to −1%, adjusted EPS $0.77–0.79; FY26 adjusted EPS $3.16–3.18."
+ },
+ "valuation": {
+  "title": "WHAT THE PRICE EXPECTS",
+  "shares_m": 1452.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.5,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 3.02,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.6,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base $3.02B = TTM FCF after stock pay (SEC filings), already hit by the incident. Penumbra ($14.5B EV, cash and stock) is not in these figures.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "FCF trend (3-yr avg, 2018–20 → 2023–25)",
+     "growth": 0.291,
+     "trend": true
+    },
+    {
+     "label": "Sales trend (2020 → 2025)",
+     "growth": 0.152,
+     "trend": true
+    }
+   ],
+   "note": "FCF trend starts from a low base ($0.68B → $2.43B, 3-year averages). Both trends end before the incident and before Q4's guided decline."
+  }
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  calendar years, then TTM to Sep 30",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2021",
+    "value": 1.12,
+    "text": "$1.12B"
+   },
+   {
+    "label": "2022",
+    "value": 0.72,
+    "text": "$0.72B"
+   },
+   {
+    "label": "2023",
+    "value": 1.56,
+    "text": "$1.56B"
+   },
+   {
+    "label": "2024",
+    "value": 2.38,
+    "text": "$2.38B"
+   },
+   {
+    "label": "2025",
+    "value": 3.36,
+    "text": "$3.36B"
+   },
+   {
+    "label": "TTM",
+    "value": 3.02,
+    "text": "$3.02B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "INSIDERS & WHAT TO WATCH",
+  "lines": [
+   "Insider buys  •  CEO Mahoney 186,240 shares at $48.33 (Aug 3, ≈$9.0M); directors Ludwig and Morano; 4 buyers, $9.5M, no sales in 180 days (Form 4).",
+   "Debt  •  $12.0B vs cash $0.6B (Sep 30), then $3.0B + €4.25B notes (Dec 1) for Penumbra.",
+   "Deals  •  Penumbra close expected early 2027; coil portfolio sold to Merit Medical for $750M.",
+   "Watch  •  Q4 report (early Feb): recovery after the incident, WATCHMAN and EP competition."
+  ]
+ },
+ "footnote": "Growth cases: FCF after stock pay grows for 10 years, then 2.5% a year, discounted at 8.5%, ÷ 1,452M diluted shares. Trends from SEC 10-K data. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Boston Scientific Q3 2026 release (8-K EX-99.1, Oct 28, 2026) and 10-Q (Nov 2), 8-Ks of Jan 15 (Penumbra), Dec 1 (notes) and Dec 7 (coil sale), FY2007–25 10-K cash flows via SEC company facts (InvestorAce study, Dec 26), SEC Form 4 filings (InvestorAce insider feed, Dec 26), TradingView weekly closes and FX (Dec 24).",
+ "notes": "Independent score 5.6: the price asks for less than the company delivered, the CEO bought with his own money and there were no sales, but Q4 sales fall, debt rises sharply for Penumbra, EP and WATCHMAN face competition, and the chart is stage 4. The automatic model reads only 1.7% FCF yield from a different data feed; the SEC figure is 4.4%. Our insider-cluster backtest shows no reliable edge from insider buying."
+}
