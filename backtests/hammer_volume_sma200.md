@@ -6,27 +6,27 @@ S&P 500 members on the signal day (point in time), 773 stocks with Yahoo prices 
 
 | Sessions after entry | Signals | Mean return | Median | Up | Mean vs S&P | Median vs S&P | Beat S&P | Any day vs S&P (mean / median) |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1,240 | +0.07% | +0.08% | 52% | +0.11% | +0.09% | 52% | +0.00% / -0.01% |
-| 5 | 1,240 | +0.30% | +0.42% | 55% | +0.10% | -0.04% | 50% | +0.05% / +0.01% |
-| 10 | 1,240 | +0.45% | +0.48% | 54% | +0.25% | +0.05% | 51% | +0.11% / +0.04% |
-| 20 | 1,237 | +0.89% | +1.06% | 56% | +0.50% | +0.37% | 53% | +0.23% / +0.11% |
-| 60 | 1,234 | +2.85% | +2.96% | 60% | +1.03% | +0.25% | 51% | +0.68% / +0.35% |
+| 1 | 1,237 | +0.07% | +0.08% | 52% | +0.11% | +0.09% | 52% | +0.00% / -0.01% |
+| 5 | 1,237 | +0.31% | +0.43% | 55% | +0.11% | -0.04% | 50% | +0.05% / +0.01% |
+| 10 | 1,237 | +0.45% | +0.46% | 54% | +0.24% | +0.05% | 51% | +0.11% / +0.04% |
+| 20 | 1,234 | +0.90% | +1.07% | 56% | +0.51% | +0.34% | 53% | +0.23% / +0.11% |
+| 60 | 1,231 | +2.91% | +2.97% | 60% | +1.09% | +0.25% | 51% | +0.68% / +0.35% |
 
 ### How far and how long the rise runs
 
-From the entry until the first close below the hammer's low, at most 60 sessions (1,240 signals).
+From the entry until the first close below the hammer's low, at most 60 sessions (1,237 signals).
 
 | Measure | Mean | Median |
 |---|---:|---:|
-| Highest close vs entry | +6.35% | +3.03% |
-| Sessions to that peak | 16.7 | 5 |
-| Sessions until the stop or 60 | 25.1 | 13 |
+| Highest close vs entry | +6.41% | +3.04% |
+| Sessions to that peak | 16.8 | 5 |
+| Sessions until the stop or 60 | 25.2 | 13 |
 
 Stop (close below the hammer low) hit within 60 sessions: 73%.
 
 | Peak came after | Share of signals |
 |---|---:|
-| 1 sessions | 31% |
+| 1 sessions | 30% |
 | 2–5 sessions | 21% |
 | 6–10 sessions | 9% |
 | 11–20 sessions | 9% |
@@ -39,11 +39,11 @@ Next 60 sessions, no stop: highest close vs entry +8.45% (median) after the sign
 
 | Variant | Signals | Stocks | Mean vs S&P | Median vs S&P | Beat S&P | 2000–12 mean | 2013–now mean | t (monthly) | Passes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Any hammer | 76,513 | 613 | +0.32% | +0.18% | 51% | +0.69% | +0.09% | 3.7 | yes |
-| Hammer + volume >= 1.5x | 6,928 | 575 | +0.40% | +0.19% | 51% | +0.84% | +0.12% | 2.2 | no |
-| Green hammer + volume >= 1.5x | 3,105 | 529 | +0.35% | +0.31% | 52% | +0.81% | +0.08% | 1.0 | no |
-| Green hammer + volume >= 1.5x after a 10-day fall (main) | 1,240 | 436 | +0.50% | +0.37% | 53% | +0.62% | +0.44% | 0.6 | no |
-| Main, volume >= 2x | 403 | 275 | +1.26% | +0.95% | 57% | +1.46% | +1.16% | 3.4 | yes |
+| Any hammer | 76,535 | 613 | +0.32% | +0.17% | 51% | +0.69% | +0.09% | 3.6 | yes |
+| Hammer + volume >= 1.5x | 6,935 | 575 | +0.42% | +0.22% | 51% | +0.87% | +0.13% | 2.3 | no |
+| Green hammer + volume >= 1.5x | 3,105 | 529 | +0.36% | +0.31% | 52% | +0.84% | +0.08% | 0.8 | no |
+| Green hammer + volume >= 1.5x after a 10-day fall (main) | 1,237 | 436 | +0.51% | +0.34% | 53% | +0.68% | +0.41% | 0.3 | no |
+| Main, volume >= 2x | 403 | 274 | +1.24% | +0.86% | 56% | +1.43% | +1.15% | 3.4 | yes |
 
 Any uptrend member day, 20 sessions, vs S&P: 2000–12 +0.61%, 2013–now +0.01% (mean).
 
