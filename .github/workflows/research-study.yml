@@ -105,6 +105,7 @@ jobs:
             SCRIPT=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -E '^(light_ct_backtest|tsmom_backtest|signal_lab|breadth_top_study|divergence_backtest|regime_nowcast_study|vix_oscillator_study|hammer_backtest|weinstein_backtest|owner_earnings_backtest|buffettology_backtest|growth_base_backtest|growth_persistence_backtest|growth_quality_backtest|growth_value_backtest|panic_growth_backtest|sector_dispersion_study|ttm_study|pit_growth_backtest|knife_filter_backtest|stooq_probe|trend_gate_backtest|sell_stage4_backtest|substage_backtest|epv_capex_backtest|top_bottom_score_backtest|top_bottom_v2_backtest|bottom_v3_backtest|pullback_uptrend_backtest|bottom_trend_combo_backtest|country_breadth_study|country_breadth_v2|cta_proxy_study|volume_breakout_backtest|nasdaq_stage2_backtest|indices_stage2_backtest|nasdaq_stage2_bot|implied_growth_study|hammer_volume_study)\.py$' || true)
             [ -n "$SCRIPT" ] || SCRIPT=light_ct_backtest.py
           fi
+          set -o pipefail                # a study that crashes fails the run (tee hid it on 26 Dec 2026)
           : > study.md
           for f in $SCRIPT; do python "$f" | tee -a study.md; done
           { echo '```'; cat study.md; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

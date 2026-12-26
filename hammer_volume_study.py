@@ -2,7 +2,7 @@
 rise after it?
 
 Universe: every stock in the S&P 500 on the signal day (point-in-time members from the fja05680/sp500 history,
-including companies that later left the index), daily Yahoo bars adjusted for splits and dividends, signals from
+including companies that later left the index; panic_backtest.fetch_members tries the file's current and old names), daily Yahoo bars adjusted for splits and dividends, signals from
 2000. Members without Yahoo prices (mostly long delisted) are left out, which favours survivors; the report counts
 them.
 
