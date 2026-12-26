@@ -2,16 +2,19 @@
  "ticker": "AVGO",
  "exchange": "NASDAQ",
  "currency": "USD",
- "tag": "Q4 FY26 UPDATE",
+ "tag": "Q4 FY26 / EXPECTATIONS",
  "name": "Broadcom",
  "headline": "AI revenue +245% and $45B of free cash, but the price assumes that boom lasts for years.",
- "price": 326.43,
- "price_line": "$326.43  •  Dec 10, 2026 (InvestorAce build)  |  Q4 FY26 ended Nov 1",
+ "price": 398.38,
+ "price_line": "$398.38  •  Dec 24, 2026 close  |  Q4 FY26 ended Nov 1",
  "score": 6.0,
- "stage": {"value": 4, "asof": "Dec 11"},
+ "stage": {
+  "value": 2,
+  "asof": "Dec 24"
+ },
  "fx_eur": {
-  "per_eur": 1.0756,
-  "asof": "Dec 10"
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
  },
  "results": {
   "title": "Q4 FY26 RESULTS",
@@ -56,7 +59,7 @@
   "note": "Q4 stock pay $2.04B (−7%). FY26 free cash flow $45.3B (+68%), stock pay $8.3B."
  },
  "valuation": {
-  "title": "NORMALIZED CASH VALUATION",
+  "title": "WHAT THE PRICE EXPECTS",
   "shares_m": 4882,
   "scenarios": [
    {
@@ -75,7 +78,32 @@
     "rate": 0.085
    }
   ],
-  "condition": "Base = Q4 run rate: ($13.3B FCF − $2.0B stock pay) × 4 ≈ $45B. Bear assumes AI orders slow."
+  "condition": "Base $45B = normalized FCF after stock pay. TTM FCF after stock pay $37.0B (FY26).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "+10% a year",
+     "growth": 0.1
+    },
+    {
+     "label": "FCF trend (3-yr avg, FY19–21 → FY24–26)",
+     "growth": 0.198,
+     "trend": true
+    },
+    {
+     "label": "Revenue trend (FY21 → FY26)",
+     "growth": 0.312,
+     "trend": true,
+     "hide": true
+    }
+   ],
+   "note": "Revenue trend +31.2% a year includes the VMware purchase (Nov 2023); FCF after stock pay $9.4B → $23.3B (3-year averages)."
+  }
  },
  "chart": {
   "title": "CASH FLOW QUALITY",
@@ -110,7 +138,7 @@
    "Watch  •  AI order book, software growth (+17% FY), stock down 35% from its $495 high."
   ]
  },
- "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 4,882M Q4 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
- "sources": "Broadcom Q4 FY26 release (8-K EX-99.1, Dec 9, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
- "notes": "Base annualizes one quarter; it is an estimate, not a guide."
+ "footnote": "Growth cases: Base FCF grows for 10 years, then 2.5% a year, discounted at 9%, ÷ 4,882M diluted shares. Trends from SEC 10-K data. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Broadcom Q4 FY26 release (8-K EX-99.1, Dec 9, 2026), FY2016–26 10-K cash flows via SEC company facts (InvestorAce study, Dec 26), TradingView weekly closes and FX (Dec 24).",
+ "notes": "Base annualizes one quarter; it is an estimate, not a guide. Dec 26: valuation box shows the growth the price implies against the 10-K trend instead of no-growth Buy zones (owner decision, not tested in advance)."
 }

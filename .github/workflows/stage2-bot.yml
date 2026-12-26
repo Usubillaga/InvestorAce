@@ -1,0 +1,70 @@
+name: stage2-bot
+
+# Weekly paper bot: the 20 largest Nasdaq-100 stocks, only those in stage 2, books C (rest in cash) and D
+# (renormalised) side by side with the top 20 and QQQ (nasdaq_stage2_bot.py). Paper only: no broker, no order, no
+# score or trading-rule change (owner's request, 26 Dec 2026; not tested in advance / manual decision; evidence in
+# backtests/nasdaq_stage2.md). Adds QQQ's newest quarterly list from the SEC when one is filed. The result is
+# committed to stage2-bot/.
+on:
+  schedule:
+    - cron: '53 11 * * 6'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'nasdaq_stage2_bot.py'
+      - 'test_nasdaq_stage2_bot.py'
+      - 'nasdaq_stage2_backtest.py'
+      - '.github/workflows/stage2-bot.yml'
+
+permissions: {}
+
+concurrency:
+  group: stage2-bot
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements-research.txt && python -m unittest -v test_nasdaq_stage2_bot test_nasdaq_stage2_backtest
+
+  run:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements-research.txt
+      - name: Weekly stage-2 reading and paper books
+        run: python nasdaq_stage2_bot.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the reading
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add stage2-bot/ research/nasdaq100_top20.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "stage2 bot: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true

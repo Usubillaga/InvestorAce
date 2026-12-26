@@ -2,14 +2,20 @@
  "ticker": "NOVO B",
  "exchange": "NASDAQ COPENHAGEN",
  "currency": "DKK",
- "tag": "Q3 2026  •  ADR NVO",
+ "tag": "Q3 2026 / INSIDERS  •  ADR NVO",
  "name": "Novo Nordisk",
- "headline": "The pill is working. Pricing pressure is still winning.",
- "price": 281.8,
- "price_line": "DKK 281.80 Dec 8 close (ADR $40.74)  •  Q3 reported Nov 4  •  Outlook raised",
- "score": 5.6,
- "stage": {"value": 2, "asof": "Dec 11"},
- "fx_eur": {"per_eur": 7.4741, "asof": "Dec 9"},
+ "headline": "The price asks for only +2.9% cash growth a year, far below its own trend. Insiders are not buying: in 2026 they only sold or received plan shares.",
+ "price": 273.95,
+ "price_line": "DKK 273.95  •  Dec 23, 2026 close (ADR $39.61 Dec 24)  |  Q3 2026 reported Nov 4",
+ "score": 6.0,
+ "stage": {
+  "value": 3,
+  "asof": "Dec 23"
+ },
+ "fx_eur": {
+  "per_eur": 7.4824,
+  "asof": "Dec 26"
+ },
  "results": {
   "title": "Q3 RESULTS",
   "rows": [
@@ -59,61 +65,95 @@
   "note": "Q3 reported profit carries DKK 8.7B impairments (ziltivekimab, plants)."
  },
  "valuation": {
-  "title": "NORMALIZED CASH VALUATION",
+  "title": "WHAT THE PRICE EXPECTS",
   "shares_m": 4420.75,
   "scenarios": [
    {
     "name": "Bear",
-    "fcf_bn": 40.0,
+    "fcf_bn": 48.0,
     "rate": 0.09
    },
    {
     "name": "Base",
-    "fcf_bn": 65.0,
+    "fcf_bn": 63.0,
     "rate": 0.08
    },
    {
     "name": "Bull",
-    "fcf_bn": 84.0,
+    "fcf_bn": 70.0,
     "rate": 0.075
    }
   ],
-  "condition": "Price is above even the Bull value: it needs 9M-level cash (DKK 84B in nine months) to last."
+  "condition": "Base DKK 63B = FY26 FCF guide midpoint (DKK 60–70B, OCF − capex) minus ≈DKK 2B stock pay. Bear = the earlier guide (45–55B) less stock pay.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "FCF trend (3-yr avg, 2020–22 → 2023–25)",
+     "growth": 0.099,
+     "trend": true
+    },
+    {
+     "label": "Sales trend (2020 → 2025)",
+     "growth": 0.195,
+     "trend": true
+    }
+   ],
+   "note": "FCF after capex and stock pay DKK 52.7B → 70.0B (3-year averages, 20-F). The sales trend is the Wegovy boom; FY26 adjusted sales are guided at −2% to +2% (CER)."
+  }
  },
  "chart": {
-  "title": "CASH FLOW QUALITY",
-  "subtitle": "9M 2026, DKK bn",
-  "kind": "bars",
+  "title": "FCF AFTER CAPEX AND STOCK PAY",
+  "subtitle": "DKK bn  |  OCF − PP&E − stock pay; 9M 2026 already above the FY guide",
+  "kind": "columns",
   "items": [
    {
-    "label": "Cash from operations",
-    "value": 121.0,
-    "text": "DKK 121.0B"
+    "label": "2021",
+    "value": 47.6,
+    "text": "47.6"
    },
    {
-    "label": "Free cash flow",
-    "value": 83.8,
-    "text": "DKK 83.8B",
+    "label": "2022",
+    "value": 65.2,
+    "text": "65.2"
+   },
+   {
+    "label": "2023",
+    "value": 81.0,
+    "text": "81.0"
+   },
+   {
+    "label": "2024",
+    "value": 71.5,
+    "text": "71.5"
+   },
+   {
+    "label": "2025",
+    "value": 57.5,
+    "text": "57.5"
+   },
+   {
+    "label": "9M 2026",
+    "value": 82.2,
+    "text": "82.2",
     "highlight": true
-   },
-   {
-    "label": "Dividends + buybacks",
-    "value": 61.9,
-    "text": "DKK 61.9B"
    }
-  ],
-  "note": "FCF +18%; capex DKK 37.2B (−11%). Stock compensation not stated in the report."
- },
- "watch": {
-  "title": "GUIDANCE & WHAT TO WATCH",
-  "lines": [
-   "FY26  •  Adj. sales and adj. op. profit −2% to +2% at CER (raised).",
-   "US  •  Q3 adj. sales +1% CER; International +8%; lower realized prices.",
-   "Pipeline  •  CagriSema US launch expected early 2027 (subject to approval).",
-   "Capital  •  Buyback up to DKK 15B over 12 months from Feb 4."
   ]
  },
- "footnote": "Value = normalized FCF ÷ equity discount rate ÷ 4,420.75M A+B shares ex treasury (Aug 3, 2026; 1 ADR = 1 B share); no growth; stock compensation not deducted. Base 65B = FY26 FCF guide midpoint (secondary summary); 2022–24 FCF averaged DKK 68B.",
- "sources": "Novo Nordisk Q3 2026 company announcement (6-K, Nov 4, 2026), Nasdaq Copenhagen quote, InvestorAce build, TradingView FX (Dec 9).",
- "notes": "Independent score 5.6: high cash generation, growing obesity franchise and pill launches, against shrinking Ozempic, US price pressure, impairments and a price above even the no-growth Bull value (it implies ~DKK 100B a year). FY26 FCF guide DKK 60-70B and the 9M-2025 comparatives come from a model summary of the 6-K tail, not verbatim text; 9M FCF of DKK 83.8B already exceeds that guide, so Q4 cash is expected to be weak."
+ "watch": {
+  "title": "INSIDERS & WHAT TO WATCH",
+  "lines": [
+   "Insider buys  •  None in 2026. Last open-market buy: board member Stephan Engels, 6,450 shares for DKK 2.0M (Nov 17, 2025).",
+   "Insider sales  •  CFO Knudsen 26,557 (Feb 10, ≈DKK 8.4M); CSO Lange 22,000 (Feb 9, tax) and 12,000 at DKK 285 (Nov 4).",
+   "Guide  •  FY26 adjusted sales and adjusted operating profit −2% to +2% at CER; US Q3 adjusted sales +1%.",
+   "Watch  •  FY26 report (early Feb), CagriSema US decision, US pricing, Wegovy pill uptake."
+  ]
+ },
+ "footnote": "Growth cases: FCF after stock pay grows for 10 years, then 2.5% a year, discounted at 8%, ÷ 4,420.75M A+B shares ex treasury (1 ADR = 1 B share). Insider trades: MAR Article 19 announcements furnished on Form 6-K. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Novo Nordisk Q3 2026 company announcement (6-K, Nov 4, 2026), annual reports 2022, 2024, 2025 (20-F EX-15.1), insider announcements on 6-K (Nov 17, 2025; Feb 4, 9–11, May 12, Aug 6, Nov 5, 2026), TradingView weekly closes and EUR/DKK (Dec 26).",
+ "notes": "Independent score 6.0: the price asks for +2.9% a year against an FCF trend of +9.9%, at a 5.2% owner-FCF yield, but sales are flat in 2026, US prices fall, the chart is stage 3, and no insider has bought in the open market since Nov 2025. Only announcements furnished on 6-K were read; Danish-only announcements may be missing. 2026 FCF definition changed (OCF − PP&E); the history above uses that definition. Our insider backtest shows no reliable edge from insider buying."
 }

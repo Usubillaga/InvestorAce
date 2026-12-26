@@ -2,19 +2,19 @@
  "ticker": "ANT",
  "exchange": "NASDAQ",
  "currency": "USD",
- "tag": "Q3 2026 (IPO prospectus)",
+ "tag": "Q3 2026 (PROSPECTUS) / INSIDERS",
  "name": "Anthropic",
- "headline": "Revenue up elevenfold and cash-positive operations. At $1.6 trillion, the price assumes it becomes one of the most profitable companies ever.",
- "price": 121.64,
- "price_line": "$121.64  •  Dec 11, 2026 (InvestorAce build)  |  IPO at $83.00 (Nov 19, 2026)",
- "score": 4.8,
+ "headline": "Revenue up elevenfold, but at $2.1 trillion the price asks for +37% cash growth a year for ten years. Insiders sold far more than they bought.",
+ "price": 157.05,
+ "price_line": "$157.05  •  Dec 24, 2026 close  |  IPO at $83.00 (Nov 19, 2026), +89%",
+ "score": 4.5,
  "stage": {
   "value": null,
-  "asof": "Dec 11"
+  "asof": "Dec 24"
  },
  "fx_eur": {
-  "per_eur": 1.082,
-  "asof": "Dec 11"
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
  },
  "results": {
   "title": "Q3 / 9M RESULTS",
@@ -65,7 +65,7 @@
   "note": "9M net loss −$104.0B, mostly fair-value changes on convertible notes and SAFEs. $5.0B of costly short-term compute in Q3."
  },
  "valuation": {
-  "title": "HYPOTHETICAL CASH VALUATION",
+  "title": "WHAT THE PRICE EXPECTS (HYPOTHETICAL BASE)",
   "shares_m": 13220,
   "scenarios": [
    {
@@ -84,7 +84,25 @@
     "rate": 0.1
    }
   ],
-  "condition": "Hypothetical: 9M FCF after stock pay is $0.39B. Base = Q3 revenue ×4 ($68B) at a 22% FCF margin after stock pay; post-IPO stock pay is set to rise ($24.1B unrecognized RSU cost over ~2 years)."
+  "condition": "Base $15B is hypothetical: Q3 revenue × 4 ($68B) at a 22% FCF margin after stock pay. Unrecognized RSU cost $24.1B over ~2 years (prospectus).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "+20% a year",
+     "growth": 0.2
+    },
+    {
+     "label": "+30% a year",
+     "growth": 0.3
+    }
+   ],
+   "note": "No trend: two years of figures and revenue up ~11× in a year. Flat, the price needs ≈$228B FCF after stock pay every year at 11% (derived); 9M 2026 delivered $0.39B."
+  }
  },
  "chart": {
   "title": "FREE CASH FLOW",
@@ -115,15 +133,15 @@
   ]
  },
  "watch": {
-  "title": "OUTLOOK & WHAT TO WATCH",
+  "title": "INSIDERS & WHAT TO WATCH",
   "lines": [
-   "First report as a listed company  •  Q4 2026, the first full quarter of post-IPO stock pay.",
-   "Customers  •  top five ~21% of Q3 revenue (64%→79% outside them since Q1); none above 10%.",
-   "Supply  •  lock-ups release in stages from day 13 after the FY26 earnings report.",
-   "Index  •  Fast entry into the Nasdaq-100 on Dec 21."
+   "Insider sales  •  Dario and Daniela Amodei sold 3.38M shares each to the IPO underwriters at $83 (≈$280M each; they keep 203M and 220M); CFO Rao sold 830,000 at $90–92 (Nov 27) after an option exercise (Form 4).",
+   "Insider buys  •  Director Liddell bought 60,240 shares in the IPO at $83 ($5.0M), not on the market (Form 4).",
+   "Congress buys (flag)  •  John James (spouse, Nov 19) and Jared Moskowitz (Nov 25, 27), $1K–15K each; public Dec 18–21.",
+   "Watch  •  Q4 2026, the first report as a listed company; lock-up releases start after it; Nasdaq-100 since Dec 21."
   ]
  },
- "footnote": "Value = hypothetical FCF after stock pay ÷ equity discount rate ÷ 13,220M shares (7,583M Class A + 5,637M Class N after the offering, per the prospectus); no growth. Stage: not recorded, only 4 weekly bars since the IPO (40 needed). Conflict of interest: this card was written by Claude, a product of Anthropic; all figures are from the 424B4 prospectus.",
- "sources": "Anthropic PBC prospectus (424B4, Nov 19, 2026), InvestorAce build of Dec 11, ECB FX (Dec 11).",
- "notes": "Independent score 4.8: the fastest revenue growth in the universe, positive operating cash and $232B of pro forma cash, against a price that implies ~$177B of yearly FCF, heavy post-IPO stock pay, customer concentration and large compute commitments. The Base is hypothetical."
+ "footnote": "Growth cases: hypothetical Base grows for 10 years, then 2.5% a year, discounted at 11%, ÷ 13,220M shares (Class A + Class N after the offering, prospectus). Stage: not recorded, 6 weekly bars since the IPO (40 needed). Conflict of interest: this card was written by Claude, a product of Anthropic. Display only, not tested in advance.",
+ "sources": "Anthropic PBC prospectus (424B4, Nov 19, 2026), Form 4 filings of Nov 23 and Dec 1, 2026 (SEC EDGAR), House Clerk PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 24).",
+ "notes": "Independent score 4.5 (was 4.8 at $121.64): the fastest revenue growth in the universe and positive operating cash, but the price now implies ≈$228B of yearly owner FCF, stock pay rises after the IPO, insiders sold ≈$636M against $5M bought (all at or near the IPO), lock-ups expire in 2027 and there is no chart history. Conflict of interest: written by Claude, a product of Anthropic."
 }
