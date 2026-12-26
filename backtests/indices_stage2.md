@@ -31,6 +31,46 @@ G today (5 strongest in stage 2 and above the 200-day average, latest list):
 - Dow Jones (list of 2026-07-31): AAPL, AMGN, MSFT, TRV, V; 6-month return skipping the last month: AMGN +34%, MSFT +34%, AAPL +25%, V +24%, TRV +23%, JNJ +10%, AMZN +8%, SHW +3%
 - DAX (list of 2026-08-31): ALV.DE, BAYN.DE, DB1.DE, MUV2.DE, SAP.DE; 6-month return skipping the last month: SAP.DE +42%, DB1.DE +32%, MUV2.DE +20%, ALV.DE +10%, BAYN.DE +8%, DHL.DE +6%, HEI.DE +5%, EOAN.DE +3%
 
+## Check: G on the Nasdaq-100 month by month since Dec 2025
+
+| Month | Picks and return to the next month start | G |
+|---|---|---|
+| 2025-12 | MU +31%, AMD +2%, GOOGL +0%, GOOG +0%, APP -1% | +6.5% |
+| 2026-01 | MU +39%, APP -22%, GOOGL +9%, GOOG +9%, LRCX +28% | +12.7% |
+| 2026-02 | MU -6%, LRCX -3%, GOOGL -11%, GOOG -11%, TSLA -4% | -7.0% |
+| 2026-03 | MU -11%, LRCX -4%, AMAT -5%, GOOGL -3%, GOOG -4% | -5.2% |
+| 2026-04 | MU +47%, AMAT +10%, LRCX +16%, GOOGL +30%, GOOG +30% | +26.5% |
+| 2026-05 | MU +91%, AMAT +18%, LRCX +24%, WMT -13%, LIN -2% | +23.5% |
+| 2026-06 | MU -0%, LRCX +24%, AMD +6%, AMAT +42%, LIN +8% | +15.8% |
+| 2026-07 | SNDK -37%, MU -20%, INTC -28%, AMD -10%, LRCX -25% | -23.9% |
+| 2026-08 | SNDK +19%, INTC -2%, MU +12%, AMD -5%, AMAT -15% | +2.0% |
+| 2026-09 | AMD +34%, SNDK +16%, MU +18%, INTC +35%, CSCO -1% | +20.4% |
+| 2026-10 | MU -24%, PANW -11%, AMD -24%, INTC -50%, CSCO -6% | -23.1% |
+| 2026-11 | PANW +13%, MU -12%, AMD -1%, PLTR +1%, MSFT -6% | -1.0% |
+| 2026-12 | PANW +26%, PLTR +15%, MSFT -2%, WMT -2%, AAPL -2% | +7.2% |
+
+One-day moves beyond 35% in these names: none
+
+## Check: G on the S&P 500 month by month since Dec 2025
+
+| Month | Picks and return to the next month start | G |
+|---|---|---|
+| 2025-12 | GOOGL +0%, GOOG +0%, AVGO -10%, NVDA +5%, PLTR +0% | -0.9% |
+| 2026-01 | GOOGL +9%, GOOG +9%, AVGO -5%, TSLA -4%, LLY -3% | +1.3% |
+| 2026-02 | GOOGL -11%, GOOG -11%, TSLA -4%, LLY -2%, AAPL -2% | -6.1% |
+| 2026-03 | GOOGL -3%, GOOG -4%, LLY -6%, JNJ -2%, XOM +4% | -2.1% |
+| 2026-04 | XOM -5%, JNJ -7%, LLY +1%, GOOGL +30%, GOOG +30% | +9.7% |
+| 2026-05 | XOM -2%, JNJ -1%, CVX -2%, WMT -13%, LLY +12% | -0.9% |
+| 2026-06 | XOM -9%, CVX -11%, GOOGL -4%, GOOG -4%, AMZN -8% | -7.0% |
+| 2026-07 | MU -20%, INTC -28%, AMD -10%, LRCX -25%, AMAT -20% | -20.7% |
+| 2026-08 | INTC -2%, MU +12%, AMD -5%, AMAT -15%, LRCX -2% | -2.2% |
+| 2026-09 | AMD +34%, MU +18%, INTC +35%, AMAT +20%, AMZN -3% | +20.7% |
+| 2026-10 | MU -24%, AMD -24%, INTC -50%, MSFT -1%, AAPL +2% | -19.4% |
+| 2026-11 | MU -12%, AMD -1%, ABBV -1%, MSFT -6%, AAPL +4% | -3.3% |
+| 2026-12 | ABBV +3%, LLY -2%, V +5%, XOM -1%, JNJ -3% | +0.4% |
+
+One-day moves beyond 35% in these names: none
+
 Names without price history (trade as the benchmark): Nasdaq-100: X:ATVI, X:BBBY, X:BMET, X:CELG, X:DELL-old, X:DTV, X:ESRX, X:FOXA-old, X:GENZ, X:IACI-old, X:MXIM, X:NWSA-old, X:NXTL, X:SHLD, X:WBA, X:YHOO, S&P 500: X:DELL-old, Dow Jones: X:DD-old, X:GM-old, DAX: X:DWNI
 
 Paper research only; no InvestorAce rule reads this.
