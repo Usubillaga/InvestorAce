@@ -110,7 +110,8 @@ def _gp(g):
 def expectations_html(f, cur):
     x = expectations(f)
     body = ''.join(f'<tr class="{"base" if r.get("trend") else ""}"><td>{e(r["label"])}</td><td>{cur}{_bn(r["fcf_bn"])}B</td>'
-                   f'<td>{_gp(r["growth"])}</td><td class="v">{cur}{r["value"]:,.2f}</td></tr>' for r in x['rows'])
+                   f'<td>{_gp(r["growth"])}</td><td class="v">{cur}{r["value"]:,.2f}</td></tr>' for r in x['rows']
+                   if not r.get('hide'))
     head = '<tr><th>' + e(f['valuation']['expectations'].get('header', 'Case: 10 years, then 2.5%')) + '</th><th>FCF start</th><th>Growth/yr</th><th>' + e(f['currency']) + '/share</th></tr>'
     implied = (f'Price {cur}{f["price"]:,.2f} implies {_gp(x["implied"])} FCF growth a year for 10 years '
                f'from {cur}{_bn(x["base_fcf"])}B at {pct(x["rate"])}.')
