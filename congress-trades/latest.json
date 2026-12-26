@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24 14:19 UTC",
- "today": "2026-12-24",
+ "generated": "2026-12-26 15:07 UTC",
+ "today": "2026-12-26",
  "rule": {
   "min_members": 2,
   "window_days": 30,
@@ -9,16 +9,16 @@
   "max_proposals": 3
  },
  "coverage": {
-  "house_ok": 911,
+  "house_ok": 912,
   "house_scanned": 139,
-  "senate_ok": 120,
-  "senate_scanned": 7
+  "senate_ok": 295,
+  "senate_scanned": 30
  },
- "trades": 13954,
- "members": 132,
- "latest_filing": "2026-12-22",
+ "trades": 14640,
+ "members": 141,
+ "latest_filing": "2026-12-23",
  "managed": {
-  "Gilbert Cisneros": 965,
+  "Gilbert Cisneros": 940,
   "Lucia Kay McBath": 929,
   "Alan Armstrong": 370,
   "April McClain Delaney": 322
@@ -232,7 +232,7 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
     }
    ],
-   "in_universe": false,
+   "in_universe": true,
    "proposed": null
   },
   {
@@ -462,7 +462,7 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
     }
    ],
-   "in_universe": false,
+   "in_universe": true,
    "proposed": null
   },
   {
@@ -638,7 +638,7 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034650.pdf"
     }
    ],
-   "in_universe": false,
+   "in_universe": true,
    "proposed": null
   },
   {
@@ -686,6 +686,58 @@
      "chamber": "house",
      "party": "R",
      "traded": "2026-07-02",
+     "filed": "2026-11-23",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    }
+   ],
+   "in_universe": false,
+   "proposed": null
+  },
+  {
+   "ticker": "COST",
+   "side": "buy",
+   "members": [
+    "Harriet Hageman",
+    "Markwayne Mullin"
+   ],
+   "count": 2,
+   "first_trade": "2025-12-29",
+   "last_trade": "2026-01-14",
+   "public": "2026-11-23",
+   "chambers": [
+    "house",
+    "senate"
+   ],
+   "parties": [
+    "R"
+   ],
+   "low": 16002,
+   "high": 65000,
+   "asset": "Costco Wholesale Corporation - Common Stock",
+   "trades": [
+    {
+     "member": "Markwayne Mullin",
+     "chamber": "senate",
+     "party": "",
+     "traded": "2025-12-29",
+     "filed": "2026-01-16",
+     "amount": "$15,001 - $50,000",
+     "owner": "joint",
+     "committees": [],
+     "report": "https://efdsearch.senate.gov/search/view/ptr/b195126e-7bb2-4d54-baf5-e6fc8e7a0165/"
+    },
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-01-14",
      "filed": "2026-11-23",
      "amount": "$1,001 - $15,000",
      "owner": "spouse",
@@ -781,6 +833,61 @@
       "Natural Resources"
      ],
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    }
+   ],
+   "in_universe": true,
+   "proposed": null
+  },
+  {
+   "ticker": "MU",
+   "side": "buy",
+   "members": [
+    "Dan Newhouse",
+    "Harriet Hageman"
+   ],
+   "count": 2,
+   "first_trade": "2026-07-02",
+   "last_trade": "2026-07-10",
+   "public": "2026-11-23",
+   "chambers": [
+    "house"
+   ],
+   "parties": [
+    "R"
+   ],
+   "low": 2002,
+   "high": 30000,
+   "asset": "Micron Technology, Inc. - Common Stock (MU)",
+   "trades": [
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-07-02",
+     "filed": "2026-11-23",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    },
+    {
+     "member": "Dan Newhouse",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-07-10",
+     "filed": "2026-07-17",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "Agriculture",
+      "Appropriations",
+      "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034998.pdf"
     }
    ],
    "in_universe": true,
@@ -960,61 +1067,6 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034357.pdf"
     }
    ],
-   "in_universe": false,
-   "proposed": null
-  },
-  {
-   "ticker": "MU",
-   "side": "buy",
-   "members": [
-    "Dan Newhouse",
-    "Harriet Hageman"
-   ],
-   "count": 2,
-   "first_trade": "2026-07-02",
-   "last_trade": "2026-07-10",
-   "public": "2026-11-23",
-   "chambers": [
-    "house"
-   ],
-   "parties": [
-    "R"
-   ],
-   "low": 2002,
-   "high": 30000,
-   "asset": "Micron Technology, Inc. - Common Stock (MU)",
-   "trades": [
-    {
-     "member": "Harriet Hageman",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-07-02",
-     "filed": "2026-11-23",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
-      "Judiciary",
-      "Natural Resources"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-     "member": "Dan Newhouse",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-07-10",
-     "filed": "2026-07-17",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "Agriculture",
-      "Appropriations",
-      "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034998.pdf"
-    }
-   ],
    "in_universe": true,
    "proposed": null
   },
@@ -1183,6 +1235,177 @@
  ],
  "sells": [
   {
+   "ticker": "NVDA",
+   "side": "sell",
+   "members": [
+    "Dwight Evans",
+    "John J McGuire III"
+   ],
+   "count": 2,
+   "first_trade": "2026-11-12",
+   "last_trade": "2026-12-11",
+   "public": "2026-12-23",
+   "chambers": [
+    "house"
+   ],
+   "parties": [
+    "D",
+    "R"
+   ],
+   "low": 2002,
+   "high": 30000,
+   "asset": "NVIDIA Corporation - Common Stock (NVDA)",
+   "trades": [
+    {
+     "member": "John J McGuire III",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-11-12",
+     "filed": "2026-12-08",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "Armed Services",
+      "Oversight and Government Reform"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
+    },
+    {
+     "member": "Dwight Evans",
+     "chamber": "house",
+     "party": "D",
+     "traded": "2026-12-11",
+     "filed": "2026-12-23",
+     "amount": "$1,001 - $15,000",
+     "owner": "self",
+     "committees": [
+      "Ways and Means"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038106.pdf"
+    }
+   ],
+   "in_universe": true,
+   "proposed": null
+  },
+  {
+   "ticker": "MSFT",
+   "side": "sell",
+   "members": [
+    "John Boozman",
+    "William R. Keating"
+   ],
+   "count": 2,
+   "first_trade": "2026-11-06",
+   "last_trade": "2026-11-10",
+   "public": "2026-12-22",
+   "chambers": [
+    "house",
+    "senate"
+   ],
+   "parties": [
+    "D",
+    "R"
+   ],
+   "low": 16002,
+   "high": 65000,
+   "asset": "Microsoft Corporation - Common Stock (MSFT)",
+   "trades": [
+    {
+     "member": "William R. Keating",
+     "chamber": "house",
+     "party": "D",
+     "traded": "2026-11-06",
+     "filed": "2026-12-01",
+     "amount": "$15,001 - $50,000",
+     "owner": "self",
+     "committees": [
+      "Armed Services",
+      "Foreign Affairs"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035340.pdf"
+    },
+    {
+     "member": "John Boozman",
+     "chamber": "senate",
+     "party": "R",
+     "traded": "2026-11-10",
+     "filed": "2026-12-22",
+     "amount": "$1,001 - $15,000",
+     "owner": "joint",
+     "committees": [
+      "Agriculture, Nutrition, and Forestry",
+      "Appropriations",
+      "Commission on Security and Cooperation in Europe",
+      "Environment and Public Works",
+      "Rules and Administration",
+      "Veterans' Affairs"
+     ],
+     "report": "https://efdsearch.senate.gov/search/view/ptr/9285785f-5c74-4160-b9cb-6a3d8d364f9f/"
+    }
+   ],
+   "in_universe": true,
+   "proposed": null
+  },
+  {
+   "ticker": "AAPL",
+   "side": "sell",
+   "members": [
+    "John Boozman",
+    "Shelley M Capito"
+   ],
+   "count": 2,
+   "first_trade": "2026-10-21",
+   "last_trade": "2026-11-10",
+   "public": "2026-12-22",
+   "chambers": [
+    "senate"
+   ],
+   "parties": [
+    "R"
+   ],
+   "low": 2002,
+   "high": 30000,
+   "asset": "Apple Inc. - Common Stock",
+   "trades": [
+    {
+     "member": "Shelley M Capito",
+     "chamber": "senate",
+     "party": "R",
+     "traded": "2026-10-21",
+     "filed": "2026-11-04",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "Appropriations",
+      "Commerce, Science, and Transportation",
+      "Environment and Public Works",
+      "Rules and Administration"
+     ],
+     "report": "https://efdsearch.senate.gov/search/view/ptr/a89c0c6b-4c12-4955-98f9-3a54ca52d8a3/"
+    },
+    {
+     "member": "John Boozman",
+     "chamber": "senate",
+     "party": "R",
+     "traded": "2026-11-10",
+     "filed": "2026-12-22",
+     "amount": "$1,001 - $15,000",
+     "owner": "joint",
+     "committees": [
+      "Agriculture, Nutrition, and Forestry",
+      "Appropriations",
+      "Commission on Security and Cooperation in Europe",
+      "Environment and Public Works",
+      "Rules and Administration",
+      "Veterans' Affairs"
+     ],
+     "report": "https://efdsearch.senate.gov/search/view/ptr/9285785f-5c74-4160-b9cb-6a3d8d364f9f/"
+    }
+   ],
+   "in_universe": true,
+   "proposed": null
+  },
+  {
    "ticker": "KO",
    "side": "sell",
    "members": [
@@ -1299,65 +1522,6 @@
    "proposed": null
   },
   {
-   "ticker": "AAPL",
-   "side": "sell",
-   "members": [
-    "John Boozman",
-    "Shelley M Capito"
-   ],
-   "count": 2,
-   "first_trade": "2026-10-21",
-   "last_trade": "2026-11-10",
-   "public": "2026-12-22",
-   "chambers": [
-    "senate"
-   ],
-   "parties": [
-    "R"
-   ],
-   "low": 2002,
-   "high": 30000,
-   "asset": "Apple Inc. - Common Stock",
-   "trades": [
-    {
-     "member": "Shelley M Capito",
-     "chamber": "senate",
-     "party": "R",
-     "traded": "2026-10-21",
-     "filed": "2026-11-04",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "Appropriations",
-      "Commerce, Science, and Transportation",
-      "Environment and Public Works",
-      "Rules and Administration"
-     ],
-     "report": "https://efdsearch.senate.gov/search/view/ptr/a89c0c6b-4c12-4955-98f9-3a54ca52d8a3/"
-    },
-    {
-     "member": "John Boozman",
-     "chamber": "senate",
-     "party": "R",
-     "traded": "2026-11-10",
-     "filed": "2026-12-22",
-     "amount": "$1,001 - $15,000",
-     "owner": "joint",
-     "committees": [
-      "Agriculture, Nutrition, and Forestry",
-      "Appropriations",
-      "Commission on Security and Cooperation in Europe",
-      "Environment and Public Works",
-      "Rules and Administration",
-      "Veterans' Affairs"
-     ],
-     "report": "https://efdsearch.senate.gov/search/view/ptr/9285785f-5c74-4160-b9cb-6a3d8d364f9f/"
-    }
-   ],
-   "in_universe": true,
-   "proposed": null
-  },
-  {
    "ticker": "MA",
    "side": "sell",
    "members": [
@@ -1414,65 +1578,6 @@
     }
    ],
    "in_universe": false,
-   "proposed": null
-  },
-  {
-   "ticker": "MSFT",
-   "side": "sell",
-   "members": [
-    "John Boozman",
-    "William R. Keating"
-   ],
-   "count": 2,
-   "first_trade": "2026-11-06",
-   "last_trade": "2026-11-10",
-   "public": "2026-12-22",
-   "chambers": [
-    "house",
-    "senate"
-   ],
-   "parties": [
-    "D",
-    "R"
-   ],
-   "low": 16002,
-   "high": 65000,
-   "asset": "Microsoft Corporation - Common Stock (MSFT)",
-   "trades": [
-    {
-     "member": "William R. Keating",
-     "chamber": "house",
-     "party": "D",
-     "traded": "2026-11-06",
-     "filed": "2026-12-01",
-     "amount": "$15,001 - $50,000",
-     "owner": "self",
-     "committees": [
-      "Armed Services",
-      "Foreign Affairs"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035340.pdf"
-    },
-    {
-     "member": "John Boozman",
-     "chamber": "senate",
-     "party": "R",
-     "traded": "2026-11-10",
-     "filed": "2026-12-22",
-     "amount": "$1,001 - $15,000",
-     "owner": "joint",
-     "committees": [
-      "Agriculture, Nutrition, and Forestry",
-      "Appropriations",
-      "Commission on Security and Cooperation in Europe",
-      "Environment and Public Works",
-      "Rules and Administration",
-      "Veterans' Affairs"
-     ],
-     "report": "https://efdsearch.senate.gov/search/view/ptr/9285785f-5c74-4160-b9cb-6a3d8d364f9f/"
-    }
-   ],
-   "in_universe": true,
    "proposed": null
   },
   {
@@ -1643,7 +1748,7 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf"
     }
    ],
-   "in_universe": false,
+   "in_universe": true,
    "proposed": null
   },
   {
@@ -1916,60 +2021,6 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
     }
    ],
-   "in_universe": false,
-   "proposed": null
-  },
-  {
-   "ticker": "NVDA",
-   "side": "sell",
-   "members": [
-    "John J McGuire III",
-    "Jonathan Jackson"
-   ],
-   "count": 2,
-   "first_trade": "2026-11-02",
-   "last_trade": "2026-11-12",
-   "public": "2026-12-14",
-   "chambers": [
-    "house"
-   ],
-   "parties": [
-    "D",
-    "R"
-   ],
-   "low": 16002,
-   "high": 65000,
-   "asset": "NVIDIA Corporation - Common Stock (NVDA)",
-   "trades": [
-    {
-     "member": "Jonathan Jackson",
-     "chamber": "house",
-     "party": "D",
-     "traded": "2026-11-02",
-     "filed": "2026-12-14",
-     "amount": "$15,001 - $50,000",
-     "owner": "joint",
-     "committees": [
-      "Agriculture",
-      "Foreign Affairs"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037936.pdf"
-    },
-    {
-     "member": "John J McGuire III",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-11-12",
-     "filed": "2026-12-08",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "Armed Services",
-      "Oversight and Government Reform"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
-    }
-   ],
    "in_universe": true,
    "proposed": null
   },
@@ -2023,6 +2074,60 @@
     }
    ],
    "in_universe": true,
+   "proposed": null
+  },
+  {
+   "ticker": "LOW",
+   "side": "sell",
+   "members": [
+    "Pete Sessions",
+    "William R. Keating"
+   ],
+   "count": 2,
+   "first_trade": "2026-10-22",
+   "last_trade": "2026-11-06",
+   "public": "2026-12-01",
+   "chambers": [
+    "house"
+   ],
+   "parties": [
+    "D",
+    "R"
+   ],
+   "low": 16002,
+   "high": 65000,
+   "asset": "Lowe's Companies, Inc. Common Stock (LOW)",
+   "trades": [
+    {
+     "member": "Pete Sessions",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-10-22",
+     "filed": "2026-10-27",
+     "amount": "$15,001 - $50,000",
+     "owner": "self",
+     "committees": [
+      "Financial Services",
+      "Oversight and Government Reform"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035563.pdf"
+    },
+    {
+     "member": "William R. Keating",
+     "chamber": "house",
+     "party": "D",
+     "traded": "2026-11-06",
+     "filed": "2026-12-01",
+     "amount": "$1,001 - $15,000",
+     "owner": "self",
+     "committees": [
+      "Armed Services",
+      "Foreign Affairs"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035340.pdf"
+    }
+   ],
+   "in_universe": false,
    "proposed": null
   },
   {
@@ -2132,7 +2237,7 @@
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035340.pdf"
     }
    ],
-   "in_universe": false,
+   "in_universe": true,
    "proposed": null
   },
   {
@@ -2256,60 +2361,6 @@
     }
    ],
    "in_universe": true,
-   "proposed": null
-  },
-  {
-   "ticker": "LOW",
-   "side": "sell",
-   "members": [
-    "Pete Sessions",
-    "William R. Keating"
-   ],
-   "count": 2,
-   "first_trade": "2026-10-22",
-   "last_trade": "2026-11-06",
-   "public": "2026-12-01",
-   "chambers": [
-    "house"
-   ],
-   "parties": [
-    "D",
-    "R"
-   ],
-   "low": 16002,
-   "high": 65000,
-   "asset": "Lowe's Companies, Inc. Common Stock (LOW)",
-   "trades": [
-    {
-     "member": "Pete Sessions",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-10-22",
-     "filed": "2026-10-27",
-     "amount": "$15,001 - $50,000",
-     "owner": "self",
-     "committees": [
-      "Financial Services",
-      "Oversight and Government Reform"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035563.pdf"
-    },
-    {
-     "member": "William R. Keating",
-     "chamber": "house",
-     "party": "D",
-     "traded": "2026-11-06",
-     "filed": "2026-12-01",
-     "amount": "$1,001 - $15,000",
-     "owner": "self",
-     "committees": [
-      "Armed Services",
-      "Foreign Affairs"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035340.pdf"
-    }
-   ],
-   "in_universe": false,
    "proposed": null
   },
   {
@@ -2590,6 +2641,88 @@
       "Transportation and Infrastructure"
      ],
      "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036908.pdf"
+    }
+   ],
+   "in_universe": true,
+   "proposed": null
+  },
+  {
+   "ticker": "CSCO",
+   "side": "sell",
+   "members": [
+    "Harriet Hageman",
+    "Maria Elvira Salazar"
+   ],
+   "count": 2,
+   "first_trade": "2026-09-24",
+   "last_trade": "2026-10-23",
+   "public": "2026-11-23",
+   "chambers": [
+    "house"
+   ],
+   "parties": [
+    "R"
+   ],
+   "low": 18004,
+   "high": 95000,
+   "asset": "Cisco Systems, Inc. - Common Stock (CSCO)",
+   "trades": [
+    {
+     "member": "Maria Elvira Salazar",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-09-24",
+     "filed": "2026-10-07",
+     "amount": "$15,001 - $50,000",
+     "owner": "self",
+     "committees": [
+      "Financial Services",
+      "Foreign Affairs"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf"
+    },
+    {
+     "member": "Maria Elvira Salazar",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-09-24",
+     "filed": "2026-10-07",
+     "amount": "$1,001 - $15,000",
+     "owner": "self",
+     "committees": [
+      "Financial Services",
+      "Foreign Affairs"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf"
+    },
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-10-14",
+     "filed": "2026-11-23",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    },
+    {
+     "member": "Maria Elvira Salazar",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-10-23",
+     "filed": "2026-11-05",
+     "amount": "$1,001 - $15,000",
+     "owner": "self",
+     "committees": [
+      "Financial Services",
+      "Foreign Affairs"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035778.pdf"
     }
    ],
    "in_universe": true,
@@ -2918,88 +3051,6 @@
    "proposed": null
   },
   {
-   "ticker": "CSCO",
-   "side": "sell",
-   "members": [
-    "Harriet Hageman",
-    "Maria Elvira Salazar"
-   ],
-   "count": 2,
-   "first_trade": "2026-09-24",
-   "last_trade": "2026-10-23",
-   "public": "2026-11-23",
-   "chambers": [
-    "house"
-   ],
-   "parties": [
-    "R"
-   ],
-   "low": 18004,
-   "high": 95000,
-   "asset": "Cisco Systems, Inc. - Common Stock (CSCO)",
-   "trades": [
-    {
-     "member": "Maria Elvira Salazar",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-09-24",
-     "filed": "2026-10-07",
-     "amount": "$15,001 - $50,000",
-     "owner": "self",
-     "committees": [
-      "Financial Services",
-      "Foreign Affairs"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf"
-    },
-    {
-     "member": "Maria Elvira Salazar",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-09-24",
-     "filed": "2026-10-07",
-     "amount": "$1,001 - $15,000",
-     "owner": "self",
-     "committees": [
-      "Financial Services",
-      "Foreign Affairs"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035562.pdf"
-    },
-    {
-     "member": "Harriet Hageman",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-10-14",
-     "filed": "2026-11-23",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
-      "Judiciary",
-      "Natural Resources"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-     "member": "Maria Elvira Salazar",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-10-23",
-     "filed": "2026-11-05",
-     "amount": "$1,001 - $15,000",
-     "owner": "self",
-     "committees": [
-      "Financial Services",
-      "Foreign Affairs"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035778.pdf"
-    }
-   ],
-   "in_universe": true,
-   "proposed": null
-  },
-  {
    "ticker": "JPM",
    "side": "sell",
    "members": [
@@ -3087,6 +3138,142 @@
       "United States Senate Caucus on International Narcotics Control"
      ],
      "report": "https://efdsearch.senate.gov/search/view/ptr/6bf3b6f7-9e1b-499a-bd5a-990292ce2e72/"
+    }
+   ],
+   "in_universe": false,
+   "proposed": null
+  },
+  {
+   "ticker": "TXN",
+   "side": "sell",
+   "members": [
+    "Harriet Hageman",
+    "Kevin Hern"
+   ],
+   "count": 2,
+   "first_trade": "2026-10-14",
+   "last_trade": "2026-10-14",
+   "public": "2026-11-23",
+   "chambers": [
+    "house"
+   ],
+   "parties": [
+    "R"
+   ],
+   "low": 16002,
+   "high": 65000,
+   "asset": "Texas Instruments Incorporated - Common Stock (TXN)",
+   "trades": [
+    {
+     "member": "Kevin Hern",
+     "chamber": "house",
+     "party": "",
+     "traded": "2026-10-14",
+     "filed": "2026-10-28",
+     "amount": "$15,001 - $50,000",
+     "owner": "joint",
+     "committees": [],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035710.pdf"
+    },
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-10-14",
+     "filed": "2026-11-23",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    }
+   ],
+   "in_universe": false,
+   "proposed": null
+  },
+  {
+   "ticker": "BAC",
+   "side": "sell",
+   "members": [
+    "Harriet Hageman",
+    "Laurel Lee"
+   ],
+   "count": 2,
+   "first_trade": "2026-08-24",
+   "last_trade": "2026-08-27",
+   "public": "2026-11-23",
+   "chambers": [
+    "house"
+   ],
+   "parties": [
+    "R"
+   ],
+   "low": 81004,
+   "high": 215000,
+   "asset": "Bank of America Corporation Common Stock (BAC)",
+   "trades": [
+    {
+     "member": "Laurel Lee",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-08-24",
+     "filed": "2026-10-16",
+     "amount": "$50,001 - $100,000",
+     "owner": "spouse",
+     "committees": [
+      "Energy and Commerce",
+      "House Administration",
+      "Judiciary"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035490.pdf"
+    },
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-08-26",
+     "filed": "2026-11-23",
+     "amount": "$1,001 - $15,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    },
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-08-26",
+     "filed": "2026-11-23",
+     "amount": "$15,001 - $50,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
+    },
+    {
+     "member": "Harriet Hageman",
+     "chamber": "house",
+     "party": "R",
+     "traded": "2026-08-27",
+     "filed": "2026-11-23",
+     "amount": "$15,001 - $50,000",
+     "owner": "spouse",
+     "committees": [
+      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
+      "Judiciary",
+      "Natural Resources"
+     ],
+     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
     }
    ],
    "in_universe": false,
@@ -3252,142 +3439,6 @@
       "Veterans' Affairs"
      ],
      "report": "https://efdsearch.senate.gov/search/view/ptr/680da3d8-5f81-43a3-a658-0493c0070378/"
-    }
-   ],
-   "in_universe": false,
-   "proposed": null
-  },
-  {
-   "ticker": "BAC",
-   "side": "sell",
-   "members": [
-    "Harriet Hageman",
-    "Laurel Lee"
-   ],
-   "count": 2,
-   "first_trade": "2026-08-24",
-   "last_trade": "2026-08-27",
-   "public": "2026-11-23",
-   "chambers": [
-    "house"
-   ],
-   "parties": [
-    "R"
-   ],
-   "low": 81004,
-   "high": 215000,
-   "asset": "Bank of America Corporation Common Stock (BAC)",
-   "trades": [
-    {
-     "member": "Laurel Lee",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-08-24",
-     "filed": "2026-10-16",
-     "amount": "$50,001 - $100,000",
-     "owner": "spouse",
-     "committees": [
-      "Energy and Commerce",
-      "House Administration",
-      "Judiciary"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035490.pdf"
-    },
-    {
-     "member": "Harriet Hageman",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-08-26",
-     "filed": "2026-11-23",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
-      "Judiciary",
-      "Natural Resources"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-     "member": "Harriet Hageman",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-08-26",
-     "filed": "2026-11-23",
-     "amount": "$15,001 - $50,000",
-     "owner": "spouse",
-     "committees": [
-      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
-      "Judiciary",
-      "Natural Resources"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    },
-    {
-     "member": "Harriet Hageman",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-08-27",
-     "filed": "2026-11-23",
-     "amount": "$15,001 - $50,000",
-     "owner": "spouse",
-     "committees": [
-      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
-      "Judiciary",
-      "Natural Resources"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
-    }
-   ],
-   "in_universe": false,
-   "proposed": null
-  },
-  {
-   "ticker": "TXN",
-   "side": "sell",
-   "members": [
-    "Harriet Hageman",
-    "Kevin Hern"
-   ],
-   "count": 2,
-   "first_trade": "2026-10-14",
-   "last_trade": "2026-10-14",
-   "public": "2026-11-23",
-   "chambers": [
-    "house"
-   ],
-   "parties": [
-    "R"
-   ],
-   "low": 16002,
-   "high": 65000,
-   "asset": "Texas Instruments Incorporated - Common Stock (TXN)",
-   "trades": [
-    {
-     "member": "Kevin Hern",
-     "chamber": "house",
-     "party": "",
-     "traded": "2026-10-14",
-     "filed": "2026-10-28",
-     "amount": "$15,001 - $50,000",
-     "owner": "joint",
-     "committees": [],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035710.pdf"
-    },
-    {
-     "member": "Harriet Hageman",
-     "chamber": "house",
-     "party": "R",
-     "traded": "2026-10-14",
-     "filed": "2026-11-23",
-     "amount": "$1,001 - $15,000",
-     "owner": "spouse",
-     "committees": [
-      "House Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021",
-      "Judiciary",
-      "Natural Resources"
-     ],
-     "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
     }
    ],
    "in_universe": false,
@@ -4426,19 +4477,17 @@
    "proposed": null
   }
  ],
- "to_add": [],
- "queued": [
+ "to_add": [
   "ETN",
   "MA",
-  "COST",
-  "HD",
+  "COST"
+ ],
+ "queued": [
   "TJX",
   "V",
   "WMB",
-  "PANW",
-  "AMZN",
-  "MRK",
   "LOW",
+  "MRK",
   "MCK",
   "VZ",
   "GOOG",
@@ -4447,11 +4496,10 @@
   "ACN",
   "JPM",
   "TXN",
+  "BAC",
   "SNOW",
   "ADI",
   "SBUX",
-  "TSM",
-  "BAC",
   "IBM",
   "WM",
   "HONA",
@@ -4467,8 +4515,29 @@
   "CARR",
   "SOLS"
  ],
- "proposed": {},
+ "proposed": {
+  "ETN": "2026-12-26",
+  "MA": "2026-12-26",
+  "COST": "2026-12-26"
+ },
  "recent": [
+  {
+   "member": "Dwight Evans",
+   "chamber": "house",
+   "party": "D",
+   "ticker": "NVDA",
+   "asset": "NVIDIA Corporation - Common Stock (NVDA)",
+   "type": "sell",
+   "traded": "2026-12-11",
+   "filed": "2026-12-23",
+   "lag": 12,
+   "amount": "$1,001 - $15,000",
+   "owner": "self",
+   "committees": [
+    "Ways and Means"
+   ],
+   "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038106.pdf"
+  },
   {
    "member": "Kevin Hern",
    "chamber": "house",
@@ -5434,29 +5503,11 @@
     "Judiciary"
    ],
    "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf"
-  },
-  {
-   "member": "Lucia Kay McBath",
-   "chamber": "house",
-   "party": "D",
-   "ticker": "ABBV",
-   "asset": "AbbVie Inc. Common Stock (ABBV)",
-   "type": "buy",
-   "traded": "2023-08-21",
-   "filed": "2026-12-22",
-   "lag": 1219,
-   "amount": "$1,001 - $15,000",
-   "owner": "spouse",
-   "committees": [
-    "Education and Workforce",
-    "Judiciary"
-   ],
-   "report": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf"
   }
  ],
  "late": {
-  "count": 5044,
-  "share": 36.1,
+  "count": 5071,
+  "share": 34.6,
   "latest": [
    {
     "member": "Lucia Kay McBath",
@@ -5916,5 +5967,5 @@
   "Members and committees": "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/"
  },
  "problems": [],
- "senate_complete": null
+ "senate_complete": "2026-12-26 15:07 UTC"
 }
