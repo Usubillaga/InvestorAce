@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'backtests'
 UA = os.environ.get('SEC_USER_AGENT') or 'InvestorAce research bot research@example.com'
 RATE, RATES, TERMINAL, YEARS, BAND = 0.085, (0.075, 0.085, 0.095), 0.025, 10, 0.02
-EXTRA = ['SNDK']
+EXTRA = ['SNDK', 'TEAM', 'BSX']  # SNDK by request; TEAM and BSX: insider buying in the last 180 days (owner question, Dec 26)
 CYCLICAL = {'MU', 'SNDK', 'LRCX', 'AMAT', 'INTC', 'KLAC'}
 TAGS = dict(
     ocf=['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'],
@@ -251,7 +251,7 @@ def pct(x, nd=1):
 
 def report(rows, asof, list_date, px_date):
     lines = [f'# InvestorAce™ — growth the price implies vs own trend ({asof})', '',
-             f'Nasdaq-100 top 20 by weight on {list_date} (GOOG and GOOGL as one) plus SNDK. Closes {px_date}. '
+             f'Nasdaq-100 top 20 by weight on {list_date} (GOOG and GOOGL as one) plus {", ".join(EXTRA)}. Closes {px_date}. '
              'Base FCF = TTM operating cash flow − capex − stock pay (SEC filings). Implied = yearly FCF growth for 10 '
              'years, then 2.5%, at 8.5% (7.5% / 9.5% beside). Trends from 10-K data. Verdict band ±2 points. '
              'Display only, not tested in advance (owner decision 26 Dec 2026); no model rule changes.', '',
