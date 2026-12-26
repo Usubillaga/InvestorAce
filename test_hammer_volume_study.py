@@ -65,6 +65,12 @@ class HammerVolumeTest(unittest.TestCase):
         text = hv.report(r, {'asof': '2007-04-01', 'stocks': 4, 'missing': 0})
         self.assertIn('Main signal', text)
         self.assertIn('Verdict', text)
+        rt = hv.study(frames, idx, members, start=pd.Timestamp('2005-06-01'), split=pd.Timestamp('2006-06-01'),
+                      trend=True)
+        self.assertNotIn('main_sma200', rt['variants'])
+        self.assertLessEqual(rt['baseline']['all'][20]['n'], r['baseline']['all'][20]['n'])
+        self.assertIn('above their SMA 200', hv.report(rt, {'asof': '2007-04-01', 'stocks': 4, 'missing': 0,
+                                                             'trend': True}))
 
 
 if __name__ == '__main__':

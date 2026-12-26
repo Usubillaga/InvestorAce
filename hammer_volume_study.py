@@ -18,6 +18,8 @@ Fixed before the run:
              day gives
   rise       from entry until the first close below the hammer's low or 60 sessions: highest close (max gain), the
              session it came (days to the peak) and whether the stop hit
+  uptrend    a second run keeps only days with the close above the stock's SMA 200, for signals and baseline
+             (backtests/hammer_volume_sma200.md)
   passes     mean and median 20-session excess above the baseline's in both halves (2000-2012, 2013-now) and
              t >= 2.0 on monthly means of the excess
 
@@ -34,6 +36,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / 'backtests' / 'hammer_volume.json'
 OUT_MD = ROOT / 'backtests' / 'hammer_volume.md'
+OUT_JSON_TREND = ROOT / 'backtests' / 'hammer_volume_sma200.json'
+OUT_MD_TREND = ROOT / 'backtests' / 'hammer_volume_sma200.md'
 START = pd.Timestamp('2000-01-01')
 SPLIT = pd.Timestamp('2013-01-01')
 HORIZONS = (1, 5, 10, 20, 60)
@@ -72,7 +76,7 @@ def features(o, h, l, c, v):
         above = c > sma
     main = hammer & green & vol & decline
     return {'hammer': hammer, 'hammer_vol': hammer & vol, 'green_vol': hammer & green & vol, 'main': main,
-            'main_vol2': main & vol2, 'main_sma200': main & above}
+            'main_vol2': main & vol2, 'main_sma200': main & above, 'above': above}
 
 
 def forward(o, c, idx_o, idx_c, horizons=HORIZONS):
@@ -154,9 +158,13 @@ def monthly_t(dates, values):
     return float(m.mean() / (m.std(ddof=1) / math.sqrt(len(m))))
 
 
-def study(frames, idx, members, start=START, split=SPLIT):
-    """frames: {ticker: DataFrame Open/High/Low/Close/Volume}; idx: ^GSPC frame; members: dates x tickers bool."""
-    events = {k: [] for k in VARIANTS}
+def study(frames, idx, members, start=START, split=SPLIT, trend=False):
+    """frames: {ticker: DataFrame Open/High/Low/Close/Volume}; idx: ^GSPC frame; members: dates x tickers bool.
+
+    trend: only days with the close above the stock's SMA 200, for the signals and for the baseline alike (owner's
+    question, 26 Dec 2026), so a signal is compared with any other day in the same uptrend."""
+    names = [k for k in VARIANTS if not (trend and k == 'main_sma200')]
+    events = {k: [] for k in names}
     base = {'all': {h: [] for h in HORIZONS}, 'early': {h: [] for h in HORIZONS}, 'late': {h: [] for h in HORIZONS}}
     base_up, base_down = [], []
     rng = np.random.default_rng(7)
@@ -174,6 +182,8 @@ def study(frames, idx, members, start=START, split=SPLIT):
         mem = members[t].reindex(f.index).fillna(False).to_numpy(bool)
         dates = f.index
         ok = mem & (dates >= start)
+        if trend:
+            ok = ok & flags['above']
         late = dates >= split
         for k in HORIZONS:
             ex = fw[k][1]
@@ -187,7 +197,7 @@ def study(frames, idx, members, start=START, split=SPLIT):
             pick = rng.choice(pick, 400, replace=False)
         base_up.extend(up[pick].tolist())
         base_down.extend(down[pick].tolist())
-        for name in VARIANTS:
+        for name in names:
             for i in np.flatnonzero(flags[name] & ok):
                 row = {'ticker': t, 'date': str(dates[i].date())}
                 for k in HORIZONS:
@@ -269,11 +279,14 @@ def _p(x, digits=2):
 
 def report(r, meta):
     b = r['baseline']
-    lines = [f'# InvestorAce™ — hammer candle on high volume: what follows ({meta["asof"]})', '',
+    trend = meta.get('trend')
+    title = 'hammer candle on high volume, stocks above their SMA 200' if trend else 'hammer candle on high volume'
+    lines = [f'# InvestorAce™ — {title}: what follows ({meta["asof"]})', '',
              f'S&P 500 members on the signal day (point in time), {meta["stocks"]} stocks with Yahoo prices '
              f'({meta["missing"]} former members without prices are left out), signals {START.year}–{meta["asof"][:4]}. '
              'Entry at the next open. Excess = return minus the S&P 500 over the same window. Baseline = the same '
-             'measure after every member day. Rules fixed before the run; research only.', '',
+             'measure after every member day' + (' with the close above the stock\'s SMA 200 (signals too)'
+                                                 if trend else '') + '. Rules fixed before the run; research only.', '',
              '## Main signal: green hammer, volume ≥ 1.5× its 20-day average, after a 10-day fall', '']
     m = r['variants']['main']
     a = m['all']
@@ -313,7 +326,7 @@ def report(r, meta):
                      f'{_p(v["late"][f"x{JUDGE}"].get("mean"))} | '
                      f'{tt} | '
                      f'{"yes" if v["passes"] else "no"} |')
-    lines += ['', f'Any member day, 20 sessions, vs S&P: 2000–12 {_p(b["early"][JUDGE]["mean"])}, '
+    lines += ['', f'Any {"uptrend " if trend else ""}member day, 20 sessions, vs S&P: 2000–12 {_p(b["early"][JUDGE]["mean"])}, '
               f'2013–now {_p(b["late"][JUDGE]["mean"])} (mean).', '',
               f'**Verdict:** the main signal {"passes" if r["main_passes"] else "does not pass"} '
               '(mean and median 20-session excess above any day in both halves, t ≥ 2.0 on monthly means).', '']
@@ -366,15 +379,15 @@ def main():
     frames = download(tickers + ['^GSPC'])
     idx = frames.pop('^GSPC')
     members = ph.membership(rows, idx.index, list(frames))
-    result = study(frames, idx, members)
-    meta = {'asof': str(idx.index[-1].date()), 'stocks': len(frames), 'missing': len(tickers) - len(frames)}
-    result['meta'] = meta
-    for v in result['variants'].values():
-        v.pop('rows', None)
     OUT_JSON.parent.mkdir(exist_ok=True)
-    OUT_JSON.write_text(json.dumps(result, indent=1, allow_nan=False, default=float) + '\n', encoding='utf-8')
-    OUT_MD.write_text(report(result, meta), encoding='utf-8')
-    print(report(result, meta))
+    for trend, out_json, out_md in ((False, OUT_JSON, OUT_MD), (True, OUT_JSON_TREND, OUT_MD_TREND)):
+        result = study(frames, idx, members, trend=trend)
+        meta = {'asof': str(idx.index[-1].date()), 'stocks': len(frames), 'missing': len(tickers) - len(frames),
+                'trend': trend}
+        result['meta'] = meta
+        out_json.write_text(json.dumps(result, indent=1, allow_nan=False, default=float) + '\n', encoding='utf-8')
+        out_md.write_text(report(result, meta), encoding='utf-8')
+        print(report(result, meta))
 
 
 if __name__ == '__main__':
