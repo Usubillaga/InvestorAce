@@ -14,17 +14,17 @@ Nasdaq-100 top 20 by weight on 2026-09-30 (GOOG and GOOGL as one) plus SNDK. Clo
 | AMAT | $234B | $5.5B | +2.3% | +14.5% (+11.8% / +16.9%) | +11.6% | +8.4% | above | 0.0 yrs | cyclical: trend crosses a cycle |
 | PLTR | $502B | $3.1B | +0.6% | +32.7% (+29.4% / +35.6%) | — | +32.6% | within | 0.7 yrs | 3-year average FCF -0.77B -> 0.70B (not both positive) |
 | LRCX | $224B | $6.1B | +2.7% | +12.4% (+9.8% / +14.8%) | +12.7% | +9.7% | within | 0.1 yrs | cyclical: trend crosses a cycle |
-| AMZN | $2,965B | $141.0B | +4.8% | +5.2% (+2.8% / +7.4%) | +7.8% | +13.2% | below | — |  |
 | PANW | $411B | $2.3B | +0.6% | +34.2% (+30.9% / +37.2%) | +45.2% | +22.0% | within | 1.7 yrs |  |
 | AVGO | $1,906B | $37.0B | +1.9% | +16.9% (+14.2% / +19.4%) | +19.8% | +31.2% | below | 1.7 yrs |  |
 | AMD | $796B | $5.1B | +0.6% | +32.2% (+28.9% / +35.1%) | +79.2% | +28.8% | within | 0.0 yrs |  |
-| NVDA | $3,404B | $151.0B | +4.4% | +6.1% (+3.7% / +8.3%) | +73.3% | +31.3% | below | 0.1 yrs |  |
+| NVDA | $3,404B | $141.0B | +4.1% | +7.0% (+4.6% / +9.2%) | +71.3% | +66.9% | below | 0.0 yrs |  |
 | MU | $860B | $89.5B | +10.4% | -5.1% (-7.2% / -3.3%) | +63.2% | +36.9% | below | 0.9 yrs | cyclical: trend crosses a cycle |
-| GOOGL | $3,601B | $-10.7B | -0.3% | — (— / —) | +18.0% | +16.7% | — | 1.6 yrs | base FCF ≤ 0 after capex and stock pay: no implied growth |
-| TSLA | $1,555B | $-1.0B | -0.1% | — (— / —) | +73.4% | +34.6% | — | 0.1 yrs | base FCF ≤ 0 after capex and stock pay: no implied growth |
+| AMZN | $2,965B | $-66.8B | -2.3% | — (— / —) | -30.0% | +13.2% | — | — | base FCF ≤ 0 after capex and stock pay: no implied growth |
+| GOOGL | $3,601B | $-10.7B | -0.3% | — (— / —) | +18.0% | +17.2% | — | 1.2 yrs | base FCF ≤ 0 after capex and stock pay: no implied growth |
+| TSLA | $1,555B | $-1.0B | -0.1% | — (— / —) | +73.4% | +24.6% | — | 0.1 yrs | base FCF ≤ 0 after capex and stock pay: no implied growth |
 | SPCX | — | — | — | — | — | — | — | — | no 10-K cash flow in SEC company facts |
 | SNDK | $100B | $17.1B | +17.2% | -12.1% (-13.9% / -10.5%) | — | — | — | 3.1 yrs | cyclical: trend crosses a cycle; 4 fiscal years of cash flow; 8 needed |
 
-Below trend: 4  •  within: 4  •  above: 8  •  no verdict: 4.
+Below trend: 3  •  within: 4  •  above: 8  •  no verdict: 5.
 
 Contracted = remaining performance obligations ÷ TTM revenue, where the company files it. Below trend means the price asks for less growth than the company delivered; it is not a forecast that the trend continues.
