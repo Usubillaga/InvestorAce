@@ -1,0 +1,58 @@
+name: weekly-digest
+
+# Weekly digest and crash-risk alert (weekly_digest.py, owner 27 Dec 2026): universe members with a measured crash
+# risk of 25%+ (Weinstein sub-stage x volatility, backtests/substage.md) and the signals the PEAD and insider paper
+# watches logged in the last 7 days. Information only, never an order; written to weekly-digest/ and the run summary.
+# A push that changes the digest runs it on that branch once, so a change is seen working before it is merged.
+on:
+  schedule:
+    - cron: '43 8 * * 6'        # Saturdays 08:43 UTC, after risk-view (07:17) has updated the sub-stages
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'weekly_digest.py'
+      - 'test_weekly_digest.py'
+      - '.github/workflows/weekly-digest.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-digest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: ${{ github.event_name == 'push' && github.ref_name || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-research.txt
+      - name: Write the digest
+        env:
+        run: |
+          set -o pipefail
+          python weekly_digest.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the log
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add weekly-digest/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "weekly digest: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true
