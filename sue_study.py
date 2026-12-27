@@ -155,7 +155,7 @@ def load(ciks):
 
 # ---------- prices ----------
 
-def scan(t, f, idx, group, events, ev, base, start=START):
+def scan(t, f, idx, group, events, ev, base, start=START, labels=('top', 'bottom', 'mid')):
     """events: [(filed, label)] for one stock."""
     f = f.dropna(subset=['Open', 'High', 'Low', 'Close'])
     f = f[(f['Open'] > 0) & (f['Close'] > 0)]
@@ -189,18 +189,18 @@ def scan(t, f, idx, group, events, ev, base, start=START):
     if not events:
         return
     days = pd.DatetimeIndex([e[0] for e in events])
-    labels = np.array([e[1] for e in events])
+    labs = np.array([e[1] for e in events])
     d0 = dates.searchsorted(days)
     keep = d0 < len(dates)
-    d0, labels = d0[keep], labels[keep]
+    d0, labs = d0[keep], labs[keep]
     keep = ok[d0]
-    d0, labels = d0[keep], labels[keep]
+    d0, labs = d0[keep], labs[keep]
     if not len(d0):
         return
     out = ph.outcomes(o, c, io, ic, below50, below200, d0)
-    for lab in ('top', 'bottom', 'mid'):
+    for lab in labels:
         for s in (2, 'all'):
-            m = (labels == lab) & (np.ones(len(d0), bool) if s == 'all' else st[d0] == s)
+            m = (labs == lab) & (np.ones(len(d0), bool) if s == 'all' else st[d0] == s)
             if m.any():
                 d = dates[d0[m]].to_numpy('datetime64[D]')
                 for name in EXITS:
@@ -210,7 +210,7 @@ def scan(t, f, idx, group, events, ev, base, start=START):
 
 # ---------- statistics ----------
 
-def judge(ev, base, lab, group, s, name, split=SPLIT):
+def judge(ev, base, lab, group, s, name, split=SPLIT, t_pass=T_PASS):
     e, b = ev.frame((lab, group, s, name)), base.frame((group, s, name))
     res = {}
     for half, me, mb in (('all', None, None), ('early', e['date'] < split, b['date'] < split),
@@ -218,7 +218,7 @@ def judge(ev, base, lab, group, s, name, split=SPLIT):
         res[half] = {'sig': ph.stats(e if me is None else e[me]), 'base': ph.stats(b if mb is None else b[mb])}
     held = res['all']['sig'].get('held') or 1
     res['t'] = ph.nw_t(e['date'], e['x'], max(1, math.ceil(held / 21)))
-    ok = res['t'] is not None and res['t'] >= T_PASS
+    ok = res['t'] is not None and res['t'] >= t_pass
     for half in ('early', 'late'):
         x, bb = res[half]['sig'], res[half]['base']
         ok = ok and bool(x.get('n') and bb.get('n') and x['mean'] > bb['mean'] and x['median'] > bb['median'])
@@ -226,9 +226,9 @@ def judge(ev, base, lab, group, s, name, split=SPLIT):
     return res
 
 
-def spread(ev, group, s, name):
+def spread(ev, group, s, name, hi='top', lo='bottom'):
     """Top minus bottom decile, monthly means, Newey-West t."""
-    top, bot = ev.frame(('top', group, s, name)), ev.frame(('bottom', group, s, name))
+    top, bot = ev.frame((hi, group, s, name)), ev.frame((lo, group, s, name))
     if not len(top) or not len(bot):
         return {'n': 0}
     mt = top.groupby(top['date'].dt.to_period('M'))['x'].mean()
