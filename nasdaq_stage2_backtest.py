@@ -58,7 +58,10 @@ NAMES = {'A': 'QQQ buy and hold', 'B': 'Top 20 by index weight', 'C': 'Top 20, s
          'D': 'Top 20, stage 2 only, renormalised', 'E': 'D with newcomers at double weight',
          'F': '5 strongest of the 20 in stage 2',
          'G': '5 strongest in stage 2 and above the 200-day average, monthly',
-         'H': 'G, held 6 months (rebalanced January and July)'}
+         'H': 'G, held 6 months (rebalanced January and July)',
+         'FM': 'F, all cash while QQQ is below its 200-day average',
+         'FV': 'F, inverse-volatility weights (60 days)',
+         'FMV': 'F with both: market filter and inverse-volatility weights'}
 
 
 def load_snapshots(path=WEIGHTS):
@@ -105,6 +108,19 @@ def targets(variant, day, snap, prev, close, stage2, snap_day=None):
         raw = {t: base[t] * (2.0 if variant == 'E' and prev is not None and t not in prev else 1.0) for t in ok}
         s = sum(raw.values())
         return {t: v / s for t, v in raw.items()} if s else {}
+    if variant in PLUS:
+        # 27 Dec 2026 (owner: "improve the Nasdaq bot"): F with a market filter (M: all cash while QQQ closes
+        # below its 200-day average) and/or inverse-volatility weights (V: 1 / 60-day daily standard deviation)
+        hist = close.loc[:day]
+        if 'M' in variant and not risk_on(hist):
+            return {}
+        picks = targets('F', day, snap, prev, close, stage2, snap_day)
+        if 'V' not in variant or not picks:
+            return picks
+        sd = {t: float(hist[t].pct_change().iloc[-60:].std()) for t in picks}
+        inv = {t: 1 / v for t, v in sd.items() if v == v and v > 0}
+        s = sum(inv.values())
+        return {t: v / s for t, v in inv.items()} if s else picks
     if variant.startswith('F'):
         top, months, filt = parse_f(variant)
         back = months * 21 + 1
@@ -117,6 +133,15 @@ def targets(variant, day, snap, prev, close, stage2, snap_day=None):
         pick = sorted(mom, key=lambda t: -mom[t])[:top]
         return {t: 1 / top for t in pick}
     raise ValueError(variant)
+
+
+PLUS = ['FM', 'FV', 'FMV']
+
+
+def risk_on(hist):
+    """QQQ's close above its 200-day average (True while fewer than 200 days are known)."""
+    q = hist[BENCH].dropna()
+    return len(q) < 200 or bool(q.iloc[-1] > q.iloc[-200:].mean())
 
 
 def parse_f(variant):
@@ -133,6 +158,11 @@ def simulate(close, cash_rate, snaps, start, end=None, variants=None):
     days = close.loc[start:end].index
     snap_days = sorted(snaps)
     rets = close.pct_change()
+    regime = {}
+    if any(v in PLUS and 'M' in v for v in variants or []):
+        q = close[BENCH]
+        regime = (q > q.rolling(200, min_periods=200).mean()) | q.rolling(200, min_periods=200).mean().isna()
+        regime = regime.to_dict()
     out = {}
     for v in variants or VARIANTS:
         eq, peak, mdd, w, turn, inv = 1.0, 1.0, 0.0, {}, 0.0, []
@@ -147,6 +177,9 @@ def simulate(close, cash_rate, snaps, start, end=None, variants=None):
                 rebalance = not w and not curve or (d.month != days[i - 1].month and d.month in (1, 7))
             else:
                 rebalance = not w and not curve or d.month != days[i - 1].month or cur != last_snap
+                if 'M' in v and v in PLUS:   # the market filter acts on the day QQQ crosses its 200-day average
+                    on = regime.get(d, True)
+                    rebalance = rebalance or on != regime.get(days[i - 1], True)
             if rebalance:
                 snap = snaps[cur]
                 prev = snaps[past[-2]] if len(past) > 1 else None
