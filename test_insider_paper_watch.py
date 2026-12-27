@@ -1,0 +1,93 @@
+import json
+
+import numpy as np
+import pandas as pd
+
+import insider_paper_watch as w
+
+DOC = """<SEC-DOCUMENT>
+<XML>
+<ownershipDocument>
+<documentType>4</documentType>
+<issuer><issuerCik>0000000797</issuerCik></issuer>
+<reportingOwner><reportingOwnerId><rptOwnerCik>0000001001</rptOwnerCik></reportingOwnerId>
+<reportingOwnerRelationship><isDirector>1</isDirector></reportingOwnerRelationship></reportingOwner>
+<reportingOwner><reportingOwnerId><rptOwnerCik>0000001002</rptOwnerCik></reportingOwnerId>
+<reportingOwnerRelationship><isTenPercentOwner>1</isTenPercentOwner></reportingOwnerRelationship></reportingOwner>
+<nonDerivativeTable>
+<nonDerivativeTransaction><transactionDate><value>2026-12-18</value></transactionDate>
+<transactionCoding><transactionCode>P</transactionCode></transactionCoding>
+<transactionAmounts><transactionShares><value>1000</value></transactionShares>
+<transactionPricePerShare><value>40.5</value></transactionPricePerShare>
+<transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
+</nonDerivativeTransaction>
+<nonDerivativeTransaction><transactionDate><value>2026-12-18</value></transactionDate>
+<transactionCoding><transactionCode>S</transactionCode></transactionCoding>
+<transactionAmounts><transactionShares><value>500</value></transactionShares>
+<transactionPricePerShare><value>41</value></transactionPricePerShare>
+<transactionAcquiredDisposedCode><value>D</value></transactionAcquiredDisposedCode></transactionAmounts>
+</nonDerivativeTransaction>
+</nonDerivativeTable>
+</ownershipDocument>
+</XML>
+</SEC-DOCUMENT>"""
+
+
+def test_parse_form4_keeps_director_purchase_only():
+    issuer, buys = w.parse_form4(DOC)
+    assert issuer == 797 and buys == [(1001, 40500.0, '2026-12-18')]
+    assert w.parse_form4(DOC.replace('<documentType>4<', '<documentType>4/A<'))[1] == []
+
+
+def test_routine_and_history_dump():
+    hist = {'5': ['2023-03', '2024-03', '2025-03']}
+    assert w.routine(hist, 5, '2026-03') and not w.routine(hist, 5, '2026-04') and not w.routine({}, 5, '2026-03')
+    d = json.loads(w.dump_history({'quarters': ['2025q1'], 'owners': hist}))
+    assert d['owners'] == hist and json.loads(w.dump_history({}))['owners'] == {}
+
+
+def test_form4_paths():
+    idx = ('4                ACME CORP                                 797       20261222    '
+           'edgar/data/797/0000001001-26-000001.txt\n'
+           '4                SMITH JOHN                                1001      20261222    '
+           'edgar/data/797/0000001001-26-000001.txt\n'
+           '8-K              ACME CORP                                 797       20261222    edgar/data/797/x.txt\n')
+    out = w.form4_paths(pd.Timestamp('2026-12-22').date(), text=lambda url: idx)
+    assert out == {'edgar/data/797/0000001001-26-000001.txt': {797, 1001}}
+
+
+def _px(n=520, seed=1, start='2025-01-02'):
+    rng = np.random.default_rng(seed)
+    d = pd.bdate_range(start, periods=n)
+    c = 40 * np.exp(np.cumsum(rng.normal(0.0005, 0.01, n)))
+    return pd.DataFrame({'Open': c, 'High': c, 'Low': c, 'Close': c, 'Volume': 1e6}, index=d)
+
+
+def test_run_end_to_end(tmp_path, monkeypatch):
+    monkeypatch.setattr(w, 'DIR', tmp_path)
+    monkeypatch.setattr(w, 'LOG', tmp_path / 'log.json')
+    monkeypatch.setattr(w, 'HISTORY', tmp_path / 'history.json')
+    monkeypatch.setattr(w, 'README', tmp_path / 'README.md')
+    monkeypatch.setattr(w.time, 'sleep', lambda s: None)
+    idx_line = ('4                ACME CORP                                 797       20261222    '
+                'edgar/data/797/0000001001-26-000001.txt\n')
+
+    def text(url):
+        if 'daily-index' in url:
+            if 'form.20261222' not in url:
+                raise OSError('no index')
+            return idx_line
+        return DOC
+    tickers = {'data': [[797, 'Acme Corp', 'ACME', 'NYSE'], [798, 'Other', 'OTH', 'Nasdaq']]}
+    log = w.run(today=pd.Timestamp('2026-12-23').date(), get=lambda url: tickers, text=text,
+                fetch_prices=lambda t, s: {'ACME': _px(seed=2), '^GSPC': _px(seed=3)},
+                members=[(None, ['ACME'])], get_bytes=lambda url: (_ for _ in ()).throw(OSError('404')))
+    assert len(log['entries']) == 1
+    e = log['entries'][0]
+    assert e['ticker'] == 'ACME' and e['groups'] == ['sp', 'nyse'] and e['value'] == 40500.0
+    assert 'entry_open' in e and 'verdict' in log
+    log2 = w.run(today=pd.Timestamp('2026-12-23').date(), get=lambda url: tickers, text=text,
+                 fetch_prices=lambda t, s: {'ACME': _px(seed=2), '^GSPC': _px(seed=3)},
+                 members=[(None, ['ACME'])], get_bytes=lambda url: (_ for _ in ()).throw(OSError('404')))
+    assert len(log2['entries']) == 1                 # the same filing is not read twice
+    assert 'ACME' in (tmp_path / 'README.md').read_text()
