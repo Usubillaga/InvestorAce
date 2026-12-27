@@ -63,7 +63,7 @@ def alert(risk, previous):
     rows = sorted(((r, t, row) for t, (r, row) in risk.items() if r >= RISK_ALERT), key=lambda x: (-x[0], x[1]))
     prev = set(previous or [])
     return [{'ticker': t, 'risk': r, 'code': row.get('code'), 'vol': row.get('vb'), 'weeks': row.get('weeks'),
-             'new': t not in prev} for r, t, row in rows]
+             'far': bool(row.get('far')), 'new': t not in prev} for r, t, row in rows]
 
 
 def signals(pead, insider, since):
@@ -97,15 +97,17 @@ def report(today, risk, flagged, sigs, card, sub_week):
              f'## Crash-risk alert (risk ≥ {RISK_ALERT:.0%}, week to {sub_week})', '',
              f'{len(flagged)} of {len(risk)} universe members; {len(new)} new this week. Risk = share of stock-weeks '
              'in the same Weinstein sub-stage and volatility tercile that fell 20%+ within 13 weeks (2010–now, '
-             'backtests/substage.md; the volatility split passed its test). The 25% threshold is the owner\'s '
-             'choice, not tested.', '',
-             '| Stock | New | Crash risk | Sub-stage | Volatility | Weeks in stage | Card |',
-             '|---|---|---:|---|---|---:|---|']
+             'backtests/substage.md; the volatility split passed its test). Stocks among the 10% farthest below their '
+             '52-week high get their measured extra crash rate added (backtests/far_high_risk.md, passed t 3.1; '
+             'owner decision 27 Dec 2026). The 25% threshold is the owner\'s choice, not tested.', '',
+             '| Stock | New | Crash risk | Sub-stage | Volatility | Weeks in stage | Far below 52-week high | Card |',
+             '|---|---|---:|---|---|---:|---|---|']
     for a in flagged:
         lines.append(f'| {a["ticker"]} | {"new" if a["new"] else ""} | {a["risk"]:.0%} | {rv.sub_name(a["code"])} | '
-                     f'{a["vol"] or ""} | {a["weeks"] or ""} | {"yes" if a["ticker"] in card else ""} |')
+                     f'{a["vol"] or ""} | {a["weeks"] or ""} | {"yes" if a.get("far") else ""} | '
+                     f'{"yes" if a["ticker"] in card else ""} |')
     if not flagged:
-        lines.append('| none | | | | | | |')
+        lines.append('| none | | | | | | | |')
     lines += ['', f'## Signals logged in the last {WINDOW_DAYS} days', '',
               'From the PEAD and insider paper watches. PEAD passed 1 of 9 tests (20 sessions, never-in-S&P stage 2); '
               'insider purchases did not pass in the S&P 500 group and the NYSE result was found after the fact. '

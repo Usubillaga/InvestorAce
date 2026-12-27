@@ -43,13 +43,18 @@ def panel(t, row, bt, price, med):
     hits = ''.join(f'<li><b>{h}</b> {COND[h]}</li>' for h in row.get('top_hits', [])) or '<li>none</li>'
     ad = {'A': 'accumulation (up-week volume dominates)', 'D': 'distribution (down-week volume dominates)'}.get(
         row.get('ad'), 'neutral')
+    near = row.get('near')
+    far = '' if near is None else (f'<tr><th>52-week high</th><td>{_p(near - 1)} below it'
+                                   + (' · <b>among the 10% farthest: +' + _p(rv.far_lift(bt) or 0, 1)
+                                      + ' crash risk added</b>' if row.get('far') and rv.far_lift(bt) else '')
+                                   + '</td></tr>')
     return f'''<div class="pan"><div class="ph"><div><div class="tk2">{t}</div><div class="nm">{H.escape(f["name"])}</div></div>
 <div class="badge {"bad" if alert else "ok"}">{"ON THE ALERT" if alert else "NOT ON THE ALERT"}<br><span>crash risk {_p(risk)}
 (alert ≥ {_p(wd.RISK_ALERT)})</span></div></div>
 <table class="t"><tr><th>Weinstein sub-stage</th><td>{rv.sub_name(row["code"])} · {row["weeks"]} weeks in stage</td></tr>
 <tr><th>Volatility (26 weeks)</th><td>{_p(row["vol"] * math.sqrt(52))} a year · {VOL[row["vb"]]} tercile of the universe</td></tr>
 <tr><th>Volume</th><td>{ad}</td></tr>
-<tr><th>Top alarm</th><td>{row.get("top", 0)} of 7 conditions<ul class="c">{hits}</ul></td></tr></table>
+{far}<tr><th>Top alarm</th><td>{row.get("top", 0)} of 7 conditions<ul class="c">{hits}</ul></td></tr></table>
 <div class="k3">Crash ≥ 20% within 13 weeks, sub-stage {rv.sub_name(row["code"])}, 2010–now</div>
 <table class="t g"><tr>{cells}</tr></table>
 <p class="nt">Universe median this week: {_p(med)}. Highlighted: this stock's cell.</p>
