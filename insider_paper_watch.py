@@ -42,6 +42,7 @@ ARCHIVE = 'https://www.sec.gov/Archives/{}'
 LOOKBACK = 7
 HORIZONS = (60, 126, 252, 504, 756, 1008)
 JUDGE, MIN_MATURE, T_PASS = 60, 30, 2.0
+NYSE_JUDGE = 252                     # sessions: the NYSE verdict (1 year)
 HISTORY_YEARS = 4
 LINE = re.compile(r'^4\s+.+?\s+(\d{1,10})\s+(\d{8})\s+(edgar/\S+\.txt)')
 
@@ -209,6 +210,16 @@ def verdict(entries, h=JUDGE, group='sp'):
     return res
 
 
+def _nyse_line(log):
+    v, i = log.get('verdict_nyse', {}), log.get('verdict_nyse_60', {})
+    return (f'NYSE verdict (1 year vs the S&P 500, mean > 0 and t ≥ {T_PASS}): {v.get("matured", 0)} of '
+            f'{v.get("needed", MIN_MATURE)} matured'
+            + (f'; mean {v["mean"] * 100:+.2f}%' if 'mean' in v else '') + (f', t {v["t"]:.1f}' if 't' in v else '')
+            + (f' — **{"passes" if v["passes"] else "does not pass"}**' if 'passes' in v else '')
+            + f'. For information, NYSE at 60 sessions: {i.get("matured", 0)} matured'
+            + (f', mean {i["mean"] * 100:+.2f}%' if 'mean' in i else '') + '.')
+
+
 def readme(log):
     v = log['verdict']
     lines = ['# InvestorAce™ — insider purchase paper watch', '',
@@ -220,6 +231,7 @@ def readme(log):
              f'{v["matured"]} of {v["needed"]} needed for the verdict'
              + (f'; mean {v["mean"] * 100:+.2f}%' if 'mean' in v else '') + (f', t {v["t"]:.1f}' if 't' in v else '')
              + (f' — **{"passes" if v["passes"] else "does not pass"}**' if 'passes' in v else '') + '.', '',
+             _nyse_line(log), '',
              '| Stock | Groups | Filed | Insiders | Value | Stage | Entry | Latest excess | 60 d | 126 d | 1 y | 3 y |',
              '|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|']
     for e in sorted(log['entries'], key=lambda e: e['filed'], reverse=True):
@@ -309,6 +321,11 @@ def run(today=None, get=et._get, text=pw._text, fetch_prices=pw.prices, members=
     log['checked'] = {k: v for k, v in log['checked'].items() if v >= cutoff}
     log['verdict'] = verdict(log['entries'])
     log['verdict_126'] = verdict(log['entries'], 126)
+    # NYSE (owner, 27 Dec 2026; fixed before any NYSE entry has matured): the backtest's NYSE gap was +1.7% to +4.5%
+    # at 1-4 years vs NYSE stocks bought the same month. Judged at 1 year vs the S&P 500, which is stricter: the
+    # backtest's NYSE median trailed the index.
+    log['verdict_nyse'] = verdict(log['entries'], NYSE_JUDGE, 'nyse')
+    log['verdict_nyse_60'] = verdict(log['entries'], JUDGE, 'nyse')
     DIR.mkdir(exist_ok=True)
     LOG.write_text(json.dumps(log, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     HISTORY.write_text(dump_history(hist), encoding='utf-8')

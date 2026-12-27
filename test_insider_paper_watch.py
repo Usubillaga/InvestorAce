@@ -151,3 +151,15 @@ def test_joint_filing_counts_the_shares_once(tmp_path, monkeypatch):
                 get_bytes=lambda url: (_ for _ in ()).throw(OSError('x')))
     e = log['entries'][0]
     assert e['owners'] == [1001, 1002] and e['value'] == 60750.0
+
+
+def test_nyse_verdict():
+    d = pd.bdate_range('2026-01-05', periods=40)
+    ent = [{'groups': ['nyse'], 'entry_date': str(x.date()), 'outcomes': {'252': 0.05 + 0.01 * (k % 3)}}
+           for k, x in enumerate(d)]
+    v = w.verdict(ent, w.NYSE_JUDGE, 'nyse')
+    assert v['matured'] == 40 and v['passes']
+    assert w.verdict(ent, w.NYSE_JUDGE, 'sp')['matured'] == 0
+    log = {'updated': 'x', 'entries': [], 'verdict': {'matured': 0, 'needed': 30}, 'verdict_nyse': v,
+           'verdict_nyse_60': {'matured': 0}}
+    assert 'NYSE verdict' in w.readme(log) and 'passes' in w.readme(log)
