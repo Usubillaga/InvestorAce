@@ -78,3 +78,25 @@ def test_end_to_end():
     text = su.report(r, {'asof': '2017-06-01', 'stocks': 20})
     assert 'Verdict' in text and 'Top minus bottom' in text
     json.dumps(r, allow_nan=False, default=float)
+
+
+def test_quarters_with_52_53_week_years():
+    """Fiscal years ending on a Friday (52/53 weeks): the derived Q4 must not break the next year (CI, 27 Dec 2026)."""
+    facts, val = [], 10.0
+    end = pd.Timestamp('2012-09-28')
+    for y in range(4):
+        fy_start = end + pd.Timedelta(days=1)
+        qs = []
+        s = fy_start
+        for k in range(3):
+            e = s + pd.Timedelta(days=90)
+            facts.append({'start': str(s.date()), 'end': str(e.date()), 'val': val, 'form': '10-Q',
+                          'filed': str((e + pd.Timedelta(days=30)).date())})
+            qs.append(val)
+            s = e + pd.Timedelta(days=1)
+        end = fy_start + pd.Timedelta(days=363)
+        facts.append({'start': str(fy_start.date()), 'end': str(end.date()), 'val': sum(qs) + val, 'form': '10-K',
+                      'filed': str((end + pd.Timedelta(days=60)).date())})
+        val += 1
+    q = su.quarters(facts)
+    assert len(q) == 16

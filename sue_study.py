@@ -64,12 +64,14 @@ def quarters(facts):
             first[key] = (float(f['val']), f['filed'])
     q = {e: v for (s, e), v in first.items() if 80 <= (e - s).days <= 100}
     starts = {e: s for (s, e) in first if 80 <= (e - s).days <= 100}
+    derived = {}
     for (s, e), (val, filed) in first.items():
         if not 350 <= (e - s).days <= 380 or e in q:
             continue
         inside = [x for x in q if s < x < e and starts[x] >= s - pd.Timedelta(days=7)]
         if len(inside) == 3:
-            q[e] = (val - sum(q[x][0] for x in inside), filed)
+            derived[e] = (val - sum(q[x][0] for x in inside), filed)
+    q.update(derived)
     return dict(sorted(q.items()))
 
 
@@ -127,7 +129,11 @@ def fetch_net_income(ciks, get=et._get, rate=et.SEC_RATE, sleep=time.sleep, cloc
                 continue
             facts = data.get('units', {}).get('USD', [])
             if facts:
-                ev = surprises(quarters(facts))
+                try:
+                    ev = surprises(quarters(facts))
+                except (KeyError, ValueError, TypeError):    # malformed facts: leave the company out
+                    failed += 1
+                    break
                 if ev:
                     out[cik] = ev
                 break
