@@ -84,3 +84,16 @@ def test_end_to_end():
     assert r['tables']['cluster|never|all']['d60']['all']['sig']['n'] > 20
     assert 'Verdict' in ins.report(r, {'asof': 'x', 'stocks': 20})
     json.dumps(r, allow_nan=False, default=float)
+
+
+def test_parse_nets_same_filing_sales_and_joint_filers():
+    rows = [('b1', '02-JAN-2015', '4', '100', '1', 'Officer', 'S', '1000', '30', 'D'),
+            ('b1', '02-JAN-2015', '4', '100', '1', 'Officer', 'P', '1000', '30', 'A'),     # sale and buy-back
+            ('b2', '02-JAN-2015', '4', '100', '2', 'Director', 'S', '250', '30', 'D'),
+            ('b2', '02-JAN-2015', '4', '100', '2', 'Director', 'P', '1000', '30', 'A'),    # net 750 shares
+            ('b3', '02-JAN-2015', '4', '100', '3', 'Director', 'P', '1000', '30', 'A'),
+            ('b3', '02-JAN-2015', '4', '100', '4', 'Director', 'P', '1000', '30', 'A')]    # joint filing
+    blob = _zip(rows)
+    p = ins.parse_quarter(blob).sort_values('owner')
+    assert list(p['owner']) == [2, 3]
+    assert list(p['value']) == [22500.0, 60000.0]

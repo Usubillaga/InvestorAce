@@ -40,7 +40,7 @@ import sue_study as su
 ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / 'backtests' / 'insider.json'
 OUT_MD = ROOT / 'backtests' / 'insider.md'
-CACHE = ROOT / '.cache' / 'insider_purchases.csv'
+CACHE = ROOT / '.cache' / 'insider_purchases_v2.csv'   # v2: net of same-filing sales, one row per filing
 URL = 'https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{}q{}_form345.zip'
 START, SPLIT = pd.Timestamp('2006-04-01'), pd.Timestamp('2016-01-01')
 OPP_FROM = pd.Timestamp('2009-01-01')
@@ -73,14 +73,20 @@ def parse_quarter(blob):
     own = own[rel.str.contains('Director') | rel.str.contains('Officer')]
     tr = _tsv(z, 'NONDERIV_TRANS.tsv', ['ACCESSION_NUMBER', 'TRANS_DATE', 'TRANS_CODE', 'TRANS_SHARES',
                                         'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD'])
+    tr['sh'] = pd.to_numeric(tr['TRANS_SHARES'], errors='coerce')
+    sold = tr[tr['TRANS_CODE'] == 'S'].groupby('ACCESSION_NUMBER')['sh'].sum()
     tr = tr[(tr['TRANS_CODE'] == 'P') & (tr['TRANS_ACQUIRED_DISP_CD'] == 'A')].copy()
-    tr['value'] = pd.to_numeric(tr['TRANS_SHARES'], errors='coerce') * pd.to_numeric(tr['TRANS_PRICEPERSHARE'],
-                                                                                       errors='coerce')
+    tr['value'] = tr['sh'] * pd.to_numeric(tr['TRANS_PRICEPERSHARE'], errors='coerce')
     tr = tr[tr['value'] > 0]
     tr['tdate'] = pd.to_datetime(tr['TRANS_DATE'], format='%d-%b-%Y', errors='coerce')
-    val = tr.groupby('ACCESSION_NUMBER').agg(value=('value', 'sum'), tdate=('tdate', 'min'))
+    val = tr.groupby('ACCESSION_NUMBER').agg(value=('value', 'sum'), sh=('sh', 'sum'), tdate=('tdate', 'min'))
+    # a sale and buy-back in the same filing (personal planning, trust transfers) is not a net purchase
+    net = val['sh'] - sold.reindex(val.index).fillna(0)
+    val = val[net > 0].assign(value=lambda v: v['value'] * (net[net > 0] / v['sh']))
     m = sub.merge(own, on='ACCESSION_NUMBER').merge(val, left_on='ACCESSION_NUMBER', right_index=True)
-    m = m.drop_duplicates(['ACCESSION_NUMBER', 'RPTOWNERCIK'])
+    # a joint filing reports the same shares once per owner: keep one buyer per filing
+    m = m.assign(_o=pd.to_numeric(m['RPTOWNERCIK'], errors='coerce')).sort_values('_o')
+    m = m.drop_duplicates('ACCESSION_NUMBER')
     out = pd.DataFrame({'cik': pd.to_numeric(m['ISSUERCIK'], errors='coerce'),
                         'filed': pd.to_datetime(m['FILING_DATE'], format='%d-%b-%Y', errors='coerce'),
                         'owner': pd.to_numeric(m['RPTOWNERCIK'], errors='coerce'),
@@ -203,7 +209,9 @@ def report(r, meta):
          f'{meta["stocks"]:,} NYSE and Nasdaq stocks with Yahoo prices; {cov["purchases"]:,} officer and director '
          f'open-market purchases at {cov["companies"]:,} companies. cluster = 3+ insiders within 30 days; opp = a '
          '$25k+ purchase by an insider who did not buy in the same month in each of the 3 previous years; any = any '
-         '$25k+ purchase. Entry at the open after the Form 4 filing day. Excess vs the S&P 500; baseline = sampled '
+         '$25k+ purchase.'
+         'Net of sales in the same filing (a sale and buy-back is dropped); a joint filing counts once. '
+         'Entry at the open after the Form 4 filing day. Excess vs the S&P 500; baseline = sampled '
          'liquid days in the same stage, held alike. Survivors only, no costs. Rules fixed before the run; research '
          'only.', '',
          f'**Verdict (cluster, never in the S&P 500, all stages, 60 and 126 sessions): '

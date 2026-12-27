@@ -175,7 +175,9 @@ def report(r, meta):
     L = [f'# InvestorAce™ — insider purchases held 1 to 4 years (Form 4, SEC) ({meta["asof"]})', '',
          f'{meta["stocks"]:,} NYSE and Nasdaq stocks with Yahoo prices; {cov["purchases"]:,} officer and director '
          'open-market purchases. opp = $25k+ by an insider who did not buy in the same month in each of the 3 '
-         'previous years; cluster = 3+ insiders within 30 days; any = any $25k+; big = $1M+. Entry at the open after '
+         'previous years; cluster = 3+ insiders within 30 days; any = any $25k+; big = $1M+.'
+         'Net of sales in the same filing (a sale and buy-back is dropped); a joint filing counts once. '
+         'Entry at the open after '
          'the Form 4 filing day, held 1-4 years. Excess vs the S&P 500; baseline = sampled liquid days in the same '
          'group and stage, held alike; "gap" = events minus baseline in the same month, its t is Newey-West. Survivors '
          'only, no costs. Rules fixed before the run; research only.', '',
