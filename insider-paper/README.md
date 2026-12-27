@@ -4,6 +4,8 @@ Forward log of opportunistic insider purchases ($25k+ open-market buys by office
 
 Updated 2026-12-24. Entries: 21. S&P 500 entries with 60 sessions: 0 of 30 needed for the verdict.
 
+NYSE verdict (1 year vs the S&P 500, mean > 0 and t ≥ 2.0): 0 of 30 matured. For information, NYSE at 60 sessions: 0 matured.
+
 | Stock | Groups | Filed | Insiders | Value | Stage | Entry | Latest excess | 60 d | 126 d | 1 y | 3 y |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
 | TSM | nyse | 2026-12-23 | 2 | $171k | 4 | 2026-12-24 349.85 | -1.0% |  |  |  |  |
