@@ -107,9 +107,10 @@ def earnings_dates(block):
     return out
 
 
-def fetch_earnings(ciks, get=_get, rate=SEC_RATE, clock=time.monotonic, sleep=time.sleep):
+def fetch_earnings(ciks, get=_get, rate=SEC_RATE, clock=time.monotonic, sleep=time.sleep, parse=None):
     """{cik: sorted filing dates} from data.sec.gov; a company that fails is left out (no pead signals)."""
     out, last, failed = {}, [0.0], 0
+    parse = parse or earnings_dates
 
     def call(url):
         wait = 1.0 / rate - (clock() - last[0])
@@ -121,9 +122,9 @@ def fetch_earnings(ciks, get=_get, rate=SEC_RATE, clock=time.monotonic, sleep=ti
     for n, cik in enumerate(ciks, 1):
         try:
             sub = call(SUBMISSIONS.format(f'CIK{cik:010d}.json'))
-            days = earnings_dates(sub.get('filings', {}).get('recent', {}))
+            days = parse(sub.get('filings', {}).get('recent', {}))
             for extra in sub.get('filings', {}).get('files', []):
-                days += earnings_dates(call(SUBMISSIONS.format(extra['name'])))
+                days += parse(call(SUBMISSIONS.format(extra['name'])))
             out[cik] = sorted(set(days))
         except Exception:                                   # noqa: BLE001 - one company must not stop the study
             failed += 1
