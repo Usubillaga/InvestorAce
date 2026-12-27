@@ -17,7 +17,7 @@ DOC = """<SEC-DOCUMENT>
 <nonDerivativeTable>
 <nonDerivativeTransaction><transactionDate><value>2026-12-18</value></transactionDate>
 <transactionCoding><transactionCode>P</transactionCode></transactionCoding>
-<transactionAmounts><transactionShares><value>1000</value></transactionShares>
+<transactionAmounts><transactionShares><value>2000</value></transactionShares>
 <transactionPricePerShare><value>40.5</value></transactionPricePerShare>
 <transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></transactionAmounts>
 </nonDerivativeTransaction>
@@ -35,7 +35,7 @@ DOC = """<SEC-DOCUMENT>
 
 def test_parse_form4_keeps_director_purchase_only():
     issuer, buys = w.parse_form4(DOC)
-    assert issuer == 797 and buys == [(1001, 40500.0, '2026-12-18')]
+    assert issuer == 797 and buys == [(1001, 60750.0, '2026-12-18')]   # 2000 bought, 500 sold
     assert w.parse_form4(DOC.replace('<documentType>4<', '<documentType>4/A<'))[1] == []
 
 
@@ -84,7 +84,7 @@ def test_run_end_to_end(tmp_path, monkeypatch):
                 members=[(None, ['ACME'])], get_bytes=lambda url: (_ for _ in ()).throw(OSError('404')))
     assert len(log['entries']) == 1
     e = log['entries'][0]
-    assert e['ticker'] == 'ACME' and e['groups'] == ['sp', 'nyse'] and e['value'] == 40500.0
+    assert e['ticker'] == 'ACME' and e['groups'] == ['sp', 'nyse'] and e['value'] == 60750.0
     assert 'entry_open' in e and 'verdict' in log
     log2 = w.run(today=pd.Timestamp('2026-12-23').date(), get=lambda url: tickers, text=text,
                  fetch_prices=lambda t, s: {'ACME': _px(seed=2), '^GSPC': _px(seed=3)},
@@ -124,3 +124,30 @@ def test_run_retries_the_index(tmp_path, monkeypatch):
     log = w.run(today=pd.Timestamp('2026-12-23').date(), get=lambda url: {'data': [[797, 'Acme', 'ACME', 'NYSE']]},
                 text=text, fetch_prices=prices, members=[], get_bytes=lambda url: (_ for _ in ()).throw(OSError('x')))
     assert len(calls) == 2 and 'entry_open' in log['entries'][0]
+
+
+def test_sale_and_buy_back_is_not_a_purchase():
+    sale = DOC.replace('<transactionShares><value>500</value>', '<transactionShares><value>2000</value>')
+    assert w.parse_form4(sale)[1] == []                       # sold 2000, bought 2000: ownership unchanged
+
+
+def test_joint_filing_counts_the_shares_once(tmp_path, monkeypatch):
+    for name, f in (('DIR', tmp_path), ('LOG', tmp_path / 'log.json'), ('HISTORY', tmp_path / 'history.json'),
+                    ('README', tmp_path / 'README.md')):
+        monkeypatch.setattr(w, name, f)
+    monkeypatch.setattr(w.time, 'sleep', lambda s: None)
+    joint = DOC.replace('<isTenPercentOwner>1</isTenPercentOwner>', '<isDirector>1</isDirector>')
+    idx_line = ('4                ACME CORP                                 797       20261222    '
+                'edgar/data/797/0000001001-26-000001.txt\n')
+
+    def text(url):
+        if 'daily-index' in url:
+            if 'form.20261222' not in url:
+                raise OSError('no index')
+            return idx_line
+        return joint
+    log = w.run(today=pd.Timestamp('2026-12-23').date(), get=lambda url: {'data': [[797, 'Acme', 'ACME', 'NYSE']]},
+                text=text, fetch_prices=lambda t, s: {'ACME': _px(seed=2), '^GSPC': _px(seed=3)}, members=[],
+                get_bytes=lambda url: (_ for _ in ()).throw(OSError('x')))
+    e = log['entries'][0]
+    assert e['owners'] == [1001, 1002] and e['value'] == 60750.0

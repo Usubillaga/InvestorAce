@@ -806,6 +806,12 @@
   "edgar/data/96223/0001214659-26-015775.txt": "2026-12-23",
   "edgar/data/96223/0001214659-26-015776.txt": "2026-12-23"
  },
+ "corrections": [
+  {
+   "date": "2026-12-27",
+   "note": "CRH, NNI and NXRT removed: same-day sale and buy-back (CRH personal planning, NNI estate planning, NXRT trust transfer), ownership unchanged. UTI value counted once instead of once per joint filer ($8.46M -> $1.69M)."
+  }
+ ],
  "entries": [
   {
    "entry_date": "2026-12-22",
@@ -864,32 +870,6 @@
   },
   {
    "entry_date": "2026-12-22",
-   "entry_open": 110.88999938964844,
-   "filed": "2026-12-21",
-   "groups": [
-    "nyse"
-   ],
-   "latest": {
-    "close": 114.4000015258789,
-    "date": "2026-12-24",
-    "excess": 0.015621408218486454
-   },
-   "outcomes": {},
-   "owners": [
-    1269797
-   ],
-   "stage": 4,
-   "ticker": "NNI",
-   "value": 43874580.61000001,
-   "weekly_stage": {
-    "close": 110.36000061035156,
-    "sma40": 127.49883117675782,
-    "stage": 4,
-    "week": "2026-12-18"
-   }
-  },
-  {
-   "entry_date": "2026-12-22",
    "entry_open": 26.989999771118164,
    "filed": "2026-12-21",
    "groups": [
@@ -910,7 +890,7 @@
    ],
    "stage": 4,
    "ticker": "UTI",
-   "value": 8460019.3875,
+   "value": 1692003.8775,
    "weekly_stage": {
     "close": 26.719999313354492,
     "sma40": 30.52025008201599,
@@ -1070,33 +1050,6 @@
    "weekly_stage": {
     "close": 64.51000213623047,
     "sma40": 76.58021955490112,
-    "stage": 4,
-    "week": "2026-12-18"
-   }
-  },
-  {
-   "entry_date": "2026-12-22",
-   "entry_open": 88.0,
-   "filed": "2026-12-21",
-   "groups": [
-    "sp",
-    "nyse"
-   ],
-   "latest": {
-    "close": 88.5,
-    "date": "2026-12-24",
-    "excess": -0.010349782487331316
-   },
-   "outcomes": {},
-   "owners": [
-    2040319
-   ],
-   "stage": 4,
-   "ticker": "CRH",
-   "value": 5338542.99,
-   "weekly_stage": {
-    "close": 85.83000183105469,
-    "sma40": 98.30141334533691,
     "stage": 4,
     "week": "2026-12-18"
    }
@@ -1379,32 +1332,6 @@
    "weekly_stage": {
     "close": 355.05999755859375,
     "sma40": 399.52283630371096,
-    "stage": 4,
-    "week": "2026-12-18"
-   }
-  },
-  {
-   "entry_date": "2026-12-24",
-   "entry_open": 16.329999923706055,
-   "filed": "2026-12-23",
-   "groups": [
-    "nyse"
-   ],
-   "latest": {
-    "close": 16.829999923706055,
-    "date": "2026-12-24",
-    "excess": 0.02594320418949203
-   },
-   "outcomes": {},
-   "owners": [
-    1228922
-   ],
-   "stage": 4,
-   "ticker": "NXRT",
-   "value": 270089.37,
-   "weekly_stage": {
-    "close": 15.15999984741211,
-    "sma40": 21.95178954601288,
     "stage": 4,
     "week": "2026-12-18"
    }

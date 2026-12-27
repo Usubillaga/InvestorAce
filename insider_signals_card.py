@@ -65,7 +65,7 @@ before the run. Verdict after {v["needed"]} S&amp;P 500 entries with 60 sessions
 <div class="foot">Value = shares × price of all open-market purchases in the insider's Form 4. Entry = open after the filing day.
 Weekly stage: 40-week SMA of completed weekly closes (week to {entries[0].get("weekly_stage", {}).get("week", "—")}), slope vs 4 weeks earlier (Yahoo daily bars). Group: S&amp;P 500 = ever a member
 (point-in-time file); {"; ".join(dict.fromkeys(notes)) + "." if notes else ""} Most insider buying happens after falls, so stage 4 is
-the usual case here; the watch records the stage but does not filter on it. Sources: SEC EDGAR Form 4 filings and Form 4 data sets, SEC
+the usual case here; the watch records the stage but does not filter on it. {" ".join("Corrected " + c["date"] + ": " + H.escape(c["note"]) for c in log.get("corrections", []))} Sources: SEC EDGAR Form 4 filings and Form 4 data sets, SEC
 ticker file, Yahoo daily bars (insider-paper/log.json).<br>InvestorAce™ · personal research, not investment advice · paper only.</div></div></body></html>'''
 
 

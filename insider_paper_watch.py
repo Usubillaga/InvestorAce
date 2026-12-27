@@ -79,23 +79,34 @@ def parse_form4(body):
         rel = o.find('reportingOwnerRelationship')
         if rel is not None and (_flag(rel, 'isDirector') or _flag(rel, 'isOfficer')):
             owners.append(int((o.findtext('reportingOwnerId/rptOwnerCik') or '0').strip() or 0))
-    value, day = 0.0, None
+    value, day, sold, bought = 0.0, None, 0.0, 0.0
     for t in doc.findall('nonDerivativeTable/nonDerivativeTransaction'):
-        if (t.findtext('transactionCoding/transactionCode') or '').strip() != 'P':
-            continue
-        if (t.findtext('transactionAmounts/transactionAcquiredDisposedCode/value') or '').strip() != 'A':
-            continue
+        code = (t.findtext('transactionCoding/transactionCode') or '').strip()
         try:
             sh = float(t.findtext('transactionAmounts/transactionShares/value'))
+        except (TypeError, ValueError):
+            continue
+        if code == 'S':                                  # open-market sale in the same filing
+            sold += max(sh, 0.0)
+            continue
+        if code != 'P' or (t.findtext('transactionAmounts/transactionAcquiredDisposedCode/value') or '').strip() != 'A':
+            continue
+        try:
             px = float(t.findtext('transactionAmounts/transactionPricePerShare/value'))
         except (TypeError, ValueError):
             continue
         if sh > 0 and px > 0:
             value += sh * px
+            bought = bought + sh if day else sh
             d = (t.findtext('transactionDate/value') or '').strip()[:10]
             day = min(day, d) if day else d
     if value <= 0:
         return issuer, []
+    if sold:                                             # a sale and buy-back (CRH, 17 Dec 2026) is not a net purchase
+        net = bought - sold
+        if net <= 0:
+            return issuer, []
+        value *= net / bought
     return issuer, [(o, value, day) for o in owners if o]
 
 
@@ -261,8 +272,8 @@ def run(today=None, get=et._get, text=pw._text, fetch_prices=pw.prices, members=
                 if month not in hist['owners'][str(owner)]:
                     hist['owners'][str(owner)].append(month)
                 if issuer in ticker_of and issuer in target and value >= ins.MIN_VALUE and not is_routine:
-                    found.append((ticker_of[issuer], day.isoformat(), owner, value))
-    for t, filed, owner, value in sorted(found, key=lambda x: x[1]):
+                    found.append((ticker_of[issuer], day.isoformat(), owner, value, path))
+    for t, filed, owner, value, path in sorted(found, key=lambda x: x[1]):
         same = [e for e in log['entries'] if e['ticker'] == t]
         last = max((e['filed'] for e in same), default=None)
         if last and (pd.Timestamp(filed) - pd.Timestamp(last)).days < ins.GAP_DAYS:
@@ -270,9 +281,12 @@ def run(today=None, get=et._get, text=pw._text, fetch_prices=pw.prices, members=
                 e = next(e for e in same if e['filed'] == filed)
                 if owner not in e['owners']:
                     e['owners'].append(owner)
+                if path not in e.setdefault('filings', []):   # a joint filing lists the same shares once per owner
+                    e['filings'].append(path)
                     e['value'] += value
             continue
-        log['entries'].append({'ticker': t, 'groups': groups(t), 'filed': filed, 'owners': [owner], 'value': value})
+        log['entries'].append({'ticker': t, 'groups': groups(t), 'filed': filed, 'owners': [owner], 'value': value,
+                               'filings': [path]})
     open_entries = [e for e in log['entries'] if not all(str(h) in e.get('outcomes', {}) for h in HORIZONS)]
     if open_entries:
         start = min(pd.Timestamp(e['filed']) for e in open_entries) - pd.Timedelta(days=420)
