@@ -39,7 +39,6 @@ jobs:
       - name: Install
         run: pip install -r requirements-research.txt
       - name: Write the digest
-        env:
         run: |
           set -o pipefail
           python weekly_digest.py | tee -a "$GITHUB_STEP_SUMMARY"
