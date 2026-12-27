@@ -278,6 +278,11 @@ def run(today=None, get=et._get, text=pw._text, fetch_prices=pw.prices, members=
         start = min(pd.Timestamp(e['filed']) for e in open_entries) - pd.Timedelta(days=420)
         px = fetch_prices({e['ticker'] for e in open_entries} | {'^GSPC'}, str(start.date()))
         idx = px.get('^GSPC')
+        for _ in range(3):                                 # yfinance's cache can be locked by its own threads
+            if idx is not None and not idx.empty:
+                break
+            time.sleep(5)
+            idx = fetch_prices({'^GSPC'}, str(start.date())).get('^GSPC')
         if idx is None or idx.empty:
             raise SystemExit('no ^GSPC prices from Yahoo')
         for e in open_entries:

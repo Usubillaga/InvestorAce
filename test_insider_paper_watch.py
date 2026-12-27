@@ -100,3 +100,27 @@ def test_weekly_stage():
     assert st == 2 and px > sma and pd.Timestamp(wk).weekday() == 4
     assert w.weekly_stage(up[::-1].set_axis(d))[0] == 4
     assert w.weekly_stage(up.iloc[:100]) is None
+
+
+def test_run_retries_the_index(tmp_path, monkeypatch):
+    for name, f in (('DIR', tmp_path), ('LOG', tmp_path / 'log.json'), ('HISTORY', tmp_path / 'history.json'),
+                    ('README', tmp_path / 'README.md')):
+        monkeypatch.setattr(w, name, f)
+    monkeypatch.setattr(w.time, 'sleep', lambda s: None)
+    idx_line = ('4                ACME CORP                                 797       20261222    '
+                'edgar/data/797/0000001001-26-000001.txt\n')
+
+    def text(url):
+        if 'daily-index' in url:
+            if 'form.20261222' not in url:
+                raise OSError('no index')
+            return idx_line
+        return DOC
+    calls = []
+
+    def prices(t, s):
+        calls.append(set(t))
+        return {'ACME': _px(seed=2)} if len(calls) == 1 else {'^GSPC': _px(seed=3)}
+    log = w.run(today=pd.Timestamp('2026-12-23').date(), get=lambda url: {'data': [[797, 'Acme', 'ACME', 'NYSE']]},
+                text=text, fetch_prices=prices, members=[], get_bytes=lambda url: (_ for _ in ()).throw(OSError('x')))
+    assert len(calls) == 2 and 'entry_open' in log['entries'][0]
