@@ -8,20 +8,21 @@
 .t td{text-align:right;padding:5px 8px;border-top:1px solid #e6ebf1;white-space:nowrap}.t tr{break-inside:avoid}.tk{font-weight:700}
 .t tr.hl td{background:#e8f6ef}.pos{color:#11795b;font-weight:700}.neg{color:#b0415a}.dash{color:#9aa6b4}.sm{font-size:11px}.nt{color:#5b6b80;font-size:11px}
 .v{font-weight:700}.vS{color:#11795b}.vR{color:#2f5f9e}.vT{color:#8a6100}.vM{color:#7b8595}
-.foot{font-size:11px;color:#5b6b80;margin-top:18px;line-height:1.5}.pans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.pan{background:#fff;border-radius:14px;padding:18px 20px}
+.foot{font-size:11px;color:#5b6b80;margin-top:18px;line-height:1.5}.pans{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;margin-top:14px}.pan{background:#fff;border-radius:14px;padding:18px 20px;min-width:0}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.tk2{font-size:30px;font-weight:800}.nm{color:#5b6b7f}
 .badge{border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;text-align:right}.badge span{font-weight:600;font-size:12px}
 .bad{background:#fde8e8;color:#b42318}.ok{background:#e6f4ea;color:#1e7b3a}.t th{text-align:left;width:38%;color:#5b6b7f;font-weight:600}
 .g{table-layout:fixed;width:100%}.g td{text-align:center;font-size:20px;font-weight:700;width:33%}.g td.hl{background:#fff1cc;border-radius:8px}.k3{margin:12px 0 4px;font-weight:700;color:#14213d}
-ul.c{margin:4px 0 0 16px;padding:0;font-size:12px}.warn{background:#fff4e5;border-left:5px solid #c77700;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;line-height:1.45}</style></head>
+
+.pan .t{table-layout:fixed;width:100%}.pan .t td,.pan .t th{white-space:normal;overflow-wrap:anywhere}ul.c{margin:4px 0 0 16px;padding:0;font-size:12px}.warn{background:#fff4e5;border-left:5px solid #c77700;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;line-height:1.45}</style></head>
 <body><div class="wrap"><div class="hero"><div class="k">INVESTORACE™ · CRASH-RISK ALERT · WEEK TO 2026-12-25</div>
 <h1>BSX and CRM: how risky is the chart?</h1><p>Measured share of stock-weeks in the same Weinstein sub-stage
 and volatility tercile that fell 20% or more within 13 weeks (2010–now). Prices: close of 2026-12-24.</p></div>
 <div class="warn"><b>Risk, not a forecast of return.</b> The volatility split passed its test (t ≥ 2, both halves); no sub-stage
 predicts returns. The alert threshold of 25% is the owner's choice, not tested. This week 49 of 178
-universe members are on the alert.</div><div class="pans"><div class="pan"><div class="ph"><div><div class="tk2">BSX</div><div class="nm">Boston Scientific</div></div>
+universe members are on the alert.</div><div class="pans" style="--n:2"><div class="pan"><div class="ph"><div><div class="tk2">BSX</div><div class="nm">Boston Scientific</div></div>
 <div class="badge ok">NOT ON THE ALERT<br><span>crash risk 9%
-(threshold 25%)</span></div></div>
+(alert ≥ 25%)</span></div></div>
 <table class="t"><tr><th>Weinstein sub-stage</th><td>4 late · 47 weeks in stage</td></tr>
 <tr><th>Volatility (26 weeks)</th><td>33% a year · low tercile of the universe</td></tr>
 <tr><th>Volume</th><td>accumulation (up-week volume dominates)</td></tr>
@@ -33,7 +34,7 @@ universe members are on the alert.</div><div class="pans"><div class="pan"><div 
 <tr><th>Price (close)</th><td><b>$47.05</b></td></tr>
 <tr><th>Card Buy / Strong Buy</th><td>$19.57 / $17.12 · price +140% vs Buy</td></tr></table></div><div class="pan"><div class="ph"><div><div class="tk2">CRM</div><div class="nm">Salesforce</div></div>
 <div class="badge bad">ON THE ALERT<br><span>crash risk 29%
-(threshold 25%)</span></div></div>
+(alert ≥ 25%)</span></div></div>
 <table class="t"><tr><th>Weinstein sub-stage</th><td>4 early · 3 weeks in stage</td></tr>
 <tr><th>Volatility (26 weeks)</th><td>56% a year · high tercile of the universe</td></tr>
 <tr><th>Volume</th><td>distribution (down-week volume dominates)</td></tr>
