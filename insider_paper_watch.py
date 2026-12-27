@@ -139,8 +139,27 @@ def dump_history(hist):
             + ',\n'.join('  ' + r for r in rows) + '\n  }\n}\n')
 
 
+def weekly_stage(close):
+    """Weinstein stage from completed weekly closes: 40-week SMA, slope vs 4 weeks earlier (the card method).
+
+    The week of the last bar counts as completed only if that bar is a Friday. Returns (stage, close, sma40, week)."""
+    wk = close.resample('W-FRI').last().dropna()
+    if len(close) and close.index[-1].weekday() != 4:
+        wk = wk[wk.index < close.index[-1]]
+    if len(wk) < 44:
+        return None
+    sma, sma4 = wk.iloc[-40:].mean(), wk.iloc[-44:-4].mean()
+    px = wk.iloc[-1]
+    rising = sma > sma4
+    stage = (2 if rising else 1) if px > sma else (3 if rising else 4)
+    return int(stage), float(px), float(sma), str(wk.index[-1].date())
+
+
 def update(entry, f, idx):
     f = f.dropna(subset=['Open', 'Close'])
+    ws = weekly_stage(f['Close'])
+    if ws:
+        entry['weekly_stage'] = dict(zip(('stage', 'close', 'sma40', 'week'), ws))
     dates = f.index
     i = int(dates.searchsorted(pd.Timestamp(entry['filed'])))
     if i + 1 >= len(dates):

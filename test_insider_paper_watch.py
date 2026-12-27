@@ -91,3 +91,12 @@ def test_run_end_to_end(tmp_path, monkeypatch):
                  members=[(None, ['ACME'])], get_bytes=lambda url: (_ for _ in ()).throw(OSError('404')))
     assert len(log2['entries']) == 1                 # the same filing is not read twice
     assert 'ACME' in (tmp_path / 'README.md').read_text()
+
+
+def test_weekly_stage():
+    d = pd.bdate_range('2025-01-06', periods=300)
+    up = pd.Series(np.linspace(10, 30, 300), index=d)
+    st, px, sma, wk = w.weekly_stage(up)
+    assert st == 2 and px > sma and pd.Timestamp(wk).weekday() == 4
+    assert w.weekly_stage(up[::-1].set_axis(d))[0] == 4
+    assert w.weekly_stage(up.iloc[:100]) is None
