@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2026-12-26T19:43:43.381762+00:00",
- "universe_count": 182,
+ "generated_at": "2026-12-28T09:57:10.144419+00:00",
+ "universe_count": 277,
  "rows": [
   {
    "ticker": "0700",
@@ -375,6 +375,23 @@
    ]
   },
   {
+   "ticker": "ABM",
+   "listing": "ABM",
+   "name": "ABM",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "ABT",
    "listing": "ABT",
    "name": "Abbott Laboratories",
@@ -533,6 +550,23 @@
      "url": "https://finance.yahoo.com/quote/ABT/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ACEL",
+   "listing": "ACEL",
+   "name": "ACEL",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ADBE",
@@ -1013,6 +1047,23 @@
      "url": "https://finance.yahoo.com/quote/ADT/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "AEO",
+   "listing": "AEO",
+   "name": "AEO",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "AG",
@@ -1655,6 +1706,57 @@
    ]
   },
   {
+   "ticker": "ALNY",
+   "listing": "ALNY",
+   "name": "ALNY",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "ALTG",
+   "listing": "ALTG",
+   "name": "ALTG",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "ALV",
+   "listing": "ALV",
+   "name": "ALV",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "AMAT",
    "listing": "AMAT",
    "name": "Applied Materials, Inc.",
@@ -2135,6 +2237,23 @@
    ]
   },
   {
+   "ticker": "AMTM",
+   "listing": "AMTM",
+   "name": "AMTM",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "AMZN",
    "listing": "AMZN",
    "name": "AMZN",
@@ -2143,6 +2262,23 @@
    "quote_currency": null,
    "retrieved_at": null,
    "attempted_at": "2026-12-24T16:45:11.756317+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "ANF",
+   "listing": "ANF",
+   "name": "ANF",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -2440,6 +2576,23 @@
      "url": "https://finance.yahoo.com/quote/APLD/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "APOG",
+   "listing": "APOG",
+   "name": "APOG",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "APP",
@@ -2762,6 +2915,23 @@
    ]
   },
   {
+   "ticker": "ASH",
+   "listing": "ASH",
+   "name": "ASH",
+   "sector": "Materials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "ASML",
    "listing": "ASML.AS",
    "name": "ASML Holding N.V.",
@@ -2920,6 +3090,23 @@
      "url": "https://finance.yahoo.com/quote/ASML.AS/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ASO",
+   "listing": "ASO",
+   "name": "ASO",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ASTS",
@@ -4202,6 +4389,40 @@
    ]
   },
   {
+   "ticker": "BBY",
+   "listing": "BBY",
+   "name": "BBY",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "BGS",
+   "listing": "BGS",
+   "name": "BGS",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "BIDU",
    "listing": "BIDU",
    "name": "Baidu, Inc.",
@@ -4537,6 +4758,74 @@
      "url": "https://finance.yahoo.com/quote/BKNG/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "BLKB",
+   "listing": "BLKB",
+   "name": "BLKB",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "BLMN",
+   "listing": "BLMN",
+   "name": "BLMN",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "BMRN",
+   "listing": "BMRN",
+   "name": "BMRN",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2026-12-28T09:57:10.144419+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "BNED",
+   "listing": "BNED",
+   "name": "BNED",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "BNTX",
@@ -5179,6 +5468,40 @@
    ]
   },
   {
+   "ticker": "CALY",
+   "listing": "CALY",
+   "name": "CALY",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "CART",
+   "listing": "CART",
+   "name": "CART",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "CAT",
    "listing": "CAT",
    "name": "Caterpillar Inc.",
@@ -5499,6 +5822,23 @@
    ]
   },
   {
+   "ticker": "CCL",
+   "listing": "CCL",
+   "name": "CCL",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "CDE",
    "listing": "CDE",
    "name": "Coeur Mining, Inc.",
@@ -5817,6 +6157,23 @@
      "url": "https://finance.yahoo.com/quote/CEG/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "CHDN",
+   "listing": "CHDN",
+   "name": "CHDN",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "CHWY",
@@ -6156,6 +6513,23 @@
    ]
   },
   {
+   "ticker": "CNMD",
+   "listing": "CNMD",
+   "name": "CNMD",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "CNX",
    "listing": "CNX",
    "name": "CNX Resources Corporation",
@@ -6476,6 +6850,23 @@
    ]
   },
   {
+   "ticker": "COKE",
+   "listing": "COKE",
+   "name": "COKE",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "CPAY",
    "listing": "CPAY",
    "name": "Corpay, Inc.",
@@ -6634,6 +7025,23 @@
      "url": "https://finance.yahoo.com/quote/CPAY/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "CPB",
+   "listing": "CPB",
+   "name": "CPB",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "CRM",
@@ -6804,6 +7212,40 @@
    "quote_currency": null,
    "retrieved_at": null,
    "attempted_at": "2026-12-26T03:59:27.993353+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "CRSR",
+   "listing": "CRSR",
+   "name": "CRSR",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "CRTO",
+   "listing": "CRTO",
+   "name": "CRTO",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -7293,6 +7735,23 @@
    ]
   },
   {
+   "ticker": "CTSH",
+   "listing": "CTSH",
+   "name": "CTSH",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "CTVA",
    "listing": "CTVA",
    "name": "Corteva, Inc.",
@@ -7611,6 +8070,23 @@
      "url": "https://finance.yahoo.com/quote/CVX/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "CZR",
+   "listing": "CZR",
+   "name": "CZR",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "DECK",
@@ -7967,6 +8443,40 @@
    ]
   },
   {
+   "ticker": "DOC",
+   "listing": "DOC",
+   "name": "DOC",
+   "sector": "Real Estate",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "DOCU",
+   "listing": "DOCU",
+   "name": "DOCU",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "DT",
    "listing": "DT",
    "name": "Dynatrace, Inc.",
@@ -8287,6 +8797,40 @@
    ]
   },
   {
+   "ticker": "DXCM",
+   "listing": "DXCM",
+   "name": "DXCM",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "EFOR",
+   "listing": "EFOR",
+   "name": "EFOR",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "ELE",
    "listing": "ELE.MC",
    "name": "Endesa, S.A.",
@@ -8445,6 +8989,23 @@
      "url": "https://finance.yahoo.com/quote/ELE.MC/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "EMBC",
+   "listing": "EMBC",
+   "name": "EMBC",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ENB",
@@ -8767,6 +9328,23 @@
    ]
   },
   {
+   "ticker": "ENR",
+   "listing": "ENR",
+   "name": "ENR",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "ENS",
    "listing": "ENS",
    "name": "EnerSys",
@@ -8925,6 +9503,40 @@
      "url": "https://finance.yahoo.com/quote/ENS/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ETSY",
+   "listing": "ETSY",
+   "name": "ETSY",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "FBIN",
+   "listing": "FBIN",
+   "name": "FBIN",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "FICO",
@@ -10675,6 +11287,23 @@
    ]
   },
   {
+   "ticker": "GM",
+   "listing": "GM",
+   "name": "GM",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "GOOGL",
    "listing": "GOOGL",
    "name": "Alphabet Inc.",
@@ -11350,6 +11979,57 @@
    ]
   },
   {
+   "ticker": "HLF",
+   "listing": "HLF",
+   "name": "HLF",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "HLT",
+   "listing": "HLT",
+   "name": "HLT",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "HPQ",
+   "listing": "HPQ",
+   "name": "HPQ",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "IBST",
    "listing": "IBST.L",
    "name": "Ibstock plc",
@@ -11508,6 +12188,40 @@
      "url": "https://finance.yahoo.com/quote/IBST.L/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ICFI",
+   "listing": "ICFI",
+   "name": "ICFI",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "IMMR",
+   "listing": "IMMR",
+   "name": "IMMR",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "INGR",
@@ -12647,6 +13361,57 @@
    "sources": []
   },
   {
+   "ticker": "KHC",
+   "listing": "KHC",
+   "name": "KHC",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "KMB",
+   "listing": "KMB",
+   "name": "KMB",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "KMX",
+   "listing": "KMX",
+   "name": "KMX",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "KO",
    "listing": "KO",
    "name": "The Coca-Cola Company",
@@ -12805,6 +13570,74 @@
      "url": "https://finance.yahoo.com/quote/KO/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "KSS",
+   "listing": "KSS",
+   "name": "KSS",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "KTB",
+   "listing": "KTB",
+   "name": "KTB",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "LCII",
+   "listing": "LCII",
+   "name": "LCII",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "LDOS",
+   "listing": "LDOS",
+   "name": "LDOS",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "LMT",
@@ -13625,6 +14458,57 @@
    ]
   },
   {
+   "ticker": "MCHP",
+   "listing": "MCHP",
+   "name": "MCHP",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "MD",
+   "listing": "MD",
+   "name": "MD",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "MDLN",
+   "listing": "MDLN",
+   "name": "MDLN",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "MELI",
    "listing": "MELI",
    "name": "MercadoLibre, Inc.",
@@ -13943,6 +14827,40 @@
      "url": "https://finance.yahoo.com/quote/META/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "MGNI",
+   "listing": "MGNI",
+   "name": "MGNI",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "MH",
+   "listing": "MH",
+   "name": "MH",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "MKC",
@@ -15083,6 +16001,23 @@
    ]
   },
   {
+   "ticker": "MTCH",
+   "listing": "MTCH",
+   "name": "MTCH",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "MU",
    "listing": "MU",
    "name": "Micron Technology, Inc.",
@@ -15241,6 +16176,23 @@
      "url": "https://finance.yahoo.com/quote/MU/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "NATL",
+   "listing": "NATL",
+   "name": "NATL",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "NBIS",
@@ -15561,6 +16513,23 @@
      "url": "https://finance.yahoo.com/quote/NFLX/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "NIQ",
+   "listing": "NIQ",
+   "name": "NIQ",
+   "sector": "",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "NKE",
@@ -16523,6 +17492,23 @@
    ]
   },
   {
+   "ticker": "NXST",
+   "listing": "NXST",
+   "name": "NXST",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "O",
    "listing": "O",
    "name": "Realty Income Corporation",
@@ -16683,6 +17669,23 @@
    ]
   },
   {
+   "ticker": "ODFL",
+   "listing": "ODFL",
+   "name": "ODFL",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "OKLO",
    "listing": "OKLO",
    "name": "Oklo Inc.",
@@ -16841,6 +17844,23 @@
      "url": "https://finance.yahoo.com/quote/OKLO/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "OMC",
+   "listing": "OMC",
+   "name": "OMC",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ONON",
@@ -17484,6 +18504,23 @@
    ]
   },
   {
+   "ticker": "PAGP",
+   "listing": "PAGP",
+   "name": "PAGP",
+   "sector": "Energy",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "PANW",
    "listing": "PANW",
    "name": "PANW",
@@ -17509,6 +18546,23 @@
    "quote_currency": null,
    "retrieved_at": null,
    "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "PAYO",
+   "listing": "PAYO",
+   "name": "PAYO",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -18638,6 +19692,23 @@
    ]
   },
   {
+   "ticker": "PRG",
+   "listing": "PRG",
+   "name": "PRG",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "PTC",
    "listing": "PTC",
    "name": "PTC Inc.",
@@ -18958,6 +20029,23 @@
    ]
   },
   {
+   "ticker": "PVH",
+   "listing": "PVH",
+   "name": "PVH",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "PYPL",
    "listing": "PYPL",
    "name": "PayPal Holdings, Inc.",
@@ -19118,6 +20206,40 @@
    ]
   },
   {
+   "ticker": "QNST",
+   "listing": "QNST",
+   "name": "QNST",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "R",
+   "listing": "R",
+   "name": "R",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "RCAT",
    "listing": "RCAT",
    "name": "Red Cat Holdings, Inc.",
@@ -19276,6 +20398,23 @@
      "url": "https://finance.yahoo.com/quote/RCAT/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "RDDT",
+   "listing": "RDDT",
+   "name": "RDDT",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "REGN",
@@ -19774,6 +20913,23 @@
      "url": "https://finance.yahoo.com/quote/RHM.DE/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "RIG",
+   "listing": "RIG",
+   "name": "RIG",
+   "sector": "Energy",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "RIVN",
@@ -20736,6 +21892,23 @@
    ]
   },
   {
+   "ticker": "SAIC",
+   "listing": "SAIC",
+   "name": "SAIC",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "SAN",
    "listing": "SAN.PA",
    "name": "Sanofi",
@@ -20894,6 +22067,23 @@
      "url": "https://finance.yahoo.com/quote/SAN.PA/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "SBH",
+   "listing": "SBH",
+   "name": "SBH",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "SE",
@@ -21073,6 +22263,57 @@
    "sources": []
   },
   {
+   "ticker": "SGU",
+   "listing": "SGU",
+   "name": "SGU",
+   "sector": "Energy",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "SIG",
+   "listing": "SIG",
+   "name": "SIG",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "SIRI",
+   "listing": "SIRI",
+   "name": "SIRI",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "SITE",
    "listing": "SITE",
    "name": "SiteOne Landscape Supply, Inc.",
@@ -21233,6 +22474,23 @@
    ]
   },
   {
+   "ticker": "SJM",
+   "listing": "SJM",
+   "name": "SJM",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "SMCI",
    "listing": "SMCI",
    "name": "Super Micro Computer, Inc.",
@@ -21391,6 +22649,23 @@
      "url": "https://finance.yahoo.com/quote/SMCI/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "SMP",
+   "listing": "SMP",
+   "name": "SMP",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "SNAP",
@@ -22003,6 +23278,23 @@
    ]
   },
   {
+   "ticker": "SPWH",
+   "listing": "SPWH",
+   "name": "SPWH",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "SSD",
    "listing": "SSD",
    "name": "Simpson Manufacturing Co., Inc.",
@@ -22323,6 +23615,57 @@
    ]
   },
   {
+   "ticker": "STGW",
+   "listing": "STGW",
+   "name": "STGW",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "SVV",
+   "listing": "SVV",
+   "name": "SVV",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "SWK",
+   "listing": "SWK",
+   "name": "SWK",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "SZU",
    "listing": "SZU.DE",
    "name": "S\u00fcdzucker AG",
@@ -22481,6 +23824,23 @@
      "url": "https://finance.yahoo.com/quote/SZU.DE/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "TDC",
+   "listing": "TDC",
+   "name": "TDC",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "TEAM",
@@ -22801,6 +24161,91 @@
      "url": "https://finance.yahoo.com/quote/TEM/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "TGTX",
+   "listing": "TGTX",
+   "name": "TGTX",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "THC",
+   "listing": "THC",
+   "name": "THC",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "TNET",
+   "listing": "TNET",
+   "name": "TNET",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "TNL",
+   "listing": "TNL",
+   "name": "TNL",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "TPC",
+   "listing": "TPC",
+   "name": "TPC",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "TPR",
@@ -23780,6 +25225,23 @@
    ]
   },
   {
+   "ticker": "UNFI",
+   "listing": "UNFI",
+   "name": "UNFI",
+   "sector": "Consumer Defensive",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "UNH",
    "listing": "UNH",
    "name": "UnitedHealth Group Incorporated",
@@ -23938,6 +25400,40 @@
      "url": "https://finance.yahoo.com/quote/UNH/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "UPBD",
+   "listing": "UPBD",
+   "name": "UPBD",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "UPS",
+   "listing": "UPS",
+   "name": "UPS",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "UPST",
@@ -25238,6 +26734,74 @@
    ]
   },
   {
+   "ticker": "VSTS",
+   "listing": "VSTS",
+   "name": "VSTS",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "VSXY",
+   "listing": "VSXY",
+   "name": "VSXY",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "WDAY",
+   "listing": "WDAY",
+   "name": "WDAY",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "WEN",
+   "listing": "WEN",
+   "name": "WEN",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "WIX",
    "listing": "WIX",
    "name": "Wix.com Ltd.",
@@ -25559,6 +27123,40 @@
    ]
   },
   {
+   "ticker": "WMG",
+   "listing": "WMG",
+   "name": "WMG",
+   "sector": "Communication Services",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "WWW",
+   "listing": "WWW",
+   "name": "WWW",
+   "sector": "Consumer Cyclical",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "YETI",
    "listing": "YETI",
    "name": "YETI Holdings, Inc.",
@@ -25717,6 +27315,23 @@
      "url": "https://finance.yahoo.com/quote/YETI/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ZBH",
+   "listing": "ZBH",
+   "name": "ZBH",
+   "sector": "Healthcare",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": null,
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ZM",
