@@ -53,11 +53,15 @@ class AlertTest(unittest.TestCase):
 
     def test_report(self):
         d = {**self.scan(), 'edges': dict.fromkeys(('over', 'buy', 'buy3', 'sell'), -.0031)}
-        t = va.report(d)
-        for x in ('28 dic 2026', '**BUY** Buy   Co', 'Ninguna.', '−0,31 %', '4,0×'):
-            self.assertIn(x, t)
-        self.assertNotIn('más de 3×', t.split('Venta fuerte')[2].split('Cómo')[0])
-
+        t = vv.markdown(d, link='https://example.com/x')
+        es, de, en = t.split('<details>')
+        for part, words in ((es, ('28 dic 2026', '**BUY** Buy   Co', 'Ninguna.', '4,0×', 'Lista completa')),
+                            (de, ('28. Dez. 2026', 'Überkauft **1**', 'Keine.', '−0,31')),
+                            (en, ('Dec 28, 2026', 'Heavy selling', 'None.', '−0.31%', '4.0×'))):
+            for x in words:
+                self.assertIn(x, part)
+        self.assertEqual(t.count('</details>'), 2)
+        self.assertNotIn('más de 3×', es.split('Venta fuerte')[-1].split('Cómo')[0])   # a heavy fall gets no buying note
 
     def test_orange_tab(self):
         d = {**self.scan(), 'edges': dict.fromkeys(('over', 'buy', 'buy3', 'sell'), -.0031)}

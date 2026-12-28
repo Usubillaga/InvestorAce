@@ -1,11 +1,12 @@
-"""The orange "Daily alert" tab of the dashboard (owner, 28 Dec 2026), in three languages, from volume-alert/latest.json
-(volume_day_alert.py). Display only: the lists, limits and figures are those of the alert."""
+"""The daily alert in three languages (owner, 28 Dec 2026), from the data of volume_day_alert.py: the orange tab of the
+dashboard (panels) and the GitHub comment and file of the day (markdown: Spanish open, German and English folded). Display only: the lists, limits and figures are those of the alert."""
 from html import escape
 
 import volume_day_alert as va
 from volume_day_card import CROWDED
 
 ROWS = 25
+NAMES = {'es': 'Español', 'de': 'Deutsch', 'en': 'English'}
 WORDS = {
     'en': dict(title='Daily alert', sub='Overbought stocks and heavy buying and selling at the close of {day}. {n} stocks read.',
                over='Overbought', overs='RSI 70 or more and up 2σ or more', buy='Heavy buying', sell='Heavy selling',
@@ -41,6 +42,7 @@ WORDS = {
 }
 MONTHS = {'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec', 'de': 'Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.',
           'es': 'ene feb mar abr may jun jul ago sep oct nov dic'}
+ICONS = {'over': '⚠️', 'buy': '🟢', 'sell': '🔴'}
 FILES = 'https://github.com/Usubillaga/InvestorAce/blob/main/volume-alert/'
 
 
@@ -62,39 +64,87 @@ def date_text(s, lang):
     return f'{month} {day}, {s[:4]}' if lang == 'en' else f'{day}. {month} {s[:4]}' if lang == 'de' else f'{day} {month} {s[:4]}'
 
 
+def cells(r, w, lang):
+    notes = [w['notes'][k] for k, yes in (('over', va.overbought(r)), ('under', va.oversold(r)),
+                                          ('big', r['ratio'] > 3 and r['move'] > 0)) if yes]
+    return (percent(r['move'], lang), number(r['ratio'], lang) + '×', signed(r['sigma'], lang, 'σ'),
+            '—' if r['rsi'] is None else number(r['rsi'], lang, 0), str(r['stage'] or w['unknown']), ', '.join(notes))
+
+
+def sections(d, w):
+    """(title, condition, rows, kind) of the five lists."""
+    q = va.lists(d['rows'])
+    out = [(w['over'], w['overs'], q['over', None], 'over')]
+    for side, way in (('buy', 'up'), ('sell', 'down')):
+        out += [(f'{w[side]} · {place}', w['vol'].format(way=w[way]), q[side, g], side)
+                for g, place in (('spx', 'S&P 500'), ('nyse', w['nyse']))]
+    return out
+
+
+def reading(d, w, lang):
+    return w['body'].format(**{k: percent(x, lang, 2) for k, x in d['edges'].items()})
+
+
+def crowded(d, w, lang):
+    return w['crowd'].format(x=number(d['median_ratio'], lang)) if d['median_ratio'] >= CROWDED else ''
+
+
+def markdown_part(d, lang, limit=None):
+    w = WORDS[lang]
+    parts = sections(d, w)
+    L = [f'### InvestorAce™ · {w["title"]} · {date_text(d["asof"], lang)}', '',
+         ' · '.join(f'{t} **{len(r)}**' for t, _, r, _ in parts), '']
+    if crowded(d, w, lang):
+        L += ['⚠️ ' + crowded(d, w, lang), '']
+    for title, when, rows, kind in parts:
+        L += [f'#### {ICONS[kind]} {title}', '']
+        if not rows:
+            L += [w['none'], '']
+            continue
+        L += [f'{when[0].upper()}{when[1:]}.', '', '| ' + ' | '.join(w['head']) + ' |', '|---|---:|---:|---:|---:|---:|---|']
+        for r in rows[:limit]:
+            name = r['name'].replace('|', ' ').replace('@', ' ').replace('<', ' ')[:28]
+            L.append(f'| **{r["ticker"]}** {name} | ' + ' | '.join(cells(r, w, lang)) + ' |')
+        if limit and len(rows) > limit:
+            L += ['', w['more'].format(k=limit, n=len(rows))]
+        L.append('')
+    return '\n'.join(L + [f'**{w["read"]}** {reading(d, w, lang)}', '', w['only'], ''])
+
+
+def markdown(d, limit=None, link=None):
+    """All three languages: Spanish open, German and English folded."""
+    out = []
+    for lang, name in NAMES.items():
+        text = markdown_part(d, lang, limit) + (f'\n[{WORDS[lang]["full"]}]({link})\n' if link else '')
+        out.append(text if lang == 'es' else f'<details><summary><b>{name}</b></summary>\n\n{text}\n</details>\n')
+    return '\n'.join(out)
+
+
 def table(rows, w, lang):
     if not rows:
         return f'<p>{w["none"]}</p>'
     body = []
     for r in rows[:ROWS]:
-        notes = [w['notes'][k] for k, yes in (('over', va.overbought(r)), ('under', va.oversold(r)),
-                                              ('big', r['ratio'] > 3 and r['move'] > 0)) if yes]
-        rsi = '—' if r['rsi'] is None else number(r['rsi'], lang, 0)
+        move, ratio, sigma, rsi, stage, note = cells(r, w, lang)
         body.append(f'<tr><th scope="row">{escape(r["ticker"])}<small>{escape(r["name"][:32])}</small></th>'
-                    f'<td class="{"up" if r["move"] > 0 else "down"}">{percent(r["move"], lang)}</td>'
-                    f'<td>{number(r["ratio"], lang)}×</td><td>{signed(r["sigma"], lang, "σ")}</td><td>{rsi}</td>'
-                    f'<td>{r["stage"] or w["unknown"]}</td><td class="l">{", ".join(notes)}</td></tr>')
+                    f'<td class="{"up" if r["move"] > 0 else "down"}">{move}</td><td>{ratio}</td><td>{sigma}</td>'
+                    f'<td>{rsi}</td><td>{stage}</td><td class="l">{note}</td></tr>')
     head = ''.join(f'<th scope="col"{" class=l" if i in (0, 6) else ""}>{h}</th>' for i, h in enumerate(w['head']))
     more = f'<p class="va-note">{w["more"].format(k=ROWS, n=len(rows))}</p>' if len(rows) > ROWS else ''
     return f'<div class="va-scroll"><table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>{more}'
 
 
 def panel(d, lang):
-    w, q = WORDS[lang], va.lists(d['rows'])
-    parts = [(w['over'], w['overs'], q['over', None], 'va-over')]
-    for side, way in (('buy', 'up'), ('sell', 'down')):
-        parts += [(f'{w[side]} · {escape(place)}', w['vol'].format(way=w[way]), q[side, g], 'va-' + side)
-                  for g, place in (('spx', 'S&P 500'), ('nyse', w['nyse']))]
+    w = WORDS[lang]
+    parts = [(escape(t), when, r, 'va-' + kind) for t, when, r, kind in sections(d, w)]
     tiles = ''.join(f'<div class="{c}"><span>{t}</span><b>{len(r)}</b></div>' for t, _, r, c in parts)
-    crowd = (f'<p class="va-crowd">{w["crowd"].format(x=number(d["median_ratio"], lang))}</p>'
-             if d['median_ratio'] >= CROWDED else '')
+    crowd = f'<p class="va-crowd">{crowded(d, w, lang)}</p>' if crowded(d, w, lang) else ''
     lists = ''.join(f'<details class="{c}"{" open" if r else ""}><summary>{t} ({len(r)})</summary>'
                     f'<p class="va-note">{s}</p>{table(r, w, lang)}</details>' for t, s, r, c in parts)
-    edges = {k: percent(x, lang, 2) for k, x in d['edges'].items()}
     return (f'<div class="va" lang="{lang}"><p class="va-note">InvestorAce™</p><h2>{w["title"]}</h2>'
             f'<p>{w["sub"].format(day=date_text(d["asof"], lang), n=number(d["stocks"], lang, 0))}</p>{crowd}'
             f'<div class="va-tiles">{tiles}</div>{lists}<p class="va-note"><b>{w["read"]}</b> '
-            f'{escape(w["body"].format(**edges))}</p><p class="va-note">{w["only"]} '
+            f'{escape(reading(d, w, lang))}</p><p class="va-note">{w["only"]} '
             f'<a href="{FILES}{d["asof"]}.md">{w["full"]} ↗</a></p></div>')
 
 

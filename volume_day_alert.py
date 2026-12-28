@@ -6,8 +6,8 @@ strong selling too; everything daily"). After each US close, for S&P 500 members
   strong buying   volume >= 2x its 20-session mean, close above the previous close
   strong selling  volume >= 2x, close below the previous close
 
-Same definitions and liquidity (close >= $5, $1M a day) as volume_day_study.py. Written in Spanish to
-volume-alert/<session>.md and latest.json; the workflow posts alert-message.txt once per session on issue 241, so GitHub
+Same definitions and liquidity (close >= $5, $1M a day) as volume_day_study.py. Written in Spanish,
+German and English to volume-alert/<session>.md and latest.json; the workflow posts alert-message.txt once per session on issue 241, so GitHub
 notifies the user, and volume_alert_view.py shows it as the orange tab of the dashboard. Information only: no score, label, order or trading rule reads it. The studies covered NYSE and Nasdaq
 together; the NYSE was not measured on its own.
 """
@@ -28,14 +28,13 @@ import sigma_move_study as sm
 import volume_day_direction_study as dd
 import volume_day_signals as vs
 import volume_day_study as vd
-from volume_day_card import CROWDED, day, num, pct
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'volume-alert'
 MESSAGE = ROOT / 'alert-message.txt'
 ROWS = 12                    # rows per table in the message; the file of the day has all
 MIN_SHARE = 0.7              # share of the stocks that must have the session's prices, else no alert is written
-GROUPS = {'spx': 'S&P 500', 'nyse': 'NYSE (fuera del S&P 500)'}
+GROUPS = ('spx', 'nyse')     # S&P 500 members on any exchange; other NYSE companies
 
 
 def fetch_sec():
@@ -84,47 +83,6 @@ def lists(rows):
     return out
 
 
-def mark(r):
-    notes = [w for w, yes in (('sobrecompra', overbought(r)), ('sobreventa', oversold(r)),
-                              ('más de 3×', r['ratio'] > vd.HIGH and r['move'] > 0)) if yes]
-    return ', '.join(notes)
-
-
-def table(rows, limit=None):
-    L = ['| Acción | Día | Volumen | Tamaño | RSI | Etapa | Nota |', '|---|---:|---:|---:|---:|---:|---|']
-    for r in rows[:limit]:
-        name = r['name'].replace('|', ' ').replace('@', ' ')[:28]
-        sigma = '—' if r['sigma'] is None else ('−' if r['sigma'] < 0 else '+') + num(abs(r['sigma'])) + 'σ'
-        rsi = '—' if r['rsi'] is None else num(r['rsi'], 0)
-        L.append(f'| **{r["ticker"]}** {name} | {pct(r["move"])} | {num(r["ratio"])}× | {sigma} | {rsi} | '
-                 f'{r["stage"] or "no determinable"} | {mark(r)} |')
-    if limit and len(rows) > limit:
-        L += ['', f'… y {len(rows) - limit} más en el archivo del día.']
-    return L
-
-
-def report(d, limit=None):
-    q, e = lists(d['rows']), d['edges']
-    L = [f'### InvestorAce™ · Alerta diaria · {day(d["asof"])} {d["asof"][:4]}', '',
-         f'Sobrecompra **{len(q["over", None])}** · compra fuerte **{len(q["buy", "spx"])}** S&P 500, '
-         f'**{len(q["buy", "nyse"])}** NYSE · venta fuerte **{len(q["sell", "spx"])}** S&P 500, '
-         f'**{len(q["sell", "nyse"])}** NYSE', '']
-    if d['median_ratio'] >= CROWDED:
-        L += [f'⚠️ La acción mediana negoció {num(d["median_ratio"])}× su volumen normal (vencimientos o índices): hoy el 2× dice '
-              'poco de cada acción.', '']
-    parts = [('⚠️ Sobrecompra (RSI ≥ 70 y subida de 2σ o más)', q['over', None])]
-    parts += [(f'{"🟢 Compra" if s == "buy" else "🔴 Venta"} fuerte · {GROUPS[g]}', q[s, g]) for s in ('buy', 'sell') for g in GROUPS]
-    for title, rows in parts:
-        L += [f'#### {title}', '', *(table(rows, limit) if rows else ['Ninguna.']), '']
-    L += ['**Cómo leerlo (backtests 2000–2026, 10 sesiones, frente a las demás acciones):** sobrecompra '
-          f'{pct(e["over"], 2)}; compra 2–3× {pct(e["buy"], 2)}; compra de más de 3× '
-          f'{pct(e["buy3"], 2)}; venta 2–3× en el S&P 500 {pct(e["sell"], 2)}, antes de costes. '
-          'El NYSE no se midió por separado. Compra o venta fuerte = volumen de 2× o más con cierre al alza o a la baja. '
-          'Ordenadas por dinero negociado.', '',
-          'Información, no una orden de compra ni de venta. La nota del modelo no cambia.', '']
-    return '\n'.join(L)
-
-
 def scan(uni, end, fetch=vs.fetch_recent):
     """(session, rows, median volume ratio) of the last completed session."""
     idx = hv.download(['^GSPC'], fetch=fetch).get('^GSPC')
@@ -155,6 +113,7 @@ def scan(uni, end, fetch=vs.fetch_recent):
 
 def main(now=None):
     import panic_backtest as pb
+    from volume_alert_view import markdown
     now = now or datetime.now(timezone.utc)
     MESSAGE.unlink(missing_ok=True)
     members = {pb.yahoo(t) for t in pb.fetch_members()[-1][1]}
@@ -169,10 +128,10 @@ def main(now=None):
              'buy3': c['up|>3x|all']['edge'], 'sell': c['down|2-3x|member']['edge']}
     d = {'asof': asof, 'made': now.isoformat(timespec='seconds'), 'stocks': stocks, 'median_ratio': median, 'edges': edges, 'rows': rows}
     OUT.mkdir(exist_ok=True)
-    (OUT / f'{asof}.md').write_text(report(d), encoding='utf-8')
+    (OUT / f'{asof}.md').write_text(markdown(d), encoding='utf-8')
     latest.write_text(json.dumps(d, indent=1, allow_nan=False) + '\n', encoding='utf-8')
     link = f'https://github.com/{os.environ.get("GITHUB_REPOSITORY", "Usubillaga/InvestorAce")}/blob/main/volume-alert/{asof}.md'
-    MESSAGE.write_text(report(d, ROWS) + f'\n[Lista completa]({link})\n', encoding='utf-8')
+    MESSAGE.write_text(markdown(d, ROWS, link), encoding='utf-8')
     print(MESSAGE.read_text(encoding='utf-8'))
 
 
