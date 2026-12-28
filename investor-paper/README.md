@@ -1,20 +1,38 @@
-# InvestorAce™ — famous-investor paper watch
+# InvestorAce™ — followed-investor paper watch
 
-The 10 stocks most bought by 30 well-known investors (Form 13F), less than 10% above their average price of the quarter (investor_paper_watch.py). Paper only, never an order. Excess = return minus the S&P 500 from the entry open.
+Purchases by Druckenmiller, Tepper and Hohn only (Form 13F; owner's decision of 28 Dec 2026, after backtests/investor_each.md). Marks stocks; changes no score or label; paper only, never an order (investor_paper_watch.py). Excess = return minus the S&P 500 from the entry open.
 
 Updated 2026-12-28. Baskets with 126 sessions: 0 of 8 needed (mean > 0, t ≥ 1.5, the owner's bar of 28 Dec 2026).
 
 ## Lists of 2026-09-30, picked 2026-12-28
 
-| Stock | Buyers | Who | Quarter average | Gain at the pick | Entry | Latest excess | 63 d | 126 d | 252 d |
-|---|---:|---|---:|---:|---|---:|---:|---:|---:|
-| INTC | 4 | Coleman (Tiger Global), Laffont (Coatue), Mandel (Lone Pine), Soros | 102.00 | -44.3% | next open |  |  |  |  |
-| MU | 3 | Gerstner (Altimeter), Soros, Tepper (Appaloosa) | 949.74 | -22.3% | next open |  |  |  |  |
-| AMZN | 3 | Druckenmiller (Duquesne), Mandel (Lone Pine), Robbins (Glenview) | 254.08 | +7.8% | next open |  |  |  |  |
-| TSM | 3 | Halvorsen (Viking), Mandel (Lone Pine), Robbins (Glenview) | 421.46 | -18.5% | next open |  |  |  |  |
-| NVDA | 2 | Loeb (Third Point), Tepper (Appaloosa) | 213.87 | -34.8% | next open |  |  |  |  |
-| MSFT | 2 | Laffont (Coatue), Loeb (Third Point) | 461.13 | +0.7% | next open |  |  |  |  |
-| TSLA | 2 | Gerstner (Altimeter), Halvorsen (Viking) | 357.87 | +6.7% | next open |  |  |  |  |
-| UBER | 2 | Gerstner (Altimeter), Robbins (Glenview) | 73.13 | -17.0% | next open |  |  |  |  |
-| MCHP | 2 | Meister (Corvex), Soros | 77.02 | -13.7% | next open |  |  |  |  |
-| GOOGL | 2 | Halvorsen (Viking), Mandel (Lone Pine) | 346.64 | -17.0% | next open |  |  |  |  |
+| Stock | Who (purchase, share of the list) | Quarter average | Gain at the pick | Entry | Latest excess | 63 d | 126 d | 252 d |
+|---|---|---:|---:|---|---:|---:|---:|---:|
+| MU | Tepper (+28%, 17.6%) | 949.74 | -22.3% | next open |  |  |  |  |
+| STX | Druckenmiller (+180%, 7.6%) | 852.16 | -30.0% | next open |  |  |  |  |
+| NVDA | Tepper (+31%, 6.0%) | 213.87 | -34.2% | next open |  |  |  |  |
+| FOXA | Druckenmiller (+30%, 5.5%) | 62.05 | +19.2% | next open |  |  |  |  |
+| AMZN | Druckenmiller (+43%, 4.6%) | 254.08 | +7.5% | next open |  |  |  |  |
+| YPF | Druckenmiller (+13%, 4.3%) | 51.08 | -26.1% | next open |  |  |  |  |
+| U | Druckenmiller (+436%, 3.9%) | 38.43 | +39.5% | next open |  |  |  |  |
+| SE | Druckenmiller (+45%, 3.7%) | 109.70 | -30.9% | next open |  |  |  |  |
+| LRCX | Tepper (+63%, 2.7%) | 311.45 | -41.4% | next open |  |  |  |  |
+| ORCL | Tepper (new, 2.3%) | 140.52 | -17.2% | next open |  |  |  |  |
+| MLM | Hohn (+37%, 1.7%) | 534.12 | +6.1% | next open |  |  |  |  |
+| ASML | Tepper (+30%, 1.6%) | 1730.71 | -20.0% | next open |  |  |  |  |
+| AMAT | Tepper (new, 1.5%) | 506.68 | -40.8% | next open |  |  |  |  |
+| SGI | Druckenmiller (new, 1.5%) | 67.41 | -13.6% | next open |  |  |  |  |
+| CRWV | Tepper (+13%, 1.4%) | 85.40 | -34.5% | next open |  |  |  |  |
+| VMC | Hohn (+13%, 1.4%) | 271.30 | +6.3% | next open |  |  |  |  |
+| NEM | Druckenmiller (new, 1.1%) | 111.49 | -3.8% | next open |  |  |  |  |
+| B | Druckenmiller (new, 1.0%) | 40.68 | -12.8% | next open |  |  |  |  |
+| AEM | Druckenmiller (new, 1.0%) | 176.68 | -4.6% | next open |  |  |  |  |
+| WDC | Druckenmiller (new, 0.9%) | 485.80 | -27.1% | next open |  |  |  |  |
+| SKY | Druckenmiller (+46%, 0.8%) | 86.19 | +9.0% | next open |  |  |  |  |
+| APP | Druckenmiller (new, 0.8%) | 368.24 | +35.2% | next open |  |  |  |  |
+| CVCO | Druckenmiller (+43%, 0.8%) | 567.28 | +16.7% | next open |  |  |  |  |
+| SPCX | Druckenmiller (new, 0.7%) | 138.41 | +11.4% | next open |  |  |  |  |
+| MOD | Tepper (new, 0.7%) | 204.16 | +24.2% | next open |  |  |  |  |
+| TTMI | Druckenmiller (new, 0.7%) | 128.42 | -47.4% | next open |  |  |  |  |
+| RYTM | Druckenmiller (+33%, 0.6%) | 106.73 | +19.7% | next open |  |  |  |  |
+| HUM | Druckenmiller (new, 0.6%) | 387.17 | +12.6% | next open |  |  |  |  |
