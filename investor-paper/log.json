@@ -1,4 +1,328 @@
 {
- "baskets": [],
- "dataset": null
+ "baskets": [
+  {
+   "period": "2026-09-30",
+   "picked": "2026-12-28",
+   "stocks": [
+    {
+     "ticker": "SPCX",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.007349706775791884,
+       "grew": null
+      },
+      "Tepper (Appaloosa)": {
+       "weight": 0.07362095308694751,
+       "grew": 15.396277925031711
+      }
+     },
+     "avg": 138.4143750667572,
+     "gain": 0.11447957939655029
+    },
+    {
+     "ticker": "MU",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.17611810998662378,
+       "grew": 0.2818541709712792
+      }
+     },
+     "avg": 949.7400808334351,
+     "gain": -0.22367181038461115
+    },
+    {
+     "ticker": "STX",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.07598376715797278,
+       "grew": 1.79931705628033
+      }
+     },
+     "avg": 852.1644802093506,
+     "gain": -0.30065141670039186
+    },
+    {
+     "ticker": "NVDA",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.06042095777336822,
+       "grew": 0.3100095768633264
+      }
+     },
+     "avg": 213.8717164993286,
+     "gain": -0.34297060606000207
+    },
+    {
+     "ticker": "FOXA",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.0545810874423006,
+       "grew": 0.29788720669437896
+      }
+     },
+     "avg": 62.04800057411194,
+     "gain": 0.19294733042452772
+    },
+    {
+     "ticker": "AMZN",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.04639645513371945,
+       "grew": 0.4265112775613815
+      }
+     },
+     "avg": 254.0762495994568,
+     "gain": 0.07585815885760017
+    },
+    {
+     "ticker": "YPF",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.042795959288221164,
+       "grew": 0.128384375968559
+      }
+     },
+     "avg": 51.07625013589859,
+     "gain": -0.26149627037338274
+    },
+    {
+     "ticker": "U",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.03903108145272222,
+       "grew": 4.355384827088207
+      }
+     },
+     "avg": 38.43343764543533,
+     "gain": 0.39435875205799276
+    },
+    {
+     "ticker": "SE",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.03737689729234903,
+       "grew": 0.4480955678144314
+      }
+     },
+     "avg": 109.70468807220459,
+     "gain": -0.30859838529235206
+    },
+    {
+     "ticker": "LRCX",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.02715989912389602,
+       "grew": 0.6322528655038673
+      }
+     },
+     "avg": 311.45451855659485,
+     "gain": -0.41570924521850783
+    },
+    {
+     "ticker": "ORCL",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.022774249009987042,
+       "grew": null
+      }
+     },
+     "avg": 140.521737575531,
+     "gain": -0.17226327792248897
+    },
+    {
+     "ticker": "MLM",
+     "who": {
+      "Hohn (TCI)": {
+       "weight": 0.017426721600840026,
+       "grew": 0.3671662575734367
+      }
+     },
+     "avg": 534.1207370758057,
+     "gain": 0.060471806451818155
+    },
+    {
+     "ticker": "ASML",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.015577293057629981,
+       "grew": 0.29832082978845653
+      }
+     },
+     "avg": 1730.7100067138672,
+     "gain": -0.20083665677570994
+    },
+    {
+     "ticker": "AMAT",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.015220390603123378,
+       "grew": null
+      }
+     },
+     "avg": 506.68122386932373,
+     "gain": -0.40846436161209954
+    },
+    {
+     "ticker": "SGI",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.014874400831261887,
+       "grew": null
+      }
+     },
+     "avg": 67.40672653913498,
+     "gain": -0.13628796101080842
+    },
+    {
+     "ticker": "CRWV",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.014002116466146871,
+       "grew": 0.12682793936536885
+      }
+     },
+     "avg": 85.3990627527237,
+     "gain": -0.34577737587520696
+    },
+    {
+     "ticker": "VMC",
+     "who": {
+      "Hohn (TCI)": {
+       "weight": 0.01370014570066209,
+       "grew": 0.1327006687215566
+      }
+     },
+     "avg": 271.29785990715027,
+     "gain": 0.06281706916734575
+    },
+    {
+     "ticker": "NEM",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.010575161013605382,
+       "grew": null
+      }
+     },
+     "avg": 111.49232947826385,
+     "gain": -0.038050415648467784
+    },
+    {
+     "ticker": "B",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.010337988171727598,
+       "grew": null
+      }
+     },
+     "avg": 40.677225828170776,
+     "gain": -0.12789041652016764
+    },
+    {
+     "ticker": "AEM",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.010206386168002733,
+       "grew": null
+      }
+     },
+     "avg": 176.67629408836365,
+     "gain": -0.0458255721237828
+    },
+    {
+     "ticker": "WDC",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.008868191434155733,
+       "grew": null
+      }
+     },
+     "avg": 485.80312156677246,
+     "gain": -0.27233896962226023
+    },
+    {
+     "ticker": "SKY",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.007667624436804886,
+       "grew": 0.4591092292992045
+      }
+     },
+     "avg": 86.18578088283539,
+     "gain": 0.09014504328482098
+    },
+    {
+     "ticker": "APP",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.0076623217919661556,
+       "grew": null
+      }
+     },
+     "avg": 368.2407808303833,
+     "gain": 0.3522402681315022
+    },
+    {
+     "ticker": "CVCO",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.00764593179882826,
+       "grew": 0.4334218593227901
+      }
+     },
+     "avg": 567.2756242752075,
+     "gain": 0.1669371065110099
+    },
+    {
+     "ticker": "MOD",
+     "who": {
+      "Tepper (Appaloosa)": {
+       "weight": 0.007006948072693497,
+       "grew": null
+      }
+     },
+     "avg": 204.16062474250793,
+     "gain": 0.24162044377005354
+    },
+    {
+     "ticker": "TTMI",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.006558407548266722,
+       "grew": null
+      }
+     },
+     "avg": 128.4228127002716,
+     "gain": -0.4750154061311669
+    },
+    {
+     "ticker": "RYTM",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.006194212259570249,
+       "grew": 0.32552846948977954
+      }
+     },
+     "avg": 106.73499953746796,
+     "gain": 0.19735797634866015
+    },
+    {
+     "ticker": "HUM",
+     "who": {
+      "Druckenmiller (Duquesne)": {
+       "weight": 0.005998255429848057,
+       "grew": null
+      }
+     },
+     "avg": 387.165011882782,
+     "gain": 0.12533413162167584
+    }
+   ]
+  }
+ ],
+ "dataset": "https://www.sec.gov/files/datastandardsinnovation/data/form-13f-data-sets/01sep2026-30nov2026_form13f.zip",
+ "updated": "2026-12-28",
+ "verdict": {
+  "matured": 0,
+  "needed": 8
+ }
 }
