@@ -1532,6 +1532,7 @@ TRANSLATIONS['de'].update({'Cycle comparison (research only)': 'Zyklusvergleich 
 TRANSLATIONS['es'].update({'Cycle comparison (research only)': 'Comparación cíclica (solo investigación)', 'Secular': 'Secular', 'Cyclical': 'Cíclica', 'Existing commodity model': 'Modelo de materias primas vigente', 'Needs review': 'Requiere revisión', 'Insufficient comparable history': 'Historial comparable insuficiente', 'Annual operating margin': 'Margen operativo anual', 'Margin standard deviation': 'Desviación estándar del margen', 'Worst operating profit decline': 'Mayor caída del beneficio operativo', 'Normalized operating margin': 'Margen operativo normalizado', 'Cycle position vs prior decade': 'Posición cíclica frente a década anterior', 'Official valuation retained': 'Valoración oficial sin cambios', 'Annual P/E / normalized P/E': 'PER anual / PER normalizado', 'Shadow score': 'Puntuación paralela', 'Differs from official label': 'Difiere de la señal oficial', 'No shadow score: unmatched valuation inputs': 'Sin puntuación paralela: bases de valoración no conciliadas'})
 _STOCK_FILES = {
     'Cards and reports': ('Karten und Berichte', 'Tarjetas e informes'),
+    'EPS (TTM) vs. price': ('Gewinn je Aktie (TTM) vs. Kurs', 'BPA (TTM) frente al precio'),
     'Open': ('Öffnen', 'Abrir'),
     'PDF': ('PDF', 'PDF'),
     'PNG': ('PNG', 'PNG'),

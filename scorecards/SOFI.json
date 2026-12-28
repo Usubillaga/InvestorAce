@@ -1,0 +1,68 @@
+{
+ "ticker": "SOFI",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "SoFi Technologies",
+ "headline": "Record quarter: net income +73%, members +35%. The stock is −55% and in stage 4 after a short-seller report the company denies. At $13.36 the price asks for $1.8B a year of net income without growth; TTM is $0.74B.",
+ "price": 13.36,
+ "price_line": "$13.36  •  Dec 24, 2026 close  |  Q3 2026 ended Sep 30, reported Oct 27",
+ "score": 4.8,
+ "stage": {"value": 4, "asof": "Dec 24"},
+ "fx_eur": {"per_eur": 1.0709, "asof": "Dec 24"},
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {"metric": "Adjusted net revenue", "value": "$1.37B", "change": "+44%", "tone": "pos"},
+   {"metric": "Net income (GAAP)", "value": "$241M", "change": "+73%", "tone": "pos"},
+   {"metric": "Diluted EPS", "value": "$0.18", "change": "+64%", "tone": "pos"},
+   {"metric": "Members", "value": "17.1M", "change": "+35%", "tone": "pos"},
+   {"metric": "Tangible book per share", "value": "$7.48", "change": "+25%", "tone": "pos"},
+   {"metric": "Shares outstanding", "value": "1,297M", "change": "+7.6%", "tone": "neg"},
+   {"metric": "CET1 capital ratio", "value": "16.9%", "change": "vs 20.0%", "tone": "neg"}
+  ],
+  "note": "FY26 guide raised: $5.04B adj. net revenue, $840M net income, EPS $0.61. 2027 outlook: $6.4B, $1.28B net income, EPS $0.90. Personal-loan charge-offs 2.26% (−34 bp)."
+ },
+ "valuation": {
+  "title": "WHAT THE PRICE EXPECTS",
+  "shares_m": 1357.8,
+  "scenarios": [
+   {"name": "Bear", "fcf_bn": 0.55, "rate": 0.11},
+   {"name": "Base", "fcf_bn": 0.74, "rate": 0.10},
+   {"name": "Bull", "fcf_bn": 1.28, "rate": 0.095}
+  ],
+  "condition": "Bank holding company: loans run through operating cash flow, so FCF means nothing here. Base = TTM GAAP net income $0.74B (already after $0.29B stock pay). Bear = a credit cycle; Bull = the company's 2027 outlook. Shares: 1,357.8M diluted (Q3, convertibles included).",
+  "expectations": {
+   "rows": [
+    {"label": "No growth, ever", "growth": 0.0, "terminal": 0.0},
+    {"label": "10% a year", "growth": 0.10},
+    {"label": "20% a year", "growth": 0.20}
+   ],
+   "note": "Net income was $0.23B in 2024 (excluding a tax benefit), $0.48B in 2025 and $0.74B TTM; the 2027 outlook is $1.28B. Growth so far came with 8% more shares a year."
+  }
+ },
+ "chart": {
+  "title": "NET INCOME (GAAP, AFTER STOCK PAY)",
+  "subtitle": "USD bn  |  calendar years, then TTM to Sep 30",
+  "kind": "columns",
+  "items": [
+   {"label": "2024*", "value": 0.227, "text": "$0.23B"},
+   {"label": "2025", "value": 0.481, "text": "$0.48B"},
+   {"label": "TTM", "value": 0.738, "text": "$0.74B", "highlight": true},
+   {"label": "2026 guide", "value": 0.84, "text": "$0.84B"},
+   {"label": "2027 outlook", "value": 1.28, "text": "$1.28B"}
+  ]
+ },
+ "watch": {
+  "title": "WHAT TO WATCH",
+  "lines": [
+   "Short report  •  Muddy Waters alleged unrecorded debt and misstated losses and revenue; SoFi denied it (news reports, not verified here).",
+   "Capital  •  CET1 16.9%, down from 20.0% as loans grow; tangible equity $9.7B; deposits fund 90% of liabilities.",
+   "Dilution  •  shares outstanding +7.6% in a year; stock pay $0.29B TTM.",
+   "Watch  •  Q4/FY26 report (late Jan): credit losses, 2027 outlook, any answer to the short report, the stablecoin (SoFiUSD) rules."
+  ]
+ },
+ "footnote": "Growth cases: net income grows for 10 years, then 2.5% a year, discounted at 10%, ÷ 1,357.8M diluted shares. 2024* excludes a one-time tax benefit (GAAP $0.50B). Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "SoFi Q3 2026 results (8-K EX-99.1, Oct 27, 2026), Q4 2025 results (8-K EX-99.1, Jan 30, 2026), TradingView weekly closes, news headlines and FX (Dec 24).",
+ "notes": "Independent score 4.8: fast growth, a deposit-funded bank, rising tangible book and falling charge-offs; against it, return on tangible equity is only ~10%, the share count grows 8% a year, the CET1 cushion is shrinking, a short-seller report is unresolved and the chart is stage 4 (−55% from $29.72). At 1.8× tangible book and 15× the 2027 EPS outlook the price already assumes the outlook. TTM = FY2025 + 9M 2026 − 9M 2025. The short-report details come from a TradingView AI news summary, not from the report itself."
+}
