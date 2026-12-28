@@ -178,8 +178,13 @@ def download_vix(period):
 
 
 # ------------------------------------------------------------------ index leaders, point in time
-MEMBERS_URL = ('https://raw.githubusercontent.com/fja05680/sp500/master/'
-               'S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv')
+# The upstream file was renamed (the old "(Updated)" name answered 404 on 26 Dec 2026): try the current name first,
+# then the archived copy, then the old name.
+_MEMBERS_BASE = 'https://raw.githubusercontent.com/fja05680/sp500/master/'
+MEMBERS_URLS = (_MEMBERS_BASE + 'S%26P%20500%20Historical%20Components.csv',
+                _MEMBERS_BASE + 'archive/S%26P%20500%20Historical%20Components%20%26%20Changes.csv',
+                _MEMBERS_BASE + 'S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv')
+MEMBERS_URL = MEMBERS_URLS[0]
 
 
 def parse_members(text):
@@ -505,11 +510,19 @@ def yahoo_shares(ticker, day):
     return float(s.iloc[-1]) * split_factor(splits, day) if len(s) else None
 
 
-def fetch_members(url=MEMBERS_URL):
+def fetch_members(url=None):
+    """Point-in-time members; with no url, the first of MEMBERS_URLS that answers."""
+    import urllib.error
     import urllib.request
-    request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (InvestorAce backtest)'})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return parse_members(response.read().decode('utf-8'))
+    error = None
+    for candidate in ([url] if url else MEMBERS_URLS):
+        request = urllib.request.Request(candidate, headers={'User-Agent': 'Mozilla/5.0 (InvestorAce backtest)'})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return parse_members(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            error = e
+    raise error
 
 
 def index_report(result):

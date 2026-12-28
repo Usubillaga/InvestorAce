@@ -1,0 +1,143 @@
+{
+ "ticker": "ETN",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "Q3 2026 / CONGRESS",
+ "name": "Eaton",
+ "headline": "Record quarter, sales +28% and backlog +46% in Electrical. Two members sold in November; the price implies +10.9% FCF growth a year, at the top of its trend, and the chart is in stage 4.",
+ "price": 335.28,
+ "price_line": "$335.28  \u2022  Dec 24, 2026 close  |  Q3 2026 ended Sep 30",
+ "score": 4.0,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 24"
+ },
+ "fx_eur": {
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
+ },
+ "results": {
+  "title": "Q3 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$8.95B",
+    "change": "+28%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Segment operating profit",
+    "value": "$2.26B",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$3.68",
+    "change": "+20%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$2.77",
+    "change": "+7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Free cash flow, 9 months",
+    "value": "$2.22B",
+    "change": "+12%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net debt (Sep 30 vs Dec 31)",
+    "value": "$18.6B",
+    "change": "+134%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Organic growth 19%, acquisitions 8% (Boyd Thermal). GAAP EPS lags adjusted EPS on amortization and deal costs. Net debt derived."
+ },
+ "valuation": {
+  "title": "WHAT THE PRICE EXPECTS",
+  "shares_m": 389.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 3.4,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.0,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 5.2,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base $4.0B = TTM FCF $3.8B plus Boyd Thermal, minus stock pay. Orders +39\u201351% argue for the top of the trend.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "FCF trend (3-yr avg, 2018\u201320 \u2192 2023\u201325)",
+     "growth": 0.058,
+     "trend": true
+    },
+    {
+     "label": "Sales trend (2020 \u2192 2025)",
+     "growth": 0.09,
+     "trend": true
+    }
+   ],
+   "note": "FCF $2.50B \u2192 $3.31B (3-year averages, before stock pay \u2248$0.13B). Sales trend includes acquisitions and starts from the 2020 low."
+  }
+ },
+ "chart": {
+  "title": "FREE CASH FLOW",
+  "subtitle": "USD bn, before stock pay (\u2248$0.13B a year)",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY2023",
+    "value": 2.867,
+    "text": "$2.87B"
+   },
+   {
+    "label": "FY2024",
+    "value": 3.519,
+    "text": "$3.52B"
+   },
+   {
+    "label": "FY2025",
+    "value": 3.553,
+    "text": "$3.55B"
+   },
+   {
+    "label": "TTM Q3 26",
+    "value": 3.795,
+    "text": "$3.80B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
+  "lines": [
+   "Congress sells (flag)  \u2022  Hern (Nov 10, $15K\u201350K; Nov 30, $1K\u201315K) and Boozman, joint (Nov 27, $1K\u201315K); public Dec 22.",
+   "Traded  \u2022  36 trades by 13 members in 2025\u201326, 13 buys / 23 sells (stocks, managed accounts excluded).",
+   "Guide  \u2022  FY26 organic growth 13\u201315%, adjusted EPS $13.70\u201313.80; Q4 adjusted EPS $4.05\u20134.15.",
+   "Balance  \u2022  debt $19.4B vs cash and short-term investments $0.8B after Boyd Thermal; COL Group deal pending."
+  ]
+ },
+ "footnote": "Growth cases: Base FCF grows for 10 years, then 2.5% a year, discounted at 8.5%, \u00f7 389.6M diluted shares. Trends from 10-K FY2018\u2013FY2025. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Eaton Q3 2026 release (8-K EX-99, Nov 3, 2026), 10-Q Q3 2026, 10-Ks FY2016, FY2019, FY2022, FY2025 (cash flow, Note 14 equity pay), House Clerk and Senate PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 24).",
+ "notes": "Independent score 4.0: strong growth and orders, but the price implies +10.9% a year, above the FCF trend (+5.8%) and near the sales trend (+9.0%), debt more than doubled with Boyd Thermal, and stage 4 (\u221214.5% below a falling 40W SMA). TTM FCF = FY2025 + 9M 2026 \u2212 9M 2025 (derived). Stock pay FY2025 $126M (RSU/RSA 84 + PSU 22 + options 20). Trade counts use traded dates in 2025\u201326, stock asset type only; the PANW card used an earlier tracker cut."
+}

@@ -8,6 +8,11 @@ Scenario values, Buy / Strong Buy zones and the FCF the price implies are comput
     Buy = 20% below base, Strong Buy = 30% below base, rounded down to cents
     implied FCF = price x economic shares x base rate
 
+Optional "expectations" block (owner decision 26 Dec 2026, not tested in advance): instead of the no-growth
+Buy / Strong Buy zones the card shows the FCF growth the price implies (10 years of growth from Base FCF at the
+Base rate, then 2.5% for ever) next to the company's own trend, and the gap between them. Display only; the
+InvestorAce model signal does not use it.
+
 The InvestorAce model line comes from the latest nightly build (stock_snapshot.signal), never by hand.
 
 Usage:
@@ -47,6 +52,84 @@ def valuation(v, price):
     return dict(rows=rows, base=base['value'], buy=floor_cents(base['value'] * (1 - BUY_DISCOUNT)),
                 strong_buy=floor_cents(base['value'] * (1 - STRONG_DISCOUNT)),
                 implied_fcf_bn=price * v['shares_m'] * 1e6 * base['rate'] / 1e9, rate=base['rate'])
+
+
+EXP_YEARS, EXP_TERMINAL, EXP_BAND = 10, 0.025, 0.02
+
+
+def grown_value(fcf_bn, growth, rate, shares_m, years=EXP_YEARS, terminal=EXP_TERMINAL):
+    """Per-share value: FCF grows at `growth` for `years`, then at `terminal` for ever, discounted at `rate`."""
+    if rate <= terminal:
+        raise ValueError('rate must exceed the terminal growth')
+    f, total = fcf_bn, 0.0
+    for t in range(1, years + 1):
+        f *= 1 + growth
+        total += f / (1 + rate) ** t
+    total += f * (1 + terminal) / (rate - terminal) / (1 + rate) ** years
+    return total * 1e9 / (shares_m * 1e6)
+
+
+def implied_growth(price, fcf_bn, rate, shares_m, years=EXP_YEARS, terminal=EXP_TERMINAL):
+    """The yearly growth over `years` at which grown_value equals the price (bisection, -50% to +100%)."""
+    lo, hi = -0.5, 1.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if grown_value(fcf_bn, mid, rate, shares_m, years, terminal) < price:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def expectations(f):
+    """Rows with values, the implied growth and the verdict against the trend rows (band +-2 points)."""
+    v, x = f['valuation'], f['valuation']['expectations']
+    base = next(s for s in v['scenarios'] if s['name'] == 'Base')
+    rate, shares = base['rate'], v['shares_m']
+    rows = [dict(r, fcf_bn=r.get('fcf_bn', base['fcf_bn']),
+                 value=grown_value(r.get('fcf_bn', base['fcf_bn']), r['growth'], rate, shares,
+                                  terminal=r.get('terminal', EXP_TERMINAL))) for r in x['rows']]
+    g = implied_growth(f['price'], base['fcf_bn'], rate, shares)
+    trends = [r['growth'] for r in rows if r.get('trend')]
+    verdict = None
+    if trends:
+        lo, hi = min(trends), max(trends)
+        verdict = 'low' if g < lo - EXP_BAND else 'high' if g > hi + EXP_BAND else 'within'
+    return dict(rows=rows, implied=g, rate=rate, base_fcf=base['fcf_bn'], verdict=verdict,
+                trend_lo=min(trends) if trends else None, trend_hi=max(trends) if trends else None)
+
+
+VERDICT = {'low': ('EXPECTATIONS BELOW TREND', 'green'), 'within': ('EXPECTATIONS WITHIN TREND', 'amber'),
+           'high': ('EXPECTATIONS ABOVE TREND', 'red')}
+
+
+def _gp(g):
+    return f'{g * 100:+.1f}%'.replace('+0.0%', '0.0%')
+
+
+def expectations_html(f, cur):
+    x = expectations(f)
+    body = ''.join(f'<tr class="{"base" if r.get("trend") else ""}"><td>{e(r["label"])}</td><td>{cur}{_bn(r["fcf_bn"])}B</td>'
+                   f'<td>{_gp(r["growth"])}</td><td class="v">{cur}{r["value"]:,.2f}</td></tr>' for r in x['rows']
+                   if not r.get('hide'))
+    head = '<tr><th>' + e(f['valuation']['expectations'].get('header', 'Case: 10 years, then 2.5%')) + '</th><th>FCF start</th><th>Growth/yr</th><th>' + e(f['currency']) + '/share</th></tr>'
+    implied = (f'Price {cur}{f["price"]:,.2f} implies {_gp(x["implied"])} FCF growth a year for 10 years '
+               f'from {cur}{_bn(x["base_fcf"])}B at {pct(x["rate"])}.')
+    line = ''
+    if x['verdict']:
+        text, tone = VERDICT[x['verdict']]
+        rng = _gp(x['trend_lo']) if _gp(x['trend_lo']) == _gp(x['trend_hi']) else \
+            f'{_gp(x["trend_lo"])} to {_gp(x["trend_hi"])}'
+        line = f'<div class="exp {tone}">{text}: implied {_gp(x["implied"])} vs trend {rng}</div>'
+    fx = f.get('fx_eur')
+    eur = ''
+    if fx and f['currency'] != 'EUR':
+        r = fx['per_eur']
+        txt = 'In euros (1 € = {:.4f} {}, {}): price €{:,.2f}'.format(r, f['currency'], fx['asof'], f['price'] / r)
+        eur = f'<div class="eur">{e(txt)}</div>'
+    note = f['valuation']['expectations'].get('note', '')
+    return (f'<table class="val">{head}{body}</table>{line}<div class="plain">{e(implied)}</div>{eur}'
+            f'<div class="small" style="margin-top:6px">{e(note)}</div>')
 
 
 def _bn(x):
@@ -158,7 +241,7 @@ header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left
 .res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
 .val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
 .val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
-.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.exp{font-weight:700;font-size:25px;margin:14px 0 2px}.exp.green{color:var(--green)}.exp.amber{color:var(--amber)}.exp.red{color:#b3261e}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
 .cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
 .col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
 .bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
@@ -241,6 +324,15 @@ def page(f, sig, *, built=None, blocker=None, index=None):
         eur = (f'En euros (1 € = {num(r, 4, lang)} {f["currency"]}, {f["fx_eur"]["asof"]}): Base {num(v["base"] / r, 2, lang)} €  •  '
                f'Compra ≤ {num(floor_cents(v["buy"] / r), 2, lang)} €  •  Compra fuerte ≤ {num(floor_cents(v["strong_buy"] / r), 2, lang)} €  •  '
                f'Precio {num(f["price"] / r, 2, lang)} €')
+    if f['valuation'].get('expectations'):
+        valbox = expectations_html(f, cur)
+    else:
+        valbox = (f'<table class="val"><tr><th>{t["scenario"]}</th><th>{t["fcf"]}</th><th>{t["rate"]}</th>'
+                  f'<th>{e(t["per_share"].format(cur=f["currency"]))}</th></tr>{scen}</table>'
+                  f'<div class="zones"{zstyle}><span>{t["buy"]} ≤ {cur}{num(v["buy"], 2, lang)}</span>'
+                  f'<span>{t["strong"]} ≤ {cur}{num(v["strong_buy"], 2, lang)}</span></div>'
+                  f'<div class="small">{t["zones_note"]}</div><div class="eur">{e(eur or "")}</div>'
+                  f'<div class="plain">{e(implied)}</div>')
     return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(f["name"])} {t["title"]}</title><style>{CSS}</style></head><body>
 <header><div><div class="crumb">{t["crumb"]} &nbsp;/&nbsp; {e(f["exchange"])}: {e(f["ticker"])} &nbsp;/&nbsp; {e(f["tag"])}</div>
 <h1>{e(f["name"])}</h1><div class="head">{e(f["headline"])}</div><div class="px">{e(f["price_line"])}</div></div>
@@ -250,11 +342,7 @@ def page(f, sig, *, built=None, blocker=None, index=None):
 <div class="grid">
 <div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">{e(f["results"]["title"])}</th><th></th><th>{t["yoy"]}</th></tr>{rows}</table>
 <div class="note">{e(f["results"].get("note", ""))}</div></div>
-<div class="box"><h3>{e(f["valuation"]["title"])}</h3><table class="val"><tr><th>{t["scenario"]}</th><th>{t["fcf"]}</th><th>{t["rate"]}</th><th>{e(t["per_share"].format(cur=f["currency"]))}</th></tr>{scen}</table>
-<div class="zones"{zstyle}><span>{t["buy"]} ≤ {cur}{num(v["buy"], 2, lang)}</span><span>{t["strong"]} ≤ {cur}{num(v["strong_buy"], 2, lang)}</span></div>
-<div class="small">{t["zones_note"]}</div>
-<div class="eur">{e(eur or "")}</div>
-<div class="plain">{e(implied)}</div>
+<div class="box"><h3>{e(f["valuation"]["title"])}</h3>{valbox}
 <div class="warn">{e(f["valuation"]["condition"])}</div></div>
 <div class="box low"><h3>{e(chart["title"])}</h3><div class="sub">{e(chart["subtitle"])}</div>{_bars(chart)}
 <div class="small" style="margin-top:{40 if chart.get("kind", "columns") == "columns" else 8}px;font-size:16px">{e(chart.get("note", ""))}</div></div>

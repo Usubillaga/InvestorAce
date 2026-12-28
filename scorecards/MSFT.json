@@ -2,16 +2,19 @@
  "ticker": "MSFT",
  "exchange": "NASDAQ",
  "currency": "USD",
- "tag": "Q1 FY2027 UPDATE",
+ "tag": "Q1 FY2027 / CONGRESS",
  "name": "Microsoft",
  "headline": "Cloud +30% and Azure +48%, but capex doubled and free cash flow fell 27%.",
- "price": 442.71,
- "price_line": "$442.71  •  Dec 10, 2026 (InvestorAce build)  |  Q1 FY2027 ended Sep 30",
+ "price": 466.63,
+ "price_line": "$466.63  \u2022  Dec 24, 2026 close  |  Q1 FY2027 ended Sep 30",
  "score": 5.7,
- "stage": {"value": 3, "asof": "Dec 11"},
+ "stage": {
+  "value": 2,
+  "asof": "Dec 24"
+ },
  "fx_eur": {
-  "per_eur": 1.0756,
-  "asof": "Dec 10"
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
  },
  "results": {
   "title": "Q1 RESULTS",
@@ -49,14 +52,14 @@
    {
     "metric": "Free cash flow",
     "value": "$18.6B",
-    "change": "−27%",
+    "change": "\u221227%",
     "tone": "neg"
    }
   ],
-  "note": "Capex $39.4B vs. $19.4B. Commercial remaining performance obligation +73% to $677B. Windows OEM and devices −22%."
+  "note": "Capex $39.4B vs. $19.4B. Commercial remaining performance obligation +73% to $677B. Windows OEM and devices \u221222%."
  },
  "valuation": {
-  "title": "NORMALIZED CASH VALUATION",
+  "title": "WHAT THE PRICE EXPECTS",
   "shares_m": 7446,
   "scenarios": [
    {
@@ -75,7 +78,27 @@
     "rate": 0.07
    }
   ],
-  "condition": "Base ≈$70B: Q1 FCF pace ($74.5B) less $12.5B stock pay, plus some capex easing. No growth."
+  "condition": "Base $70B assumes capex eases from the FY2026 peak. From FY2026 actual FCF ($54.6B) the price implies +16.9% a year (derived).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "FCF trend (3-yr avg, FY19\u201321 \u2192 FY24\u201326)",
+     "growth": 0.075,
+     "trend": true
+    },
+    {
+     "label": "Revenue trend (FY21 \u2192 FY26)",
+     "growth": 0.146,
+     "trend": true
+    }
+   ],
+   "note": "Trend FCF is after capex and stock pay: $41.2B \u2192 $59.2B (3-year averages). FY2026 actual $54.6B; capex $115.9B held it back."
+  }
  },
  "chart": {
   "title": "CASH FLOW QUALITY",
@@ -88,12 +111,12 @@
     "text": "$58.0B"
    },
    {
-    "label": "Less capex",
+    "label": "FCF after capex",
     "value": 18.633,
     "text": "$18.6B"
    },
    {
-    "label": "Less stock compensation",
+    "label": "FCF after stock pay",
     "value": 15.499,
     "text": "$15.5B",
     "highlight": true
@@ -102,15 +125,16 @@
   "note": "Q1 returned $10.2B in dividends and buybacks."
  },
  "watch": {
-  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
   "lines": [
-   "Guide  •  Given on the call only; the release has no outlook.",
-   "Balance  •  Debt $35.5B vs. cash and short-term investments $64.5B (Sep 30).",
-   "Risk  •  AI capex payback; capex now takes two-thirds of operating cash.",
-   "Watch  •  Azure growth vs. capacity spending, OpenAI stake swings."
+   "Congress buys (flag)  \u2022  Gottheimer, joint (Nov 11, $50K\u2013100K) and McGuire, spouse (Nov 20, $1K\u201315K); public Dec 15.",
+   "Congress sells (flag)  \u2022  Keating (Nov 6, $15K\u201350K) and Boozman, joint (Nov 10, $1K\u201315K); public Dec 22.",
+   "Traded  \u2022  171 trades by 43 members in 2025\u201326, 84 buys / 87 sells (stocks, managed accounts excluded).",
+   "Guide  \u2022  Given on the call only; the release has no outlook.",
+   "Balance  \u2022  Debt $35.5B vs. cash and short-term investments $64.5B (Sep 30)."
   ]
  },
- "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 7,446M Q1 diluted shares; no growth. Scenarios are normalized estimates, not reported cash.",
- "sources": "Microsoft Q1 FY2027 release and financial statements (8-K EX-99.1, Oct 28, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
- "notes": "Free cash flow = operating cash flow less additions to property and equipment; finance leases not deducted. Debt adds long-term debt and current portion."
+ "footnote": "Growth cases: Base FCF grows for 10 years, then 2.5% a year, discounted at 7.5%, \u00f7 7,446M Q1 diluted shares. Trends from 10-K FY2019\u2013FY2026. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Microsoft Q1 FY2027 release and financial statements (8-K EX-99.1, Oct 28, 2026), 10-Ks FY2017, FY2020, FY2023, FY2026; House Clerk and Senate PTRs (Congress tracker, Dec 24); TradingView close and FX (Dec 24).",
+ "notes": "Free cash flow = operating cash flow less additions to property and equipment; finance leases not deducted. Debt adds long-term debt and current portion. Dec 26 update: price, stage, Congress lines, and the valuation box now shows the growth the price implies against the 10-K trend instead of no-growth Buy zones (owner decision, not tested in advance)."
 }

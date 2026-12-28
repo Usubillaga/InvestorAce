@@ -5,16 +5,16 @@
  "tag": "Q3 FY2027 / CONGRESS",
  "name": "NVIDIA",
  "headline": "Cash doubled in a year. In November Congress bought and sold it at the same time.",
- "price": 140.81,
- "price_line": "$140.81 Dec 23 close  •  Q3 reported Nov 17  •  Q3 ended Oct 25",
+ "price": 141.83,
+ "price_line": "$141.83  •  Dec 24, 2026 close  |  Q3 FY2027 ended Oct 25",
  "score": 6.4,
  "stage": {
   "value": 4,
-  "asof": "Dec 18"
+  "asof": "Dec 24"
  },
  "fx_eur": {
-  "per_eur": 1.06963,
-  "asof": "Dec 23"
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
  },
  "results": {
   "title": "Q3 RESULTS",
@@ -65,7 +65,7 @@
   "note": "Q4 guide assumes no Data Center compute revenue from China."
  },
  "valuation": {
-  "title": "NORMALIZED CASH VALUATION",
+  "title": "WHAT THE PRICE EXPECTS",
   "shares_m": 24186,
   "scenarios": [
    {
@@ -84,7 +84,37 @@
     "rate": 0.09
    }
   ],
-  "condition": "No-growth value is far below the price: buying it is a bet that growth runs for years."
+  "condition": "Base $121.9B = normalized FCF after stock pay. From TTM FCF ($141B) at 8.5% the price implies only +7.0% a year (study, Dec 26).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "+10% a year",
+     "growth": 0.1
+    },
+    {
+     "label": "+20% a year",
+     "growth": 0.2
+    },
+    {
+     "label": "FCF trend (3-yr avg, FY19–21 → FY24–26)",
+     "growth": 0.713,
+     "trend": true,
+     "hide": true
+    },
+    {
+     "label": "Revenue trend (FY21 → FY26)",
+     "growth": 0.669,
+     "trend": true,
+     "hide": true
+    }
+   ],
+   "note": "Own trend: FCF +71.3% and revenue +66.9% a year (10-K, boom years; at +71% for 10 years the value would be ≈$6,900). The price asks for a fraction of that."
+  }
  },
  "chart": {
   "title": "CASH FLOW QUALITY",
@@ -119,7 +149,7 @@
    "Q4 guide  •  revenue $130B ±3%, gross margin 71–72%; watch China, customer capex, the $44B stakes."
   ]
  },
- "footnote": "¹ Operating cash flow less capex, principal payments and stock compensation. Base 121.9B = (Q2 + Q3 FCF) × 2 − Q3 SBC × 4; Bull = Q3 × 4. Value = FCF ÷ equity discount rate ÷ 24,186M diluted shares; no growth.",
- "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), House Clerk and Senate eFD PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 23).",
- "notes": "Independent score 6.4 (unchanged; Congress trades do not move it): exceptional growth, margins and cash, against a price that implies ~$314B of no-growth FCF (2.6x the Base), a guided 3-4 pp gross margin step-down, debt up ~$24B since January and $44B of equity stakes. Q2 FY27 FCF 21,341 from the same release."
+ "footnote": "Growth cases: Base FCF grows for 10 years, then 2.5% a year, discounted at 10%, ÷ 24,186M diluted shares. Trends from SEC 10-K data. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "NVIDIA Q3 FY2027 release (8-K EX-99.1, Nov 17, 2026), House Clerk and Senate eFD PTRs (Congress tracker, Dec 24), TradingView weekly closes and FX (Dec 24).",
+ "notes": "Independent score 6.4 (unchanged; Congress trades do not move it): exceptional growth, margins and cash, against a price that implies ~$314B of no-growth FCF (2.6x the Base), a guided 3-4 pp gross margin step-down, debt up ~$24B since January and $44B of equity stakes. Q2 FY27 FCF 21,341 from the same release. Dec 26: valuation box shows the growth the price implies against the 10-K trend instead of no-growth Buy zones (owner decision, not tested in advance)."
 }
