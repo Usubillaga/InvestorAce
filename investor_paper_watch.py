@@ -57,9 +57,19 @@ def load(urls):
     return t
 
 
+def with_new_listings(t, prices):
+    """Prices plus, for a stock too young to have a row in the quarter before (SpaceX, listed June 2026), the price in the
+    list itself; without it an increase in such a stock cannot be measured and was left out."""
+    before = t[(t['period'] < t['period'].max()) & (t['shares'] > 0)].dropna(subset=['t'])
+    g = before.assign(close=before['value'] / before['shares']).groupby(['t', 'period'], as_index=False)['close'].median()
+    have = set(zip(prices['t'], prices['period']))
+    g = g[[k not in have for k in zip(g['t'], g['period'])]].assign(liquid=False)
+    return pd.concat([prices, g], ignore_index=True)
+
+
 def pick(t, prices):
     """The purchases of the newest quarter: [{ticker, who: {investor: {weight, grew}}, avg, gain}]."""
-    b = iv.purchases(t, prices)
+    b = iv.purchases(t, with_new_listings(t, prices))
     b = b[(b['period'] == t['period'].max()) & b['who'].isin(FOLLOW)]
     px = prices[prices['liquid'] & (prices['period'] == t['period'].max())].set_index('t')
     out = []

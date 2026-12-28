@@ -58,6 +58,16 @@ class WatchTest(unittest.TestCase):
         self.assertIn('0 of 8 needed', w.README.read_text())
         json.loads(w.LOG.read_text())
 
+    def test_an_increase_in_a_newly_listed_stock_counts(self):
+        cik = iv.NAMED[w.FOLLOW[1]][0]
+        t = pd.DataFrame([{'cik': cik, 'period': q, 'cusip': 'N', 'value': 100. * n, 'shares': float(n), 't': 'N'}
+                          for q, n in zip(Q, (10, 170))])
+        f = frame(n=140)                                   # listed in June: no row for the second quarter
+        rows = iv.quarter_rows('N', f, frame(), Q)
+        self.assertEqual([r['period'] for r in rows], Q[1:])
+        e, = w.pick(t, pd.DataFrame(rows))
+        self.assertAlmostEqual(e['who'][w.FOLLOW[1]]['grew'], 16)
+
     def test_missing_prices_are_not_a_basket(self):
         with self.assertRaises(SystemExit):
             w.run(date(2026, 12, 28), lambda: ['u0', 'u1'], lists, lambda t, s: {k: frame() for k in t if k in ('^GSPC', 'A')})
