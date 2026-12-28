@@ -47,3 +47,10 @@ def test_scanner_signals_in_stage_1_and_2_reach_the_digest():
                         {**e, 'ticker': 'OLD', 'stage': 2, 'reaction_day': '2026-11-02'}]}
     s, = w.signals(None, None, '2026-12-20', both)
     assert s['ticker'] == 'ACM' and s['source'] == 'Insiders + PEAD' and s['price'] == 90.0
+
+
+def test_followed_investors_reach_the_digest():
+    b = {'period': '2026-09-30', 'picked': '2026-12-28', 'stocks': [
+        {'ticker': 'STX', 'who': {'Druckenmiller (Duquesne)': {'weight': 0.076, 'grew': 1.8}}, 'avg': 100.0, 'gain': -0.3}]}
+    s, = w.signals(None, None, '2026-12-26', None, {'baskets': [b, {**b, 'picked': '2026-11-01'}]})
+    assert s['source'] == 'Followed investor' and abs(s['price'] - 70) < 1e-9 and s['detail'] == 'Druckenmiller (+180%, 7.6%)'

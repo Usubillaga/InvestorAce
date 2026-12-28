@@ -1,7 +1,7 @@
 name: investor-paper-watch
 
-# Famous-investor paper watch (investor_paper_watch.py): once a week, after the Friday close, a new SEC Form 13F data
-# set becomes a basket of the 10 stocks most bought by 30 well-known investors, and the outcomes of the open baskets are
+# Followed-investor paper watch (investor_paper_watch.py): once a week, after the Friday close, a new SEC Form 13F data
+# set becomes a basket of what Druckenmiller, Tepper and Hohn bought, and the outcomes of the open baskets are
 # filled in (63, 126, 252 sessions). Log only, never an order (owner, 28 Dec 2026). Needs the SEC_USER_AGENT secret.
 # A push that changes the watch runs it on that branch once, so a change is seen working before it is merged.
 on:

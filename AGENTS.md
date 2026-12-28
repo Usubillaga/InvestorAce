@@ -50,3 +50,9 @@ Implementation rationale and validation cases are in
   with 2.5), so a report names its bar, and results judged after the change
   say so. Finished reports and running paper watches keep the bar they were
   started with. The bar alone changes no weight or label of the model.
+- Followed investors (owner's decision, 28 Dec 2026, not tested in advance and
+  taken after the results of `investor_each_study.py` were known): purchases by
+  Druckenmiller, Tepper and Hohn, and no other famous investor, are a signal.
+  They mark stocks in `investor-paper/` and the weekly digest and change no
+  score, label or weight. 3 of 21 investors passed at t >= 1.5; luck alone gives
+  1.0 on average and up to 4 in 95% of draws.

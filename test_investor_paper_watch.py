@@ -8,6 +8,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
+import investor_buys_study as iv
 import investor_paper_watch as w
 
 Q = [pd.Timestamp('2026-06-30'), pd.Timestamp('2026-09-30')]
@@ -21,11 +22,12 @@ def frame(last=100.0, n=320):
 
 
 def lists(urls=None):
-    """Two famous managers buy A-F; F has run away since; only one buys G."""
+    """Druckenmiller buys A-F, Tepper A and G, Buffett (not followed) H; everybody keeps Z."""
     rows = []
-    for cik, extra in ((1067983, []), (1656456, ['G'])):
-        rows.append({'cik': cik, 'period': Q[0], 'cusip': 'Z', 'value': 1e4, 'shares': 100., 't': 'Z'})
-        rows += [{'cik': cik, 'period': Q[1], 'cusip': k, 'value': 1e4, 'shares': 100., 't': k} for k in ['A', 'B', 'C', 'D', 'E', 'F'] + extra]
+    for name, buys in ((w.FOLLOW[0], 'ABCDEF'), (w.FOLLOW[1], 'AG'), ('Buffett (Berkshire)', 'H')):
+        cik = iv.NAMED[name][0]
+        for q, held in ((Q[0], 'Z'), (Q[1], 'Z' + buys)):
+            rows += [{'cik': cik, 'period': q, 'cusip': k, 'value': 1e4, 'shares': 100., 't': k} for k in held]
     return pd.DataFrame(rows)
 
 
@@ -46,7 +48,8 @@ class WatchTest(unittest.TestCase):
 
     def test_picks_once_and_enters_at_the_next_open(self):
         log = self.run_watch('2026-12-28')
-        self.assertEqual([e['ticker'] for e in log['baskets'][0]['stocks']], list('ABCDE'))
+        self.assertEqual([e['ticker'] for e in log['baskets'][0]['stocks']], list('AGBCDEF'))
+        self.assertEqual(set(log['baskets'][0]['stocks'][0]['who']), set(w.FOLLOW[:2]))
         self.assertEqual(log['baskets'][0]['stocks'][0]['entry_date'], '2026-12-29')
         log = self.run_watch('2027-01-04', load=mock.Mock(side_effect=AssertionError('same data set read again')))
         self.assertEqual(len(log['baskets']), 1)
@@ -62,11 +65,16 @@ class WatchTest(unittest.TestCase):
 
     def test_verdict(self):
         def basket(x):
-            return {'stocks': [{'outcomes': {'126': x}}]}
+            return {'stocks': [{'who': {w.FOLLOW[0]: {}}, 'outcomes': {'126': x}}]}
         v = w.verdict([basket(0.05 + i / 100) for i in range(8)])
         self.assertTrue(v['passes'])
         self.assertNotIn('passes', w.verdict([basket(0.05)] * 7))
         self.assertFalse(w.verdict([basket(x) for x in (.1, -.1) * 4])['passes'])
+
+    def test_each_investor_counts_the_same(self):
+        d, t = w.FOLLOW[:2]
+        b = {'stocks': [{'who': {d: {}}, 'outcomes': {'126': 0.0}}] * 9 + [{'who': {t: {}}, 'outcomes': {'126': 0.1}}]}
+        self.assertAlmostEqual(w.verdict([b])['mean'], 0.05)
 
 
 if __name__ == '__main__':

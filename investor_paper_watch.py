@@ -1,17 +1,20 @@
-"""Famous-investor paper watch: a forward log of the 10 stocks most bought by the 30 investors of investor_buys_study.py
-(owner, 28 Dec 2026: yes, with t >= 1.5 as the bar).
+"""Followed-investor rule and its paper watch: purchases by Druckenmiller, Tepper and Hohn, and by nobody else
+(owner's decision, 28 Dec 2026: "in the model's rule follow only Druckenmiller, Tepper and Hohn, who passed").
 
-Why only a log: with the bar fixed before the study (t >= 2.5) this group failed (+2.8% vs the S&P 500 after 126
-sessions, t 1.8; +6.4% after 252, t 2.3). The owner lowered the bar to t >= 1.5 AFTER seeing that, and the 30 names were
-picked with hindsight, so only days after 28 Dec 2026 can tell. Paper only: never an order, no rule in InvestorAce
-reads this.
+Why these three: in investor_each_study.py they are the 3 of 21 investors with enough quarters that beat the S&P 500
+after 126 and 252 sessions with t >= 1.5 (owner's bar) in both halves. Why it is still on paper: they were chosen AFTER
+seeing that result, luck alone gives 1 of 21 on average and up to 4 in 95% of draws, and in the same study the best before
+2020 were not better afterwards (rank correlation -0.11). Only days after 28 Dec 2026 can tell. The rule marks stocks
+(this log and weekly_digest.py); it changes no score, label or weight and is never an order.
 
-Every week: if the SEC has published a new Form 13F data set with a new quarter, the 10 stocks bought by most of the 30
-(at least 2 buyers; ties: larger summed share of the lists), less than 10% above the average price of the quarter in
-which they bought, NYSE/Nasdaq, $5+, $10M+ a day, become one basket, entered at the next open. Difference from the study:
-the data set comes out some weeks after the 47 days the study waits; the first basket (30 Sep 2026) starts on 29 Dec 2026.
-Outcomes: excess vs the S&P 500 at 63, 126 and 252 sessions. Fixed now, judged once 8 baskets have 126 sessions: mean
-basket excess above zero with t >= 1.5.
+Rule, as in the study: every new position or increase of 10%+ in shares, at least 0.5% of the investor's list, NYSE/Nasdaq,
+$5+, $10M+ a day. Every week: a new SEC Form 13F data set with a new quarter becomes one basket, entered at the next
+open. Difference from the study: the data set comes out weeks after the filing day the study enters on; the first basket
+(30 Sep 2026) starts on 29 Dec 2026. Outcomes: excess vs the S&P 500 at 63, 126 and 252 sessions; a basket is the mean of
+the investors' means. Fixed now, judged once 8 baskets have 126 sessions: mean above zero with t >= 1.5.
+
+It replaces the basket of the 10 stocks most bought by 30 famous investors, picked earlier on 28 Dec 2026 and dropped the
+same day, before its entry, so no result was discarded.
 """
 import json
 import math
@@ -28,7 +31,8 @@ import pead_paper_watch as pw
 
 DIR = Path(__file__).resolve().parent / 'investor-paper'
 LOG, README = DIR / 'log.json', DIR / 'README.md'
-HORIZONS, JUDGE, NEEDED, T_PASS, MAX_GAIN = (63, 126, 252), 126, 8, 1.5, 0.10
+FOLLOW = ('Druckenmiller (Duquesne)', 'Tepper (Appaloosa)', 'Hohn (TCI)')
+HORIZONS, JUDGE, NEEDED, T_PASS = (63, 126, 252), 126, 8, 1.5
 
 
 def last_sets(n=2):
@@ -37,7 +41,7 @@ def last_sets(n=2):
 
 
 def load(urls):
-    ciks = {c for v in iv.NAMED.values() for c in v}
+    ciks = {c for n in FOLLOW for c in iv.NAMED[n]}
     parts = []
     for u in urls:
         t = iv.lists(iv._get(u))
@@ -54,13 +58,16 @@ def load(urls):
 
 
 def pick(t, prices):
-    """The basket of the newest quarter: [{ticker, buyers, who, avg, gain}]."""
+    """The purchases of the newest quarter: [{ticker, who: {investor: {weight, grew}}, avg, gain}]."""
     b = iv.purchases(t, prices)
-    b = b[(b['period'] == t['period'].max()) & b['who'].isin(iv.NAMED)]
-    g = iv.most(b).merge(prices[prices['liquid']], on=['period', 't'])
-    g = g[g['now'] <= MAX_GAIN].head(iv.TOP)
-    return [{'ticker': r.t, 'buyers': int(r.buyers), 'who': sorted(b.loc[b['t'] == r.t, 'who']), 'avg': float(r.avg),
-             'gain': float(r.now)} for r in g.itertuples()]
+    b = b[(b['period'] == t['period'].max()) & b['who'].isin(FOLLOW)]
+    px = prices[prices['liquid'] & (prices['period'] == t['period'].max())].set_index('t')
+    out = []
+    for k, g in b[b['t'].isin(px.index)].groupby('t'):
+        out.append({'ticker': k, 'who': {r.who: {'weight': float(r.weight), 'grew': None if math.isinf(r.grew) else
+                                                 float(r.grew - 1)} for r in g.itertuples()},
+                    'avg': float(px.at[k, 'avg']), 'gain': float(px.at[k, 'now'])})
+    return sorted(out, key=lambda e: (-len(e['who']), -sum(x['weight'] for x in e['who'].values())))
 
 
 def update(e, picked, f, idx):
@@ -83,8 +90,10 @@ def update(e, picked, f, idx):
 def verdict(baskets, h=JUDGE):
     x = []
     for b in baskets:
-        v = [e['outcomes'][str(h)] for e in b['stocks'] if str(h) in e.get('outcomes', {})]
-        if v and len(v) >= len(b['stocks']) / 2:
+        done = [e for e in b['stocks'] if str(h) in e.get('outcomes', {})]
+        if done and len(done) >= len(b['stocks']) / 2:
+            v = [[e['outcomes'][str(h)] for e in done if w in e['who']] for w in FOLLOW]
+            v = [sum(k) / len(k) for k in v if k]
             x.append(sum(v) / len(v))
     r = {'matured': len(x), 'needed': NEEDED}
     if x:
@@ -97,25 +106,31 @@ def verdict(baskets, h=JUDGE):
     return r
 
 
+def who_text(who):
+    return ', '.join(f'{w.split(" (")[0]} ({"new" if x["grew"] is None else format(x["grew"] * 100, "+.0f") + "%"}, '
+                     f'{x["weight"] * 100:.1f}%)' for w, x in who.items())
+
+
 def readme(log):
     v = log['verdict']
-    L = ['# InvestorAce™ — famous-investor paper watch', '',
-         'The 10 stocks most bought by 30 well-known investors (Form 13F), less than 10% above their average price of the '
-         'quarter (investor_paper_watch.py). Paper only, never an order. Excess = return minus the S&P 500 from the entry open.',
+    L = ['# InvestorAce™ — followed-investor paper watch', '',
+         'Purchases by Druckenmiller, Tepper and Hohn only (Form 13F; owner\'s decision of 28 Dec 2026, after '
+         'backtests/investor_each.md). Marks stocks; changes no score or label; paper only, never an order '
+         '(investor_paper_watch.py). Excess = return minus the S&P 500 from the entry open.',
          '', f'Updated {log["updated"]}. Baskets with {JUDGE} sessions: {v["matured"]} of {v["needed"]} needed (mean > 0, '
          f't ≥ {T_PASS}, the owner\'s bar of 28 Dec 2026)'
          + (f'; mean {v["mean"] * 100:+.1f}%' if 'mean' in v else '')
          + (f' — **{"passes" if v["passes"] else "does not pass"}**' if 'passes' in v else '') + '.', '']
     for b in reversed(log['baskets']):
         L += [f'## Lists of {b["period"]}, picked {b["picked"]}', '',
-              '| Stock | Buyers | Who | Quarter average | Gain at the pick | Entry | Latest excess | 63 d | 126 d | 252 d |',
-              '|---|---:|---|---:|---:|---|---:|---:|---:|---:|']
+              '| Stock | Who (purchase, share of the list) | Quarter average | Gain at the pick | Entry | Latest excess | 63 d | 126 d | 252 d |',
+              '|---|---|---:|---:|---|---:|---:|---:|---:|']
         for e in b['stocks']:
             o = e.get('outcomes', {})
             cells = [f'{o[str(h)] * 100:+.1f}%' if str(h) in o else '' for h in HORIZONS]
             entry = f'{e["entry_date"]} {e["entry_open"]:.2f}' if 'entry_date' in e else 'next open'
             lat = f'{e["latest"]["excess"] * 100:+.1f}%' if 'latest' in e else ''
-            L.append(f'| {e["ticker"]} | {e["buyers"]} | {", ".join(e["who"])} | {e["avg"]:.2f} | {e["gain"] * 100:+.1f}% | '
+            L.append(f'| {e["ticker"]} | {who_text(e["who"])} | {e["avg"]:.2f} | {e["gain"] * 100:+.1f}% | '
                      f'{entry} | {lat} | {" | ".join(cells)} |')
         L.append('')
     return '\n'.join(L)
