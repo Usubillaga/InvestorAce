@@ -66,8 +66,15 @@ def alert(risk, previous):
              'far': bool(row.get('far')), 'new': t not in prev} for r, t, row in rows]
 
 
-def signals(pead, insider, since):
+def signals(pead, insider, since, both=None):
     out = []
+    for e in (both or {}).get('entries', []):              # weekly scanner, stages 1 and 2 (pead_insider_watch.py)
+        if e.get('reaction_day', '') >= since and e.get('stage') in (1, 2):
+            out.append({'ticker': e['ticker'], 'source': 'Insiders + PEAD', 'filed': e['reaction_day'],
+                        'stage': e['stage'], 'detail': f'reaction {e["react"] * 100:+.1f}%, ${e["value"] / 1e3:,.0f}k bought',
+                        'group': 'S&P 500 member' if e.get('member') else 'not in S&P 500',
+                        'price': (e.get('latest') or {}).get('close') or e.get('close_r'),
+                        'excess': (e.get('latest') or {}).get('excess')})
     for e in (pead or {}).get('entries', []):
         if e.get('filing', '') >= since:
             out.append({'ticker': e['ticker'], 'source': 'PEAD', 'filed': e['filing'], 'stage': e.get('stage'),
@@ -111,6 +118,7 @@ def report(today, risk, flagged, sigs, card, sub_week):
     lines += ['', f'## Signals logged in the last {WINDOW_DAYS} days', '',
               'From the PEAD and insider paper watches. PEAD passed 1 of 9 tests (20 sessions, never-in-S&P stage 2); '
               'insider purchases did not pass in the S&P 500 group and the NYSE result was found after the fact. '
+              'Insiders + PEAD above the 36-month SMA (weekly scanner, stages 1 and 2) did not pass its backtest. '
               'Each is judged forward in its paper log.', '',
               '| Stock | Signal | Filed | Group | Detail | Weekly stage | Crash risk | Latest vs S&P 500 | Card Buy | Price vs Buy |',
               '|---|---|---|---|---|---:|---:|---:|---:|---:|']
@@ -124,7 +132,7 @@ def report(today, risk, flagged, sigs, card, sub_week):
     if not sigs:
         lines.append('| none | | | | | | | | | |')
     lines += ['', 'Sources: risk-view/substages.json (weekly Yahoo bars), backtests/substage.json, pead-paper/log.json, '
-              'insider-paper/log.json (SEC EDGAR), scorecards/*.json (Buy = 20% below the card\'s Base value).', '',
+              'insider-paper/log.json, pead-insider/log.json (SEC EDGAR), scorecards/*.json (Buy = 20% below the card\'s Base value).', '',
               'InvestorAce™ · personal research, not investment advice.', '']
     return '\n'.join(lines)
 
@@ -137,7 +145,8 @@ def run(today=None, root=ROOT, out=None):
     state = _load(out / 'state.json', {})
     flagged = alert(risk, state.get('flagged'))
     since = (today - timedelta(days=WINDOW_DAYS)).isoformat()
-    sigs = signals(_load(root / 'pead-paper' / 'log.json'), _load(root / 'insider-paper' / 'log.json'), since)
+    sigs = signals(_load(root / 'pead-paper' / 'log.json'), _load(root / 'insider-paper' / 'log.json'), since,
+                   _load(root / 'pead-insider' / 'log.json'))
     text = report(today.isoformat(), risk, flagged, sigs, cards(root / 'scorecards'), sub.get('week', '—'))
     out.mkdir(exist_ok=True)
     (out / f'{today.isoformat()}.md').write_text(text, encoding='utf-8')

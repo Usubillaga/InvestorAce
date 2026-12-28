@@ -39,3 +39,11 @@ def test_run(tmp_path):
     assert (tmp_path / 'weekly-digest' / 'latest.md').exists()
     _, flagged2, _ = w.run(today=date(2027, 1, 3), root=tmp_path)
     assert not flagged2[0]['new']
+
+
+def test_scanner_signals_in_stage_1_and_2_reach_the_digest():
+    e = {'ticker': 'ACM', 'reaction_day': '2026-12-24', 'react': 0.12, 'value': 1e5, 'member': True, 'close_r': 90.0}
+    both = {'entries': [{**e, 'stage': 1}, {**e, 'ticker': 'LATE', 'stage': 4},
+                        {**e, 'ticker': 'OLD', 'stage': 2, 'reaction_day': '2026-11-02'}]}
+    s, = w.signals(None, None, '2026-12-20', both)
+    assert s['ticker'] == 'ACM' and s['source'] == 'Insiders + PEAD' and s['price'] == 90.0
