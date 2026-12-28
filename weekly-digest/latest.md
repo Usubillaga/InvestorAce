@@ -1,4 +1,4 @@
-# InvestorAce™ weekly digest — 2026-12-27
+# InvestorAce™ weekly digest — 2026-12-28
 
 Information only, not a buy or sell list. Nothing here is an order or changes a model label.
 
@@ -60,7 +60,7 @@ Information only, not a buy or sell list. Nothing here is an order or changes a 
 
 ## Signals logged in the last 7 days
 
-From the PEAD and insider paper watches. PEAD passed 1 of 9 tests (20 sessions, never-in-S&P stage 2); insider purchases did not pass in the S&P 500 group and the NYSE result was found after the fact. Each is judged forward in its paper log.
+From the PEAD and insider paper watches. PEAD passed 1 of 9 tests (20 sessions, never-in-S&P stage 2); insider purchases did not pass in the S&P 500 group and the NYSE result was found after the fact. Insiders + PEAD above the 36-month SMA (weekly scanner, stages 1 and 2) did not pass its backtest. Each is judged forward in its paper log.
 
 | Stock | Signal | Filed | Group | Detail | Weekly stage | Crash risk | Latest vs S&P 500 | Card Buy | Price vs Buy |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
@@ -86,6 +86,6 @@ From the PEAD and insider paper watches. PEAD passed 1 of 9 tests (20 sessions, 
 | BBT | Insider | 2026-12-21 | NYSE | $0.05M, 2 insider(s) | 4 |  | -0.3% |  |  |
 | ANGX | Insider | 2026-12-21 | NYSE | $0.84M, 1 insider(s) | 2 |  | -5.9% |  |  |
 
-Sources: risk-view/substages.json (weekly Yahoo bars), backtests/substage.json, pead-paper/log.json, insider-paper/log.json (SEC EDGAR), scorecards/*.json (Buy = 20% below the card's Base value).
+Sources: risk-view/substages.json (weekly Yahoo bars), backtests/substage.json, pead-paper/log.json, insider-paper/log.json, pead-insider/log.json (SEC EDGAR), scorecards/*.json (Buy = 20% below the card's Base value).
 
 InvestorAce™ · personal research, not investment advice.
