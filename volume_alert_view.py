@@ -1,9 +1,12 @@
 """The daily alert in three languages (owner, 28 Dec 2026), from the data of volume_day_alert.py: the orange tab of the
-dashboard (panels) and the GitHub comment and file of the day (markdown: Spanish open, German and English folded). Display only: the lists, limits and figures are those of the alert."""
+dashboard (panels) and the GitHub comment and file of the day (markdown: Spanish open, German and English folded).
+Standard library only: some workflows that build the site have no numpy. Display only: the lists, limits and figures are those of the alert."""
 from html import escape
 
-import volume_day_alert as va
-from volume_day_card import CROWDED
+CROWDED = 1.5                 # median volume ratio from which a session says little about one stock
+LOW, HIGH = 2.0, 3.0          # volume_day_study.py
+OVERSOLD, OVERBOUGHT = 30.0, 70.0      # volume_day_direction_study.py
+GROUPS = ('spx', 'nyse')      # S&P 500 members on any exchange; other NYSE companies
 
 ROWS = 25
 NAMES = {'es': 'Español', 'de': 'Deutsch', 'en': 'English'}
@@ -64,16 +67,33 @@ def date_text(s, lang):
     return f'{month} {day}, {s[:4]}' if lang == 'en' else f'{day}. {month} {s[:4]}' if lang == 'de' else f'{day} {month} {s[:4]}'
 
 
+def overbought(r):
+    return r['sigma'] is not None and r['rsi'] is not None and r['sigma'] >= 2 and r['rsi'] >= OVERBOUGHT
+
+
+def oversold(r):
+    return r['sigma'] is not None and r['rsi'] is not None and r['sigma'] <= -2 and r['rsi'] <= OVERSOLD
+
+
+def lists(rows):
+    rows = sorted(rows, key=lambda r: -r['dollar'])
+    out = {('over', None): [r for r in rows if overbought(r)]}
+    for side, sign in (('buy', 1), ('sell', -1)):
+        for g in GROUPS:
+            out[side, g] = [r for r in rows if r['group'] == g and r['ratio'] >= LOW and sign * r['move'] > 0]
+    return out
+
+
 def cells(r, w, lang):
-    notes = [w['notes'][k] for k, yes in (('over', va.overbought(r)), ('under', va.oversold(r)),
-                                          ('big', r['ratio'] > 3 and r['move'] > 0)) if yes]
+    notes = [w['notes'][k] for k, yes in (('over', overbought(r)), ('under', oversold(r)),
+                                          ('big', r['ratio'] > HIGH and r['move'] > 0)) if yes]
     return (percent(r['move'], lang), number(r['ratio'], lang) + '×', signed(r['sigma'], lang, 'σ'),
             '—' if r['rsi'] is None else number(r['rsi'], lang, 0), str(r['stage'] or w['unknown']), ', '.join(notes))
 
 
 def sections(d, w):
     """(title, condition, rows, kind) of the five lists."""
-    q = va.lists(d['rows'])
+    q = lists(d['rows'])
     out = [(w['over'], w['overs'], q['over', None], 'over')]
     for side, way in (('buy', 'up'), ('sell', 'down')):
         out += [(f'{w[side]} · {place}', w['vol'].format(way=w[way]), q[side, g], side)

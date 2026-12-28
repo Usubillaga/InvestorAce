@@ -28,13 +28,13 @@ import sigma_move_study as sm
 import volume_day_direction_study as dd
 import volume_day_signals as vs
 import volume_day_study as vd
+from volume_alert_view import markdown, overbought
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'volume-alert'
 MESSAGE = ROOT / 'alert-message.txt'
 ROWS = 12                    # rows per table in the message; the file of the day has all
 MIN_SHARE = 0.7              # share of the stocks that must have the session's prices, else no alert is written
-GROUPS = ('spx', 'nyse')     # S&P 500 members on any exchange; other NYSE companies
 
 
 def fetch_sec():
@@ -64,23 +64,6 @@ def reading(f):
     row = {'ratio': v[-1] / avg, 'move': c[-1] / c[-2] - 1, 'rsi': float(dd.rsi(c)[-1]), 'sigma': float(sm.zscore(c)[-1]),
            'close': c[-1], 'dollar': dollar}
     return {k: float(x) if math.isfinite(x) else None for k, x in row.items()}
-
-
-def overbought(r):
-    return r['sigma'] is not None and r['rsi'] is not None and r['sigma'] >= 2 and r['rsi'] >= dd.OVERBOUGHT
-
-
-def oversold(r):
-    return r['sigma'] is not None and r['rsi'] is not None and r['sigma'] <= -2 and r['rsi'] <= dd.OVERSOLD
-
-
-def lists(rows):
-    rows = sorted(rows, key=lambda r: -r['dollar'])
-    out = {('over', None): [r for r in rows if overbought(r)]}
-    for side, sign in (('buy', 1), ('sell', -1)):
-        for g in GROUPS:
-            out[side, g] = [r for r in rows if r['group'] == g and r['ratio'] >= vd.LOW and sign * r['move'] > 0]
-    return out
 
 
 def scan(uni, end, fetch=vs.fetch_recent):
@@ -113,7 +96,6 @@ def scan(uni, end, fetch=vs.fetch_recent):
 
 def main(now=None):
     import panic_backtest as pb
-    from volume_alert_view import markdown
     now = now or datetime.now(timezone.utc)
     MESSAGE.unlink(missing_ok=True)
     members = {pb.yahoo(t) for t in pb.fetch_members()[-1][1]}

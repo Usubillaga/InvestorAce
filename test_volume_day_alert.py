@@ -1,11 +1,17 @@
+import subprocess
+import sys
 import unittest
 import unittest.mock
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 import volume_alert_view as vv
 import volume_day_alert as va
+import volume_day_card as vc
+import volume_day_direction_study as dd
+import volume_day_study as vd
 from codex_heat.native import Panel
 
 SESSION = pd.Timestamp('2026-12-28')
@@ -38,7 +44,7 @@ class AlertTest(unittest.TestCase):
 
     def test_lists(self):
         d = self.scan()
-        q = {k: [r['ticker'] for r in v] for k, v in va.lists(d['rows']).items()}
+        q = {k: [r['ticker'] for r in v] for k, v in vv.lists(d['rows']).items()}
         self.assertEqual(q, {('over', None): ['HOT'], ('buy', 'spx'): ['BUY'], ('buy', 'nyse'): [], ('sell', 'spx'): [],
                              ('sell', 'nyse'): ['SELL']})                 # OLD has no bar for the session
         self.assertEqual((d['asof'], d['stocks']), ('2026-12-28', 4))
@@ -62,6 +68,15 @@ class AlertTest(unittest.TestCase):
                 self.assertIn(x, part)
         self.assertEqual(t.count('</details>'), 2)
         self.assertNotIn('más de 3×', es.split('Venta fuerte')[-1].split('Cómo')[0])   # a heavy fall gets no buying note
+
+    def test_site_build_needs_no_numpy(self):
+        code = ('import sys; sys.modules.update(numpy=None, pandas=None); import volume_alert_view, json; '
+                'volume_alert_view.panels(json.load(open("volume-alert/latest.json")))')
+        subprocess.run([sys.executable, '-c', code], check=True, cwd=Path(va.__file__).parent)
+
+    def test_limits_are_those_of_the_studies(self):
+        self.assertEqual((vv.LOW, vv.HIGH, vv.OVERSOLD, vv.OVERBOUGHT, vv.CROWDED),
+                         (vd.LOW, vd.HIGH, dd.OVERSOLD, dd.OVERBOUGHT, vc.CROWDED))
 
     def test_orange_tab(self):
         d = {**self.scan(), 'edges': dict.fromkeys(('over', 'buy', 'buy3', 'sell'), -.0031)}
