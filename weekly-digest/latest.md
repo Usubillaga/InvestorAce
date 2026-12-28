@@ -64,6 +64,34 @@ From the PEAD, insider and followed-investor paper watches. PEAD passed 1 of 9 t
 
 | Stock | Signal | Filed | Group | Detail | Weekly stage | Crash risk | Latest vs S&P 500 | Card Buy | Price vs Buy |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
+| YPF | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+13%, 4.3%) |  |  |  |  |  |
+| WDC | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 0.9%) |  |  |  |  |  |
+| VMC | Followed investor | 2026-12-28 | lists of 2026-09-30 | Hohn (+13%, 1.4%) |  |  |  |  |  |
+| U | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+436%, 3.9%) |  |  |  |  |  |
+| TTMI | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 0.7%) |  | 33% |  | 33.42 | +102% |
+| STX | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+180%, 7.6%) |  |  |  |  |  |
+| SPCX | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 0.7%), Tepper (+1540%, 7.4%) |  |  |  |  |  |
+| SKY | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+46%, 0.8%) |  |  |  |  |  |
+| SGI | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 1.5%) |  |  |  |  |  |
+| SE | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+45%, 3.7%) |  | 33% |  | 32.85 | +131% |
+| RYTM | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+33%, 0.6%) |  |  |  |  |  |
+| ORCL | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (new, 2.3%) |  | 33% |  | 38.09 | +205% |
+| NVDA | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (+31%, 6.0%) |  | 29% |  | 40.32 | +249% |
+| NEM | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 1.1%) |  |  |  |  |  |
+| MU | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (+28%, 17.6%) |  | 26% |  | 285.57 | +158% |
+| MOD | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (new, 0.7%) |  |  |  |  |  |
+| MLM | Followed investor | 2026-12-28 | lists of 2026-09-30 | Hohn (+37%, 1.7%) |  |  |  |  |  |
+| LRCX | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (+63%, 2.7%) |  |  |  |  |  |
+| HUM | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 0.6%) |  |  |  |  |  |
+| FOXA | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+30%, 5.5%) |  |  |  |  |  |
+| CVCO | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+43%, 0.8%) |  |  |  |  |  |
+| CRWV | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (+13%, 1.4%) |  | 33% |  | 11.92 | +369% |
+| B | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 1.0%) |  | 33% |  | 14.62 | +143% |
+| ASML | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (+30%, 1.6%) |  | 9% |  | 324.49 | +326% |
+| APP | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 0.8%) |  | 26% |  | 154.66 | +222% |
+| AMZN | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (+43%, 4.6%) |  | 9% |  | 47.36 | +477% |
+| AMAT | Followed investor | 2026-12-28 | lists of 2026-09-30 | Tepper (new, 1.5%) |  | 29% |  | 94.35 | +218% |
+| AEM | Followed investor | 2026-12-28 | lists of 2026-09-30 | Druckenmiller (new, 1.0%) |  |  |  |  |  |
 | TSM | Insider | 2026-12-23 | NYSE | $0.17M, 2 insider(s) | 4 | 9% | -1.0% | 84.20 | +313% |
 | MPTI | Insider | 2026-12-23 | NYSE | $0.03M, 1 insider(s) | 3 |  | -1.8% |  |  |
 | XZO | Insider | 2026-12-22 | NYSE | $0.45M, 3 insider(s) | 4 |  | -6.6% |  |  |
