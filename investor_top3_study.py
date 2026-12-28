@@ -13,6 +13,8 @@ history  did holding them pay? Rules, fixed before the run:
   tables   (information) top-3 positions shared by 2+ investors, those above a rising 200-day average at the entry, those of
            Druckenmiller, Tepper and Hohn, and the single largest position
 Einhorn files through DME Capital Management since 2024; investor_buys_study.py reads only the old Greenlight number.
+Burry's Scion files no list since November 2025: his three largest positions of November 2026 come from the press (PRESS; the
+newsletter itself is paid and was not read), carry no weight and are in `now` only, not in the history.
 Limits: the 30 names were picked with hindsight and companies that no longer trade are missing: both flatter the result.
 Positions, not purchases: many were bought years ago. Research only: nothing in the model changes with this file.
 """
@@ -35,6 +37,7 @@ ROOT = Path(__file__).resolve().parent
 OUT_JSON = ROOT / 'backtests' / 'investor_top3.json'
 OUT_MD = ROOT / 'backtests' / 'investor_top3.md'
 HOLDS, OLD, DME = (126, 252), 1079114, 1489933
+PRESS = {'Burry (Scion)': ('MELI', 'TPW.AX', 'JD')}
 SETS = {'top3': 'Three largest positions (decides)', 'next': 'Positions 4 to 10', 'largest': 'Only the largest position',
         'shared': 'Top 3 of two or more investors', 'up': 'Top 3 above a rising 200-day average',
         'followed': 'Top 3 of Druckenmiller, Tepper, Hohn'}
@@ -117,6 +120,11 @@ def newest(p, frames, prices, sec=None, today=None):
             e = out.setdefault(r.key, {'ticker': r.key, 'who': {}})
             e['who'][w] = {'weight': r.weight, 'rank': n, 'new': w in had and (w, r.key) not in old,
                            'change': u / o - 1 if u and o else None}
+    for w, names in PRESS.items():
+        for n, k in enumerate(names, 1):
+            if w not in had and k in alive:
+                out.setdefault(k, {'ticker': k, 'who': {}})['who'][w] = {'weight': None, 'rank': n, 'new': False,
+                                                                         'change': None, 'press': True}
     for e in out.values():
         c = frames[e['ticker']]['Close'].dropna()
         ws = ip.weekly_stage(c)
@@ -124,7 +132,7 @@ def newest(p, frames, prices, sec=None, today=None):
         e.update(price=float(c.iloc[-1]), price_date=str(c.index[-1].date()),
                  since=float(c.iloc[-1] / q.iloc[-1] - 1) if len(q) else None, high=float(c.iloc[-1] / c.iloc[-252:].max() - 1),
                  weekly_stage=dict(zip(('stage', 'close', 'sma40', 'week'), ws)) if ws else None)
-    stocks = sorted(out.values(), key=lambda e: (-len(e['who']), -max(x['weight'] for x in e['who'].values())))
+    stocks = sorted(out.values(), key=lambda e: (-len(e['who']), -max(x['weight'] or 0 for x in e['who'].values())))
     if sec:
         ipw.fundamentals(stocks, sec, today or date.today())
     return {'period': str(pd.Timestamp(last).date()), 'investors': sorted(now['who'].unique()), 'stocks': stocks,
@@ -164,7 +172,7 @@ def report(r, asof):
           + (', '.join(f'{x["key"]} ({x["who"]}, {x["weight"] * 100:.1f}%)' for x in now['skipped']) or 'none') + '.', '',
           '| Stock | Held by (weight) | Price | Since the quarter end | Stage |', '|---|---|---:|---:|---:|']
     for e in now['stocks']:
-        who = ', '.join(f'{w} {x["weight"] * 100:.1f}%' for w, x in e['who'].items())
+        who = ', '.join(f'{w} {"press, Nov 2026" if x["weight"] is None else format(x["weight"] * 100, ".1f") + "%"}' for w, x in e['who'].items())
         L.append(f'| {e["ticker"]} | {who} | {e["price"]:.2f} | {p(e["since"])} | {(e["weekly_stage"] or {}).get("stage") or "—"} |')
     return '\n'.join(L) + '\n'
 
@@ -179,6 +187,7 @@ def main():
     periods = [pd.Timestamp(x) for x in sorted(p['period'].unique())]
     last = p['period'] == p['period'].max()
     want = sorted(k for k in p.loc[(p['rank'] <= 10) | (last & (p['rank'] <= 15)), 'key'].unique() if not k.startswith('?'))
+    want = sorted({*want, *(k for v in PRESS.values() for k in v)})
     frames, rows = {}, []
     for i in range(0, len(want), hv.CHUNK):
         frames.update(hv.download(want[i:i + hv.CHUNK]))

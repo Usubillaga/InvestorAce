@@ -60,17 +60,19 @@ class Top3Test(unittest.TestCase):
         t.loc[t['cusip'] == 'CS1', 't'] = None                              # a fund: no ticker
         p = s.positions(t)
         frames = {k: frame() for k in p['key'].unique() if not k.startswith('?')}
+        frames['JD'] = frame()                                              # Burry: from the press, without a weight
         frames['S2'] = frame(end='2024-01-10')                              # bought up in January
         now = s.newest(p, frames, prices(0))
         by = {e['ticker']: e for e in now['stocks']}
-        self.assertEqual(set(by), {'S0', 'B3', 'B4', 'H3', 'H4'})
+        self.assertEqual(set(by), {'S0', 'B3', 'B4', 'H3', 'H4', 'JD'})
         self.assertEqual(len(by['S0']['who']), 2)
         self.assertAlmostEqual(by['S0']['who'][A]['change'], 0)
+        self.assertIsNone(by['JD']['who']['Burry (Scion)']['weight'])
         self.assertEqual({x['key'] for x in now['skipped']}, {'?CS1', 'S2'})
         self.assertIn('Berkowitz (Fairholme)', now['missing'])
         r = {**s.summarize(p, prices(0.06)), 'now': now}
         json.dumps(r, allow_nan=False, default=float)
-        self.assertIn('5 stocks of 2 investors', s.report(r, 'x'))
+        self.assertIn('6 stocks of 2 investors', s.report(r, 'x'))
 
     def test_trend(self):
         up, down = frame(), frame(last=5.0)
