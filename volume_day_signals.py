@@ -2,7 +2,8 @@
 
 Same definitions as volume_day_study.py: volume / mean of the previous 20 sessions, 2x to 3x or above 3x, down or up
 against the previous close, close >= $5, 20-day dollar volume >= $1M. Lists every signal of the last 10 completed
-sessions with the return since the next open, the S&P 500 over the same days and the Weinstein stage. Each session also
+sessions with the return since the next open, the S&P 500 over the same days, the Weinstein stage, the RSI and the
+move in standard deviations (sigma_move_study.zscore). Each session also
 gets the median volume ratio of all liquid stocks: on index and options expiry days almost everything trades heavily,
 so a 2x day says nothing about the single stock there.
 
@@ -21,6 +22,8 @@ import pandas as pd
 import hammer_allus_study as ha
 import hammer_volume_study as hv
 import insider_paper_watch as ip
+import sigma_move_study as sm
+import volume_day_direction_study as dd
 import volume_day_study as vd
 
 OUT = Path(__file__).resolve().parent / 'backtests' / 'volume_day_signals.json'
@@ -59,6 +62,7 @@ def signals(ticker, f, idx, sessions):
     avg = pd.Series(v).shift(1).rolling(vd.VOL_WINDOW, min_periods=vd.VOL_WINDOW).mean().to_numpy()
     dollar = pd.Series(c * v).rolling(20, min_periods=20).mean().to_numpy()
     rows, ratios, stage = [], {}, None
+    rsi, z = dd.rsi(c), sm.zscore(c)
     for i in range(len(c) - len(sessions) - 2, len(c)):
         if i < 1 or f.index[i] not in sessions or not avg[i] > 0:
             continue
@@ -74,7 +78,7 @@ def signals(ticker, f, idx, sessions):
         row = {'ticker': ticker, 'date': day, 'side': 'up' if move > 0 else 'down', 'ratio': ratio, 'move': move,
                'close': c[i], 'last': c[-1], 'dollar': dollar[i], 'stage': stage[0],
                'place': (c[i] - l[i]) / (h[i] - l[i]) if h[i] > l[i] else 0.5, 'since': None, 'spx': None,
-               'held': len(c) - 1 - i}
+               'held': len(c) - 1 - i, 'rsi': float(rsi[i]), 'sigma': float(z[i])}
         if i + 1 < len(c) and o[i + 1] > 0:
             row['since'] = c[-1] / o[i + 1] - 1
             row['spx'] = float(idx['Close'].iloc[-1] / idx['Open'].loc[f.index[i + 1]] - 1)
