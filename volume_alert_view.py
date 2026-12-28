@@ -54,7 +54,7 @@ def signed(x, lang, unit='', d=1):
 
 
 def percent(x, lang, d=1):
-    return signed(None if x is None else x * 100, lang, '%' if lang == 'en' else ' %', d)
+    return signed(None if x is None else x * 100, lang, '%' if lang == 'en' else '\u00a0%', d)
 
 
 def date_text(s, lang):
@@ -88,8 +88,8 @@ def panel(d, lang):
     tiles = ''.join(f'<div class="{c}"><span>{t}</span><b>{len(r)}</b></div>' for t, _, r, c in parts)
     crowd = (f'<p class="va-crowd">{w["crowd"].format(x=number(d["median_ratio"], lang))}</p>'
              if d['median_ratio'] >= CROWDED else '')
-    lists = ''.join(f'<details class="{c}"{" open" if i < 2 or i == 3 else ""}><summary>{t} ({len(r)})</summary>'
-                    f'<p class="va-note">{s}</p>{table(r, w, lang)}</details>' for i, (t, s, r, c) in enumerate(parts))
+    lists = ''.join(f'<details class="{c}"{" open" if r else ""}><summary>{t} ({len(r)})</summary>'
+                    f'<p class="va-note">{s}</p>{table(r, w, lang)}</details>' for t, s, r, c in parts)
     edges = {k: percent(x, lang, 2) for k, x in d['edges'].items()}
     return (f'<div class="va" lang="{lang}"><p class="va-note">InvestorAce™</p><h2>{w["title"]}</h2>'
             f'<p>{w["sub"].format(day=date_text(d["asof"], lang), n=number(d["stocks"], lang, 0))}</p>{crowd}'
