@@ -51,6 +51,8 @@ class WatchTest(unittest.TestCase):
         self.assertEqual([e['ticker'] for e in log['baskets'][0]['stocks']], list('AGBCDEF'))
         self.assertEqual(set(log['baskets'][0]['stocks'][0]['who']), set(w.FOLLOW[:2]))
         self.assertEqual(log['baskets'][0]['stocks'][0]['entry_date'], '2026-12-29')
+        self.assertEqual(log['baskets'][0]['stocks'][0]['weekly_stage']['stage'], 4)      # flat prices: not above the SMA
+        self.assertEqual(log['baskets'][0]['stocks'][0]['price'], 100.0)
         log = self.run_watch('2027-01-04', load=mock.Mock(side_effect=AssertionError('same data set read again')))
         self.assertEqual(len(log['baskets']), 1)
         log = self.run_watch('2027-01-05', url='u2')       # a new file with the same quarter adds nothing

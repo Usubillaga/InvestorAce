@@ -26,6 +26,7 @@ from pathlib import Path
 import pandas as pd
 
 import edge_trio_study as et
+import insider_paper_watch as ip
 import investor_buys_study as iv
 import pead_paper_watch as pw
 
@@ -82,6 +83,10 @@ def pick(t, prices):
 
 def update(e, picked, f, idx):
     f = f.dropna(subset=['Open', 'Close'])
+    if len(f):
+        ws = ip.weekly_stage(f['Close'])                   # None with less than 44 weeks of prices
+        e['weekly_stage'] = dict(zip(('stage', 'close', 'sma40', 'week'), ws)) if ws else None
+        e['price'], e['price_date'] = float(f['Close'].iloc[-1]), str(f.index[-1].date())
     ix = idx.reindex(f.index)
     i = int(f.index.searchsorted(pd.Timestamp(picked), 'right'))          # first session after the pick
     if i >= len(f):
@@ -133,14 +138,14 @@ def readme(log):
          + (f' — **{"passes" if v["passes"] else "does not pass"}**' if 'passes' in v else '') + '.', '']
     for b in reversed(log['baskets']):
         L += [f'## Lists of {b["period"]}, picked {b["picked"]}', '',
-              '| Stock | Who (purchase, share of the list) | Quarter average | Gain at the pick | Entry | Latest excess | 63 d | 126 d | 252 d |',
-              '|---|---|---:|---:|---|---:|---:|---:|---:|']
+              '| Stock | Who (purchase, share of the list) | Stage | Quarter average | Gain at the pick | Entry | Latest excess | 63 d | 126 d | 252 d |',
+              '|---|---|---:|---:|---:|---|---:|---:|---:|---:|']
         for e in b['stocks']:
             o = e.get('outcomes', {})
             cells = [f'{o[str(h)] * 100:+.1f}%' if str(h) in o else '' for h in HORIZONS]
             entry = f'{e["entry_date"]} {e["entry_open"]:.2f}' if 'entry_date' in e else 'next open'
             lat = f'{e["latest"]["excess"] * 100:+.1f}%' if 'latest' in e else ''
-            L.append(f'| {e["ticker"]} | {who_text(e["who"])} | {e["avg"]:.2f} | {e["gain"] * 100:+.1f}% | '
+            L.append(f'| {e["ticker"]} | {who_text(e["who"])} | {(e.get("weekly_stage") or {}).get("stage", "")} | {e["avg"]:.2f} | {e["gain"] * 100:+.1f}% | '
                      f'{entry} | {lat} | {" | ".join(cells)} |')
         L.append('')
     return '\n'.join(L)
@@ -177,7 +182,7 @@ def run(today=None, sets=last_sets, load_lists=load, fetch=pw.prices):
     open_ = [b for b in log['baskets'] if not all(str(HORIZONS[-1]) in e.get('outcomes', {}) for e in b['stocks'])]
     log['updated'] = today.isoformat()
     if open_:
-        start = str((min(pd.Timestamp(b['picked']) for b in open_) - pd.Timedelta(days=30)).date())
+        start = str((min(pd.Timestamp(b['picked']) for b in open_) - pd.Timedelta(days=330)).date())     # 44 weeks for the stage
         idx = index_prices(fetch, start)
         px = fetch({e['ticker'] for b in open_ for e in b['stocks']}, start)
         for b in open_:

@@ -71,9 +71,10 @@ def signals(pead, insider, since, both=None, followed=None):
     out = []
     for b in (followed or {}).get('baskets', []):          # Druckenmiller, Tepper, Hohn (investor_paper_watch.py)
         for e in b['stocks'] if b['picked'] >= since else []:
-            out.append({'ticker': e['ticker'], 'source': 'Followed investor', 'filed': b['picked'], 'stage': None,
+            out.append({'ticker': e['ticker'], 'source': 'Followed investor', 'filed': b['picked'],
+                        'stage': (e.get('weekly_stage') or {}).get('stage'),
                         'detail': ipw.who_text(e['who']), 'group': f'lists of {b["period"]}',
-                        'price': (e.get('latest') or {}).get('close') or e['avg'] * (1 + e['gain']),
+                        'price': e.get('price') or e['avg'] * (1 + e['gain']),
                         'excess': (e.get('latest') or {}).get('excess')})
     for e in (both or {}).get('entries', []):              # weekly scanner, stages 1 and 2 (pead_insider_watch.py)
         if e.get('reaction_day', '') >= since and e.get('stage') in (1, 2):
