@@ -2,7 +2,7 @@
 
 **A list to research, not a buy list.** In the backtest on S&P 500 members this combination did not beat ordinary days (210 events since 2006, edge 0.0 pp at 126 sessions, t −0.9; backtests/pead_insider_members.md). Followed on paper by owner decision, 28 Dec 2026.
 
-Prices to 2026-12-24. Checked 3,594 companies with earnings since 2026-09-27: 239 strong reactions in the monthly uptrend, 24 with an insider purchase.
+Prices to 2026-12-24. Checked 148 companies with earnings since 2026-12-07: 10 strong reactions in the monthly uptrend, 2 with an insider purchase.
 
 ## New this week, stage 1 or 2
 
