@@ -1,0 +1,78 @@
+import unittest
+import unittest.mock
+
+import numpy as np
+import pandas as pd
+
+import volume_alert_view as vv
+import volume_day_alert as va
+from codex_heat.native import Panel
+
+SESSION = pd.Timestamp('2026-12-28')
+
+
+def frame(last, vol, n=320, end=SESSION, slope=0.0):
+    step = np.random.default_rng(3).normal(slope, 0.01, n)
+    step[-1] = last
+    c = 50 * np.exp(np.cumsum(step))
+    v = np.full(n, 1e6)
+    v[-1] = vol * 1e6
+    return pd.DataFrame({'Open': c, 'High': c, 'Low': c, 'Close': c, 'Volume': v}, index=pd.bdate_range(end=end, periods=n))
+
+
+FRAMES = {'^GSPC': frame(0, 1), 'BUY': frame(.03, 2.5), 'SELL': frame(-.01, 4), 'HOT': frame(.05, 1.2, slope=.004),
+          'CALM': frame(.001, 1), 'OLD': frame(.05, 5, end=pd.Timestamp('2026-12-24'))}
+
+
+def fetch(batch):
+    return pd.concat({t: FRAMES[t] for t in batch if t in FRAMES}, axis=1), False
+
+
+class AlertTest(unittest.TestCase):
+    def scan(self):
+        uni = {'BUY': ('spx', 'Buy | Co'), 'SELL': ('nyse', 'Sell'), 'HOT': ('nyse', 'Hot'), 'CALM': ('spx', 'Calm'),
+               'OLD': ('nyse', 'Old')}
+        with unittest.mock.patch('time.sleep'):
+            asof, rows, median, n = va.scan(uni, SESSION, fetch)
+        return {'asof': asof, 'rows': rows, 'median_ratio': median, 'stocks': n}
+
+    def test_lists(self):
+        d = self.scan()
+        q = {k: [r['ticker'] for r in v] for k, v in va.lists(d['rows']).items()}
+        self.assertEqual(q, {('over', None): ['HOT'], ('buy', 'spx'): ['BUY'], ('buy', 'nyse'): [], ('sell', 'spx'): [],
+                             ('sell', 'nyse'): ['SELL']})                 # OLD has no bar for the session
+        self.assertEqual((d['asof'], d['stocks']), ('2026-12-28', 4))
+
+    def test_too_few_prices_stop_the_alert(self):
+        with unittest.mock.patch('time.sleep'), self.assertRaises(SystemExit):
+            va.scan({'BUY': ('spx', 'x'), 'NONE1': ('nyse', 'x'), 'NONE2': ('nyse', 'x')}, SESSION, fetch)
+
+    def test_universe(self):
+        data = [[1, 'A', 'AAA', 'NYSE'], [2, 'B', 'BBB', 'Nasdaq'], [3, 'C', 'CCC', 'Nasdaq'], [4, 'X ETF', 'XXX', 'NYSE']]
+        self.assertEqual({t: g for t, (g, _) in va.universe(data, {'BBB'}).items()}, {'AAA': 'nyse', 'BBB': 'spx'})
+
+    def test_report(self):
+        d = {**self.scan(), 'edges': dict.fromkeys(('over', 'buy', 'buy3', 'sell'), -.0031)}
+        t = va.report(d)
+        for x in ('28 dic 2026', '**BUY** Buy   Co', 'Ninguna.', '−0,31 %', '4,0×'):
+            self.assertIn(x, t)
+        self.assertNotIn('más de 3×', t.split('Venta fuerte')[2].split('Cómo')[0])
+
+
+    def test_orange_tab(self):
+        d = {**self.scan(), 'edges': dict.fromkeys(('over', 'buy', 'buy3', 'sell'), -.0031)}
+        d['rows'][0]['name'] = 'A <b> & Co'
+        panels = vv.panels(d)
+        self.assertEqual(set(panels), {'en', 'de', 'es'})
+        self.assertIn('Sobrecompra', panels['es'])
+        self.assertIn('−0.31%', panels['en'])
+        self.assertNotIn('<b> & Co', panels['de'])
+        page = Panel({}, dict.fromkeys(('en', 'de', 'es'), '')).embed('<html><head></head><body>x</body></html>', 'es',
+                                                                    alert_html=panels['es'])
+        self.assertLess(page.index('ia-primary-tab"'), page.index('id="ia-alert-tab"'))
+        self.assertLess(page.index('id="ia-alert-tab"'), page.index('id="ia-paper-tab"'))
+        self.assertIn('id="volume-alert"', page)
+
+
+if __name__ == '__main__':
+    unittest.main()
