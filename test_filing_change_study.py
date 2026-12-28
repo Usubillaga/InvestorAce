@@ -1,10 +1,15 @@
 import json
+import math
+import unittest
 
 import numpy as np
 import pandas as pd
-import pytest
 
 import filing_change_study as fc
+
+
+def near(x, y):
+    return math.isclose(x, y, rel_tol=1e-9)
 
 
 def page(risk, body, extra=''):
@@ -21,8 +26,8 @@ def test_text_features_ignore_tags_numbers_and_the_hidden_header():
 
 def test_similarity():
     a, b = fc.words('alpha beta beta'), fc.words('alpha beta gamma')
-    assert fc.cosine(a, a) == pytest.approx(1) and fc.cosine(a, b) == pytest.approx(3 / 15 ** 0.5)
-    assert fc.jaccard(a, b) == pytest.approx(2 / 3) and fc.cosine(a, None) is None
+    assert near(fc.cosine(a, a), 1) and near(fc.cosine(a, b), 3 / 15 ** 0.5)
+    assert near(fc.jaccard(a, b), 2 / 3) and fc.cosine(a, None) is None
 
 
 def test_company_compares_each_report_with_the_year_before():
@@ -38,7 +43,7 @@ def test_company_compares_each_report_with_the_year_before():
         return json.dumps(sub) if 'submissions' in url else page('risk supply ' * 200, docs[url.rsplit('/', 1)[1]])
     rows, failed = fc.company(7, get=get, gap=0)
     assert [r[0] for r in rows] == ['2009-02-20', '2010-02-20'] and failed == 0 and len(seen) == 4
-    assert rows[0][1] == pytest.approx(1) and rows[1][1] < 0.9 and rows[1][3] == pytest.approx(1)
+    assert near(rows[0][1], 1) and rows[1][1] < 0.9 and near(rows[1][3], 1)
 
 
 def test_outcomes_start_at_the_open_after_the_filing():
@@ -87,3 +92,13 @@ def test_changers_use_only_earlier_quarters():
                       'cos': list(np.linspace(0.5, 1, 150)) + [0.55, 0.9, None]})
     x = fc.changers(d, 'cos')
     assert x[:150].isna().all() and list(x[150:152]) == [1.0, 0.0] and np.isnan(x[152])
+
+
+def load_tests(loader, tests, pattern):
+    """CI runs unittest, which does not collect plain functions."""
+    tests.addTests(unittest.FunctionTestCase(f) for name, f in sorted(globals().items()) if name.startswith('test_'))
+    return tests
+
+
+if __name__ == '__main__':
+    unittest.main()
