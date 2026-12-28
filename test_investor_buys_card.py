@@ -18,7 +18,11 @@ class CardTest(unittest.TestCase):
         self.assertEqual([r['ticker'] for r in c.judged(rows)], ['A'])
 
     def test_build(self):
-        d = json.loads(DATA.read_text())
+        for path in (DATA, DATA.with_name('followed-buys-2026-12-28.json')):
+            with self.subTest(path.name):
+                self.check(json.loads(path.read_text()))
+
+    def check(self, d):
         page = c.build(d)
         n = sum(len(c.judged(i['buys'])) for i in d['investors'])
         down = sum(c.change(r) <= 0 for i in d['investors'] for r in c.judged(i['buys']))
