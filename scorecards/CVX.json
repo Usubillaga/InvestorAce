@@ -2,16 +2,19 @@
  "ticker": "CVX",
  "exchange": "NYSE",
  "currency": "USD",
- "tag": "Q3 2026 UPDATE",
+ "tag": "Q3 2026 / CONGRESS",
  "name": "Chevron",
  "headline": "Brent at $97 nearly triples earnings, but the price needs oil to stay this high.",
- "price": 210.48,
- "price_line": "$210.48  •  Dec 10, 2026 (InvestorAce build)  |  Q3 2026 ended Sep 30",
+ "price": 209.73,
+ "price_line": "$209.73  \u2022  Dec 24, 2026 close  |  Q3 2026 ended Sep 30",
  "score": 5.4,
- "stage": {"value": 2, "asof": "Dec 11"},
+ "stage": {
+  "value": 2,
+  "asof": "Dec 24"
+ },
  "fx_eur": {
-  "per_eur": 1.0756,
-  "asof": "Dec 10"
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
  },
  "results": {
   "title": "Q3 RESULTS",
@@ -43,7 +46,7 @@
    {
     "metric": "Production",
     "value": "3,980 kboe/d",
-    "change": "−3%",
+    "change": "\u22123%",
     "tone": "neg"
    },
    {
@@ -56,7 +59,7 @@
   "note": "Record US refinery throughput. Production hit by the Middle East conflict and lower entitlements at high prices."
  },
  "valuation": {
-  "title": "NORMALIZED CASH VALUATION (CYCLE)",
+  "title": "WHAT THE PRICE EXPECTS (CYCLE)",
   "shares_m": 1961,
   "scenarios": [
    {
@@ -75,7 +78,30 @@
     "rate": 0.085
    }
   ],
-  "condition": "Base = FCF at ≈$70 Brent with Hess included. At today's oil the run rate is far higher; that is the bet."
+  "condition": "Base = FCF at \u2248$70 Brent with Hess included. At today's oil the run rate is far higher; that is the bet.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "10-year average FCF (2016\u201325)",
+     "fcf_bn": 14.35,
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Base: mid-cycle FCF with Hess",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "2022 peak FCF, flat",
+     "fcf_bn": 37.6,
+     "growth": 0.0,
+     "terminal": 0.0
+    }
+   ],
+   "note": "No growth trend for oil: FCF swung from \u2212$10.0B (2015) to +$37.6B (2022). Flat, the price needs \u2248$37.0B a year at 9% (derived) \u2014 the 2022 peak.",
+   "header": "Case: flat FCF, no growth"
+  }
  },
  "chart": {
   "title": "FREE CASH FLOW",
@@ -96,15 +122,16 @@
   ]
  },
  "watch": {
-  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "title": "CONGRESS TRADES & WHAT TO WATCH",
   "lines": [
-   "Balance  •  Net debt down $7.8B in Q3; net debt 0.4× cash flow.",
-   "Returns  •  9M buybacks $8.2B; dividend $1.78 a quarter.",
-   "Growth  •  Venezuela JVs plan $7B over five years; Bakken midstream costs cut ≈50%.",
-   "Risk  •  Oil price normalization, Middle East supply, Venezuela politics."
+   "Congress sells (flag)  \u2022  Miller, spouse (Nov 2, $15K\u201350K) and Hern (Nov 30, $15K\u201350K); public Dec 22.",
+   "Traded  \u2022  38 trades by 19 members in 2025\u201326, 14 buys / 24 sells (stocks, managed accounts excluded).",
+   "Balance  \u2022  Net debt down $7.8B in Q3; net debt 0.4\u00d7 cash flow.",
+   "Returns  \u2022  9M buybacks $8.2B; dividend $1.78 a quarter.",
+   "Growth  \u2022  Venezuela JVs plan $7B over five years; Bakken midstream costs cut \u224850%."
   ]
  },
- "footnote": "Value = annual equity FCF ÷ rate ÷ ≈1,961M diluted shares (earnings ÷ EPS); no growth. Stock pay is small and not deducted.",
- "sources": "Chevron Q3 2026 release (8-K EX-99.1, Oct 30, 2026), InvestorAce build Dec 10, TradingView quotes and FX (Dec 10).",
- "notes": "Mid-cycle oil price is an assumption. Diluted shares derived as $9,924M ÷ $5.06."
+ "footnote": "Cycle cases: flat FCF \u00f7 9% \u00f7 \u22481,961M diluted shares, no growth. FCF = operating cash flow \u2212 capex from 10-K FY2016\u2013FY2025. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Chevron Q3 2026 release (8-K EX-99.1, Oct 30, 2026), 10-Ks FY2016, FY2019, FY2022, FY2025, House Clerk and Senate PTRs (Congress tracker, Dec 24), TradingView close and FX (Dec 24).",
+ "notes": "Mid-cycle oil price is an assumption. Diluted shares derived as $9,924M \u00f7 $5.06. Dec 26 update: price, stage, Congress lines, and the valuation box now shows the growth the price implies against the 10-K trend instead of no-growth Buy zones (owner decision, not tested in advance)."
 }

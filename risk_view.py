@@ -20,6 +20,8 @@ import substage_backtest as sb
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path('risk-view') / 'substages.json'
+FAR_STUDY = ROOT / 'backtests' / 'far_high_risk.json'
+FAR_WEEKS, FAR_DECILE = 52, 0.10   # far_high_risk_study.py: lowest 10% of close / 52-week high (passed, 27 Dec 2026)
 BACKTEST = Path('backtests') / 'substage.json'
 ALARM = Path('backtests') / 'top_bottom_v2.json'
 ALARM_LOG = Path('risk-view') / 'top-alarm-log.jsonl'
@@ -136,12 +138,35 @@ def log_bases(path, out, closes, record):
     return len(new)
 
 
-def snapshot(weeklies, volumes=None, tops=None):
+def nearness(close, high=None):
+    """Last completed week's close / highest weekly high of the last FAR_WEEKS weeks (closes when no highs), or None."""
+    c = pd.Series(close, dtype=float).dropna()
+    h = pd.Series(high, dtype=float).reindex(c.index) if high is not None else c
+    if len(c) < FAR_WEEKS:
+        return None
+    top = h.iloc[-FAR_WEEKS:].max()
+    return None if not top or pd.isna(top) else round(float(c.iloc[-1] / top), 4)
+
+
+def mark_far(rows):
+    """Adds 'far' (True for the lowest FAR_DECILE of nearness this week, as in the study) to rows with a nearness."""
+    vals = sorted(r['near'] for r in rows.values() if r.get('near') is not None)
+    if len(vals) < 10:
+        return
+    cut = float(pd.Series(vals).quantile(FAR_DECILE))
+    for r in rows.values():
+        if r.get('near') is not None:
+            r['far'] = bool(r['near'] <= cut)
+
+
+def snapshot(weeklies, volumes=None, tops=None, highs=None):
     """{ticker: weekly closes} (+ weekly volumes) -> the risk-view file: each stock's sub-stage now, its volatility
-    tercile and its accumulation/distribution class; `tops` ({ticker: (score, conditions)}) adds the top score."""
+    tercile and its accumulation/distribution class; `tops` ({ticker: (score, conditions)}) adds the top score;
+    `highs` (weekly highs) the distance below the 52-week high and the far flag."""
     rows, missing, weeks = {}, [], set()
     volumes = volumes or {}
     tops = tops or {}
+    highs = highs or {}
     for ticker, w in sorted(weeklies.items()):
         w = w.dropna() if w is not None else w
         now = current(w, volumes.get(ticker)) if w is not None and len(w) else None
@@ -151,11 +176,14 @@ def snapshot(weeklies, volumes=None, tops=None):
         now['mup'], now['m10'] = monthly_trend(w)
         if ticker in tops and tops[ticker][0] is not None:
             now['top'], now['top_hits'] = tops[ticker]
+        if ticker in highs:
+            now['near'] = nearness(w, highs[ticker])
         rows[ticker] = now
         weeks.add(str(w.index[-1].date()))
     tickers = sorted(rows)
     for ticker, b in zip(tickers, sb.terciles([rows[t]['vol'] for t in tickers])):
         rows[ticker]['vb'] = b
+    mark_far(rows)
     return dict(schema='risk-view-v4', fetched_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                 week=max(weeks) if weeks else None, rows=rows, missing=missing)
 
@@ -172,7 +200,8 @@ def fetch(root=ROOT, log=print):
             for t, y in symbols.items()}
     out = snapshot({t: None if b is None else b['Close'] for t, b in bars.items()},
                    {t: b['Volume'] for t, b in bars.items() if b is not None},
-                   {t: top_alarm(b) for t, b in bars.items() if b is not None})
+                   {t: top_alarm(b) for t, b in bars.items() if b is not None},
+                   {t: b['High'] for t, b in bars.items() if b is not None})
     try:
         import breadth_view
         out['breadth'] = breadth_view.fetch()
@@ -220,10 +249,35 @@ def _load(path):
         return None
 
 
+_FAR = {}
+
+
+def far_lift(backtest):
+    """Measured extra crash rate of far stocks above their cell (far_high_risk_study.py) when that test passed, else
+    None. `backtest['far_high']` overrides the file (tests)."""
+    if 'far_high' in backtest:
+        f = backtest['far_high']
+    else:
+        if 'x' not in _FAR:
+            _FAR['x'] = _load(FAR_STUDY) or {}
+        f = _FAR['x']
+    lift = (((f or {}).get('test') or {}).get('classes') or {}).get('F', {}).get('lift')
+    return lift if (f or {}).get('passes') and lift is not None else None
+
+
 def stock_risk(row, backtest):
     """(crash rate, source) for one stock: its sub-stage x volatility tercile cell when the backtest found that
     volatility separates crash risk and the cell is large enough, plus its accumulation/distribution class's measured
-    difference when that test passed too; otherwise the sub-stage's rate."""
+    difference when that test passed too, plus the far-below-the-52-week-high difference for a far stock when that
+    test passed (owner decision 27 Dec 2026 after it passed, t 3.1); otherwise the sub-stage's rate."""
+    rate, source = _cell_risk(row, backtest)
+    lift = far_lift(backtest) if row.get('far') else None
+    if rate is not None and source != 'stage' and lift is not None:
+        return min(1.0, max(0.0, rate + lift)), source + '+far'
+    return rate, source
+
+
+def _cell_risk(row, backtest):
     subs = backtest.get('test13', {}).get('subs', {})
     code = row.get('code')
     base = (subs.get(code) or {}).get('crash')
@@ -262,7 +316,7 @@ T = {
         ad_fail='In the backtest, distribution does not add crash risk beyond stage and volatility (D minus A {spread} points, t {t}); the mark is a description only and the risk column ignores it.',
         side='sideways',
         title='Universe by crash risk (Weinstein sub-stage)', tab='Crash risk',
-        stage='Stage', early='early', late='late', few='few data', no_label='no label',
+        stage='Stage', early='early', late='late', few='few data', far='among the 10% farthest below their 52-week high: measured +5 pts crash risk (test passed, t 3.1)', no_label='no label',
         weeks='wk', cols=('Stock', 'Model', 'Score', 'Risk', 'Vol.', 'In stage'),
         group='Crashes ≥20 % within 13 weeks (group)',
         mx_title='Crashes ≥20 % within 13 weeks by sub-stage and volatility (2010–now)',
@@ -303,7 +357,7 @@ T = {
         ad_fail='Im Backtest fügt Distribution über Phase und Volatilität hinaus kein Absturzrisiko hinzu (D minus A {spread} Punkte, t {t}); die Markierung ist nur Beschreibung, die Risikospalte ignoriert sie.',
         side='seitwärts',
         title='Universum nach Absturzrisiko (Weinstein-Unterphase)', tab='Absturzrisiko',
-        stage='Phase', early='früh', late='spät', few='wenige Daten', no_label='kein Label',
+        stage='Phase', early='früh', late='spät', few='wenige Daten', far='unter den 10 % am weitesten unter dem 52-Wochen-Hoch: gemessen +5 Pkt. Crash-Risiko (Test bestanden, t 3,1)', no_label='kein Label',
         weeks='Wo.', cols=('Aktie', 'Modell', 'Note', 'Risiko', 'Vol.', 'In Phase'),
         group='Abstürze ≥20 % in 13 Wochen (Gruppe)',
         mx_title='Abstürze ≥20 % in 13 Wochen nach Unterphase und Volatilität (2010–heute)',
@@ -345,7 +399,7 @@ T = {
         ad_fail='En el backtest, la distribución no añade riesgo de desplome más allá de fase y volatilidad (D menos A {spread} puntos, t {t}); la marca es solo descriptiva y la columna de riesgo no la usa.',
         side='lateral',
         title='Universo por riesgo de desplome (subfase de Weinstein)', tab='Riesgo de desplome',
-        stage='Fase', early='inicial', late='final', few='pocos datos', no_label='sin etiqueta',
+        stage='Fase', early='inicial', late='final', few='pocos datos', far='entre el 10 % más lejos de su máximo de 52 semanas: +5 pts de riesgo de caída medidos (prueba superada, t 3,1)', no_label='sin etiqueta',
         weeks='sem', cols=('Acción', 'Modelo', 'Nota', 'Riesgo', 'Vol.', 'En fase'),
         group='Desplomes ≥20 % en 13 semanas (grupo)',
         mx_title='Desplomes ≥20 % en 13 semanas por subfase y volatilidad (2010–hoy)',
@@ -537,6 +591,8 @@ def _row(r, lang):
     weeks = ('≥' if r['capped'] else '') + f"{r['weeks']} {t['weeks']}" + (' ↑' if r['bounce'] else '')
     ad = r.get('ad')
     mark = f'<i class="ad" style="color:{AD_COLOR[ad]}">{ad}</i>' if ad in AD_COLOR else ''
+    if r.get('far'):
+        mark += f'<i class="ad" style="color:#f85149" title="{e(t["far"])}">↓52w</i>'
     return (f'<div class="row"><b>{e(r["t"])}{mark}</b><span style="color:{color}">{e(r["label"] or t["no_label"])}</span>'
             f'<span class="sc">{score}</span><span class="rk"{tone} title="{e(t["vb"].get(r["vb"], ""))}">{risk}</span>'
             f'<span class="vo" style="color:{vtone}">{vol}</span><span class="wk">{e(weeks)}</span></div>')
@@ -560,7 +616,7 @@ def render(data, backtest, record, lang='en', alarm=None, pullback=None, breadth
         risk, _ = stock_risk(row, backtest)
         groups[row['code']].append(dict(t=ticker, label=op.get('label'), score=score, weeks=row.get('weeks'),
                                         capped=row.get('capped'), bounce=row.get('bounce'), vb=row.get('vb'),
-                                        vol=row.get('vol'), ad=row.get('ad'), risk=risk))
+                                        vol=row.get('vol'), ad=row.get('ad'), far=row.get('far'), risk=risk))
     lo, hi = subs[order[0]]['crash'], subs[order[-1]]['crash']
     head = ''.join(f'<span class="{c}">{e(h)}</span>' for c, h in zip(('', '', 'sc', 'rk', 'vo', 'wk'), t['cols']))
     sections = []

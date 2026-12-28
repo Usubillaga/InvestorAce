@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "issue_date": "2026-12-28",
+  "period_start": "2026-12-21",
+  "period_end": "2026-12-28",
+  "data_cutoff": "2026-12-28T07:45:00+01:00",
+  "summary": "[Sicher] The InvestorAce label stays at STAGFLATION, but its margin narrowed to 0.07 from 0.09 and the recession score doubled to 50 from 25. [Sicher] US growth was confirmed at 4.3% for the third quarter while core PCE inflation rose to 3.4% and consumer confidence fell 10.2 points to 92.2. [Sicher] The S&P 500 gained 1.78% to 7430.93 and is back above its 200-day average; the 10-year yield reached 5.03%. [Wahrscheinlich] The US and China extended their trade truce to 10 July 2027, and Colombia's president signed the Ley de Rescate on 24 December.",
+  "priority_review": "1) The recession score doubled to 50 because staffing stocks fell below their 200-day average: is that a hiring signal or holiday-week noise before the 8 January payrolls? 2) With the 10-year at 5.03%, which names sit closest to losing their Buy threshold? 3) Do exporters and chip names need a review after the trade truce was extended while export controls remain open?",
+  "items": [
+    {
+      "section": "regime",
+      "authors": "InvestorAce build (FRED/BLS, Yahoo); InvestorAce repository",
+      "source_url": "https://usubillaga.github.io/InvestorAce/",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Sicher",
+      "sources": [
+        {
+          "title": "InvestorAce build of 26 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-26"
+        }
+      ],
+      "title": "STAGFLATION holds, but its margin narrows to 0.07 and the recession score doubles to 50",
+      "publication_date": "21 – 26 December 2026",
+      "what_changed": "[Sicher] The 26 December build (market data to 24 December) still reads STAGFLATION, with a margin of 0.07 against 0.09 a week earlier. Weights: STAGFLATION 59%, INFLATION 24%, REFLATION 13%, RECESSION 2%, GOLDILOCKS 1%. The growth score rose to −0.07 from −0.09 and the inflation score to 0.61 from 0.56; CPI inputs are unchanged (November). [Sicher] The recession score rose to 50 from 25: staffing stocks fell below their 200-day average, and transports stay below theirs. The thermometer rose to 57.3 (Neutral) from 47.3. The S&P 500 closed 0.5% above its 200-day average after 1.06% below. The VIX closed at 14.82 on 24 December against 17.39. WTI rose 0.30% to 80.93 USD; gold fell 0.85% to 3646.7 USD.",
+      "investorace_implication": "[Sicher] The growth score is what separates STAGFLATION from INFLATION, and it is only 0.07 below the line; a further rise would change the label, while the inflation side is not close. [Wahrscheinlich] The recession score and the stock rally point in opposite directions; the score counts market legs, so it is a warning, not evidence of falling output.",
+      "review_question": "Does the growth score cross zero, which would turn the label to INFLATION, and do staffing stocks recover their 200-day average?",
+      "limitations": "The build uses Yahoo closes and official series that can be revised. The thermometer and VIX describe 24 December, a shortened session, and are not a forecast. The weights are rounded and add up to 99%."
+    },
+    {
+      "section": "usa",
+      "authors": "U.S. Bureau of Economic Analysis; The Conference Board; Federal Reserve; U.S. and Chinese governments (press); InvestorAce build (Yahoo)",
+      "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Sicher",
+      "sources": [
+        {
+          "title": "Personal Income and Outlays, November 2026",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "publication_date": "2026-12-23"
+        },
+        {
+          "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "publication_date": "2026-12-23"
+        },
+        {
+          "title": "US Consumer Confidence Retreated in December",
+          "url": "https://www.conference-board.org/topics/consumer-confidence/press/cci-dec-2026",
+          "publication_date": "2026-12-22"
+        },
+        {
+          "title": "December 9, 2026: FOMC Projections materials, accessible version",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+          "publication_date": "2026-12-09"
+        },
+        {
+          "title": "US and China extend trade truce by 6 months",
+          "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says",
+          "publication_date": "2026-12-24"
+        },
+        {
+          "title": "InvestorAce build of 26 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-26"
+        }
+      ],
+      "title": "GDP confirmed at 4.3% while core PCE rises to 3.4%; confidence drops 10.2 points and the China truce is extended",
+      "publication_date": "21 – 24 December 2026",
+      "what_changed": "[Sicher] BEA (23 December): real GDP grew 4.3% annualized in the third quarter, third estimate, unchanged from the second and after 2.2% in the second quarter; real final sales to private domestic purchasers +5.5%. November PCE prices +0.1% on the month and 3.8% on the year; core +0.2% and 3.4%, [Wahrscheinlich] after 3.3% in October. Income +0.3%, spending +0.4%, saving rate 4.2%. [Sicher] Conference Board (22 December): consumer confidence 92.2 in December after 102.4; expectations 73.8. [Wahrscheinlich] Durable goods orders −1.6% in November and new home sales −11.1%; weekly jobless claims 181 thousand. [Wahrscheinlich] On 23 December Washington announced a six-month extension of the trade truce with China to 10 July 2027; Beijing confirmed it a day later. [Sicher] Week to 24 December: S&P 500 +1.78% at 7430.93, Nasdaq 100 +0.64%, Dow +1.95%. The 10-year yield rose to 5.03% from 4.98%.",
+      "investorace_implication": "[Wahrscheinlich] Strong growth with core inflation rising is why the Fed's December median still shows 4.6% at the end of 2027; that pressures valuations more than earnings. [Sicher] The build's risk-free rate rose to 5.03%, so DCF bases fall slightly again. [Wahrscheinlich] The rally was broader than last week's: the Dow led and equal-weight RSP rose 1.31% against 1.77% for SPY. [Vermutung] The truce removes a January tariff date, not the chip dispute.",
+      "review_question": "Next: ISM manufacturing on 5 January, ISM services on 7 January and December payrolls on 8 January, after −6 thousand in November.",
+      "limitations": "BEA and Conference Board figures were read in search extracts of the releases, not in the full tables. Durable goods, home sales, claims and the 2027 dates come from a TradingView calendar. The truce terms come from press reports. RSP and SPY changes exclude dividends."
+    },
+    {
+      "section": "eu",
+      "authors": "European Commission; European Central Bank; press reports; InvestorAce build (Yahoo)",
+      "source_url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "framework",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "Latest business and consumer surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en",
+          "publication_date": "2026-12-21"
+        },
+        {
+          "title": "Monetary policy decisions",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+          "publication_date": "2026-12-17"
+        },
+        {
+          "title": "STOXX 600 Ends At Highest Level Since November 16 As European Shares Gain On Christmas Eve",
+          "url": "https://qncnews.com/2026/12/24/stoxx-600-ends-at-highest-level-since-november-16-as-european-shares-gain-on-christmas-eve/",
+          "publication_date": "2026-12-24"
+        },
+        {
+          "title": "Brent Crude Price: $90.80 Last Close; New Gulf Tanker Hit",
+          "url": "https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/",
+          "publication_date": "2026-12-27"
+        },
+        {
+          "title": "Trump's secret letter to Iran: Tehran rejects offer for direct talks to avert renewed war",
+          "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/trumps-secret-letter-to-iran-tehran-rejects-offer-for-direct-talks-to-avert-renewed-war/",
+          "publication_date": "2026-12-28"
+        },
+        {
+          "title": "InvestorAce build of 26 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-26"
+        }
+      ],
+      "title": "European stocks reach a five-week high as confidence edges up; the Gulf stays the main energy risk",
+      "publication_date": "21 – 28 December 2026",
+      "what_changed": "[Sicher] The ECB rates decided on 17 December took effect on 23 December: deposit facility 2.75%. [Sicher] European Commission (21 December, flash): euro area consumer confidence rose 0.8 points to −16.1 in December, still well below its long-term average. [Wahrscheinlich] The STOXX 600 closed at 658.29 on 24 December, its highest since 16 November, up about 2.3% on the week. [Sicher] Euro Stoxx 50 +2.23% to 24 December; DAX +3.30% to 23 December, its last session. [Sicher] Brent settled at 90.80 USD on 24 December, 0.87% up on the week after touching 93.90 on 22 December. [Wahrscheinlich] Tanker attacks continued in the Gulf; Iran claims mine hits near Hormuz that are not independently confirmed, and rejected a US offer of direct talks while the US blockade stays. [Sicher] Yahoo: 1 EUR = 1.0675 USD on 24 December against 1.0669 on 19 December, almost unchanged.",
+      "investorace_implication": "[Wahrscheinlich] Europe outpaced the US this week, helped by the truce and calmer oil; last week it lagged. [Wahrscheinlich] The link from the Gulf to the ECB runs through energy prices: euro area inflation was 3.7% in November with energy at 17.9%, so a lasting rise in Brent would keep a further hike in play. [Vermutung] Rising share prices with confidence at −16.1 rest on rates and trade relief more than on domestic demand.",
+      "review_question": "Next: German inflation for December on 5 January, the euro area flash on 6 January (Eurostat), the Commission's full survey on 7 January, and Brent's first full session after the holiday.",
+      "limitations": "No major Eurostat release was found for this week. The STOXX 600 figures and the Gulf reports come from press and specialist sites. Last week's report gave 7 January for the euro area flash; that was wrong, Eurostat schedules it for 6 January."
+    },
+    {
+      "section": "colombia",
+      "authors": "Presidencia and Congreso de la República (press); Moody's (press); Superintendencia Financiera (press); InvestorAce build (Yahoo)",
+      "source_url": "https://www.larepublica.co/economia/de-la-espriella-sanciono-la-ley-de-rescate-economico-que-incluye-recorte-de-gasto-4554498",
+      "topics": [
+        "macro_regimes"
+      ],
+      "review": "neither",
+      "confidence": "Wahrscheinlich",
+      "sources": [
+        {
+          "title": "De la Espriella sancionó la Ley de Rescate Económico que incluye recorte de gasto",
+          "url": "https://www.larepublica.co/economia/de-la-espriella-sanciono-la-ley-de-rescate-economico-que-incluye-recorte-de-gasto-4554498",
+          "publication_date": "2026-12-24"
+        },
+        {
+          "title": "Ley de rescate económico: qué quedó, qué cambió y qué se cayó tras la conciliación en el Congreso",
+          "url": "https://www.elheraldo.co/politica/2026/12/21/ley-de-rescate-economico-que-quedo-que-cambio-y-que-se-cayo-tras-la-conciliacion-en-el-congreso/",
+          "publication_date": "2026-12-21"
+        },
+        {
+          "title": "Moody´s baja perspectiva de calificación de Colombia en medio de discusión de reforma tributaria",
+          "url": "https://www.lafm.com.co/economia/moodys-perspectiva-calificacion-crediticia-ley-rescate-420586",
+          "publication_date": "2026-12-17"
+        },
+        {
+          "title": "Gobierno oficializa salario mínimo de $1.927.746 y auxilio de transporte de $294.254 para 2027",
+          "url": "https://www.elheraldo.co/colombia/2026/12/24/gobierno-oficializa-salario-minimo-de-1927746-y-auxilio-de-transporte-de-294254-para-2027/",
+          "publication_date": "2026-12-24"
+        },
+        {
+          "title": "Dólar hoy en Colombia: TRM del 27 de diciembre",
+          "url": "https://www.teleantioquia.co/noticias/dolar-hoy-en-colombia-trm-del-27-de-diciembre-636067",
+          "publication_date": "2026-12-27"
+        },
+        {
+          "title": "InvestorAce build of 26 December 2026 (FRED/BLS, Yahoo)",
+          "url": "https://usubillaga.github.io/InvestorAce/",
+          "publication_date": "2026-12-26"
+        }
+      ],
+      "title": "The Ley de Rescate is signed; Moody's outlook turns negative and the peso strengthens further",
+      "publication_date": "17 – 28 December 2026",
+      "what_changed": "[Wahrscheinlich] Congress approved the conciliated Ley de Rescate early on 21 December, 55–36 in the Senate and 111–42 in the House; President De la Espriella signed it on 24 December as Ley 2646 of 2026. It has 166 articles, ends the wealth tax from 1 January 2027 and gives the president six months of powers to merge or close state entities. The opposition has announced a constitutional challenge. [Wahrscheinlich] On 17 December Moody's kept Baa3, its lowest investment grade, but cut the outlook to negative; it sees public debt rising from about 63% of GDP in 2026 to 68% in 2030 even with the law. [Wahrscheinlich] Decrees 1985 and 1986 set the 2027 minimum wage at 1927746 pesos and the transport allowance at 294254. [Wahrscheinlich] TRM for 25–28 December: 3386.60 COP per dollar against 3445.69 on 21 December, a peso 1.74% stronger. [Sicher] Yahoo: 1 USD = 3382 COP on 24 December against 3427.49 on 20 December. Derived from Yahoo EUR/USD (1.0675) and USD/COP (3382), both 24 December: 1 EUR = 3610.3 COP against 3656.8, a peso 1.29% stronger against the euro.",
+      "investorace_implication": "[Sicher] Last week's open question is settled: conciliation passed and the law was signed. [Wahrscheinlich] It lowers near-term fiscal risk but does not remove it, as Moody's outlook shows; losing Baa3 would mean losing its investment grade. [Vermutung] The stronger peso already prices in much of the law, so a setback in the Constitutional Court would weigh on it.",
+      "review_question": "Next: whether a challenge is filed and admitted, December inflation in early January and the Banco de la República decision on 29 January 2027.",
+      "limitations": "Law, votes, decrees and rating come from press reports; the Gazette, the decrees and Moody's statement were not read. This report missed the Moody's decision of 17 December last week. The TRM comes from press citing the Superintendencia Financiera. Press estimates of the law's revenue were left out because they could not be verified."
+    }
+  ],
+  "translations": {
+    "es": {
+      "summary": "[Sicher] La etiqueta de InvestorAce sigue en ESTANFLACIÓN, pero su margen se redujo a 0,07 desde 0,09 y la puntuación de recesión se duplicó a 50 desde 25. [Sicher] El crecimiento de EE. UU. se confirmó en 4,3 % para el tercer trimestre, mientras la inflación PCE subyacente subió a 3,4 % y la confianza del consumidor cayó 10,2 puntos a 92,2. [Sicher] El S&P 500 ganó 1,78 % hasta 7430,93 y vuelve a estar por encima de su media de 200 días; el bono a 10 años llegó a 5,03 %. [Wahrscheinlich] EE. UU. y China prorrogaron su tregua comercial hasta el 10 de julio de 2027, y el presidente de Colombia firmó la Ley de Rescate el 24 de diciembre.",
+      "priority_review": "1) La puntuación de recesión se duplicó a 50 porque las empresas de trabajo temporal cayeron por debajo de su media de 200 días: ¿es una señal de contratación o ruido de una semana festiva antes de las nóminas del 8 de enero? 2) Con el bono a 10 años en 5,03 %, ¿qué nombres están más cerca de perder su umbral de compra? 3) ¿Hay que revisar exportadores y semiconductores tras la prórroga de la tregua comercial, con los controles de exportación aún abiertos?",
+      "items": [
+        {
+          "title": "ESTANFLACIÓN se mantiene, pero su margen baja a 0,07 y la puntuación de recesión se duplica a 50",
+          "publication_date": "21 – 26 de diciembre de 2026",
+          "what_changed": "[Sicher] El build del 26 de diciembre (datos de mercado hasta el 24 de diciembre) sigue leyendo ESTANFLACIÓN, con un margen de 0,07 frente a 0,09 una semana antes. Pesos: ESTANFLACIÓN 59 %, INFLACIÓN 24 %, REFLACIÓN 13 %, RECESIÓN 2 %, GOLDILOCKS 1 %. La puntuación de crecimiento subió a −0,07 desde −0,09 y la de inflación a 0,61 desde 0,56; los datos de IPC no cambian (noviembre). [Sicher] La puntuación de recesión subió a 50 desde 25: las empresas de trabajo temporal cayeron por debajo de su media de 200 días y el transporte sigue por debajo de la suya. El termómetro subió a 57,3 (Neutral) desde 47,3. El S&P 500 cerró 0,5 % por encima de su media de 200 días, tras estar 1,06 % por debajo. El VIX cerró en 14,82 el 24 de diciembre frente a 17,39. El WTI subió 0,30 % a 80,93 USD; el oro bajó 0,85 % a 3646,7 USD.",
+          "investorace_implication": "[Sicher] La puntuación de crecimiento es lo que separa ESTANFLACIÓN de INFLACIÓN, y está solo 0,07 por debajo de la línea; una subida más cambiaría la etiqueta, mientras que el lado de la inflación no está cerca. [Wahrscheinlich] La puntuación de recesión y la subida de las bolsas apuntan en direcciones opuestas; la puntuación cuenta patas de mercado, así que es un aviso, no una prueba de que caiga la producción.",
+          "review_question": "¿Cruza la puntuación de crecimiento el cero, lo que cambiaría la etiqueta a INFLACIÓN, y recuperan las empresas de trabajo temporal su media de 200 días?",
+          "limitations": "El build usa cierres de Yahoo y series oficiales que pueden revisarse. El termómetro y el VIX describen el 24 de diciembre, una sesión reducida, y no son una previsión. Los pesos están redondeados y suman 99 %.",
+          "source_url": "https://usubillaga.github.io/InvestorAce/"
+        },
+        {
+          "title": "El PIB se confirma en 4,3 % y el PCE subyacente sube a 3,4 %; la confianza cae 10,2 puntos y se prorroga la tregua con China",
+          "publication_date": "21 – 24 de diciembre de 2026",
+          "what_changed": "[Sicher] BEA (23 de diciembre): el PIB real creció 4,3 % anualizado en el tercer trimestre, tercera estimación, igual que en la segunda y tras 2,2 % en el segundo trimestre; ventas finales reales a compradores privados internos +5,5 %. Precios PCE de noviembre +0,1 % en el mes y 3,8 % en el año; subyacente +0,2 % y 3,4 %, [Wahrscheinlich] tras 3,3 % en octubre. Ingresos +0,3 %, gasto +0,4 %, tasa de ahorro 4,2 %. [Sicher] Conference Board (22 de diciembre): confianza del consumidor 92,2 en diciembre tras 102,4; expectativas 73,8. [Wahrscheinlich] Pedidos de bienes duraderos −1,6 % en noviembre y ventas de viviendas nuevas −11,1 %; solicitudes semanales de desempleo 181 mil. [Wahrscheinlich] El 23 de diciembre Washington anunció una prórroga de seis meses de la tregua comercial con China hasta el 10 de julio de 2027; Pekín la confirmó un día después. [Sicher] Semana al 24 de diciembre: S&P 500 +1,78 % en 7430,93, Nasdaq 100 +0,64 %, Dow +1,95 %. El bono a 10 años subió a 5,03 % desde 4,98 %.",
+          "investorace_implication": "[Wahrscheinlich] Un crecimiento fuerte con inflación subyacente al alza explica por qué la mediana de la Fed de diciembre sigue mostrando 4,6 % a finales de 2027; eso presiona más a las valoraciones que a los beneficios. [Sicher] La tasa libre de riesgo del build subió a 5,03 %, así que las bases DCF vuelven a bajar ligeramente. [Wahrscheinlich] La subida fue más amplia que la de la semana pasada: el Dow lideró y el RSP de igual ponderación subió 1,31 % frente a 1,77 % del SPY. [Vermutung] La tregua elimina una fecha arancelaria de enero, no la disputa por los chips.",
+          "review_question": "Próximo: ISM manufacturero el 5 de enero, ISM de servicios el 7 de enero y nóminas de diciembre el 8 de enero, tras −6 mil en noviembre.",
+          "limitations": "Las cifras del BEA y del Conference Board se leyeron en extractos de búsqueda de los comunicados, no en las tablas completas. Bienes duraderos, viviendas, solicitudes de desempleo y las fechas de 2027 proceden de un calendario de TradingView. Los términos de la tregua proceden de la prensa. Las variaciones de RSP y SPY no incluyen dividendos.",
+          "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+        },
+        {
+          "title": "Las bolsas europeas marcan máximos de cinco semanas y la confianza mejora algo; el Golfo sigue siendo el principal riesgo energético",
+          "publication_date": "21 – 28 de diciembre de 2026",
+          "what_changed": "[Sicher] Los tipos del BCE decididos el 17 de diciembre entraron en vigor el 23 de diciembre: facilidad de depósito 2,75 %. [Sicher] Comisión Europea (21 de diciembre, preliminar): la confianza del consumidor de la eurozona subió 0,8 puntos a −16,1 en diciembre, aún muy por debajo de su media de largo plazo. [Wahrscheinlich] El STOXX 600 cerró en 658,29 el 24 de diciembre, su nivel más alto desde el 16 de noviembre, con una subida de alrededor de 2,3 % en la semana. [Sicher] Euro Stoxx 50 +2,23 % hasta el 24 de diciembre; DAX +3,30 % hasta el 23 de diciembre, su última sesión. [Sicher] El Brent cerró en 90,80 USD el 24 de diciembre, 0,87 % más en la semana tras tocar 93,90 el 22 de diciembre. [Wahrscheinlich] Continuaron los ataques a petroleros en el Golfo; Irán afirma que hubo impactos de minas cerca de Ormuz, sin confirmación independiente, y rechazó una oferta de EE. UU. de conversaciones directas mientras sigue el bloqueo estadounidense. [Sicher] Yahoo: 1 EUR = 1,0675 USD el 24 de diciembre frente a 1,0669 el 19 de diciembre, casi sin cambios.",
+          "investorace_implication": "[Wahrscheinlich] Europa superó a EE. UU. esta semana, apoyada por la tregua y un petróleo más tranquilo; la semana pasada iba por detrás. [Wahrscheinlich] El vínculo del Golfo con el BCE pasa por los precios de la energía: la inflación de la eurozona fue de 3,7 % en noviembre, con la energía en 17,9 %, así que una subida duradera del Brent mantendría abierta otra subida de tipos. [Vermutung] Que las bolsas suban con la confianza en −16,1 se apoya más en tipos y alivio comercial que en la demanda interna.",
+          "review_question": "Próximo: inflación alemana de diciembre el 5 de enero, el dato preliminar de la eurozona el 6 de enero (Eurostat), la encuesta completa de la Comisión el 7 de enero y la primera sesión completa del Brent tras las fiestas.",
+          "limitations": "No se encontró ninguna publicación importante de Eurostat esta semana. Las cifras del STOXX 600 y las noticias del Golfo proceden de la prensa y de sitios especializados. El informe de la semana pasada daba el 7 de enero para el dato preliminar de la eurozona; era un error, Eurostat lo programa para el 6 de enero.",
+          "source_url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en"
+        },
+        {
+          "title": "Se firma la Ley de Rescate; la perspectiva de Moody's pasa a negativa y el peso se fortalece más",
+          "publication_date": "17 – 28 de diciembre de 2026",
+          "what_changed": "[Wahrscheinlich] El Congreso aprobó la Ley de Rescate conciliada en la madrugada del 21 de diciembre, 55–36 en el Senado y 111–42 en la Cámara; el presidente De la Espriella la firmó el 24 de diciembre como Ley 2646 de 2026. Tiene 166 artículos, elimina el impuesto al patrimonio desde el 1 de enero de 2027 y da al presidente seis meses de facultades para fusionar o cerrar entidades del Estado. La oposición ha anunciado una demanda de inconstitucionalidad. [Wahrscheinlich] El 17 de diciembre Moody's mantuvo Baa3, su último grado de inversión, pero bajó la perspectiva a negativa; prevé que la deuda pública suba de cerca de 63 % del PIB en 2026 a 68 % en 2030 incluso con la ley. [Wahrscheinlich] Los decretos 1985 y 1986 fijan el salario mínimo de 2027 en 1927746 pesos y el auxilio de transporte en 294254. [Wahrscheinlich] TRM del 25–28 de diciembre: 3386,60 COP por dólar frente a 3445,69 el 21 de diciembre, un peso 1,74 % más fuerte. [Sicher] Yahoo: 1 USD = 3382 COP el 24 de diciembre frente a 3427,49 el 20 de diciembre. Derivado de EUR/USD (1,0675) y USD/COP (3382) de Yahoo, ambos del 24 de diciembre: 1 EUR = 3610,3 COP frente a 3656,8, un peso 1,29 % más fuerte frente al euro.",
+          "investorace_implication": "[Sicher] La pregunta abierta de la semana pasada está resuelta: la conciliación pasó y la ley se firmó. [Wahrscheinlich] Reduce el riesgo fiscal a corto plazo, pero no lo elimina, como muestra la perspectiva de Moody's; perder Baa3 significaría perder su grado de inversión. [Vermutung] El peso más fuerte ya descuenta buena parte de la ley, así que un revés en la Corte Constitucional le pesaría.",
+          "review_question": "Próximo: si se presenta y se admite una demanda, la inflación de diciembre a comienzos de enero y la decisión del Banco de la República el 29 de enero de 2027.",
+          "limitations": "La ley, las votaciones, los decretos y la calificación proceden de la prensa; no se leyeron la Gaceta, los decretos ni el comunicado de Moody's. Este informe pasó por alto la semana pasada la decisión de Moody's del 17 de diciembre. La TRM procede de prensa que cita a la Superintendencia Financiera. Se omitieron las estimaciones de prensa sobre el recaudo de la ley porque no se pudieron verificar.",
+          "source_url": "https://www.larepublica.co/economia/de-la-espriella-sanciono-la-ley-de-rescate-economico-que-incluye-recorte-de-gasto-4554498"
+        }
+      ]
+    },
+    "de": {
+      "summary": "[Sicher] Das InvestorAce-Label bleibt bei STAGFLATION, doch sein Abstand schrumpfte auf 0,07 von 0,09, und der Rezessionswert verdoppelte sich auf 50 von 25. [Sicher] Das US-Wachstum wurde für das dritte Quartal mit 4,3 % bestätigt, während die PCE-Kerninflation auf 3,4 % stieg und das Verbrauchervertrauen um 10,2 Punkte auf 92,2 fiel. [Sicher] Der S&P 500 gewann 1,78 % auf 7430,93 und liegt wieder über seinem 200-Tage-Durchschnitt; die Rendite 10-jähriger Anleihen erreichte 5,03 %. [Wahrscheinlich] Die USA und China verlängerten ihren Handelsfrieden bis zum 10. Juli 2027, und Kolumbiens Präsident unterzeichnete die Ley de Rescate am 24. Dezember.",
+      "priority_review": "1) Der Rezessionswert verdoppelte sich auf 50, weil Zeitarbeitsaktien unter ihren 200-Tage-Durchschnitt fielen: Ist das ein Signal für die Einstellungen oder Rauschen einer Feiertagswoche vor den Arbeitsmarktdaten am 8. Januar? 2) Welche Titel sind bei einer 10-jährigen Rendite von 5,03 % am nächsten daran, ihre Kaufschwelle zu verlieren? 3) Müssen Exporteure und Chipwerte überprüft werden, nachdem der Handelsfrieden verlängert wurde, die Exportkontrollen aber offen sind?",
+      "items": [
+        {
+          "title": "STAGFLATION hält, aber der Abstand schrumpft auf 0,07 und der Rezessionswert verdoppelt sich auf 50",
+          "publication_date": "21. – 26. Dezember 2026",
+          "what_changed": "[Sicher] Der Build vom 26. Dezember (Marktdaten bis 24. Dezember) zeigt weiter STAGFLATION, mit einem Abstand von 0,07 gegenüber 0,09 eine Woche zuvor. Gewichte: STAGFLATION 59 %, INFLATION 24 %, REFLATION 13 %, REZESSION 2 %, GOLDILOCKS 1 %. Der Wachstumswert stieg auf −0,07 von −0,09 und der Inflationswert auf 0,61 von 0,56; die CPI-Daten sind unverändert (November). [Sicher] Der Rezessionswert stieg auf 50 von 25: Zeitarbeitsaktien fielen unter ihren 200-Tage-Durchschnitt, und Transportwerte bleiben unter ihrem. Das Thermometer stieg auf 57,3 (Neutral) von 47,3. Der S&P 500 schloss 0,5 % über seinem 200-Tage-Durchschnitt nach 1,06 % darunter. Der VIX schloss am 24. Dezember bei 14,82 gegenüber 17,39. WTI stieg um 0,30 % auf 80,93 USD; Gold fiel um 0,85 % auf 3646,7 USD.",
+          "investorace_implication": "[Sicher] Der Wachstumswert trennt STAGFLATION von INFLATION und liegt nur 0,07 unter der Linie; ein weiterer Anstieg würde das Label ändern, während die Inflationsseite nicht knapp ist. [Wahrscheinlich] Rezessionswert und Aktienrally zeigen in entgegengesetzte Richtungen; der Wert zählt Marktsignale und ist daher eine Warnung, kein Beleg für sinkende Produktion.",
+          "review_question": "Überschreitet der Wachstumswert die Null, was das Label auf INFLATION drehen würde, und erobern Zeitarbeitsaktien ihren 200-Tage-Durchschnitt zurück?",
+          "limitations": "Der Build nutzt Yahoo-Schlusskurse und amtliche Reihen, die revidiert werden können. Thermometer und VIX beschreiben den 24. Dezember, eine verkürzte Sitzung, und sind keine Prognose. Die Gewichte sind gerundet und ergeben zusammen 99 %.",
+          "source_url": "https://usubillaga.github.io/InvestorAce/"
+        },
+        {
+          "title": "BIP mit 4,3 % bestätigt, PCE-Kernrate steigt auf 3,4 %; das Vertrauen fällt um 10,2 Punkte und der China-Handelsfrieden wird verlängert",
+          "publication_date": "21. – 24. Dezember 2026",
+          "what_changed": "[Sicher] BEA (23. Dezember): Das reale BIP wuchs im dritten Quartal annualisiert um 4,3 %, dritte Schätzung, unverändert zur zweiten und nach 2,2 % im zweiten Quartal; reale Endverkäufe an private inländische Käufer +5,5 %. PCE-Preise im November +0,1 % zum Vormonat und 3,8 % zum Vorjahr; Kernrate +0,2 % und 3,4 %, [Wahrscheinlich] nach 3,3 % im Oktober. Einkommen +0,3 %, Ausgaben +0,4 %, Sparquote 4,2 %. [Sicher] Conference Board (22. Dezember): Verbrauchervertrauen 92,2 im Dezember nach 102,4; Erwartungen 73,8. [Wahrscheinlich] Aufträge für langlebige Güter −1,6 % im November und Verkäufe neuer Häuser −11,1 %; wöchentliche Erstanträge 181 Tausend. [Wahrscheinlich] Am 23. Dezember kündigte Washington eine Verlängerung des Handelsfriedens mit China um sechs Monate bis zum 10. Juli 2027 an; Peking bestätigte sie einen Tag später. [Sicher] Woche bis 24. Dezember: S&P 500 +1,78 % bei 7430,93, Nasdaq 100 +0,64 %, Dow +1,95 %. Die Rendite 10-jähriger Anleihen stieg auf 5,03 % von 4,98 %.",
+          "investorace_implication": "[Wahrscheinlich] Starkes Wachstum bei steigender Kerninflation erklärt, warum der Dezember-Median der Fed für Ende 2027 weiter 4,6 % zeigt; das belastet Bewertungen stärker als Gewinne. [Sicher] Der risikofreie Zins des Builds stieg auf 5,03 %, daher sinken die DCF-Basen erneut leicht. [Wahrscheinlich] Die Rally war breiter als vorige Woche: Der Dow führte, und der gleichgewichtete RSP stieg um 1,31 % gegenüber 1,77 % beim SPY. [Vermutung] Der Handelsfrieden beseitigt einen Zolltermin im Januar, nicht den Chipstreit.",
+          "review_question": "Als Nächstes: ISM Industrie am 5. Januar, ISM Dienstleistungen am 7. Januar und die Arbeitsmarktdaten für Dezember am 8. Januar, nach −6 Tausend im November.",
+          "limitations": "Die Zahlen von BEA und Conference Board wurden in Suchauszügen der Mitteilungen gelesen, nicht in den vollständigen Tabellen. Langlebige Güter, Hausverkäufe, Erstanträge und die Termine 2027 stammen aus einem TradingView-Kalender. Die Bedingungen des Handelsfriedens stammen aus der Presse. Die Veränderungen von RSP und SPY enthalten keine Dividenden.",
+          "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+        },
+        {
+          "title": "Europas Börsen auf Fünf-Wochen-Hoch, das Vertrauen steigt leicht; der Golf bleibt das größte Energierisiko",
+          "publication_date": "21. – 28. Dezember 2026",
+          "what_changed": "[Sicher] Die am 17. Dezember beschlossenen EZB-Zinsen gelten seit dem 23. Dezember: Einlagesatz 2,75 %. [Sicher] Europäische Kommission (21. Dezember, Schnellschätzung): Das Verbrauchervertrauen im Euroraum stieg im Dezember um 0,8 Punkte auf −16,1 und liegt weiter deutlich unter dem langfristigen Durchschnitt. [Wahrscheinlich] Der STOXX 600 schloss am 24. Dezember bei 658,29, dem höchsten Stand seit dem 16. November, rund 2,3 % höher in der Woche. [Sicher] Euro Stoxx 50 +2,23 % bis 24. Dezember; DAX +3,30 % bis 23. Dezember, seiner letzten Sitzung. [Sicher] Brent schloss am 24. Dezember bei 90,80 USD, 0,87 % höher in der Woche, nach 93,90 am 22. Dezember. [Wahrscheinlich] Die Angriffe auf Tanker im Golf gingen weiter; der Iran meldet Minentreffer nahe Hormus, die nicht unabhängig bestätigt sind, und lehnte ein US-Angebot direkter Gespräche ab, während die US-Blockade bleibt. [Sicher] Yahoo: 1 EUR = 1,0675 USD am 24. Dezember gegenüber 1,0669 am 19. Dezember, fast unverändert.",
+          "investorace_implication": "[Wahrscheinlich] Europa lief diese Woche besser als die USA, gestützt vom Handelsfrieden und ruhigerem Öl; vorige Woche lag es zurück. [Wahrscheinlich] Der Golf wirkt über die Energiepreise auf die EZB: Die Inflation im Euroraum lag im November bei 3,7 %, Energie bei 17,9 %, ein dauerhafter Brent-Anstieg hielte also eine weitere Erhöhung im Spiel. [Vermutung] Steigende Kurse bei einem Vertrauen von −16,1 beruhen eher auf Zinsen und Handelsentspannung als auf der Binnennachfrage.",
+          "review_question": "Als Nächstes: deutsche Inflation für Dezember am 5. Januar, die Schnellschätzung für den Euroraum am 6. Januar (Eurostat), die vollständige Umfrage der Kommission am 7. Januar sowie die erste volle Brent-Sitzung nach den Feiertagen.",
+          "limitations": "Für diese Woche wurde keine größere Eurostat-Veröffentlichung gefunden. Die Zahlen zum STOXX 600 und die Meldungen vom Golf stammen aus Presse und Fachseiten. Der Bericht der Vorwoche nannte den 7. Januar für die Schnellschätzung des Euroraums; das war falsch, Eurostat plant sie für den 6. Januar.",
+          "source_url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en"
+        },
+        {
+          "title": "Die Ley de Rescate ist unterzeichnet; Moody's Ausblick wird negativ und der Peso wertet weiter auf",
+          "publication_date": "17. – 28. Dezember 2026",
+          "what_changed": "[Wahrscheinlich] Der Kongress billigte die vermittelte Ley de Rescate am frühen 21. Dezember, 55–36 im Senat und 111–42 in der Kammer; Präsident De la Espriella unterzeichnete sie am 24. Dezember als Ley 2646 von 2026. Sie hat 166 Artikel, beendet die Vermögensteuer ab dem 1. Januar 2027 und gibt dem Präsidenten sechs Monate Vollmacht, staatliche Stellen zusammenzulegen oder zu schließen. Die Opposition hat eine Verfassungsklage angekündigt. [Wahrscheinlich] Am 17. Dezember behielt Moody's Baa3 bei, die unterste Investment-Grade-Stufe, senkte aber den Ausblick auf negativ; die Staatsschuld steige von rund 63 % des BIP im Jahr 2026 auf 68 % im Jahr 2030, selbst mit dem Gesetz. [Wahrscheinlich] Die Dekrete 1985 und 1986 setzen den Mindestlohn 2027 auf 1927746 Pesos und die Transportzulage auf 294254. [Wahrscheinlich] TRM für den 25.–28. Dezember: 3386,60 COP je Dollar gegenüber 3445,69 am 21. Dezember, ein um 1,74 % stärkerer Peso. [Sicher] Yahoo: 1 USD = 3382 COP am 24. Dezember gegenüber 3427,49 am 20. Dezember. Abgeleitet aus Yahoo EUR/USD (1,0675) und USD/COP (3382), beide vom 24. Dezember: 1 EUR = 3610,3 COP gegenüber 3656,8, ein um 1,29 % stärkerer Peso zum Euro.",
+          "investorace_implication": "[Sicher] Die offene Frage der Vorwoche ist geklärt: Die Vermittlung gelang, und das Gesetz ist unterzeichnet. [Wahrscheinlich] Es senkt das kurzfristige Fiskalrisiko, beseitigt es aber nicht, wie Moody's Ausblick zeigt; ein Verlust von Baa3 wäre der Verlust des dortigen Investment Grade. [Vermutung] Der stärkere Peso preist einen großen Teil des Gesetzes bereits ein, ein Rückschlag vor dem Verfassungsgericht würde ihn also belasten.",
+          "review_question": "Als Nächstes: ob eine Klage eingereicht und angenommen wird, die Dezember-Inflation Anfang Januar und die Entscheidung der Banco de la República am 29. Januar 2027.",
+          "limitations": "Gesetz, Abstimmungen, Dekrete und Rating stammen aus der Presse; Amtsblatt, Dekrete und Moody's Mitteilung wurden nicht gelesen. Dieser Bericht hat die Moody's-Entscheidung vom 17. Dezember vorige Woche übersehen. Die TRM stammt aus der Presse, die die Superintendencia Financiera zitiert. Presseschätzungen zu den Einnahmen des Gesetzes wurden weggelassen, weil sie nicht überprüfbar waren.",
+          "source_url": "https://www.larepublica.co/economia/de-la-espriella-sanciono-la-ley-de-rescate-economico-que-incluye-recorte-de-gasto-4554498"
+        }
+      ]
+    }
+  }
+}

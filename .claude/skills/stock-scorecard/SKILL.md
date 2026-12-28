@@ -45,3 +45,13 @@ User's decision (10 Dec 2026): MarketScreener may be used to **check one figure 
 
 Spanish card: write `scorecards/<TICKER>.es.json` with `"lang": "es"`, the same numbers as the English file and Spanish text (decimal comma, "US$ 3.380M"), then `python stock_scorecard.py TICKER --lang es` → `earnings/<ticker>-scorecard-es-<date>.*`. Labels, column heads, scenario names, euro line and model line are translated by the script.
 Look at the PNG before sending it. InvestorAce branding only.
+
+## Growth the price implies (owner decision, 26 Dec 2026, not tested in advance)
+
+Optional `valuation.expectations` replaces the no-growth Buy / Strong Buy zones on the card with a reverse DCF:
+the yearly FCF growth for 10 years (then 2.5%) from Base FCF at the Base rate that the price needs, next to the
+company's own trend rows (`"trend": true`, from 10-K series, e.g. 3-year-average FCF and 5-year sales CAGR).
+The verdict is computed: below / within / above the trend range (±2 points). Rows take `label`, `growth`,
+optional `fcf_bn` and `terminal` (0 for a pure no-growth row). Cyclicals: use flat cycle rows (10-year average,
+mid-cycle, peak) and a `header`; no growth trend. Display only; the model signal is unchanged.
+Shape: `scorecards/MSFT.json`, `scorecards/ETN.json`, `scorecards/CVX.json`.

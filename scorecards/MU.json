@@ -1,54 +1,153 @@
 {
- "ticker": "MU", "exchange": "NASDAQ", "currency": "USD", "tag": "Q4 FY26 UPDATE",
+ "ticker": "MU",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q1 FY2027 / EXPECTATIONS",
  "name": "Micron Technology",
- "headline": "Memory super-cycle at full speed. The price assumes it lasts for years.",
- "price": 737.86,
- "price_line": "$737.86  •  Dec 10, 2026 (InvestorAce build)  |  FQ4-26 ended Sep 3; FQ1-27 due mid-Dec",
+ "headline": "Seventh revenue record, +366% to $63.6B at an 87% margin. The Q2 guide (+7% q/q) says the price climb is slowing; the stock prices today’s boom cash flow for ever.",
+ "price": 760.19,
+ "price_line": "$760.19  •  Dec 24, 2026 close  |  Q1 FY27 ended Dec 3, reported Dec 17",
  "score": 4.6,
- "stage": {"value": 3, "asof": "Dec 11"},
- "fx_eur": {"per_eur": 1.07875, "asof": "Dec 10"},
+ "stage": {
+  "value": 3,
+  "asof": "Dec 24"
+ },
+ "fx_eur": {
+  "per_eur": 1.0698,
+  "asof": "Dec 24"
+ },
  "results": {
-  "title": "FISCAL Q4 2026 RESULTS",
+  "title": "Q1 FY2027 RESULTS",
   "rows": [
-   {"metric": "Revenue", "value": "$54.23B", "change": "vs. $11.32B", "tone": "pos"},
-   {"metric": "Gross margin", "value": "86.8%", "change": "+42.1 pp", "tone": "pos"},
-   {"metric": "Net income", "value": "$37.70B", "change": "vs. $3.20B", "tone": "pos"},
-   {"metric": "Diluted EPS", "value": "$32.87", "change": "vs. $2.83", "tone": "pos"},
-   {"metric": "Operating cash flow", "value": "$43.97B", "change": "vs. $5.73B", "tone": "pos"},
-   {"metric": "Adjusted free cash flow", "value": "$33.20B", "change": "", "tone": "pos"}
+   {
+    "metric": "Revenue",
+    "value": "$63.61B",
+    "change": "+366%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin (GAAP)",
+    "value": "86.7%",
+    "change": "+30.7 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$47.21B",
+    "change": "+801%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS (GAAP)",
+    "value": "$41.19",
+    "change": "+795%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$48.25B",
+    "change": "+474%",
+    "tone": "pos"
+   },
+   {
+    "metric": "FCF after stock pay¹",
+    "value": "$36.05B",
+    "change": "+897%",
+    "tone": "pos"
+   }
   ],
-  "note": "FQ1-27 guide: revenue $61.5B ± $1.5B, GAAP EPS $37.84 ± $1.00 — still rising."
+  "note": "Q2 guide: revenue $68.0B ± $1.5B (+7% q/q after +17%), gross margin ~87% flat, GAAP EPS $43.15 ± $1.00."
  },
  "valuation": {
-  "title": "CYCLE-NORMALIZED VALUE",
-  "shares_m": 1147,
+  "title": "WHAT THE PRICE EXPECTS (CYCLE)",
+  "shares_m": 1146,
   "scenarios": [
-   {"name": "Bear", "fcf_bn": 15, "rate": 0.12},
-   {"name": "Base", "fcf_bn": 45, "rate": 0.11},
-   {"name": "Bull", "fcf_bn": 100, "rate": 0.10}
+   {
+    "name": "Bear",
+    "fcf_bn": 15,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 45,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 100,
+    "rate": 0.1
+   }
   ],
-  "condition": "Memory pricing has always mean-reverted; Base averages boom and bust. Net cash ≈$68B (≈$60/share) not added."
+  "condition": "Memory pricing has always mean-reverted; Base averages boom and bust. Net cash ≈$114B (≈$100/share) not added.",
+  "expectations": {
+   "header": "Case: flat FCF, no growth",
+   "rows": [
+    {
+     "label": "10-year average FCF (FY17–26)",
+     "fcf_bn": 7.0,
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Base: cycle-average FCF",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "TTM FCF to Dec 3, flat",
+     "fcf_bn": 89.5,
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Q1 FY27 × 4 (run rate), flat",
+     "fcf_bn": 144.2,
+     "growth": 0.0,
+     "terminal": 0.0
+    }
+   ],
+   "note": "Memory FCF FY17–26: −$6.7B to +$57.6B. Flat, the price needs ≈$96B a year at 11% (derived): above TTM, two-thirds of the Q1 run rate, 14× the 10-year average."
+  }
  },
  "chart": {
-  "title": "FREE CASH FLOW AFTER SBC¹", "subtitle": "USD bn  |  Fiscal years end early Sep",
+  "title": "FREE CASH FLOW AFTER STOCK PAY¹",
+  "subtitle": "USD bn  |  fiscal years end early Sep",
   "kind": "bars",
   "items": [
-   {"label": "FY25", "value": 0.70, "text": "$0.70B"},
-   {"label": "FY26", "value": 57.6, "text": "$57.6B", "highlight": true},
-   {"label": "FQ4-26 alone ×4 (run rate)", "value": 128.0, "text": "≈$128B"}
+   {
+    "label": "FY25",
+    "value": 0.7,
+    "text": "$0.70B"
+   },
+   {
+    "label": "FY26",
+    "value": 57.6,
+    "text": "$57.6B"
+   },
+   {
+    "label": "TTM to Dec 3",
+    "value": 89.5,
+    "text": "$89.5B"
+   },
+   {
+    "label": "Q1 FY27 × 4 (run rate)",
+    "value": 144.2,
+    "text": "≈$144B",
+    "highlight": true
+   }
   ],
-  "note": "Run rate = FQ4 OCF less ≈$11B capex, times four; derived, not guidance."
+  "note": "Run rate = Q1 OCF − capex net of incentives − stock pay, times four; derived, not guidance."
  },
  "watch": {
   "title": "BALANCE SHEET & WHAT TO WATCH",
   "lines": [
-   "Balance  •  Cash and investments $73.5B vs. debt $5.2B (Sep 3).",
-   "Contracts  •  Noncurrent customer contract liabilities $12.9B (prepaid supply deals).",
-   "Capex  •  $27.4B net in FY26 and rising; receivables up $25B in a year.",
-   "Watch  •  FQ1-27 report and guide, HBM pricing, and industry capacity additions."
+   "Balance  •  Cash and investments $119.2B vs debt $4.7B (Dec 3); $36B added to the buyback.",
+   "Contracts  •  Customer deposits $13.7B under multiyear agreements (financing, not FCF); HBM sold out for 2027.",
+   "Risks  •  Receivables +$7.5B in Q1 to $44.2B; NAND demand hit by export licensing and data-center financing.",
+   "Watch  •  Q2 report (March), DRAM/NAND contract prices, industry capacity additions."
   ]
  },
- "footnote": "¹ Operating cash flow less capex and stock compensation. Value = equity FCF ÷ rate ÷ 1,147M FQ4 diluted shares; no growth.",
- "sources": "Micron FQ4/FY26 release (8-K EX-99.1, Sep 30, 2026), InvestorAce build Dec 10, TradingView FX (Dec 10).",
- "notes": "FY25 and FY26 FCF derived from the release's cash flow statement (OCF − PP&E spend − SBC); company 'adjusted FCF' adds government incentives. Card will be stale after the FQ1-27 report."
+ "footnote": "¹ Operating cash flow less capex net of government incentives and stock pay. Cycle cases: flat FCF ÷ 11% ÷ 1,146M Q1 diluted shares. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "Micron Q1 FY2027 release (8-K EX-99.1, Dec 17, 2026) and 10-Q (Dec 18), FY2017–26 10-K cash flows via SEC company facts (InvestorAce study, Dec 26), TradingView weekly closes and FX (Dec 24).",
+ "notes": "Independent score 4.6 kept: record quarter, but the price needs ≈$96B FCF every year, 14× the 10-year average, Stage 3, and a slowing guide. Q1 figures from the InvestorAce Q1 FY27 report (8-K EX-99.1). Dec 26: valuation box shows the growth the price implies against the 10-K trend instead of no-growth Buy zones (owner decision, not tested in advance)."
 }

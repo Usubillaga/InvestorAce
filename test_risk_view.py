@@ -255,3 +255,24 @@ class TrendBaseTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FarHighTest(unittest.TestCase):
+    def test_nearness_uses_highs_and_needs_a_year(self):
+        c = weeks(list(np.linspace(10, 20, 60)) + [15.0])
+        self.assertAlmostEqual(rv.nearness(c, c * 1.0), round(15 / 20, 4))
+        self.assertIsNone(rv.nearness(weeks([10.0] * 20)))
+
+    def test_mark_far_flags_the_lowest_tenth(self):
+        rows = {f'S{i}': {'near': 0.5 + i / 40} for i in range(20)}
+        rv.mark_far(rows)
+        self.assertEqual(sorted(k for k, r in rows.items() if r['far']), ['S0', 'S1'])
+
+    def test_far_adds_the_measured_lift_only_when_the_test_passed(self):
+        far = {'passes': True, 'test': {'classes': {'F': {'lift': 0.054}}}}
+        row = {'code': '2e', 'vb': 'H', 'far': True}
+        rate, source = rv.stock_risk(row, dict(BACKTEST, far_high=far))
+        self.assertAlmostEqual(rate, 0.354)
+        self.assertEqual(source, 'cell+far')
+        self.assertEqual(rv.stock_risk(row, dict(BACKTEST, far_high=dict(far, passes=False))), (0.3, 'cell'))
+        self.assertEqual(rv.stock_risk(dict(row, far=False), dict(BACKTEST, far_high=far)), (0.3, 'cell'))

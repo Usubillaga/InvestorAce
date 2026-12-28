@@ -108,3 +108,33 @@ class StageLineTest(unittest.TestCase):
         html = sc.page(dict(card, stage={'value': 4, 'asof': 'Dec 11'}), None)
         self.assertIn('STAGE 4  •  below a falling 40-week average (Dec 11)', html)
         self.assertEqual(sc.stage_text({'value': 2}, 'es'), 'FASE 2  •  sobre una media de 40 semanas alcista')
+
+
+class ExpectationsTest(unittest.TestCase):
+    FACTS = dict(ticker='X', exchange='NYSE', currency='USD', tag='T', name='X', headline='h', price=300.0, price_line='p',
+                 score=5.0, stage={'value': 2, 'asof': 'Dec 24'}, fx_eur={'per_eur': 1.07, 'asof': 'Dec 24'},
+                 results=dict(title='R', rows=[]),
+                 valuation=dict(title='V', shares_m=100, condition='c',
+                                scenarios=[dict(name='Base', fcf_bn=1.0, rate=0.08)],
+                                expectations=dict(rows=[dict(label='No growth', growth=0.0, terminal=0.0),
+                                                        dict(label='FCF trend', growth=0.05, trend=True),
+                                                        dict(label='Sales trend', growth=0.09, trend=True)])),
+                 chart=dict(title='C', subtitle='s', kind='columns', items=[dict(label='a', value=1, text='1')]),
+                 watch=dict(title='W', lines=[]), footnote='f', sources='s')
+
+    def test_implied_growth_reprices_the_quote(self):
+        g = sc.implied_growth(300.0, 1.0, 0.08, 100)
+        self.assertAlmostEqual(sc.grown_value(1.0, g, 0.08, 100), 300.0, places=4)
+
+    def test_zero_growth_zero_terminal_is_the_old_no_growth_value(self):
+        self.assertAlmostEqual(sc.grown_value(1.0, 0.0, 0.08, 100, terminal=0.0), sc.per_share(1.0, 0.08, 100) * (1 - 1.08 ** -10)
+                               + sc.per_share(1.0, 0.08, 100) * 1.08 ** -10, places=6)
+
+    def test_verdict_bands_and_no_buy_zones_on_the_card(self):
+        x = sc.expectations(self.FACTS)
+        self.assertEqual(x['verdict'], 'high' if x['implied'] > 0.11 else 'low' if x['implied'] < 0.03 else 'within')
+        html = sc.page(self.FACTS, None)
+        self.assertIn('EXPECTATIONS', html)
+        self.assertNotIn('Strong Buy ≤', html)
+        low = dict(self.FACTS, price=60.0)
+        self.assertEqual(sc.expectations(low)['verdict'], 'low')
