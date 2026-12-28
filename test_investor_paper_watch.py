@@ -10,6 +10,7 @@ import pandas as pd
 
 import investor_buys_study as iv
 import investor_paper_watch as w
+from test_market_universe import calendar_company
 
 Q = [pd.Timestamp('2026-06-30'), pd.Timestamp('2026-09-30')]
 
@@ -69,6 +70,20 @@ class WatchTest(unittest.TestCase):
         self.assertEqual([r['period'] for r in rows], Q[1:])
         e, = w.pick(t, pd.DataFrame(rows))
         self.assertAlmostEqual(e['who'][w.FOLLOW[1]]['grew'], 16)
+
+    def test_fundamentals_are_a_draft_and_gaps_stay_gaps(self):
+        class Sec:
+            def get_json(self, url):
+                if 'submissions' in url:
+                    return {'sic': '7372', 'sicDescription': 'Software', 'name': 'A Inc', 'filings': {'recent': {'form': ['10-K']}}}
+                return calendar_company()
+        stocks = [{'ticker': 'A', 'price': 50.0}, {'ticker': 'NOT-SEC', 'price': 50.0}]
+        with mock.patch.object(w.et, '_get', return_value={'data': [[1, 'A Inc', 'A', 'NYSE']]}):
+            w.fundamentals(stocks, Sec(), date(2026, 10, 18))
+        self.assertEqual(stocks[0]['draft']['basis'], 'TTM')
+        self.assertGreater(stocks[0]['draft']['growth_pct'], 0)
+        self.assertNotIn('score', stocks[1]['draft'])
+        json.dumps(stocks, allow_nan=False)
 
     def test_missing_prices_are_not_a_basket(self):
         with self.assertRaises(SystemExit):

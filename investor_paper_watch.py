@@ -18,6 +18,7 @@ same day, before its entry, so no result was discarded.
 """
 import json
 import math
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -28,6 +29,7 @@ import pandas as pd
 import edge_trio_study as et
 import insider_paper_watch as ip
 import investor_buys_study as iv
+import market_universe as mu
 import pead_paper_watch as pw
 
 DIR = Path(__file__).resolve().parent / 'investor-paper'
@@ -102,6 +104,31 @@ def update(e, picked, f, idx):
             e.setdefault('outcomes', {})[str(h)] = ex(i + h - 1)
 
 
+def fundamentals(stocks, sec, today):
+    """Adds `draft` to every stock: twelve-month figures from its SEC filings and the mechanical eight-category score of
+    market_universe.py. A screening draft, not the InvestorAce score; missing figures stay missing."""
+    rows = et._get(et.TICKERS_URL)['data']
+    ciks = {str(t): int(c) for c, _, t, _ in rows if t}
+    for e in stocks:
+        cik = ciks.get(e['ticker'])
+        info = (mu.parse_submission(sec.get_json(mu.submissions_url(cik))) or {}) if cik else {}
+        facts = sec.get_json(mu.companyfacts_url(cik)) if cik else None
+        m = mu.company_metrics(facts, today) if facts else None
+        e['draft'] = {'name': info.get('name'), 'industry': info.get('sic_description'), 'form': info.get('annual_form')}
+        if not m or not e.get('price'):
+            continue
+        m['sic'] = info.get('sic')
+        if info.get('annual_form') in ('20-F', '40-F'):
+            m['flags'] = m['flags'] + ['FOREIGN_FILER']
+        s = mu.score_metrics(m, e['price'])
+        x = s['metrics']
+        e['draft'].update({k: x[k] for k in ('growth_pct', 'operating_margin_pct', 'fcf_margin_pct', 'fcf_yield_pct', 'nd_ebitda',
+                                             'share_change_pct', 'market_cap', 'raw_market_cap', 'raw_fcf_yield_pct')})
+        e['draft'].update(basis=m['basis'], period_end=m['period_end'], revenue=m['revenue'], net_income=m['net_income'],
+                          fcf=m['fcf'], sbc=m['stock_based_compensation'], score=s['score'], coverage=s['coverage_weight'],
+                          bounds=s['score_bounds'], financial=mu.is_financial(info.get('sic')), flags=s['flags'])
+
+
 def verdict(baskets, h=JUDGE):
     x = []
     for b in baskets:
@@ -160,7 +187,7 @@ def index_prices(fetch, start):
     raise SystemExit('no ^GSPC prices from Yahoo')
 
 
-def run(today=None, sets=last_sets, load_lists=load, fetch=pw.prices):
+def run(today=None, sets=last_sets, load_lists=load, fetch=pw.prices, sec=None):
     today = today or datetime.now(timezone.utc).date()
     log = json.loads(LOG.read_text()) if LOG.exists() else {'baskets': [], 'dataset': None}
     urls = sets()
@@ -190,6 +217,8 @@ def run(today=None, sets=last_sets, load_lists=load, fetch=pw.prices):
                 if e['ticker'] in px:
                     update(e, b['picked'], px[e['ticker']], idx)
         log['updated'] = str(idx.index[-1].date())
+        if sec:
+            fundamentals(open_[-1]['stocks'], sec, today)
     log['verdict'] = verdict(log['baskets'])
     DIR.mkdir(exist_ok=True)
     LOG.write_text(json.dumps(log, indent=1) + '\n', encoding='utf-8')
@@ -198,4 +227,5 @@ def run(today=None, sets=last_sets, load_lists=load, fetch=pw.prices):
 
 
 if __name__ == '__main__':
-    print(readme(run()))
+    agent = os.environ.get('SEC_USER_AGENT')
+    print(readme(run(sec=mu.SecClient(agent) if agent else None)))
