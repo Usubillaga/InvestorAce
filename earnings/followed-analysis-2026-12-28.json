@@ -1,0 +1,684 @@
+{
+ "quoted": "28 DIC, 16:59 UTC",
+ "rows": [
+  {
+   "ticker": "SPCX",
+   "name": "SpaceX",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.73,
+     "before": 0,
+     "bought": "nueva"
+    },
+    {
+     "who": "Tepper",
+     "weight": 7.36,
+     "before": 0.5,
+     "bought": "×17"
+    }
+   ],
+   "avg": 138.41,
+   "now": 154.1,
+   "stage": null,
+   "growth": 97.5,
+   "margin": 2.6,
+   "fcf_margin": -129.1,
+   "fy": null,
+   "basis": "9 meses de 2026, 10-Q",
+   "model": "sin etiqueta",
+   "short": "La única que compraron dos. Ventas +97% (con adquisiciones), pero gastó 35.000 M$ más de los que generó en 9 meses."
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 7.6,
+     "before": 2.7,
+     "bought": "+180%"
+    }
+   ],
+   "avg": 852.16,
+   "now": 600.55,
+   "stage": 3,
+   "growth": 44.37120736555764,
+   "margin": 39.59707225161244,
+   "fcf_margin": 30.12537140372491,
+   "fy": 2.8546400961465004,
+   "basis": "12 meses, SEC",
+   "draft": [
+    7.3500000000000005,
+    7.3500000000000005
+   ],
+   "short": "Casi triplicó la posición. Buen negocio (margen 40%), cara por caja y por debajo de su media."
+  },
+  {
+   "ticker": "FOXA",
+   "name": "Fox (acciones A y B)",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 5.46,
+     "before": 3.3,
+     "bought": "+30%"
+    }
+   ],
+   "avg": 62.05,
+   "now": 74.21,
+   "stage": 2,
+   "growth": 9.014204200558451,
+   "margin": 15.379475471908236,
+   "fcf_margin": 12.277966479202629,
+   "fy": 6.943687822722499,
+   "basis": "12 meses, SEC",
+   "fy_raw": true,
+   "short": "La de más peso en etapa 2. Mucha caja, recompras y valoración razonable.",
+   "pro": "genera caja de sobra y recompra: un 5,9% menos de acciones en un año; unas 16 veces beneficios.",
+   "con": "ya sube casi un 20% desde su precio medio; la televisión en abierto crece por ciclos de deporte y publicidad política."
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 4.64,
+     "before": 3.0,
+     "bought": "+43%"
+    }
+   ],
+   "avg": 254.08,
+   "now": 273.32,
+   "stage": 2,
+   "growth": 15.350845471771812,
+   "margin": 13.087384241117054,
+   "fcf_margin": -5.880206406631095,
+   "fy": -2.2567415044155044,
+   "basis": "12 meses, SEC",
+   "model": "sin etiqueta",
+   "short": "Peso alto en dos de los tres. Tendencia sana, pero hoy no genera caja libre.",
+   "pro": "ventas +15% con margen operativo del 13%; unas 22 veces beneficios. Tepper también la tiene como segunda posición (14,7%).",
+   "con": "las inversiones se comen toda la caja: flujo libre de unos −47.000 M$ en 12 meses. Tepper recortó un 10%."
+  },
+  {
+   "ticker": "YPF",
+   "name": "YPF",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 4.28,
+     "before": 3.3,
+     "bought": "+13%"
+    }
+   ],
+   "avg": 51.08,
+   "now": 37.76,
+   "stage": 4,
+   "growth": 30.1,
+   "margin": null,
+   "fcf_margin": 18.2,
+   "fy": null,
+   "basis": "9 meses de 2026, 6-K, en dólares",
+   "short": "Mejora fuerte de caja en 2026 (3.300 M$ en 9 meses, antes de intereses); manda el riesgo argentino y el petróleo."
+  },
+  {
+   "ticker": "U",
+   "name": "Unity Software",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 3.9,
+     "before": 0.5,
+     "bought": "×5"
+    }
+   ],
+   "avg": 38.43,
+   "now": 53.62,
+   "stage": 2,
+   "growth": 20.85922053959233,
+   "margin": -17.867669287444716,
+   "fcf_margin": 27.836534646061928,
+   "fy": 1.235913401399357,
+   "basis": "12 meses, SEC",
+   "draft": [
+    3.724999999999999,
+    5.724999999999999
+   ],
+   "short": "Multiplicó por 5 la posición. Pierde dinero y ya subió un 40%.",
+   "pro": "la apuesta que más aumentó de las 9: del 0,5% al 3,9% de la lista. Ventas +21% y caja positiva.",
+   "con": "pierde dinero, emite muchas acciones (+17% en un año) y ya sube un 40%: llegas tarde a su precio."
+  },
+  {
+   "ticker": "SE",
+   "name": "Sea",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 3.74,
+     "before": 2.4,
+     "bought": "+45%"
+    }
+   ],
+   "avg": 109.7,
+   "now": 75.84,
+   "stage": 4,
+   "growth": 36.37723986623913,
+   "margin": 8.155578173988816,
+   "fcf_margin": 16.545966248694732,
+   "fy": 11.519810737258247,
+   "basis": "build de InvestorAce",
+   "model": "Mantener + 6,5",
+   "short": "Crece un 36% y parece barata por caja, pero está en etapa 4."
+  },
+  {
+   "ticker": "SGI",
+   "name": "Somnigroup",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 1.49,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 67.41,
+   "now": 58.22,
+   "stage": 4,
+   "growth": 15.08509389671362,
+   "margin": 11.897962826037071,
+   "fcf_margin": 8.90721807195125,
+   "fy": 4.864130039655527,
+   "basis": "12 meses, SEC",
+   "draft": [
+    5.425,
+    6.925
+   ],
+   "short": "Colchones: flujo libre del 4,9%, pero en etapa 4."
+  },
+  {
+   "ticker": "NEM",
+   "name": "Newmont",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 1.06,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 111.49,
+   "now": 107.35,
+   "stage": 4,
+   "growth": 23.731572338743433,
+   "margin": 52.762534766594,
+   "fcf_margin": 37.86363978050064,
+   "fy": 9.02444527951679,
+   "basis": "12 meses, SEC",
+   "fy_raw": true,
+   "short": "Oro: mucha caja con el metal alto. Con Barrick y Agnico es una sola apuesta (3,1% en total)."
+  },
+  {
+   "ticker": "B",
+   "name": "Barrick Mining",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 1.03,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 40.68,
+   "now": 35.47,
+   "stage": 4,
+   "growth": 31.218077696950928,
+   "margin": 52.60123734533183,
+   "fcf_margin": 22.853393325834272,
+   "fy": 2.496895623903149,
+   "basis": "build de InvestorAce",
+   "model": "Mantener + 7,0",
+   "short": "Oro: misma apuesta que Newmont. Nota rozando Comprar, tendencia en contra."
+  },
+  {
+   "ticker": "AEM",
+   "name": "Agnico Eagle",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 1.02,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 176.68,
+   "now": 168.89,
+   "stage": 4,
+   "growth": 37.7,
+   "margin": null,
+   "fcf_margin": 25.4,
+   "fy": null,
+   "basis": "9 meses de 2026, 6-K",
+   "short": "Oro: misma apuesta. Ventas +38% en 9 meses, por el precio del metal."
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.89,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 485.8,
+   "now": 355.79,
+   "stage": 3,
+   "growth": 43.017973533478184,
+   "margin": 39.40754039497307,
+   "fcf_margin": 29.616075127744786,
+   "fy": 3.0482579884404952,
+   "basis": "12 meses, SEC",
+   "draft": [
+    6.2250000000000005,
+    7.7250000000000005
+   ],
+   "short": "Gemela de Seagate, con peso menor."
+  },
+  {
+   "ticker": "SKY",
+   "name": "Champion Homes",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.77,
+     "before": 0.5,
+     "bought": "+46%"
+    }
+   ],
+   "avg": 86.19,
+   "now": 93.86,
+   "stage": 2,
+   "growth": 3.4527587511559155,
+   "margin": 8.267842976357176,
+   "fcf_margin": 8.466579108840074,
+   "fy": 4.143094394273191,
+   "basis": "12 meses, SEC",
+   "draft": [
+    5.574999999999999,
+    6.074999999999999
+   ],
+   "short": "Caja neta y recompras; crece poco.",
+   "pro": "caja neta, un 3,9% menos de acciones y un flujo libre del 4,1% tras pagar en acciones.",
+   "con": "las ventas apenas crecen (+3,5%) y depende de los tipos hipotecarios. Peso pequeño."
+  },
+  {
+   "ticker": "APP",
+   "name": "AppLovin",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.77,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 368.24,
+   "now": 499.39,
+   "stage": 1,
+   "growth": 69.9943673469894,
+   "margin": 77.78293402431417,
+   "fcf_margin": 64.06569732736453,
+   "fy": 3.2000591372240965,
+   "basis": "build de InvestorAce",
+   "model": "Mantener + 6,3",
+   "short": "Margen enorme (78%), subió un 36% y es cara por caja."
+  },
+  {
+   "ticker": "CVCO",
+   "name": "Cavco",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.76,
+     "before": 0.6,
+     "bought": "+43%"
+    }
+   ],
+   "avg": 567.28,
+   "now": 660.03,
+   "stage": 2,
+   "growth": 11.833106164712648,
+   "margin": 9.538853235385146,
+   "fcf_margin": 9.702901990358122,
+   "fy": 4.362067332547631,
+   "basis": "12 meses, SEC",
+   "draft": [
+    4.6,
+    6.6
+   ],
+   "short": "Misma apuesta que Champion, crece algo más.",
+   "pro": "ventas +12%, un 3,2% menos de acciones y flujo libre del 4,4%.",
+   "con": "unas 27 veces beneficios con margen del 9,5%. Con Champion, la misma apuesta por la casa prefabricada."
+  },
+  {
+   "ticker": "TTMI",
+   "name": "TTM Technologies",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.66,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 128.42,
+   "now": 67.86,
+   "stage": 4,
+   "growth": 43.23870498704283,
+   "margin": 11.088904591055076,
+   "fcf_margin": 0.38629070282286343,
+   "fy": -0.8248962452847065,
+   "basis": "12 meses, SEC",
+   "model": "sin etiqueta",
+   "short": "Cayó un 47%, casi no genera caja y está en etapa 4."
+  },
+  {
+   "ticker": "RYTM",
+   "name": "Rhythm Pharma",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.62,
+     "before": 0.5,
+     "bought": "+33%"
+    }
+   ],
+   "avg": 106.73,
+   "now": 127.8,
+   "stage": 2,
+   "growth": 61.03972833755893,
+   "margin": -66.69706176735637,
+   "fcf_margin": -29.649827068499395,
+   "fy": -1.9940216789689682,
+   "basis": "12 meses, SEC",
+   "draft": [
+    2.6,
+    4.6
+   ],
+   "short": "Biotecnológica que quema caja; peso mínimo.",
+   "pro": "ventas +61% desde una base pequeña (280 M$).",
+   "con": "quema caja (flujo libre del −30% de las ventas). El peso del 0,6% dice que es una apuesta menor."
+  },
+  {
+   "ticker": "HUM",
+   "name": "Humana",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.6,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 387.17,
+   "now": 436.86,
+   "stage": 2,
+   "growth": 22.0184865703297,
+   "margin": 1.5442487920355417,
+   "fcf_margin": 2.035866005123715,
+   "fy": 5.51952487136553,
+   "basis": "12 meses, SEC",
+   "draft": [
+    6.375000000000001,
+    6.375000000000001
+   ],
+   "short": "Genera caja, pero con un margen mínimo del 1,5%.",
+   "pro": "ventas +22% y flujo libre del 5,5% de su valor.",
+   "con": "margen operativo de solo el 1,5%: un pequeño error de costes médicos borra el beneficio. Unas 42 veces beneficios."
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 17.61,
+     "before": 15.1,
+     "bought": "+28%"
+    }
+   ],
+   "avg": 949.74,
+   "now": 740.14,
+   "stage": 3,
+   "growth": 332.87483456229904,
+   "margin": 79.69458063529848,
+   "fcf_margin": 49.67241398137128,
+   "fy": 10.709477324046354,
+   "basis": "12 meses, SEC",
+   "model": "Comprar 8,2",
+   "short": "La mayor apuesta, y nuestra nota más alta. Pero el beneficio está en pico de ciclo: 6,6 veces beneficios no es barato en memoria."
+  },
+  {
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 6.04,
+     "before": 4.1,
+     "bought": "+31%"
+    }
+   ],
+   "avg": 213.87,
+   "now": 140.72,
+   "stage": 4,
+   "growth": 93.33340458047898,
+   "margin": 66.0820103480299,
+   "fcf_margin": 41.105503471454476,
+   "fy": 4.184109154979687,
+   "basis": "12 meses, SEC",
+   "model": "Mantener + 6,9",
+   "short": "Negocio excelente y tendencia rota: 34% por debajo del precio medio del trimestre."
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 2.72,
+     "before": 2.2,
+     "bought": "+63%"
+    }
+   ],
+   "avg": 311.45,
+   "now": 182.61,
+   "stage": 4,
+   "growth": 33.36166663297908,
+   "margin": 36.95062009301539,
+   "fcf_margin": 25.020591944981494,
+   "fy": 2.702820546445503,
+   "basis": "12 meses, SEC",
+   "draft": [
+    6.05,
+    7.55
+   ],
+   "short": "Buen negocio a un precio exigente, con el sector en caída."
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 2.28,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 140.52,
+   "now": 116.65,
+   "stage": 4,
+   "growth": 27.520650321227215,
+   "margin": 33.10199465350607,
+   "fcf_margin": -55.48401192679416,
+   "fy": -13.108087509975396,
+   "basis": "12 meses, SEC",
+   "model": "sin etiqueta",
+   "short": "Gastó 43.000 M$ más de los que generó en 12 meses; el riesgo es la deuda."
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 1.56,
+     "before": 1.3,
+     "bought": "+30%"
+    }
+   ],
+   "avg": 1730.71,
+   "now": 1384.83,
+   "stage": 3,
+   "growth": 15.583680372502462,
+   "margin": 38.55193990905291,
+   "fcf_margin": 53.19872826073188,
+   "fy": 4.292843935971452,
+   "basis": "build de InvestorAce",
+   "model": "Mantener + 6,6",
+   "short": "Calidad alta; cayó un 20% y sigue bajo su media."
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 1.52,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 506.68,
+   "now": 301.0,
+   "stage": 4,
+   "growth": 21.425549915397625,
+   "margin": 32.186610927248445,
+   "fcf_margin": 17.9875747546885,
+   "fy": 2.321376992224362,
+   "basis": "12 meses, SEC",
+   "model": "Mantener + 6,3",
+   "short": "Nueva para Tepper. Un 41% por debajo de su precio medio, con la tendencia bajando."
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 1.4,
+     "before": 1.4,
+     "bought": "+13%"
+    }
+   ],
+   "avg": 85.4,
+   "now": 56.29,
+   "stage": 4,
+   "growth": 129.58641004513697,
+   "margin": -0.7687639085575562,
+   "fcf_margin": -206.56483916649807,
+   "fy": -64.69152667559312,
+   "basis": "12 meses, SEC",
+   "model": "sin etiqueta",
+   "short": "Quema dos dólares por cada uno que vende. La más arriesgada de la lista."
+  },
+  {
+   "ticker": "MOD",
+   "name": "Modine (hoy Modexus)",
+   "who": [
+    {
+     "who": "Tepper",
+     "weight": 0.7,
+     "before": 0,
+     "bought": "nueva"
+    }
+   ],
+   "avg": 204.16,
+   "now": 253.53,
+   "stage": 2,
+   "growth": 35.0821015005399,
+   "margin": 10.082968108272004,
+   "fcf_margin": -0.2728851401637311,
+   "fy": -0.276616873792506,
+   "basis": "12 meses, SEC",
+   "draft": [
+    3.4250000000000003,
+    5.425
+   ],
+   "short": "Queda un 5,5% hasta la oferta de Samsung.",
+   "pro": "ventas +35%; Samsung ofrece 267,35 $ por acción en efectivo.",
+   "con": "a 253,53 $ solo queda un 5,5% hasta la oferta, y si se rompe puede caer mucho. Ya no es la tesis que compró Tepper.",
+   "offer": 267.35
+  },
+  {
+   "ticker": "MLM",
+   "name": "Martin Marietta",
+   "who": [
+    {
+     "who": "Hohn",
+     "weight": 1.74,
+     "before": 1.4,
+     "bought": "+37%"
+    }
+   ],
+   "avg": 534.12,
+   "now": 566.47,
+   "stage": 1,
+   "growth": 19.60524133355448,
+   "margin": 18.20829288586881,
+   "fcf_margin": 12.134239356538622,
+   "fy": 2.1737476490953336,
+   "basis": "12 meses, SEC",
+   "fy_raw": true,
+   "draft": [
+    3.9000000000000004,
+    6.4
+   ],
+   "short": "Compra tranquila de Hohn. Cara por caja: flujo libre del 2,2%."
+  },
+  {
+   "ticker": "VMC",
+   "name": "Vulcan Materials",
+   "who": [
+    {
+     "who": "Hohn",
+     "weight": 1.37,
+     "before": 1.4,
+     "bought": "+13%"
+    }
+   ],
+   "avg": 271.3,
+   "now": 288.4,
+   "stage": 2,
+   "growth": 1.6074192484331729,
+   "margin": 20.28243579018342,
+   "fcf_margin": 9.754148509782867,
+   "fy": 2.1110349544597673,
+   "basis": "12 meses, SEC",
+   "fy_raw": true,
+   "draft": [
+    4.85,
+    7.35
+   ],
+   "short": "Buen margen, ventas planas y precio alto.",
+   "pro": "margen operativo del 20% y un 2,6% menos de acciones; negocio local difícil de copiar.",
+   "con": "ventas casi planas (+1,6%) y unas 34 veces beneficios. Para Hohn es pequeña: 1,4% de la lista."
+  }
+ ],
+ "warn": "<b>Las mayores apuestas van, en su mayoría, en contra.</b> De las 5 compras con más peso, 3 valen al menos un 22% menos que su precio medio del trimestre. «Estudiar» exige etapa 1 o 2 y un flujo libre del 4% o más de su valor: es un filtro práctico, no una regla probada ni una orden de compra.",
+ "foot": "Peso = parte de la lista 13F del inversor el 30 de septiembre de 2026 (el mayor si la compraron dos); no incluye efectivo, bonos ni posiciones cortas. Precio medio = cierres diarios de julio a septiembre, no lo que pagaron. Ventas = 12 meses frente a los 12 anteriores según la SEC; SpaceX, YPF y Agnico: 9 primeros meses de 2026. Flujo libre / valor: después de pagar en acciones; * = antes de esa deducción. Margen de Fox: antes de impuestos. Nota: la del modelo InvestorAce del 28 de diciembre si la empresa está en el universo; si no, un borrador automático con las mismas ocho categorías clásicas, sin revisar; un rango indica datos que faltan. Etapa Weinstein: cierre semanal del 24 de diciembre frente a la media de 40 semanas. Fuentes: SEC (13F, 10-K, 10-Q, 6-K), Yahoo, PR Newswire (oferta de Samsung)."
+}

@@ -21,7 +21,7 @@ import math
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -115,8 +115,8 @@ def fundamentals(stocks, sec, today):
         facts = sec.get_json(mu.companyfacts_url(cik)) if cik else None
         m = mu.company_metrics(facts, today) if facts else None
         e['draft'] = {'name': info.get('name'), 'industry': info.get('sic_description'), 'form': info.get('annual_form')}
-        if not m or not e.get('price'):
-            continue
+        if not m or not e.get('price') or (today - date.fromisoformat(m['period_end'])).days > 400:
+            continue                                       # foreign filers: the last XBRL year can be long past (Agnico: 2009)
         m['sic'] = info.get('sic')
         if info.get('annual_form') in ('20-F', '40-F'):
             m['flags'] = m['flags'] + ['FOREIGN_FILER']

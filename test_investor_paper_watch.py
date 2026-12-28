@@ -83,6 +83,9 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(stocks[0]['draft']['basis'], 'TTM')
         self.assertGreater(stocks[0]['draft']['growth_pct'], 0)
         self.assertNotIn('score', stocks[1]['draft'])
+        with mock.patch.object(w.et, '_get', return_value={'data': [[1, 'A Inc', 'A', 'NYSE']]}):
+            w.fundamentals(stocks, Sec(), date(2028, 10, 18))
+        self.assertNotIn('score', stocks[0]['draft'])       # two years old: not today's figures
         json.dumps(stocks, allow_nan=False)
 
     def test_missing_prices_are_not_a_basket(self):
