@@ -1,5 +1,6 @@
 """InvestorAce™ card (Spanish): the current heavy-volume days (owner, 28 Dec 2026: "haz una tarjeta con las señales
-actuales de volumen 2x"). Data: backtests/volume_day_signals.json and backtests/volume_day.json, nothing typed by hand.
+actuales de volumen 2x"). Data: volume_day_signals.json, volume_day.json and sigma_move.json in backtests/, nothing
+typed by hand.
 Sessions on which the whole market traded heavily (median ratio >= 1.5, options expiry) are counted, not listed.
 
 Usage: python volume_day_card.py -> earnings/volumen-2x-senales-<asof>.{html,png,pdf}
@@ -13,6 +14,7 @@ import stage12_list as sl
 ROOT = Path(__file__).resolve().parent
 SIGNALS = ROOT / 'backtests' / 'volume_day_signals.json'
 STUDY = ROOT / 'backtests' / 'volume_day.json'
+SIGMA = ROOT / 'backtests' / 'sigma_move.json'
 CROWDED, ROWS, EXTREME_ROWS = 1.5, 12, 10
 MONTHS = 'ene feb mar abr may jun jul ago sep oct nov dic'.split()
 
@@ -67,12 +69,13 @@ def table(rows, limit):
             '<th>Weinstein</th><th>Desde entonces</th><th>Frente al S&amp;P 500</th></tr>' + ''.join(body) + '</table>')
 
 
-def build(d, study):
+def build(d, study, sigma):
     p, c = pick(d), study['cells']
     skip = sorted(crowded(d))
     total = sum(r['date'] not in skip for r in d['rows'])
     down, up, big = c['down|2-3x|all'], c['up|2-3x|all'], c['up|>3x|all']
     spx = c['down|2-3x|member']
+    fall, rise = (sigma['cells'][f'{x}|2-3s|rsi']['now'] for x in ('down', 'up'))
     note = ''
     if skip:
         n = sum(r['date'] in skip for r in d['rows'])
@@ -95,7 +98,8 @@ def build(d, study):
 <div class="warn"><b>No es una lista de compra.</b> A 10 sesiones, tras 2–3× sube el {num(down["pos"] * 100, 0)} % (venta) y el
 {num(up["pos"] * 100, 0)} % (compra); tras un día cualquiera, el {num(study["any"]["pos"] * 100, 0)} %. Lo más claro del backtest es un aviso:
 tras una compra de más de 3× la acción rindió {pct(big["edge"], 2)} frente a las demás. Venta 2–3× en el S&amp;P 500:
-{pct(spx["edge"], 2)}, antes de costes.</div>{note}
+{pct(spx["edge"], 2)}, antes de costes.<br><b>RSI extremo y movimiento de 2–3σ:</b> tras la sobreventa {pct(fall["edge"], 2)}, {pct(fall["late"], 2)} desde
+2013 (no aprueba); tras la sobrecompra {pct(rise["edge"], 2)}, {pct(rise["late"], 2)} desde 2013 (aprueba como aviso).</div>{note}
 <div class="sum"><div><b>{num(total, 0)}</b>señales sin contar los días excluidos</div><div><b>{len(p["down"])}</b>ventas en el S&amp;P 500</div>
 <div><b>{len(p["up"])}</b>compras en el S&amp;P 500</div><div><b>{len(p["oversold"])} / {len(p["overbought"])}</b>sobreventa / sobrecompra</div></div>
 {part("Venta fuerte · S&amp;P 500", "Las más recientes primero.", p["down"], ROWS)}
@@ -109,9 +113,9 @@ dejaron de cotizar.<br>InvestorAce™ · investigación personal, no es asesoram
 
 
 def main():
-    d, study = (json.loads(f.read_text(encoding='utf-8')) for f in (SIGNALS, STUDY))
+    d, study, sigma = (json.loads(f.read_text(encoding='utf-8')) for f in (SIGNALS, STUDY, SIGMA))
     out = ROOT / 'earnings' / f'volumen-2x-senales-{d["asof"]}.html'
-    out.write_text(build(d, study), encoding='utf-8')
+    out.write_text(build(d, study, sigma), encoding='utf-8')
     sl.render(out.resolve())
     print(out)
 

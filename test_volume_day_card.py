@@ -23,8 +23,9 @@ class CardTest(unittest.TestCase):
         cell = {'pos': .52, 'edge': .001}
         study = {'cells': {k: cell for k in ('down|2-3x|all', 'up|2-3x|all', 'up|>3x|all', 'down|2-3x|member')},
                  'any': {'pos': .523}, 'meta': {'stocks': 5729}}
-        t = vc.build(self.d, study)
-        for x in ('no determinable', 'Etapa 2', 'A &amp; B', '−3,1 %', '−2,2σ', '18 dic', '+1,0 %', '5.729'):
+        now = {'now': {'edge': -.0031, 'late': -.0032}}
+        t = vc.build(self.d, study, {'cells': {'down|2-3s|rsi': now, 'up|2-3s|rsi': now}})
+        for x in ('no determinable', 'Etapa 2', 'A &amp; B', '−3,1 %', '−2,2σ', '18 dic', '+1,0 %', '5.729', '−0,31 %'):
             self.assertIn(x, t)
         self.assertNotIn('BBB', t)
 
