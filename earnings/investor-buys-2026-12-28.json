@@ -1,0 +1,237 @@
+{
+ "quoted": "28 DIC, 14:49 UTC",
+ "spx": {
+  "avg": 7631.41,
+  "now": 7388.81
+ },
+ "investors": [
+  {
+   "short": "Berkshire",
+   "title": "Buffett · Berkshire Hathaway",
+   "sub": "30 acciones, 304.200 M$. Greg Abel es el consejero delegado desde enero de 2026; el 13F no dice quién decidió cada compra",
+   "buys": [
+    {
+     "ticker": "DAL",
+     "name": "Delta Air Lines",
+     "before": 57.32,
+     "after": 64.45,
+     "value_m": 5379,
+     "weight": 1.77,
+     "avg": 84.91,
+     "now": 83.45,
+     "stage": 2
+    },
+    {
+     "ticker": "LEN",
+     "name": "Lennar A",
+     "before": 13.11,
+     "after": 26.03,
+     "value_m": 2124,
+     "weight": 0.7,
+     "avg": 83.81,
+     "now": 63.6,
+     "stage": 4,
+     "note": "También +86% en Lennar B (44 M$)"
+    },
+    {
+     "ticker": "BSP",
+     "name": "Bending Spoons",
+     "before": 0,
+     "after": 20.69,
+     "value_m": 689,
+     "weight": 0.23,
+     "avg": 37.21,
+     "now": 41.4,
+     "stage": null
+    },
+    {
+     "ticker": "M",
+     "name": "Macy's",
+     "before": 7.35,
+     "after": 7.54,
+     "value_m": 172,
+     "weight": 0.06,
+     "avg": 23.13,
+     "now": 17.98,
+     "stage": 3
+    }
+   ],
+   "sold": "Capital One −62%, Verisign −34%, Nucor −15%, Kroger −10%, Bank of America −6%, DaVita −1%."
+  },
+  {
+   "short": "Tepper",
+   "title": "David Tepper · Appaloosa",
+   "sub": "24 acciones, 7.560 M$",
+   "buys": [
+    {
+     "ticker": "MU",
+     "name": "Micron",
+     "before": 975,
+     "after": 1250,
+     "value_m": 1331,
+     "weight": 17.6,
+     "avg": 961.53,
+     "now": 735.625,
+     "stage": 3
+    },
+    {
+     "ticker": "SPCX",
+     "name": "SpaceX",
+     "before": 225,
+     "after": 3883,
+     "value_m": 557,
+     "weight": 7.4,
+     "avg": 140.42,
+     "now": 153.4914,
+     "stage": null,
+     "note": "Quizá en parte acciones previas a la salida a bolsa; sin verificar"
+    },
+    {
+     "ticker": "NVDA",
+     "name": "Nvidia",
+     "before": 1525,
+     "after": 2000,
+     "value_m": 457,
+     "weight": 6.0,
+     "avg": 216.25,
+     "now": 138.58,
+     "stage": 4
+    },
+    {
+     "ticker": "LRCX",
+     "name": "Lam Research",
+     "before": 382.5,
+     "after": 625,
+     "value_m": 205,
+     "weight": 2.7,
+     "avg": 316.4,
+     "now": 180.5,
+     "stage": 4
+    },
+    {
+     "ticker": "ORCL",
+     "name": "Oracle",
+     "before": 0,
+     "after": 1254,
+     "value_m": 172,
+     "weight": 2.3,
+     "avg": 141.65,
+     "now": 116.3585,
+     "stage": 4
+    },
+    {
+     "ticker": "ASML",
+     "name": "ASML",
+     "before": 50,
+     "after": 65,
+     "value_m": 118,
+     "weight": 1.6,
+     "avg": 1746.4,
+     "now": 1373.175,
+     "stage": 3
+    },
+    {
+     "ticker": "AMAT",
+     "name": "Applied Materials",
+     "before": 0,
+     "after": 225,
+     "value_m": 115,
+     "weight": 1.5,
+     "avg": 511.45,
+     "now": 297.825,
+     "stage": 4
+    },
+    {
+     "ticker": "CRWV",
+     "name": "CoreWeave",
+     "before": 1078,
+     "after": 1215,
+     "value_m": 106,
+     "weight": 1.4,
+     "avg": 85.17,
+     "now": 55.845,
+     "stage": 4
+    },
+    {
+     "ticker": "MOD",
+     "name": "Modine (hoy Modexus)",
+     "before": 0,
+     "after": 283,
+     "value_m": 53,
+     "weight": 0.7,
+     "avg": 190.31,
+     "now": 253.5799,
+     "stage": 2,
+     "note": "Sube por la compra de Samsung: 267,35 $ en efectivo"
+    },
+    {
+     "ticker": "PCG",
+     "name": "PG&E",
+     "before": 0,
+     "after": 2525,
+     "value_m": 31,
+     "weight": 0.4,
+     "avg": 15.87,
+     "now": 14.99,
+     "stage": 4
+    }
+   ],
+   "sold": "fuera del todo AMD, Broadcom, Qualcomm, Whirlpool y Goodyear; American Airlines −48%, Alphabet −46%, Meta −22%, NRG −19%, Baidu −15%, Amazon −10%."
+  },
+  {
+   "short": "Ackman (sin PS)",
+   "title": "Bill Ackman · Pershing Square",
+   "sub": "16 posiciones, 30.800 M$",
+   "buys": [
+    {
+     "ticker": "PS",
+     "name": "Pershing Square Inc.",
+     "before": 0,
+     "after": 184.3,
+     "value_m": 10309,
+     "weight": 33.5,
+     "avg": 40.38,
+     "now": 37.96,
+     "stage": null,
+     "note": "Su propia empresa: no es una compra normal, no cuenta en la mediana",
+     "own": true
+    },
+    {
+     "ticker": "NFLX",
+     "name": "Netflix",
+     "before": 13.08,
+     "after": 15.41,
+     "value_m": 1072,
+     "weight": 3.5,
+     "avg": 74.36,
+     "now": 63.98,
+     "stage": 4
+    },
+    {
+     "ticker": "ICE",
+     "name": "Intercontinental Exchange",
+     "before": 0,
+     "after": 6.636,
+     "value_m": 1009,
+     "weight": 3.3,
+     "avg": 150.95,
+     "now": 182.26,
+     "stage": 2
+    },
+    {
+     "ticker": "ALC",
+     "name": "Alcon",
+     "before": 0,
+     "after": 14.736,
+     "value_m": 954,
+     "weight": 3.1,
+     "avg": 69.01,
+     "now": 78.64,
+     "stage": 1
+    }
+   ],
+   "sold": "fuera del todo Hertz; Microsoft −35%, Restaurant Brands −15%, Visa −12%, Meta −11%, Brookfield −11%, Mastercard −11%, Amazon −1%."
+  }
+ ],
+ "foot": "Compra = cambio en el número de acciones entre el 30 de junio y el 30 de septiembre de 2026. Peso = parte de la lista 13F, que solo recoge acciones y similares cotizados en EE. UU. (sin efectivo, bonos ni la mayoría de valores extranjeros). Precio medio = media de los cierres semanales de TradingView del 29 de junio al 2 de octubre, ajustada por splits y escisiones; no es el precio que pagaron. Ahora = cotización intradía. Etapa Weinstein: último cierre semanal (24 dic) frente a la media de 40 semanas y su dirección en 4 semanas. Fuentes: SEC, datos 13F del 2.º y 3.er trimestre de 2026 y documentos 8-K/DEFA14A de Modexus; PR Newswire (oferta de Samsung); TradingView."
+}

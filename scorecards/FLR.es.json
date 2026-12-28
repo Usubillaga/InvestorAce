@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "FLR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "INGENIERÍA Y CONSTRUCCIÓN",
+ "name": "Fluor",
+ "headline": "Contratos récord por 10.900 M$. La caja sigue en negativo y el margen es del 4%.",
+ "price": 51.75,
+ "price_line": "US$ 51,75  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.0,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "3.720 M",
+    "change": "+10,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Contratos nuevos",
+    "value": "10,9 mil M",
+    "change": "antes 3.253 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Cartera de obra",
+    "value": "34,3 mil M",
+    "change": "+21,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "142 M",
+    "change": "−11,8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "1,16 US$",
+    "change": "antes −4,30",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "0,77 US$",
+    "change": "+13,2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Incluye 73 M por vender su parte de ICA-Fluor. Hace un año, la pérdida del proyecto Santos."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 128.18426,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.3,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.42,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base: EBITDA previsto de 2026 (500–525 M) menos impuestos, inversiones y pagos en acciones. Sin contar 2.000 M de caja neta."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.058,
+    "text": "0,058"
+   },
+   {
+    "label": "FY24",
+    "value": 0.633,
+    "text": "0,633"
+   },
+   {
+    "label": "FY25",
+    "value": -0.467,
+    "text": "−0,467"
+   },
+   {
+    "label": "12 meses",
+    "value": -0.461,
+    "text": "−0,461",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  EBITDA ajustado 500–525 M, sin cambios.",
+   "Recompras  •  1.116 M en 9 meses, más de lo que genera.",
+   "Balance  •  3.100 M de efectivo e inversiones; parte es de clientes y socios.",
+   "Riesgo  •  Solo el 69% de la obra es a coste reembolsable; era el 81% en diciembre."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,0: gran cartera, pero márgenes finos, historial de sobrecostes y caja negativa."
+}

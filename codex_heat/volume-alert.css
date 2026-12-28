@@ -1,0 +1,20 @@
+/* Daily alert: solid orange (owner, 28 Dec 2026). Paper round 3 keeps its dark tab with an orange outline. */
+.ia-paper-tabs #ia-alert-tab{border-color:#ff8a1f;background:#ff8a1f;color:#1d1206;font-weight:750}
+.ia-paper-tabs #ia-alert-tab[aria-selected=true]{border-color:#fff;background:#ffa24d;color:#1d1206}
+.ia-paper-shell>#volume-alert:not(:target){display:none}
+.ia-paper-shell:has([aria-controls="volume-alert"][aria-selected=true])>#volume-alert:not([hidden]){display:block}
+.ia-paper-shell:has(>#volume-alert:target)>#ia-primary{display:none}
+.va{max-width:1040px;margin:12px auto;padding:clamp(12px,3vw,30px);border:1px solid #7a4a1a;border-top:4px solid #ff8a1f;border-radius:12px;background:#17191f;color:#ecebea;font:1rem/1.5 system-ui,sans-serif}
+.va h2{margin:0;color:#ffa24d;font-size:clamp(1.7rem,4vw,2.4rem)}.va p{margin:.5rem 0;color:#d6d3cf}.va .va-note{font-size:.86rem;color:#b5b0a9}
+.va a{color:#ffb673}.va :focus-visible{outline:2px solid #ff8a1f;outline-offset:2px}
+.va .va-crowd{padding:.6rem .8rem;border-left:3px solid #ff8a1f;background:#2b2015;color:#ffd9b3}
+.va-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.va-tiles div{padding:10px 12px;background:#22252d;border-radius:8px;border-left:3px solid #ff8a1f}
+.va-tiles .va-buy{border-color:#7fdc9a}.va-tiles .va-sell{border-color:#ff8a7a}
+.va-tiles span{display:block;font-size:.8rem;color:#c4beb6}.va-tiles b{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.va details{margin:.7rem 0;padding:.6rem .8rem;border:1px solid #363a44;border-radius:10px;background:#1c1f27}
+.va summary{cursor:pointer;font-weight:650;color:#ffb673}.va-buy>summary{color:#7fdc9a!important}.va-sell>summary{color:#ff9d8f!important}
+.va-scroll{max-width:100%;overflow-x:auto}.va table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.va th,.va td{padding:.42rem .5rem;text-align:right;border-bottom:1px solid #343842;white-space:nowrap}
+.va th:first-child,.va .l{text-align:left}.va tbody th{font-weight:650}.va small{display:block;font-weight:400;color:#a9a49d}
+.va .up{color:#7fdc9a}.va .down{color:#ff8a7a}

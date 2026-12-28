@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "THC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "HOSPITALES",
+ "name": "Tenet Healthcare",
+ "headline": "Sube previsión, pero más de 900 M$ al año van a socios. Contándolos, ya no está barata.",
+ "price": 311.64,
+ "price_line": "US$ 311,64  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.3,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "5.631 M",
+    "change": "+6,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "1.355 M",
+    "change": "+23,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA de cirugía ambulatoria",
+    "value": "537 M",
+    "change": "+9,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "12,41 US$",
+    "change": "+221,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "6,64 US$",
+    "change": "+79,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo operativo, 9 meses",
+    "value": "3.507 M",
+    "change": "+24,9%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El beneficio de 12,41 US$ incluye partidas que no se repiten; el ajustado es 6,64."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 79.588,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.5,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.9,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.3,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base: flujo libre ajustado de 2026 (2.825–3.125 M) − 935 M a socios − 130 M en acciones."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.557,
+    "text": "1,56"
+   },
+   {
+    "label": "FY24",
+    "value": 1.049,
+    "text": "1,05"
+   },
+   {
+    "label": "FY25",
+    "value": 2.426,
+    "text": "2,43"
+   },
+   {
+    "label": "12 meses",
+    "value": 3.199,
+    "text": "3,20",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  EBITDA 5.050–5.200 M; pagos a socios 900–970 M.",
+   "Recompras  •  1.615 M en 9 meses.",
+   "Balance  •  Deuda 13.200 M frente a 2.700 M de efectivo.",
+   "Riesgo  •  Medicaid y ayudas a seguros privados en 2027."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado. La gráfica no resta los pagos a socios.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,3. La tarjeta de 62 empresas daba un 12,9% de flujo libre antes de socios; después de ellos es un 7,7%."
+}

@@ -70,7 +70,8 @@ class Panel:
                              text=True, capture_output=True, check=True)
         return cls(data, json.loads(run.stdout))
 
-    def embed(self, document, language, leader_page=False, round2_html=None, radar_html=None, round3_html=None):
+    def embed(self, document, language, leader_page=False, round2_html=None, radar_html=None, round3_html=None,
+              alert_html=None):
         """Apply after localization, so archived report HTML stays untouched."""
         primary, paper, claude = LABELS[language]
         primary = claude if leader_page else primary
@@ -101,6 +102,17 @@ class Panel:
             round3_panel = (f'<section id="paper-round3" aria-labelledby="ia-round3-tab" role="tabpanel" tabindex="0">'
                             f'<nav class="ia-pp-lang">{links}</nav>{round3_html}</section>')
             document = document.replace('</head>', '<link rel="stylesheet" href="round3.css"></head>', 1)
+        alert_panel = ''
+        if alert_html is not None:
+            title = {'en': 'Daily alert', 'de': 'Tagesalarm', 'es': 'Alerta diaria'}[language]
+            switch = (f'<button type="button" id="ia-alert-tab" role="tab" aria-selected="false" tabindex="-1" '
+                      f'aria-controls="volume-alert">{title}</button>')
+            controls = controls.replace('</button>', '</button>' + switch, 1)        # second, next to the dashboard
+            links = ' · '.join(f'<a href="{home}#volume-alert" hreflang="{code}">{label}</a>'
+                               for (code, home), label in zip(HOME.items(), ('Español', 'Deutsch', 'English')))
+            alert_panel = (f'<section id="volume-alert" aria-labelledby="ia-alert-tab" role="tabpanel" tabindex="0">'
+                           f'<nav class="ia-pp-lang">{links}</nav>{alert_html}</section>')
+            document = document.replace('</head>', '<link rel="stylesheet" href="volume-alert.css"></head>', 1)
         radar_panel = ''
         if radar_html is not None:
             title = {'en': '52-week radar', 'de': '52-Wochen-Radar', 'es': 'Radar de 52 semanas'}[language]
@@ -124,7 +136,7 @@ class Panel:
         closing = document.lower().rindex('</body>')
         return (document[:body.end()] + '<div class="ia-paper-shell">' + controls + f'<noscript><a href="#ia-primary">{primary}</a> · <a href="#panic-paper">{paper}</a></noscript>'
                 + '<div role="tabpanel" aria-labelledby="ia-primary-tab" id="ia-primary">'
-                + document[body.end():closing] + '</div>' + panel + round2_panel + round3_panel + radar_panel + '</div>' + document[closing:])
+                + document[body.end():closing] + '</div>' + alert_panel + panel + round2_panel + round3_panel + radar_panel + '</div>' + document[closing:])
 
     def assets(self):
         yield Path('panic-paper.js'), '\n'.join((DIR / name).read_text() for name in JS)

@@ -41,3 +41,18 @@ review; v18 keeps its structure and changes the weights below.
 
 Implementation rationale and validation cases are in
 `docs/superpowers/specs/2026-10-28-opportunity-score-design.md`.
+- Acceptance bar for studies (owner's decision, 28 Dec 2026, not tested in
+  advance and taken after the results of `investor_buys_study.py` were known):
+  new studies may pass, and a passing result may change a model rule, from
+  Newey-West t >= 1.5 (2.0-2.75 before). Mean excess above zero, both halves
+  positive and an edge over comparable stocks stay required. With t >= 1.5 a
+  signal without any edge passes one such test in about 16 (one in about 160
+  with 2.5), so a report names its bar, and results judged after the change
+  say so. Finished reports and running paper watches keep the bar they were
+  started with. The bar alone changes no weight or label of the model.
+- Followed investors (owner's decision, 28 Dec 2026, not tested in advance and
+  taken after the results of `investor_each_study.py` were known): purchases by
+  Druckenmiller, Tepper and Hohn, and no other famous investor, are a signal.
+  They mark stocks in `investor-paper/` and the weekly digest and change no
+  score, label or weight. 3 of 21 investors passed at t >= 1.5; luck alone gives
+  1.0 on average and up to 4 in 95% of draws.

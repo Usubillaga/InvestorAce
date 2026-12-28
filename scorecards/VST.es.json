@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "VST",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "ELÉCTRICA DE EE. UU.",
+ "name": "Vistra",
+ "headline": "EBITDA +50% en un verano récord y previsión de 2027 al alza. Ya cotiza algo por encima de su valor.",
+ "price": 147.09,
+ "price_line": "US$ 147,09  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.6,
+ "stage": {
+  "value": 1,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "6.347 M",
+    "change": "+27,7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto",
+    "value": "1.140 M",
+    "change": "+74,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "2.378 M",
+    "change": "+50,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA en Texas",
+    "value": "1.227 M",
+    "change": "+56,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA en el Este",
+    "value": "979 M",
+    "change": "+36,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA, 9 meses",
+    "value": "5.639 M",
+    "change": "+35,2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El beneficio incluye 559 M de coberturas todavía sin cobrar."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 339.394683,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 3.0,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 4.0,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 4.8,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base: caja antes de crecimiento de 2026–27 (4,3–5,1 mil M) menos pagos en acciones y parte del crecimiento."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 3.7,
+    "text": "3,70"
+   },
+   {
+    "label": "FY24",
+    "value": 2.385,
+    "text": "2,38"
+   },
+   {
+    "label": "FY25",
+    "value": 1.205,
+    "text": "1,21"
+   },
+   {
+    "label": "12 meses",
+    "value": 2.48,
+    "text": "2,48",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión  •  EBITDA 2026: 7,1–7,5 mil M; 2027: 7,7–8,5 mil M.",
+   "Coberturas  •  98% de la producción de 2027 vendida y 78% de la de 2028.",
+   "Balance  •  Deuda 21.100 M; compró Cogentrix en octubre.",
+   "Recompras  •  Unos 2.500 M autorizados hasta finales de 2028."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado. La gráfica no resta el combustible nuclear.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,6, cerca del modelo (Mantener positivo 5,69). Etapa 1: pasó de la 4 en dos semanas."
+}

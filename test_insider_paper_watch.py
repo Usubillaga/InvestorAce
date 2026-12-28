@@ -131,6 +131,19 @@ def test_sale_and_buy_back_is_not_a_purchase():
     assert w.parse_form4(sale)[1] == []                       # sold 2000, bought 2000: ownership unchanged
 
 
+def test_only_common_stock_counts():
+    def titled(*titles):
+        head, *rest = DOC.split('<nonDerivativeTransaction>')
+        return head + ''.join(f'<nonDerivativeTransaction><securityTitle><value>{x}</value></securityTitle>{r}'
+                              for x, r in zip(titles, rest))
+    pref = 'Bluerock Homes Trust, Inc. Series B Preferred Stock'
+    assert w.parse_form4(titled(pref, pref)) == (797, [])
+    assert w.parse_form4(titled('Depositary Shares for Series B Pfd', 'Common Stock')) == (797, [])
+    assert w.parse_form4(titled('Common Stock', pref))[1] == [(1001, 81000.0, '2026-12-18')]   # preferred sold: no netting
+    for name in ('Class A ordinary shares', 'American Depositary Shares (TSM)', 'Common Units'):
+        assert w.parse_form4(titled(name, name))[1] == [(1001, 60750.0, '2026-12-18')]
+
+
 def test_joint_filing_counts_the_shares_once(tmp_path, monkeypatch):
     for name, f in (('DIR', tmp_path), ('LOG', tmp_path / 'log.json'), ('HISTORY', tmp_path / 'history.json'),
                     ('README', tmp_path / 'README.md')):

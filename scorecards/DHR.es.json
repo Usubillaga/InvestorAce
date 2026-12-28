@@ -1,0 +1,145 @@
+{
+ "lang": "es",
+ "ticker": "DHR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "DIAGNÓSTICO Y BIOTECNOLOGÍA",
+ "name": "Danaher",
+ "headline": "Mejora poco a poco y bate previsiones. Crece un 3% y cotiza como si creciera mucho más.",
+ "price": 238.93,
+ "price_line": "US$ 238,93  •  28 dic 2026  |  T3 cerrado el 25 sep",
+ "score": 5.9,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "6.554 M",
+    "change": "+8,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Crecimiento orgánico",
+    "value": "",
+    "change": "+3,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Orgánico sin respiratorio",
+    "value": "",
+    "change": "+5,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "1.245 M",
+    "change": "+7,9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "1,71 US$",
+    "change": "+34,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "2,11 US$",
+    "change": "+11,5%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Parte de la subida de ingresos viene de Masimo, comprada en junio por 9.800 M."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 703.530815,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 4.8,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 5.5,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.5,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base: algo por encima de los 12 meses (5,4 mil M).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Orgánico, T3",
+     "growth": 0.03,
+     "trend": true
+    },
+    {
+     "label": "Orgánico sin respiratorio, T3",
+     "growth": 0.055,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 5.475,
+    "text": "5,47"
+   },
+   {
+    "label": "FY24",
+    "value": 5.008,
+    "text": "5,01"
+   },
+   {
+    "label": "FY25",
+    "value": 4.962,
+    "text": "4,96"
+   },
+   {
+    "label": "12 meses",
+    "value": 5.398,
+    "text": "5,40",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Sube: ajustado 8,57–8,62 US$.",
+   "T4  •  Orgánico alrededor del 3%.",
+   "Balance  •  Deuda 26.500 M tras comprar Masimo.",
+   "Cambio  •  Nueva dirección: Julie Sawyer Montgomery es CEO."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,9: calidad alta, crecimiento bajo para 39 veces beneficios."
+}

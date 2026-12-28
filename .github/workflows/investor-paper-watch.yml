@@ -1,0 +1,58 @@
+name: investor-paper-watch
+
+# Followed-investor paper watch (investor_paper_watch.py): once a week, after the Friday close, a new SEC Form 13F data
+# set becomes a basket of what Druckenmiller, Tepper and Hohn bought, and the outcomes of the open baskets are
+# filled in (63, 126, 252 sessions). Log only, never an order (owner, 28 Dec 2026). Needs the SEC_USER_AGENT secret.
+# A push that changes the watch runs it on that branch once, so a change is seen working before it is merged.
+on:
+  schedule:
+    - cron: '53 23 * * 5'        # Friday 23:53 UTC, after the close
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'investor_paper_watch.py'
+      - '.github/workflows/investor-paper-watch.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: investor-paper-watch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BRANCH: ${{ github.event_name == 'push' && github.ref_name || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-research.txt
+      - name: Log the week
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+        run: |
+          set -o pipefail
+          python investor_paper_watch.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the log
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add investor-paper/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "investor paper watch: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true

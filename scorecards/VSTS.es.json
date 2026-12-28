@@ -1,0 +1,120 @@
+{
+ "lang": "es",
+ "ticker": "VSTS",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "UNIFORMES DE TRABAJO",
+ "name": "Vestis",
+ "headline": "Más caja con menos ventas. El precio ya supone que la recuperación sale bien.",
+ "price": 16.62,
+ "price_line": "US$ 16,62  •  28 dic 2026  |  FY2026 cerrado el 2 oct",
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos FY26",
+    "value": "2.646 M",
+    "change": "−3,2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Ingresos T4 comparables",
+    "value": "662 M",
+    "change": "+0,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado T4",
+    "value": "89 M",
+    "change": "margen 13,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo libre FY26",
+    "value": "201 M",
+    "change": "antes 6 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ahorros anuales",
+    "value": ">75 M",
+    "change": "",
+    "tone": "pos"
+   },
+   {
+    "metric": "Volumen T4",
+    "value": "",
+    "change": "−5,0%",
+    "tone": "neg"
+   }
+  ],
+  "note": "La caja del T4 incluye 34 M de circulante y 9 M de aranceles devueltos."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 132.250224,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.17,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.22,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base: previsión de flujo libre FY27 (170–190 M) menos 12 M de pagos en acciones."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.377,
+    "text": "0,377"
+   },
+   {
+    "label": "FY25",
+    "value": -0.006,
+    "text": "−0,006"
+   },
+   {
+    "label": "FY26",
+    "value": 0.188,
+    "text": "0,188",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión FY27  •  EBITDA 345–375 M frente a 315 M en FY26.",
+   "Balance  •  Deuda neta de 3,6 veces EBITDA; busca bajar de 3.",
+   "Vigilar  •  Que el volumen deje de caer.",
+   "Riesgo  •  Depende de vender facturas para financiarse."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-K FY26 y presentación del T4 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,4, igual que en la ficha del 13 de diciembre."
+}

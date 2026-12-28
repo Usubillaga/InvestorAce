@@ -810,6 +810,10 @@
   {
    "date": "2026-12-27",
    "note": "CRH, NNI and NXRT removed: same-day sale and buy-back (CRH personal planning, NNI estate planning, NXRT trust transfer), ownership unchanged. UTI value counted once instead of once per joint filer ($8.46M -> $1.69M)."
+  },
+  {
+   "date": "2026-12-28",
+   "note": "BHM removed: the CFO bought Series B preferred stock at $22.50, not common stock. Preferred stock, notes, bonds and warrants no longer count. The other 20 entries were checked against their Form 4 filings: all common stock, units or depositary receipts."
   }
  ],
  "entries": [
@@ -835,7 +839,7 @@
    "value": 103859.99999999999,
    "weekly_stage": {
     "close": 17.479999542236328,
-    "sma40": 19.14414963722229,
+    "sma40": 19.14414954185486,
     "stage": 4,
     "week": "2026-12-18"
    }
@@ -863,7 +867,7 @@
    "value": 54055.0,
    "weekly_stage": {
     "close": 26.65999984741211,
-    "sma40": 29.437425327301025,
+    "sma40": 29.43742504119873,
     "stage": 4,
     "week": "2026-12-18"
    }
@@ -1075,7 +1079,7 @@
    "value": 3490000.0,
    "weekly_stage": {
     "close": 6.800000190734863,
-    "sma40": 6.0276524186134335,
+    "sma40": 6.027652406692505,
     "stage": 2,
     "week": "2026-12-18"
    }
@@ -1153,7 +1157,7 @@
    "value": 29995.0,
    "weekly_stage": {
     "close": 43.349998474121094,
-    "sma40": 53.850005054473876,
+    "sma40": 53.85000467300415,
     "stage": 4,
     "week": "2026-12-18"
    }
@@ -1234,32 +1238,6 @@
    "weekly_stage": {
     "close": 5.659999847412109,
     "sma40": 10.044999969005584,
-    "stage": 4,
-    "week": "2026-12-18"
-   }
-  },
-  {
-   "entry_date": "2026-12-23",
-   "entry_open": 5.978582713134999,
-   "filed": "2026-12-22",
-   "groups": [
-    "nyse"
-   ],
-   "latest": {
-    "close": 6.25,
-    "date": "2026-12-24",
-    "excess": 0.029817961277319283
-   },
-   "outcomes": {},
-   "owners": [
-    1600432
-   ],
-   "stage": 4,
-   "ticker": "BHM",
-   "value": 54000.0,
-   "weekly_stage": {
-    "close": 6.066791534423828,
-    "sma40": 8.69030328989029,
     "stage": 4,
     "week": "2026-12-18"
    }

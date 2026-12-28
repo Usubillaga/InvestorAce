@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "AAMI",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "GESTORA DE FONDOS",
+ "name": "Acadian Asset Management",
+ "headline": "Patrimonio +44% y comisiones récord. Gana cuando la bolsa sube y pierde cuando baja.",
+ "price": 81.09,
+ "price_line": "US$ 81,09  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "191 M",
+    "change": "+32,6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comisiones de gestión",
+    "value": "187,8 M",
+    "change": "+38,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Patrimonio gestionado",
+    "value": "239,6 mil M",
+    "change": "+44,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Entradas netas",
+    "value": "2.600 M",
+    "change": "antes 6.400 M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "1,00 US$",
+    "change": "+138,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio económico por acción",
+    "value": "1,36 US$",
+    "change": "+79,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Las entradas netas se frenan: un 4% anualizado, frente al 21% de los 9 meses."
+ },
+ "valuation": {
+  "title": "VALOR POR BENEFICIO NORMALIZADO",
+  "shares_m": 35.30278,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.11,
+    "rate": 0.115
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.18,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.23,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base: beneficio económico del trimestre llevado al año (0,19 mil M), algo rebajado."
+ },
+ "chart": {
+  "title": "BENEFICIO NETO GAAP",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.066,
+    "text": "0,066"
+   },
+   {
+    "label": "FY24",
+    "value": 0.085,
+    "text": "0,085"
+   },
+   {
+    "label": "FY25",
+    "value": 0.08,
+    "text": "0,080"
+   },
+   {
+    "label": "12 meses",
+    "value": 0.122,
+    "text": "0,122",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Rendimiento  •  El 96% de sus estrategias bate a su índice a 3, 5 y 10 años.",
+   "Acciones  •  35,3 M, un 2% menos que hace un año.",
+   "Vigilar  •  Entradas de dinero nuevo y comisión media.",
+   "Riesgo  •  Una caída de la bolsa recorta patrimonio y comisiones a la vez."
+  ]
+ },
+ "footnote": "Usa el beneficio económico de la empresa (no GAAP): el flujo de caja mezcla el de los fondos que consolida. Valor = beneficio ÷ tasa ÷ acciones. El base es un juicio.",
+ "sources": "Informe 10-Q y presentación del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,8: crecimiento fuerte y barata por beneficios, muy ligada a la bolsa."
+}

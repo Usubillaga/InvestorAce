@@ -101,31 +101,45 @@ def expectations(f):
 
 VERDICT = {'low': ('EXPECTATIONS BELOW TREND', 'green'), 'within': ('EXPECTATIONS WITHIN TREND', 'amber'),
            'high': ('EXPECTATIONS ABOVE TREND', 'red')}
+VERDICT_ES = {'low': 'EL PRECIO PIDE MENOS QUE LA TENDENCIA', 'within': 'EL PRECIO PIDE LO QUE MARCA LA TENDENCIA',
+              'high': 'EL PRECIO PIDE MÁS QUE LA TENDENCIA'}
 
 
-def _gp(g):
-    return f'{g * 100:+.1f}%'.replace('+0.0%', '0.0%')
+def _gp(g, lang='en'):
+    t = f'{g * 100:+.1f}%'.replace('+0.0%', '0.0%')
+    return t.replace('.', ',').replace('-', '\u2212') if lang == 'es' else t
 
 
-def expectations_html(f, cur):
-    x = expectations(f)
-    body = ''.join(f'<tr class="{"base" if r.get("trend") else ""}"><td>{e(r["label"])}</td><td>{cur}{_bn(r["fcf_bn"])}B</td>'
-                   f'<td>{_gp(r["growth"])}</td><td class="v">{cur}{r["value"]:,.2f}</td></tr>' for r in x['rows']
+def expectations_html(f, cur, lang='en'):
+    x, es = expectations(f), lang == 'es'
+    money = lambda v: f'{cur}{num(v, 2, lang)} mil M' if es else f'{cur}{_bn(v)}B'
+    gp = lambda g: _gp(g, lang)
+    nw = ' style="white-space:nowrap"' if es else ''       # Spanish amounts are longer; never split them
+    body = ''.join(f'<tr class="{"base" if r.get("trend") else ""}"><td>{e(r["label"])}</td><td{nw}>{money(r["fcf_bn"])}</td>'
+                   f'<td>{gp(r["growth"])}</td><td class="v"{nw}>{cur}{num(r["value"], 2, lang)}</td></tr>' for r in x['rows']
                    if not r.get('hide'))
-    head = '<tr><th>' + e(f['valuation']['expectations'].get('header', 'Case: 10 years, then 2.5%')) + '</th><th>FCF start</th><th>Growth/yr</th><th>' + e(f['currency']) + '/share</th></tr>'
-    implied = (f'Price {cur}{f["price"]:,.2f} implies {_gp(x["implied"])} FCF growth a year for 10 years '
-               f'from {cur}{_bn(x["base_fcf"])}B at {pct(x["rate"])}.')
+    head = '<tr><th>' + e(f['valuation']['expectations'].get('header', 'Caso: 10 años, luego 2,5%' if es else 'Case: 10 years, then 2.5%')) \
+        + ('</th><th>FCF inicial</th><th>Crece al año</th><th>' if es else '</th><th>FCF start</th><th>Growth/yr</th><th>') \
+        + e(f['currency']) + ('/acción</th></tr>' if es else '/share</th></tr>')
+    if es:
+        implied = (f'El precio de {cur}{num(f["price"], 2, lang)} pide que el FCF crezca un {gp(x["implied"])} al año durante 10 años '
+                   f'desde {money(x["base_fcf"])}, a una tasa del {pct(x["rate"], lang)}.')
+    else:
+        implied = (f'Price {cur}{f["price"]:,.2f} implies {_gp(x["implied"])} FCF growth a year for 10 years '
+                   f'from {cur}{_bn(x["base_fcf"])}B at {pct(x["rate"])}.')
     line = ''
     if x['verdict']:
         text, tone = VERDICT[x['verdict']]
-        rng = _gp(x['trend_lo']) if _gp(x['trend_lo']) == _gp(x['trend_hi']) else \
-            f'{_gp(x["trend_lo"])} to {_gp(x["trend_hi"])}'
-        line = f'<div class="exp {tone}">{text}: implied {_gp(x["implied"])} vs trend {rng}</div>'
+        lo, hi = gp(x['trend_lo']), gp(x['trend_hi'])
+        rng = lo if lo == hi else f'{lo} a {hi}' if es else f'{lo} to {hi}'
+        line = f'<div class="exp {tone}">{text}: implied {gp(x["implied"])} vs trend {rng}</div>' if not es else \
+            f'<div class="exp {tone}">{VERDICT_ES[x["verdict"]]}: {gp(x["implied"])} frente a {rng}</div>'
     fx = f.get('fx_eur')
     eur = ''
     if fx and f['currency'] != 'EUR':
         r = fx['per_eur']
-        txt = 'In euros (1 € = {:.4f} {}, {}): price €{:,.2f}'.format(r, f['currency'], fx['asof'], f['price'] / r)
+        txt = f'En euros (1 € = {num(r, 4, lang)} {f["currency"]}, {fx["asof"]}): precio {num(f["price"] / r, 2, lang)} €' if es else \
+            'In euros (1 € = {:.4f} {}, {}): price €{:,.2f}'.format(r, f['currency'], fx['asof'], f['price'] / r)
         eur = f'<div class="eur">{e(txt)}</div>'
     note = f['valuation']['expectations'].get('note', '')
     return (f'<table class="val">{head}{body}</table>{line}<div class="plain">{e(implied)}</div>{eur}'
@@ -325,7 +339,7 @@ def page(f, sig, *, built=None, blocker=None, index=None):
                f'Compra ≤ {num(floor_cents(v["buy"] / r), 2, lang)} €  •  Compra fuerte ≤ {num(floor_cents(v["strong_buy"] / r), 2, lang)} €  •  '
                f'Precio {num(f["price"] / r, 2, lang)} €')
     if f['valuation'].get('expectations'):
-        valbox = expectations_html(f, cur)
+        valbox = expectations_html(f, cur, lang)
     else:
         valbox = (f'<table class="val"><tr><th>{t["scenario"]}</th><th>{t["fcf"]}</th><th>{t["rate"]}</th>'
                   f'<th>{e(t["per_share"].format(cur=f["currency"]))}</th></tr>{scen}</table>'
@@ -375,12 +389,13 @@ def main(argv=None):
     row = build.get(args.ticker.upper())
     blocker = (((row or {}).get('opportunity') or {}).get('price_thresholds') or {}).get('blocker') \
         if isinstance(row, dict) else None
-    out.with_suffix('.html').write_text(page(facts, signal(build, args.ticker.upper()), built=built, blocker=blocker,
+    html_path = out.with_name(out.name + '.html')      # with_suffix would cut "tpw.ax-scorecard-..." at the dot
+    html_path.write_text(page(facts, signal(build, args.ticker.upper()), built=built, blocker=blocker,
                                                     index=index_text(index_events(args.ticker), args.lang)),
                                         encoding='utf-8')
-    print(out.with_suffix('.html'))
+    print(html_path)
     if not args.no_render:
-        subprocess.run(['node', str(RENDER), str(out.with_suffix('.html')), str(out)], check=True)
+        subprocess.run(['node', str(RENDER), str(html_path), str(out)], check=True)
 
 
 if __name__ == '__main__':

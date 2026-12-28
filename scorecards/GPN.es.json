@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "GPN",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "PAGOS",
+ "name": "Global Payments",
+ "headline": "Compra Worldpay: más tamaño, 22.500 M$ de deuda y una caja que todavía no aparece.",
+ "price": 90.0,
+ "price_line": "US$ 90,00  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.5,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "3.306 M",
+    "change": "+63,7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Crecimiento comparable",
+    "value": "",
+    "change": "+4,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "246 M",
+    "change": "−68,2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "1,06 US$",
+    "change": "−59,8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "3,58 US$",
+    "change": "+10,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo operativo, 9 meses",
+    "value": "213 M",
+    "change": "antes 2.141 M",
+    "tone": "neg"
+   }
+  ],
+  "note": "La subida de ingresos es por la compra. Hace un año hubo 344 M de ganancias por ventas de negocios."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 264.63581,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.9,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.6,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base: caja de FY25 (1,9 mil M). Exige que Worldpay la mantenga tras los costes de integración."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.683,
+    "text": "1,68"
+   },
+   {
+    "label": "FY24",
+    "value": 2.218,
+    "text": "2,22"
+   },
+   {
+    "label": "FY25",
+    "value": 1.885,
+    "text": "1,89"
+   },
+   {
+    "label": "12 meses",
+    "value": -0.299,
+    "text": "−0,30",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Ingresos comparables +4–5%; ajustado 13,60–13,80 US$.",
+   "Ahorros  •  Objetivo sube a 650 M al año.",
+   "Balance  •  Deuda 22.500 M frente a 5.600 M de efectivo.",
+   "Clave  •  La distancia entre el beneficio ajustado y la caja real."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,5: por encima del borrador automático (3,6), que recoge pérdidas de un año de transición."
+}

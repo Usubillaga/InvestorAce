@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "LOAR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "PIEZAS DE AVIÓN",
+ "name": "Loar Holdings",
+ "headline": "Gran negocio de nicho, pero el precio pide crecer mucho más deprisa que sus ventas propias.",
+ "price": 81.24,
+ "price_line": "US$ 81,24  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "176 M",
+    "change": "+39,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos sin compras",
+    "value": "146,8 M",
+    "change": "+15,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "71,9 M",
+    "change": "+46,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen EBITDA",
+    "value": "40,8%",
+    "change": "+2,1 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "0,20 US$",
+    "change": "−31,0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Gasto en intereses",
+    "value": "20,0 M",
+    "change": "antes 6 M",
+    "tone": "neg"
+   }
+  ],
+  "note": "El beneficio neto baja por intereses y amortización de las compras."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 93.690471,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.09,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.11,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.15,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base: algo por encima de los 12 meses (0,10 mil M).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos sin compras, 9 meses",
+     "growth": 0.132,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.001,
+    "text": "0,001"
+   },
+   {
+    "label": "FY24",
+    "value": 0.035,
+    "text": "0,035"
+   },
+   {
+    "label": "FY25",
+    "value": 0.084,
+    "text": "0,084"
+   },
+   {
+    "label": "12 meses",
+    "value": 0.101,
+    "text": "0,101",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2027  •  Ventas 745–755 M (+11%) y EBITDA 312–317 M.",
+   "Balance  •  Deuda 949 M frente a 159 M de efectivo.",
+   "Compras  •  508 M en 2025 y 250 M en 9 meses de 2026.",
+   "Riesgo  •  Depende de comprar bien y con deuda."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,6: calidad alta, valoración extrema."
+}

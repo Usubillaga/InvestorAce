@@ -1,0 +1,130 @@
+{
+ "lang": "es",
+ "ticker": "BRK-B",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "CONGLOMERADO",
+ "name": "Berkshire Hathaway",
+ "headline": "Más de 350.000 M en liquidez, pero el beneficio operativo del trimestre bajó un 6%.",
+ "price": 590.86,
+ "price_line": "US$ 590,86  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 6.5,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "105,6 mil M",
+    "change": "+11,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "12,7 mil M",
+    "change": "−5,8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Seguros: suscripción",
+    "value": "1.352 M",
+    "change": "−42,9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Ferrocarril BNSF",
+    "value": "1.729 M",
+    "change": "+19,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Industria, servicios y tiendas",
+    "value": "4.042 M",
+    "change": "+11,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto",
+    "value": "22,1 mil M",
+    "change": "−28,2%",
+    "tone": "neg"
+   }
+  ],
+  "note": "El beneficio neto sube y baja con la bolsa: 9.400 M de ganancias de inversión este trimestre."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 2139.6,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 48,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 58,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 66,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base: beneficio operativo anual (unos 48 mil M) más unos 10 mil M retenidos por las empresas en cartera (estimación).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Beneficio operativo, 9 meses",
+     "growth": 0.08,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "BENEFICIO OPERATIVO",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "9 meses 2025",
+    "value": 34.29,
+    "text": "34,29"
+   },
+   {
+    "label": "9 meses 2026",
+    "value": 37.03,
+    "text": "37,03",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Liquidez  •  352.300 M en efectivo y letras, neto de compras por liquidar.",
+   "Cartera  •  335.500 M en acciones.",
+   "Recompras  •  14.400 M en 9 meses: la empresa ve la acción por debajo de su valor.",
+   "Compras  •  OxyChem (9.400 M) y una constructora (julio)."
+  ]
+ },
+ "footnote": "Beneficio operativo = beneficio neto sin ganancias de inversión, sumado de la tabla del informe. No es flujo de caja. Valor implícito calculado desde el beneficio base, que es un juicio.",
+ "sources": "Informe 10-Q del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 6,5: solidez única; crecimiento modesto y precio en máximos."
+}

@@ -9,9 +9,9 @@ Crash-risk alert
     New = not on last week's list.
 
 Weekly digest
-    The signals the paper watches logged in the last 7 days (pead-paper/log.json, insider-paper/log.json), each with
+    The signals the paper watches logged in the last 7 days (pead-paper, insider-paper, investor-paper), each with
     its weekly stage, crash risk and, when a scorecard exists, the distance to the card's Buy price. A list to
-    research, not to buy: none of these signals passed its decision test (see backtests/).
+    research, not to buy; how each signal did in its test is written above the table (see backtests/).
 
 Usage: python weekly_digest.py  -> weekly-digest/<date>.md, weekly-digest/latest.md, weekly-digest/state.json
 """
@@ -20,6 +20,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import insider_signals_card as isc
+import investor_paper_watch as ipw
 import risk_view as rv
 import stock_scorecard as sc
 
@@ -66,8 +67,15 @@ def alert(risk, previous):
              'far': bool(row.get('far')), 'new': t not in prev} for r, t, row in rows]
 
 
-def signals(pead, insider, since, both=None):
+def signals(pead, insider, since, both=None, followed=None):
     out = []
+    for b in (followed or {}).get('baskets', []):          # Druckenmiller, Tepper, Hohn (investor_paper_watch.py)
+        for e in b['stocks'] if b['picked'] >= since else []:
+            out.append({'ticker': e['ticker'], 'source': 'Followed investor', 'filed': b['picked'],
+                        'stage': (e.get('weekly_stage') or {}).get('stage'),
+                        'detail': ipw.who_text(e['who']), 'group': f'lists of {b["period"]}',
+                        'price': e.get('price') or e['avg'] * (1 + e['gain']),
+                        'excess': (e.get('latest') or {}).get('excess')})
     for e in (both or {}).get('entries', []):              # weekly scanner, stages 1 and 2 (pead_insider_watch.py)
         if e.get('reaction_day', '') >= since and e.get('stage') in (1, 2):
             out.append({'ticker': e['ticker'], 'source': 'Insiders + PEAD', 'filed': e['reaction_day'],
@@ -116,9 +124,11 @@ def report(today, risk, flagged, sigs, card, sub_week):
     if not flagged:
         lines.append('| none | | | | | | | |')
     lines += ['', f'## Signals logged in the last {WINDOW_DAYS} days', '',
-              'From the PEAD and insider paper watches. PEAD passed 1 of 9 tests (20 sessions, never-in-S&P stage 2); '
+              'From the PEAD, insider and followed-investor paper watches. PEAD passed 1 of 9 tests (20 sessions, never-in-S&P stage 2); '
               'insider purchases did not pass in the S&P 500 group and the NYSE result was found after the fact. '
               'Insiders + PEAD above the 36-month SMA (weekly scanner, stages 1 and 2) did not pass its backtest. '
+              'Followed investors are Druckenmiller, Tepper and Hohn only (owner\'s decision, 28 Dec 2026): they passed at '
+              't ≥ 1.5 but were chosen after the result (backtests/investor_each.md), and the lists are weeks old. '
               'Each is judged forward in its paper log.', '',
               '| Stock | Signal | Filed | Group | Detail | Weekly stage | Crash risk | Latest vs S&P 500 | Card Buy | Price vs Buy |',
               '|---|---|---|---|---|---:|---:|---:|---:|---:|']
@@ -132,7 +142,7 @@ def report(today, risk, flagged, sigs, card, sub_week):
     if not sigs:
         lines.append('| none | | | | | | | | | |')
     lines += ['', 'Sources: risk-view/substages.json (weekly Yahoo bars), backtests/substage.json, pead-paper/log.json, '
-              'insider-paper/log.json, pead-insider/log.json (SEC EDGAR), scorecards/*.json (Buy = 20% below the card\'s Base value).', '',
+              'insider-paper/log.json, pead-insider/log.json, investor-paper/log.json (SEC EDGAR), scorecards/*.json (Buy = 20% below the card\'s Base value).', '',
               'InvestorAce™ · personal research, not investment advice.', '']
     return '\n'.join(lines)
 
@@ -146,7 +156,7 @@ def run(today=None, root=ROOT, out=None):
     flagged = alert(risk, state.get('flagged'))
     since = (today - timedelta(days=WINDOW_DAYS)).isoformat()
     sigs = signals(_load(root / 'pead-paper' / 'log.json'), _load(root / 'insider-paper' / 'log.json'), since,
-                   _load(root / 'pead-insider' / 'log.json'))
+                   _load(root / 'pead-insider' / 'log.json'), _load(root / 'investor-paper' / 'log.json'))
     text = report(today.isoformat(), risk, flagged, sigs, cards(root / 'scorecards'), sub.get('week', '—'))
     out.mkdir(exist_ok=True)
     (out / f'{today.isoformat()}.md').write_text(text, encoding='utf-8')

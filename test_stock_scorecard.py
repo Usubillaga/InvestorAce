@@ -95,6 +95,15 @@ class NegativeBarTest(unittest.TestCase):
         self.assertIn('class="bar ng"', html)
         self.assertIn('class="bar"', html)
 
+    def test_expectations_card_in_spanish_has_no_english_labels(self):
+        f = sc.load('MSFT', lang='es')
+        f['lang'] = 'es'
+        html = sc.expectations_html(f, 'US$ ', 'es')
+        self.assertIn('EL PRECIO PIDE', html)
+        self.assertIn('Crece al año', html)
+        for word in ('EXPECTATIONS', 'implies', 'Growth/yr', 'In euros'):
+            self.assertNotIn(word, html)
+        self.assertRegex(html, r'\d,\d%')
 
 
 if __name__ == '__main__':

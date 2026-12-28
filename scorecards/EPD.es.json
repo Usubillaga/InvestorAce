@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "EPD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "OLEODUCTOS Y GAS",
+ "name": "Enterprise Products Partners",
+ "headline": "Volúmenes récord y reparto cubierto 1,9 veces. Está al precio justo, no de oferta.",
+ "price": 38.29,
+ "price_line": "US$ 38,29  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 6.4,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "17,9 mil M",
+    "change": "+49,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "1.990 M",
+    "change": "+18,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "2.789 M",
+    "change": "+16,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por participación",
+    "value": "0,75 US$",
+    "change": "+23,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Caja distribuible operativa",
+    "value": "2.311 M",
+    "change": "+27,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Reparto por participación",
+    "value": "0,56 US$",
+    "change": "+2,8%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Los ingresos se mueven con el precio de la energía; mira el EBITDA y la caja."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 2156.604858,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 6.0,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 7.5,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.5,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base: caja tras mantenimiento (unos 8,4 mil M en 12 meses), rebajada porque parte del crecimiento es necesaria."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS TODAS LAS INVERSIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 4.131,
+    "text": "4,13"
+   },
+   {
+    "label": "FY24",
+    "value": 3.383,
+    "text": "3,38"
+   },
+   {
+    "label": "FY25",
+    "value": 2.768,
+    "text": "2,77"
+   },
+   {
+    "label": "12 meses",
+    "value": 4.61,
+    "text": "4,61",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión  •  2026: 2.900–3.400 M en crecimiento y 650 M en mantenimiento.",
+   "Balance  •  Deuda 33.700 M, unas 3 veces el EBITDA de 12 meses.",
+   "Reparto  •  2,24 US$ al año, un 5,8% al precio actual.",
+   "Impuestos  •  Es una sociedad limitada de EE. UU.: retención especial para no residentes."
+  ]
+ },
+ "footnote": "Flujo operativo menos todas las inversiones y unos 0,2 mil M de pagos en acciones (los 12 meses usan el dato de 2025). Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota independiente: juicio propio sobre calidad, precio y riesgo."
+}

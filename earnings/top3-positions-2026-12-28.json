@@ -1,0 +1,1544 @@
+{
+ "quoted": "28 DIC",
+ "investors": 29,
+ "rows": [
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "stage": 2,
+   "since": 0.09921734628247147,
+   "high": -0.0357368998278349,
+   "now": 273.8699951171875,
+   "text": "La más repetida: 8 inversores. Tendencia sana, pero las inversiones se comen toda la caja.",
+   "who": [
+    {
+     "who": "Ackman",
+     "weight": 0.06881338426965078,
+     "rank": 3,
+     "new": false,
+     "change": -0.0067817480064376046
+    },
+    {
+     "who": "Coleman",
+     "weight": 0.11460200291059165,
+     "rank": 2,
+     "new": false,
+     "change": -0.04177162117340105
+    },
+    {
+     "who": "Klarman",
+     "weight": 0.18486091449750913,
+     "rank": 1,
+     "new": false,
+     "change": -4.9162313997541673e-08
+    },
+    {
+     "who": "Mandel",
+     "weight": 0.0909925146408454,
+     "rank": 1,
+     "new": true,
+     "change": null
+    },
+    {
+     "who": "Robbins",
+     "weight": 0.06617592540178265,
+     "rank": 3,
+     "new": false,
+     "change": 0.17598356339157228
+    },
+    {
+     "who": "Soros",
+     "weight": 0.04947243267776765,
+     "rank": 2,
+     "new": false,
+     "change": -0.10755168836039597
+    },
+    {
+     "who": "Tepper",
+     "weight": 0.14748690842198364,
+     "rank": 2,
+     "new": false,
+     "change": -0.10499999182660069
+    },
+    {
+     "who": "ValueAct",
+     "weight": 0.12110011301857204,
+     "rank": 2,
+     "new": false,
+     "change": 0.02073631825866884
+    }
+   ],
+   "growth": 15.350845471771812,
+   "fy": -2.2545124679433775,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "V",
+   "name": "Visa",
+   "stage": 2,
+   "since": 0.24808287748335078,
+   "high": 0.0,
+   "now": 447.6449890136719,
+   "text": "En máximos. Margen operativo del 61% y ventas +15%, pero unas 36 veces beneficios. Halvorsen vendió un tercio.",
+   "who": [
+    {
+     "who": "Halvorsen",
+     "weight": 0.047331321964375846,
+     "rank": 2,
+     "new": false,
+     "change": -0.3274836577157614
+    },
+    {
+     "who": "Hohn",
+     "weight": 0.22019110890516785,
+     "rank": 2,
+     "new": false,
+     "change": -0.005454836356777459
+    },
+    {
+     "who": "Smith",
+     "weight": 0.06261898596178449,
+     "rank": 2,
+     "new": false,
+     "change": 0.1128617430336547
+    },
+    {
+     "who": "ValueAct",
+     "weight": 0.1347257540451793,
+     "rank": 1,
+     "new": false,
+     "change": -0.0018542739540340358
+    }
+   ],
+   "growth": 14.8,
+   "fy": 2.474082316515514
+  },
+  {
+   "ticker": "META",
+   "name": "Meta",
+   "stage": 2,
+   "since": 0.00756788463608582,
+   "high": -0.06034278521549841,
+   "now": 730.1099853515625,
+   "text": "Dos la compraron nueva. Ventas +28%; casi sin caja libre tras pagar en acciones.",
+   "who": [
+    {
+     "who": "Coleman",
+     "weight": 0.08082292416322621,
+     "rank": 3,
+     "new": false,
+     "change": -0.2042434374169998
+    },
+    {
+     "who": "Gerstner",
+     "weight": 0.12573679225251225,
+     "rank": 2,
+     "new": false,
+     "change": 0.2526759887280574
+    },
+    {
+     "who": "Loeb",
+     "weight": 0.10510305572602038,
+     "rank": 1,
+     "new": true,
+     "change": null
+    },
+    {
+     "who": "Mandel",
+     "weight": 0.05926137544789906,
+     "rank": 3,
+     "new": true,
+     "change": null
+    }
+   ],
+   "growth": 27.524306178678117,
+   "fy": 0.09081361261893772,
+   "model": "Mantener + 5,6"
+  },
+  {
+   "ticker": "TSM",
+   "name": "TSMC",
+   "stage": 3,
+   "since": -0.24329295895739278,
+   "high": -0.2894149593368266,
+   "now": 344.1304931640625,
+   "text": "Ganancias excelentes y la tienen 4, pero cayó un 24% y perdió su media.",
+   "who": [
+    {
+     "who": "Halvorsen",
+     "weight": 0.05445446798663977,
+     "rank": 1,
+     "new": false,
+     "change": 0.22892462339889685
+    },
+    {
+     "who": "Laffont",
+     "weight": 0.07900199640276144,
+     "rank": 1,
+     "new": false,
+     "change": 0.055762719952722195
+    },
+    {
+     "who": "Soros",
+     "weight": 0.04711491002965401,
+     "rank": 3,
+     "new": false,
+     "change": 0.048430516100640864
+    },
+    {
+     "who": "Tepper",
+     "weight": 0.095044252658829,
+     "rank": 3,
+     "new": false,
+     "change": -0.04800842651619597
+    }
+   ],
+   "growth": 31.6,
+   "fy": 2.464256407037758,
+   "fiscal": 1,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "stage": 4,
+   "since": -0.156842434335435,
+   "high": -0.2785417044359916,
+   "now": 289.8900146484375,
+   "text": "El 45% de la lista de Li Lu. A unas 15 veces beneficios, pero con grandes ganancias de inversiones dentro; sin caja libre.",
+   "who": [
+    {
+     "who": "Abrams",
+     "weight": 0.09811383377695648,
+     "rank": 3,
+     "new": false,
+     "change": -0.000642323437194614
+    },
+    {
+     "who": "Buffett",
+     "weight": 0.11957613475654993,
+     "rank": 3,
+     "new": false,
+     "change": -0.00023149930949228903
+    },
+    {
+     "who": "Li Lu",
+     "weight": 0.4523035084868897,
+     "rank": 1,
+     "new": false,
+     "change": 0.0001457112700096186
+    }
+   ],
+   "growth": 22.212018387655785,
+   "fy": -0.29737602050123796,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "stage": 4,
+   "since": -0.3850858060922312,
+   "high": -0.41299909402270907,
+   "now": 140.2100067138672,
+   "text": "Negocio excelente, tendencia rota: −39% desde septiembre.",
+   "who": [
+    {
+     "who": "Coleman",
+     "weight": 0.1358521913366283,
+     "rank": 1,
+     "new": false,
+     "change": 0.07034821666811686
+    },
+    {
+     "who": "Gerstner",
+     "weight": 0.23324947082762132,
+     "rank": 1,
+     "new": false,
+     "change": 0.0617506754821977
+    },
+    {
+     "who": "Loeb",
+     "weight": 0.07580145682190788,
+     "rank": 3,
+     "new": true,
+     "change": null
+    }
+   ],
+   "growth": 93.33340458047898,
+   "fy": 4.191569587464222,
+   "model": "Mantener + 6,9"
+  },
+  {
+   "ticker": "GE",
+   "name": "GE Aerospace",
+   "stage": 2,
+   "since": 0.1537899084147305,
+   "high": -0.05483173013130682,
+   "now": 359.7699890136719,
+   "text": "Cartera de motores y servicio con mucha visibilidad; a unas 41 veces beneficios. Nadie la ha movido.",
+   "who": [
+    {
+     "who": "Hohn",
+     "weight": 0.2983353489618858,
+     "rank": 1,
+     "new": false,
+     "change": -0.0025084633797027855
+    },
+    {
+     "who": "Peltz",
+     "weight": 0.4849292260246989,
+     "rank": 1,
+     "new": false,
+     "change": -0.0012449687006491628
+    }
+   ],
+   "growth": 19.62684869169511,
+   "fy": 2.1567155411481593
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard",
+   "stage": 2,
+   "since": 0.2419655121348656,
+   "high": -0.0023632658977756904,
+   "now": 683.8699951171875,
+   "text": "Casi en máximos, margen del 59%. Cara: flujo libre del 2,6%. Akre redujo, Smith amplió.",
+   "who": [
+    {
+     "who": "Akre",
+     "weight": 0.22039600622274813,
+     "rank": 1,
+     "new": false,
+     "change": -0.11740008064470397
+    },
+    {
+     "who": "Smith",
+     "weight": 0.06235929401697414,
+     "rank": 3,
+     "new": false,
+     "change": 0.1716825751732418
+    }
+   ],
+   "growth": 15.295164262565919,
+   "fy": 2.578162321011247
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron",
+   "stage": 3,
+   "since": -0.30457738002991286,
+   "high": -0.3895518399306286,
+   "now": 740.5850219726562,
+   "text": "Nuestra nota más alta, con el beneficio en pico de ciclo.",
+   "who": [
+    {
+     "who": "Laffont",
+     "weight": 0.06400659496053598,
+     "rank": 2,
+     "new": false,
+     "change": 0.04202648003383813
+    },
+    {
+     "who": "Tepper",
+     "weight": 0.17611810998662378,
+     "rank": 1,
+     "new": false,
+     "change": 0.2818541709712792
+    }
+   ],
+   "growth": 332.87483456229904,
+   "fy": 10.685544219541617,
+   "model": "Comprar 8,2"
+  },
+  {
+   "ticker": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "stage": 2,
+   "since": 0.18658493998771575,
+   "high": -0.0035079722759121523,
+   "now": 590.8599853515625,
+   "text": "En máximos. El beneficio operativo sube un 8% en 9 meses; mucha liquidez y recompras de 14.400 M$.",
+   "who": [
+    {
+     "who": "Berkowitz",
+     "weight": 0.04236966427276697,
+     "rank": 3,
+     "new": false,
+     "change": 0.2642171872587762
+    },
+    {
+     "who": "Li Lu",
+     "weight": 0.14594657685249052,
+     "rank": 3,
+     "new": false,
+     "change": 4.614334914165852e-09
+    }
+   ],
+   "growth": 8.6,
+   "fy": null,
+   "nine": 1
+  },
+  {
+   "ticker": "MCO",
+   "name": "Moody's",
+   "stage": 2,
+   "since": 0.07326967774679205,
+   "high": -0.09071811089430737,
+   "now": 486.3399963378906,
+   "text": "Margen del 45% y recompras. Buen negocio, precio exigente. Akre redujo un 12%.",
+   "who": [
+    {
+     "who": "Akre",
+     "weight": 0.10511786863470926,
+     "rank": 2,
+     "new": false,
+     "change": -0.12112244719882548
+    },
+    {
+     "who": "Hohn",
+     "weight": 0.13077901969385064,
+     "rank": 3,
+     "new": false,
+     "change": -0.005938169542968663
+    }
+   ],
+   "growth": 8.998800159978671,
+   "fy": 3.272704987810064,
+   "draft": [
+    7.249999999999999,
+    7.249999999999999
+   ]
+  },
+  {
+   "ticker": "JOE",
+   "name": "St. Joe",
+   "stage": 4,
+   "since": -0.039093662586696,
+   "high": -0.15867939954548416,
+   "now": 63.04999923706055,
+   "text": "El 77% de una sola lista: terreno en Florida. Rentable, sin tendencia.",
+   "who": [
+    {
+     "who": "Berkowitz",
+     "weight": 0.7717024401182434,
+     "rank": 1,
+     "new": false,
+     "change": -0.00232516056073917
+    }
+   ],
+   "growth": 11.103176048570763,
+   "fy": 5.122995018071813,
+   "draft": [
+    7.925,
+    7.925
+   ]
+  },
+  {
+   "ticker": "IEP",
+   "name": "Icahn Enterprises",
+   "stage": 4,
+   "since": -0.5726878077480444,
+   "high": -0.6059982417650913,
+   "now": 2.5801000595092773,
+   "text": "Rating rebajado a B−, 1.400 M$ en bonos que vencen en mayo y −56% desde septiembre. Riesgo de solvencia.",
+   "who": [
+    {
+     "who": "Icahn",
+     "weight": 0.4717545588970936,
+     "rank": 1,
+     "new": false,
+     "change": -0.006259244086901261
+    }
+   ],
+   "growth": 16.073116924046648,
+   "fy": null,
+   "commodity": true
+  },
+  {
+   "ticker": "HCC",
+   "name": "Warrior Met Coal",
+   "stage": 2,
+   "since": 0.026816224341130734,
+   "high": -0.17926697367283206,
+   "now": 88.19499969482422,
+   "text": "Carbón siderúrgico: ventas +52%. Cíclica: depende del precio del acero.",
+   "who": [
+    {
+     "who": "Pabrai",
+     "weight": 0.45420857833913725,
+     "rank": 1,
+     "new": false,
+     "change": 0.06973471394882114
+    }
+   ],
+   "growth": 52.036256048123455,
+   "fy": 2.397484987303782,
+   "commodity": true,
+   "draft": [
+    5.5,
+    8.0
+   ]
+  },
+  {
+   "ticker": "RIG",
+   "name": "Transocean",
+   "stage": 4,
+   "since": -0.08301525988172254,
+   "high": -0.3660950030736496,
+   "now": 4.804999828338623,
+   "text": "Perforación marina: barata por caja, pero con un 17% más de acciones y en etapa 4.",
+   "who": [
+    {
+     "who": "Pabrai",
+     "weight": 0.4121108716483694,
+     "rank": 2,
+     "new": false,
+     "change": 0.3959400609750543
+    }
+   ],
+   "growth": 3.9494062983995937,
+   "fy": 14.235644806279167,
+   "commodity": true,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "LOAR",
+   "name": "Loar",
+   "stage": 2,
+   "since": 0.3204648895625928,
+   "high": -0.000676593733009434,
+   "now": 81.23500061035156,
+   "text": "Piezas de avión, crece un 34%. En máximos y muy cara: flujo libre del 1,4%.",
+   "who": [
+    {
+     "who": "Abrams",
+     "weight": 0.4102428054744798,
+     "rank": 1,
+     "new": false,
+     "change": 3.870268550087985e-10
+    }
+   ],
+   "growth": 33.81511409045548,
+   "fy": 1.3898010494577477
+  },
+  {
+   "ticker": "CVI",
+   "name": "CVR Energy",
+   "stage": 4,
+   "since": -0.49582644152402133,
+   "high": -0.5927153126331515,
+   "now": 25.645000457763672,
+   "text": "Refinería de Icahn: cayó a la mitad tras anunciar una compra de 4.000 M$ y bajar los márgenes.",
+   "who": [
+    {
+     "who": "Icahn",
+     "weight": 0.3850818902467964,
+     "rank": 2,
+     "new": false,
+     "change": -0.0032101966941338045
+    }
+   ],
+   "growth": 34.40197287299631,
+   "fy": 30.099601084492445,
+   "commodity": true,
+   "draft": [
+    4.725,
+    7.225
+   ]
+  },
+  {
+   "ticker": "PS",
+   "name": "Pershing Square",
+   "stage": null,
+   "since": -0.3151146329087149,
+   "high": -0.358786820840159,
+   "now": 38.2400016784668,
+   "text": "Es la propia gestora de Ackman: pierde 210 M$ en 9 meses. Lleva pocos meses cotizando.",
+   "who": [
+    {
+     "who": "Ackman",
+     "weight": 0.33475066914382995,
+     "rank": 1,
+     "new": true,
+     "change": null
+    }
+   ],
+   "growth": -2.0,
+   "fy": null,
+   "nine": 1
+  },
+  {
+   "ticker": "NTRA",
+   "name": "Natera",
+   "stage": 2,
+   "since": -0.2538409648076524,
+   "high": -0.2926720435466241,
+   "now": 308.3949890136719,
+   "text": "Casi un tercio de la lista de Druckenmiller. Ventas +37%, aún con pérdidas; cayó un 25% desde septiembre.",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.31486502479106976,
+     "rank": 1,
+     "new": false,
+     "change": -0.008047053472921228
+    }
+   ],
+   "growth": 37.42655937895076,
+   "fy": -0.7702018374363948,
+   "draft": [
+    2.75,
+    4.75
+   ]
+  },
+  {
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "stage": 2,
+   "since": -0.0013271171323840925,
+   "high": -0.14234862464835274,
+   "now": 253.6699981689453,
+   "text": "Refino: 10.300 M$ de caja libre en 9 meses. Es un buen momento del ciclo, no una base normal.",
+   "who": [
+    {
+     "who": "Singer",
+     "weight": 0.3056980306340899,
+     "rank": 1,
+     "new": false,
+     "change": -0.005279455953014267
+    }
+   ],
+   "growth": 36.4,
+   "fy": null,
+   "nine": 1,
+   "commodity": true
+  },
+  {
+   "ticker": "SOLV",
+   "name": "Solventum",
+   "stage": 2,
+   "since": 0.02087346915530608,
+   "high": -0.026503726881548673,
+   "now": 89.98999786376953,
+   "text": "Ventas a la baja y caja libre casi nula. Una tesis de mejora que todavía no se ve en las cuentas.",
+   "who": [
+    {
+     "who": "Peltz",
+     "weight": 0.2797120409209068,
+     "rank": 2,
+     "new": false,
+     "change": 2.458234504842949e-09
+    }
+   ],
+   "growth": -2.8445608188526594,
+   "fy": -1.0998476819994336,
+   "draft": [
+    2.95,
+    3.4500000000000006
+   ]
+  },
+  {
+   "ticker": "MDGL",
+   "name": "Madrigal",
+   "stage": 3,
+   "since": -0.10162512343493402,
+   "high": -0.2440516681662782,
+   "now": 452.7449951171875,
+   "text": "Ventas +93% con su fármaco para el hígado; todavía pierde dinero.",
+   "who": [
+    {
+     "who": "Paulson",
+     "weight": 0.2577429658304611,
+     "rank": 1,
+     "new": false,
+     "change": 0.11313193737817029
+    }
+   ],
+   "growth": 92.79812054439405,
+   "fy": -2.878882355105494,
+   "draft": [
+    2.5250000000000004,
+    4.525
+   ]
+  },
+  {
+   "ticker": "TFPM",
+   "name": "Triple Flag",
+   "stage": 4,
+   "since": -0.00518670989483172,
+   "high": -0.2552249978870603,
+   "now": 30.59000015258789,
+   "text": "Regalías de oro: ventas +42% y margen altísimo. En etapa 4 con el metal corrigiendo.",
+   "who": [
+    {
+     "who": "Singer",
+     "weight": 0.255330588891887,
+     "rank": 2,
+     "new": false,
+     "change": -0.0017646949082349428
+    }
+   ],
+   "growth": 41.9,
+   "fy": null,
+   "nine": 1,
+   "commodity": true
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple",
+   "stage": 2,
+   "since": 0.03410630152986305,
+   "high": -0.04022814897963922,
+   "now": 344.1166076660156,
+   "text": "La mayor de Buffett, sin cambios. Gran negocio, cara: flujo libre del 2,4%.",
+   "who": [
+    {
+     "who": "Buffett",
+     "weight": 0.24951361415501272,
+     "rank": 1,
+     "new": false,
+     "change": -0.0008617146045862834
+    }
+   ],
+   "growth": 15.05979656911629,
+   "fy": 2.4449658362057436,
+   "model": "Mantener + 5,9"
+  },
+  {
+   "ticker": "PDD",
+   "name": "PDD (Temu)",
+   "stage": 1,
+   "since": 0.1459455946072301,
+   "high": -0.2718490153690062,
+   "now": 89.31500244140625,
+   "text": "Ventas planas el último trimestre, pero 67.900 M$ en caja. Barata por algo: China y aranceles.",
+   "who": [
+    {
+     "who": "Li Lu",
+     "weight": 0.2424112860906534,
+     "rank": 2,
+     "new": false,
+     "change": 0.09292708776489822
+    }
+   ],
+   "growth": 0.0,
+   "fy": null,
+   "quarter": 1,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "PPTA",
+   "name": "Perpetua",
+   "stage": 4,
+   "since": -0.2355122853768521,
+   "high": -0.5569586450753305,
+   "now": 16.489999771118164,
+   "text": "Mina de oro y antimonio sin ventas. Perdió 225 M$ en 9 meses; tiene 443 M$ en caja.",
+   "who": [
+    {
+     "who": "Paulson",
+     "weight": 0.23923296097325505,
+     "rank": 2,
+     "new": false,
+     "change": 2.491440542762291e-08
+    }
+   ],
+   "growth": null,
+   "fy": null,
+   "commodity": true
+  },
+  {
+   "ticker": "AAMI",
+   "name": "Acadian",
+   "stage": 2,
+   "since": -0.11476131575609272,
+   "high": -0.1679282700725836,
+   "now": 81.08999633789062,
+   "text": "Gestora: ventas +39%, patrimonio gestionado 240.000 M$ (+44%). Depende de que la bolsa siga alta.",
+   "who": [
+    {
+     "who": "Paulson",
+     "weight": 0.18374113178612522,
+     "rank": 3,
+     "new": false,
+     "change": -0.0010863638697252709
+    }
+   ],
+   "growth": 38.8,
+   "fy": null,
+   "nine": 1
+  },
+  {
+   "ticker": "GRBK",
+   "name": "Green Brick",
+   "stage": 4,
+   "since": -0.2621388847535594,
+   "high": -0.39471397200743874,
+   "now": 48.779998779296875,
+   "text": "Constructora: ventas −7%, un 40% por debajo de máximos.",
+   "who": [
+    {
+     "who": "Einhorn",
+     "weight": 0.17614463278030318,
+     "rank": 1,
+     "new": false,
+     "change": 2.4205963899959215e-09
+    }
+   ],
+   "growth": -7.283597523431451,
+   "fy": 2.919744068666787
+  },
+  {
+   "ticker": "AXP",
+   "name": "American Express",
+   "stage": 3,
+   "since": 0.01203198220580104,
+   "high": -0.1928850280937393,
+   "now": 306.80999755859375,
+   "text": "Buen negocio y recompras, a unas 17 veces beneficios. Tendencia agotada.",
+   "who": [
+    {
+     "who": "Buffett",
+     "weight": 0.1515625641457889,
+     "rank": 2,
+     "new": false,
+     "change": -0.002729949146487498
+    }
+   ],
+   "growth": 8.9050950042169,
+   "fy": 6.452081316875617
+  },
+  {
+   "ticker": "LAD",
+   "name": "Lithia Motors",
+   "stage": 3,
+   "since": -0.009062658739085183,
+   "high": -0.3222492288207365,
+   "now": 288.5,
+   "text": "Concesionarios: un 13% menos de acciones, pero caja libre negativa.",
+   "who": [
+    {
+     "who": "Abrams",
+     "weight": 0.15122227614727315,
+     "rank": 2,
+     "new": false,
+     "change": -0.001862733937836758
+    }
+   ],
+   "growth": 1.586254938767273,
+   "fy": -7.722700515163732,
+   "draft": [
+    2.9250000000000003,
+    4.425000000000001
+   ]
+  },
+  {
+   "ticker": "EPD",
+   "name": "Enterprise Products",
+   "stage": 2,
+   "since": 0.09090401245332203,
+   "high": -0.013031240247071252,
+   "now": 38.290000915527344,
+   "text": "Gasoductos: flujo libre del 5,8% y caja estable. Es una sociedad limitada: mira antes los impuestos en Europa.",
+   "who": [
+    {
+     "who": "Berkowitz",
+     "weight": 0.12541769924401677,
+     "rank": 2,
+     "new": false,
+     "change": -0.01418480072498396
+    }
+   ],
+   "growth": 21.492717530752394,
+   "fy": 5.821275672367235,
+   "draft": [
+    6.199999999999999,
+    6.699999999999999
+   ]
+  },
+  {
+   "ticker": "SU",
+   "name": "Suncor",
+   "stage": 2,
+   "since": 0.01338969559016423,
+   "high": -0.13464072552515305,
+   "now": 68.30999755859375,
+   "text": "Petróleo canadiense: beneficio de 9 meses más del doble (9.600 M CAD). Depende del crudo.",
+   "who": [
+    {
+     "who": "Singer",
+     "weight": 0.1243350727994978,
+     "rank": 3,
+     "new": false,
+     "change": -0.006374511619467227
+    }
+   ],
+   "growth": null,
+   "fy": null,
+   "commodity": true
+  },
+  {
+   "ticker": "WGS",
+   "name": "GeneDx",
+   "stage": 4,
+   "since": -0.2731673994613627,
+   "high": -0.6177347874414185,
+   "now": 52.54999923706055,
+   "text": "Pruebas genéticas: quema caja y cayó un 27%.",
+   "who": [
+    {
+     "who": "Meister",
+     "weight": 0.11156426118045674,
+     "rank": 1,
+     "new": false,
+     "change": -2.150497036002008e-08
+    }
+   ],
+   "growth": 14.56873616947214,
+   "fy": -8.544910753438721,
+   "draft": [
+    2.225,
+    4.225
+   ]
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce",
+   "stage": 4,
+   "since": -0.3235237010937838,
+   "high": -0.4126751803046679,
+   "now": 154.86279296875,
+   "text": "Comprar en nuestro modelo y barata: flujo libre del 8,6%. Falta que gire la tendencia.",
+   "who": [
+    {
+     "who": "ValueAct",
+     "weight": 0.11127880925449661,
+     "rank": 3,
+     "new": false,
+     "change": -0.0017562050741057877
+    }
+   ],
+   "growth": 12.381873651313335,
+   "fy": 8.604634224252342,
+   "model": "Comprar 7,3"
+  },
+  {
+   "ticker": "CBRS",
+   "name": "Cerebras",
+   "stage": null,
+   "since": -0.3163523719623069,
+   "high": -0.6095734269178238,
+   "now": 121.44999694824219,
+   "text": "Chips de IA, recién salida a bolsa. Quema más de lo que vende.",
+   "who": [
+    {
+     "who": "Gerstner",
+     "weight": 0.10315689304386008,
+     "rank": 3,
+     "new": false,
+     "change": null
+    }
+   ],
+   "growth": 75.7,
+   "fy": -7.16167360729415,
+   "fiscal": 1,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "GPN",
+   "name": "Global Payments",
+   "stage": 2,
+   "since": 0.1050237750284595,
+   "high": -0.11165179886214849,
+   "now": 90.0031967163086,
+   "text": "Pérdidas y caja libre negativa tras una gran compra. La nota más baja del grupo que sube.",
+   "who": [
+    {
+     "who": "Robbins",
+     "weight": 0.10306518299876972,
+     "rank": 1,
+     "new": false,
+     "change": -0.204488200663264
+    }
+   ],
+   "growth": 48.45091331985931,
+   "fy": -1.2567391659203606,
+   "draft": [
+    3.6,
+    3.6
+   ]
+  },
+  {
+   "ticker": "ELV",
+   "name": "Elevance Health",
+   "stage": 2,
+   "since": 0.008527551822540946,
+   "high": -0.1213236294120087,
+   "now": 390.3949890136719,
+   "text": "Seguro médico: flujo libre del 7,4% y unas 16 veces beneficios. Margen fino (2,7%), riesgo político.",
+   "who": [
+    {
+     "who": "Klarman",
+     "weight": 0.09825989778140584,
+     "rank": 2,
+     "new": false,
+     "change": -0.004333716112300934
+    }
+   ],
+   "growth": 3.5987064983061368,
+   "fy": 7.438308173545871,
+   "draft": [
+    6.55,
+    6.55
+   ]
+  },
+  {
+   "ticker": "UNM",
+   "name": "Unum",
+   "stage": 3,
+   "since": -0.107469123684092,
+   "high": -0.18917117737192557,
+   "now": 77.87000274658203,
+   "text": "Nueva para Loeb. Barata por caja; el beneficio contable de este año es muy bajo.",
+   "who": [
+    {
+     "who": "Loeb",
+     "weight": 0.0970613569049534,
+     "rank": 2,
+     "new": true,
+     "change": null
+    }
+   ],
+   "growth": -4.2179369452096775,
+   "fy": 13.466516840438016
+  },
+  {
+   "ticker": "QSR",
+   "name": "Restaurant Brands",
+   "stage": 2,
+   "since": 0.1401384757151234,
+   "high": 0.0,
+   "now": 80.37000274658203,
+   "text": "Burger King y Tim Hortons, en máximos. Caja sólida, deuda de 4 veces EBITDA.",
+   "who": [
+    {
+     "who": "Klarman",
+     "weight": 0.09514823360886653,
+     "rank": 3,
+     "new": false,
+     "change": -0.008563557124264154
+    }
+   ],
+   "growth": 5.51597582037997,
+   "fy": 3.9151526783197563
+  },
+  {
+   "ticker": "THC",
+   "name": "Tenet Healthcare",
+   "stage": 2,
+   "since": 0.21942014690376022,
+   "high": 0.0,
+   "now": 311.635009765625,
+   "text": "Hospitales, en máximos. Flujo libre alto (12,9%), antes de pagar a los socios minoritarios. Revisar partidas puntuales.",
+   "who": [
+    {
+     "who": "Robbins",
+     "weight": 0.09294952805355045,
+     "rank": 2,
+     "new": false,
+     "change": -0.08401208379755754
+    }
+   ],
+   "growth": 6.2236286919831185,
+   "fy": 12.897941638168463,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra",
+   "stage": 1,
+   "since": 0.06478883974531757,
+   "high": -0.17880448010501093,
+   "now": 147.0850067138672,
+   "text": "Eléctrica: flujo libre del 5,0% y ventas +20%. Meister dobló la posición. Deuda de 2,9 veces EBITDA.",
+   "who": [
+    {
+     "who": "Meister",
+     "weight": 0.09042598102966104,
+     "rank": 2,
+     "new": false,
+     "change": 0.9831804777569773
+    }
+   ],
+   "growth": 19.76033971264033,
+   "fy": 4.967961732206592,
+   "model": "Mantener + 5,7"
+  },
+  {
+   "ticker": "KKR",
+   "name": "KKR",
+   "stage": 3,
+   "since": 0.027000835038524684,
+   "high": -0.3057047055853138,
+   "now": 93.56999969482422,
+   "text": "El beneficio casi se duplicó en 9 meses; la acción sigue un 31% bajo máximos.",
+   "who": [
+    {
+     "who": "Akre",
+     "weight": 0.08939332031405336,
+     "rank": 3,
+     "new": false,
+     "change": -0.1364391857427073
+    }
+   ],
+   "growth": 6.4,
+   "fy": null,
+   "nine": 1
+  },
+  {
+   "ticker": "VSTS",
+   "name": "Vestis",
+   "stage": 2,
+   "since": 0.24401949464539707,
+   "high": -0.025214031374488077,
+   "now": 16.620100021362305,
+   "text": "Uniformes: flujo libre del 8,6%, pero ventas −3% y deuda de 3,7 veces EBITDA. Apuesta de recuperación.",
+   "who": [
+    {
+     "who": "Meister",
+     "weight": 0.08537322550564387,
+     "rank": 3,
+     "new": false,
+     "change": 5.759887944378761e-08
+    }
+   ],
+   "growth": -3.2373020861557134,
+   "fy": 8.572928820410917,
+   "model": "sin etiqueta"
+  },
+  {
+   "ticker": "DT",
+   "name": "Dynatrace",
+   "stage": 2,
+   "since": -0.07880157463616189,
+   "high": -0.1848276072535021,
+   "now": 53.189998626708984,
+   "text": "Ventas +18%; el pago en acciones se lleva la mitad de la caja. Starboard vendió un 28%.",
+   "who": [
+    {
+     "who": "Starboard",
+     "weight": 0.07942395181363648,
+     "rank": 1,
+     "new": false,
+     "change": -0.27547074025373075
+    }
+   ],
+   "growth": 17.766116860599436,
+   "fy": 1.8088579861424172,
+   "model": "Mantener − 5,2"
+  },
+  {
+   "ticker": "AMR",
+   "name": "Alpha Metallurgical",
+   "stage": 4,
+   "since": -0.11410656987830525,
+   "high": -0.4030642998602414,
+   "now": 149.02499389648438,
+   "text": "Carbón con pérdidas. Pabrai vendió dos tercios.",
+   "who": [
+    {
+     "who": "Pabrai",
+     "weight": 0.07933000569523287,
+     "rank": 3,
+     "new": false,
+     "change": -0.6698646853770052
+    }
+   ],
+   "growth": -5.650309294650091,
+   "fy": -1.5548808323043664,
+   "commodity": true
+  },
+  {
+   "ticker": "GEHC",
+   "name": "GE HealthCare",
+   "stage": 2,
+   "since": 0.22632552247489257,
+   "high": -0.0893706292736064,
+   "now": 80.12000274658203,
+   "text": "Equipos médicos: crece un 7%, flujo libre del 4,8%, sin sobresaltos. Ya subió un 23%.",
+   "who": [
+    {
+     "who": "Peltz",
+     "weight": 0.07769890165726895,
+     "rank": 3,
+     "new": false,
+     "change": -0.0005645537075573692
+    }
+   ],
+   "growth": 6.870492936876427,
+   "fy": 4.7949934290605425,
+   "model": "Mantener + 5,7"
+  },
+  {
+   "ticker": "WAT",
+   "name": "Waters",
+   "stage": 2,
+   "since": 0.1044061049878553,
+   "high": -0.003562598257828564,
+   "now": 485.2650146484375,
+   "text": "Fusión grande: ventas +81%, pero un 66% más de acciones. Las cifras aún no son comparables.",
+   "who": [
+    {
+     "who": "Smith",
+     "weight": 0.07706534603232723,
+     "rank": 1,
+     "new": false,
+     "change": -0.003140359963011208
+    }
+   ],
+   "growth": 80.64400005924564,
+   "fy": 0.439636960129579,
+   "draft": [
+    3.525,
+    5.5249999999999995
+   ]
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber",
+   "stage": 4,
+   "since": -0.11399652529031179,
+   "high": -0.3069973457823967,
+   "now": 60.70009994506836,
+   "text": "Rentable y con recompras: flujo libre del 6,7%. Va un 31% por debajo de máximos.",
+   "who": [
+    {
+     "who": "Ackman",
+     "weight": 0.07623320743377475,
+     "rank": 2,
+     "new": false,
+     "change": -0.0016873505850386605
+    }
+   ],
+   "growth": 13.940737754484989,
+   "fy": 6.741786056249867,
+   "model": "Mantener + 6,2"
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate",
+   "stage": 3,
+   "since": -0.3480701648370361,
+   "high": -0.4495521563072392,
+   "now": 600.5250244140625,
+   "text": "Casi triplicada por Druckenmiller; cayó un 35% desde septiembre.",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.07598376715797278,
+     "rank": 2,
+     "new": false,
+     "change": 1.79931705628033
+    }
+   ],
+   "growth": 44.37120736555764,
+   "fy": 2.852952380111959,
+   "draft": [
+    7.3500000000000005,
+    7.3500000000000005
+   ]
+  },
+  {
+   "ticker": "DHR",
+   "name": "Danaher",
+   "stage": 2,
+   "since": 0.08026718104951769,
+   "high": -0.005300990397386296,
+   "now": 238.92999267578125,
+   "text": "Nueva para Mandel. Calidad alta, crece un 5% y cotiza cara.",
+   "who": [
+    {
+     "who": "Mandel",
+     "weight": 0.07144203900124997,
+     "rank": 2,
+     "new": true,
+     "change": null
+    }
+   ],
+   "growth": 5.521674633261919,
+   "fy": 3.2112867393643807,
+   "draft": [
+    6.274999999999999,
+    6.274999999999999
+   ]
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel",
+   "stage": 3,
+   "since": -0.5263237265660105,
+   "high": -0.5959266428369439,
+   "now": 56.95009994506836,
+   "text": "Soros la multiplicó por 28 y ha caído un 53% desde el 30 de septiembre. Pierde dinero y emite acciones.",
+   "who": [
+    {
+     "who": "Soros",
+     "weight": 0.06401869084189424,
+     "rank": 1,
+     "new": false,
+     "change": 27.300000199478784
+    }
+   ],
+   "growth": 12.075450513669782,
+   "fy": 0.44137598390933747,
+   "model": "Vender 3,3"
+  },
+  {
+   "ticker": "BILL",
+   "name": "BILL",
+   "stage": 2,
+   "since": 0.45133992359486164,
+   "high": -0.06468717345215813,
+   "now": 61.7400016784668,
+   "text": "Subió un 45%. Buena caja, la mitad es pago en acciones.",
+   "who": [
+    {
+     "who": "Starboard",
+     "weight": 0.06399517049526249,
+     "rank": 2,
+     "new": false,
+     "change": -2.6733280811264137e-08
+    }
+   ],
+   "growth": 19.30916345333682,
+   "fy": 3.8090349708498037,
+   "draft": [
+    5.0249999999999995,
+    5.525
+   ]
+  },
+  {
+   "ticker": "FLR",
+   "name": "Fluor",
+   "stage": 2,
+   "since": 0.08082704355789816,
+   "high": -0.09999999999999998,
+   "now": 51.75,
+   "text": "Ingeniería: margen del 3%, pérdidas y caja libre negativa.",
+   "who": [
+    {
+     "who": "Einhorn",
+     "weight": 0.062087967455952846,
+     "rank": 2,
+     "new": false,
+     "change": -0.010965209032168799
+    }
+   ],
+   "growth": 1.9246808237634028,
+   "fy": -6.949536987135919,
+   "draft": [
+    2.9250000000000003,
+    4.425000000000001
+   ]
+  },
+  {
+   "ticker": "AQN",
+   "name": "Algonquin",
+   "stage": 1,
+   "since": 0.16998011598613094,
+   "high": -0.12718168511089945,
+   "now": 5.885000228881836,
+   "text": "Eléctrica endeudada (8,5 veces EBITDA) y sin caja libre. Cuentas de 2025.",
+   "who": [
+    {
+     "who": "Starboard",
+     "weight": 0.06159434256139549,
+     "rank": 3,
+     "new": false,
+     "change": -0.012974055704250476
+    }
+   ],
+   "growth": 4.919163612847588,
+   "fy": -4.208450410941604
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "stage": 2,
+   "since": -0.09146340736402536,
+   "high": -0.16158970454422927,
+   "now": 465.0899963378906,
+   "text": "Laffont más que la duplicó. Margen del 47%; la inversión deja solo un 1,4% de flujo libre.",
+   "who": [
+    {
+     "who": "Laffont",
+     "weight": 0.060782717294037586,
+     "rank": 3,
+     "new": false,
+     "change": 1.1951928445245832
+    }
+   ],
+   "growth": 17.913836058431933,
+   "fy": 1.3724109764519137,
+   "model": "Mantener + 5,9"
+  },
+  {
+   "ticker": "UAN",
+   "name": "CVR Partners",
+   "stage": 4,
+   "since": -0.22721248629446567,
+   "high": -0.2977341306846226,
+   "now": 94.13500213623047,
+   "text": "Fertilizantes: paga mucho en buen año, en etapa 4.",
+   "who": [
+    {
+     "who": "Icahn",
+     "weight": 0.0546721847071113,
+     "rank": 3,
+     "new": false,
+     "change": -0.048036612651124466
+    }
+   ],
+   "growth": 7.311465059362643,
+   "fy": 13.935456303994517,
+   "commodity": true
+  },
+  {
+   "ticker": "FOXA",
+   "name": "Fox",
+   "stage": 2,
+   "since": 0.18555466427559542,
+   "high": -0.01498999294482628,
+   "now": 74.2750015258789,
+   "text": "Mucha caja, un 6% menos de acciones y unas 16 veces beneficios. Ya subió un 19%.",
+   "who": [
+    {
+     "who": "Druckenmiller",
+     "weight": 0.0545810874423006,
+     "rank": 3,
+     "new": false,
+     "change": 0.29788720669437874
+    }
+   ],
+   "growth": 9.014204200558451,
+   "fy": 6.495814548666338
+  },
+  {
+   "ticker": "CNR",
+   "name": "Core Natural",
+   "stage": 4,
+   "since": -0.06109776491298602,
+   "high": -0.2867505480192487,
+   "now": 80.5,
+   "text": "Carbón: beneficio mínimo este año y en etapa 4.",
+   "who": [
+    {
+     "who": "Einhorn",
+     "weight": 0.05450033739187714,
+     "rank": 3,
+     "new": false,
+     "change": -0.01289619419452348
+    }
+   ],
+   "growth": 19.39916799134169,
+   "fy": 7.4738462113433615,
+   "commodity": true
+  },
+  {
+   "ticker": "APD",
+   "name": "Air Products",
+   "stage": 2,
+   "since": 0.07459660703105442,
+   "high": -0.0821617153437888,
+   "now": 297.0400085449219,
+   "text": "Beneficio y caja libre casi nulos este año. Buena tendencia, cuentas flojas.",
+   "who": [
+    {
+     "who": "Halvorsen",
+     "weight": 0.04179007887635503,
+     "rank": 3,
+     "new": false,
+     "change": 0.02983743153735552
+    }
+   ],
+   "growth": 7.922042318460121,
+   "fy": 0.6446068017573134,
+   "draft": [
+    3.2500000000000004,
+    4.750000000000001
+   ]
+  },
+  {
+   "ticker": "MELI",
+   "name": "MercadoLibre",
+   "stage": 4,
+   "since": -0.12100746618071967,
+   "high": -0.33796732451661216,
+   "now": 1519.364990234375,
+   "text": "Ventas +47%; margen del 7% y a unas 41 veces beneficios. Nuestro modelo no la acompaña.",
+   "who": [
+    {
+     "who": "Burry",
+     "weight": null,
+     "rank": 1,
+     "new": false,
+     "change": null,
+     "press": true
+    }
+   ],
+   "growth": 47.1,
+   "fy": 1.565685917747043,
+   "fy_raw": true,
+   "model": "Mantener −"
+  },
+  {
+   "ticker": "TPW.AX",
+   "name": "Temple & Webster",
+   "stage": 1,
+   "since": 0.425389848911643,
+   "high": -0.5345454476096414,
+   "now": 6.400000095367432,
+   "text": "Sin deuda y con caja, pero las ventas cayeron un 8% entre julio y octubre. Rebotó un 43%, pero sigue un 53% bajo máximos.",
+   "who": [
+    {
+     "who": "Burry",
+     "weight": null,
+     "rank": 2,
+     "new": false,
+     "change": null,
+     "press": true
+    }
+   ],
+   "growth": 10.6,
+   "fy": null,
+   "fiscal": 1
+  },
+  {
+   "ticker": "JD",
+   "name": "JD.com",
+   "stage": 3,
+   "since": 0.03308647509859597,
+   "high": -0.18625702519360687,
+   "now": 27.480100631713867,
+   "text": "Barata por caja (unos 2.800 M$ en 12 meses), con margen del 1,7% y ventas +3,5% el último trimestre.",
+   "who": [
+    {
+     "who": "Burry",
+     "weight": null,
+     "rank": 3,
+     "new": false,
+     "change": null,
+     "press": true
+    }
+   ],
+   "growth": 3.5,
+   "fy": 7.586314530921511,
+   "quarter": 1,
+   "fy_raw": true,
+   "model": "sin etiqueta"
+  }
+ ],
+ "intro": "Las tres empresas con más peso en cada lista que aún cotizan. Se repiten mucho: por eso son 62 y no 90.",
+ "warn": "<b>Seguir las 3 mayores de todos no batió al mercado.</b> Desde 2013: 0,7% más que el S&amp;P 500 tras 252 sesiones, dentro del azar (t 0,9). Solo destacaron las de Druckenmiller, Tepper y Hohn (+7,0%), elegidos sabiendo ya el resultado. Usa esta tarjeta para saber qué estudiar, no como lista de compra.",
+ "foot": "Peso = parte de la lista 13F del 30 de septiembre de 2026 (el mayor si la tienen varios); junto a cada inversor, el cambio en acciones durante el trimestre. Una posición grande puede llevar años comprada. Sin lista: Marks (Oaktree). Burry no publica 13F: sus tres nombres vienen de la prensa de noviembre, sin peso exacto ni confirmación. De Starboard se saltan un fondo y dos empresas que ya no cotizan. Ventas = 12 meses según la SEC; † = último año fiscal; Berkshire, Phillips 66, KKR, Acadian, Pershing Square y Triple Flag: 9 meses; PDD y JD: último trimestre. Flujo libre / valor: tras pagar en acciones; * = antes de esa deducción; TSMC y Cerebras, también antes; MercadoLibre, sin el dinero de sus clientes; en aseguradoras y financieras dice poco. Nota: modelo InvestorAce del 28 de diciembre o borrador automático sin revisar (un rango indica datos que faltan). Etapa Weinstein: cierre semanal del 24 de diciembre. «Estudiar» es un filtro práctico, no una regla probada; una productora de materias primas nunca entra en él. Fuentes: SEC, FRED, Yahoo, prensa (Burry, Icahn, Temple & Webster)."
+}

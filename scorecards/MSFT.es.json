@@ -1,0 +1,145 @@
+{
+ "lang": "es",
+ "ticker": "MSFT",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "SOFTWARE Y NUBE",
+ "name": "Microsoft",
+ "headline": "Azure +48%, pero la inversión se duplicó y la caja libre cayó un 27%.",
+ "price": 465.09,
+ "price_line": "US$ 465,09  •  28 dic 2026  |  T1 FY2027 cerrado el 30 sep",
+ "score": 5.7,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "92,3 mil M",
+    "change": "+18,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "45,9 mil M",
+    "change": "+21,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Azure",
+    "value": "",
+    "change": "+48,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "4,92 US$",
+    "change": "+32,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Contratos pendientes",
+    "value": "677 mil M",
+    "change": "+73,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo libre (empresa)",
+    "value": "18,6 mil M",
+    "change": "−27,0%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Inversión de 39.400 M en el trimestre, frente a 19.400 M hace un año."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 7446,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 55,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 70,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 100,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base supuesta: que la inversión afloje desde el pico; los 12 meses dan 47 mil M.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Flujo libre, medias FY19–21 a FY24–26",
+     "growth": 0.075,
+     "trend": true
+    },
+    {
+     "label": "Ingresos, FY21 a FY26",
+     "growth": 0.146,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 63.337,
+    "text": "63,34"
+   },
+   {
+    "label": "FY25",
+    "value": 59.637,
+    "text": "59,64"
+   },
+   {
+    "label": "FY26",
+    "value": 54.582,
+    "text": "54,58"
+   },
+   {
+    "label": "12 meses",
+    "value": 47.401,
+    "text": "47,40",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Capital  •  11.100 M en dividendos y recompras en el trimestre.",
+   "Balance  •  64.500 M de efectivo frente a 35.500 M de deuda.",
+   "Riesgo  •  Que la inversión en IA no se rentabilice.",
+   "Riesgo  •  Windows y dispositivos caen un 22%."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Comunicado e informe trimestral de la empresa (SEC). Mismas cuentas que la ficha en inglés; precio, etapa y lectura actualizados el 28 dic. Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,7, cerca del modelo (Mantener positivo 5,94)."
+}

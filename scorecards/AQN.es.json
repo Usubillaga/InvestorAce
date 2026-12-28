@@ -1,0 +1,120 @@
+{
+ "lang": "es",
+ "ticker": "AQN",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "ELÉCTRICA Y AGUA",
+ "name": "Algonquin Power",
+ "headline": "La limpieza avanza, pero invierte más de lo que genera y la deuda pesa.",
+ "price": 5.89,
+ "price_line": "US$ 5,89  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.0,
+ "stage": {
+  "value": 1,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "642,5 M",
+    "change": "+10,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto común",
+    "value": "57,6 M",
+    "change": "−18,9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio ajustado",
+    "value": "88,1 M",
+    "change": "+27,7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ajustado por acción",
+    "value": "0,11 US$",
+    "change": "+22,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo operativo",
+    "value": "187,8 M",
+    "change": "+90,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Inversiones",
+    "value": "214,5 M",
+    "change": "+42,2%",
+    "tone": "neg"
+   }
+  ],
+  "note": "En 9 meses el ajustado por acción no crece: 0,28 US$, igual que hace un año."
+ },
+ "valuation": {
+  "title": "VALOR POR BENEFICIO AJUSTADO",
+  "shares_m": 770,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.22,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.29,
+    "rate": 0.07
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.34,
+    "rate": 0.065
+   }
+  ],
+  "condition": "Usa beneficio ajustado, no caja: una eléctrica regulada recupera la inversión en tarifas."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -0.408,
+    "text": "−0,408"
+   },
+   {
+    "label": "FY25",
+    "value": -0.191,
+    "text": "−0,191"
+   },
+   {
+    "label": "9 m 2026",
+    "value": 0.006,
+    "text": "0,006",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Balance  •  Deuda 6.500 M, frente a 4.500 M de valor en bolsa.",
+   "Dividendo  •  0,07 US$ al trimestre: un 4,8% al precio actual.",
+   "Resultado  •  Beneficio neto con actividades vendidas: 0,07 US$ frente a 0,05 US$.",
+   "Vigilar  •  Que el beneficio regulado suba sin emitir acciones."
+  ]
+ },
+ "footnote": "Beneficio ajustado de la empresa (no GAAP). Valor = beneficio ÷ tasa ÷ acciones, sin crecimiento. El base es un juicio.",
+ "sources": "Informe del T3 2026 (6-K) y 40-F de 2025 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,0: mejora, pero deuda alta y caja justa para el dividendo."
+}

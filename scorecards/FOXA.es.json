@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "FOXA",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "TELEVISIÓN",
+ "name": "Fox Corporation",
+ "headline": "Trimestre récord por el Mundial y las elecciones. Lo que decide ahora es la compra de Roku.",
+ "price": 74.28,
+ "price_line": "US$ 74,28  •  28 dic 2026  |  T1 FY2027 cerrado el 30 sep",
+ "score": 5.3,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "4.571 M",
+    "change": "+22,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Publicidad",
+    "value": "2.081 M",
+    "change": "+47,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Distribución",
+    "value": "2.084 M",
+    "change": "+8,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "1.641 M",
+    "change": "+54,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "2,20 US$",
+    "change": "+66,7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "2,54 US$",
+    "change": "+68,2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El Mundial y la publicidad política no se repiten el año que viene."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 421.8,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.4,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.8,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.2,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base: por debajo de los 12 meses (2,07 mil M), que incluyen Mundial y elecciones. Fox sola, sin Roku."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 1.405,
+    "text": "1,41"
+   },
+   {
+    "label": "FY25",
+    "value": 2.858,
+    "text": "2,86"
+   },
+   {
+    "label": "FY26",
+    "value": 1.336,
+    "text": "1,34"
+   },
+   {
+    "label": "12 meses",
+    "value": 2.065,
+    "text": "2,06",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Roku  •  Pagará 96 US$ en efectivo y 0,9693 acciones de Fox por cada acción de Roku.",
+   "Financiación  •  Compromisos de 12.000 M en préstamos: la deuda actual es de 6.600 M.",
+   "Si falla  •  Hasta 1.200 M de indemnización si no hay permiso de competencia.",
+   "Acciones  •  Las nuevas para Roku diluirán; no están en este cálculo."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,3: buena caja y recompras, rebajada por ingresos no repetibles y por la deuda y dilución de Roku."
+}
