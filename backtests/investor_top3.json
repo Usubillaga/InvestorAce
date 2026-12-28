@@ -1,0 +1,3150 @@
+{
+ "sets": {
+  "top3": {
+   "d126": {
+    "quarters": 52,
+    "mean": 0.003745012222989272,
+    "first": 0.00829379908288863,
+    "second": -0.0008037746369100849,
+    "t": 0.6584484949020146,
+    "ok": false,
+    "n": 2732,
+    "median": -0.00569992879528558,
+    "beat": 0.49194729136163984
+   },
+   "d252": {
+    "quarters": 50,
+    "mean": 0.0072559831225088136,
+    "first": 0.015490085651044948,
+    "second": -0.0009781194060273157,
+    "t": 0.9287868810500414,
+    "ok": false,
+    "n": 2657,
+    "median": -0.011587872926012377,
+    "beat": 0.48362815205118553
+   }
+  },
+  "next": {
+   "d126": {
+    "quarters": 52,
+    "mean": 0.008347928978151922,
+    "first": 0.01624712357884413,
+    "second": 0.0004487343774597112,
+    "t": 1.108258128913062,
+    "ok": false,
+    "n": 5361,
+    "median": 0.0010960194135507528,
+    "beat": 0.501772057451968
+   },
+   "d252": {
+    "quarters": 50,
+    "mean": 0.016740372809924756,
+    "first": 0.029387775223636937,
+    "second": 0.004092970396212569,
+    "t": 1.281578147247593,
+    "ok": false,
+    "n": 5195,
+    "median": -0.013395601104501331,
+    "beat": 0.4825794032723773
+   }
+  },
+  "largest": {
+   "d126": {
+    "quarters": 52,
+    "mean": 0.008490072877403507,
+    "first": 0.004559133237060945,
+    "second": 0.012421012517746069,
+    "t": 0.9353988913822331,
+    "ok": false,
+    "n": 990,
+    "median": 0.00043087660826390817,
+    "beat": 0.502020202020202
+   },
+   "d252": {
+    "quarters": 50,
+    "mean": 0.007418886729690848,
+    "first": 0.019558914374319017,
+    "second": -0.00472114091493732,
+    "t": 0.5190002396599117,
+    "ok": false,
+    "n": 964,
+    "median": -0.0027470732294321287,
+    "beat": 0.491701244813278
+   }
+  },
+  "shared": {
+   "d126": {
+    "quarters": 52,
+    "mean": 0.020328528285300067,
+    "first": 0.01954041614775774,
+    "second": 0.0211166404228424,
+    "t": 1.130580861389865,
+    "ok": false,
+    "n": 388,
+    "median": 0.013808828499725423,
+    "beat": 0.5463917525773195
+   },
+   "d252": {
+    "quarters": 50,
+    "mean": 0.04630150724553443,
+    "first": 0.04325365751686708,
+    "second": 0.049349356974201807,
+    "t": 1.1649197040178216,
+    "ok": false,
+    "n": 378,
+    "median": 0.03744606796494021,
+    "beat": 0.5608465608465608
+   }
+  },
+  "up": {
+   "d126": {
+    "quarters": 52,
+    "mean": -0.004597680546459804,
+    "first": 0.003697388346514736,
+    "second": -0.012892749439434347,
+    "t": -0.6453158772699655,
+    "ok": false,
+    "n": 1687,
+    "median": -0.011699224611109171,
+    "beat": 0.47836395969176054
+   },
+   "d252": {
+    "quarters": 50,
+    "mean": -0.00031306738298382623,
+    "first": 0.010003050856760246,
+    "second": -0.010629185622727896,
+    "t": -0.03725727877475401,
+    "ok": false,
+    "n": 1651,
+    "median": -0.014195373976621184,
+    "beat": 0.47728649303452453
+   }
+  },
+  "followed": {
+   "d126": {
+    "quarters": 51,
+    "mean": 0.034180532042488686,
+    "first": 0.02985134887290963,
+    "second": 0.03834320816708393,
+    "t": 2.1882563144572296,
+    "ok": true,
+    "n": 349,
+    "median": 0.016983951483988013,
+    "beat": 0.5587392550143266
+   },
+   "d252": {
+    "quarters": 50,
+    "mean": 0.06971162502641157,
+    "first": 0.06574960207018926,
+    "second": 0.07367364798263386,
+    "t": 2.0964089307944462,
+    "ok": true,
+    "n": 340,
+    "median": 0.04224132286284554,
+    "beat": 0.5470588235294118
+   }
+  }
+ },
+ "edge": {
+  "d126": {
+   "quarters": 52,
+   "mean": -0.00460291675516265,
+   "first": -0.007953324495955505,
+   "second": -0.0012525090143697957,
+   "t": -1.127073094095242,
+   "ok": false
+  },
+  "d252": {
+   "quarters": 50,
+   "mean": -0.009484389687415938,
+   "first": -0.013897689572591994,
+   "second": -0.0050710898022398865,
+   "t": -1.113811226881883,
+   "ok": false
+  }
+ },
+ "passes": false,
+ "priced": 0.8364752301622096,
+ "now": {
+  "period": "2026-09-30",
+  "investors": [
+   "Abrams",
+   "Ackman (Pershing Square)",
+   "Akre",
+   "Berkowitz (Fairholme)",
+   "Buffett (Berkshire)",
+   "Coleman (Tiger Global)",
+   "Druckenmiller (Duquesne)",
+   "Einhorn (Greenlight)",
+   "Gerstner (Altimeter)",
+   "Halvorsen (Viking)",
+   "Hohn (TCI)",
+   "Icahn",
+   "Klarman (Baupost)",
+   "Laffont (Coatue)",
+   "Li Lu (Himalaya)",
+   "Loeb (Third Point)",
+   "Mandel (Lone Pine)",
+   "Meister (Corvex)",
+   "Pabrai (Dalal)",
+   "Paulson",
+   "Peltz (Trian)",
+   "Robbins (Glenview)",
+   "Singer (Elliott)",
+   "Smith (Fundsmith)",
+   "Soros",
+   "Starboard",
+   "Tepper (Appaloosa)",
+   "ValueAct"
+  ],
+  "stocks": [
+   {
+    "ticker": "AMZN",
+    "who": {
+     "Ackman (Pershing Square)": {
+      "weight": 0.06881338426965078,
+      "rank": 3,
+      "new": false,
+      "change": -0.0067817480064376046
+     },
+     "Coleman (Tiger Global)": {
+      "weight": 0.11460200291059165,
+      "rank": 2,
+      "new": false,
+      "change": -0.04177162117340105
+     },
+     "Klarman (Baupost)": {
+      "weight": 0.18486091449750913,
+      "rank": 1,
+      "new": false,
+      "change": -4.9162313997541673e-08
+     },
+     "Mandel (Lone Pine)": {
+      "weight": 0.0909925146408454,
+      "rank": 1,
+      "new": true,
+      "change": null
+     },
+     "Robbins (Glenview)": {
+      "weight": 0.06617592540178265,
+      "rank": 3,
+      "new": false,
+      "change": 0.17598356339157228
+     },
+     "Soros": {
+      "weight": 0.04947243267776765,
+      "rank": 2,
+      "new": false,
+      "change": -0.10755168836039597
+     },
+     "Tepper (Appaloosa)": {
+      "weight": 0.14748690842198364,
+      "rank": 2,
+      "new": false,
+      "change": -0.10499999182660069
+     },
+     "ValueAct": {
+      "weight": 0.12110011301857204,
+      "rank": 2,
+      "new": false,
+      "change": 0.02073631825866884
+     }
+    },
+    "price": 273.7099914550781,
+    "price_date": "2026-12-28",
+    "since": 0.09857514814468682,
+    "high": -0.036300253353285794,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 274.2099914550781,
+     "sma40": 252.75575065612793,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "AMAZON COM INC",
+     "industry": "Retail-Catalog & Mail-Order Houses",
+     "form": "10-K",
+     "growth_pct": 15.350845471771812,
+     "operating_margin_pct": 13.087384241117054,
+     "fcf_margin_pct": -5.880206406631095,
+     "fcf_yield_pct": -2.2558303966358033,
+     "nd_ebitda": 0.3649105427310186,
+     "share_change_pct": 0.7745504840940498,
+     "market_cap": 2959663993337.838,
+     "raw_market_cap": 2959663993337.838,
+     "raw_fcf_yield_pct": -1.584369040051615,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 797455000000.0,
+     "net_income": 134779000000.0,
+     "fcf": -46892000000.0,
+     "sbc": 19873000000.0,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 4.325,
+      "upper": 4.825000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "V",
+    "who": {
+     "Halvorsen (Viking)": {
+      "weight": 0.047331321964375846,
+      "rank": 2,
+      "new": false,
+      "change": -0.3274836577157614
+     },
+     "Hohn (TCI)": {
+      "weight": 0.22019110890516785,
+      "rank": 2,
+      "new": false,
+      "change": -0.005454836356777459
+     },
+     "Smith (Fundsmith)": {
+      "weight": 0.06261898596178449,
+      "rank": 2,
+      "new": false,
+      "change": 0.1128617430336547
+     },
+     "ValueAct": {
+      "weight": 0.1347257540451793,
+      "rank": 1,
+      "new": false,
+      "change": -0.0018542739540340358
+     }
+    },
+    "price": 447.7699890136719,
+    "price_date": "2026-12-28",
+    "since": 0.24843139106780776,
+    "high": 0.0,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 447.4100036621094,
+     "sma40": 364.1062461853027,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "VISA INC.",
+     "industry": "Services-Business Services, NEC",
+     "form": "10-K"
+    }
+   },
+   {
+    "ticker": "META",
+    "who": {
+     "Coleman (Tiger Global)": {
+      "weight": 0.08082292416322621,
+      "rank": 3,
+      "new": false,
+      "change": -0.2042435237750253
+     },
+     "Gerstner (Altimeter)": {
+      "weight": 0.12573679225251225,
+      "rank": 2,
+      "new": false,
+      "change": 0.25267585278368676
+     },
+     "Loeb (Third Point)": {
+      "weight": 0.10510305572602038,
+      "rank": 1,
+      "new": true,
+      "change": null
+     },
+     "Mandel (Lone Pine)": {
+      "weight": 0.05926137544789906,
+      "rank": 3,
+      "new": true,
+      "change": null
+     }
+    },
+    "price": 729.75,
+    "price_date": "2026-12-28",
+    "since": 0.007071096910330699,
+    "high": -0.06080608915545138,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 736.8900146484375,
+     "sma40": 626.9752212524414,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Meta Platforms, Inc.",
+     "industry": "Services-Computer Programming, Data Processing, Etc.",
+     "form": "10-K",
+     "growth_pct": 27.524306178678117,
+     "operating_margin_pct": 32.85528031290743,
+     "fcf_margin_pct": 11.857784400157282,
+     "fcf_yield_pct": null,
+     "nd_ebitda": 0.011697027804410355,
+     "share_change_pct": 0.038880248833583764,
+     "market_cap": null,
+     "raw_market_cap": 1877646750000.0,
+     "raw_fcf_yield_pct": 1.5257928574690633,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 241605000000.0,
+     "net_income": 75249000000.0,
+     "fcf": 28649000000.0,
+     "sbc": 26943000000.0,
+     "score": null,
+     "coverage": 0.7,
+     "bounds": {
+      "lower": 5.5249999999999995,
+      "upper": 8.525
+     },
+     "financial": false,
+     "flags": [
+      "SHARES_DILUTED_AVG",
+      "DENOMINATOR_UNVERIFIED"
+     ]
+    }
+   },
+   {
+    "ticker": "TSM",
+    "who": {
+     "Halvorsen (Viking)": {
+      "weight": 0.05445446798663977,
+      "rank": 1,
+      "new": false,
+      "change": 0.22892462339889685
+     },
+     "Laffont (Coatue)": {
+      "weight": 0.07900199640276144,
+      "rank": 1,
+      "new": false,
+      "change": 0.055762719952722195
+     },
+     "Soros": {
+      "weight": 0.04711491002965401,
+      "rank": 3,
+      "new": false,
+      "change": 0.048430516100640864
+     },
+     "Tepper (Appaloosa)": {
+      "weight": 0.095044252658829,
+      "rank": 3,
+      "new": false,
+      "change": -0.04800842651619597
+     }
+    },
+    "price": 343.8800048828125,
+    "price_date": "2026-12-28",
+    "since": -0.24384375654692858,
+    "high": -0.2899321852992257,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 348.1099853515625,
+     "sma40": 400.061213684082,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+     "industry": "Semiconductors & Related Devices",
+     "form": "20-F"
+    }
+   },
+   {
+    "ticker": "GOOGL",
+    "who": {
+     "Abrams": {
+      "weight": 0.09811383377695648,
+      "rank": 3,
+      "new": false,
+      "change": -0.000642323437194614
+     },
+     "Buffett (Berkshire)": {
+      "weight": 0.11957613475654993,
+      "rank": 3,
+      "new": false,
+      "change": -0.00023149930949228903
+     },
+     "Li Lu (Himalaya)": {
+      "weight": 0.4523035084868897,
+      "rank": 1,
+      "new": false,
+      "change": 0.0001457112700096186
+     }
+    },
+    "price": 289.92999267578125,
+    "price_date": "2026-12-28",
+    "since": -0.156726156524845,
+    "high": -0.2784422646782946,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 292.9100036621094,
+     "sma40": 333.11247024536135,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Alphabet Inc.",
+     "industry": "Services-Computer Programming, Data Processing, Etc.",
+     "form": "10-K",
+     "growth_pct": 22.212018387655785,
+     "operating_margin_pct": 33.321304696687314,
+     "fcf_margin_pct": 4.191696844393311,
+     "fcf_yield_pct": null,
+     "nd_ebitda": -0.7513610241605441,
+     "share_change_pct": 1.3521265262640414,
+     "market_cap": null,
+     "raw_market_cap": 3585854149414.0625,
+     "raw_fcf_yield_pct": 0.5506916672343383,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 471098000000.0,
+     "net_income": 235694000000.0,
+     "fcf": 19747000000.0,
+     "sbc": 30409000000.0,
+     "score": null,
+     "coverage": 0.7,
+     "bounds": {
+      "lower": 5.375000000000001,
+      "upper": 8.375000000000002
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "SHARES_DILUTED_AVG",
+      "DENOMINATOR_UNVERIFIED"
+     ]
+    }
+   },
+   {
+    "ticker": "NVDA",
+    "who": {
+     "Coleman (Tiger Global)": {
+      "weight": 0.1358521913366283,
+      "rank": 1,
+      "new": false,
+      "change": 0.0703482985144197
+     },
+     "Gerstner (Altimeter)": {
+      "weight": 0.23324947082762132,
+      "rank": 1,
+      "new": false,
+      "change": 0.06175075667107244
+     },
+     "Loeb (Third Point)": {
+      "weight": 0.07580145682190788,
+      "rank": 3,
+      "new": true,
+      "change": null
+     }
+    },
+    "price": 140.02999877929688,
+    "price_date": "2026-12-28",
+    "since": -0.3858752606866468,
+    "high": -0.41375271227829846,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 141.8300018310547,
+     "sma40": 196.60774021148683,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "NVIDIA CORP",
+     "industry": "Semiconductors & Related Devices",
+     "form": "10-K",
+     "growth_pct": 93.33340458047898,
+     "operating_margin_pct": 66.0820103480299,
+     "fcf_margin_pct": 41.105503471454476,
+     "fcf_yield_pct": 4.196957831344994,
+     "nd_ebitda": 0.013490628082867478,
+     "share_change_pct": -1.21308663154025,
+     "market_cap": 3360719970703.125,
+     "raw_market_cap": 3360719970703.125,
+     "raw_fcf_yield_pct": 4.4253315151659125,
+     "basis": "TTM",
+     "period_end": "2026-10-25",
+     "revenue": 361808000000.0,
+     "net_income": 226257000000.0,
+     "fcf": 148723000000.0,
+     "sbc": 7675000000.0,
+     "score": 8.100000000000001,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 8.100000000000001,
+      "upper": 8.100000000000001
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "GE",
+    "who": {
+     "Hohn (TCI)": {
+      "weight": 0.2983353489618858,
+      "rank": 1,
+      "new": false,
+      "change": -0.0025084633797027855
+     },
+     "Peltz (Trian)": {
+      "weight": 0.4849292260246989,
+      "rank": 1,
+      "new": false,
+      "change": -0.0012449687006491628
+     }
+    },
+    "price": 359.7799987792969,
+    "price_date": "2026-12-28",
+    "since": 0.1538220099432528,
+    "high": -0.05480543301607632,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 360.1199951171875,
+     "sma40": 326.10373001098634,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "GENERAL ELECTRIC CO",
+     "industry": "Electronic & Other Electrical Equipment (No Computer Equip)",
+     "form": "10-K",
+     "growth_pct": 19.62684869169511,
+     "operating_margin_pct": 20.265900791235545,
+     "fcf_margin_pct": 15.250304321363359,
+     "fcf_yield_pct": 2.156655537209197,
+     "nd_ebitda": null,
+     "share_change_pct": -2.2535211267605604,
+     "market_cap": 371779352875.9641,
+     "raw_market_cap": 371779352875.9641,
+     "raw_fcf_yield_pct": 2.156655537209197,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 52576000000.0,
+     "net_income": 9103000000.0,
+     "fcf": 8018000000.0,
+     "sbc": null,
+     "score": null,
+     "coverage": 0.6,
+     "bounds": {
+      "lower": 3.5,
+      "upper": 7.5
+     },
+     "financial": false,
+     "flags": [
+      "OPERATING_INCOME_PROXY",
+      "DIVIDENDS_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "SBC_NOT_REPORTED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "MA",
+    "who": {
+     "Akre": {
+      "weight": 0.22039600622274813,
+      "rank": 1,
+      "new": false,
+      "change": -0.11740008064470397
+     },
+     "Smith (Fundsmith)": {
+      "weight": 0.06235929401697414,
+      "rank": 3,
+      "new": false,
+      "change": 0.1716825751732418
+     }
+    },
+    "price": 684.1400146484375,
+    "price_date": "2026-12-28",
+    "since": 0.24245589034682058,
+    "high": -0.0019693585685707227,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 685.489990234375,
+     "sma40": 563.0307968139648,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Mastercard Inc",
+     "industry": "Services-Business Services, NEC",
+     "form": "10-K",
+     "growth_pct": 15.295164262565919,
+     "operating_margin_pct": 58.60339506172839,
+     "fcf_margin_pct": 44.31768077601411,
+     "fcf_yield_pct": null,
+     "nd_ebitda": 0.6130150686758234,
+     "share_change_pct": -3.204419889502763,
+     "market_cap": null,
+     "raw_market_cap": 599306652832.0312,
+     "raw_fcf_yield_pct": 2.683434252565745,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 36288000000.0,
+     "net_income": 16958000000.0,
+     "fcf": 16082000000.0,
+     "sbc": 637000000.0,
+     "score": null,
+     "coverage": 0.7,
+     "bounds": {
+      "lower": 6.0,
+      "upper": 9.0
+     },
+     "financial": false,
+     "flags": [
+      "COVER_SHARES_STALE",
+      "SHARES_DILUTED_AVG",
+      "DENOMINATOR_UNVERIFIED"
+     ]
+    }
+   },
+   {
+    "ticker": "MU",
+    "who": {
+     "Laffont (Coatue)": {
+      "weight": 0.06400659496053598,
+      "rank": 2,
+      "new": false,
+      "change": 0.04202648003383813
+     },
+     "Tepper (Appaloosa)": {
+      "weight": 0.17611810998662378,
+      "rank": 1,
+      "new": false,
+      "change": 0.2818541709712792
+     }
+    },
+    "price": 739.85498046875,
+    "price_date": "2026-12-28",
+    "since": -0.3052629020972929,
+    "high": -0.3901535972975907,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 760.1900024414062,
+     "sma40": 820.7389114379882,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "MICRON TECHNOLOGY INC",
+     "industry": "Semiconductors & Related Devices",
+     "form": "10-K",
+     "growth_pct": 332.87483456229904,
+     "operating_margin_pct": 79.69458063529848,
+     "fcf_margin_pct": 49.67241398137128,
+     "fcf_yield_pct": 10.696088030123454,
+     "nd_ebitda": -0.4277107274162191,
+     "share_change_pct": 0.7029876977152849,
+     "market_cap": 836520789170.873,
+     "raw_market_cap": 836520789170.873,
+     "raw_fcf_yield_pct": 10.87588033408887,
+     "basis": "TTM",
+     "period_end": "2026-12-03",
+     "revenue": 183158000000.0,
+     "net_income": 126940000000.0,
+     "fcf": 90979000000.0,
+     "sbc": 1504000000.0,
+     "score": 8.975,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 8.975,
+      "upper": 8.975
+     },
+     "financial": false,
+     "flags": [
+      "GROWTH_OUTLIER",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "BRK-B",
+    "who": {
+     "Berkowitz (Fairholme)": {
+      "weight": 0.04236966427276697,
+      "rank": 3,
+      "new": false,
+      "change": 0.2642171872587762
+     },
+     "Li Lu (Himalaya)": {
+      "weight": 0.14594657685249052,
+      "rank": 3,
+      "new": false,
+      "change": 4.614334914165852e-09
+     }
+    },
+    "price": 590.5499877929688,
+    "price_date": "2026-12-28",
+    "since": 0.18596239244078472,
+    "high": -0.004030786653956064,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 587.8400268554688,
+     "sma40": 513.5272499084473,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "BERKSHIRE HATHAWAY INC",
+     "industry": "Fire, Marine & Casualty Insurance",
+     "form": "10-K"
+    }
+   },
+   {
+    "ticker": "MCO",
+    "who": {
+     "Akre": {
+      "weight": 0.10511786863470926,
+      "rank": 2,
+      "new": false,
+      "change": -0.12112244719882548
+     },
+     "Hohn (TCI)": {
+      "weight": 0.13077901969385064,
+      "rank": 3,
+      "new": false,
+      "change": -0.005938169542968663
+     }
+    },
+    "price": 486.19000244140625,
+    "price_date": "2026-12-28",
+    "since": 0.07293866672126281,
+    "high": -0.09099833838686933,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 485.5,
+     "sma40": 469.1626121520996,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "MOODYS CORP /DE/",
+     "industry": "Services-Consumer Credit Reporting, Collection Agencies",
+     "form": "10-K",
+     "growth_pct": 8.998800159978671,
+     "operating_margin_pct": 44.56947162426614,
+     "fcf_margin_pct": 36.4114481409002,
+     "fcf_yield_pct": 3.2737146461138145,
+     "nd_ebitda": 1.2777777777777777,
+     "share_change_pct": -3.5077951002227215,
+     "market_cap": 83819156420.89844,
+     "raw_market_cap": 83819156420.89844,
+     "raw_fcf_yield_pct": 3.5516940603064233,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 8176000000.0,
+     "net_income": 2883000000.0,
+     "fcf": 2977000000.0,
+     "sbc": 233000000.0,
+     "score": 7.249999999999999,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 7.249999999999999,
+      "upper": 7.249999999999999
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "JOE",
+    "who": {
+     "Berkowitz (Fairholme)": {
+      "weight": 0.7717024401182434,
+      "rank": 1,
+      "new": false,
+      "change": -0.00232516056073917
+     }
+    },
+    "price": 63.029998779296875,
+    "price_date": "2026-12-28",
+    "since": -0.03939847728691548,
+    "high": -0.1589462797570418,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 63.40999984741211,
+     "sma40": 65.10019245147706,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "ST JOE Co",
+     "industry": "Land Subdividers & Developers (No Cemeteries)",
+     "form": "10-K",
+     "growth_pct": 11.103176048570763,
+     "operating_margin_pct": 32.0361580921965,
+     "fcf_margin_pct": 33.87316304109594,
+     "fcf_yield_pct": 5.124620628851868,
+     "nd_ebitda": 1.1106187032010058,
+     "share_change_pct": -1.9068425731416205,
+     "market_cap": 3562761289.5299377,
+     "raw_market_cap": 3562761289.5299377,
+     "raw_fcf_yield_pct": 5.162119632894775,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 542949000.0,
+     "net_income": 121266000.0,
+     "fcf": 183914000.0,
+     "sbc": 1336000.0,
+     "score": 7.925,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 7.925,
+      "upper": 7.925
+     },
+     "financial": true,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "IEP",
+    "who": {
+     "Icahn": {
+      "weight": 0.4717545588970936,
+      "rank": 1,
+      "new": false,
+      "change": -0.006259244086901261
+     }
+    },
+    "price": 2.634999990463257,
+    "price_date": "2026-12-28",
+    "since": -0.5635953658623263,
+    "high": -0.5976145865486511,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 2.5999999046325684,
+     "sma40": 5.491693013906479,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "ICAHN ENTERPRISES L.P.",
+     "industry": "Petroleum Refining",
+     "form": "10-K",
+     "growth_pct": 16.073116924046648,
+     "operating_margin_pct": -9.91039913114309,
+     "fcf_margin_pct": -0.5520861616435877,
+     "fcf_yield_pct": null,
+     "nd_ebitda": null,
+     "share_change_pct": 5.882352941176472,
+     "market_cap": null,
+     "raw_market_cap": 332009998.79837036,
+     "raw_fcf_yield_pct": -18.372940640575496,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 11049000000.0,
+     "net_income": -1038000000.0,
+     "fcf": -61000000.0,
+     "sbc": null,
+     "score": null,
+     "coverage": 0.35,
+     "bounds": {
+      "lower": 1.375,
+      "upper": 7.875
+     },
+     "financial": false,
+     "flags": [
+      "OPERATING_INCOME_PROXY",
+      "DIVIDENDS_NOT_TAGGED",
+      "SHARES_DILUTED_AVG",
+      "DEBT_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "DENOMINATOR_UNVERIFIED",
+      "COMMODITY_MIDCYCLE_REQUIRED"
+     ]
+    }
+   },
+   {
+    "ticker": "HCC",
+    "who": {
+     "Pabrai (Dalal)": {
+      "weight": 0.45420857833913725,
+      "rank": 1,
+      "new": false,
+      "change": 0.06973471394882114
+     }
+    },
+    "price": 88.11000061035156,
+    "price_date": "2026-12-28",
+    "since": 0.02582661677502518,
+    "high": -0.18005796586145584,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 87.91000366210938,
+     "sma40": 86.9111478805542,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "WARRIOR MET COAL, INC.",
+     "industry": "Silver Ores",
+     "form": "10-K",
+     "growth_pct": 52.036256048123455,
+     "operating_margin_pct": 13.94101905500179,
+     "fcf_margin_pct": 7.110494926873218,
+     "fcf_yield_pct": null,
+     "nd_ebitda": -0.5709619550158664,
+     "share_change_pct": 0.44254510921177825,
+     "market_cap": 4652391917.797836,
+     "raw_market_cap": 4652391917.797836,
+     "raw_fcf_yield_pct": 2.84303219369808,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 1860194000.0,
+     "net_income": 232040000.0,
+     "fcf": 132269000.0,
+     "sbc": 20621000.0,
+     "score": null,
+     "coverage": 0.75,
+     "bounds": {
+      "lower": 5.5,
+      "upper": 8.0
+     },
+     "financial": false,
+     "flags": [
+      "COMMODITY_MIDCYCLE_REQUIRED"
+     ]
+    }
+   },
+   {
+    "ticker": "RIG",
+    "who": {
+     "Pabrai (Dalal)": {
+      "weight": 0.4121108716483694,
+      "rank": 2,
+      "new": false,
+      "change": 0.3959400609750543
+     }
+    },
+    "price": 4.809999942779541,
+    "price_date": "2026-12-28",
+    "since": -0.08206103952689014,
+    "high": -0.3654353573624035,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 4.78000020980835,
+     "sma40": 5.708500003814697,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Transocean Ltd.",
+     "industry": "Drilling Oil & Gas Wells",
+     "form": "10-K",
+     "growth_pct": 3.9494062983995937,
+     "operating_margin_pct": 20.412217531661287,
+     "fcf_margin_pct": 19.865905140302957,
+     "fcf_yield_pct": 14.220846499830428,
+     "nd_ebitda": 3.2140825035561877,
+     "share_change_pct": 17.273673257023937,
+     "market_cap": 5372394674.319212,
+     "raw_market_cap": 5372394674.319212,
+     "raw_fcf_yield_pct": 14.890938743277935,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 4027000000.0,
+     "net_income": 292000000.0,
+     "fcf": 800000000.0,
+     "sbc": 36000000.0,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 6.25,
+      "upper": 6.75
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "LOAR",
+    "who": {
+     "Abrams": {
+      "weight": 0.4102428054744798,
+      "rank": 1,
+      "new": false,
+      "change": 3.870268550087985e-10
+     }
+    },
+    "price": 81.18000030517578,
+    "price_date": "2026-12-28",
+    "since": 0.3195708664031889,
+    "high": -0.001353187466018979,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 80.0999984741211,
+     "sma40": 67.6230001449585,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Loar Holdings Inc.",
+     "industry": "Aircraft Parts & Auxiliary Equipment, NEC",
+     "form": "10-K",
+     "growth_pct": 33.81511409045548,
+     "operating_margin_pct": 22.862487747546755,
+     "fcf_margin_pct": 19.429440816127453,
+     "fcf_yield_pct": null,
+     "nd_ebitda": 4.983425728320853,
+     "share_change_pct": -0.11056062581485948,
+     "market_cap": 7605792464.372063,
+     "raw_market_cap": 7605792464.372063,
+     "raw_fcf_yield_pct": 1.6236440920321045,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 635587000.0,
+     "net_income": -12093854.0,
+     "fcf": 123491000.0,
+     "sbc": 17714000.0,
+     "score": null,
+     "coverage": 0.55,
+     "bounds": {
+      "lower": 3.5749999999999997,
+      "upper": 8.075
+     },
+     "financial": false,
+     "flags": [
+      "CAPEX_NOT_TAGGED",
+      "DIVIDENDS_NOT_TAGGED",
+      "SHARES_SCALE_FIXED",
+      "FCF_INCOMPLETE"
+     ]
+    }
+   },
+   {
+    "ticker": "CVI",
+    "who": {
+     "Icahn": {
+      "weight": 0.3850818902467964,
+      "rank": 2,
+      "new": false,
+      "change": -0.0032101966941338045
+     }
+    },
+    "price": 25.600000381469727,
+    "price_date": "2026-12-28",
+    "since": -0.4967111304767151,
+    "high": -0.5934299876839494,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 25.739999771118164,
+     "sma40": 37.27745742797852,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "CVR ENERGY INC",
+     "industry": "Petroleum Refining",
+     "form": "10-K",
+     "growth_pct": 34.40197287299631,
+     "operating_margin_pct": 5.728848114169215,
+     "fcf_margin_pct": 8.34862385321101,
+     "fcf_yield_pct": null,
+     "nd_ebitda": 0.4470338983050847,
+     "share_change_pct": 0.0,
+     "market_cap": 2573583372.74938,
+     "raw_market_cap": 2573583372.74938,
+     "raw_fcf_yield_pct": 31.823332738004737,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 9810000000.0,
+     "net_income": 265000000.0,
+     "fcf": 819000000.0,
+     "sbc": 43000000.0,
+     "score": null,
+     "coverage": 0.75,
+     "bounds": {
+      "lower": 4.725,
+      "upper": 7.225
+     },
+     "financial": false,
+     "flags": [
+      "COMMODITY_MIDCYCLE_REQUIRED"
+     ]
+    }
+   },
+   {
+    "ticker": "PS",
+    "who": {
+     "Ackman (Pershing Square)": {
+      "weight": 0.33475066914382995,
+      "rank": 1,
+      "new": true,
+      "change": null
+     }
+    },
+    "price": 38.18000030517578,
+    "price_date": "2026-12-28",
+    "since": -0.3161892683890668,
+    "high": -0.35979293144772084,
+    "weekly_stage": null,
+    "draft": {
+     "name": "PERSHING SQUARE INC.",
+     "industry": "Investment Advice",
+     "form": null
+    }
+   },
+   {
+    "ticker": "NTRA",
+    "who": {
+     "Druckenmiller (Duquesne)": {
+      "weight": 0.31486502479106976,
+      "rank": 1,
+      "new": false,
+      "change": -0.008047053472921228
+     }
+    },
+    "price": 309.0299987792969,
+    "price_date": "2026-12-28",
+    "since": -0.2523045641171876,
+    "high": -0.291215599130053,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 313.8900146484375,
+     "sma40": 286.45825080871583,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Natera, Inc.",
+     "industry": "Services-Medical Laboratories",
+     "form": "10-K",
+     "growth_pct": 37.42655937895076,
+     "operating_margin_pct": -8.952361308065832,
+     "fcf_margin_pct": 1.8036869923939667,
+     "fcf_yield_pct": -0.7686191895051053,
+     "nd_ebitda": null,
+     "share_change_pct": 5.015052446660406,
+     "market_cap": 44810746947.62253,
+     "raw_market_cap": 44810746947.62253,
+     "raw_fcf_yield_pct": 0.11708575190975182,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 2908875000.0,
+     "net_income": -164714000.0,
+     "fcf": 52467000.0,
+     "sbc": 396891000.0,
+     "score": null,
+     "coverage": 0.8,
+     "bounds": {
+      "lower": 2.75,
+      "upper": 4.75
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "PSX",
+    "who": {
+     "Singer (Elliott)": {
+      "weight": 0.3056980306340899,
+      "rank": 1,
+      "new": false,
+      "change": -0.005279546677992353
+     }
+    },
+    "price": 253.55999755859375,
+    "price_date": "2026-12-28",
+    "since": -0.0017601783041819585,
+    "high": -0.1427205337248636,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 252.80999755859375,
+     "sma40": 217.32741012573243,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Phillips 66",
+     "industry": "Petroleum Refining",
+     "form": "10-K"
+    }
+   },
+   {
+    "ticker": "SOLV",
+    "who": {
+     "Peltz (Trian)": {
+      "weight": 0.2797120409209068,
+      "rank": 2,
+      "new": false,
+      "change": 2.458234504842949e-09
+     }
+    },
+    "price": 90.04000091552734,
+    "price_date": "2026-12-28",
+    "since": 0.021440718740016962,
+    "high": -0.0259628024934353,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 90.2300033569336,
+     "sma40": 81.23900003433228,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Solventum Corp",
+     "industry": "Surgical & Medical Instruments & Apparatus",
+     "form": "10-K",
+     "growth_pct": -2.8445608188526594,
+     "operating_margin_pct": 5.549430356486586,
+     "fcf_margin_pct": 0.0,
+     "fcf_yield_pct": -1.099236889684801,
+     "nd_ebitda": 4.740246406570842,
+     "share_change_pct": -2.6225769669327215,
+     "market_cap": 15283329878.801003,
+     "raw_market_cap": 15283329878.801003,
+     "raw_fcf_yield_pct": 0.0,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 8163000000.0,
+     "net_income": 156000000.0,
+     "fcf": 0.0,
+     "sbc": 168000000.0,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 2.95,
+      "upper": 3.4500000000000006
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "MDGL",
+    "who": {
+     "Paulson": {
+      "weight": 0.2577429658304611,
+      "rank": 1,
+      "new": false,
+      "change": 0.11313193737817029
+     }
+    },
+    "price": 454.4100036621094,
+    "price_date": "2026-12-28",
+    "since": -0.09832127278576941,
+    "high": -0.24127160334922426,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 456.0899963378906,
+     "sma40": 493.757250213623,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "MADRIGAL PHARMACEUTICALS, INC.",
+     "industry": "Pharmaceutical Preparations",
+     "form": "10-K",
+     "growth_pct": 92.79812054439405,
+     "operating_margin_pct": -10.690295110438814,
+     "fcf_margin_pct": -11.810720338389569,
+     "fcf_yield_pct": -2.8683338115381303,
+     "nd_ebitda": null,
+     "share_change_pct": 6.331704661087589,
+     "market_cap": 10555744899.079193,
+     "raw_market_cap": 10555744899.079193,
+     "raw_fcf_yield_pct": -1.5977081827234363,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 1427940000.0,
+     "net_income": -155463000.0,
+     "fcf": -168650000.0,
+     "sbc": 134124000.0,
+     "score": null,
+     "coverage": 0.8,
+     "bounds": {
+      "lower": 2.5250000000000004,
+      "upper": 4.525
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "TFPM",
+    "who": {
+     "Singer (Elliott)": {
+      "weight": 0.255330588891887,
+      "rank": 2,
+      "new": false,
+      "change": -0.0017646949082349428
+     }
+    },
+    "price": 30.545000076293945,
+    "price_date": "2026-12-28",
+    "since": -0.00665015133744884,
+    "high": -0.2563206151394215,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 30.790000915527344,
+     "sma40": 31.23702178001404,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Triple Flag Precious Metals Corp.",
+     "industry": "Mineral Royalty Traders",
+     "form": "40-F"
+    }
+   },
+   {
+    "ticker": "AAPL",
+    "who": {
+     "Buffett (Berkshire)": {
+      "weight": 0.24951361415501272,
+      "rank": 1,
+      "new": false,
+      "change": -0.0008617146045862834
+     }
+    },
+    "price": 344.57000732421875,
+    "price_date": "2026-12-28",
+    "since": 0.03546881479779107,
+    "high": -0.038963576972617875,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 345.6700134277344,
+     "sma40": 315.44943580627444,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Apple Inc.",
+     "industry": "Electronic Computers",
+     "form": "10-K",
+     "growth_pct": 15.05979656911629,
+     "operating_margin_pct": 33.00997840587761,
+     "fcf_margin_pct": 28.414022396070454,
+     "fcf_yield_pct": 2.441748647678331,
+     "nd_ebitda": 0.13639014263555044,
+     "share_change_pct": -1.8953465038314299,
+     "market_cap": 5007354058176.88,
+     "raw_market_cap": 5007354058176.88,
+     "raw_fcf_yield_pct": 2.7171236229605946,
+     "basis": "FY",
+     "period_end": "2026-09-26",
+     "revenue": 478834000000.0,
+     "net_income": 132175000000.0,
+     "fcf": 136056000000.0,
+     "sbc": 13789000000.0,
+     "score": 7.025,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 7.025,
+      "upper": 7.025
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "PDD",
+    "who": {
+     "Li Lu (Himalaya)": {
+      "weight": 0.2424112860906534,
+      "rank": 2,
+      "new": false,
+      "change": 0.09292708776489822
+     }
+    },
+    "price": 89.36940002441406,
+    "price_date": "2026-12-28",
+    "since": 0.14664353637402328,
+    "high": -0.2714055327227993,
+    "weekly_stage": {
+     "stage": 1,
+     "close": 90.12999725341797,
+     "sma40": 86.80624980926514,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "PDD Holdings Inc.",
+     "industry": "Services-Business Services, NEC",
+     "form": "20-F"
+    }
+   },
+   {
+    "ticker": "PPTA",
+    "who": {
+     "Paulson": {
+      "weight": 0.23923296097325505,
+      "rank": 2,
+      "new": false,
+      "change": 2.491440542762291e-08
+     }
+    },
+    "price": 16.450000762939453,
+    "price_date": "2026-12-28",
+    "since": -0.23736666686709895,
+    "high": -0.5580333094188787,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 16.719999313354492,
+     "sma40": 22.465499925613404,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "PERPETUA RESOURCES CORP.",
+     "industry": "Gold and Silver Ores",
+     "form": "10-K"
+    }
+   },
+   {
+    "ticker": "AAMI",
+    "who": {
+     "Paulson": {
+      "weight": 0.18374113178612522,
+      "rank": 3,
+      "new": false,
+      "change": -0.0010863638697252709
+     }
+    },
+    "price": 81.31999969482422,
+    "price_date": "2026-12-28",
+    "since": -0.11225042812187491,
+    "high": -0.16556818498520243,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 81.83999633789062,
+     "sma40": 81.03819313049317,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Acadian Asset Management Inc.",
+     "industry": "Investment Advice",
+     "form": "10-K"
+    }
+   },
+   {
+    "ticker": "GRBK",
+    "who": {
+     "Einhorn (Greenlight)": {
+      "weight": 0.17614463278030318,
+      "rank": 1,
+      "new": false,
+      "change": 2.4205963899959215e-09
+     }
+    },
+    "price": 48.779998779296875,
+    "price_date": "2026-12-28",
+    "since": -0.2621388847535594,
+    "high": -0.39471397200743874,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 49.0,
+     "sma40": 66.42474975585938,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Green Brick Partners, Inc.",
+     "industry": "Operative Builders",
+     "form": "10-K",
+     "growth_pct": -7.283597523431451,
+     "operating_margin_pct": 19.46185015878027,
+     "fcf_margin_pct": 3.631332778104315,
+     "fcf_yield_pct": 2.919744068666787,
+     "nd_ebitda": null,
+     "share_change_pct": -0.9809314264759839,
+     "market_cap": 2069873200.4821167,
+     "raw_market_cap": 2069873200.4821167,
+     "raw_fcf_yield_pct": 3.3788060053007216,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 1925932000.0,
+     "net_income": 302926000.0,
+     "fcf": 69937000.0,
+     "sbc": 9502000.0,
+     "score": null,
+     "coverage": 0.65,
+     "bounds": {
+      "lower": 2.6750000000000003,
+      "upper": 6.175000000000001
+     },
+     "financial": false,
+     "flags": [
+      "OPERATING_INCOME_PROXY",
+      "DEBT_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "AXP",
+    "who": {
+     "Buffett (Berkshire)": {
+      "weight": 0.1515625641457889,
+      "rank": 2,
+      "new": false,
+      "change": -0.002729949146487498
+     }
+    },
+    "price": 307.0101013183594,
+    "price_date": "2026-12-28",
+    "since": 0.012692036983200428,
+    "high": -0.19235862171283014,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 306.6600036621094,
+     "sma40": 319.54452590942384,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "AMERICAN EXPRESS CO",
+     "industry": "Finance Services",
+     "form": "10-K",
+     "growth_pct": 8.9050950042169,
+     "operating_margin_pct": 35.235969387755105,
+     "fcf_margin_pct": 31.682762390670554,
+     "fcf_yield_pct": 6.447875964269054,
+     "nd_ebitda": null,
+     "share_change_pct": -2.741702741702745,
+     "market_cap": 205866242985.41034,
+     "raw_market_cap": 205866242985.41034,
+     "raw_fcf_yield_pct": 6.7568144239100905,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 43904000000.0,
+     "net_income": 12256000000.0,
+     "fcf": 13910000000.0,
+     "sbc": 636000000.0,
+     "score": null,
+     "coverage": 0.65,
+     "bounds": {
+      "lower": 5.0,
+      "upper": 8.5
+     },
+     "financial": true,
+     "flags": [
+      "OPERATING_INCOME_PROXY",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "LAD",
+    "who": {
+     "Abrams": {
+      "weight": 0.15122227614727315,
+      "rank": 2,
+      "new": false,
+      "change": -0.001862733937836758
+     }
+    },
+    "price": 288.6050109863281,
+    "price_date": "2026-12-28",
+    "since": -0.008701967898200658,
+    "high": -0.3220024860124163,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 288.9200134277344,
+     "sma40": 307.4106872558594,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "LITHIA MOTORS INC",
+     "industry": "Retail-Auto Dealers & Gasoline Stations",
+     "form": "10-K",
+     "growth_pct": 1.586254938767273,
+     "operating_margin_pct": 4.04531083146632,
+     "fcf_margin_pct": -1.1168052094893108,
+     "fcf_yield_pct": -7.719890555643478,
+     "nd_ebitda": null,
+     "share_change_pct": -12.698412698412698,
+     "market_cap": 6239725764.607666,
+     "raw_market_cap": 6239725764.607666,
+     "raw_fcf_yield_pct": -6.838441561330853,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 38207200000.0,
+     "net_income": 788400000.0,
+     "fcf": -426700000.0,
+     "sbc": 55000000.0,
+     "score": null,
+     "coverage": 0.85,
+     "bounds": {
+      "lower": 2.9250000000000003,
+      "upper": 4.425000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DEBT_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "EPD",
+    "who": {
+     "Berkowitz (Fairholme)": {
+      "weight": 0.12541769924401677,
+      "rank": 2,
+      "new": false,
+      "change": -0.01418480072498396
+     }
+    },
+    "price": 38.31990051269531,
+    "price_date": "2026-12-28",
+    "since": 0.09175586906709521,
+    "high": -0.012260543782501188,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 38.16999816894531,
+     "sma40": 36.877148723602296,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "ENTERPRISE PRODUCTS PARTNERS L.P.",
+     "industry": "Natural Gas Transmission",
+     "form": "10-K",
+     "growth_pct": 21.492717530752394,
+     "operating_margin_pct": 12.668488726007826,
+     "fcf_margin_pct": 7.464749363314492,
+     "fcf_yield_pct": 5.81673354685859,
+     "nd_ebitda": 3.1989019456752072,
+     "share_change_pct": -0.22872827081427127,
+     "market_cap": 82640883603.7554,
+     "raw_market_cap": 82640883603.7554,
+     "raw_fcf_yield_pct": 5.81673354685859,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 64396000000.0,
+     "net_income": 6590000000.0,
+     "fcf": 4807000000.0,
+     "sbc": null,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 6.199999999999999,
+      "upper": 6.699999999999999
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "SBC_NOT_REPORTED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "SU",
+    "who": {
+     "Singer (Elliott)": {
+      "weight": 0.1243350727994978,
+      "rank": 3,
+      "new": false,
+      "change": -0.006374511619467227
+     }
+    },
+    "price": 68.36000061035156,
+    "price_date": "2026-12-28",
+    "since": 0.014131498828496403,
+    "high": -0.13400728084447433,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 67.80000305175781,
+     "sma40": 65.25708026885987,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "SUNCOR ENERGY INC",
+     "industry": "Petroleum Refining",
+     "form": "40-F"
+    }
+   },
+   {
+    "ticker": "WGS",
+    "who": {
+     "Meister (Corvex)": {
+      "weight": 0.11156426118045674,
+      "rank": 1,
+      "new": false,
+      "change": -2.150497036002008e-08
+     }
+    },
+    "price": 52.63999938964844,
+    "price_date": "2026-12-28",
+    "since": -0.27192258412541503,
+    "high": -0.6170800980416316,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 54.13999938964844,
+     "sma40": 64.3371247291565,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "GeneDx Holdings Corp.",
+     "industry": "Services-Health Services",
+     "form": "10-K",
+     "growth_pct": 14.56873616947214,
+     "operating_margin_pct": -21.612946630091322,
+     "fcf_margin_pct": -21.966040487516928,
+     "fcf_yield_pct": -8.530301268625342,
+     "nd_ebitda": null,
+     "share_change_pct": 3.758678201372123,
+     "market_cap": 1577752013.226242,
+     "raw_market_cap": 1577752013.226242,
+     "raw_fcf_yield_pct": -6.4152033495447744,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 460784000.0,
+     "net_income": -111028000.0,
+     "fcf": -101216000.0,
+     "sbc": 33371000.0,
+     "score": null,
+     "coverage": 0.8,
+     "bounds": {
+      "lower": 2.225,
+      "upper": 4.225
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "CRM",
+    "who": {
+     "ValueAct": {
+      "weight": 0.11127880925449661,
+      "rank": 3,
+      "new": false,
+      "change": -0.0017562050741057877
+     }
+    },
+    "price": 154.77000427246094,
+    "price_date": "2026-12-28",
+    "since": -0.3239290234610398,
+    "high": -0.41302708603536675,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 156.6699981689453,
+     "sma40": 194.029146194458,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Salesforce, Inc.",
+     "industry": "Services-Prepackaged Software",
+     "form": "10-K",
+     "growth_pct": 12.381873651313335,
+     "operating_margin_pct": 20.31384493147057,
+     "fcf_margin_pct": 31.8766690944404,
+     "fcf_yield_pct": 8.609792929231809,
+     "nd_ebitda": 2.968613613148853,
+     "share_change_pct": -13.550420168067223,
+     "market_cap": 123196923400.8789,
+     "raw_market_cap": 123196923400.8789,
+     "raw_fcf_yield_pct": 11.723507049768552,
+     "basis": "TTM",
+     "period_end": "2026-10-31",
+     "revenue": 45309000000.0,
+     "net_income": 9610000000.0,
+     "fcf": 14443000000.0,
+     "sbc": 3836000000.0,
+     "score": 8.125,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 8.125,
+      "upper": 8.125
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "CBRS",
+    "who": {
+     "Gerstner (Altimeter)": {
+      "weight": 0.10315689304386008,
+      "rank": 3,
+      "new": false,
+      "change": null
+     }
+    },
+    "price": 121.59500122070312,
+    "price_date": "2026-12-28",
+    "since": -0.31553613623225996,
+    "high": -0.6091072801693531,
+    "weekly_stage": null,
+    "draft": {
+     "name": "Cerebras Systems Inc.",
+     "industry": "Semiconductors & Related Devices",
+     "form": null
+    }
+   },
+   {
+    "ticker": "GPN",
+    "who": {
+     "Robbins (Glenview)": {
+      "weight": 0.10306518299876972,
+      "rank": 1,
+      "new": false,
+      "change": -0.20448828477247338
+     }
+    },
+    "price": 90.16500091552734,
+    "price_date": "2026-12-28",
+    "since": 0.10701034321225111,
+    "high": -0.11005476148395854,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 90.33000183105469,
+     "sma40": 80.60039930343628,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "GLOBAL PAYMENTS INC",
+     "industry": "Services-Business Services, NEC",
+     "form": "10-K",
+     "growth_pct": 48.45091331985931,
+     "operating_margin_pct": 6.812838293852685,
+     "fcf_margin_pct": -1.4706459404389656,
+     "fcf_yield_pct": -1.254483904207902,
+     "nd_ebitda": 4.536776544394479,
+     "share_change_pct": 10.404540041803024,
+     "market_cap": 23860888050.93132,
+     "raw_market_cap": 23860888050.93132,
+     "raw_fcf_yield_pct": -0.708393583839821,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 11493521000.0,
+     "net_income": -1288495000.0,
+     "fcf": -169029000.0,
+     "sbc": 130302000.0,
+     "score": 3.6,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 3.6,
+      "upper": 3.6
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "ELV",
+    "who": {
+     "Klarman (Baupost)": {
+      "weight": 0.09825989778140584,
+      "rank": 2,
+      "new": false,
+      "change": -0.00433379537598777
+     }
+    },
+    "price": 390.17498779296875,
+    "price_date": "2026-12-28",
+    "since": 0.007959211298820934,
+    "high": -0.12181879425677467,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 387.5299987792969,
+     "sma40": 385.37309341430665,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Elevance Health, Inc.",
+     "industry": "Hospital & Medical Service Plans",
+     "form": "10-K",
+     "growth_pct": 3.5987064983061368,
+     "operating_margin_pct": 2.688883273629918,
+     "fcf_margin_pct": 3.2274526707988365,
+     "fcf_yield_pct": 7.442502283699889,
+     "nd_ebitda": -0.7139965297860035,
+     "share_change_pct": -2.7268663388466674,
+     "market_cap": 84299604633.52399,
+     "raw_market_cap": 84299604633.52399,
+     "raw_fcf_yield_pct": 7.727201127832496,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 201831000000.0,
+     "net_income": 5139000000.0,
+     "fcf": 6514000000.0,
+     "sbc": 240000000.0,
+     "score": 6.55,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 6.55,
+      "upper": 6.55
+     },
+     "financial": true,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "UNM",
+    "who": {
+     "Loeb (Third Point)": {
+      "weight": 0.0970613569049534,
+      "rank": 2,
+      "new": true,
+      "change": null
+     }
+    },
+    "price": 77.95999908447266,
+    "price_date": "2026-12-28",
+    "since": -0.10643760310505535,
+    "high": -0.18823408192927904,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 77.69000244140625,
+     "sma40": 84.58620357513428,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Unum Group",
+     "industry": "Accident & Health Insurance",
+     "form": "10-K",
+     "growth_pct": -4.2179369452096775,
+     "operating_margin_pct": 2.406365844305254,
+     "fcf_margin_pct": 12.984149303336316,
+     "fcf_yield_pct": 13.450971211730803,
+     "nd_ebitda": null,
+     "share_change_pct": -7.023614680447954,
+     "market_cap": 12082398916.909714,
+     "raw_market_cap": 12082398916.909714,
+     "raw_fcf_yield_pct": 13.450971211730803,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 12516800000.0,
+     "net_income": 243300000.0,
+     "fcf": 1625200000.0,
+     "sbc": null,
+     "score": null,
+     "coverage": 0.65,
+     "bounds": {
+      "lower": 4.675,
+      "upper": 8.175
+     },
+     "financial": true,
+     "flags": [
+      "OPERATING_INCOME_PROXY",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "SBC_NOT_REPORTED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "QSR",
+    "who": {
+     "Klarman (Baupost)": {
+      "weight": 0.09514823360886653,
+      "rank": 3,
+      "new": false,
+      "change": -0.008563557124264154
+     }
+    },
+    "price": 80.4625015258789,
+    "price_date": "2026-12-28",
+    "since": 0.1414506744662618,
+    "high": 0.0,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 80.37000274658203,
+     "sma40": 74.60452060699463,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Restaurant Brands International Inc.",
+     "industry": "Retail-Eating  Places",
+     "form": "10-K",
+     "growth_pct": 5.51597582037997,
+     "operating_margin_pct": 26.997442455242968,
+     "fcf_margin_pct": 16.163682864450127,
+     "fcf_yield_pct": null,
+     "nd_ebitda": 4.166440217391305,
+     "share_change_pct": 0.0,
+     "market_cap": null,
+     "raw_market_cap": 36771363197.32666,
+     "raw_fcf_yield_pct": 4.296821935921235,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 9775000000.0,
+     "net_income": 1799000000.0,
+     "fcf": 1580000000.0,
+     "sbc": 142000000.0,
+     "score": null,
+     "coverage": 0.7,
+     "bounds": {
+      "lower": 4.25,
+      "upper": 7.25
+     },
+     "financial": false,
+     "flags": [
+      "COVER_SHARES_STALE",
+      "SHARES_DILUTED_AVG",
+      "DENOMINATOR_UNVERIFIED"
+     ]
+    }
+   },
+   {
+    "ticker": "THC",
+    "who": {
+     "Robbins (Glenview)": {
+      "weight": 0.09294952805355045,
+      "rank": 2,
+      "new": false,
+      "change": -0.08401208379755754
+     }
+    },
+    "price": 311.4750061035156,
+    "price_date": "2026-12-28",
+    "since": 0.21879405649979278,
+    "high": 0.0,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 310.70001220703125,
+     "sma40": 235.30024948120118,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "TENET HEALTHCARE CORP",
+     "industry": "Services-General Medical & Surgical Hospitals, NEC",
+     "form": "10-K",
+     "growth_pct": 6.2236286919831185,
+     "operating_margin_pct": 24.37483073034215,
+     "fcf_margin_pct": 15.022117901959014,
+     "fcf_yield_pct": 12.904567267369332,
+     "nd_ebitda": null,
+     "share_change_pct": -9.039611781965917,
+     "market_cap": 24789672785.7666,
+     "raw_market_cap": 24789672785.7666,
+     "raw_fcf_yield_pct": 13.42494525345581,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 22154000000.0,
+     "net_income": 3859000000.0,
+     "fcf": 3328000000.0,
+     "sbc": 129000000.0,
+     "score": null,
+     "coverage": 0.85,
+     "bounds": {
+      "lower": 6.7,
+      "upper": 8.200000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "VST",
+    "who": {
+     "Meister (Corvex)": {
+      "weight": 0.09042598102966104,
+      "rank": 2,
+      "new": false,
+      "change": 0.9831804777569773
+     }
+    },
+    "price": 147.02000427246094,
+    "price_date": "2026-12-28",
+    "since": 0.06431826918403516,
+    "high": -0.17916739754206068,
+    "weekly_stage": {
+     "stage": 1,
+     "close": 148.74000549316406,
+     "sma40": 146.02257652282714,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Vistra Corp.",
+     "industry": "Electric Services",
+     "form": "10-K",
+     "growth_pct": 19.76033971264033,
+     "operating_margin_pct": 20.555663493297065,
+     "fcf_margin_pct": 12.662716145327375,
+     "fcf_yield_pct": 4.970158233580703,
+     "nd_ebitda": 2.904972375690608,
+     "share_change_pct": -2.081672777927912,
+     "market_cap": 49897807744.710526,
+     "raw_market_cap": 49897807744.710526,
+     "raw_fcf_yield_pct": 5.224678433445521,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 20588000000.0,
+     "net_income": 2707000000.0,
+     "fcf": 2607000000.0,
+     "sbc": 127000000.0,
+     "score": 7.174999999999999,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 7.174999999999999,
+      "upper": 7.174999999999999
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "KKR",
+    "who": {
+     "Akre": {
+      "weight": 0.08939332031405336,
+      "rank": 3,
+      "new": false,
+      "change": -0.1364391857427073
+     }
+    },
+    "price": 93.42500305175781,
+    "price_date": "2026-12-28",
+    "since": 0.025409388271476985,
+    "high": -0.30678066830150474,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 94.18000030517578,
+     "sma40": 96.71206798553467,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "KKR & Co. Inc.",
+     "industry": "Investment Advice",
+     "form": "10-K"
+    }
+   },
+   {
+    "ticker": "VSTS",
+    "who": {
+     "Meister (Corvex)": {
+      "weight": 0.08537322550564387,
+      "rank": 3,
+      "new": false,
+      "change": 5.759887944378761e-08
+     }
+    },
+    "price": 16.635000228881836,
+    "price_date": "2026-12-28",
+    "since": 0.24513477966803432,
+    "high": -0.024340118870894267,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 16.729999542236328,
+     "sma40": 13.251499962806701,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Vestis Corp",
+     "industry": "Wholesale-Miscellaneous Nondurable Goods",
+     "form": "10-K",
+     "growth_pct": -3.2373020861557134,
+     "operating_margin_pct": 4.729501977097113,
+     "fcf_margin_pct": 7.580761696313046,
+     "fcf_yield_pct": 8.565249925507596,
+     "nd_ebitda": 3.6965660913487866,
+     "share_change_pct": 1.480823674962628,
+     "market_cap": 2199982506.509674,
+     "raw_market_cap": 2199982506.509674,
+     "raw_fcf_yield_pct": 9.118708871838834,
+     "basis": "FY",
+     "period_end": "2026-10-02",
+     "revenue": 2646304000.0,
+     "net_income": 22900000.0,
+     "fcf": 200610000.0,
+     "sbc": 12176000.0,
+     "score": 5.325,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 5.325,
+      "upper": 5.325
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "DT",
+    "who": {
+     "Starboard": {
+      "weight": 0.07942395181363648,
+      "rank": 1,
+      "new": false,
+      "change": -0.27547074025373075
+     }
+    },
+    "price": 53.220001220703125,
+    "price_date": "2026-12-28",
+    "since": -0.07828195923744374,
+    "high": -0.1843677973838601,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 52.81999969482422,
+     "sma40": 46.64824991226196,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Dynatrace, Inc.",
+     "industry": "Services-Prepackaged Software",
+     "form": "10-K",
+     "growth_pct": 17.766116860599436,
+     "operating_margin_pct": 12.705308584537885,
+     "fcf_margin_pct": 26.52720068021754,
+     "fcf_yield_pct": 1.807838248628203,
+     "nd_ebitda": null,
+     "share_change_pct": -0.8649273914486555,
+     "market_cap": 15271167108.5336,
+     "raw_market_cap": 15271167108.5336,
+     "raw_fcf_yield_pct": 3.7897037985826363,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 2181655000.0,
+     "net_income": 162217000.0,
+     "fcf": 578732000.0,
+     "sbc": 302654000.0,
+     "score": null,
+     "coverage": 0.8,
+     "bounds": {
+      "lower": 4.624999999999999,
+      "upper": 6.624999999999998
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "DEBT_NOT_TAGGED",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "AMR",
+    "who": {
+     "Pabrai (Dalal)": {
+      "weight": 0.07933000569523287,
+      "rank": 3,
+      "new": false,
+      "change": -0.6698646853770052
+     }
+    },
+    "price": 149.07000732421875,
+    "price_date": "2026-12-28",
+    "since": -0.11383898322150021,
+    "high": -0.40288399371630035,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 151.32000732421875,
+     "sma40": 173.24450035095214,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Alpha Metallurgical Resources, Inc.",
+     "industry": "Bituminous Coal & Lignite Surface Mining",
+     "form": "10-K",
+     "growth_pct": -5.650309294650091,
+     "operating_margin_pct": -2.393933046425715,
+     "fcf_margin_pct": -0.6566820276497696,
+     "fcf_yield_pct": null,
+     "nd_ebitda": -3.21549925773556,
+     "share_change_pct": -2.5467343986702584,
+     "market_cap": 1887531289.9595947,
+     "raw_market_cap": 1887531289.9595947,
+     "raw_fcf_yield_pct": -0.7307958322797011,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 2100560000.0,
+     "net_income": -49848000.0,
+     "fcf": -13794000.0,
+     "sbc": 15546000.0,
+     "score": null,
+     "coverage": 0.7,
+     "bounds": {
+      "lower": 2.7750000000000004,
+      "upper": 5.775
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "COMMODITY_MIDCYCLE_REQUIRED"
+     ]
+    }
+   },
+   {
+    "ticker": "GEHC",
+    "who": {
+     "Peltz (Trian)": {
+      "weight": 0.07769890165726895,
+      "rank": 3,
+      "new": false,
+      "change": -0.0005645537075573692
+     }
+    },
+    "price": 80.08000183105469,
+    "price_date": "2026-12-28",
+    "since": 0.22571326408807368,
+    "high": -0.08982535132516367,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 79.62999725341797,
+     "sma40": 69.98284225463867,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "GE HealthCare Technologies Inc.",
+     "industry": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+     "form": "10-K",
+     "growth_pct": 6.870492936876427,
+     "operating_margin_pct": 13.333641447520451,
+     "fcf_margin_pct": 8.730415491981327,
+     "fcf_yield_pct": 4.797388585438219,
+     "nd_ebitda": 2.2385723231058234,
+     "share_change_pct": -0.8752735229759279,
+     "market_cap": 36207198334.369095,
+     "raw_market_cap": 36207198334.369095,
+     "raw_fcf_yield_pct": 5.217194610185835,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 21637000000.0,
+     "net_income": 2153000000.0,
+     "fcf": 1889000000.0,
+     "sbc": 152000000.0,
+     "score": 6.05,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 6.05,
+      "upper": 6.05
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "WAT",
+    "who": {
+     "Smith (Fundsmith)": {
+      "weight": 0.07706534603232723,
+      "rank": 1,
+      "new": false,
+      "change": -0.003140359963011208
+     }
+    },
+    "price": 485.239990234375,
+    "price_date": "2026-12-28",
+    "since": 0.10434915236438114,
+    "high": -0.003613983091632411,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 486.1199951171875,
+     "sma40": 396.5330009460449,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "WATERS CORP /DE/",
+     "industry": "Laboratory Analytical Instruments",
+     "form": "10-K",
+     "growth_pct": 80.64400005924564,
+     "operating_margin_pct": 4.716123206553106,
+     "fcf_margin_pct": 5.183514708519316,
+     "fcf_yield_pct": 0.43965963274014047,
+     "nd_ebitda": null,
+     "share_change_pct": 66.04609036932676,
+     "market_cap": 47692120082.339355,
+     "raw_market_cap": 47692120082.339355,
+     "raw_fcf_yield_pct": 0.6097653018945755,
+     "basis": "TTM",
+     "period_end": "2026-10-03",
+     "revenue": 5610286000.0,
+     "net_income": 98629000.0,
+     "fcf": 290810000.0,
+     "sbc": 81127000.0,
+     "score": null,
+     "coverage": 0.8,
+     "bounds": {
+      "lower": 3.525,
+      "upper": 5.5249999999999995
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "SHARES_JUMP",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "UBER",
+    "who": {
+     "Ackman (Pershing Square)": {
+      "weight": 0.07623320743377475,
+      "rank": 2,
+      "new": false,
+      "change": -0.0016873505850386605
+     }
+    },
+    "price": 60.78499984741211,
+    "price_date": "2026-12-28",
+    "since": -0.11275729160622971,
+    "high": -0.3060280581252054,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 61.66999816894531,
+     "sma40": 70.72849969863891,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Uber Technologies, Inc",
+     "industry": "Services-Business Services, NEC",
+     "form": "10-K",
+     "growth_pct": 13.940737754484989,
+     "operating_margin_pct": 12.443831157343523,
+     "fcf_margin_pct": 18.435764073169867,
+     "fcf_yield_pct": 6.732369638067175,
+     "nd_ebitda": 0.7171600666410355,
+     "share_change_pct": -3.48650507368935,
+     "market_cap": 124116773873.38107,
+     "raw_market_cap": 124116773873.38107,
+     "raw_fcf_yield_pct": 8.396125418657018,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 56526000000.0,
+     "net_income": 3465000000.0,
+     "fcf": 10421000000.0,
+     "sbc": 2065000000.0,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 6.95,
+      "upper": 7.450000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "STX",
+    "who": {
+     "Druckenmiller (Duquesne)": {
+      "weight": 0.07598376715797278,
+      "rank": 2,
+      "new": false,
+      "change": 1.79931705628033
+     }
+    },
+    "price": 600.1314086914062,
+    "price_date": "2026-12-28",
+    "since": -0.34849747397946396,
+    "high": -0.44991282570915403,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 601.030029296875,
+     "sma40": 726.233194732666,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Seagate Technology Holdings plc",
+     "industry": "Computer Storage Devices",
+     "form": "10-K",
+     "growth_pct": 44.37120736555764,
+     "operating_margin_pct": 39.59707225161244,
+     "fcf_margin_pct": 30.12537140372491,
+     "fcf_yield_pct": 2.854823581813017,
+     "nd_ebitda": 0.19028551532033428,
+     "share_change_pct": 2.6548672566371723,
+     "market_cap": 137766831724.93146,
+     "raw_market_cap": 137766831724.93146,
+     "raw_fcf_yield_pct": 3.0174171445707376,
+     "basis": "TTM",
+     "period_end": "2026-10-02",
+     "revenue": 13799000000.0,
+     "net_income": 4396000000.0,
+     "fcf": 4157000000.0,
+     "sbc": 224000000.0,
+     "score": 7.3500000000000005,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 7.3500000000000005,
+      "upper": 7.3500000000000005
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "DHR",
+    "who": {
+     "Mandel (Lone Pine)": {
+      "weight": 0.07144203900124997,
+      "rank": 2,
+      "new": true,
+      "change": null
+     }
+    },
+    "price": 238.7899932861328,
+    "price_date": "2026-12-28",
+    "since": 0.079634205907676,
+    "high": -0.005883827456345303,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 239.49000549316406,
+     "sma40": 203.670463180542,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "DANAHER CORP /DE/",
+     "industry": "Industrial Instruments For Measurement, Display, and Control",
+     "form": "10-K",
+     "growth_pct": 5.521674633261919,
+     "operating_margin_pct": 20.376444860980943,
+     "fcf_margin_pct": 22.36410496719775,
+     "fcf_yield_pct": 3.213169473968583,
+     "nd_ebitda": 3.4608985024958403,
+     "share_change_pct": -0.9667927700714563,
+     "market_cap": 167996118590.43756,
+     "raw_market_cap": 167996118590.43756,
+     "raw_fcf_yield_pct": 3.4090073318670018,
+     "basis": "TTM",
+     "period_end": "2026-09-25",
+     "revenue": 25608000000.0,
+     "net_income": 4331000000.0,
+     "fcf": 5727000000.0,
+     "sbc": 329000000.0,
+     "score": 6.274999999999999,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 6.274999999999999,
+      "upper": 6.274999999999999
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "INTC",
+    "who": {
+     "Soros": {
+      "weight": 0.06401869084189424,
+      "rank": 1,
+      "new": false,
+      "change": 27.300000199478784
+     }
+    },
+    "price": 56.82500076293945,
+    "price_date": "2026-12-28",
+    "since": -0.5273642254318178,
+    "high": -0.5968142487682756,
+    "weekly_stage": {
+     "stage": 3,
+     "close": 57.06999969482422,
+     "sma40": 90.07100009918213,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "INTEL CORP",
+     "industry": "Semiconductors & Related Devices",
+     "form": "10-K",
+     "growth_pct": 12.075450513669782,
+     "operating_margin_pct": 2.94196219862419,
+     "fcf_margin_pct": 6.291324383891004,
+     "fcf_yield_pct": 0.4423476649274996,
+     "nd_ebitda": -0.2871448705585639,
+     "share_change_pct": 17.126462149635845,
+     "market_cap": 302024879055.0232,
+     "raw_market_cap": 302024879055.0232,
+     "raw_fcf_yield_pct": 1.2475793424003134,
+     "basis": "TTM",
+     "period_end": "2026-09-26",
+     "revenue": 59892000000.0,
+     "net_income": -12032000000.0,
+     "fcf": 3768000000.0,
+     "sbc": 2432000000.0,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 4.575,
+      "upper": 5.075000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "BILL",
+    "who": {
+     "Starboard": {
+      "weight": 0.06399517049526249,
+      "rank": 2,
+      "new": false,
+      "change": -2.6733280811264137e-08
+     }
+    },
+    "price": 61.744998931884766,
+    "price_date": "2026-12-28",
+    "since": 0.4514573954639358,
+    "high": -0.06461146896410719,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 61.709999084472656,
+     "sma40": 45.67625007629395,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "BILL Holdings, Inc.",
+     "industry": "Services-Prepackaged Software",
+     "form": "10-K",
+     "growth_pct": 19.30916345333682,
+     "operating_margin_pct": -0.0927630630481588,
+     "fcf_margin_pct": 24.44164907910503,
+     "fcf_yield_pct": 3.808726691420594,
+     "nd_ebitda": 4.471834085157883,
+     "share_change_pct": -0.936991032358081,
+     "market_cap": 5302848336.557014,
+     "raw_market_cap": 5302848336.557014,
+     "raw_fcf_yield_pct": 7.8009208211409,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 1692484000.0,
+     "net_income": 51974000.0,
+     "fcf": 413671000.0,
+     "sbc": 211700000.0,
+     "score": null,
+     "coverage": 0.95,
+     "bounds": {
+      "lower": 5.0249999999999995,
+      "upper": 5.525
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "FLR",
+    "who": {
+     "Einhorn (Greenlight)": {
+      "weight": 0.062087967455952846,
+      "rank": 2,
+      "new": false,
+      "change": -0.010965209032168799
+     }
+    },
+    "price": 51.75,
+    "price_date": "2026-12-28",
+    "since": 0.08082704355789816,
+    "high": -0.09999999999999998,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 51.790000915527344,
+     "sma40": 49.708750057220456,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "FLUOR CORP",
+     "industry": "Heavy Construction Other Than Bldg Const - Contractors",
+     "form": "10-K",
+     "growth_pct": 1.9246808237634028,
+     "operating_margin_pct": 3.1661106565116133,
+     "fcf_margin_pct": -2.67514319884182,
+     "fcf_yield_pct": -6.949536987135919,
+     "nd_ebitda": null,
+     "share_change_pct": -16.049382716049386,
+     "market_cap": 6633535455.0,
+     "raw_market_cap": 6633535455.0,
+     "raw_fcf_yield_pct": -6.406839955602528,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 15887000000.0,
+     "net_income": -1141000000.0,
+     "fcf": -425000000.0,
+     "sbc": 36000000.0,
+     "score": null,
+     "coverage": 0.85,
+     "bounds": {
+      "lower": 2.9250000000000003,
+      "upper": 4.425000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "AQN",
+    "who": {
+     "Starboard": {
+      "weight": 0.06159434256139549,
+      "rank": 3,
+      "new": false,
+      "change": -0.012974055704250476
+     }
+    },
+    "price": 5.889999866485596,
+    "price_date": "2026-12-28",
+    "since": 0.17097407968299327,
+    "high": -0.12644017702276833,
+    "weekly_stage": {
+     "stage": 1,
+     "close": 5.880000114440918,
+     "sma40": 5.68830623626709,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "ALGONQUIN POWER & UTILITIES CORP.",
+     "industry": "Electric Services",
+     "form": "40-F",
+     "growth_pct": 4.919163612847588,
+     "operating_margin_pct": 20.738823142669297,
+     "fcf_margin_pct": -7.326594345825115,
+     "fcf_yield_pct": null,
+     "nd_ebitda": 8.523867403314917,
+     "share_change_pct": 5.225516752411852,
+     "market_cap": null,
+     "raw_market_cap": 4549477869.012523,
+     "raw_fcf_yield_pct": -3.91913105489401,
+     "basis": "FY",
+     "period_end": "2025-12-31",
+     "revenue": 2433600000.0,
+     "net_income": 180800000.0,
+     "fcf": -178300000.0,
+     "sbc": 13000000.0,
+     "score": null,
+     "coverage": 0.7,
+     "bounds": {
+      "lower": 2.6500000000000004,
+      "upper": 5.65
+     },
+     "financial": false,
+     "flags": [
+      "COVER_SHARES_STALE",
+      "SHARES_DILUTED_AVG",
+      "FOREIGN_FILER",
+      "DENOMINATOR_UNVERIFIED"
+     ]
+    }
+   },
+   {
+    "ticker": "MSFT",
+    "who": {
+     "Laffont (Coatue)": {
+      "weight": 0.060782717294037586,
+      "rank": 3,
+      "new": false,
+      "change": 1.1951926642454054
+     }
+    },
+    "price": 464.6300048828125,
+    "price_date": "2026-12-28",
+    "since": -0.09236198413955055,
+    "high": -0.16241892378092726,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 466.6300048828125,
+     "sma40": 451.4457946777344,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "MICROSOFT CORP",
+     "industry": "Services-Prepackaged Software",
+     "form": "10-K",
+     "growth_pct": 17.913836058431933,
+     "operating_margin_pct": 47.10444659325434,
+     "fcf_margin_pct": 17.306354544011317,
+     "fcf_yield_pct": 1.3737696862110533,
+     "nd_ebitda": -0.14406598805902002,
+     "share_change_pct": -0.2678810608090054,
+     "market_cap": 3450432810956.4756,
+     "raw_market_cap": 3450432810956.4756,
+     "raw_fcf_yield_pct": 1.7376660635040637,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 346445000000.0,
+     "net_income": 142631000000.0,
+     "fcf": 59957000000.0,
+     "sbc": 12556000000.0,
+     "score": 6.824999999999999,
+     "coverage": 1.0,
+     "bounds": {
+      "lower": 6.824999999999999,
+      "upper": 6.824999999999999
+     },
+     "financial": false,
+     "flags": [
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   },
+   {
+    "ticker": "UAN",
+    "who": {
+     "Icahn": {
+      "weight": 0.0546721847071113,
+      "rank": 3,
+      "new": false,
+      "change": -0.048036612651124466
+     }
+    },
+    "price": 94.13500213623047,
+    "price_date": "2026-12-28",
+    "since": -0.22721248629446567,
+    "high": -0.2977341306846226,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 93.9000015258789,
+     "sma40": 114.14403324127197,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "CVR PARTNERS, LP",
+     "industry": "Agricultural Chemicals",
+     "form": "10-K",
+     "growth_pct": 7.311465059362643,
+     "operating_margin_pct": 20.613411902786982,
+     "fcf_margin_pct": 22.55075751487204,
+     "fcf_yield_pct": null,
+     "nd_ebitda": null,
+     "share_change_pct": 0.0,
+     "market_cap": 994972801.5741806,
+     "raw_market_cap": 994972801.5741806,
+     "raw_fcf_yield_pct": 14.946438713170457,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 659459000.0,
+     "net_income": 106409000.0,
+     "fcf": 148713000.0,
+     "sbc": 10059000.0,
+     "score": null,
+     "coverage": 0.55,
+     "bounds": {
+      "lower": 4.0249999999999995,
+      "upper": 8.524999999999999
+     },
+     "financial": false,
+     "flags": [
+      "DIVIDENDS_NOT_TAGGED",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "COMMODITY_MIDCYCLE_REQUIRED"
+     ]
+    }
+   },
+   {
+    "ticker": "FOXA",
+    "who": {
+     "Druckenmiller (Duquesne)": {
+      "weight": 0.0545810874423006,
+      "rank": 3,
+      "new": false,
+      "change": 0.29788720669437874
+     }
+    },
+    "price": 74.25499725341797,
+    "price_date": "2026-12-28",
+    "since": 0.18523536224888004,
+    "high": -0.015255282856008745,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 74.12999725341797,
+     "sma40": 63.222416687011716,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Fox Corp",
+     "industry": "Television Broadcasting Stations",
+     "form": "10-K",
+     "growth_pct": 9.014204200558451,
+     "operating_margin_pct": 15.379475471908236,
+     "fcf_margin_pct": 12.277966479202629,
+     "fcf_yield_pct": null,
+     "nd_ebitda": null,
+     "share_change_pct": -5.934065934065935,
+     "market_cap": null,
+     "raw_market_cap": 31781138824.46289,
+     "raw_fcf_yield_pct": 6.938077367771181,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 17959000000.0,
+     "net_income": 2029000000.0,
+     "fcf": 2205000000.0,
+     "sbc": 140000000.0,
+     "score": null,
+     "coverage": 0.35,
+     "bounds": {
+      "lower": 2.425,
+      "upper": 8.925
+     },
+     "financial": false,
+     "flags": [
+      "OPERATING_INCOME_PROXY",
+      "COVER_SHARES_STALE",
+      "SHARES_DILUTED_AVG",
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "DENOMINATOR_UNVERIFIED"
+     ]
+    }
+   },
+   {
+    "ticker": "CNR",
+    "who": {
+     "Einhorn (Greenlight)": {
+      "weight": 0.05450033739187714,
+      "rank": 3,
+      "new": false,
+      "change": -0.012896288513470577
+     }
+    },
+    "price": 80.31999969482422,
+    "price_date": "2026-12-28",
+    "since": -0.06319717719678586,
+    "high": -0.2883453942182922,
+    "weekly_stage": {
+     "stage": 4,
+     "close": 80.87999725341797,
+     "sma40": 87.55718212127685,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Core Natural Resources, Inc.",
+     "industry": "Silver Ores",
+     "form": "10-K",
+     "growth_pct": 19.39916799134169,
+     "operating_margin_pct": 2.222285673366201,
+     "fcf_margin_pct": 6.8208393498614495,
+     "fcf_yield_pct": null,
+     "nd_ebitda": null,
+     "share_change_pct": -3.7130283317838186,
+     "market_cap": 3911291218.739052,
+     "raw_market_cap": 3911291218.739052,
+     "raw_fcf_yield_pct": 7.695489370823074,
+     "basis": "TTM",
+     "period_end": "2026-09-30",
+     "revenue": 4412844000.0,
+     "net_income": 77528000.0,
+     "fcf": 300993000.0,
+     "sbc": 8014000.0,
+     "score": null,
+     "coverage": 0.6,
+     "bounds": {
+      "lower": 3.625,
+      "upper": 7.625
+     },
+     "financial": false,
+     "flags": [
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "COMMODITY_MIDCYCLE_REQUIRED"
+     ]
+    }
+   },
+   {
+    "ticker": "APD",
+    "who": {
+     "Halvorsen (Viking)": {
+      "weight": 0.04179007887635503,
+      "rank": 3,
+      "new": false,
+      "change": 0.02983743153735552
+     }
+    },
+    "price": 297.0299987792969,
+    "price_date": "2026-12-28",
+    "since": 0.07456039487151922,
+    "high": -0.08219264500257806,
+    "weekly_stage": {
+     "stage": 2,
+     "close": 296.1600036621094,
+     "sma40": 294.64291915893557,
+     "week": "2026-12-25"
+    },
+    "draft": {
+     "name": "Air Products & Chemicals, Inc.",
+     "industry": "Industrial Inorganic Chemicals",
+     "form": "10-K",
+     "growth_pct": 7.922042318460121,
+     "operating_margin_pct": 0.1793563186538269,
+     "fcf_margin_pct": 3.6702614907358226,
+     "fcf_yield_pct": 0.644628524691133,
+     "nd_ebitda": null,
+     "share_change_pct": 0.08980691513247319,
+     "market_cap": 66146623003.42746,
+     "raw_market_cap": 66146623003.42746,
+     "raw_fcf_yield_pct": 0.7208228906489966,
+     "basis": "FY",
+     "period_end": "2026-09-30",
+     "revenue": 12990900000.0,
+     "net_income": 550000000.0,
+     "fcf": 476800000.0,
+     "sbc": 50400000.0,
+     "score": null,
+     "coverage": 0.85,
+     "bounds": {
+      "lower": 3.2500000000000004,
+      "upper": 4.750000000000001
+     },
+     "financial": false,
+     "flags": [
+      "DEBT_PARTIAL",
+      "BALANCE_DEFAULT",
+      "REPORTED_FCF_SCENARIO"
+     ]
+    }
+   }
+  ],
+  "missing": [
+   "Burry (Scion)",
+   "Marks (Oaktree)"
+  ],
+  "skipped": [
+   {
+    "who": "Starboard",
+    "key": "?464287507",
+    "weight": 0.18797239967810328
+   },
+   {
+    "who": "Starboard",
+    "key": "?74736K101",
+    "weight": 0.13755226505137547
+   },
+   {
+    "who": "Starboard",
+    "key": "?49177J102",
+    "weight": 0.10325994445412717
+   }
+  ]
+ },
+ "asof": "2026-12-28"
+}
