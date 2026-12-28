@@ -13604,5 +13604,119 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "COST": {
+  "asof": "2026-12-28",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    303154000000.0,
+    275235000000.0,
+    254453000000.0,
+    242290000000.0,
+    null
+   ],
+   "gross_profit": [
+    38875000000.0,
+    35349000000.0,
+    32095000000.0,
+    29704000000.0,
+    null
+   ],
+   "rd": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rd_source": "assumed-zero-unavailable",
+   "sga": [
+    27190000000.0,
+    24966000000.0,
+    22810000000.0,
+    21590000000.0,
+    null
+   ],
+   "capex": [
+    6435000000.0,
+    5498000000.0,
+    4710000000.0,
+    4323000000.0,
+    null
+   ],
+   "dep_amort": [
+    2674000000.0,
+    2426000000.0,
+    2237000000.0,
+    2077000000.0,
+    null
+   ],
+   "tax_rate": 0.24691861888825403,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -11631000000.0,
+   "shares": 443266000.0,
+   "balance_asof": "2026-08-31",
+   "balance_source": "annual",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
+ },
+ "ETN": {
+  "asof": "2026-12-28",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    27448000000.0,
+    24878000000.0,
+    23196000000.0,
+    20752000000.0,
+    null
+   ],
+   "gross_profit": [
+    10317000000.0,
+    9503000000.0,
+    8434000000.0,
+    6887000000.0,
+    null
+   ],
+   "rd": [
+    797000000.0,
+    794000000.0,
+    754000000.0,
+    665000000.0,
+    null
+   ],
+   "rd_source": "reported",
+   "sga": [
+    4311000000.0,
+    4077000000.0,
+    3795000000.0,
+    3227000000.0,
+    null
+   ],
+   "capex": [
+    919000000.0,
+    808000000.0,
+    757000000.0,
+    598000000.0,
+    null
+   ],
+   "dep_amort": [
+    1006000000.0,
+    921000000.0,
+    926000000.0,
+    954000000.0,
+    null
+   ],
+   "tax_rate": 0.1705190592051906,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": 20394000000.0,
+   "shares": 388500000.0,
+   "balance_asof": "2026-09-30",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }
