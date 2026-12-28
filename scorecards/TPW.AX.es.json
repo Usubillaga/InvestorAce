@@ -1,0 +1,120 @@
+{
+ "lang": "es",
+ "ticker": "TPW.AX",
+ "exchange": "ASX",
+ "currency": "AUD",
+ "tag": "MUEBLES EN INTERNET · AUSTRALIA",
+ "name": "Temple & Webster",
+ "headline": "Sin deuda y rebota un 43%, pero las ventas cayeron un 8% desde julio.",
+ "price": 6.4,
+ "price_line": "AUD 6,40  •  28 dic 2026  |  FY2026 cerrado el 30 jun; dato de prensa",
+ "score": 4.6,
+ "stage": {
+  "value": 1,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.6514,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos FY26",
+    "value": "664,6 M",
+    "change": "+10,6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA FY26",
+    "value": "21,9 M",
+    "change": "+17,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen EBITDA",
+    "value": "3,3%",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "Flujo operativo FY26",
+    "value": "23,9 M",
+    "change": "−47,9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Ventas, 1 jul–19 oct",
+    "value": "",
+    "change": "−8,0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Margen contribución, jul–oct",
+    "value": "",
+    "change": "+16,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "En dólares australianos. Cifras de prensa y buscadores: el informe original de la bolsa australiana no se pudo abrir desde aquí."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 118,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.012,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.023,
+    "rate": 0.105
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.04,
+    "rate": 0.095
+   }
+  ],
+  "condition": "Base supuesta: el EBITDA que busca en FY27 (33–40 M) menos impuestos e inversiones."
+ },
+ "chart": {
+  "title": "FLUJO DE CAJA",
+  "subtitle": "Miles de M AUD",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "Operativo FY25",
+    "value": 0.0459,
+    "text": "0,046"
+   },
+   {
+    "label": "Operativo FY26",
+    "value": 0.0239,
+    "text": "0,024"
+   },
+   {
+    "label": "Libre FY26",
+    "value": 0.0141,
+    "text": "0,014",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Objetivo FY27  •  EBITDA de 33–40 M AUD, según prensa.",
+   "Balance  •  Unos 123 M AUD en caja y sin deuda: 1 AUD por acción.",
+   "Burry  •  Posición superior al 10% según la prensa de noviembre; sin confirmar.",
+   "Riesgo  •  Consumo débil en Australia y Amazon."
+  ]
+ },
+ "footnote": "Acciones aproximadas (las fuentes dan entre 116 y 120 M). Flujo libre FY26 calculado por un agregador. Valor = flujo ÷ tasa ÷ acciones, sin crecimiento ni caja.",
+ "sources": "Prensa financiera y resúmenes de los resultados FY26 (sin documento original). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,6, provisional: datos de prensa sin documento original."
+}

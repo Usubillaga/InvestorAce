@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "HCC",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "CARBÓN PARA ACERO",
+ "name": "Warrior Met Coal",
+ "headline": "La mina nueva ya da caja y reparte 2 US$ extra. El precio supone que el carbón aguanta.",
+ "price": 88.19,
+ "price_line": "US$ 88,19  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "508 M",
+    "change": "+54,6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Toneladas vendidas",
+    "value": "3,5 M",
+    "change": "+48,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA ajustado",
+    "value": "124,0 M",
+    "change": "+76,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "0,93 US$",
+    "change": "+32,9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Coste por tonelada",
+    "value": "104,98 US$",
+    "change": "+4,0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Flujo libre (empresa)",
+    "value": "138,9 M",
+    "change": "",
+    "tone": "pos"
+   }
+  ],
+  "note": "Parte de la caja del trimestre viene de vender carbón que tenía almacenado."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 52.802087,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.125
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.3,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.45,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Base: EBITDA de hoy menos inversiones, impuestos y pagos en acciones. Es una media de ciclo estimada."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.191,
+    "text": "0,191"
+   },
+   {
+    "label": "FY24",
+    "value": -0.112,
+    "text": "−0,112"
+   },
+   {
+    "label": "FY25",
+    "value": -0.111,
+    "text": "−0,111"
+   },
+   {
+    "label": "12 meses",
+    "value": 0.112,
+    "text": "0,112",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión  •  2026 mantenida; ventas de 13–14 M de toneladas.",
+   "Balance  •  437 M de efectivo frente a 155 M de deuda.",
+   "Dividendo  •  2,00 US$ extra más 0,08 US$ ordinario.",
+   "Riesgo  •  Precio del carbón, fletes y nuevo convenio laboral."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,0: balance fuerte y mina nueva, pero cíclica y por encima del valor base."
+}

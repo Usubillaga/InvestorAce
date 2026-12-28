@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "WAT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "INSTRUMENTOS DE LABORATORIO",
+ "name": "Waters",
+ "headline": "El negocio propio acelera al 9%, pero la fusión añadió un 65% más de acciones.",
+ "price": 485.27,
+ "price_line": "US$ 485,27  •  28 dic 2026  |  T3 cerrado el 3 oct",
+ "score": 4.9,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "1.767 M",
+    "change": "+120,9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos sin la compra",
+    "value": "871 M",
+    "change": "+9,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "128 M",
+    "change": "−33,3%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "0,82 US$",
+    "change": "−67,2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "4,10 US$",
+    "change": "+21,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gasto en intereses",
+    "value": "59,0 M",
+    "change": "+118,5%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El resultado real baja por la amortización y los costes de la compra a BD."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 98.285634,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.8,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.1,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.45,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base supuesta con la compra integrada; los 12 meses solo dan 0,21 mil M.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos propios, previsión 2026",
+     "growth": 0.094,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 0.405,
+    "text": "0,405"
+   },
+   {
+    "label": "FY24",
+    "value": 0.575,
+    "text": "0,575"
+   },
+   {
+    "label": "FY25",
+    "value": 0.486,
+    "text": "0,486"
+   },
+   {
+    "label": "12 meses",
+    "value": 0.21,
+    "text": "0,210",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Sube: ingresos 6.479–6.497 M; ajustado 14,60–14,70 US$.",
+   "Balance  •  Deuda 5.100 M frente a 593 M de efectivo.",
+   "Clave  •  Que el beneficio ajustado se convierta en caja en 2027.",
+   "Riesgo  •  Integrar un negocio tan grande como el propio."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,9: buen negocio en plena integración; cifras aún no comparables."
+}

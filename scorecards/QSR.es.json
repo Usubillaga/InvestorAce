@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "QSR",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "BURGER KING · TIM HORTONS",
+ "name": "Restaurant Brands",
+ "headline": "Burger King despierta en EE. UU. (+8,4%). Estable, endeudada y sin gangas.",
+ "price": 80.37,
+ "price_line": "US$ 80,37  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.8,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "2.525 M",
+    "change": "+3,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ventas comparables",
+    "value": "",
+    "change": "+3,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Burger King EE. UU.",
+    "value": "",
+    "change": "+8,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo ajustado",
+    "value": "737 M",
+    "change": "+5,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "1,10 US$",
+    "change": "+6,9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Restaurantes",
+    "value": "33.401",
+    "change": "+3,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El beneficio GAAP (1,54 US$) sube más por partidas que no se repiten."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 457,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.44,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.8,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base: flujo libre de 12 meses (1,44 mil M).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Beneficio operativo orgánico, 9 meses",
+     "growth": 0.078,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.009,
+    "text": "1,01"
+   },
+   {
+    "label": "FY24",
+    "value": 1.13,
+    "text": "1,13"
+   },
+   {
+    "label": "FY25",
+    "value": 1.298,
+    "text": "1,30"
+   },
+   {
+    "label": "12 meses",
+    "value": 1.438,
+    "text": "1,44",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Beneficio operativo ajustado orgánico +8%.",
+   "Balance  •  Deuda neta de 4,0 veces EBITDA (4,4 hace un año).",
+   "Capital  •  1.300 M devueltos en 9 meses, casi todo dividendo.",
+   "Riesgo  •  Precio de la carne y consumidor con menos dinero."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio. 457 M de acciones, incluidas las participaciones canjeables.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,8: negocio estable de franquicias, deuda alta."
+}

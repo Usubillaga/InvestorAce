@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "AAPL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "TELÉFONOS Y SERVICIOS",
+ "name": "Apple",
+ "headline": "Año récord y 122.000 M$ de caja libre. El precio pide que siga creciendo sin fallos.",
+ "price": 344.12,
+ "price_line": "US$ 344,12  •  28 dic 2026  |  año fiscal cerrado el 26 sep",
+ "score": 5.6,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos FY26",
+    "value": "478,8 mil M",
+    "change": "+15,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo FY26",
+    "value": "158,1 mil M",
+    "change": "+18,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción FY26",
+    "value": "8,98 US$",
+    "change": "+20,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos T4",
+    "value": "114,5 mil M",
+    "change": "+12,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Servicios T4",
+    "value": "31,6 mil M",
+    "change": "+10,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen bruto T4",
+    "value": "47,9%",
+    "change": "+0,7 pp",
+    "tone": "pos"
+   }
+  ],
+  "note": "El margen del T4 incluye cerca de 1 punto por aranceles devueltos."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 14630,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 105,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 125,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 145,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base: flujo libre de FY26 (122,3 mil M), redondeado al alza por un año más.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Flujo libre, FY24 a FY26",
+     "growth": 0.122,
+     "trend": true
+    },
+    {
+     "label": "Ingresos, FY24 a FY26",
+     "growth": 0.107,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 97.119,
+    "text": "97,12"
+   },
+   {
+    "label": "FY25",
+    "value": 85.904,
+    "text": "85,90"
+   },
+   {
+    "label": "FY26",
+    "value": 122.267,
+    "text": "122,27",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Recompras  •  86.400 M en FY26, más 15.700 M en dividendos.",
+   "Balance  •  Deuda 80.100 M frente a 56.700 M de efectivo a corto.",
+   "Ciclo  •  iPhone nuevos y Siri con IA deciden FY27.",
+   "Riesgo  •  Aranceles, China y comisiones de la tienda de aplicaciones."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-K FY26 (SEC). Mismas cuentas que la ficha en inglés; precio, etapa y lectura actualizados el 28 dic. Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,6, cerca del modelo (Mantener positivo 5,87)."
+}

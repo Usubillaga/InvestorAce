@@ -1,0 +1,130 @@
+{
+ "lang": "es",
+ "ticker": "AMZN",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "NUBE Y COMERCIO",
+ "name": "Amazon",
+ "headline": "La nube crece un 39%, pero la inversión en IA deja la caja libre en negativo.",
+ "price": 273.87,
+ "price_line": "US$ 273,87  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "201,9 mil M",
+    "change": "+12,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Nube (AWS)",
+    "value": "46,0 mil M",
+    "change": "+39,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "28,1 mil M",
+    "change": "+61,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto",
+    "value": "20,7 mil M",
+    "change": "−2,4%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Flujo operativo, 12 meses",
+    "value": "168,3 mil M",
+    "change": "+28,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Inversión neta, 12 meses",
+    "value": "210,7 mil M",
+    "change": "+82,0%",
+    "tone": "neg"
+   }
+  ],
+  "note": "El beneficio de 9 meses incluye 68.000 M ajenos al negocio, sobre todo por Anthropic."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 10929,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 30,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 55,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 80,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base supuesta: flujo operativo menos depreciación, pagos en acciones y parte de la inversión en IA. Hoy el flujo real es negativo.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos, último trimestre",
+     "growth": 0.121,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": -11.77,
+    "text": "−11,77"
+   },
+   {
+    "label": "12 meses",
+    "value": -66.77,
+    "text": "−66,77",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión T4  •  Ventas 240–247 mil M; beneficio operativo 28,5–33,5 mil M.",
+   "Inversión 2026  •  Unos 220.000 M.",
+   "Balance  •  Deuda a largo 173.000 M; eran 66.000 M en diciembre.",
+   "Conflicto  •  Amazon es accionista de Anthropic, la empresa que crea a Claude, autor de la ficha."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Comunicado e informe trimestral de la empresa (SEC). Mismas cuentas que la ficha en inglés; precio, etapa y lectura actualizados el 28 dic. Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,6. Mismas cuentas que la ficha en inglés; precio, etapa y lectura actualizados el 28 dic."
+}

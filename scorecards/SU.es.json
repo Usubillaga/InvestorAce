@@ -1,0 +1,120 @@
+{
+ "lang": "es",
+ "ticker": "SU",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "PETRÓLEO DE CANADÁ",
+ "name": "Suncor Energy",
+ "headline": "Casi sin deuda y con recompras un 50% mayores. Depende del precio del crudo.",
+ "price": 68.31,
+ "price_line": "US$ 68,31  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 6.1,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos brutos",
+    "value": "20,8 mil M",
+    "change": "+53,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto",
+    "value": "3.814 M",
+    "change": "+135,6%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "3,27 CAD",
+    "change": "+144,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo libre (empresa)",
+    "value": "5.196 M",
+    "change": "+121,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Producción, barriles/día",
+    "value": "852.500",
+    "change": "−2,0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Deuda neta",
+    "value": "1.751 M",
+    "change": "antes 7.147 M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Dólares canadienses. El beneficio sube por precios: la producción bajó un 2%."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 1151.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 4.5,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 6.6,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.5,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base de medio ciclo: algo por encima de 2024–2025 (unos 5 mil M US$) y lejos de los 9,6 de 12 meses."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE (EMPRESA)",
+  "subtitle": "Miles de M US$ a 1,4418 CAD",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 5.11,
+    "text": "5,11"
+   },
+   {
+    "label": "FY25",
+    "value": 4.8,
+    "text": "4,80"
+   },
+   {
+    "label": "12 meses",
+    "value": 9.56,
+    "text": "9,56",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Recompras  •  Suben un 50% tras el trimestre, a 750 M CAD al mes.",
+   "Balance  •  Deuda neta de 0,1 veces la caja anual.",
+   "Previsión 2026  •  Sin cambios desde agosto.",
+   "Riesgo  •  Crudo, descuento del petróleo pesado e impuestos al carbono."
+  ]
+ },
+ "footnote": "Flujo libre según la empresa (antes de variaciones de circulante), sin restar pagos en acciones: no los desglosa en el comunicado. Conversión a 1,4418 CAD por dólar. Valor = flujo ÷ tasa ÷ acciones, sin crecimiento.",
+ "sources": "Informe a accionistas del T3 2026 y comunicado del T4 2025 (6-K, SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 6,1: balance y recompras excelentes; precio que ya descuenta crudo alto."
+}

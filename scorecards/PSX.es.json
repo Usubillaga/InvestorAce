@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "PSX",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "REFINO",
+ "name": "Phillips 66",
+ "headline": "Gana 42 veces más que hace un año. Son márgenes de refino excepcionales, no una base.",
+ "price": 253.67,
+ "price_line": "US$ 253,67  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.9,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "50,5 mil M",
+    "change": "+46,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto",
+    "value": "5.616 M",
+    "change": "antes 133 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "14,08 US$",
+    "change": "antes 0,32",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen de refino por barril",
+    "value": "38,00 US$",
+    "change": "24,08 en T2",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo operativo",
+    "value": "7.281 M",
+    "change": "7.259 en T2",
+    "tone": "pos"
+   },
+   {
+    "metric": "Deuda neta",
+    "value": "12,7 mil M",
+    "change": "16,5 en T2",
+    "tone": "pos"
+   }
+  ],
+  "note": "Tres cuartas partes del resultado antes de impuestos salen del refino."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 390.072362,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 3.5,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 5.5,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 8.0,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base de medio ciclo: entre los 2,1–4,6 mil M de FY23–FY25 y los 12,1 mil M de 12 meses."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 4.577,
+    "text": "4,58"
+   },
+   {
+    "label": "FY24",
+    "value": 2.122,
+    "text": "2,12"
+   },
+   {
+    "label": "FY25",
+    "value": 2.509,
+    "text": "2,51"
+   },
+   {
+    "label": "12 meses",
+    "value": 12.138,
+    "text": "12,14",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Capital  •  2.777 M devueltos en el trimestre; quiere repartir más del 50% de la caja.",
+   "Balance  •  Deuda 18.500 M, 2.000 M menos que en junio.",
+   "Proyectos  •  Oleoducto Western Gateway para 2029.",
+   "Riesgo  •  El margen de refino cae tan deprisa como sube."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. 12 meses con el pago en acciones de 2025. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,9: balance mejor, pero beneficio en pico de ciclo."
+}

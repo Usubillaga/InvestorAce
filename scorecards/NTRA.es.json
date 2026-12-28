@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "NTRA",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "PRUEBAS GENÉTICAS",
+ "name": "Natera",
+ "headline": "Ventas +34% y objetivo de 6.000 M en 2029, pero paga a su plantilla 0,4 mil M al año en acciones.",
+ "price": 308.39,
+ "price_line": "US$ 308,39  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 4.3,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "794 M",
+    "change": "+34,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Pruebas procesadas",
+    "value": "1,093 M",
+    "change": "+22,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen bruto",
+    "value": "64,7%",
+    "change": "−0,2 pp",
+    "tone": "neg"
+   },
+   {
+    "metric": "Gasto en investigación",
+    "value": "242,4 M",
+    "change": "+39,8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Resultado neto",
+    "value": "−59,9 M",
+    "change": "antes −87,5 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Resultado por acción",
+    "value": "−0,42 US$",
+    "change": "antes −0,64",
+    "tone": "pos"
+   }
+  ],
+  "note": "Llama «caja positiva» al flujo antes de pagar en acciones."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 145.004521,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.15,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.45,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.8,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base supuesta, no publicada: hoy el flujo libre tras acciones es de −0,34 mil M.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos, objetivo a 2029",
+     "growth": 0.26,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": -0.478,
+    "text": "−0,478"
+   },
+   {
+    "label": "FY24",
+    "value": -0.205,
+    "text": "−0,205"
+   },
+   {
+    "label": "FY25",
+    "value": -0.245,
+    "text": "−0,245"
+   },
+   {
+    "label": "12 meses",
+    "value": -0.344,
+    "text": "−0,344",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Ingresos 3.005–3.035 M (sube 140 M).",
+   "Objetivo  •  6.000 M de ingresos en 2029: +26% al año.",
+   "Balance  •  1.097 M de efectivo y 80 M dispuestos de crédito.",
+   "Riesgo  •  Lo que pagan los seguros por prueba."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y presentación del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,3: crecimiento muy alto, sin beneficios y con dilución. El valor depende por completo de un flujo supuesto."
+}

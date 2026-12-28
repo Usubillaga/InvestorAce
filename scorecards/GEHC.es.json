@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "GEHC",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "EQUIPOS MÉDICOS",
+ "name": "GE HealthCare",
+ "headline": "Márgenes al alza y previsión mejorada. Sigue costando el doble que su valor sin crecer.",
+ "price": 80.12,
+ "price_line": "US$ 80,12  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.6,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "5.513 M",
+    "change": "+7,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Crecimiento orgánico",
+    "value": "",
+    "change": "+6,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen operativo ajustado",
+    "value": "16,6%",
+    "change": "+1,8 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "1,36 US$",
+    "change": "+38,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "1,34 US$",
+    "change": "+25,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo libre (empresa)",
+    "value": "793 M",
+    "change": "+64,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El flujo libre incluye 55 M de aranceles devueltos."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 452.137831,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.1,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.45,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base: previsión de flujo libre de 2026 (más de 1,6 mil M) menos 0,15 mil M de pagos en acciones."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.6,
+    "text": "1,60"
+   },
+   {
+    "label": "FY24",
+    "value": 1.429,
+    "text": "1,43"
+   },
+   {
+    "label": "FY25",
+    "value": 1.375,
+    "text": "1,38"
+   },
+   {
+    "label": "12 meses",
+    "value": 1.737,
+    "text": "1,74",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Orgánico cerca del 4%; ajustado 4,95–5,05 US$.",
+   "Cartera  •  23.700 M; pedidos orgánicos +4%.",
+   "Balance  •  Deuda 10.000 M frente a 2.900 M de efectivo.",
+   "Riesgo  •  China, aranceles y presupuesto de hospitales."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,6, igual que en la ficha de diciembre y cerca del modelo (5,69)."
+}

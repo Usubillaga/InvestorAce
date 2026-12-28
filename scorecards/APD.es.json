@@ -1,0 +1,120 @@
+{
+ "lang": "es",
+ "ticker": "APD",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "GASES INDUSTRIALES",
+ "name": "Air Products",
+ "headline": "Corta los proyectos fallidos e invierte un 40% menos. Los cargos dejaron el beneficio operativo real casi a cero.",
+ "price": 297.04,
+ "price_line": "US$ 297,04  •  28 dic 2026  |  año fiscal cerrado el 30 sep",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos FY26",
+    "value": "13,0 mil M",
+    "change": "+7,9%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo FY26",
+    "value": "23,3 M",
+    "change": "antes −877 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo ajustado",
+    "value": "3.200 M",
+    "change": "+11,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción FY26",
+    "value": "2,39 US$",
+    "change": "antes −1,77",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "13,45 US$",
+    "change": "+12,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Inversiones FY26",
+    "value": "4.204 M",
+    "change": "−40,1%",
+    "tone": "pos"
+   }
+  ],
+  "note": "La diferencia entre 13,45 y 2,39 US$ son cargos por abandonar proyectos, por segundo año."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 222.693409,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.8,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.6,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.2,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base: beneficio ajustado de FY26 (unos 3,0 mil M) rebajado por la inversión que todavía exige."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -3.212,
+    "text": "−3,21"
+   },
+   {
+    "label": "FY25",
+    "value": -3.842,
+    "text": "−3,84"
+   },
+   {
+    "label": "FY26",
+    "value": 0.426,
+    "text": "0,43",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión FY27  •  Ajustado 14,15–14,50 US$ (+5–8%).",
+   "Inversión FY27  •  3.000–3.500 M: por fin habría caja libre.",
+   "Dividendo  •  1.603 M en FY26, casi cuatro veces el flujo libre.",
+   "Riesgo  •  Más cargos si se abandona otro proyecto."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-K FY26 y comunicado del T4 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 4,6: negocio base sólido, pero caja escasa y cargos repetidos."
+}

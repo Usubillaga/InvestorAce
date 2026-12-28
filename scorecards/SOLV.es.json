@@ -1,0 +1,125 @@
+{
+ "lang": "es",
+ "ticker": "SOLV",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "MATERIAL MÉDICO",
+ "name": "Solventum",
+ "headline": "La separación de 3M ya casi está. Las cuentas aún no muestran la mejora.",
+ "price": 89.99,
+ "price_line": "US$ 89,99  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 3.8,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "1.949 M",
+    "change": "−7,0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Ventas orgánicas",
+    "value": "",
+    "change": "−2,8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Margen operativo ajustado",
+    "value": "19,9%",
+    "change": "−0,7 pp",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "−0,07 US$",
+    "change": "antes 7,22",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "1,45 US$",
+    "change": "−3,6%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Flujo libre",
+    "value": "97 M",
+    "change": "antes −22 M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Las ventas bajan por pedidos adelantados al T2; el año anterior incluye la venta de una división."
+ },
+ "valuation": {
+  "title": "VALOR POR CAJA NORMALIZADA",
+  "shares_m": 169.739335,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.35,
+    "rate": 0.105
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.7,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.1,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base supuesta tras la separación: hoy la empresa solo prevé 200–300 M en 2026."
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.586,
+    "text": "1,59"
+   },
+   {
+    "label": "FY24",
+    "value": 0.693,
+    "text": "0,69"
+   },
+   {
+    "label": "FY25",
+    "value": -0.171,
+    "text": "−0,17"
+   },
+   {
+    "label": "12 meses",
+    "value": -0.168,
+    "text": "−0,17",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Ventas orgánicas cerca de +3,0%; ajustado 7,20–7,30 US$.",
+   "Caja  •  9 meses: −32 M, por costes de separación y reestructuración.",
+   "Balance  •  Deuda 5.100 M frente a 451 M de efectivo.",
+   "Opción  •  Estudia alternativas para su negocio de software sanitario."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 3,8: la tesis exige multiplicar la caja; cotiza a más del doble del valor base."
+}

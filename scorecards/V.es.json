@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "V",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "PAGOS",
+ "name": "Visa",
+ "headline": "El mejor crecimiento en años y un margen del 61%. Todo eso ya está en el precio.",
+ "price": 447.64,
+ "price_line": "US$ 447,64  •  28 dic 2026  |  año fiscal cerrado el 30 sep",
+ "score": 6.2,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos FY26",
+    "value": "45,9 mil M",
+    "change": "+14,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo FY26",
+    "value": "28,1 mil M",
+    "change": "+17,2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción FY26",
+    "value": "12,32 US$",
+    "change": "+21,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos T4",
+    "value": "12,1 mil M",
+    "change": "+13,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Volumen de pagos T4",
+    "value": "",
+    "change": "+9,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Volumen entre países T4",
+    "value": "",
+    "change": "+14,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "FY26 incluye 1.700 M de provisión por pleitos de comisiones y 563 M de despidos."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 1908,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 19,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 21.1,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 24,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base: flujo libre real de FY26 (21,1 mil M).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Flujo libre, FY24 a FY26",
+     "growth": 0.088,
+     "trend": true
+    },
+    {
+     "label": "Ingresos, FY24 a FY26",
+     "growth": 0.13,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 17.843,
+    "text": "17,84"
+   },
+   {
+    "label": "FY25",
+    "value": 20.68,
+    "text": "20,68"
+   },
+   {
+    "label": "FY26",
+    "value": 21.129,
+    "text": "21,13",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Capital  •  25.600 M en recompras y dividendos en FY26; dividendo +16%.",
+   "Balance  •  Deuda 22.100 M frente a 12.900 M de efectivo.",
+   "Riesgo  •  Pleitos por comisiones y límites legales a las tarifas.",
+   "Riesgo  •  Pagos directos entre cuentas y monedas digitales."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio. Acciones derivadas: beneficio ÷ beneficio por acción.",
+ "sources": "Informe 10-K FY26 y comunicado del T4 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 6,2: calidad excelente, precio de unas 36 veces beneficios."
+}

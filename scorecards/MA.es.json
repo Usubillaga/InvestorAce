@@ -1,0 +1,145 @@
+{
+ "lang": "es",
+ "ticker": "MA",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "PAGOS",
+ "name": "Mastercard",
+ "headline": "Crece al 14% con margen del 60%, igual de buena que Visa e igual de cara.",
+ "price": 683.87,
+ "price_line": "US$ 683,87  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 6.2,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "9.807 M",
+    "change": "+14,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "5.862 M",
+    "change": "+15,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen operativo",
+    "value": "59,8%",
+    "change": "+0,9 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "5,28 US$",
+    "change": "+21,7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Volumen entre países",
+    "value": "",
+    "change": "+11,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Servicios añadidos",
+    "value": "",
+    "change": "+19,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "El flujo de caja de 9 meses bajó un 6% (11.859 M) pese a ganar un 18% más."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 876.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 13.5,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 15.0,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 17,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base: entre los 12 meses (14,8 mil M) y FY25 (15,8 mil M).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Flujo libre, FY23 a hoy",
+     "growth": 0.135,
+     "trend": true
+    },
+    {
+     "label": "Ingresos, FY23 a hoy",
+     "growth": 0.143,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 10.432,
+    "text": "10,43"
+   },
+   {
+    "label": "FY24",
+    "value": 13.06,
+    "text": "13,06"
+   },
+   {
+    "label": "FY25",
+    "value": 15.836,
+    "text": "15,84"
+   },
+   {
+    "label": "12 meses",
+    "value": 14.793,
+    "text": "14,79",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Recompras  •  11.900 M en 9 meses; quedan 4.900 M autorizados.",
+   "Balance  •  Deuda 23.900 M frente a 10.100 M de efectivo.",
+   "Riesgo  •  Incentivos a bancos +18%: crecen más que los ingresos.",
+   "Riesgo  •  Regulación de comisiones y pagos entre cuentas."
+  ]
+ },
+ "footnote": "Resta también el software capitalizado. Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio. Acciones derivadas del beneficio por acción.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 6,2: misma calidad que Visa, 35 veces beneficios."
+}

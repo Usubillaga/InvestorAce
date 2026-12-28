@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "GE",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "MOTORES DE AVIÓN",
+ "name": "GE Aerospace",
+ "headline": "Pedidos +49% y previsión al alza. A 41 veces beneficios, cualquier tropiezo se paga.",
+ "price": 359.77,
+ "price_line": "US$ 359,77  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 5.7,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Pedidos",
+    "value": "19,0 mil M",
+    "change": "+49,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos ajustados",
+    "value": "13,3 mil M",
+    "change": "+18,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo ajustado",
+    "value": "2.988 M",
+    "change": "+30,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen operativo ajustado",
+    "value": "22,5%",
+    "change": "+2,2 pp",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "2,25 US$",
+    "change": "+36,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Flujo libre (empresa)",
+    "value": "2.042 M",
+    "change": "−14,0%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Los resultados sin ajustar crecen menos: beneficio +12%, margen 19,9% (−0,8 pp)."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 1033.351921,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 7.5,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.9,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 10.5,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base: previsión de flujo libre de 2026 (9,1–9,4 mil M) menos unos 0,35 mil M de pagos en acciones.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos, FY23 a hoy",
+     "growth": 0.155,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 4.135,
+    "text": "4,13"
+   },
+   {
+    "label": "FY24",
+    "value": 3.392,
+    "text": "3,39"
+   },
+   {
+    "label": "FY25",
+    "value": 6.939,
+    "text": "6,94"
+   },
+   {
+    "label": "12 meses",
+    "value": 7.69,
+    "text": "7,69",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Beneficio ajustado 8,00–8,10 US$; flujo libre 9,1–9,4 mil M (sube).",
+   "Cartera  •  Más de 170.000 M en servicios comerciales.",
+   "Compra  •  Acuerdo para comprar CPP (fundición de piezas).",
+   "Riesgo  •  Cadena de suministro y menos horas de vuelo."
+  ]
+ },
+ "footnote": "Flujo libre de la empresa menos pagos en acciones no está desglosado en 2026; la gráfica resta 0,33 mil M (dato de 2025) en los 12 meses. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,7: calidad y visibilidad altas, valoración sin margen de seguridad."
+}

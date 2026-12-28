@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "DT",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "SOFTWARE",
+ "name": "Dynatrace",
+ "headline": "Crece al 16% y recompra mucho, pero la mitad de la caja se va en pagar con acciones.",
+ "price": 53.19,
+ "price_line": "US$ 53,19  •  28 dic 2026  |  T2 FY2027 cerrado el 30 sep",
+ "score": 5.2,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "580 M",
+    "change": "+17,4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos anuales contratados",
+    "value": "2.207 M",
+    "change": "+16,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "95,6 M",
+    "change": "+31,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "0,23 US$",
+    "change": "+21,1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "0,54 US$",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "Pagos en acciones",
+    "value": "78 M",
+    "change": "13% de ventas",
+    "tone": "neg"
+   }
+  ],
+  "note": "Los márgenes ajustados (32%) son el doble de los reales (16%)."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 286.944133,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.24,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.3,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.42,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base: algo por encima de los 12 meses (0,28 mil M).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos contratados, último año",
+     "growth": 0.16,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.143,
+    "text": "0,143"
+   },
+   {
+    "label": "FY25",
+    "value": 0.162,
+    "text": "0,162"
+   },
+   {
+    "label": "FY26",
+    "value": 0.23,
+    "text": "0,230"
+   },
+   {
+    "label": "12 meses",
+    "value": 0.276,
+    "text": "0,276",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión FY27  •  Flujo libre ajustado 600–605 M, 10 M menos que antes.",
+   "Compra  •  Arize (control de IA), cerrada el 1 de octubre.",
+   "Recompras  •  523 M en 6 meses y otros 1.000 M autorizados.",
+   "Riesgo  •  Datadog y las nubes compiten en lo mismo."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T2 FY27 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,2, en línea con el modelo (Mantener negativo 5,21)."
+}

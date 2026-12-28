@@ -1,0 +1,145 @@
+{
+ "lang": "es",
+ "ticker": "MCO",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "CALIFICACIÓN CREDITICIA",
+ "name": "Moody's",
+ "headline": "Negocio excelente que se ha frenado: ingresos +1% en el trimestre.",
+ "price": 486.34,
+ "price_line": "US$ 486,34  •  28 dic 2026  |  T3 cerrado el 30 sep",
+ "score": 6.3,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "2.023 M",
+    "change": "+0,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos de Analytics",
+    "value": "936 M",
+    "change": "+3,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos de calificación",
+    "value": "1.087 M",
+    "change": "−1,0%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Margen operativo",
+    "value": "44,8%",
+    "change": "−0,9 pp",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "4,24 US$",
+    "change": "+17,8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio ajustado por acción",
+    "value": "4,14 US$",
+    "change": "+6,0%",
+    "tone": "pos"
+   }
+  ],
+  "note": "En 9 meses los ingresos suben un 7,9% y el flujo libre un 22%."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 172.4,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 2.2,
+    "rate": 0.09
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.57,
+    "rate": 0.08
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.0,
+    "rate": 0.075
+   }
+  ],
+  "condition": "Base: previsión de flujo libre de 2026 (2,7–2,9 mil M) menos 0,23 mil M de pagos en acciones.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos, 9 meses",
+     "growth": 0.079,
+     "trend": true
+    },
+    {
+     "label": "Ingresos, FY23 a hoy",
+     "growth": 0.125,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY23",
+    "value": 1.687,
+    "text": "1,69"
+   },
+   {
+    "label": "FY24",
+    "value": 2.301,
+    "text": "2,30"
+   },
+   {
+    "label": "FY25",
+    "value": 2.343,
+    "text": "2,34"
+   },
+   {
+    "label": "12 meses",
+    "value": 2.744,
+    "text": "2,74",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión 2026  •  Mantenida: beneficio ajustado 16,50–17,00 US$.",
+   "Recompras  •  2.600 M en 9 meses; hasta 3.000 M en el año.",
+   "Balance  •  Deuda 6.900 M frente a 1.600 M de efectivo.",
+   "Riesgo  •  Menos emisión de deuda de baja calidad."
+  ]
+ },
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 6,3: el borrador automático da 7,25; la rebajo por el frenazo del T3 y las 29 veces beneficios."
+}

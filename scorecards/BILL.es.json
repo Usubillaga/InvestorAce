@@ -1,0 +1,140 @@
+{
+ "lang": "es",
+ "ticker": "BILL",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "tag": "SOFTWARE DE PAGOS",
+ "name": "BILL Holdings",
+ "headline": "Primer trimestre con beneficio operativo claro. Tras subir un 45%, ya lo refleja.",
+ "price": 61.74,
+ "price_line": "US$ 61,74  •  28 dic 2026  |  T1 FY2027 cerrado el 30 sep",
+ "score": 5.0,
+ "stage": {
+  "value": 2,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0693,
+  "asof": "18 dic"
+ },
+ "results": {
+  "title": "RESULTADOS",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "354 M",
+    "change": "+12,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Ingresos propios",
+    "value": "316,4 M",
+    "change": "+14,0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Intereses de dinero ajeno",
+    "value": "37,4 M",
+    "change": "",
+    "tone": ""
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "51,2 M",
+    "change": "antes −20,7 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "0,61 US$",
+    "change": "antes −0,03",
+    "tone": "pos"
+   },
+   {
+    "metric": "Pagos en acciones",
+    "value": "41 M",
+    "change": "−31,2%",
+    "tone": "pos"
+   }
+  ],
+  "note": "La empresa cambió la forma de contar ingresos: resta las recompensas de tarjeta; ambos años son comparables."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 85.883042,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.14,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.21,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.32,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base: por encima de los 12 meses (0,14 mil M), porque el pago en acciones está bajando.",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Ingresos propios, previsión FY27",
+     "growth": 0.125,
+     "trend": true
+    }
+   ],
+   "note": "Vista añadida por decisión del dueño (26 dic); no está probada ni cambia el modelo."
+  }
+ },
+ "chart": {
+  "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
+  "subtitle": "Miles de M US$",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.01,
+    "text": "0,010"
+   },
+   {
+    "label": "FY25",
+    "value": 0.07,
+    "text": "0,070"
+   },
+   {
+    "label": "FY26",
+    "value": 0.125,
+    "text": "0,125"
+   },
+   {
+    "label": "12 meses",
+    "value": 0.144,
+    "text": "0,144",
+    "highlight": true
+   }
+  ],
+  "note": ""
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Previsión FY27  •  Ingresos propios +11–14%.",
+   "Recompras  •  312 M en el trimestre, un 6% de lo que vale en bolsa.",
+   "Balance  •  Deuda 1.837 M frente a 1.593 M de efectivo e inversiones.",
+   "Riesgo  •  Cobra intereses del dinero de clientes: baja si bajan los tipos."
+  ]
+ },
+ "footnote": "Resta también el software capitalizado. Flujo libre = flujo operativo − inversiones − pagos en acciones. El crecimiento implícito se calcula desde el flujo base, que es un juicio.",
+ "sources": "Informe 10-Q y comunicado del T1 FY27 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Nota 5,0: mejora real de márgenes; precio ya ajustado."
+}
