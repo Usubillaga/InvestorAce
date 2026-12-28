@@ -12,6 +12,8 @@ ever in the S&P 500 or listed on the NYSE are read. An entry is, exactly as in i
   who did NOT buy in the same calendar month in each of the three previous years ("opportunistic"; purchase history
   from the SEC Form 4 data sets, kept in insider-paper/history.json, plus the purchases this watch reads); the first
   such entry per company per 90 days
+Since 28 Dec 2026 (owner's decision, not tested in advance) purchases of preferred stock, notes, bonds and warrants are
+left out, unlike in insider_study.py, where they are 0.4-1.7% of the purchases: they say nothing about the common stock.
 Entry at the open after the filing day. Outcomes as they mature: excess vs the S&P 500 at 60, 126, 252, 504, 756 and
 1008 sessions, and the stage on the filing day (recorded, not a filter).
 Fixed now, judged once 30 entries of stocks ever in the S&P 500 have 60 sessions: mean 60-session excess > 0 with
@@ -45,6 +47,7 @@ JUDGE, MIN_MATURE, T_PASS = 60, 30, 2.0
 NYSE_JUDGE = 252                     # sessions: the NYSE verdict (1 year)
 HISTORY_YEARS = 4
 LINE = re.compile(r'^4\s+.+?\s+(\d{1,10})\s+(\d{8})\s+(edgar/\S+\.txt)')
+NOT_COMMON = re.compile(r'\b(?:preferred|preference|pfd|notes?|bonds?|debentures?|warrants?)\b', re.I)
 
 
 def form4_paths(day, text=pw._text):
@@ -82,6 +85,8 @@ def parse_form4(body):
             owners.append(int((o.findtext('reportingOwnerId/rptOwnerCik') or '0').strip() or 0))
     value, day, sold, bought = 0.0, None, 0.0, 0.0
     for t in doc.findall('nonDerivativeTable/nonDerivativeTransaction'):
+        if NOT_COMMON.search(t.findtext('securityTitle/value') or ''):      # BHM, 22 Dec 2026: preferred stock
+            continue
         code = (t.findtext('transactionCoding/transactionCode') or '').strip()
         try:
             sh = float(t.findtext('transactionAmounts/transactionShares/value'))

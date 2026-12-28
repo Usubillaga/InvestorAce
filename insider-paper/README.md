@@ -2,7 +2,7 @@
 
 Forward log of opportunistic insider purchases ($25k+ open-market buys by officers and directors who do not buy in the same month every year) at companies ever in the S&P 500 or listed on the NYSE (insider_paper_watch.py). Paper only, never an order. Excess = return minus the S&P 500 from the entry open.
 
-Updated 2026-12-24. Entries: 21. S&P 500 entries with 60 sessions: 0 of 30 needed for the verdict.
+Updated 2026-12-24. Entries: 20. S&P 500 entries with 60 sessions: 0 of 30 needed for the verdict.
 
 NYSE verdict (1 year vs the S&P 500, mean > 0 and t ≥ 2.0): 0 of 30 matured. For information, NYSE at 60 sessions: 0 matured.
 
@@ -17,7 +17,6 @@ NYSE verdict (1 year vs the S&P 500, mean > 0 and t ≥ 2.0): 0 of 30 matured. F
 | BORR | nyse | 2026-12-22 | 1 | $2,499k | 1 | 2026-12-23 4.85 | -2.4% |  |  |  |  |
 | XZO | nyse | 2026-12-22 | 3 | $454k | 4 | 2026-12-23 14.60 | -6.6% |  |  |  |  |
 | IE | nyse | 2026-12-22 | 1 | $66k | 4 | 2026-12-23 5.66 | -0.7% |  |  |  |  |
-| BHM | nyse | 2026-12-22 | 1 | $54k | 4 | 2026-12-23 5.98 | +3.0% |  |  |  |  |
 | PSUS | nyse | 2026-12-22 | 1 | $500k |  | 2026-12-23 36.70 | +0.6% |  |  |  |  |
 | AMS | nyse | 2026-12-22 | 1 | $40k | 4 | 2026-12-23 1.10 | -2.5% |  |  |  |  |
 | NOV | sp, nyse | 2026-12-21 | 1 | $104k | 4 | 2026-12-22 17.84 | -0.9% |  |  |  |  |
