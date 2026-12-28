@@ -45,6 +45,11 @@ def test_lists_use_what_was_public_at_the_entry():
     assert t[['cik', 'cusip', 'value']].values.tolist() == [[1067983, '037833100', 200], [1067983, '594918104', 300]]
 
 
+def test_a_quarter_without_lists_is_empty():
+    t = iv.lists(dataset())
+    assert len(iv.final_lists(t[t['cik'] == 0])) == 0
+
+
 def ftd(rows):
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w') as z:

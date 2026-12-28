@@ -128,7 +128,7 @@ def final_lists(t):
     t = t.sort_values(['filed', 'ACCESSION_NUMBER'])
     new = t['AMENDMENTTYPE'].fillna('') == 'NEW HOLDINGS'
     full = t[~new].groupby(['cik', 'period'])[['ACCESSION_NUMBER', 'filed']].last()
-    t = t.merge(full.add_prefix('last_'), left_on=['cik', 'period'], right_index=True)
+    t = t.merge(full.add_prefix('last_').reset_index(), on=['cik', 'period'])      # may be empty: 2013 Q2 has no lists
     new = t['AMENDMENTTYPE'].fillna('') == 'NEW HOLDINGS'
     t = t[(t['ACCESSION_NUMBER'] == t['last_ACCESSION_NUMBER']) | (new & (t['filed'] >= t['last_filed']))]
     return t.groupby(['cik', 'period', 'cusip'], as_index=False)[['value', 'shares']].sum()
