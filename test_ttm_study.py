@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import pandas as pd
@@ -13,7 +14,13 @@ def frame(row, values):
 class TtmStudyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        _, cls.bundle = s.latest_bundle()
+        # The newest build in which LULU has a label. A build without market data has none (29 Dec 2026), and this
+        # suite also runs before a new build is published: it must not keep a faulty build online.
+        for path in sorted((s.ROOT / 'history' / 'runs').glob('*.json'), reverse=True):
+            cls.bundle = json.loads(path.read_text(encoding='utf-8'))
+            if cls.bundle['LULU']['opportunity']['label']:
+                return
+        raise AssertionError('no stored build with a label for LULU')
 
     def test_lulu_quarter_inputs_and_comparison(self):
         row = self.bundle['_evidence']['inputs']['LULU']
