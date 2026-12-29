@@ -180,6 +180,39 @@ class CarryForward(unittest.TestCase):
             self.assertNotIn('cpi_yoy', stale)                                   # older than 120 days: not used
             self.assertNotIn('carried', macro.carry_forward(dict(cpi_yoy=3., unemployment=4., payrolls_3m_avg_thousands=1.), tmp))
 
+
+class SeriesRetry(unittest.TestCase):
+    """29 Dec 2026: Yahoo returned nothing once, and all 279 companies were published without a label."""
+
+    def read(self, failures):
+        import pandas as pd
+        asked = []
+
+        class Ticker:
+            def __init__(self, symbol):
+                self.symbol = symbol
+
+            def history(self, **_):
+                asked.append(self.symbol)
+                if asked.count(self.symbol) <= failures.get(self.symbol, 0):
+                    raise OSError('blocked')
+                return pd.DataFrame({'Close': [1.0, 2.0]})
+
+        with (patch.object(macro, 'yf') as yf, patch.object(macro.time, 'sleep') as sleep, patch('builtins.print')):
+            yf.Ticker = Ticker
+            return macro._closes(), asked, [c.args[0] for c in sleep.call_args_list]
+
+    def test_only_missing_series_are_asked_again(self):
+        closes, asked, pauses = self.read({'SPY': 1, '^TNX': 2})
+        self.assertEqual(set(closes), set(macro.SERIES))
+        self.assertEqual((asked.count('SPY'), asked.count('^TNX'), asked.count('CL=F')), (2, 3, 1))
+        self.assertEqual(pauses, [15, 60])
+
+    def test_complete_answer_needs_no_pause_and_a_dead_source_ends(self):
+        self.assertEqual(self.read({})[2], [])
+        self.assertEqual(self.read(dict.fromkeys(macro.SERIES, 9))[0], {})
+
+
 if __name__ == '__main__':
     unittest.main()
 
