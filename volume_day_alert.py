@@ -1,8 +1,9 @@
 """InvestorAce™ daily alert (owner, 28 Dec 2026: "daily alert for overbought, strong buying in the S&P 500 and the NYSE,
 strong selling too; everything daily"). After each US close, for S&P 500 members and all other NYSE companies:
 
-  overbought      up 2 or more standard deviations with RSI(14) >= 70, any volume (sigma_move_study.py: the 2-3 sigma cell
-                  passed as a warning; above 3 sigma was information there)
+  overbought      up 2 or more standard deviations with RSI(14) >= 70 (sigma_move_study.py: passed as a warning)
+  oversold        down 2 or more with RSI(14) <= 30 (did not pass); both split by volume >= 2x or below, with the backtest
+                  of each case beside the lists (owner, 29 Dec 2026)
   strong buying   volume >= 2x its 20-session mean, close above the previous close
   strong selling  volume >= 2x, close below the previous close
 
@@ -28,7 +29,7 @@ import sigma_move_study as sm
 import volume_day_direction_study as dd
 import volume_day_signals as vs
 import volume_day_study as vd
-from volume_alert_view import markdown, overbought
+from volume_alert_view import VERSION, evidence, markdown, overbought, oversold
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'volume-alert'
@@ -85,7 +86,7 @@ def scan(uni, end, fetch=vs.fetch_recent):
             if r is None:
                 continue
             ratios.append(r['ratio'])
-            if (r['ratio'] >= vd.LOW and r['move']) or overbought(r):
+            if (r['ratio'] >= vd.LOW and r['move']) or overbought(r) or oversold(r):
                 stage = ip.weekly_stage(f['Close'])
                 rows.append({'ticker': t, 'group': uni[t][0], 'name': uni[t][1], **r, 'stage': stage[0] if stage else None})
         print(f'{min(i + hv.CHUNK, len(tickers))}/{len(tickers)}', file=sys.stderr, flush=True)
@@ -101,20 +102,21 @@ def main(now=None):
     members = {pb.yahoo(t) for t in pb.fetch_members()[-1][1]}
     asof, rows, median, stocks = scan(universe(fetch_sec(), members), pd.Timestamp(vs.last_complete(now)))
     latest = OUT / 'latest.json'
-    if latest.exists() and json.loads(latest.read_text(encoding='utf-8'))['asof'] >= asof:
+    last = json.loads(latest.read_text(encoding='utf-8')) if latest.exists() else {}
+    if (last.get('asof', ''), last.get('version', 1)) >= (asof, VERSION):
         print(f'{asof} already reported.')
         return
     study, sigma = (json.loads((ROOT / 'backtests' / f).read_text(encoding='utf-8')) for f in ('volume_day.json', 'sigma_move.json'))
-    c = study['cells']
-    edges = {'over': sigma['cells']['up|2-3s|rsi']['now']['edge'], 'buy': c['up|2-3x|all']['edge'],
-             'buy3': c['up|>3x|all']['edge'], 'sell': c['down|2-3x|member']['edge']}
-    d = {'asof': asof, 'made': now.isoformat(timespec='seconds'), 'stocks': stocks, 'median_ratio': median, 'edges': edges, 'rows': rows}
+    d = {'asof': asof, 'version': VERSION, 'made': now.isoformat(timespec='seconds'), 'stocks': stocks,
+         'median_ratio': median, 'evidence': evidence(study, sigma), 'rows': rows}
     OUT.mkdir(exist_ok=True)
     (OUT / f'{asof}.md').write_text(markdown(d), encoding='utf-8')
     latest.write_text(json.dumps(d, indent=1, allow_nan=False) + '\n', encoding='utf-8')
     link = f'https://github.com/{os.environ.get("GITHUB_REPOSITORY", "Usubillaga/InvestorAce")}/blob/main/volume-alert/{asof}.md'
-    MESSAGE.write_text(markdown(d, ROWS, link), encoding='utf-8')
-    print(MESSAGE.read_text(encoding='utf-8'))
+    text = markdown(d, ROWS, link)
+    if last.get('asof', '') < asof:                         # a session read again for a new version is not posted twice
+        MESSAGE.write_text(text, encoding='utf-8')
+    print(text)
 
 
 if __name__ == '__main__':
