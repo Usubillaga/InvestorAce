@@ -293,7 +293,7 @@ def retried(fetch, *args, pause=3):
 
 def china_scan(market, cutoff, days, cap, fetch=get, pause=3):
     stat = dict(market=market,source='Shanghai Stock Exchange' if market=='CN-SH' else 'Shenzhen Stock Exchange',
-                status='unavailable',pages=0,pages_reported=None)
+                status='unavailable',pages=0,pages_reported=None,rows_read=0)
     rows=[]
     start=cutoff-timedelta(days=days-1)
     for page in range(1,cap+1):
@@ -324,6 +324,7 @@ def china_scan(market, cutoff, days, cap, fetch=get, pause=3):
                 raise ValueError('date/page filters not honored')
             stat['pages']+=1
             stat['pages_reported']=total
+            stat['rows_read']+=len(values)                    # rows of every kind; only market purchases become events
             for line in values:
                 event=convert(line)
                 if event and (not event.publication_date or day(event.publication_date) <= cutoff):

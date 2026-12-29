@@ -141,7 +141,7 @@ REPORTING-OWNER:
                 raise OSError('reset')
             return json.dumps([{'data':[],'metadata':{'cols':{'bdgs':'变动股份数(万股)'},'pagecount':1,'pageno':1}}])
         stat=g.china_scan('CN-SZ',date(2026,12,1),1,1,fetch=flaky,pause=0)[1]
-        self.assertEqual((len(calls),stat['status'],stat.get('reason')),(2,'requested_pages_checked',None))
+        self.assertEqual((len(calls),stat['status'],stat['rows_read'],stat.get('reason')),(2,'requested_pages_checked',0,None))
 
     def test_site_page_from_committed_snapshot_and_nav_label(self):
         import tempfile
