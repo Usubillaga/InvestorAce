@@ -1,8 +1,9 @@
 """InvestorAce™ daily alert (owner, 28 Dec 2026: "daily alert for overbought, strong buying in the S&P 500 and the NYSE,
 strong selling too; everything daily"). After each US close, for S&P 500 members and all other NYSE companies:
 
-  overbought      up 2 or more standard deviations with RSI(14) >= 70, any volume (sigma_move_study.py: the 2-3 sigma cell
-                  passed as a warning; above 3 sigma was information there)
+  overbought      up 2 or more standard deviations with RSI(14) >= 70 (sigma_move_study.py: passed as a warning)
+  oversold        down 2 or more with RSI(14) <= 30 (did not pass); both split by volume >= 2x or below, with the backtest
+                  of each case beside the lists (owner, 29 Dec 2026)
   strong buying   volume >= 2x its 20-session mean, close above the previous close
   strong selling  volume >= 2x, close below the previous close
 
@@ -28,13 +29,13 @@ import sigma_move_study as sm
 import volume_day_direction_study as dd
 import volume_day_signals as vs
 import volume_day_study as vd
+from volume_alert_view import VERSION, evidence, markdown, overbought, oversold
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'volume-alert'
 MESSAGE = ROOT / 'alert-message.txt'
 ROWS = 12                    # rows per table in the message; the file of the day has all
 MIN_SHARE = 0.7              # share of the stocks that must have the session's prices, else no alert is written
-GROUPS = ('spx', 'nyse')     # S&P 500 members on any exchange; other NYSE companies
 
 
 def fetch_sec():
@@ -66,23 +67,6 @@ def reading(f):
     return {k: float(x) if math.isfinite(x) else None for k, x in row.items()}
 
 
-def overbought(r):
-    return r['sigma'] is not None and r['rsi'] is not None and r['sigma'] >= 2 and r['rsi'] >= dd.OVERBOUGHT
-
-
-def oversold(r):
-    return r['sigma'] is not None and r['rsi'] is not None and r['sigma'] <= -2 and r['rsi'] <= dd.OVERSOLD
-
-
-def lists(rows):
-    rows = sorted(rows, key=lambda r: -r['dollar'])
-    out = {('over', None): [r for r in rows if overbought(r)]}
-    for side, sign in (('buy', 1), ('sell', -1)):
-        for g in GROUPS:
-            out[side, g] = [r for r in rows if r['group'] == g and r['ratio'] >= vd.LOW and sign * r['move'] > 0]
-    return out
-
-
 def scan(uni, end, fetch=vs.fetch_recent):
     """(session, rows, median volume ratio) of the last completed session."""
     idx = hv.download(['^GSPC'], fetch=fetch).get('^GSPC')
@@ -102,7 +86,7 @@ def scan(uni, end, fetch=vs.fetch_recent):
             if r is None:
                 continue
             ratios.append(r['ratio'])
-            if (r['ratio'] >= vd.LOW and r['move']) or overbought(r):
+            if (r['ratio'] >= vd.LOW and r['move']) or overbought(r) or oversold(r):
                 stage = ip.weekly_stage(f['Close'])
                 rows.append({'ticker': t, 'group': uni[t][0], 'name': uni[t][1], **r, 'stage': stage[0] if stage else None})
         print(f'{min(i + hv.CHUNK, len(tickers))}/{len(tickers)}', file=sys.stderr, flush=True)
@@ -113,26 +97,26 @@ def scan(uni, end, fetch=vs.fetch_recent):
 
 def main(now=None):
     import panic_backtest as pb
-    from volume_alert_view import markdown
     now = now or datetime.now(timezone.utc)
     MESSAGE.unlink(missing_ok=True)
     members = {pb.yahoo(t) for t in pb.fetch_members()[-1][1]}
     asof, rows, median, stocks = scan(universe(fetch_sec(), members), pd.Timestamp(vs.last_complete(now)))
     latest = OUT / 'latest.json'
-    if latest.exists() and json.loads(latest.read_text(encoding='utf-8'))['asof'] >= asof:
+    last = json.loads(latest.read_text(encoding='utf-8')) if latest.exists() else {}
+    if (last.get('asof', ''), last.get('version', 1)) >= (asof, VERSION):
         print(f'{asof} already reported.')
         return
     study, sigma = (json.loads((ROOT / 'backtests' / f).read_text(encoding='utf-8')) for f in ('volume_day.json', 'sigma_move.json'))
-    c = study['cells']
-    edges = {'over': sigma['cells']['up|2-3s|rsi']['now']['edge'], 'buy': c['up|2-3x|all']['edge'],
-             'buy3': c['up|>3x|all']['edge'], 'sell': c['down|2-3x|member']['edge']}
-    d = {'asof': asof, 'made': now.isoformat(timespec='seconds'), 'stocks': stocks, 'median_ratio': median, 'edges': edges, 'rows': rows}
+    d = {'asof': asof, 'version': VERSION, 'made': now.isoformat(timespec='seconds'), 'stocks': stocks,
+         'median_ratio': median, 'evidence': evidence(study, sigma), 'rows': rows}
     OUT.mkdir(exist_ok=True)
     (OUT / f'{asof}.md').write_text(markdown(d), encoding='utf-8')
     latest.write_text(json.dumps(d, indent=1, allow_nan=False) + '\n', encoding='utf-8')
     link = f'https://github.com/{os.environ.get("GITHUB_REPOSITORY", "Usubillaga/InvestorAce")}/blob/main/volume-alert/{asof}.md'
-    MESSAGE.write_text(markdown(d, ROWS, link), encoding='utf-8')
-    print(MESSAGE.read_text(encoding='utf-8'))
+    text = markdown(d, ROWS, link)
+    if last.get('asof', '') < asof:                         # a session read again for a new version is not posted twice
+        MESSAGE.write_text(text, encoding='utf-8')
+    print(text)
 
 
 if __name__ == '__main__':
