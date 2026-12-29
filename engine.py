@@ -2550,7 +2550,8 @@ def run_build():
         refresh_insiders(client=sec_client) if sec_client is not None else refresh_insiders()
         populate_epv()
         macro = read_macro()
-        if macro.get('ok'):   # same market-data availability as the regime reading
+        # Same market-data availability as the regime reading; stored closes mean Yahoo is refusing requests.
+        if macro.get('ok') and 'SPY' not in (macro.get('carried_series') or {}):
             try:
                 import paper_portfolio
                 import active_trading
@@ -3178,6 +3179,9 @@ def regime_input_line(M):
         text = 'Regime input: latest close only; the 21-session mean is unavailable.'
     else:
         return ''
+    if M.get('carried_series'):
+        text = (f'Live market series unavailable: regime read from stored closes up to '
+                f'{min(M["carried_series"].values())} &middot; ') + text
     margin = M.get('regime_margin')
     if margin is not None:
         text += f' &middot; margin to the nearest regime boundary {margin:.2f}'

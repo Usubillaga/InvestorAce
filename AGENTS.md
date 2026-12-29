@@ -17,6 +17,8 @@ review; v18 keeps its structure and changes the weights below.
   The macro component scores the fit weighted over the regimes the reading
   could be in (`macro.regime_weights`, calibrated one-month score spread);
   the regime itself is read from 21-session mean market impulses.
+  If Yahoo refuses the market series, stored closes at most 5 calendar days old
+  are used and dated on the page (`macro.carry_series`); VIX is never carried.
 - Missing inputs remain unknown. A robust label can span a bounded partial
   score, but no midpoint score or neutral input is fabricated. Stale quotes
   withdraw price-dependent labels, including in an already-open browser.

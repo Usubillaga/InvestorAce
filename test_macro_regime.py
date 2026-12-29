@@ -213,6 +213,39 @@ class SeriesRetry(unittest.TestCase):
         self.assertEqual(self.read(dict.fromkeys(macro.SERIES, 9))[0], {})
 
 
+class CarriedSeries(unittest.TestCase):
+    """29 Dec 2026: Yahoo refused every retry twice; the regime then comes from the stored closes, dated."""
+
+    def carry(self, builds, closes, today):
+        import json, tempfile
+        from datetime import date
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp, patch('builtins.print'):
+            Path(tmp, 'runs').mkdir()
+            for stamp, block in builds.items():
+                Path(tmp, 'runs', f'{stamp}T000000-x.json').write_text(json.dumps({'_evidence': {'macro': block}}))
+            return macro.carry_series(closes, tmp, date(*today))
+
+    @staticmethod
+    def build(last, close, symbols=('SPY', '^VIX')):
+        return {'ok': True, 'input_series': {s: [{'date': f'{last}T00:00:00-05:00', 'close': close}] for s in symbols}}
+
+    def test_newest_good_build_fills_only_what_is_missing(self):
+        builds = {'20261226': self.build('2026-12-24', 1., ('SPY', 'HG=F')),
+                  '20261228': self.build('2026-12-28', 2.), '20261229': {'ok': False, 'note': 'no market data'}}
+        out, carried = self.carry(builds, {'HG=F': 'live'}, (2026, 12, 29))
+        self.assertEqual(carried, {'SPY': '2026-12-28'})
+        self.assertEqual((out['SPY'].iloc[-1], out['HG=F']), (2., 'live'))
+        self.assertEqual(out['SPY'].index[-1].date().isoformat(), '2026-12-28')
+        self.assertNotIn('^VIX', out)                       # a reading of the moment is never carried
+
+    def test_old_closes_are_not_used_even_from_a_new_build(self):
+        # A build that itself carried its series keeps the original date, so carrying cannot chain past the limit.
+        builds = {'20261229': self.build('2026-12-24', 1.)}
+        self.assertEqual(self.carry(builds, {}, (2026, 12, 29))[1], {'SPY': '2026-12-24'})
+        self.assertEqual(self.carry(builds, {}, (2026, 12, 30)), ({}, {}))
+
+
 if __name__ == '__main__':
     unittest.main()
 
