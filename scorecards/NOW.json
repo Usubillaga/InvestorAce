@@ -1,0 +1,143 @@
+{
+ "ticker": "NOW",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "name": "ServiceNow",
+ "price": 79.62,
+ "score": 5.8,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 24"
+ },
+ "fx_eur": {
+  "per_eur": 1.0673,
+  "asof": "Dec 29"
+ },
+ "tag": "Q3 2026",
+ "headline": "Sales +20.5% and guidance up. GAAP profit fell 45%. The price asks for about +12% cash growth a year, less than its sales trend.",
+ "price_line": "$79.62  •  Dec 28, 2026 close  |  Q3 2026 ended Sep 30, reported Oct 28",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$4.11B",
+    "change": "+20.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Contracted next 12 months (cRPO)",
+    "value": "$13.65B",
+    "change": "+20.5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income (GAAP)",
+    "value": "$385M",
+    "change": "−33%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Net income (GAAP)",
+    "value": "$277M",
+    "change": "−45%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$839M",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock pay",
+    "value": "$630M",
+    "change": "+28%",
+    "tone": "neg"
+   }
+  ],
+  "note": "FCF after stock pay $118M (derived: $839M − $91M capex − $630M). 2026 guide: subscription revenue $15.78–15.79B, company FCF margin 36%."
+ },
+ "valuation": {
+  "title": "WHAT THE PRICE EXPECTS",
+  "shares_m": 1043,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.67,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.43,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.4,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base $2.43B = TTM FCF after stock pay and after acquisition costs. Bull = 2026 guide (36% FCF margin less 15% stock pay).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "No growth, ever",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "2026 guide ($3.4B), then +10% a year",
+     "fcf_bn": 3.4,
+     "growth": 0.1
+    },
+    {
+     "label": "Sales trend (2023 → 2025)",
+     "growth": 0.217,
+     "trend": true
+    }
+   ],
+   "note": "FCF after stock pay: 2023 $1.10B, 2024 $1.67B, 2025 $2.62B. The first nine months of 2026 brought $0.92B, against $1.12B a year before."
+  }
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash less capex and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2023",
+    "value": 1.1,
+    "text": "$1.10B"
+   },
+   {
+    "label": "2024",
+    "value": 1.669,
+    "text": "$1.67B"
+   },
+   {
+    "label": "2025",
+    "value": 2.621,
+    "text": "$2.62B"
+   },
+   {
+    "label": "TTM",
+    "value": 2.427,
+    "text": "$2.43B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE SHEET & WHAT TO WATCH",
+  "lines": [
+   "Acquisitions  •  $9.2B of cash spent on deals in nine months, led by Armis.",
+   "Balance  •  Debt $7.5B (from $1.5B at Dec 2025); cash and securities $7.0B.",
+   "Buybacks  •  $2.2B in 9M, none in Q3.",
+   "Watch  •  Q4 cRPO guide +18.5% (Q3: +20.5%); report expected late January."
+  ]
+ },
+ "footnote": "Growth cases: FCF after stock pay grows for 10 years, then 2.5% a year, discounted at 8.5%, ÷ 1,043M diluted shares. Trend from SEC 10-K data. Display only, not tested in advance (owner decision Dec 26).",
+ "sources": "ServiceNow Q3 2026 release (8-K/A EX-99.1, Oct 28, 2026), Q3 2026 10-Q, FY2025 10-K, TradingView closes and FX (Dec 28–29).",
+ "notes": "Independent score 5.8: strong contracted growth, cash conversion and a price that asks for less than the sales trend, against falling GAAP profit, high stock pay, debt-funded acquisitions and Stage 4. TTM = FY25 2,621 + 9M26 921 − 9M25 1,115 USDm (OCF − capex − stock pay). Company FCF adds back acquisition costs ($371M in 9M26); this card does not."
+}

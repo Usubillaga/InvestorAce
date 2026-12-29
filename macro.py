@@ -42,6 +42,7 @@ import csv
 import io
 import json
 import math
+import time
 import urllib.request
 from datetime import datetime, timezone
 from path_features import diagnostics as path_diagnostics
@@ -53,17 +54,26 @@ except ImportError:
 
 SERIES = ['SPY', 'HG=F', 'CL=F', '^TNX', '^VIX', '^FVX', 'RSP', 'IYT', 'RHI', 'XLY', 'XLP']
 
+RETRY_PAUSES = (15, 60)   # seconds; without these series every company loses its label (29 Dec 2026)
+
+
 def _closes(period='2y'):
     if yf is None: return {}
     out = {}
-    for s in SERIES:
-        try:
-            h = yf.Ticker(s).history(period=period, auto_adjust=False)
-            if h is None or h.empty: continue
-            c = h['Close'].dropna()
-            if len(c): out[s] = c
-        except Exception:
-            continue
+    for pause in (0, *RETRY_PAUSES):
+        missing = [s for s in SERIES if s not in out]
+        if not missing: break
+        if pause:
+            print(f'Macro series missing, trying again in {pause}s:', ', '.join(missing))
+            time.sleep(pause)
+        for s in missing:
+            try:
+                h = yf.Ticker(s).history(period=period, auto_adjust=False)
+                if h is None or h.empty: continue
+                c = h['Close'].dropna()
+                if len(c): out[s] = c
+            except Exception as exc:
+                print('Macro series', s, 'failed:', type(exc).__name__)
     return out
 
 def _roc(ser, days=126, back=0):

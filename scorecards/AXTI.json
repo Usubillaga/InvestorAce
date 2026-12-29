@@ -1,0 +1,128 @@
+{
+ "ticker": "AXTI",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "name": "AXT Inc.",
+ "price": 33.9,
+ "score": 3.9,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 24"
+ },
+ "fx_eur": {
+  "per_eur": 1.0673,
+  "asof": "Dec 29"
+ },
+ "tag": "Q3 2026",
+ "headline": "Sales +163% on AI optics. The cash came from customers paying in advance, and exports need Chinese permits.",
+ "price_line": "$33.90  •  Dec 28, 2026 close  |  Q3 2026 ended Sep 30, reported Oct 29",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$73.4M",
+    "change": "+163%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "56.0%",
+    "change": "vs 22.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$28.4M",
+    "change": "vs −$1.1M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income (AXT holders)",
+    "value": "$25.7M",
+    "change": "vs −$1.9M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted shares",
+    "value": "65.9M",
+    "change": "+50%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Sales in China",
+    "value": "$40.3M",
+    "change": "55% of total",
+    "tone": "neg"
+   }
+  ],
+  "note": "Nine months: operating cash $100.8M, of which $82.4M is the rise in customer advances. $602M raised with new shares."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 65.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.03,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.1,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Hypothetical: Base = Q3 net income × 4 (after stock pay). Bull doubles it. Net cash of about $11 a share is not included; $400M of it is committed to the Chinese unit."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD m  |  9M 2026 with and without customer advances",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2023",
+    "value": -10.6,
+    "text": "−$11M"
+   },
+   {
+    "label": "2024",
+    "value": -21.0,
+    "text": "−$21M"
+   },
+   {
+    "label": "2025",
+    "value": -22.1,
+    "text": "−$22M"
+   },
+   {
+    "label": "9M 26",
+    "value": 75.3,
+    "text": "$75M"
+   },
+   {
+    "label": "w/o adv.",
+    "value": -7.1,
+    "text": "−$7M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Permits  •  Every indium phosphide export needs a Chinese permit; there is a backlog without one.",
+   "Chinese unit  •  Outside investors put $285–545M into Tongmei; AXT would keep about 73%.",
+   "Redemption  •  They can ask for their money back plus 8% a year without an IPO in 3 years.",
+   "Watch  •  Closing of that deal, permits, and gross margin after the shortage."
+  ]
+ },
+ "footnote": "Value = annual equity cash after stock pay ÷ rate ÷ 65.9M diluted shares (Q3); no growth, no net cash. Peak-like margins may not last. No 8-K on the closing of the Tongmei deal found by Dec 29.",
+ "sources": "AXT Q3 2026 release (8-K EX-99.1, Oct 29, 2026), Q3 2026 10-Q (Nov 12), 8-K on the Tongmei financing (Oct 28), FY2025 10-K, TradingView closes and FX (Dec 28–29).",
+ "notes": "Independent score 3.9: exceptional growth and a strong cash position, against cash flow funded by customer advances, 50% more shares, permit dependence on one government, minority redemption rights and Stage 4. 9M FCF after stock pay 100.8 − 22.6 − 2.9 = 75.3 USDm; customer advances rose from 0.1 to 82.5. Net cash: cash 485.5 + investments 27.3 + 272.0 − short-term loans 72.5 = 712 USDm; restricted cash 41.2 and long-term loans not counted."
+}

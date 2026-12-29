@@ -1,0 +1,144 @@
+{
+ "ticker": "NOW",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "name": "ServiceNow",
+ "price": 79.62,
+ "score": 5.8,
+ "stage": {
+  "value": 4,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0673,
+  "asof": "29 dic"
+ },
+ "lang": "es",
+ "tag": "T3 2026",
+ "headline": "Ventas +20,5% y guía al alza. El beneficio cae un 45%. El precio pide un +12% anual de caja, menos que su tendencia de ventas.",
+ "price_line": "US$ 79,62  •  cierre 28 dic 2026  |  T3 2026 cerrado el 30 sep, publicado el 28 oct",
+ "results": {
+  "title": "RESULTADOS T3 2026",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "4.106 M",
+    "change": "+20,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Contratado a 12 meses (cRPO)",
+    "value": "13.650 M",
+    "change": "+20,5%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo (GAAP)",
+    "value": "385 M",
+    "change": "−33%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio neto (GAAP)",
+    "value": "277 M",
+    "change": "−45%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Caja operativa",
+    "value": "839 M",
+    "change": "+3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Pagos en acciones",
+    "value": "630 M",
+    "change": "+28%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Caja libre tras pagos en acciones: 118 M (839 − 91 − 630). Guía 2026: suscripciones 15.780–15.790 M y margen de caja libre del 36%."
+ },
+ "valuation": {
+  "title": "QUÉ ESPERA EL PRECIO",
+  "shares_m": 1043,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.67,
+    "rate": 0.095
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 2.43,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 3.4,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base = 2.430 M en 12 meses, tras pagos en acciones y costes de compras. Bull = guía 2026 (margen del 36% menos 15% en acciones).",
+  "expectations": {
+   "rows": [
+    {
+     "label": "Sin crecer nunca",
+     "growth": 0.0,
+     "terminal": 0.0
+    },
+    {
+     "label": "Guía 2026 y luego +10% al año",
+     "fcf_bn": 3.4,
+     "growth": 0.1
+    },
+    {
+     "label": "Tendencia de ventas (2023 → 2025)",
+     "growth": 0.217,
+     "trend": true
+    }
+   ],
+   "note": "Caja libre tras pagos en acciones: 1.100 M en 2023, 1.669 M en 2024 y 2.621 M en 2025. Nueve meses de 2026: 921 M, frente a 1.115 M."
+  }
+ },
+ "chart": {
+  "title": "CAJA LIBRE TRAS PAGOS EN ACCIONES",
+  "subtitle": "M US$  |  caja operativa menos inversión y pagos en acciones",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2023",
+    "value": 1.1,
+    "text": "1.100 M"
+   },
+   {
+    "label": "2024",
+    "value": 1.669,
+    "text": "1.669 M"
+   },
+   {
+    "label": "2025",
+    "value": 2.621,
+    "text": "2.621 M"
+   },
+   {
+    "label": "12 meses",
+    "value": 2.427,
+    "text": "2.427 M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "BALANCE Y QUÉ VIGILAR",
+  "lines": [
+   "Compras  •  9.200 M gastados en empresas en nueve meses, sobre todo Armis.",
+   "Balance  •  Deuda 7.500 M (1.500 M en dic. 2025); caja y valores 7.000 M.",
+   "Recompras  •  2.200 M en nueve meses, ninguna en el T3.",
+   "Vigilar  •  Guía de cRPO del T4: +18,5% (T3: +20,5%). Resultados a finales de enero."
+  ]
+ },
+ "footnote": "Casos: la caja libre crece 10 años y luego un 2,5% anual, descontada al 8,5%, ÷ 1.043 M de acciones diluidas. Solo informativo, no probado de antemano.",
+ "sources": "Comunicado T3 2026 (8-K/A, 28 oct), informe trimestral T3 y anual 2025 (SEC). Precio y cambio: TradingView (28–29 dic).",
+ "notes": "Mismas cifras que la ficha en inglés."
+}

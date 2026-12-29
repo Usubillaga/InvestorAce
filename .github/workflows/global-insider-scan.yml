@@ -1,6 +1,10 @@
 name: Global insider disclosures
 on:
   workflow_dispatch:
+    inputs:
+      days:
+        description: Days to read; any number other than 4 is a check and is not published
+        default: '4'
   schedule:
     - cron: '35 13 * * 1-5'
 permissions:
@@ -17,9 +21,10 @@ jobs:
       - run: python3 -m unittest -v test_global_insider_scan test_bafin_insider test_sweden_insider
       - name: Scan official sources (read-only; no orders or score changes)
         env:
+          DAYS: ${{ inputs.days || '4' }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
         run: |
-          python3 global_insider_scan.py --as-of "$(date -u +%F)" --days 4 --sec-days 3 --sec-limit 800 --cn-pages 20
+          python3 global_insider_scan.py --as-of "$(date -u +%F)" --days "$DAYS" --sec-days 3 --sec-limit 800 --cn-pages 20
       - uses: actions/upload-artifact@v4
         with:
           name: global-insider-report
@@ -28,6 +33,7 @@ jobs:
           if-no-files-found: error
       # The site build (weekly_research.site_pages) publishes this snapshot as global-insider.html.
       - name: Commit the snapshot for the site
+        if: ${{ (inputs.days || '4') == '4' }}
         env:
           BRANCH: ${{ github.ref_name }}
         run: |

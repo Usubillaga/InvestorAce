@@ -1,0 +1,129 @@
+{
+ "ticker": "AXTI",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "name": "AXT Inc.",
+ "price": 33.9,
+ "score": 3.9,
+ "stage": {
+  "value": 4,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0673,
+  "asof": "29 dic"
+ },
+ "lang": "es",
+ "tag": "T3 2026",
+ "headline": "Ventas +163% por la IA. La caja viene de anticipos de clientes, y para exportar hace falta permiso de China.",
+ "price_line": "US$ 33,90  •  cierre 28 dic 2026  |  T3 2026 cerrado el 30 sep, publicado el 29 oct",
+ "results": {
+  "title": "RESULTADOS T3 2026",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "73,4 M",
+    "change": "+163%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Margen bruto",
+    "value": "56,0%",
+    "change": "antes 22,3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "28,4 M",
+    "change": "antes −1,1 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio neto (accionistas)",
+    "value": "25,7 M",
+    "change": "antes −1,9 M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Acciones diluidas",
+    "value": "65,9 M",
+    "change": "+50%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Ventas en China",
+    "value": "40,3 M",
+    "change": "55% del total",
+    "tone": "neg"
+   }
+  ],
+  "note": "Nueve meses: caja operativa 100,8 M, de ellos 82,4 M por más anticipos de clientes. 602 M captados con acciones nuevas."
+ },
+ "valuation": {
+  "title": "QUÉ VALE LA CAJA NORMALIZADA",
+  "shares_m": 65.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.03,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.1,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Hipotético: Base = beneficio del T3 × 4. Bull lo duplica. No incluye la caja neta, unos 11 US$ por acción; 400 M de ella van a la filial china."
+ },
+ "chart": {
+  "title": "CAJA LIBRE TRAS PAGOS EN ACCIONES",
+  "subtitle": "M US$  |  nueve meses de 2026, con y sin anticipos de clientes",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2023",
+    "value": -10.6,
+    "text": "−11 M"
+   },
+   {
+    "label": "2024",
+    "value": -21.0,
+    "text": "−21 M"
+   },
+   {
+    "label": "2025",
+    "value": -22.1,
+    "text": "−22 M"
+   },
+   {
+    "label": "9M 26",
+    "value": 75.3,
+    "text": "75 M"
+   },
+   {
+    "label": "sin antic.",
+    "value": -7.1,
+    "text": "−7 M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RIESGOS Y QUÉ VIGILAR",
+  "lines": [
+   "Permisos  •  Exportar fosfuro de indio exige permiso de China; hay pedidos en espera.",
+   "Filial china  •  Inversores ponen 285–545 M en Tongmei; AXT quedaría con un 73%.",
+   "Reembolso  •  Sin salida a bolsa en 3 años, pueden pedir su dinero más un 8% anual.",
+   "Vigilar  •  Cierre de esa operación, permisos y margen bruto."
+  ]
+ },
+ "footnote": "Valor = caja anual tras pagos en acciones ÷ tasa ÷ 65,9 M de acciones; sin crecimiento ni caja neta. Los márgenes actuales pueden no durar. A 29 dic no consta en la SEC el cierre de la operación de Tongmei.",
+ "sources": "Comunicado T3 (29 oct), informe trimestral (12 nov), 8-K de Tongmei (28 oct) e informe anual 2025, SEC. Precio y cambio: TradingView (28–29 dic).",
+ "notes": "Mismas cifras que la ficha en inglés."
+}

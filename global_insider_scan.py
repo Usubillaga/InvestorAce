@@ -282,9 +282,18 @@ def sec_scan(cutoff, days, limit, agent, fetch=get, *, now=None):
     return [r for r in rows if r.kind=='amendment_review' or (r.owner_key,r.transaction_date) not in review],stat
 
 
-def china_scan(market, cutoff, days, cap, fetch=get):
+def retried(fetch, *args, pause=3):
+    """One more try after a dropped connection; a second failure is the source's answer."""
+    try:
+        return fetch(*args)
+    except OSError:
+        time.sleep(pause)
+        return fetch(*args)
+
+
+def china_scan(market, cutoff, days, cap, fetch=get, pause=3):
     stat = dict(market=market,source='Shanghai Stock Exchange' if market=='CN-SH' else 'Shenzhen Stock Exchange',
-                status='unavailable',pages=0,pages_reported=None)
+                status='unavailable',pages=0,pages_reported=None,rows_read=0)
     rows=[]
     start=cutoff-timedelta(days=days-1)
     for page in range(1,cap+1):
@@ -294,14 +303,16 @@ def china_scan(market, cutoff, days, cap, fetch=get):
                              BEGIN_DATE=start.isoformat(),END_DATE=cutoff.isoformat())
                 query.update({'pageHelp.pageSize':25,'pageHelp.pageNo':page,'pageHelp.beginPage':page,
                               'pageHelp.endPage':page,'pageHelp.cacheSize':1})
-                data=json.loads(fetch(SSE_API+'?'+urlencode(query), 'Mozilla/5.0 (compatible; InvestorAce/1.0)', SSE))
+                data=json.loads(retried(fetch, SSE_API+'?'+urlencode(query), 'Mozilla/5.0 (compatible; InvestorAce/1.0)', SSE,
+                                        pause=pause))
                 values,paging=data['result'],data['pageHelp']
                 total, actual=int(paging['pageCount']),int(paging['pageNo'])
                 convert,key=sse_row,'CHANGE_DATE'
             else:
                 query=dict(SHOWTYPE='JSON',CATALOGID='1801_cxda',TABKEY='tab1',PAGENO=page,
                            txtStart=start.isoformat(),txtEnd=cutoff.isoformat())
-                data=json.loads(fetch(SZSE_API+'?'+urlencode(query), 'Mozilla/5.0 (compatible; InvestorAce/1.0)', SZSE))[0]
+                data=json.loads(retried(fetch, SZSE_API+'?'+urlencode(query), 'Mozilla/5.0 (compatible; InvestorAce/1.0)', SZSE,
+                                        pause=pause))[0]
                 values,paging=data['data'],data['metadata']
                 if '(万股)' not in paging['cols']['bdgs'] or data.get('error'):
                     raise ValueError('unexpected Shenzhen units or error')
@@ -313,6 +324,7 @@ def china_scan(market, cutoff, days, cap, fetch=get):
                 raise ValueError('date/page filters not honored')
             stat['pages']+=1
             stat['pages_reported']=total
+            stat['rows_read']+=len(values)                    # rows of every kind; only market purchases become events
             for line in values:
                 event=convert(line)
                 if event and (not event.publication_date or day(event.publication_date) <= cutoff):
@@ -320,8 +332,9 @@ def china_scan(market, cutoff, days, cap, fetch=get):
             if page>=total:
                 stat['status']='requested_pages_checked'
                 return rows,stat
-        except (OSError,ValueError,KeyError,IndexError,TypeError):
+        except (OSError,ValueError,KeyError,IndexError,TypeError) as error:
             stat['status']='partial' if stat['pages'] else 'unavailable'
+            stat['reason']=f'{type(error).__name__}: {error}'[:160]    # so that a dead source can be told from a changed one
             return rows,stat
     stat['status']='partial'
     return rows,stat
