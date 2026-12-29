@@ -1,41 +1,41 @@
 {
  "schema": "swing-experiments-v1",
  "as_of": "2026-12-28",
- "first_session": "2026-11-13",
- "session_count": 30,
- "archive_build": "20261228T233702598128-dd9feb0afbc64193bc2a93d8abb01efb",
+ "first_session": "2026-11-16",
+ "session_count": 29,
+ "archive_build": "20261229T165232434625-ecb618e0948247e6bc4652d4d61e2991",
  "price_source": "Yahoo Finance adjusted daily OHLC",
  "source_hashes": {
   "AR": "a7c8923320424c8bd7941790848279ebe52135b4503835dd2f47a923a5d117c6",
-  "CMCSA": "cb21f7a5ce49f96ca3bdedc4a3cf9c6c2b592f10a96c7c51cae59e2ebeedb3fe",
+  "CMCSA": "c0931cbdc07bd9f8181b60978e42a19efa1c7b39bfb9da55f4039974da885ec5",
   "CNX": "fed9db481bc8f2593b8841027066cbbd927351e4a7945f1c8193c59276dbfc08",
   "GDDY": "a9b3a2768e4e355aa002925e79ea620bfa4931b3976c538170e7dafd2ef98411",
-  "GEN": "20f9fddff395ffd841eea4e280a5df4df5e4abde0922b7a55187f12fc43b08ca",
-  "MO": "5313fcda863690eec63f3bc4b8406b99e358d43ec5efeffc1859d2d81346d93a",
-  "WKL.AS": "3d03d024b6a28bb88ceb5d598104aa57a73ab1391e691ae36b3e84e21c748028"
+  "GEN": "334058a78f84863a9d74c25d13fae3273bdaee7a30e30f9e84c48c9e09bdf23c",
+  "MO": "98619f3f77e03c3fd366b5f8d829d3ca5940475199492010fb215f4943e9af60",
+  "WKL.AS": "6c26022d03777b1ffb0a83eb44e62bd669559d09cc67c9df65f74a4c3447bc25"
  },
  "gap": {
   "control": {
-   "ending_pct": 2.3559,
-   "max_drawdown_pct": -2.1477,
+   "ending_pct": 3.5976,
+   "max_drawdown_pct": -1.2394,
    "incomplete_marks": 0,
-   "buys": 8,
+   "buys": 7,
    "capped": 0,
-   "sizing_coverage": 8,
+   "sizing_coverage": 7,
    "max_weight_pct": 12.0,
-   "worst_observed_open_pct": -0.4654,
-   "observed_opens": 26
+   "worst_observed_open_pct": -0.4391,
+   "observed_opens": 24
   },
   "capped": {
-   "ending_pct": 2.3559,
-   "max_drawdown_pct": -2.1477,
+   "ending_pct": 3.5976,
+   "max_drawdown_pct": -1.2394,
    "incomplete_marks": 0,
-   "buys": 8,
+   "buys": 7,
    "capped": 0,
-   "sizing_coverage": 8,
+   "sizing_coverage": 7,
    "max_weight_pct": 12.0,
-   "worst_observed_open_pct": -0.4654,
-   "observed_opens": 26
+   "worst_observed_open_pct": -0.4391,
+   "observed_opens": 24
   },
   "scenarios": [
    {
