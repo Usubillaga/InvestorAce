@@ -96,8 +96,10 @@ REPORTING-OWNER:
                                  CHANGE_NUM='12', CURRENT_AVG_PRICE='14', CHANGE_REASON='二级市场买卖',
                                  CHANGE_DATE=friday.isoformat(), FORM_DATE=friday.isoformat())
         workflow = Path(__file__).with_name('.github') / 'workflows/global-insider-scan.yml'
-        command = re.search(r'^ *python3 (global_insider_scan[.]py .*)$', workflow.read_text(), re.M)[1]
-        argv = shlex.split(command.replace('$(date -u +%F)', monday.isoformat()))
+        text = workflow.read_text()
+        command = re.search(r'^ *python3 (global_insider_scan[.]py .*)$', text, re.M)[1]
+        days, = set(re.findall(r"inputs[.]days [|][|] '(\d+)'", text)) | set(re.findall(r"default: '(\d+)'", text))
+        argv = shlex.split(command.replace('$(date -u +%F)', monday.isoformat()).replace('$DAYS', days))
 
         def scan_china(market, cutoff, days, cap):
             if market == 'CN-SZ':
