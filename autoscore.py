@@ -49,7 +49,9 @@ SECTOR_ALIAS = {"Basic Materials": "Materials"}
 # Yahoo puts payment processors and bitcoin/AI-hosting miners under "Financial Services", which the regime table does
 # not map (banks, brokers and insurers stay out of the model). Named non-bank exceptions, mapped like DLO/CPAY and
 # NBIS/CRWV (user's request, 29 Nov 2026: the Blue watchlist into the universe).
-SYMBOL_SECTOR = {"PYPL": "Technology", "FISV": "Technology", "IREN": "AI Infra"}
+SYMBOL_SECTOR = {"PYPL": "Technology", "FISV": "Technology", "IREN": "AI Infra",
+                 # Payment networks and a rating agency, mapped like CPAY and SPGI (user's request, 29 Dec 2026).
+                 "V": "Technology", "MA": "Technology", "MCO": "Info Svcs"}
 # Commodity producers are valued on the multi-year cycle mean, never on a
 # peak-price TTM (AGENTS.md); the label stays capped until review.
 COMMODITY_SECTORS = ("Energy", "Materials")
