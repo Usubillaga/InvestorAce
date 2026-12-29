@@ -1,0 +1,124 @@
+{
+ "lang": "es",
+ "ticker": "FSLR",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "ENERGÍA SOLAR",
+ "name": "First Solar",
+ "headline": "El beneficio sube un 25%, pero sin créditos fiscales la operación pierde dinero.",
+ "price": 149.97,
+ "price_line": "US$ 149,97  •  28 dic 2026  |  T3 2026 cerrado el 30 sep",
+ "score": 5.3,
+ "stage": {
+  "value": 4,
+  "asof": "24 dic"
+ },
+ "fx_eur": {
+  "per_eur": 1.0711,
+  "asof": "24 dic"
+ },
+ "results": {
+  "title": "RESULTADOS T3",
+  "rows": [
+   {
+    "metric": "Ingresos",
+    "value": "1.231 M",
+    "change": "−23%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Beneficio neto",
+    "value": "571 M",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio por acción",
+    "value": "5,30 US$",
+    "change": "+25%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Beneficio operativo",
+    "value": "546 M",
+    "change": "+17%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Créditos fiscales incluidos",
+    "value": "638 M",
+    "change": "+61%",
+    "tone": "neu"
+   },
+   {
+    "metric": "Caja operativa (9 meses)",
+    "value": "−403 M",
+    "change": "antes +815 M",
+    "tone": "neg"
+   }
+  ],
+  "note": "Ayudas aún sin cobrar: 1.875 M, de ellos 1.588 M a más de 12 meses."
+ },
+ "valuation": {
+  "title": "QUÉ VALE LA CAJA NORMALIZADA",
+  "shares_m": 107.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.6,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.3,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.8,
+    "rate": 0.09
+   }
+  ],
+  "condition": "Base = unos 1.800 M de beneficio en 2026, recortado por riesgo político. El crédito baja desde 2030; los escenarios no lo recogen."
+ },
+ "chart": {
+  "title": "BENEFICIO OPERATIVO, CON Y SIN AYUDAS",
+  "subtitle": "M US$; sin ayudas = restando las subvenciones incluidas en el coste de ventas",
+  "kind": "bars",
+  "items": [
+   {
+    "label": "T3 2025 publicado",
+    "value": 466.1,
+    "text": "466 M"
+   },
+   {
+    "label": "T3 2025 sin ayudas",
+    "value": 69.8,
+    "text": "70 M"
+   },
+   {
+    "label": "T3 2026 publicado",
+    "value": 546.1,
+    "text": "546 M"
+   },
+   {
+    "label": "T3 2026 sin ayudas",
+    "value": -91.9,
+    "text": "−92 M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "QUÉ VIGILAR",
+  "lines": [
+   "Guía 2026  •  Ventas de 4.600–4.900 M y 16–17 GW, ambas recortadas.",
+   "Balance  •  Caja neta de 1.500 M; recompra de 150 M en marcha, de 500 M.",
+   "Riesgo  •  Cobro de los créditos, aranceles y contratos cancelados.",
+   "Directivos  •  Ventas de ago. a oct. a 174–249 US$; ninguna compra en bolsa."
+  ]
+ },
+ "footnote": "Valor = flujo de caja anual tras pagos en acciones ÷ tasa ÷ 107,7 M de acciones; sin crecimiento. «Sin ayudas» es una resta, no una previsión: precios y costes serían otros.",
+ "sources": "Comunicado e informe trimestral (29 oct), 8-K (30 nov) y Forms 4 (ago–oct), SEC. Precio: TradingView (28 dic); cambio: FRED (24 dic).",
+ "notes": "Mismas cifras que la ficha en inglés."
+}

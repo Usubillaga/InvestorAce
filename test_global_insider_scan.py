@@ -128,9 +128,20 @@ REPORTING-OWNER:
             raise OSError('not available')
         d=date(2026,12,1)
         self.assertEqual(g.sec_scan(d,1,1,'test',fetch=down)[1]['status'],'unavailable')
-        self.assertEqual(g.china_scan('CN-SH',d,1,1,fetch=down)[1]['status'],'unavailable')
+        stat=g.china_scan('CN-SZ',d,1,1,fetch=down,pause=0)[1]
+        self.assertEqual((stat['status'],stat['reason']),('unavailable','OSError: not available'))
         payload={'result':[{'CHANGE_DATE':'2026-11-30'}],'pageHelp':{'pageCount':1,'pageNo':1}}
         self.assertEqual(g.china_scan('CN-SH',d,1,1,fetch=lambda *a:json.dumps(payload))[1]['status'],'unavailable')
+
+    def test_dropped_connection_is_tried_once_more(self):
+        calls=[]
+        def flaky(*args):
+            calls.append(args)
+            if len(calls)==1:
+                raise OSError('reset')
+            return json.dumps([{'data':[],'metadata':{'cols':{'bdgs':'变动股份数(万股)'},'pagecount':1,'pageno':1}}])
+        stat=g.china_scan('CN-SZ',date(2026,12,1),1,1,fetch=flaky,pause=0)[1]
+        self.assertEqual((len(calls),stat['status'],stat.get('reason')),(2,'requested_pages_checked',None))
 
     def test_site_page_from_committed_snapshot_and_nav_label(self):
         import tempfile
