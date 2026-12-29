@@ -5,10 +5,10 @@
  "currency": "USD",
  "tag": "TELEVISIÓN",
  "name": "Fox Corporation",
- "headline": "Trimestre récord por el Mundial y las elecciones. Lo que decide ahora es la compra de Roku.",
+ "headline": "Roku ya es de Fox desde el 6 de noviembre. La deuda pasa de 6.600 a unos 17.000 M y hay un 34% más de acciones.",
  "price": 74.28,
- "price_line": "US$ 74,28  •  28 dic 2026  |  T1 FY2027 cerrado el 30 sep",
- "score": 5.3,
+ "price_line": "US$ 74,28  •  28 dic 2026  |  T1 FY2027 cerrado el 30 sep (sin Roku)",
+ "score": 4.6,
  "stage": {
   "value": 2,
   "asof": "24 dic"
@@ -61,11 +61,11 @@
  },
  "valuation": {
   "title": "VALOR POR CAJA NORMALIZADA",
-  "shares_m": 421.8,
+  "shares_m": 567.9,
   "scenarios": [
    {
     "name": "Bear",
-    "fcf_bn": 1.4,
+    "fcf_bn": 1.3,
     "rate": 0.1
    },
    {
@@ -75,51 +75,51 @@
    },
    {
     "name": "Bull",
-    "fcf_bn": 2.2,
+    "fcf_bn": 2.6,
     "rate": 0.085
    }
   ],
-  "condition": "Base: por debajo de los 12 meses (2,07 mil M), que incluyen Mundial y elecciones. Fox sola, sin Roku."
+  "condition": "Base: Fox normalizada 1,8 + Roku 0,48 − 0,50 mil M de intereses nuevos tras impuestos (derivado). Sin ahorros."
  },
  "chart": {
   "title": "FLUJO LIBRE TRAS PAGAR EN ACCIONES",
-  "subtitle": "Miles de M US$",
-  "kind": "columns",
+  "subtitle": "Miles de M US$, 12 meses a 30 sep 2026",
+  "kind": "bars",
   "items": [
    {
-    "label": "FY24",
-    "value": 1.405,
-    "text": "1,41"
-   },
-   {
-    "label": "FY25",
-    "value": 2.858,
-    "text": "2,86"
-   },
-   {
-    "label": "FY26",
-    "value": 1.336,
-    "text": "1,34"
-   },
-   {
-    "label": "12 meses",
+    "label": "Fox sola",
     "value": 2.065,
-    "text": "2,06",
+    "text": "2,07"
+   },
+   {
+    "label": "Roku sola",
+    "value": 0.482,
+    "text": "0,48"
+   },
+   {
+    "label": "Intereses nuevos tras impuestos (derivado)",
+    "value": -0.505,
+    "text": "−0,51"
+   },
+   {
+    "label": "Suma (derivada)",
+    "value": 2.042,
+    "text": "2,04",
     "highlight": true
    }
   ],
-  "note": ""
+  "note": "Fox incluye el Mundial y las elecciones."
  },
  "watch": {
   "title": "QUÉ VIGILAR",
   "lines": [
-   "Roku  •  Pagará 96 US$ en efectivo y 0,9693 acciones de Fox por cada acción de Roku.",
-   "Financiación  •  Compromisos de 12.000 M en préstamos: la deuda actual es de 6.600 M.",
-   "Si falla  •  Hasta 1.200 M de indemnización si no hay permiso de competencia.",
-   "Acciones  •  Las nuevas para Roku diluirán; no están en este cálculo."
+   "Precio pagado  •  95,30 US$ y 0,9799 acciones de Fox por cada acción de Roku.",
+   "Efectivo  •  Unos 14.100 M pagados y 144,5 M de acciones nuevas.",
+   "Deuda  •  8.400 M en bonos del 5,6% al 7,3% y 2.000 M en préstamo.",
+   "Próximo informe  •  El primero con Roku dentro: ahí se verá la caja real."
   ]
  },
- "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Valor = flujo normalizado ÷ tasa ÷ acciones, sin crecimiento. El flujo base es un juicio, no un dato publicado.",
- "sources": "Informe 10-Q y comunicado del T3 2026 (SEC). Precio y etapa: Yahoo; cambio: FRED (18 dic).",
- "notes": "Nota 5,3: buena caja y recompras, rebajada por ingresos no repetibles y por la deuda y dilución de Roku."
+ "footnote": "Flujo libre = flujo operativo − inversiones − pagos en acciones. Suma derivada, no es un dato publicado: préstamo al 5,5% e impuestos del 23% supuestos. Valor = flujo ÷ tasa ÷ acciones, sin crecimiento.",
+ "sources": "10-Q de Fox y de Roku a 30 sep 2026, 10-K de Roku 2025, 8-K de Fox del 6 y 13 nov 2026 (SEC). Precio, acciones y etapa: Yahoo; cambio: FRED (18 dic).",
+ "notes": "Corrige la ficha del 28 dic, que daba la compra por pendiente. Nota 4,6 (antes 5,3): más deuda y dilución, y el precio dobla el valor base."
 }
