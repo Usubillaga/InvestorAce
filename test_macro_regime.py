@@ -239,6 +239,16 @@ class CarriedSeries(unittest.TestCase):
         self.assertEqual(out['SPY'].index[-1].date().isoformat(), '2026-12-28')
         self.assertNotIn('^VIX', out)                       # a reading of the moment is never carried
 
+    def test_series_downloaded_at_the_start_of_the_build_are_not_asked_for_again(self):
+        early = dict.fromkeys(macro.SERIES[1:], 'early')
+        with patch.object(macro, '_closes', return_value={}) as again, \
+                patch.object(macro, 'carry_series', return_value=({}, {})) as carry:
+            macro.read_macro(early)
+            again.assert_called_once_with(['SPY'])
+            carry.assert_called_once_with(early)
+            macro.read_macro(dict(early, SPY='early'))
+            again.assert_called_once()
+
     def test_old_closes_are_not_used_even_from_a_new_build(self):
         # A build that itself carried its series keeps the original date, so carrying cannot chain past the limit.
         builds = {'20261229': self.build('2026-12-24', 1.)}

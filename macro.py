@@ -57,11 +57,11 @@ SERIES = ['SPY', 'HG=F', 'CL=F', '^TNX', '^VIX', '^FVX', 'RSP', 'IYT', 'RHI', 'X
 RETRY_PAUSES = (15, 60)   # seconds; without these series every company loses its label (29 Dec 2026)
 
 
-def _closes(period='2y'):
+def _closes(series=None, period='2y'):
     if yf is None: return {}
     out = {}
     for pause in (0, *RETRY_PAUSES):
-        missing = [s for s in SERIES if s not in out]
+        missing = [s for s in series or SERIES if s not in out]
         if not missing: break
         if pause:
             print(f'Macro series missing, trying again in {pause}s:', ', '.join(missing))
@@ -515,9 +515,15 @@ def classify(growth, inflation, signals=None):
                 weights={k: round(v, 4) for k, v in regime_weights(gs, is_).items()})
 
 
-def read_macro():
-    """Returns the live regime, the two impulses, a recession score and VIX."""
-    c, carried = carry_series(_closes())
+def read_macro(closes=None):
+    """Returns the live regime, the two impulses, a recession score and VIX.
+
+    `closes` are series this build already downloaded. Only a missing one is asked for again: by the end of a
+    build the universe has often used up Yahoo's limit, and the second download then lost the regime."""
+    closes = dict(closes or {})
+    if any(s not in closes for s in SERIES):
+        closes = {**closes, **_closes([s for s in SERIES if s not in closes])}
+    c, carried = carry_series(closes)
     if not c:
         return dict(ok=False, note='no market data')
 

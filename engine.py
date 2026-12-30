@@ -2476,6 +2476,7 @@ def snapshot(macro=None, captured_at=None):
     return EVIDENCE.publish_record(record, bundle)['day']
 
 
+MACRO_CLOSES = {}  # the market series downloaded first in this build, before the universe uses up Yahoo's limit
 LIVE_10Y = None   # the ^TNX close this build priced on; None if the pull failed
 
 # ---------------------------------------------------------------------
@@ -2505,13 +2506,14 @@ def sync_risk_free():
        book at it. Ordering is the whole point: fetch_prices() calls
        WACC.compute() per row, so a risk-free set afterwards would stamp the
        provenance correctly and price everything at the old rate anyway."""
-    global LIVE_10Y
-    LIVE_10Y = None
+    global LIVE_10Y, MACRO_CLOSES
+    LIVE_10Y, MACRO_CLOSES = None, {}
     if WACC is None:
         return None
     try:
         from macro import _closes
-        ser = (_closes() or {}).get('^TNX')
+        MACRO_CLOSES = _closes() or {}
+        ser = MACRO_CLOSES.get('^TNX')
         if ser is None or not len(ser):
             return None
         LIVE_10Y = float(ser.iloc[-1])
@@ -2549,7 +2551,7 @@ def run_build():
         print('Dynamic yfinance analysis:', dynamic_counts)
         refresh_insiders(client=sec_client) if sec_client is not None else refresh_insiders()
         populate_epv()
-        macro = read_macro()
+        macro = read_macro(MACRO_CLOSES)
         # Same market-data availability as the regime reading; stored closes mean Yahoo is refusing requests.
         if macro.get('ok') and 'SPY' not in (macro.get('carried_series') or {}):
             try:
