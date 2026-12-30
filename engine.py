@@ -15,6 +15,7 @@ from pathlib import Path
 from html import escape
 from urllib.parse import urlsplit, quote as urlquote
 from low_radar_data import quote_fields
+import alpaca_probe as ALPACA
 import evidence as EVIDENCE
 import assessment as ASSESSMENT
 import source_review as SOURCE_REVIEW
@@ -1785,6 +1786,52 @@ def regime_history():
     return dates, series
 
 _LIVE_TICKERS = {}
+_FIRST_TICKERS, _FIRST_PACKETS = {}, {}
+FIRST_FINANCIALS_MAX = 40
+
+
+def _specialized(row):
+    """Rows whose financials never come from the ordinary provider packet."""
+    return (row.get('fundamentals_refresh') == 'QUOTE_ONLY' or row.get('built') == 'fund'
+            or row.get('sector') in ('REIT', 'Midstream', 'Banks', 'Insurance')
+            or row.get('cash_flow_basis') in ('FFO_REPORTED_NOT_FCFE',
+                'ISSUER_DISTRIBUTABLE_CASH_FLOW_TO_COMMON_EQUITY'))
+
+
+def _usable_packet(facts):
+    return bool(isinstance(facts, dict) and finite_number((facts.get('inputs') or {}).get('fcf')) is not None
+                and positive_number((facts.get('inputs') or {}).get('shares')) is not None
+                and facts.get('financial_currency'))
+
+
+def first_financials(cache_path=None, as_of=None, ticker_factory=None):
+    """Fetch companies without a stored packet before the universe is priced.
+
+    Yahoo starts refusing requests late in the price loop on many builds. Then
+    companies with a stored packet keep it, but a new company has nothing.
+    """
+    _FIRST_TICKERS.clear()
+    _FIRST_PACKETS.clear()
+    as_of = as_of or datetime.now(timezone.utc)
+    try:
+        cache = json.loads(Path(cache_path or 'history/_dynamic_cache.json').read_text(encoding='utf-8'))
+        entries = cache['entries'] if cache.get('schema') == LIVE_ANALYSIS.VERSION else {}
+        stored = {symbol for symbol, facts in entries.items()
+                  if isinstance(facts, dict) and facts.get('financial_period')}
+    except (OSError, ValueError, KeyError, AttributeError):
+        stored = set()
+    missing = [t for t, row in DATA.items() if not _specialized(row) and row.get('yf', t) not in stored]
+    for ticker in missing[:FIRST_FINANCIALS_MAX]:
+        symbol = DATA[ticker].get('yf', ticker)
+        try:
+            obj = (ticker_factory or yf.Ticker)(symbol)
+            facts = LIVE_ANALYSIS.extract(obj, symbol, as_of=as_of)
+        except Exception:
+            continue
+        if _usable_packet(facts):
+            _FIRST_TICKERS[ticker], _FIRST_PACKETS[symbol] = obj, facts
+    print(f'Companies without stored financials: {len(missing)}; fetched first: {len(_FIRST_PACKETS)}')
+    return len(_FIRST_PACKETS)
 
 
 def fetch_prices():
@@ -1805,7 +1852,7 @@ def fetch_prices():
             # price/momentum data for the whole row.
             d['ngv_note'] = 'N/A: ' + d['na']
         try:
-            tk = yf.Ticker(d.get('yf', t))
+            tk = _FIRST_TICKERS.get(t) or yf.Ticker(d.get('yf', t))
             _LIVE_TICKERS[t] = tk
             observed = None
             fi = {}
@@ -1859,7 +1906,7 @@ def fetch_prices():
             _fetch_momentum(tk, d)
             if WACC is not None and d.get('shares') and not d.get('primary_perimeter_since'):
                 try:
-                    inp = WACC.fetch(d.get('yf', t), yf=yf)
+                    inp = WACC.fetch(d.get('yf', t), yf=yf, ticker=tk)
                     if inp and finite_number(inp.get('beta')) is not None:
                         mc = d['price'] * d['shares'] * 1e6
                         rw, _det = WACC.compute(
@@ -1873,6 +1920,51 @@ def fetch_prices():
                     d['wacc_note'] = f'manual rate fallback: {type(exc).__name__}'
         except Exception as e:
             d['price_note'] = f'fetch failed: {type(e).__name__}'
+
+class _History:
+    """The one ticker method `_fetch_momentum` needs, over an already fetched frame."""
+    def __init__(self, frame):
+        self.frame = frame
+
+    def history(self, **_):
+        return self.frame
+
+
+def last_resort_price(ticker, row, frames, as_of, get=None):
+    """Alpaca's last daily close for a USD stock that neither Yahoo nor a stored quote could price.
+
+    `frames` is filled once per build, with one request for all of them. Does nothing without the owner's keys.
+    A quote rejected as invalid, in another currency or outside its band is not a missing quote and stays rejected.
+    """
+    def missing(d):
+        note = d.get('price_note') or ''
+        return (positive_number(d.get('price')) is None and d.get('cur') == 'USD'
+                and (note == 'no quote' or note.startswith('fetch failed')))
+    if not missing(row):
+        return False
+    if 'data' not in frames:
+        try:
+            frames['data'] = ALPACA.histories(sorted(d.get('yf', t) for t, d in DATA.items() if missing(d)), as_of, get)
+        except Exception as exc:
+            print(f'Alpaca unavailable: {type(exc).__name__}')
+            frames['data'] = {}
+    frame = frames['data'].get(row.get('yf', ticker))
+    if frame is None:
+        return False
+    price, stamp = positive_number(float(frame['Close'].iloc[-1])), frame.index[-1].isoformat()
+    band = row.get('sanity')
+    if not _valid_band(band):
+        year = frame.iloc[-252:]
+        band = (round(float(year['Low'].min()) * .5, 2), round(float(year['High'].max()) * 2, 2))
+    if (price is None or not band[0] <= price <= band[1]
+            or ASSESSMENT.quote_status(dict(price=price, quote_observed_at=stamp), as_of) != 'DATED'):
+        return False
+    row.update(price=price, price_ts=as_of.strftime('%Y-%m-%d %H:%M UTC'), quote_observed_at=stamp, sanity=band,
+               quote_time_status='DAILY_CLOSE', price_note='Yahoo unavailable: last daily close from Alpaca.')
+    _fetch_momentum(_History(frame), row)
+    print(f'{ticker}: Yahoo unavailable, Alpaca close of {stamp[:10]} used')
+    return True
+
 
 def _sec_client():
     """One rate-limited SEC client per build, or None without SEC_USER_AGENT."""
@@ -1908,8 +2000,36 @@ def refresh_insiders(client=None, as_of=None):
         return None
 
 
+# Federal Reserve H.10 daily rates on FRED: series, and whether it counts USD per unit (else units per USD).
+FED_FX = {'EUR': ('DEXUSEU', True), 'GBP': ('DEXUSUK', True), 'AUD': ('DEXUSAL', True), 'CNY': ('DEXCHUS', False),
+          'CAD': ('DEXCAUS', False), 'CHF': ('DEXSZUS', False), 'DKK': ('DEXDNUS', False), 'HKD': ('DEXHKUS', False),
+          'JPY': ('DEXJPUS', False), 'TWD': ('DEXTAUS', False), 'SEK': ('DEXSDUS', False), 'NOK': ('DEXNOUS', False),
+          'KRW': ('DEXKOUS', False), 'INR': ('DEXINUS', False), 'BRL': ('DEXBZUS', False), 'MXN': ('DEXMXUS', False)}
+FED_FX_MAX_AGE = 14     # days; H.10 appears weekly
+
+
+def fed_fx(base, quote, as_of, fetch=None):
+    """(units of quote per base, oldest rate date) from the Federal Reserve, or None. Used when Yahoo has no rate."""
+    import macro
+
+    def usd(currency):
+        if currency == 'USD':
+            return 1., as_of.date()
+        series, per_unit = FED_FX[currency]
+        day, value = max(row for row in (fetch or macro._fred)(series) if row[0] <= as_of.date().isoformat())
+        day = datetime.fromisoformat(day).date()
+        if (as_of.date() - day).days > FED_FX_MAX_AGE or positive_number(value) is None:
+            raise ValueError('stale')
+        return (value if per_unit else 1 / value), day
+    try:
+        (a, day_a), (b, day_b) = usd(base), usd(quote)
+        return a / b, min(day_a, day_b)
+    except Exception:
+        return None
+
+
 def _fx_rate(base, quote, cache, as_of, factory=None):
-    """Quote-currency units per statement-currency unit, once per pair per build."""
+    """Quote-currency units per statement-currency unit, once per pair per build; Yahoo first, then the Fed."""
     pair = f'{base}{quote}'
     if pair not in cache:
         rate = None
@@ -1920,6 +2040,11 @@ def _fx_rate(base, quote, cache, as_of, factory=None):
         except Exception:
             rate = None
         cache[pair] = dict(pair=pair, rate=rate, observed_at=as_of.isoformat(), source='YAHOO_FX') if rate else None
+        official = None if rate or factory else fed_fx(base, quote, as_of)
+        if official:
+            cache[pair] = dict(pair=pair, rate=official[0], observed_at=official[1].isoformat() + 'T00:00:00+00:00',
+                               source='FEDERAL_RESERVE_H10')
+            print(f'FX {pair}: Yahoo unavailable, Federal Reserve rate of {official[1]} used')
     return cache[pair]
 
 
@@ -1967,12 +2092,11 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
     dirty = False
     counts = dict(refreshed=0, retained_newer_period=0, sec_newer_quarter=0, sec_primary=0, cached=0, unavailable=0,
                   specialized=0)
-    fx_cache = {}
+    fx_cache, alpaca_frames = {}, {}
     for ticker, row in DATA.items():
-        if (row.get('fundamentals_refresh') == 'QUOTE_ONLY' or row.get('built') == 'fund'
-                or row.get('sector') in ('REIT', 'Midstream', 'Banks', 'Insurance')
-                or row.get('cash_flow_basis') in ('FFO_REPORTED_NOT_FCFE',
-                    'ISSUER_DISTRIBUTABLE_CASH_FLOW_TO_COMMON_EQUITY')):
+        if _specialized(row):
+            if ticker_factory is None:
+                last_resort_price(ticker, row, alpaca_frames, as_of)
             counts['specialized'] += 1
             continue
         symbol = row.get('yf', ticker)
@@ -1988,15 +2112,15 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             previous = None
         if previous is not None:
             previous = LIVE_ANALYSIS.corpay_cash_facts(previous, as_of=as_of)
-        try:
-            obj = ticker_factory(symbol) if ticker_factory else _LIVE_TICKERS.get(ticker)
-            obj = obj if obj is not None else yf.Ticker(symbol)
-            fresh = LIVE_ANALYSIS.extract(obj, symbol, as_of=as_of)
-        except Exception:
-            fresh = None
-        valid = (isinstance(fresh, dict) and finite_number((fresh.get('inputs') or {}).get('fcf')) is not None
-                 and positive_number((fresh.get('inputs') or {}).get('shares')) is not None
-                 and fresh.get('financial_currency'))
+        fresh = None if ticker_factory else _FIRST_PACKETS.get(symbol)
+        if fresh is None:
+            try:
+                obj = ticker_factory(symbol) if ticker_factory else _LIVE_TICKERS.get(ticker)
+                obj = obj if obj is not None else yf.Ticker(symbol)
+                fresh = LIVE_ANALYSIS.extract(obj, symbol, as_of=as_of)
+            except Exception:
+                fresh = None
+        valid = _usable_packet(fresh)
         # A provider can briefly serve an older statement set than the one
         # already stored. Never let that overwrite newer dated financials:
         # keep the newer period and take only market fields from the fetch.
@@ -2032,6 +2156,17 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             if newer is not None:
                 fresh = newer
                 counts['sec_newer_quarter' if was_lagging else 'sec_primary'] += 1
+        if not valid and previous is not None and sec is not None:
+            # Yahoo refused the statements: a quarter reported since then still comes from the SEC.
+            try:
+                newer = SEC_QUARTERS.catch_up(previous, symbol, sec['client'], sec['ciks'], as_of.date(), log=print)
+            except Exception as exc:
+                print(f'SEC catch-up {symbol}: failed ({type(exc).__name__}: {str(exc)[:120]})')
+                newer = None
+            if newer is not None:
+                previous = entries[symbol] = newer
+                dirty = True
+                counts['sec_newer_quarter'] += 1
         facts = fresh if valid else previous or fresh
         cached = not valid and previous is not None
         if not isinstance(facts, dict):
@@ -2105,6 +2240,8 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
                 facts['beta'] = reference.get('beta')
             if not (facts.get('fx') or {}).get('rate'):
                 facts['fx'] = reference.get('fx')
+        if ticker_factory is None:
+            last_resort_price(ticker, row, alpaca_frames, as_of)
         pricing = dict(quote=dict(price=row.get('price'), observed_at=row.get('quote_observed_at')),
             risk_free=WACC.resolve_risk_free()/100., mrp=WACC.MARKET_RISK_PREMIUM/100., as_of=as_of,
             cushion_tolerance=CUSHION_TOL)
@@ -2538,6 +2675,7 @@ def run_build():
         SOURCE_REVIEW.load()  # reject malformed review data before fetching or publishing
         ASSESSMENT.load_reviews()
         sync_risk_free()
+        first_financials()
         fetch_prices()
         sec_client = _sec_client()
         sec = None

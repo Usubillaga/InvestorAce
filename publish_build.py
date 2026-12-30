@@ -58,9 +58,9 @@ def build_site(root, tests=True):
         [sys.executable, 'stock_compare.py', '--refresh'],
         [sys.executable, 'weekly_research.py', '--output', 'public', '--require-committed-report'],
     ]
-    # Tests are offline by contract: never hand them the SEC agent, or a
-    # mocked run_build would call the SEC and write history/ caches.
-    offline = {k: v for k, v in os.environ.items() if k != 'SEC_USER_AGENT'}
+    # Tests are offline by contract: never hand them the SEC agent or the Alpaca keys, or a
+    # mocked run_build would call them and write history/ caches.
+    offline = {k: v for k, v in os.environ.items() if k not in ('SEC_USER_AGENT', 'ALPACA_KEY_ID', 'ALPACA_SECRET_KEY')}
     for command in commands:
         if len(command) > 1 and command[1] == 'weekly_research.py':
             for experiment, args in (('swing_experiments.py', []), ('long_short_lab.py', ['--write'])):
