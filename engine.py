@@ -1785,6 +1785,52 @@ def regime_history():
     return dates, series
 
 _LIVE_TICKERS = {}
+_FIRST_TICKERS, _FIRST_PACKETS = {}, {}
+FIRST_FINANCIALS_MAX = 40
+
+
+def _specialized(row):
+    """Rows whose financials never come from the ordinary provider packet."""
+    return (row.get('fundamentals_refresh') == 'QUOTE_ONLY' or row.get('built') == 'fund'
+            or row.get('sector') in ('REIT', 'Midstream', 'Banks', 'Insurance')
+            or row.get('cash_flow_basis') in ('FFO_REPORTED_NOT_FCFE',
+                'ISSUER_DISTRIBUTABLE_CASH_FLOW_TO_COMMON_EQUITY'))
+
+
+def _usable_packet(facts):
+    return bool(isinstance(facts, dict) and finite_number((facts.get('inputs') or {}).get('fcf')) is not None
+                and positive_number((facts.get('inputs') or {}).get('shares')) is not None
+                and facts.get('financial_currency'))
+
+
+def first_financials(cache_path=None, as_of=None, ticker_factory=None):
+    """Fetch companies without a stored packet before the universe is priced.
+
+    Yahoo starts refusing requests late in the price loop on many builds. Then
+    companies with a stored packet keep it, but a new company has nothing.
+    """
+    _FIRST_TICKERS.clear()
+    _FIRST_PACKETS.clear()
+    as_of = as_of or datetime.now(timezone.utc)
+    try:
+        cache = json.loads(Path(cache_path or 'history/_dynamic_cache.json').read_text(encoding='utf-8'))
+        entries = cache['entries'] if cache.get('schema') == LIVE_ANALYSIS.VERSION else {}
+        stored = {symbol for symbol, facts in entries.items()
+                  if isinstance(facts, dict) and facts.get('financial_period')}
+    except (OSError, ValueError, KeyError, AttributeError):
+        stored = set()
+    missing = [t for t, row in DATA.items() if not _specialized(row) and row.get('yf', t) not in stored]
+    for ticker in missing[:FIRST_FINANCIALS_MAX]:
+        symbol = DATA[ticker].get('yf', ticker)
+        try:
+            obj = (ticker_factory or yf.Ticker)(symbol)
+            facts = LIVE_ANALYSIS.extract(obj, symbol, as_of=as_of)
+        except Exception:
+            continue
+        if _usable_packet(facts):
+            _FIRST_TICKERS[ticker], _FIRST_PACKETS[symbol] = obj, facts
+    print(f'Companies without stored financials: {len(missing)}; fetched first: {len(_FIRST_PACKETS)}')
+    return len(_FIRST_PACKETS)
 
 
 def fetch_prices():
@@ -1805,7 +1851,7 @@ def fetch_prices():
             # price/momentum data for the whole row.
             d['ngv_note'] = 'N/A: ' + d['na']
         try:
-            tk = yf.Ticker(d.get('yf', t))
+            tk = _FIRST_TICKERS.get(t) or yf.Ticker(d.get('yf', t))
             _LIVE_TICKERS[t] = tk
             observed = None
             fi = {}
@@ -1969,10 +2015,7 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
                   specialized=0)
     fx_cache = {}
     for ticker, row in DATA.items():
-        if (row.get('fundamentals_refresh') == 'QUOTE_ONLY' or row.get('built') == 'fund'
-                or row.get('sector') in ('REIT', 'Midstream', 'Banks', 'Insurance')
-                or row.get('cash_flow_basis') in ('FFO_REPORTED_NOT_FCFE',
-                    'ISSUER_DISTRIBUTABLE_CASH_FLOW_TO_COMMON_EQUITY')):
+        if _specialized(row):
             counts['specialized'] += 1
             continue
         symbol = row.get('yf', ticker)
@@ -1988,15 +2031,15 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             previous = None
         if previous is not None:
             previous = LIVE_ANALYSIS.corpay_cash_facts(previous, as_of=as_of)
-        try:
-            obj = ticker_factory(symbol) if ticker_factory else _LIVE_TICKERS.get(ticker)
-            obj = obj if obj is not None else yf.Ticker(symbol)
-            fresh = LIVE_ANALYSIS.extract(obj, symbol, as_of=as_of)
-        except Exception:
-            fresh = None
-        valid = (isinstance(fresh, dict) and finite_number((fresh.get('inputs') or {}).get('fcf')) is not None
-                 and positive_number((fresh.get('inputs') or {}).get('shares')) is not None
-                 and fresh.get('financial_currency'))
+        fresh = None if ticker_factory else _FIRST_PACKETS.get(symbol)
+        if fresh is None:
+            try:
+                obj = ticker_factory(symbol) if ticker_factory else _LIVE_TICKERS.get(ticker)
+                obj = obj if obj is not None else yf.Ticker(symbol)
+                fresh = LIVE_ANALYSIS.extract(obj, symbol, as_of=as_of)
+            except Exception:
+                fresh = None
+        valid = _usable_packet(fresh)
         # A provider can briefly serve an older statement set than the one
         # already stored. Never let that overwrite newer dated financials:
         # keep the newer period and take only market fields from the fetch.
@@ -2538,6 +2581,7 @@ def run_build():
         SOURCE_REVIEW.load()  # reject malformed review data before fetching or publishing
         ASSESSMENT.load_reviews()
         sync_risk_free()
+        first_financials()
         fetch_prices()
         sec_client = _sec_client()
         sec = None

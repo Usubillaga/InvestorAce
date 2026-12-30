@@ -212,6 +212,41 @@ class DynamicBuildIntegration(unittest.TestCase):
         self.assertEqual(counts['refreshed'],1)
         self.assertEqual(row['dynamic_analysis']['inputs']['fcf'],fresh['inputs']['fcf'])
 
+    def test_company_without_stored_financials_is_fetched_first_and_survives_a_later_refusal(self):
+        e=self.engine();m=importlib.import_module('live_analysis')
+        stored=m.extract(ticker_fixture(), 'ZTS', as_of=ASOF)
+        rows={t:dict(copy.deepcopy(e.DATA['ZTS']),yf=t,price=100.,quote_observed_at='2026-10-23T20:00:00Z')
+              for t in ('OLD','NEW','BANK')}
+        rows['BANK']['sector']='Banks'
+        asked=[]
+        def provider(symbol):
+            asked.append(symbol);return ticker_fixture()
+        def refused(symbol):
+            raise ConnectionError('Too Many Requests')
+        with tempfile.TemporaryDirectory() as tmp,patch.object(e,'DATA',rows), \
+             patch.dict(e._FIRST_TICKERS),patch.dict(e._FIRST_PACKETS),patch.dict(e._LIVE_TICKERS,clear=True):
+            path=Path(tmp)/'facts.json'
+            path.write_text(json.dumps(dict(schema=m.VERSION,entries={'OLD':dict(stored,symbol='OLD')})))
+            self.assertEqual(e.first_financials(cache_path=path,as_of=ASOF,ticker_factory=provider),1)
+            self.assertEqual(asked,['NEW'])
+            with patch.object(e.yf,'Ticker',side_effect=refused):
+                counts=e.refresh_dynamic_analysis(cache_path=path,as_of=ASOF)
+            saved=json.loads(path.read_text())['entries']
+        self.assertEqual((counts['refreshed'],counts['cached'],counts['unavailable']),(1,1,0))
+        self.assertEqual(rows['NEW']['dynamic_analysis']['data_status'],'FRESH_INPUTS')
+        self.assertEqual(rows['OLD']['dynamic_analysis']['data_status'],'CACHED_INPUTS')
+        self.assertIn('NEW',saved)
+
+    def test_refused_first_request_leaves_the_company_unavailable(self):
+        e=self.engine()
+        rows={'NEW':dict(copy.deepcopy(e.DATA['ZTS']),yf='NEW')}
+        empty=ticker_fixture();empty.get_info=lambda: {}
+        with tempfile.TemporaryDirectory() as tmp,patch.object(e,'DATA',rows), \
+             patch.dict(e._FIRST_TICKERS),patch.dict(e._FIRST_PACKETS):
+            self.assertEqual(e.first_financials(cache_path=Path(tmp)/'none.json',as_of=ASOF,
+                                                ticker_factory=lambda symbol:empty),0)
+            self.assertEqual((e._FIRST_TICKERS,e._FIRST_PACKETS),({},{}))
+
     def test_missing_beta_keeps_the_last_known_beta(self):
         e=self.engine();m=importlib.import_module('live_analysis')
         stored=m.extract(ticker_fixture(), 'ZTS', as_of=ASOF);stored['beta']=.9

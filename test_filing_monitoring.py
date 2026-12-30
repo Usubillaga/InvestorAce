@@ -92,7 +92,7 @@ class FilingMonitoring(unittest.TestCase):
                 pointer = Path('history/_current.json').read_bytes()
                 with patch.object(engine, 'sync_risk_free'), \
                      patch.object(engine, 'refresh_dynamic_analysis'), \
-                     patch.object(engine, 'fetch_prices'), patch.object(engine, 'populate_epv'), \
+                     patch.object(engine, 'fetch_prices'), patch.object(engine, 'first_financials'), patch.object(engine, 'populate_epv'), \
                      patch.object(engine, 'read_macro', return_value={'ok': False}), \
                      patch.object(engine.EVIDENCE, 'model_bundle', return_value=new_bundle), \
                      patch.object(engine, 'freeze_cohorts'), \
