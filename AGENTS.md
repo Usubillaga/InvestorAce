@@ -20,6 +20,8 @@ review; v18 keeps its structure and changes the weights below.
   A build downloads the market series once, first. If Yahoo refuses them, stored closes at most 5 calendar days old
   are used and dated on the page (`macro.carry_series`); VIX is never carried.
   Companies without a stored financial packet are requested next, before the universe is priced (`engine.first_financials`).
+  If Yahoo has no exchange rate, the Federal Reserve's H.10 rate at most 14 days old is used (`engine.fed_fx`); if it
+  refuses statements, a newer quarter still comes from the SEC.
 - Missing inputs remain unknown. A robust label can span a bounded partial
   score, but no midpoint score or neutral input is fabricated. Stale quotes
   withdraw price-dependent labels, including in an already-open browser.

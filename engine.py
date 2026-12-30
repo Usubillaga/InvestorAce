@@ -1905,7 +1905,7 @@ def fetch_prices():
             _fetch_momentum(tk, d)
             if WACC is not None and d.get('shares') and not d.get('primary_perimeter_since'):
                 try:
-                    inp = WACC.fetch(d.get('yf', t), yf=yf)
+                    inp = WACC.fetch(d.get('yf', t), yf=yf, ticker=tk)
                     if inp and finite_number(inp.get('beta')) is not None:
                         mc = d['price'] * d['shares'] * 1e6
                         rw, _det = WACC.compute(
@@ -1954,8 +1954,36 @@ def refresh_insiders(client=None, as_of=None):
         return None
 
 
+# Federal Reserve H.10 daily rates on FRED: series, and whether it counts USD per unit (else units per USD).
+FED_FX = {'EUR': ('DEXUSEU', True), 'GBP': ('DEXUSUK', True), 'AUD': ('DEXUSAL', True), 'CNY': ('DEXCHUS', False),
+          'CAD': ('DEXCAUS', False), 'CHF': ('DEXSZUS', False), 'DKK': ('DEXDNUS', False), 'HKD': ('DEXHKUS', False),
+          'JPY': ('DEXJPUS', False), 'TWD': ('DEXTAUS', False), 'SEK': ('DEXSDUS', False), 'NOK': ('DEXNOUS', False),
+          'KRW': ('DEXKOUS', False), 'INR': ('DEXINUS', False), 'BRL': ('DEXBZUS', False), 'MXN': ('DEXMXUS', False)}
+FED_FX_MAX_AGE = 14     # days; H.10 appears weekly
+
+
+def fed_fx(base, quote, as_of, fetch=None):
+    """(units of quote per base, oldest rate date) from the Federal Reserve, or None. Used when Yahoo has no rate."""
+    import macro
+
+    def usd(currency):
+        if currency == 'USD':
+            return 1., as_of.date()
+        series, per_unit = FED_FX[currency]
+        day, value = max(row for row in (fetch or macro._fred)(series) if row[0] <= as_of.date().isoformat())
+        day = datetime.fromisoformat(day).date()
+        if (as_of.date() - day).days > FED_FX_MAX_AGE or positive_number(value) is None:
+            raise ValueError('stale')
+        return (value if per_unit else 1 / value), day
+    try:
+        (a, day_a), (b, day_b) = usd(base), usd(quote)
+        return a / b, min(day_a, day_b)
+    except Exception:
+        return None
+
+
 def _fx_rate(base, quote, cache, as_of, factory=None):
-    """Quote-currency units per statement-currency unit, once per pair per build."""
+    """Quote-currency units per statement-currency unit, once per pair per build; Yahoo first, then the Fed."""
     pair = f'{base}{quote}'
     if pair not in cache:
         rate = None
@@ -1966,6 +1994,11 @@ def _fx_rate(base, quote, cache, as_of, factory=None):
         except Exception:
             rate = None
         cache[pair] = dict(pair=pair, rate=rate, observed_at=as_of.isoformat(), source='YAHOO_FX') if rate else None
+        official = None if rate or factory else fed_fx(base, quote, as_of)
+        if official:
+            cache[pair] = dict(pair=pair, rate=official[0], observed_at=official[1].isoformat() + 'T00:00:00+00:00',
+                               source='FEDERAL_RESERVE_H10')
+            print(f'FX {pair}: Yahoo unavailable, Federal Reserve rate of {official[1]} used')
     return cache[pair]
 
 
@@ -2075,6 +2108,17 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
             if newer is not None:
                 fresh = newer
                 counts['sec_newer_quarter' if was_lagging else 'sec_primary'] += 1
+        if not valid and previous is not None and sec is not None:
+            # Yahoo refused the statements: a quarter reported since then still comes from the SEC.
+            try:
+                newer = SEC_QUARTERS.catch_up(previous, symbol, sec['client'], sec['ciks'], as_of.date(), log=print)
+            except Exception as exc:
+                print(f'SEC catch-up {symbol}: failed ({type(exc).__name__}: {str(exc)[:120]})')
+                newer = None
+            if newer is not None:
+                previous = entries[symbol] = newer
+                dirty = True
+                counts['sec_newer_quarter'] += 1
         facts = fresh if valid else previous or fresh
         cached = not valid and previous is not None
         if not isinstance(facts, dict):

@@ -151,13 +151,15 @@ def compute(beta=None, market_cap=None, total_debt=None, tax_rate=None,
     return capped, detail
 
 
-def fetch(symbol, yf=None):
-    """Pull beta, market cap, total debt and tax rate from Yahoo for one ticker."""
-    if yf is None:
+def fetch(symbol, yf=None, ticker=None):
+    """Pull beta, market cap, total debt and tax rate from Yahoo for one ticker.
+
+    `ticker` reuses the caller's object, which already holds the answers, instead of asking Yahoo again."""
+    if yf is None and ticker is None:
         try: import yfinance as yf
         except ImportError: return None
     try:
-        tk = yf.Ticker(symbol)
+        tk = ticker if ticker is not None else yf.Ticker(symbol)
         info = {}
         try: info = tk.get_info() or {}
         except Exception: pass

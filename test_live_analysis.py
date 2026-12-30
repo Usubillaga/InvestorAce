@@ -247,6 +247,38 @@ class DynamicBuildIntegration(unittest.TestCase):
                                                 ticker_factory=lambda symbol:empty),0)
             self.assertEqual((e._FIRST_TICKERS,e._FIRST_PACKETS),({},{}))
 
+    def test_federal_reserve_rate_when_yahoo_has_none(self):
+        e=self.engine()
+        rates={'DEXDNUS':[('2026-10-01',9.),('2026-10-20',7.),('2026-10-30',8.)],'DEXHKUS':[('2026-10-21',7.8)],
+               'DEXCHUS':[('2026-09-01',7.1)]}
+        rate,day=e.fed_fx('DKK','USD',ASOF,fetch=rates.get)
+        self.assertAlmostEqual(rate,1/7);self.assertEqual(str(day),'2026-10-20')
+        self.assertAlmostEqual(e.fed_fx('DKK','HKD',ASOF,fetch=rates.get)[0],7.8/7)
+        self.assertIsNone(e.fed_fx('CNY','USD',ASOF,fetch=rates.get))              # older than two weeks
+        self.assertIsNone(e.fed_fx('PLN','USD',ASOF,fetch=rates.get))
+        with patch.object(e.yf,'Ticker',side_effect=ConnectionError('Too Many Requests')), \
+             patch.object(e,'fed_fx',return_value=(.15,ASOF.date())):
+            fx=e._fx_rate('DKK','USD',{},ASOF)
+        self.assertEqual((fx['rate'],fx['source']),(.15,'FEDERAL_RESERVE_H10'))
+
+    def test_sec_quarter_replaces_a_stored_one_when_yahoo_refuses(self):
+        e=self.engine();m=importlib.import_module('live_analysis')
+        stored=m.extract(ticker_fixture(), 'ZTS', as_of=ASOF);newer=dict(stored,financial_source='SEC_COMPANYFACTS')
+        row=copy.deepcopy(e.DATA['ZTS']);row.update(price=100.,quote_observed_at='2026-10-23T20:00:00Z')
+        def refused(symbol):
+            raise ConnectionError('Too Many Requests')
+        with tempfile.TemporaryDirectory() as tmp,patch.object(e,'DATA',{'ZTS':row}), \
+             patch.object(e.SEC_QUARTERS,'catch_up',return_value=newer) as asked:
+            path=Path(tmp)/'facts.json';path.write_text(json.dumps(dict(schema=m.VERSION,entries={'ZTS':stored})))
+            counts=e.refresh_dynamic_analysis(cache_path=path,as_of=ASOF,ticker_factory=refused,sec=dict(client=None,ciks={}))
+            self.assertEqual(json.loads(path.read_text())['entries']['ZTS']['financial_source'],'SEC_COMPANYFACTS')
+        self.assertEqual((asked.call_count,counts['cached'],counts['sec_newer_quarter']),(1,1,1))
+
+    def test_cost_of_capital_inputs_reuse_the_callers_ticker(self):
+        w=importlib.import_module('wacc')
+        self.assertEqual(w.fetch('ZTS',yf=SimpleNamespace(Ticker=None),ticker=ticker_fixture())['beta'],
+                         ticker_fixture().get_info()['beta'])
+
     def test_missing_beta_keeps_the_last_known_beta(self):
         e=self.engine();m=importlib.import_module('live_analysis')
         stored=m.extract(ticker_fixture(), 'ZTS', as_of=ASOF);stored['beta']=.9
