@@ -1,0 +1,67 @@
+name: label-alert
+
+# Gained and lost Buy labels (label_alert.py, owner 30 Dec 2026), after every finished site build: posted on the panic thread
+# (issue 241), which notifies the user. No change, no comment. The schedule repeats a build whose event was lost; a build is
+# read once. A push that changes the alert only prints the result, without a commit or a comment. Information only.
+on:
+  workflow_run:
+    workflows: [build-and-deploy]
+    types: [completed]
+  schedule:
+    - cron: '37 7 * * 2-6'
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'label_alert.py'
+      - '.github/workflows/label-alert.yml'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: label-alert-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: ${{ github.event_name == 'push' && github.ref_name || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Compare the labels
+        run: |
+          set -o pipefail
+          python label_alert.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the state
+        # Before the comment: a failed comment turns the run red, a lost commit would repeat the comment.
+        if: github.event_name != 'push'
+        run: |
+          git config user.name  "investorace-bot"
+          git config user.email "investorace-bot@users.noreply.github.com"
+          git add label-alert/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "label alert: $(date -u '+%F %H:%M')"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin "HEAD:$BRANCH"; then pushed=true; break; fi
+            git pull -q --rebase origin "$BRANCH"
+            sleep $((attempt * 3))
+          done
+          test "${pushed:-}" = true
+      - name: Tell the owner
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s label-message.txt ]; then
+            gh issue comment 241 --repo "$GITHUB_REPOSITORY" --body-file label-message.txt
+          fi
