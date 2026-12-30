@@ -1,20 +1,15 @@
 {
   "schema": 1,
-  "status": "observed",
+  "status": "unavailable",
   "weights": {
     "SPX": {
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-29",
       "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
       "rows": [
         {
           "name": "Apple Inc.",
           "ticker": "AAPL",
-          "pct": 7.85
-        },
-        {
-          "name": "NVIDIA Corporation",
-          "ticker": "NVDA",
-          "pct": 5.38
+          "pct": 7.83
         },
         {
           "name": "Microsoft Corporation",
@@ -22,19 +17,24 @@
           "pct": 5.38
         },
         {
+          "name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "pct": 5.3
+        },
+        {
           "name": "Amazon.com Inc.",
           "ticker": "AMZN",
-          "pct": 4.19
+          "pct": 4.23
         },
         {
           "name": "Broadcom Inc.",
           "ticker": "AVGO",
-          "pct": 3.01
+          "pct": 2.98
         },
         {
           "name": "Alphabet Inc. Class A",
           "ticker": "GOOGL",
-          "pct": 2.7
+          "pct": 2.64
         }
       ]
     },
@@ -76,11 +76,11 @@
       "fetch_error": "ReadTimeout"
     }
   },
-  "weights_checked": "2026-12-23",
-  "weights_previous_session": "2026-12-22",
+  "weights_checked": "2026-12-30",
+  "weights_previous_session": "2026-12-29",
   "dashboard": {
-    "status": "observed",
-    "checked_at": "2026-12-23T20:29:40.482027+00:00",
+    "status": "unavailable",
+    "checked_at": "2026-12-30T20:52:00.952801+00:00",
     "reading": {
       "indicator": "market-pulse-v1",
       "heat": 52.3,
@@ -121,9 +121,10 @@
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
       "method": "https://github.com/Usubillaga/InvestorAce/blob/main/market_pulse.py",
       "checked_at": "2026-12-23T20:29:40.481868+00:00"
-    }
+    },
+    "reason": "Current S&P 500 or VIX quote unavailable"
   },
-  "checked_at": "2026-12-23T20:29:40.088605+00:00",
+  "checked_at": "2026-12-30T20:52:00.952692+00:00",
   "reading": {
     "heat": 57.17212763224063,
     "as_of": "2026-12-23T20:14:31+00:00",
@@ -141,5 +142,6 @@
     "source": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
     "method": "https://github.com/Usubillaga/InvestorAce/blob/main/panic_backtest.py",
     "checked_at": "2026-12-23T20:29:40.088351+00:00"
-  }
+  },
+  "reason": "Current S&P 500 or VIX quote unavailable"
 }
