@@ -8,10 +8,13 @@ worse than fixed steps for calm stocks, so this is a list of prices, not a buy s
 Beside it, from the stock's own last six years: how often it fell to each level within 126 sessions, and the median number
 of sessions until its close first left one month of volatility around the starting price.
 
-Runs in the research-study workflow (Yahoo prices); writes backtests/ladder_levels.json. No holdings of anybody are read.
+`still` marks a stock whose closes have hardly moved for a month: its price is usually tied to a takeover offer, so the page
+(ladder_view.py) shows no ladder for it.
+
+Runs every Saturday in risk-view.yml and, after a change, in the research-study workflow (Yahoo prices); writes
+backtests/ladder_levels.json, which the next site build shows. No holdings of anybody are read.
 """
 import json
-import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -25,6 +28,7 @@ import ladder_vol_study as lv
 
 OUT = Path(__file__).resolve().parent / 'backtests' / 'ladder_levels.json'
 YEARS, MIN_STARTS, YEAR = 6, 126, 252
+STILL = 0.005            # daily volatility of the last 21 sessions under which a price counts as tied to an offer
 
 
 def fetch(tickers, now=None):
@@ -70,6 +74,7 @@ def levels(f):
             'range': [price * float(np.exp(-month)), price * float(np.exp(month))],
             'touched': touched(f['Open'].to_numpy(float), f['Low'].to_numpy(float), drops),
             'days_in_range': days_in_range(f['Close'].to_numpy(float), vol), 'sessions': len(f),
+            'still': bool(np.log(f['Close']).diff().iloc[-lv.MONTH:].std() < STILL),
             'stage': stage[0] if stage else None, 'high': float(f['High'].iloc[-YEAR:].max())}
 
 
@@ -80,9 +85,10 @@ def main():
     rows = {t: d for t, d in engine.DATA.items() if d.get('yf')}
     pairs = {c: f'EUR{c.upper()}=X' for c in {d.get('cur') for d in rows.values()} if c and c != 'EUR'}
     frames = hv.download({d['yf'] for d in rows.values()} | set(pairs.values()), fetch=fetch)
-    frames = {t: f[f.index < today] for t, f in frames.items()}
+    # The running day included: Yahoo's currency bar of the day before closes a day earlier than the stocks (30 Dec 2026).
     fx = {c: float(frames[p]['Close'].iloc[-1]) * (100 if c == 'GBp' else 1)          # London quotes in pence
           for c, p in pairs.items() if p in frames and len(frames[p])}
+    frames = {t: f[f.index < today] for t, f in frames.items()}
     out, missing = {}, [t for t in engine.DATA if t not in rows]
     for t, d in sorted(rows.items()):
         f = frames.get(d['yf'])
@@ -93,14 +99,13 @@ def main():
             missing.append(t)
         else:
             out[t] = {'name': d.get('name') or t, 'cur': d.get('cur'), 'yf': d['yf'], **row}
+    if len(out) < 0.9 * len(rows):                                         # keep last week's file
+        raise SystemExit(f'only {len(out)} of {len(rows)} stocks have prices')
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({'made': now.isoformat(timespec='seconds'), 'per_eur': fx, 'rows': out, 'missing': missing},
                               indent=1, allow_nan=False) + '\n', encoding='utf-8')
     print(f'# Ladder levels by volatility\n\n{len(out)} stocks, without prices: {", ".join(missing) or "none"}. '
           f'Currencies per euro: {fx}')
-    if len(out) < 0.9 * len(rows):
-        print('fewer than 90% of the stocks have prices', file=sys.stderr)
-        raise SystemExit(1)
 
 
 if __name__ == '__main__':

@@ -25,6 +25,12 @@ class LadderLevelsTest(unittest.TestCase):
         self.assertEqual(r['touched'], sorted(r['touched'], reverse=True))
         self.assertTrue(5 < r['days_in_range'] < 60)
 
+    def test_a_price_tied_to_an_offer_is_still(self):
+        f = bars()
+        self.assertFalse(ll.levels(f)['still'])
+        f.iloc[-25:, :4] = 50 + 0.01 * np.arange(25)[:, None]
+        self.assertTrue(ll.levels(f)['still'])
+
     def test_short_history_stays_unknown(self):
         r = ll.levels(bars(100))
         self.assertEqual((r['touched'], r['days_in_range'], r['stage']), (None, None, None))
