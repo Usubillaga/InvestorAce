@@ -57,11 +57,11 @@ SERIES = ['SPY', 'HG=F', 'CL=F', '^TNX', '^VIX', '^FVX', 'RSP', 'IYT', 'RHI', 'X
 RETRY_PAUSES = (15, 60)   # seconds; without these series every company loses its label (29 Dec 2026)
 
 
-def _closes(period='2y'):
+def _closes(series=None, period='2y'):
     if yf is None: return {}
     out = {}
     for pause in (0, *RETRY_PAUSES):
-        missing = [s for s in SERIES if s not in out]
+        missing = [s for s in series or SERIES if s not in out]
         if not missing: break
         if pause:
             print(f'Macro series missing, trying again in {pause}s:', ', '.join(missing))
@@ -75,6 +75,50 @@ def _closes(period='2y'):
             except Exception as exc:
                 print('Macro series', s, 'failed:', type(exc).__name__)
     return out
+
+# When Yahoo refuses the market series (rate limit, 29 Dec 2026: two builds without a single label), each missing
+# series is read from the newest stored build. Only while its last close is at most this many calendar days old.
+# VIX is a reading of the moment (tranche rule), so it stays unknown instead.
+SERIES_MAX_DAYS = 5
+NEVER_CARRIED = ('^VIX',)
+
+
+def carry_series(closes, history_dir='history', today=None):
+    """Return (closes with missing series filled from stored builds, {symbol: date of its last close})."""
+    import glob
+    out, carried = dict(closes or {}), {}
+    missing = [s for s in SERIES if s not in out and s not in NEVER_CARRIED]
+    today = today or datetime.now(timezone.utc).date()
+    for path in sorted(glob.glob(f'{history_dir}/runs/20*.json'), reverse=True) if missing else ():
+        try:
+            built = datetime.strptime(path.replace('\\', '/').rsplit('/', 1)[-1][:8], '%Y%m%d').date()
+        except ValueError:
+            continue
+        if not missing or (today - built).days > SERIES_MAX_DAYS:
+            break
+        try:
+            with open(path, encoding='utf-8') as fh:
+                macro = (json.load(fh).get('_evidence') or {}).get('macro') or {}
+        except (OSError, ValueError, AttributeError):
+            continue
+        stored = (macro.get('input_series') or {}) if macro.get('ok') else {}
+        for symbol in list(missing):
+            rows = stored.get(symbol)
+            if not rows:
+                continue
+            missing.remove(symbol)          # the newest stored copy decides; older builds only hold older closes
+            last = rows[-1]['date'][:10]
+            if (today - datetime.strptime(last, '%Y-%m-%d').date()).days > SERIES_MAX_DAYS:
+                continue
+            import pandas as pd
+            index = pd.to_datetime([r['date'] for r in rows], utc=True).tz_convert('America/New_York')
+            out[symbol] = pd.Series([float(r['close']) for r in rows], index=index)
+            carried[symbol] = last
+    if carried:
+        print('Macro series carried from the last stored build:',
+              ', '.join(f'{s} {d}' for s, d in carried.items()))
+    return out, carried
+
 
 def _roc(ser, days=126, back=0):
     """6-month rate of change as it stood `back` trading days ago.
@@ -471,9 +515,15 @@ def classify(growth, inflation, signals=None):
                 weights={k: round(v, 4) for k, v in regime_weights(gs, is_).items()})
 
 
-def read_macro():
-    """Returns the live regime, the two impulses, a recession score and VIX."""
-    c = _closes()
+def read_macro(closes=None):
+    """Returns the live regime, the two impulses, a recession score and VIX.
+
+    `closes` are series this build already downloaded. Only a missing one is asked for again: by the end of a
+    build the universe has often used up Yahoo's limit, and the second download then lost the regime."""
+    closes = dict(closes or {})
+    if any(s not in closes for s in SERIES):
+        closes = {**closes, **_closes([s for s in SERIES if s not in closes])}
+    c, carried = carry_series(closes)
     if not c:
         return dict(ok=False, note='no market data')
 
@@ -538,7 +588,7 @@ def read_macro():
     raw = {sym: [{'date': idx.isoformat(), 'close': float(value)}
                   for idx, value in series.items()]
            for sym, series in c.items()}
-    return dict(ok=True, regime=regime, market_regime=market_regime,
+    return dict(ok=True, regime=regime, market_regime=market_regime, carried_series=carried,
                 regime_basis=reading['basis'], growth_score=reading['growth_score'],
                 inflation_score=reading['inflation_score'], regime_components=reading['components'],
                 regime_input=regime_input, regime_margin=boundary_margin(reading),

@@ -1619,3 +1619,6 @@ TRANSLATIONS['es'].update({'Topping: below a still-rising 40-week average': 'Tec
 # Euro line for US-dollar quotes (signal_checks.eur_line).
 TRANSLATIONS['de'].update({'In EUR:': 'In EUR:'})
 TRANSLATIONS['es'].update({'In EUR:': 'En EUR:'})
+# Regime read from stored closes while Yahoo refuses the market series (macro.carry_series).
+TRANSLATIONS['de'].update({'Live market series unavailable: regime read from stored closes up to': 'Aktuelle Marktreihen nicht verfügbar: Regime aus gespeicherten Schlusskursen bis'})
+TRANSLATIONS['es'].update({'Live market series unavailable: regime read from stored closes up to': 'Series de mercado actuales no disponibles: régimen calculado con cierres guardados hasta el'})

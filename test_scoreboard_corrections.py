@@ -94,7 +94,9 @@ class RegimeSmoothingTests(unittest.TestCase):
         from engine import regime_input_line
         lines = [regime_input_line(dict(regime_input=dict(basis='MEAN_OF_SESSIONS', growth=9.86,
                      inflation=9.29, sessions=21, start='2026-10-05', end='2026-11-03'), regime_margin=0.03)),
-                 regime_input_line(dict(regime_input=dict(basis='LATEST_CLOSE'), regime_margin=0.2))]
+                 regime_input_line(dict(regime_input=dict(basis='LATEST_CLOSE'), regime_margin=0.2)),
+                 regime_input_line(dict(regime_input=dict(basis='LATEST_CLOSE'), carried_series={'SPY': '2026-12-29'}))]
+        self.assertIn('stored closes up to 2026-12-29', lines[2])
         self.assertIn('near a boundary', lines[0])
         self.assertEqual(regime_input_line({}), '')
         for line in lines:
