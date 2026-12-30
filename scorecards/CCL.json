@@ -2,65 +2,71 @@
  "ticker": "CCL",
  "exchange": "NYSE",
  "currency": "USD",
- "tag": "Q3 FY26",
+ "tag": "Q4 FY26",
  "name": "Carnival",
- "headline": "Record revenue, net yields and bookings, but $24B of debt takes much of the cash. The price is ~1.6x Base.",
- "price": 29.46,
- "price_line": "$29.46  •  Dec 11, 2026 (weekly close)  |  Q3 FY26 ended Aug 31, 2026",
- "score": 4.4,
+ "headline": "Record year and $3.6B less debt, but Q4 profit fell 39% on fuel and capex jumps in 2027. The price is ~1.6x Base.",
+ "price": 29.85,
+ "price_line": "$29.85  •  Dec 29, 2026 close (InvestorAce build)  |  Q4 FY26 ended Nov 30, 2026",
+ "score": 4.6,
  "stage": {
-  "value": 1,
-  "asof": "Dec 11"
+  "value": 2,
+  "asof": "Dec 29"
  },
  "fx_eur": {
-  "per_eur": 1.082,
-  "asof": "Dec 11"
+  "per_eur": 1.0711,
+  "asof": "Dec 24"
  },
  "results": {
-  "title": "Q3 RESULTS",
+  "title": "Q4 RESULTS",
   "rows": [
    {
-    "metric": "Total revenues",
-    "value": "$8,435M",
-    "change": "+3.5%",
+    "metric": "Revenue",
+    "value": "$6,463M",
+    "change": "+2.1%",
     "tone": "pos"
-   },
-   {
-    "metric": "Net income",
-    "value": "$1,920M",
-    "change": "vs $1,852M",
-    "tone": "pos"
-   },
-   {
-    "metric": "Diluted EPS",
-    "value": "$1.40",
-    "change": "vs $1.33",
-    "tone": "pos"
-   },
-   {
-    "metric": "Adjusted EPS",
-    "value": "$1.43",
-    "change": "flat",
-    "tone": ""
    },
    {
     "metric": "Net yields (const. curr.)",
-    "value": "",
-    "change": "+2.4%",
+    "value": "+2.4%",
+    "change": "YoY",
     "tone": "pos"
    },
    {
-    "metric": "Customer deposits",
-    "value": "$7.6B",
-    "change": "record",
+    "metric": "Fuel expense",
+    "value": "$668M",
+    "change": "+57%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$498M",
+    "change": "−32%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$0.19",
+    "change": "vs $0.31",
+    "tone": "neg"
+   },
+   {
+    "metric": "Adjusted EPS",
+    "value": "$0.24",
+    "change": "vs $0.34",
+    "tone": "neg"
+   },
+   {
+    "metric": "Total debt",
+    "value": "$23.1B",
+    "change": "−$3.6B YoY",
     "tone": "pos"
    }
   ],
-  "note": "Fuel prices and FX cost $0.10 of EPS in Q3. Share buybacks ~$1.2B year to date. Long-term debt incl. current part: $23.9B."
+  "note": "FY26: revenue $27.7B, net income $2.97B, adjusted EPS $2.28 vs $2.25. Customer deposits $7.7B, a Q4 record."
  },
  "valuation": {
   "title": "NORMALIZED CASH VALUATION",
-  "shares_m": 1368,
+  "shares_m": 1347,
   "scenarios": [
    {
     "name": "Bear",
@@ -78,18 +84,13 @@
     "rate": 0.1
    }
   ],
-  "condition": "Base $2.6B: between FY25 cash after capex and stock pay ($2.51B) and TTM ($3.08B); capex falls in years with few new ships."
+  "condition": "Base $2.6B: between FY26 (~$3.6B, low capex) and FY27, when guided capex rises to $4.7B from $2.9B."
  },
  "chart": {
   "title": "FCF AFTER STOCK PAY",
   "subtitle": "USD bn  |  operating cash − capex − stock pay",
   "kind": "columns",
   "items": [
-   {
-    "label": "FY23",
-    "value": 0.944,
-    "text": "$0.94B"
-   },
    {
     "label": "FY24",
     "value": 1.235,
@@ -98,7 +99,12 @@
    {
     "label": "FY25",
     "value": 2.509,
-    "text": "$2.51B",
+    "text": "$2.51B"
+   },
+   {
+    "label": "FY26*",
+    "value": 3.61,
+    "text": "~$3.6B",
     "highlight": true
    }
   ]
@@ -106,13 +112,13 @@
  "watch": {
   "title": "OUTLOOK & WHAT TO WATCH",
   "lines": [
-   "FY26 guide  •  net yields ~+2.3% (const. curr.); Q4 ~+1.7%.",
-   "FY27  •  booked occupancy and pricing at record levels (company).",
-   "Watch  •  Q4 FY26 results (quarter ended Nov 30).",
-   "Watch  •  fuel prices and new-ship capex."
+   "FY27 guide  •  adj. EPS ~$2.50; net yields ~+2.8%, unit costs ex fuel ~+1.8% (const. curr.); adj. EBITDA ~$7.43B.",
+   "Q1 FY27  •  weak: net yields ~−0.9%, adj. EPS ~$0.07.",
+   "Capital  •  net debt 3.1x adj. EBITDA; dividend +33% to $0.20; $2.2B returned in FY26.",
+   "Watch  •  fuel (10% = $206M a year), the dollar, and nearly two-thirds of 2027 already booked."
   ]
  },
- "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 1368 diluted shares; no growth. Fiscal years end Nov 30. TTM = FY25 + 9M FY26 − 9M FY25: operating cash $6,821M, capex $3,645M, stock pay $101M.",
- "sources": "Carnival Q3 FY26 release (8-K EX-99.1, Sep 29, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, TradingView weekly closes to Dec 11, ECB FX (Dec 11).",
- "notes": "Independent score 4.4: record demand and falling debt, against high leverage, fuel risk and a price above Base. Stage 1. Weinstein stage from the Dec 13 market scan (40-week SMA, week of Dec 11)."
+ "footnote": "Value = FCF after stock pay ÷ equity discount rate ÷ 1,347M diluted shares; no growth. FY26: operating cash $6,632M, capex $2,921M. *Stock pay ~$0.10B is an estimate (9M: $73M); the 10-K is not out yet.",
+ "sources": "Carnival Q4 FY26 release (8-K EX-99.1, Dec 18, 2026), Q3 FY26 Form 10-Q, FY25 Form 10-K, InvestorAce build Dec 29, FX: Federal Reserve H.10.",
+ "notes": "Independent score 4.6 (was 4.4): debt falls and demand holds, against fuel, a weak Q1 and a price above Base as capex rises. No consensus figures used. Earnings call not reviewed."
 }

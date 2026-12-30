@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Costco Wholesale scorecard</title><style>
+:root{--navy:#13263d;--bg:#edf2f6;--ink:#13263d;--teal:#3fb9a0;--green:#0f7a5c;--red:#a3253a;--amber:#8a4a12;--muted:#4f5d6e;--line:#c9d4e0;--pale:#e8f0fa}
+*{box-sizing:border-box}body{margin:0;width:1728px;background:var(--bg);color:var(--ink);font-family:'DejaVu Sans','Liberation Sans',sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 44px 24px 46px;border-left:14px solid var(--teal);display:flex;justify-content:space-between;gap:30px}
+.crumb{color:#8fd0e8;font-weight:700;font-size:21px;letter-spacing:.03em}h1{font-size:62px;margin:4px 0 8px;line-height:1.05}
+.head{font-size:29px;color:#e6edf5}.px{font-size:22px;color:#cbd6e2;margin-top:18px}
+.score{background:#233b57;border-radius:16px;padding:14px 24px;min-width:445px;align-self:center}.score .k{color:#b8cee6;font-weight:700;font-size:20px;letter-spacing:.04em}
+.score .n{font-size:50px;font-weight:700;margin:6px 0 2px}.score .l{color:#ffd28a;font-weight:700;font-size:25px;letter-spacing:.03em}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 42px 0}.pill{border:2px solid var(--line);border-radius:10px;background:#f6f9fc;text-align:center;padding:6px;font-weight:700;font-size:22px;color:#4a5e76}
+.pill.on{background:#fff0d6;border-color:#e2a24a;color:var(--amber)}.pill.on::before{content:'\25CF  ';}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 42px 0}.box{background:#fff;border:2px solid #d5dfea;border-radius:16px;padding:16px 24px;min-height:424px}
+.box.low{min-height:250px}.box h3{margin:0 0 6px;font-size:29px;letter-spacing:.02em}.sub{color:var(--muted);font-size:19px;margin-bottom:8px}
+.res{width:100%;border-collapse:collapse;font-size:22px}.res th{color:#4a6a8a;font-size:19px;text-align:left;padding:2px 0 6px}.res td{padding:8px 0;border-bottom:2px solid #dbe3ec}
+.res td.v{font-weight:700;width:150px}.res td.c{font-weight:700;width:210px}.pos{color:var(--green)}.neg{color:var(--red)}.note{color:var(--muted);font-size:19px;margin-top:12px}
+.val{width:100%;border-collapse:collapse;font-size:22px}.val th{color:#4a6a8a;font-size:19px;text-align:left;padding:4px 8px}.val td{padding:9px 8px}.val td:first-child{font-weight:700;font-size:23px}
+.val td.v{font-weight:700;font-size:24px}.val tr.base td{background:var(--pale)}.val tr.base td:first-child{border-radius:8px 0 0 8px}.val tr.base td:last-child{border-radius:0 8px 8px 0}
+.zones{display:flex;gap:80px;white-space:nowrap;color:var(--green);font-weight:700;font-size:30px;margin:14px 0 4px}.small{color:var(--muted);font-size:19px}.plain{font-size:20px;margin-top:10px}.eur{font-size:19px;font-weight:700;color:#2d4a66;margin-top:6px}.exp{font-weight:700;font-size:25px;margin:14px 0 2px}.exp.green{color:var(--green)}.exp.amber{color:var(--amber)}.exp.red{color:#b3261e}.warn{color:var(--amber);font-weight:700;font-size:20px;margin-top:12px}
+.cols{display:flex;align-items:flex-end;justify-content:space-around;height:138px;border-bottom:2px solid var(--line);margin:4px 22px 0}
+.col{display:flex;flex-direction:column;align-items:center;width:110px}.col b{font-size:20px;margin-bottom:6px}.col span{position:relative;top:34px;height:0;color:#4a6a8a;font-weight:700;font-size:18px;white-space:nowrap}
+.bar{width:110px;background:#91b5cf;border-radius:4px 4px 0 0}.bar.hi,.hbar.hi{background:#2a7099}.bar.ng,.hbar.ng{background:#e3a3ad}.bar.ng.hi,.hbar.ng.hi{background:#a3253a}
+.hbars{margin-top:8px}.hrow{display:grid;grid-template-columns:335px 1fr 150px;align-items:center;gap:14px;margin:10px 0;font-size:20px}.hrow b{font-size:20px}
+.track{height:24px}.hbar{height:24px;background:#91b5cf;border-radius:4px}.hbar.hi{background:#258a7c}
+.lines div{font-size:21px;margin:8px 0}.lines .model{color:var(--amber);font-weight:700;font-size:22px;margin-top:12px}
+.idx{margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.03em;color:#f2c46b}
+.stg{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:.03em;color:#cfd8e3}.stg.s1{color:#8fb4ea}.stg.s2{color:#7fe0b4}.stg.s3{color:#f2c46b}.stg.s4{color:#f39aa8}
+footer{padding:12px 44px 14px;color:var(--muted);font-size:17px;line-height:1.6}
+</style></head><body>
+<header><div><div class="crumb">STOCK SCORECARD &nbsp;/&nbsp; NASDAQ: COST &nbsp;/&nbsp; Q1 FY27</div>
+<h1>Costco Wholesale</h1><div class="head">Sales up 12.7%, but $0.73 of the $5.66 EPS came from one-offs. The price is ~3.9x a no-growth Base.</div><div class="px">$1,056.83  •  Dec 29, 2026 close (InvestorAce build)  |  Q1 FY27 ended Nov 22, 2026</div></div>
+<div class="score"><div class="k">INDEPENDENT SCORE</div><div class="n">4.6 / 10</div><div class="l">HOLD NEGATIVE</div>
+<div class="stg s2">STAGE 2  •  above a rising 40-week average (Dec 29)</div></div></header>
+<div class="pills"><div class="pill">Strong Buy</div><div class="pill">Buy</div><div class="pill">Hold Positive</div><div class="pill on">Hold Negative</div><div class="pill">Sell</div></div>
+<div class="grid">
+<div class="box"><table class="res"><tr><th style="font-size:29px;color:var(--ink)">Q1 FY27 RESULTS</th><th></th><th>YEAR OVER YEAR</th></tr><tr><td>Net sales</td><td class="v">$74.36B</td><td class="c pos">+12.7%</td></tr><tr><td>Comparable sales, adjusted</td><td class="v">+7.7%</td><td class="c pos">ex gas and FX</td></tr><tr><td>Membership fees</td><td class="v">$1,412M</td><td class="c pos">+6.2%</td></tr><tr><td>Diluted EPS</td><td class="v">$5.66</td><td class="c pos">+25.8%</td></tr><tr><td>EPS growth without one-offs</td><td class="v">+13.6%</td><td class="c pos">company figure</td></tr><tr><td>Operating cash flow</td><td class="v">$5.43B</td><td class="c pos">+15.7%</td></tr><tr><td>Capex</td><td class="v">$2.18B</td><td class="c neg">+42.9%</td></tr></table>
+<div class="note">One-offs: $0.47 tax benefits and $0.26 tariff refunds. A $30 special dividend is accrued ($13.3B payable incl. regular).</div></div>
+<div class="box"><h3>NORMALIZED CASH VALUATION</h3><table class="val"><tr><th>Scenario</th><th>Annual equity FCF</th><th>Rate</th><th>USD/share</th></tr><tr class=""><td>Bear</td><td>$7.00B</td><td>8%</td><td class="v">$196.98</td></tr><tr class="base"><td>Base</td><td>$8.40B</td><td>7%</td><td class="v">$270.15</td></tr><tr class=""><td>Bull</td><td>$9.80B</td><td>6%</td><td class="v">$367.70</td></tr></table><div class="zones"><span>Buy ≤ $216.11</span><span>Strong Buy ≤ $189.10</span></div><div class="small">20% / 30% below base, rounded down to cents.</div><div class="eur">In euros (1 € = 1.0711 USD, Dec 24): Base €252.22  •  Buy ≤ €201.76  •  Strong Buy ≤ €176.54  •  Price €986.68</div><div class="plain">Price implies $32.86B annual FCF at 7%, no growth.</div>
+<div class="warn">Base $8.4B: FY26 operating cash less capex, stock pay and finance leases. No growth is priced in.</div></div>
+<div class="box low"><h3>FCF AFTER STOCK PAY</h3><div class="sub">USD bn  |  operating cash − capex − stock pay</div><div class="cols"><div class="col"><b>$5.8B</b><div class="bar" style="height:55px"></div><span>FY24</span></div><div class="col"><b>$7.0B</b><div class="bar" style="height:66px"></div><span>FY25</span></div><div class="col"><b>$8.5B</b><div class="bar hi" style="height:80px"></div><span>FY26</span></div></div>
+<div class="small" style="margin-top:40px;font-size:16px"></div></div>
+<div class="box low"><h3>OUTLOOK &amp; WHAT TO WATCH</h3><div class="lines"><div>Growth  •  951 warehouses; 967 planned by the end of FY27 (939 at the end of FY26).</div><div>Members  •  84.6M paid (+4.0%); renewal 92.4% US/Canada, 90.0% worldwide.</div><div>Margin  •  core gross margin −15 bps ex gas; total +27 bps ex gas, helped by tariff refunds (+20 bps).</div><div>Watch  •  cash after the special dividend; Q2 FY27 results in early March.</div><div class="model">InvestorAce™ Dec 30 build: Hold Negative 4.38; review required.</div></div></div>
+</div>
+<footer>Value = annual equity FCF after stock pay ÷ rate ÷ 444.2M diluted shares; no growth. FY26: operating cash $15,817M, capex $6,435M, stock pay $924M, finance leases $89M.<br>Sources: Costco Q1 FY27 release and supplement (8-K EX-99.1/99.2, Dec 10, 2026), FY26 Form 10-K, InvestorAce build Dec 29, FX: Federal Reserve H.10.</footer></body></html>
