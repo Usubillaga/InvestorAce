@@ -1,5 +1,6 @@
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 import alpaca_probe as a
 
@@ -36,6 +37,30 @@ class AlpacaProbeTest(unittest.TestCase):
 
     def test_intraday_quotes_are_not_compared_with_closes(self):
         self.assertEqual(a.stored_quotes({'KO': dict(opportunity=dict(price=1., quote_observed_at='2026-12-29T16:43:25+00:00'))}), {})
+
+    def test_last_resort_prices_only_what_everything_else_missed(self):
+        import engine as e
+        bar = [dict(b, o=49., h=51., l=48., v=1000) for b in rows()]
+        asked = []
+
+        def get(params):
+            asked.append((params['symbols'], params['adjustment']))
+            return {'bars': {s: bar for s in params['symbols'].split(',')}}
+        blank = lambda note='no quote', **x: dict(dict(cur='USD', price=None, price_note=note, sanity=(20, 90)), **x)
+        data = {'AAA': blank(), 'BBB': blank('fetch failed: YFRateLimitError'), 'CCC': blank(price=10.), 'EUR': blank(cur='EUR'),
+                'BAD': blank('REJECTED 5.00 outside 20-90'), 'BAND': blank(sanity=(60, 90))}
+        with patch.object(e, 'DATA', data):
+            frames = {}
+            used = [t for t, d in data.items() if e.last_resort_price(t, d, frames, NOW, get)]
+            self.assertEqual((used, asked), (['AAA', 'BBB'], [('AAA,BAND,BBB', 'all')]))
+            self.assertEqual((data['AAA']['price'], data['AAA']['quote_time_status']), (50., 'DAILY_CLOSE'))
+            self.assertEqual(data['AAA']['quote_observed_at'][:10], '2026-12-29')
+            self.assertIn('Alpaca', data['AAA']['price_note'])
+            self.assertEqual((data['CCC']['price'], data['BAND']['price']), (10., None))
+            late = blank()
+            self.assertFalse(e.last_resort_price('AAA', late, dict(frames), NOW + timedelta(days=6), get))
+            with patch.dict('os.environ', {'ALPACA_KEY_ID': '', 'ALPACA_SECRET_KEY': ''}):      # no keys: off
+                self.assertFalse(e.last_resort_price('AAA', blank(), {}, NOW))
 
 
 if __name__ == '__main__':

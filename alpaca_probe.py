@@ -1,7 +1,9 @@
-"""Can Alpaca serve as a second price source for US stocks? (owner, 30 Dec 2026: "let's use Alpaca ... to see whether it works")
+"""Alpaca: check it as a second price source for US stocks, and serve as the last one (owner, 30 Dec 2026).
 
-Test only: no label, score or page reads it. Alpaca's free plan forbids passing its market data on, and this repository and
-its website are public, so the run prints counts and ticker names only and writes no file: never a price.
+`engine.last_resort_price` takes a close from here only when Yahoo and every stored quote have failed, and only if the
+owner has set the two secrets. Alpaca's free plan forbids passing its market data on while the website is public; the
+owner answers for that and can switch the source off by deleting the secrets.
+The check below prints counts and ticker names only and writes no file: never a price.
 
 Reads daily bars (split-adjusted, consolidated tape, older than 16 minutes) for every USD stock of the latest build and
 compares each close with the stored Yahoo quote of the same session. Usable when >= 95% of the stocks have a close at most
@@ -30,22 +32,46 @@ def request(params, key, secret):
         return json.loads(r.read().decode('utf-8'))
 
 
-def bars(symbols, now, get):
-    """({symbol: [(session, close)]}, number of requests); class shares are BRK.B at Alpaca, BRK-B at Yahoo."""
+def raw_bars(symbols, now, get, adjustment='split'):
+    """({symbol: [daily bar]}, number of requests); class shares are BRK.B at Alpaca, BRK-B at Yahoo."""
     out, calls = {}, 0
     for i in range(0, len(symbols), BATCH):
         params = dict(symbols=','.join(s.replace('-', '.') for s in symbols[i:i + BATCH]), timeframe='1Day',
-                      start=(now - timedelta(days=DAYS)).strftime('%Y-%m-%d'), adjustment='split', feed='sip',
+                      start=(now - timedelta(days=DAYS)).strftime('%Y-%m-%d'), adjustment=adjustment, feed='sip',
                       end=(now - timedelta(minutes=16)).strftime('%Y-%m-%dT%H:%M:%SZ'), limit=10000)
         while True:
             page = get(params)
             calls += 1
             for s, rows in (page.get('bars') or {}).items():
-                out.setdefault(s.replace('.', '-'), []).extend((b['t'][:10], float(b['c'])) for b in rows)
+                out.setdefault(s.replace('.', '-'), []).extend(rows)
             if not page.get('next_page_token'):
                 break
             params['page_token'] = page['next_page_token']
     return out, calls
+
+
+def bars(symbols, now, get):
+    """({symbol: [(session, close)]}, number of requests)"""
+    raw, calls = raw_bars(symbols, now, get)
+    return {s: [(b['t'][:10], float(b['c'])) for b in rows] for s, rows in raw.items()}, calls
+
+
+def credentials():
+    return tuple(os.environ.get(k, '').strip() for k in ('ALPACA_KEY_ID', 'ALPACA_SECRET_KEY'))
+
+
+def histories(symbols, now, get=None):
+    """{symbol: daily OHLC frame adjusted for splits and dividends, like Yahoo's}; {} without the owner's keys."""
+    key, secret = credentials()
+    if not symbols or not (get or key and secret):
+        return {}
+    import pandas as pd
+    raw, _ = raw_bars(symbols, now, get or (lambda params: request(params, key, secret)), adjustment='all')
+    return {s: pd.DataFrame({name: [float(b[k]) for b in rows] for name, k in
+                             (('Open', 'o'), ('High', 'h'), ('Low', 'l'), ('Close', 'c'), ('Volume', 'v'))},
+                            index=pd.DatetimeIndex(pd.to_datetime([b['t'] for b in rows], utc=True)
+                                                   .tz_convert('America/New_York')))
+            for s, rows in raw.items() if rows}
 
 
 def stored_quotes(data):
@@ -85,7 +111,7 @@ def report(r, calls):
 
 
 def main():
-    key, secret = (os.environ.get(k, '').strip() for k in ('ALPACA_KEY_ID', 'ALPACA_SECRET_KEY'))
+    key, secret = credentials()
     if not key or not secret:
         sys.exit('The secrets ALPACA_KEY_ID and ALPACA_SECRET_KEY are not set: nothing tested.')
     import engine

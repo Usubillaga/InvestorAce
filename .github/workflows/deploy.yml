@@ -118,6 +118,9 @@ jobs:
         env:
           # Same secret as the market scan; used read-only for SEC Form 4 insider purchases.
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+          # Last price source when Yahoo and every stored quote fail; without these secrets it stays off.
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python publish_build.py --output public --attempts 3
 
       - name: Check data-source health (alarm issue)

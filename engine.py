@@ -15,6 +15,7 @@ from pathlib import Path
 from html import escape
 from urllib.parse import urlsplit, quote as urlquote
 from low_radar_data import quote_fields
+import alpaca_probe as ALPACA
 import evidence as EVIDENCE
 import assessment as ASSESSMENT
 import source_review as SOURCE_REVIEW
@@ -1920,6 +1921,51 @@ def fetch_prices():
         except Exception as e:
             d['price_note'] = f'fetch failed: {type(e).__name__}'
 
+class _History:
+    """The one ticker method `_fetch_momentum` needs, over an already fetched frame."""
+    def __init__(self, frame):
+        self.frame = frame
+
+    def history(self, **_):
+        return self.frame
+
+
+def last_resort_price(ticker, row, frames, as_of, get=None):
+    """Alpaca's last daily close for a USD stock that neither Yahoo nor a stored quote could price.
+
+    `frames` is filled once per build, with one request for all of them. Does nothing without the owner's keys.
+    A quote rejected as invalid, in another currency or outside its band is not a missing quote and stays rejected.
+    """
+    def missing(d):
+        note = d.get('price_note') or ''
+        return (positive_number(d.get('price')) is None and d.get('cur') == 'USD'
+                and (note == 'no quote' or note.startswith('fetch failed')))
+    if not missing(row):
+        return False
+    if 'data' not in frames:
+        try:
+            frames['data'] = ALPACA.histories(sorted(d.get('yf', t) for t, d in DATA.items() if missing(d)), as_of, get)
+        except Exception as exc:
+            print(f'Alpaca unavailable: {type(exc).__name__}')
+            frames['data'] = {}
+    frame = frames['data'].get(row.get('yf', ticker))
+    if frame is None:
+        return False
+    price, stamp = positive_number(float(frame['Close'].iloc[-1])), frame.index[-1].isoformat()
+    band = row.get('sanity')
+    if not _valid_band(band):
+        year = frame.iloc[-252:]
+        band = (round(float(year['Low'].min()) * .5, 2), round(float(year['High'].max()) * 2, 2))
+    if (price is None or not band[0] <= price <= band[1]
+            or ASSESSMENT.quote_status(dict(price=price, quote_observed_at=stamp), as_of) != 'DATED'):
+        return False
+    row.update(price=price, price_ts=as_of.strftime('%Y-%m-%d %H:%M UTC'), quote_observed_at=stamp, sanity=band,
+               quote_time_status='DAILY_CLOSE', price_note='Yahoo unavailable: last daily close from Alpaca.')
+    _fetch_momentum(_History(frame), row)
+    print(f'{ticker}: Yahoo unavailable, Alpaca close of {stamp[:10]} used')
+    return True
+
+
 def _sec_client():
     """One rate-limited SEC client per build, or None without SEC_USER_AGENT."""
     agent = os.environ.get('SEC_USER_AGENT', '').strip()
@@ -2046,9 +2092,11 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
     dirty = False
     counts = dict(refreshed=0, retained_newer_period=0, sec_newer_quarter=0, sec_primary=0, cached=0, unavailable=0,
                   specialized=0)
-    fx_cache = {}
+    fx_cache, alpaca_frames = {}, {}
     for ticker, row in DATA.items():
         if _specialized(row):
+            if ticker_factory is None:
+                last_resort_price(ticker, row, alpaca_frames, as_of)
             counts['specialized'] += 1
             continue
         symbol = row.get('yf', ticker)
@@ -2192,6 +2240,8 @@ def refresh_dynamic_analysis(cache_path=None, as_of=None, ticker_factory=None, s
                 facts['beta'] = reference.get('beta')
             if not (facts.get('fx') or {}).get('rate'):
                 facts['fx'] = reference.get('fx')
+        if ticker_factory is None:
+            last_resort_price(ticker, row, alpaca_frames, as_of)
         pricing = dict(quote=dict(price=row.get('price'), observed_at=row.get('quote_observed_at')),
             risk_free=WACC.resolve_risk_free()/100., mrp=WACC.MARKET_RISK_PREMIUM/100., as_of=as_of,
             cushion_tolerance=CUSHION_TOL)

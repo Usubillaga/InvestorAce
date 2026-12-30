@@ -22,6 +22,8 @@ review; v18 keeps its structure and changes the weights below.
   Companies without a stored financial packet are requested next, before the universe is priced (`engine.first_financials`).
   If Yahoo has no exchange rate, the Federal Reserve's H.10 rate at most 14 days old is used (`engine.fed_fx`); if it
   refuses statements, a newer quarter still comes from the SEC.
+  Alpaca is the last price source for US stocks (`engine.last_resort_price`): only after Yahoo and every stored quote
+  failed, only with the owner's two secrets. Its terms forbid redistribution; the owner answers for that (30 Dec 2026).
 - Missing inputs remain unknown. A robust label can span a bounded partial
   score, but no midpoint score or neutral input is fabricated. Stale quotes
   withdraw price-dependent labels, including in an already-open browser.
