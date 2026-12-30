@@ -1,44 +1,44 @@
 {
  "schema": "swing-experiments-v1",
  "as_of": "2026-12-29",
- "first_session": "2026-11-16",
- "session_count": 30,
- "archive_build": "20261230T110613922277-12cc9d0fb4f94368b9448f9d071901f5",
+ "first_session": "2026-11-17",
+ "session_count": 29,
+ "archive_build": "20261230T200303787242-b3650a73a8b94d38b149e825d6a6961e",
  "price_source": "Yahoo Finance adjusted daily OHLC",
  "source_hashes": {
   "AR": "4004c2ec8b715e276ed5b8b877d082a39d88a8b8fdebe10a908be68981f51de5",
-  "CMCSA": "9c623c43c9976d6b44ef9834817d701b8432d8d677d4c212d3237ca87fabc08e",
+  "CMCSA": "a4269dff0df45a03397f8fe62887ba8c86c4f105b12daf23789c9ecc61366c93",
   "CNX": "ac72738bb8fb5325e06ac96db7619abf5d2636a6c3b3eb648dd62e36bc81ed5e",
-  "COKE": "9c00dbff138095ff4db7c30d71d3113a8f23cbb4ce388bfb44cff22cb6f3926a",
-  "GDDY": "544ce30c0ef8f04815db475243947e0603e03cafa5f00864973c2826519354af",
-  "GEN": "4134f7322e24c808e202351adbbd9eef8e0033e1add746ed467b706cf5e047f7",
-  "MO": "5450f793a5e8b8f13352401c03261d84f268ca5f95dcd7a8062613cf12995d3a",
-  "MTCH": "06db18a7ce304404cfb25a906e914be48454f314b03c7d33de558bad88545648",
+  "COKE": "59478c9e5db77f13716c08220a6a1add6e05c4168739f2ffcdbf4711040dde41",
+  "GEN": "88adfade5504b796877363b0a7f04d1f38d17a83125ca3f9dbfafd8bc5937281",
+  "MO": "1f8195304055e00ec523133b39393ffb0333bbede45d7d2d6ab5a04a03450760",
+  "MTCH": "200fd522cc9418cbc6492a0bdbca460aafcda1fd7d7ce8cc9f557da7c2ffafdf",
+  "PYPL": "7457a7d18566fc0197d67e757dd54e547146995a33ce5b346ec185b2577a18fa",
   "THC": "c7ce26365e835ec41b68819711b622e20da929b71f75e0b565190132fcc4724e",
-  "WKL.AS": "d9cf998a4e4885bd05ec4867484036e70e386b4417d3c1379ac3b700f9510da8"
+  "WKL.AS": "b240f94dbca27dfa6efbd485e06b62615ee69af59680dd615533ac611a16d000"
  },
  "gap": {
   "control": {
-   "ending_pct": 4.21,
-   "max_drawdown_pct": -1.2394,
+   "ending_pct": 2.3448,
+   "max_drawdown_pct": -1.1973,
    "incomplete_marks": 0,
    "buys": 10,
    "capped": 0,
    "sizing_coverage": 10,
    "max_weight_pct": 12.0,
-   "worst_observed_open_pct": -0.4391,
-   "observed_opens": 25
+   "worst_observed_open_pct": -0.2839,
+   "observed_opens": 16
   },
   "capped": {
-   "ending_pct": 4.21,
-   "max_drawdown_pct": -1.2394,
+   "ending_pct": 2.3448,
+   "max_drawdown_pct": -1.1973,
    "incomplete_marks": 0,
    "buys": 10,
    "capped": 0,
    "sizing_coverage": 10,
    "max_weight_pct": 12.0,
-   "worst_observed_open_pct": -0.4391,
-   "observed_opens": 25
+   "worst_observed_open_pct": -0.2839,
+   "observed_opens": 16
   },
   "scenarios": [
    {
