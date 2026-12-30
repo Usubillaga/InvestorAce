@@ -1,0 +1,124 @@
+{
+ "ticker": "COST",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q1 FY27",
+ "name": "Costco Wholesale",
+ "headline": "Sales up 12.7%, but $0.73 of the $5.66 EPS came from one-offs. The price is ~3.9x a no-growth Base.",
+ "price": 1056.83,
+ "price_line": "$1,056.83  •  Dec 29, 2026 close (InvestorAce build)  |  Q1 FY27 ended Nov 22, 2026",
+ "score": 4.6,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 29"
+ },
+ "fx_eur": {
+  "per_eur": 1.0711,
+  "asof": "Dec 24"
+ },
+ "results": {
+  "title": "Q1 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Net sales",
+    "value": "$74.36B",
+    "change": "+12.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Comparable sales, adjusted",
+    "value": "+7.7%",
+    "change": "ex gas and FX",
+    "tone": "pos"
+   },
+   {
+    "metric": "Membership fees",
+    "value": "$1,412M",
+    "change": "+6.2%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Diluted EPS",
+    "value": "$5.66",
+    "change": "+25.8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EPS growth without one-offs",
+    "value": "+13.6%",
+    "change": "company figure",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$5.43B",
+    "change": "+15.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Capex",
+    "value": "$2.18B",
+    "change": "+42.9%",
+    "tone": "neg"
+   }
+  ],
+  "note": "One-offs: $0.47 tax benefits and $0.26 tariff refunds. A $30 special dividend is accrued ($13.3B payable incl. regular)."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 444.2,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 7.0,
+    "rate": 0.08
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 8.4,
+    "rate": 0.07
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 9.8,
+    "rate": 0.06
+   }
+  ],
+  "condition": "Base $8.4B: FY26 operating cash less capex, stock pay and finance leases. No growth is priced in."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash − capex − stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 5.811,
+    "text": "$5.8B"
+   },
+   {
+    "label": "FY25",
+    "value": 6.977,
+    "text": "$7.0B"
+   },
+   {
+    "label": "FY26",
+    "value": 8.458,
+    "text": "$8.5B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "OUTLOOK & WHAT TO WATCH",
+  "lines": [
+   "Growth  •  951 warehouses; 967 planned by the end of FY27 (939 at the end of FY26).",
+   "Members  •  84.6M paid (+4.0%); renewal 92.4% US/Canada, 90.0% worldwide.",
+   "Margin  •  core gross margin −15 bps ex gas; total +27 bps ex gas, helped by tariff refunds (+20 bps).",
+   "Watch  •  cash after the special dividend; Q2 FY27 results in early March."
+  ]
+ },
+ "footnote": "Value = annual equity FCF after stock pay ÷ rate ÷ 444.2M diluted shares; no growth. FY26: operating cash $15,817M, capex $6,435M, stock pay $924M, finance leases $89M.",
+ "sources": "Costco Q1 FY27 release and supplement (8-K EX-99.1/99.2, Dec 10, 2026), FY26 Form 10-K, InvestorAce build Dec 29, FX: Federal Reserve H.10.",
+ "notes": "Independent score 4.6: excellent business and rising cash, held back by valuation. One-offs total $0.73 per share ($0.13 + $0.34 tax, $0.26 tariff refunds) against $0.16 a year ago. No consensus figures used. Earnings call not reviewed."
+}
