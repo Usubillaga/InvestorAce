@@ -3,42 +3,42 @@
  "as_of": "2026-12-30",
  "first_session": "2026-11-17",
  "session_count": 30,
- "archive_build": "20261231T001029866252-807a4073da4945c6a65122cff8ba23d0",
+ "archive_build": "20261231T132506152199-7857453339f546d49a261bf2601609f3",
  "price_source": "Yahoo Finance adjusted daily OHLC",
  "source_hashes": {
   "AR": "e94fa9d37ec437e76729b66b079cc15b1cd10882df023dc59f16104e59b85dad",
-  "CMCSA": "548cae8380fe7c5cec40f87c1c0f4725bcfe3a440765982036b81f10820c1f81",
+  "CMCSA": "78fdf30146c53c5bf2d6f760f52a332c278e288bded77dd171bf6d0e88ea9f35",
   "CNX": "aa94ff8d10b906fd8afe1a98e101f574e8959a195d0e4d9ddc50a7f71282133c",
-  "COKE": "02635d22071cc77304d47c4f86e528cbffeae486f0ffcc0c044a3e5a3b712314",
-  "GEN": "d49a0b77bfd824af9ab5f818c75ade6f577e0d02de07344afe89ee88644314db",
-  "MO": "da7007a42670dca1ba0e02912ec778b47cc604c70657021d320459db65f1cbd4",
-  "MTCH": "9c530072c214ce547b1e2bb5671d260951a39f29663de7542428cd12fb8e7ce9",
-  "PYPL": "2009c0e0f01308a1fa4ee32547abf5b556056edf4da48a8041f33a907f80ba13",
+  "COKE": "92dcf3fd7438c2b59a226e68826379a7c8a4b614bbdc0221ffa3510e762cdd61",
+  "GEN": "d69a888d1be368a7b0094aa8543ece28e5ffb853c0a8ea1eacb9843b47006beb",
+  "MO": "f5eee9d5542b1dd6438d6afc0a52eeaebfc88f810b12af3553d13871975b6337",
+  "MTCH": "2adf633d16ad7e39d906c3990b5aa8dadc9265bb8cf5bd2e8605cd2445c9487e",
+  "PYPL": "e33c18aec0c9a85ec7d059bcd4b0ae2e3351f8c361077785d4afd876fb7649ac",
   "THC": "03b1fb8d476a038554737322e8af643278d65f51af0c379bbdce75fba37df4d0",
-  "WKL.AS": "e99d32a0b6dc3213004e66d31503898c9bc807b17bc0daff2cbea0cd5f6f91fe"
+  "WKL.AS": "4408124b324266002297c35713fc49c0bf9c6835f64f007775510a3d7b92508e"
  },
  "gap": {
   "control": {
-   "ending_pct": 2.9648,
+   "ending_pct": 2.9675,
    "max_drawdown_pct": -1.1973,
-   "incomplete_marks": 1,
+   "incomplete_marks": 0,
    "buys": 10,
    "capped": 0,
    "sizing_coverage": 10,
    "max_weight_pct": 12.0,
    "worst_observed_open_pct": -0.2839,
-   "observed_opens": 16
+   "observed_opens": 17
   },
   "capped": {
-   "ending_pct": 2.9648,
+   "ending_pct": 2.9675,
    "max_drawdown_pct": -1.1973,
-   "incomplete_marks": 1,
+   "incomplete_marks": 0,
    "buys": 10,
    "capped": 0,
    "sizing_coverage": 10,
    "max_weight_pct": 12.0,
    "worst_observed_open_pct": -0.2839,
-   "observed_opens": 16
+   "observed_opens": 17
   },
   "scenarios": [
    {
