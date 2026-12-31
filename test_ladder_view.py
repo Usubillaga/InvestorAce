@@ -21,7 +21,7 @@ class LadderViewTest(unittest.TestCase):
 
     def test_levels_in_euros_labels_and_offers(self):
         page = v.render(self.data(), {'AAA': {'opportunity': {'label': 'Buy'}}}, 'es')
-        self.assertIn('<td class="b">80,00</td><td>76,00</td>', page)
+        self.assertIn('<td>80,00</td><td>76,00</td>', page)
         self.assertIn('A &amp; B', page)
         self.assertIn('data-m="Buy"', page)
         table, rest = page.split('</table>', 1)
@@ -29,6 +29,19 @@ class LadderViewTest(unittest.TestCase):
         self.assertIn('$31.00 · Fertitta', rest)
         self.assertIn('posible oferta', rest)
         self.assertIn('ZZZ', rest)
+
+    def test_levels_under_the_models_buy_limit_are_marked(self):
+        def page(label, limit):
+            return v.render({'per_eur': {'USD': 1.25}, 'rows': {'AAA': row()}}, {'AAA': {'opportunity': {
+                'label': label, 'price_thresholds': {'buy': limit}}}}, 'en')
+        some = page('Hold Positive', 90.0)                                       # equal to purchase 3
+        self.assertIn('<td>76.00</td><td class=g>72.00</td>', some)
+        self.assertEqual((some.count('class=g'), 'data-b="3"' in some, '<td>72.00</td><td class="b">3</td>' in some), (4, True, True))
+        self.assertEqual(page('Buy', 120.0).count('class=g'), 6)
+        deep = page('Sell', 50.0)
+        self.assertEqual((deep.count('class=g'), 'data-b="0"' in deep, '>below</td>' in deep), (0, True, True))
+        for label, limit in ((None, 120.0), ('Hold Positive', None)):            # nothing is made up
+            self.assertEqual((page(label, limit).count('class=g'), 'data-b=""' in page(label, limit)), (0, True))
 
     def test_three_languages_and_a_notice_without_data(self):
         self.assertEqual({frozenset(t) for t in v.T.values()}, {frozenset(v.T['en'])})

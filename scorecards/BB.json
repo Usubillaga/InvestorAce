@@ -1,0 +1,134 @@
+{
+ "ticker": "BB",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "name": "BlackBerry Limited",
+ "price": 14.46,
+ "score": 4.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 25"
+ },
+ "fx_eur": {
+  "per_eur": 1.05672,
+  "asof": "Dec 31"
+ },
+ "tag": "Q3 FY27",
+ "headline": "QNX car software grows 35% and cash is improving, but the price already asks for more cash than a full year of sales.",
+ "price_line": "$14.46  •  Dec 30, 2026 close  |  Q3 FY27 ended Nov 30, reported Dec 17",
+ "results": {
+  "title": "Q3 FY27 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$163.7M",
+    "change": "+15%",
+    "tone": "pos"
+   },
+   {
+    "metric": "QNX (car software)",
+    "value": "$92.7M",
+    "change": "+35%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Secure Communications",
+    "value": "$60.7M",
+    "change": "−9%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$18.2M",
+    "change": "+53%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Net income",
+    "value": "$19.0M",
+    "change": "+39%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$52.6M",
+    "change": "+81%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$53.1M",
+    "change": "vs $17.9M",
+    "tone": "pos"
+   }
+  ],
+  "note": "Operating income is after a $20.4M legal settlement, booked but not yet paid. FY27 guidance raised: revenue $635–643M, operating cash $102–112M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 648.3,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.06,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.094,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.2,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Base = last twelve months after stock pay. Bull doubles it. No growth is assumed, which is strict for a growing business. Cash of about $0.71 a share is not included."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD m  |  fiscal years end in February; TTM with and without the unpaid settlement",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": -19.2,
+    "text": "−$19M"
+   },
+   {
+    "label": "FY26",
+    "value": 17.6,
+    "text": "$18M"
+   },
+   {
+    "label": "9M FY27",
+    "value": 56.2,
+    "text": "$56M"
+   },
+   {
+    "label": "TTM",
+    "value": 93.9,
+    "text": "$94M"
+   },
+   {
+    "label": "less settl.",
+    "value": 73.5,
+    "text": "$74M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Momentum  •  The stock is up 282% in 2026 and 12% on Dec 30 alone.",
+   "Insiders  •  Five officers sold $2.6M on Dec 21; the CEO and CFO filed to sell $1.6M more.",
+   "Secure Communications  •  Existing customers renew only 87% of their spending.",
+   "Watch  •  QNX royalty backlog above $1.2B turning into sales; Q4 results in spring."
+  ]
+ },
+ "footnote": "Value = annual equity cash after stock pay ÷ rate ÷ 648.3M shares (Q3 diluted plus 51.5M from the notes convertible at $3.88); no growth, no net cash. Backlog is the company's own estimate of future royalties, not signed revenue.",
+ "sources": "BlackBerry Q3 FY27 release (8-K EX-99.1, Dec 17, 2026), Q3 FY27 10-Q (Dec 18), FY26 release (Apr 9), Forms 4 (Dec 22) and 144 (Dec 29–30), TradingView closes and FX (Dec 30–31).",
+ "notes": "Independent score 4.4: accelerating QNX, positive GAAP profit for seven quarters and $461.8M of cash and investments, against a price of about 100 times cash after stock pay, a shrinking second business and insider sales. TTM: OCF 50.3 + 87.0 - 4.2 = 133.1; purchases of property and intangibles 9.5 + 9.4 - 6.6 = 12.3; stock pay 23.2 + 21.4 - 17.7 = 26.9; result 93.9 USDm. Settlement 20.4 accrued. Year-end 2025 close 3.79. One director bought 5,000 shares at 8.18 on Nov 3."
+}
