@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
+import equity_basis
 import i18n
 import live_analysis
 import opportunity_view
@@ -604,6 +605,29 @@ class InputGapsAndDisplay(unittest.TestCase):
         self.assertIn('2026-06-30 TTM', gaps['OXY']['issuer_bridge_windows'])
         self.assertEqual(gaps['SMCI']['conflicts'], ['COMMON_EQUITY_CLAIMS_OMITTED'])
         self.assertEqual(i18n.translation_gaps('<html><body>' + box + '</body></html>'), [])
+
+
+class BlackBerryBridgeTests(unittest.TestCase):
+    """The Cylance sale (February 2025) lies before the current window; the filings close the provider's open scope."""
+
+    def test_bridge_unblocks_only_the_window_it_covers(self):
+        bridge = json.loads((Path(__file__).parent/'source_reviews.json').read_text(encoding='utf-8')
+                            )['entries']['BB']['valuation']['common_equity_bridge']
+        at = datetime(2027, 1, 2, tzinfo=timezone.utc)
+        sold = dict(period='2026-02-28', basis='FY', scope='CONTINUING', operating_cash_flow=50.3e6, capex=9.5e6,
+                    net_income=53.2e6, revenue=549.1e6, has_discontinued_operations=True, discontinued_material=True)
+        facts = dict(symbol='BB', currency='USD', financial_currency='USD', basis='TTM', financial_period='2026-11-30',
+                     inputs=dict(operating_cash_flow=133.1e6, capex=6.2e6, fcf=126.9e6, net_income=85.7e6),
+                     equity_periods=[sold])
+        codes = lambda result: [c['code'] for c in result['valuation_input_conflicts']]
+        self.assertEqual(codes(equity_basis.apply(facts, as_of=at)), ['DISPOSED_BUSINESS_IN_CYCLE_PROXY'])
+        fixed = equity_basis.apply(dict(facts, common_equity_bridge=bridge), as_of=at)
+        self.assertEqual(codes(fixed), [])
+        self.assertAlmostEqual(fixed['common_equity_basis']['current']['common_fcf'], 120.8e6)
+        # The next quarter is not covered: the bridge does not roll forward.
+        later = equity_basis.apply(dict(facts, common_equity_bridge=bridge, financial_period='2027-02-28'),
+                                   as_of=datetime(2027, 4, 10, tzinfo=timezone.utc))
+        self.assertEqual(codes(later), ['DISPOSED_BUSINESS_IN_CYCLE_PROXY'])
 
 
 if __name__ == '__main__':
