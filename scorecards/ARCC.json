@@ -1,0 +1,139 @@
+{
+ "ticker": "ARCC",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "tag": "Q3 2026",
+ "name": "Ares Capital",
+ "headline": "Largest listed private-credit lender. The 10.7% dividend was not fully earned in Q3: core EPS $0.46 against $0.48 paid. The price is 7% below net asset value and near Base.",
+ "price": 17.96,
+ "price_line": "$17.96  •  Dec 30, 2026 close  |  Q3 2026 ended Sep 30, reported Oct 27",
+ "score": 5.7,
+ "stage": {
+  "value": 3,
+  "asof": "Dec 24"
+ },
+ "fx_eur": {
+  "per_eur": 1.05991,
+  "asof": "Dec 31"
+ },
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Total investment income",
+    "value": "$763M",
+    "change": "−2%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Core EPS (excl. gains/losses)",
+    "value": "$0.46",
+    "change": "−8%",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP EPS",
+    "value": "$0.44",
+    "change": "−23%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Dividend per share",
+    "value": "$0.48",
+    "change": "unchanged",
+    "tone": ""
+   },
+   {
+    "metric": "Net asset value per share",
+    "value": "$19.31",
+    "change": "−3% YTD",
+    "tone": "neg"
+   },
+   {
+    "metric": "Non-accruals (at cost)",
+    "value": "2.4%",
+    "change": "vs 1.8% Dec",
+    "tone": "neg"
+   },
+   {
+    "metric": "Debt / equity",
+    "value": "1.11x",
+    "change": "vs 1.12x Dec",
+    "tone": ""
+   }
+  ],
+  "note": "Nine months: core EPS $1.39 (−7%) against $1.44 of dividends. CFO: $1.37 a share of undistributed taxable income backs the dividend (call summary by Zacks, not re-verified)."
+ },
+ "valuation": {
+  "title": "NORMALIZED EARNINGS VALUATION",
+  "shares_m": 722,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.0,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.24,
+    "rate": 0.1
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.4,
+    "rate": 0.095
+   }
+  ],
+  "condition": "A lender: loans run through operating cash flow, so FCF means nothing. The amounts are yearly core earnings after credit losses. Base = Q3 core EPS × 4 minus 0.3% of loans lost a year (own assumption). Bear = lower rates and a credit cycle; Bull = about the 2025 level."
+ },
+ "chart": {
+  "title": "CORE EARNINGS PER SHARE",
+  "subtitle": "USD, calendar years, then the last 4 quarters  |  current dividend: $1.92 a year",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "2021",
+    "value": 2.02,
+    "text": "$2.02"
+   },
+   {
+    "label": "2022",
+    "value": 2.02,
+    "text": "$2.02"
+   },
+   {
+    "label": "2023",
+    "value": 2.37,
+    "text": "$2.37"
+   },
+   {
+    "label": "2024",
+    "value": 2.33,
+    "text": "$2.33"
+   },
+   {
+    "label": "2025",
+    "value": 2.01,
+    "text": "$2.01"
+   },
+   {
+    "label": "TTM",
+    "value": 1.89,
+    "text": "$1.89",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "WHAT TO WATCH",
+  "lines": [
+   "Rates  •  70% of assets float: 100 bp lower rates cost about $77M a year before fees (10-Q), roughly $0.11 a share.",
+   "Credit  •  software is 22% of the portfolio; $353M of nine-month income was paid in kind, not in cash (15% of income).",
+   "Deal  •  MidCap Financial Investment Corp. (~$10.88 a share, cash and stock); closing depends on MFIC holders and regulators.",
+   "Insiders  •  CEO, CFO, COO and a director bought at $18.46–19.29 in 2026, about $0.75M in total; no sales filed."
+  ]
+ },
+ "footnote": "Value = yearly core earnings after credit losses ÷ rate ÷ 722M shares (Sep 30); no growth, because the company pays out what it earns. Not a model signal.",
+ "sources": "Ares Capital Q3 2026 results (8-K EX-99.1) and 10-Q, Oct 27, 2026; Q4 2025, 2023 and 2021 results; 8-K on MFIC (Oct 27); Form 4 filings 2026; TradingView closes and FX.",
+ "notes": "Independent score 5.7: broad book (636 companies), low losses so far, insider purchases and a discount to NAV; against it, core EPS below the dividend, NAV down 3% in nine months, rising non-accruals, 15% paid-in-kind income, external fees and leverage. Core EPS TTM = Q4 2025 0.50 + 9M 2026 1.39. Credit loss 0.3% of $29.2B = $88M a year is an own assumption: 0.46 × 4 × 722M = $1.33B less $0.09B. PIK: level-3 roll-forward, nine months, $353M against total investment income of $2,294M. Dividend yield 1.92 / 17.96. Consensus (Zacks): core EPS $0.48 and revenue $780M expected, not re-verified."
+}
