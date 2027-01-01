@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20270101T044138757441-fb6014b465554d26a6a1121c3d45386c",
- "as_of": "2026-12-31T23:41:38.757441-05:00",
+ "archive_build": "20270101T124430964155-0aa560a06e4c476db58f705e770a6d6f",
+ "as_of": "2027-01-01T07:44:30.964155-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 285,
+ "verified_builds": 286,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1097,7 +1097,23 @@
     "net_return_pct": -0.1
    }
   },
-  "pending": [],
+  "pending": [
+   {
+    "ticker": "RMD",
+    "symbol": "RMD",
+    "signal_session": "2026-12-31",
+    "submitted_at": "2027-01-01T07:44:30.964155-05:00",
+    "signal_build": "20270101T124430964155-0aa560a06e4c476db58f705e770a6d6f",
+    "signal_close": 237.44000244140625,
+    "sma36": 238.7797843085395,
+    "sma50": 239.7320944213867,
+    "sma200": 220.53885696411132,
+    "side": "LONG",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "status": "PENDING"
+   }
+  ],
   "orders": [
    {
     "ticker": "AVGO",

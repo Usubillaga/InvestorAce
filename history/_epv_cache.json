@@ -14476,5 +14476,56 @@
    "norm_years_available": 3,
    "capex_years_available": 4
   }
+ },
+ "IONQ": {
+  "asof": "2027-01-01",
+  "inputs": {
+   "input_schema": "epv-inputs-v3-latest-balance",
+   "revenue": [
+    130016000.0,
+    43073000.0,
+    22042000.0,
+    11131000.0
+   ],
+   "gross_profit": [
+    52528000.0,
+    22476000.0,
+    13934000.0,
+    8187000.0
+   ],
+   "rd": [
+    305705000.0,
+    136827000.0,
+    92321000.0,
+    43978000.0
+   ],
+   "rd_source": "reported",
+   "sga": [
+    298534000.0,
+    99450000.0,
+    68992000.0,
+    44351000.0
+   ],
+   "capex": [
+    16417000.0,
+    17992000.0,
+    13703000.0,
+    12564000.0
+   ],
+   "dep_amort": [
+    82004000.0,
+    18654000.0,
+    10375000.0,
+    5604000.0
+   ],
+   "tax_rate": 0.08006567353999422,
+   "tax_source": "yahoo-latest-effective",
+   "net_debt": -55200000.0,
+   "shares": 408947279.0,
+   "balance_asof": "2026-09-30",
+   "balance_source": "quarterly",
+   "norm_years_available": 3,
+   "capex_years_available": 4
+  }
  }
 }
