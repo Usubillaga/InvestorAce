@@ -57,6 +57,15 @@ class ChartScanDataTest(unittest.TestCase):
         self.assertGreater(int(out[0]), 10)
         self.assertEqual(out[1:], ['3', 'true'])
 
+    def test_new_listing_is_scanned_with_what_it_has(self):
+        code = ("const S=require('./chart-scan.js'),f=JSON.parse(require('fs').readFileSync(0)),o=[];for(const n of[S.MIN,S.FROM+1,60,S.YOUNG-1,S.YOUNG]){"
+                "const d={};for(const x in f)d[x]=f[x].slice(-n);d.day=d.t;const r=S.run(d),g=S.guess(d,r.I);S.looks(d,r.I,0,n-1);S.stats(d,r,.001);"
+                "o.push([S.votes(r.I,d.c,n-1).length,Number.isFinite(g.s)&&Math.abs(g.s)<=1,g.q==null,r.sig.every(s=>s.i>=S.FROM)])}console.log(JSON.stringify(o))")
+        for seed in range(5):
+            d = c.bars(frame(seed=seed), date(2026, 12, 31))
+            out = json.loads(subprocess.run(['node', '-e', code], input=json.dumps(d), capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+            self.assertEqual(out, [[8, True, True, True], [8, True, True, True], [10, True, True, True], [10, True, True, True], [10, True, False, True]])
+
     def test_sources_in_order(self):
         universe = {'NEW': member('NEW'), 'OLD': member('OLD'), 'ALP': member('ALP'), 'EUR': member('EUR.DE', 'EUR'), 'NOW': member('NOW')}
         first, _, _ = c.collect({'NOW': member('NOW')}, NOW, fetch=lambda s, now: {'NOW': frame()})

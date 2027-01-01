@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LIVE = 'https://usubillaga.github.io/InvestorAce/scan/'
-VERSION = 1                     # raise it when a pattern in chart-scan.js changes: files online are then not reused
+VERSION = 2                     # raise it when a pattern in chart-scan.js changes: files online are then not reused
 YEARS, SHOWN, MIN_BARS, COST, STALE_DAYS, BATCH = 5, 504, 2, .001, 10, 80
 COLUMNS = (('Open', 'o'), ('High', 'h'), ('Low', 'l'), ('Close', 'c'))
 
@@ -38,7 +38,7 @@ def last_session(now):
 def bars(frame, last, since=None):
     """Columns of the completed, complete candles of a Yahoo-like frame, or None without at least two.
 
-    A new listing is shown with what it has (owner, 1 Jan 2027); its patterns start once it has 80 candles."""
+    A new listing is shown with what it has (owner, 1 Jan 2027); the scan works from 25 candles, its patterns start with the 34th."""
     if frame is None or any(k not in frame for k, _ in COLUMNS) or 'Volume' not in frame:
         return None
     f = frame.dropna(subset=['Open', 'High', 'Low', 'Close', 'Volume'])
