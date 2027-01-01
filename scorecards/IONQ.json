@@ -1,0 +1,129 @@
+{
+ "ticker": "IONQ",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "name": "IonQ, Inc.",
+ "price": 32.49,
+ "score": 3.2,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 25"
+ },
+ "fx_eur": {
+  "per_eur": 1.05449,
+  "asof": "Dec 31"
+ },
+ "tag": "Q3 2026",
+ "headline": "Much of the growth is bought: losses far exceed sales, and new shares pay for them.",
+ "price_line": "$32.49  •  Dec 31, 2026 close  |  Q3 2026 ended Sep 30, reported Nov 5",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$173.8M",
+    "change": "+336%",
+    "tone": "pos"
+   },
+   {
+    "metric": "IonQ Platform (without SkyWater)",
+    "value": "$90.3M",
+    "change": "+127%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating loss",
+    "value": "−$433.1M",
+    "change": "vs −$168.8M",
+    "tone": "neg"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$564.0M",
+    "change": "vs −$1,055M",
+    "tone": ""
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "−$133.6M",
+    "change": "vs −$48.9M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "−$570.3M",
+    "change": "vs −$208.7M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Stock pay (9M)",
+    "value": "$417.3M",
+    "change": "+103%",
+    "tone": "neg"
+   }
+  ],
+  "note": "The Q3 profit is not earned: it comes from an $896.2M non-cash gain on warrants after the share price fell. 2026 revenue guide raised to $505–515M. With the 2026 acquisitions counted in both years, Q3 revenue fell about 1% (unaudited pro forma)."
+ },
+ "valuation": {
+  "title": "HYPOTHETICAL CASH VALUATION",
+  "shares_m": 494.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.0,
+    "rate": 0.12
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.225,
+    "rate": 0.11
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 1.0,
+    "rate": 0.1
+   }
+  ],
+  "condition": "Hypothetical: Base = $1.5B revenue at 15% cash margin after stock pay; Bull = $5B at 20%. Today it is −$1.2B a year. Cash and investments of about $7.39 a share are not included; they fund the losses."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD bn  |  operating cash flow less equipment purchases and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -230.6,
+    "text": "−$0.23B"
+   },
+   {
+    "label": "FY25",
+    "value": -611.6,
+    "text": "−$0.61B"
+   },
+   {
+    "label": "9M 2026",
+    "value": -1022.5,
+    "text": "−$1.02B"
+   },
+   {
+    "label": "TTM",
+    "value": -1212.5,
+    "text": "−$1.21B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Dilution  •  465M shares on Dec 18 against 363M a year before (+28%); 179M more sit in warrants struck at $69–155.",
+   "Cash  •  $1.66B at Sep 30 plus $1.99B raised in October at $40 a share.",
+   "Insiders  •  One open-market buy in 2026 ($0.1M, February); several small sales, most under trading plans.",
+   "Watch  •  $1.17B of signed orders, half due within 12 months; cash burn in the Q4 report."
+  ]
+ },
+ "footnote": "Value = annual equity cash after stock pay ÷ rate ÷ 494.5M shares (465.0M outstanding on Dec 18 plus 29.5M pre-funded warrants, assumed still unexercised); no growth, no net cash. All scenarios assume a cash-positive state not yet reached.",
+ "sources": "IonQ Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 10-Q (Nov 5), FY25 release (Feb 25), 8-K Oct 16, prospectus supplements (Nov 13, Dec 22), Forms 4, TradingView closes and FX (Dec 31).",
+ "notes": "Independent score 3.2: orders grow fast and the balance sheet is strong, against an operating loss 2.5 times sales, a burn that has more than doubled and heavy dilution. TTM: OCF -283.2 - 570.3 + 208.7 = -644.8; equipment 16.4 + 34.9 - 7.6 = 43.7; stock pay 312.0 + 417.3 - 205.4 = 523.9; result -1,212.5 USDm. SkyWater consolidated from 31 Jul 2026; Elisity (shares) from 3 Nov 2026. Warrants: 36.0M at 99.88, 43.0M at 155.00, 100M at 69.46. Up to USD 150m Elisity earnout in shares at 35.1609 not counted. Stage from the last completed week (Dec 25): below a falling 40-week average."
+}

@@ -26,6 +26,7 @@ on:
       - 'assessment_view.js'
       - 'scanner*'
       - 'compare*'
+      - 'chart-scan*'
       - 'comparison/**'
       - 'requirements*.txt'
       - '.github/workflows/deploy.yml'
@@ -122,6 +123,17 @@ jobs:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python publish_build.py --output public --attempts 3
+
+      - name: Daily candles for the chart scan
+        # Nothing is committed. Without this step the site still deploys and the page says that the candles are missing.
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          set -o pipefail
+          python chart_scan_data.py --output public/scan | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Check data-source health (alarm issue)
         # Reads history/runs only. A failure here must never block the deploy.

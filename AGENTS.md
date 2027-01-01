@@ -24,6 +24,9 @@ review; v18 keeps its structure and changes the weights below.
   refuses statements, a newer quarter still comes from the SEC.
   Alpaca is the last price source for US stocks (`engine.last_resort_price`): only after Yahoo and every stored quote
   failed, only with the owner's two secrets. Its terms forbid redistribution; the owner answers for that (30 Dec 2026).
+  The chart scan (`chart-scan.html`, 1 Jan 2027) shows two years of daily candles: Yahoo, then the copy online up to 10
+  days old, then Alpaca under the same owner decision; never TradingView. It is display only, shows losing signals too,
+  and keeps the comparison with random entries beside them.
 - Missing inputs remain unknown. A robust label can span a bounded partial
   score, but no midpoint score or neutral input is fabricated. Stale quotes
   withdraw price-dependent labels, including in an already-open browser.

@@ -586,6 +586,7 @@ def add_research_link(html, include_daily=False, include_claude=False, include_s
     scanner_link = ('<a href="scanner.html" style="color:#c1d98b;font-weight:700">Stock scanner ↗</a>'
                     '<a href="crash-risk.html" style="color:#c1d98b;font-weight:700">Crash risk ↗</a>'
                     '<a href="ladder.html" style="color:#c1d98b;font-weight:700">Ladder ↗</a>'
+                    '<a href="chart-scan.html" style="color:#c1d98b;font-weight:700">Chart scan ↗</a>'
                     if include_scanner else '')
     comparison_link = ('<a href="compare.html" style="color:#c1d98b;font-weight:700">Compare stocks ↗</a>'
                        if include_comparison else '')
@@ -910,6 +911,8 @@ def build_site(root, output, require_committed=False, *, refresh_paper=False):
         pages.extend((Path(path), page) for path, page in risk_view.site_pages(root, committed_build))
         import ladder_view                            # buy levels by volatility (weekly risk-view.yml); display only
         pages.extend((Path(path), page) for path, page in ladder_view.site_pages(root, committed_build))
+        import chart_scan_view                        # chart patterns; chart_scan_data.py adds the candles; display only
+        pages.extend((Path(path), page) for path, page in chart_scan_view.site_pages())
         from stock_compare import site_pages as comparison_pages
         pages.extend(comparison_pages(root, committed_build))
     multilingual_series = {series for series, cfg, _ in collections
