@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2027-01-01T19:16:10.527448+00:00",
- "universe_count": 314,
+ "generated_at": "2027-01-01T22:16:08.450387+00:00",
+ "universe_count": 316,
  "rows": [
   {
    "ticker": "0700",
@@ -1224,6 +1224,23 @@
      "url": "https://finance.yahoo.com/quote/AG/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "ALAB",
+   "listing": "ALAB",
+   "name": "ALAB",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "ALC",
@@ -3007,7 +3024,7 @@
    "financial_currency": "EUR",
    "quote_currency": "EUR",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-25T00:24:55.029466+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -4161,7 +4178,7 @@
    "financial_currency": "CNY",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T11:01:17.424186+00:00",
-   "attempted_at": "2026-12-25T00:24:55.029466+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -4532,7 +4549,7 @@
    "financial_currency": "CNY",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T20:01:57.942882+00:00",
-   "attempted_at": "2026-12-25T00:24:55.029466+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -4709,7 +4726,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-25T00:24:55.029466+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -9236,7 +9253,7 @@
    "financial_currency": "CAD",
    "quote_currency": "CAD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -10640,7 +10657,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -13844,7 +13861,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -14249,7 +14266,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -14570,7 +14587,7 @@
    "financial_currency": "EUR",
    "quote_currency": "EUR",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -15363,7 +15380,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -16341,7 +16358,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -16669,6 +16686,23 @@
      "url": "https://finance.yahoo.com/quote/MU/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "MXL",
+   "listing": "MXL",
+   "name": "MXL",
+   "sector": "Technology",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "NATL",
@@ -26038,7 +26072,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T20:39:00.935306+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -26215,7 +26249,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -27970,7 +28004,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T22:16:08.450387+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
