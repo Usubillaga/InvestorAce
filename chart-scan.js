@@ -27,11 +27,11 @@ function ind(d){const {o,h,l,c,v,day,intra}=d,n=c.length,I={};
  I.va=c.map((_,i)=>i<20?null:mean(v.slice(i-20,i)));
  const sm=roll(c,20,mean),sdv=roll(c,20,sd);I.sq=c.map((_,i)=>sm[i]==null||I.atr[i]==null?false:2*sdv[i]<1.5*I.atr[i]);
  return I}
-function votes(I,c,i){const s=(x)=>x>0?1:x<0?-1:0;if(i<50)return[];
+function votes(I,c,i){const s=(x)=>x>0?1:x<0?-1:0;if(i<21)return[]; // a new listing gets the indicators that already have their candles
  const ab=(x,y)=>x>y?'above':'below',ud=x=>x>0?'rising':'falling';
- return[['EMA 9/21',s(I.e9[i]-I.e21[i]),ab(I.e9[i],I.e21[i])],['EMA 20',s(c[i]-I.e20[i]),ab(c[i],I.e20[i])],['EMA 50',s(c[i]-I.e50[i]),ab(c[i],I.e50[i])],
+ return[['EMA 9/21',s(I.e9[i]-I.e21[i]),ab(I.e9[i],I.e21[i])],['EMA 20',s(c[i]-I.e20[i]),ab(c[i],I.e20[i])],...(i<50?[]:[['EMA 50',s(c[i]-I.e50[i]),ab(c[i],I.e50[i])]]),
  ['VWAP',s(c[i]-I.vwap[i]),ab(c[i],I.vwap[i])],['RSI 14',s(I.rsi[i]-I.rsi[i-1]),ud(I.rsi[i]-I.rsi[i-1]),I.rsi[i]],
- ['MACD',s(I.hist[i]-I.hist[i-1]),ud(I.hist[i]-I.hist[i-1])],['stoch',s(I.k[i]-I.d[i]),ab(I.k[i],I.d[i]),I.k[i]],
+ ...(i<35?[]:[['MACD',s(I.hist[i]-I.hist[i-1]),ud(I.hist[i]-I.hist[i-1])]]),['stoch',s(I.k[i]-I.d[i]),ab(I.k[i],I.d[i]),I.k[i]],
  ['DMI',s(I.dip[i]-I.dim[i]),ab(I.dip[i],I.dim[i])],['OBV',s(I.obv[i]-I.obvm[i]),ab(I.obv[i],I.obvm[i])],['flow',s(I.cmf[i]),I.cmf[i]>0?'plus':'minus']]}
 // Every trade is computed as a long one; a short trade uses the mirrored series.
 function view(d,s){return s>0?{o:d.o,h:d.h,l:d.l,c:d.c}:{o:d.o.map(x=>-x),h:d.l.map(x=>-x),l:d.h.map(x=>-x),c:d.c.map(x=>-x)}}
@@ -42,14 +42,15 @@ function trade(x,e9,d,i,stop){const en=x.c[i],R=en-stop;let arm=false;
   if(arm&&x.c[j]<e9[j])return{out:j,px:x.c[j],r:(x.c[j]-en)/R,why:'ema'};
   if(d.intra&&j+1<x.c.length&&d.day[j+1]!=d.day[j])return{out:j,px:x.c[j],r:(x.c[j]-en)/R,why:'day'}}
  return{out:null,px:null,r:null,why:'open'}}
-const K=5;
+// A pattern looks back 32 candles at least (20 for the bands, 12 for the calm before a breakout); a scan shows volume and averages from MIN.
+const K=5,FROM=33,MIN=25,AHEAD=30,YOUNG=61+AHEAD;
 function run(d){const I=ind(d),n=d.c.length,sig=[];
  for(const s of[1,-1]){const x=view(d,s),e9=s>0?I.e9:I.e9.map(v=>-v);let used=-1,usedSweep=-1;const busy={};
   let pl=-1;
   const add=(typ,i,stop,ex)=>{const at=I.atr[i],R=x.c[i]-stop;if(!(R>.25*at)||R>6*at||(busy[typ]??-1)>=i)return;
    if(d.intra&&i+1<n&&d.day[i+1]!=d.day[i])return;
    const t=trade(x,e9,d,i,stop);busy[typ]=t.out??n;sig.push({typ,side:s,i,en:d.c[i],stop:s*stop,Ratr:R/at,...t,px:t.px==null?null:s*t.px,ex})};
-  for(let i=60;i<n;i++){const p=i-K;let ok=true;for(let j=p-K;j<=i;j++)if(x.l[j]<x.l[p]||(j<p&&x.l[j]==x.l[p])){ok=false;break}
+  for(let i=FROM;i<n;i++){const p=i-K;let ok=true;for(let j=p-K;j<=i;j++)if(x.l[j]<x.l[p]||(j<p&&x.l[j]==x.l[p])){ok=false;break}
    // liquidity sweep: under the last confirmed low, close above it, high volume
    if(pl>=0&&pl!=usedSweep&&i-pl<=120&&x.l[i]<x.l[pl]){if(x.c[i]>x.l[pl]&&d.v[i]>=1.5*I.va[i]){add('sweep',i,x.l[i]-.1*I.atr[i],{lvl:d[s>0?'l':'h'][pl],p:pl,vol:d.v[i]/I.va[i]})}if(x.c[i]<x.l[pl]||x.c[i]>x.l[pl])usedSweep=pl}
    if(ok)pl=p;
@@ -68,7 +69,7 @@ function run(d){const I=ind(d),n=d.c.length,sig=[];
 function stats(d,res,cost){let z=12345;const rnd=()=>(z=(z*1103515245+12345)%2147483648)/2147483648,n=d.c.length,X={1:view(d,1),[-1]:view(d,-1)},E={1:res.I.e9,[-1]:res.I.e9.map(x=>-x)},o={};
  for(const k of['fib','sweep','squeeze','all'])o[k]=[0,0,0,0,0,0,{}];
  for(const s of res.sig){if(s.r==null)continue;const r=s.r-cost*s.en/Math.abs(s.en-s.stop),q=[];
-  for(let j=0;j<20;j++){const i=60+Math.floor(rnd()*(n-62)),at=res.I.atr[i];if(!(at>0)||d.intra&&d.day[i+1]!=d.day[i])continue;const t=trade(X[s.side],E[s.side],d,i,X[s.side].c[i]-s.Ratr*at);if(t.r!=null)q.push(t.r-cost*d.c[i]/(s.Ratr*at))}
+  for(let j=0;j<20;j++){const i=FROM+Math.floor(rnd()*(n-FROM-2)),at=res.I.atr[i];if(!(at>0)||d.intra&&d.day[i+1]!=d.day[i])continue;const t=trade(X[s.side],E[s.side],d,i,X[s.side].c[i]-s.Ratr*at);if(t.r!=null)q.push(t.r-cost*d.c[i]/(s.Ratr*at))}
   const m=new Date(d.t[s.i]*1e3).toISOString().slice(0,7);
   for(const k of[s.typ,'all']){const a=o[k];a[0]++;a[1]+=r>0?1:0;a[2]+=r;a[3]+=q.length;a[4]+=q.filter(x=>x>0).length;a[5]+=q.reduce((x,y)=>x+y,0);if(q.length)a[6][m]=(a[6][m]||0)+r-mean(q)}}
  return o}
@@ -82,11 +83,11 @@ function looks(d,I,a,b){const out=[];
  let best=null;const H=[];for(let i=Math.max(a+3,3);i<=b-3;i++){if(d.h[i]>=Math.max(...d.h.slice(i-3,i))&&d.h[i]>Math.max(...d.h.slice(i+1,i+4)))H.push(i)}
  for(const p of H){const tol=.35*(I.atr[p]||0),lv=d.h[p];let br=-1;for(let j=p+1;j<=b;j++)if(d.c[j]>lv+tol){br=j;break}if(br<0)continue;const t=H.filter(q=>q>=p&&q+3<=br&&Math.abs(d.h[q]-lv)<=tol);if(t.length>=3&&(!best||t.length>best.t.length))best={typ:'break',i:br,lvl:lv,t}}
  if(best)v.push(best);return v}
-function guess(d,I,H=30){const n=d.c.length,mv=[],fw=[];const score=i=>mean(votes(I,d.c,i).map(x=>x[1]));
+function guess(d,I,H=AHEAD){const n=d.c.length,mv=[],fw=[];const score=i=>mean(votes(I,d.c,i).map(x=>x[1]));
  for(let i=60;i+H<n;i++){if(d.intra&&d.day[i+H]!=d.day[i])continue;const r=d.c[i+H]/d.c[i]-1;mv.push(Math.abs(r));if(i%5==0){const s=score(i);fw.push([s,r])}}
  const s=score(n-1),q=quant(mv,.8),side=s>=.2?1:s<=-.2?-1:0,same=fw.filter(x=>side&&Math.sign(x[0])==side&&Math.abs(x[0])>=.2);
  return{s,q,n:mv.length,side,lo:d.c[n-1]*(1-q),hi:d.c[n-1]*(1+q),hit:same.length?mean(same.map(x=>Math.sign(x[1])==side?1:0)):null,hn:same.length,base:side&&fw.length?mean(fw.map(x=>Math.sign(x[1])==side?1:0)):null}}
-return{run,stats,pool,looks,guess,votes,ind}})();
+return{run,stats,pool,looks,guess,votes,ind,FROM,MIN,YOUNG}})();
 if(typeof module!='undefined'){module.exports=Scan;
  if(require.main===module){ // stdin {"cost":x,"stocks":{ticker:{t,o,h,l,c,v}},"done":[rows]} -> {"rows":{ticker:row},"pool":...}
   const q=JSON.parse(require('fs').readFileSync(0,'utf8')),rows={};for(const k in q.stocks){const d=q.stocks[k];d.day=d.t;rows[k]=Scan.stats(d,Scan.run(d),q.cost)}

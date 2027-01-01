@@ -1,0 +1,129 @@
+{
+ "ticker": "MXL",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "name": "MaxLinear, Inc.",
+ "price": 42.98,
+ "score": 5.0,
+ "stage": {
+  "value": 3,
+  "asof": "Dec 25"
+ },
+ "fx_eur": {
+  "per_eur": 1.05449,
+  "asof": "Dec 31"
+ },
+ "tag": "Q3 2026",
+ "headline": "Sales up 72% and back to a GAAP profit, but no free cash flow yet and stock pay of 13% of sales.",
+ "price_line": "$42.98  •  Dec 31, 2026 close  |  Q3 2026 ended Sep 30, reported Oct 22",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$218.1M",
+    "change": "+72%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Infrastructure revenue",
+    "value": "$124.9M",
+    "change": "+210%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "58.7%",
+    "change": "+1.8 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$30.2M",
+    "change": "vs −$41.3M",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$28.9M",
+    "change": "vs −$45.5M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "−$17.7M",
+    "change": "vs +$9.2M",
+    "tone": "neg"
+   },
+   {
+    "metric": "Stock pay (9M)",
+    "value": "$67.3M",
+    "change": "+17%",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q4 guide: revenue $240–260M (+15% on Q3), GAAP gross margin 58–61%. In December the CFO put 2026 optical revenue at about $260M; the plan had been $100M."
+ },
+ "valuation": {
+  "title": "HYPOTHETICAL CASH VALUATION",
+  "shares_m": 99.7,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.09,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.3,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.575,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Hypothetical: Base = $1.5B revenue at 20% cash margin after stock pay (Q4 guide annualized: $1B); Bull = $2.3B at 25%. Net debt is not deducted."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD m  |  operating cash flow less equipment, intangibles and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -134.8,
+    "text": "−$135M"
+   },
+   {
+    "label": "FY25",
+    "value": -77.3,
+    "text": "−$77M"
+   },
+   {
+    "label": "9M 2026",
+    "value": -100.0,
+    "text": "−$100M"
+   },
+   {
+    "label": "TTM",
+    "value": -112.9,
+    "text": "−$113M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Cash  •  Wafer prepayments and inventory absorb it; $165M of loans against $81M of unrestricted cash, due 2028.",
+   "Lawsuits  •  Silicon Motion seeks the termination fee and damages for the failed merger; the amount is open.",
+   "Insiders  •  Two trusts of the CEO's children sold $50.4M at $83–88 on Aug 14–17, not marked as a preset plan. No buys.",
+   "Watch  •  1.6T chips from mid-2027, wafer supply, Hong Kong and China 64% of shipments; Q4 report expected in late January."
+  ]
+ },
+ "footnote": "Value = annual equity cash after stock pay ÷ rate ÷ 99.7M shares (Q4 diluted guide; 91.0M outstanding on Oct 15, 2026); no growth, no net debt.",
+ "sources": "MaxLinear Q3 2026 and Q4 2025 releases (8-K EX-99.1), Q3 10-Q, 8-K Apr 2026 (credit agreement), Forms 4 since July 2026, MarketBeat (Barclays conference, Dec), TradingView closes and FX (Dec 31).",
+ "notes": "Independent score 5.0: very fast optical growth and a return to GAAP operating profit, against negative free cash flow, heavy stock pay, net debt, an open arbitration and a price about 29% above the Base value. FCF after stock pay (operating cash flow - equipment - intangibles - stock pay): FY24 -45.3 - 17.7 - 5.8 - 66.0; FY25 19.6 - 12.6 - 7.2 - 77.1; 9M26 -17.7 - 9.7 - 5.4 - 67.3; 9M25 9.2 - 8.9 - 7.2 - 57.5; TTM = FY25 + 9M26 - 9M25. Bonuses settled in shares (26.9M in 9M26) are not in the stock pay line. Working capital took about 137.6M in 9M26 (10-Q). The 591,454 shares were sold by trusts with an independent trustee; the CEO reported them and disclaims ownership. Shipment shares (Q3) show the destination, not the end customer. Late January for the Q4 report is inferred from last year (Jan 29). Stage from the last completed week (Dec 25): 47.25 below a rising 40-week average (68.39)."
+}

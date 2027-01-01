@@ -41,7 +41,8 @@ T = {
         range='In 30 candles the price is probably between {a} and {b}. In 8 of 10 measured stretches the move was smaller ({n} overlapping stretches).',
         dir=['Direction: rather up. That was right in {h} of cases so far; without the indicators it would be {b}.', 'Direction: rather down. That was right in {h} of cases so far; without the indicators it would be {b}.'],
         nodir='The indicators say nothing about the direction.', steps=['Reading the candles', 'Finding highs and lows', 'Comparing the averages', 'Checking the losers too'],
-        min='A scan needs at least 80 candles; there are {n} so far.', cols5='Missing columns: time, open, high, low, close', colv='Missing column: volume',
+        min='A scan needs at least {m} candles; there are {n} so far.',
+        young='Short history: {n} candles. Chart patterns start with candle {p}, the 30-candle estimate with candle {g}.', cols5='Missing columns: time, open, high, low, close', colv='Missing column: volume',
         sum='All {n} signals: {w} winners, average {a} R (random {r} R).'),
     'de': dict(
         locale='de-DE', pct='\u00a0%', title='Chart-Scan',
@@ -71,7 +72,8 @@ T = {
         range='In 30 Kerzen liegt der Kurs wahrscheinlich zwischen {a} und {b}. In 8 von 10 gemessenen Fällen war die Bewegung kleiner ({n} überlappende Fälle).',
         dir=['Richtung: eher nach oben. Das traf bisher in {h} der Fälle zu, ohne Indikatoren wären es {b}.', 'Richtung: eher nach unten. Das traf bisher in {h} der Fälle zu, ohne Indikatoren wären es {b}.'],
         nodir='Zur Richtung geben die Indikatoren nichts her.', steps=['Lese die Kerzen', 'Suche Hochs und Tiefs', 'Vergleiche die Durchschnitte', 'Prüfe auch die Verlierer'],
-        min='Der Scan braucht mindestens 80 Kerzen; bisher sind es {n}.', cols5='Spalten fehlen: Zeit, Open, High, Low, Close', colv='Spalte fehlt: Volume',
+        min='Der Scan braucht mindestens {m} Kerzen; bisher sind es {n}.',
+        young='Kurze Historie: {n} Kerzen. Chartmuster gibt es ab der {p}. Kerze, die Schätzung für 30 Kerzen ab der {g}.', cols5='Spalten fehlen: Zeit, Open, High, Low, Close', colv='Spalte fehlt: Volume',
         sum='Alle {n} Signale: {w} Gewinner, Schnitt {a} R (Zufall {r} R).'),
     'es': dict(
         locale='es-ES', pct='\u00a0%', title='Escáner de gráficos',
@@ -101,7 +103,8 @@ T = {
         range='Dentro de 30 velas el precio estará probablemente entre {a} y {b}. En 8 de cada 10 tramos medidos el movimiento fue menor ({n} tramos solapados).',
         dir=['Dirección: más bien al alza. Hasta ahora acertó en el {h} de los casos; sin indicadores sería el {b}.', 'Dirección: más bien a la baja. Hasta ahora acertó en el {h} de los casos; sin indicadores sería el {b}.'],
         nodir='Los indicadores no dicen nada sobre la dirección.', steps=['Leyendo las velas', 'Buscando máximos y mínimos', 'Comparando las medias', 'Revisando también las perdedoras'],
-        min='El escaneo necesita al menos 80 velas; por ahora hay {n}.', cols5='Faltan columnas: time, open, high, low, close', colv='Falta la columna volume',
+        min='El escaneo necesita al menos {m} velas; por ahora hay {n}.',
+        young='Historia corta: {n} velas. Los patrones empiezan en la vela {p} y la estimación a 30 velas, en la vela {g}.', cols5='Faltan columnas: time, open, high, low, close', colv='Falta la columna volume',
         sum='Las {n} señales: {w} ganadoras, media {a} R (azar {r} R).'),
 }
 
