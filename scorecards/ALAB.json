@@ -1,0 +1,129 @@
+{
+ "ticker": "ALAB",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "name": "Astera Labs, Inc.",
+ "price": 193.04,
+ "score": 5.6,
+ "stage": {
+  "value": 3,
+  "asof": "Dec 25"
+ },
+ "fx_eur": {
+  "per_eur": 1.05449,
+  "asof": "Dec 31"
+ },
+ "tag": "Q3 2026",
+ "headline": "Sales up 154% with real profit, but one direct buyer is 53% of sales and the price needs far more.",
+ "price_line": "$193.04  •  Dec 31, 2026 close  |  Q3 2026 ended Sep 30, reported Nov 3",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$584.9M",
+    "change": "+154%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Gross margin",
+    "value": "72.3%",
+    "change": "−3.9 pts",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$179.1M",
+    "change": "+223%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$182.9M",
+    "change": "+101%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "$341.5M",
+    "change": "+52%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Stock pay (9M)",
+    "value": "$195.5M",
+    "change": "+65%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Inventory",
+    "value": "$200.9M",
+    "change": "$59.0M in Dec",
+    "tone": "neg"
+   }
+  ],
+  "note": "Q4 guide: revenue $730–750M (+26% on Q3), gross margin about 72%, GAAP EPS $1.13–1.17. Scorpio switches are now the largest product family."
+ },
+ "valuation": {
+  "title": "HYPOTHETICAL CASH VALUATION",
+  "shares_m": 187.0,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.45,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 1.35,
+    "rate": 0.085
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 2.7,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Hypothetical: Base = $5B revenue at 27% cash margin after stock pay (Q4 guide annualized: $3B); Bull = $9B at 30%. Net cash of $7.37 a share is not included."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD m  |  operating cash flow less equipment purchases and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -132.2,
+    "text": "−$132M"
+   },
+   {
+    "label": "FY25",
+    "value": 121.7,
+    "text": "$122M"
+   },
+   {
+    "label": "9M 2026",
+    "value": 72.6,
+    "text": "$73M"
+   },
+   {
+    "label": "TTM",
+    "value": 107.8,
+    "text": "$108M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Concentration  •  Customer A: 53% of Q3 sales, 58% of receivables. Six end customers are about 85–90%.",
+   "Competition  •  Marvell said on Dec 1 there is no longer a market for dedicated UALink switches; Astera disagrees.",
+   "Insiders  •  About $300M sold since July: roughly two thirds under preset plans, one third for taxes on vested stock. No buys.",
+   "Watch  •  Amazon warrant (3.26M shares at $142.82), tied to purchases of up to $6.5B; Q4 report expected in February."
+  ]
+ },
+ "footnote": "Value = annual equity cash after stock pay ÷ rate ÷ 187M shares (Q4 diluted guide; 174.8M outstanding on Oct 31, 2026); no growth, no net cash.",
+ "sources": "Astera Labs Q3 2026 and Q4 2025 releases (8-K EX-99.1), Q3 10-Q, FY2025 10-K, 8-K Feb 2026 (warrant), Forms 4 since July 2026, MarketBeat and GuruFocus (Dec), TradingView closes and FX (Dec 31).",
+ "notes": "Independent score 5.6: exceptional growth, GAAP profit and $1.38B of cash and securities without financial debt, against one dominant direct customer, a falling gross margin, heavy stock pay and a price more than twice the Base value. FCF after stock pay: FY24 136.7 - 34.2 - 234.6 (IPO year); FY25 319.3 - 37.5 - 160.0; 9M26 341.5 - 73.4 - 195.5; 9M25 224.0 - 18.9 - 118.7; TTM = FY25 + 9M26 - 9M25. Customer A may be a manufacturing partner buying for several end customers (10-Q). 9M net income includes a 48.1M tax benefit. Six-customer share and the UALink debate come from press reports, not from filings. Stage from the last completed week (Dec 25): 207.05 below a rising 40-week average (272.48)."
+}
