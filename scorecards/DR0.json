@@ -1,0 +1,125 @@
+{
+ "ticker": "DR0",
+ "exchange": "XETRA",
+ "currency": "EUR",
+ "name": "Deutsche Rohstoff AG",
+ "price": 65.3,
+ "score": 5.3,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 25"
+ },
+ "tag": "9M 2026",
+ "headline": "Looks like 1.5 times earnings, but half of the EBITDA is a one-off share sale.",
+ "price_line": "€65.30  •  Dec 30, 2026 close  |  9M 2026 ended Sep 30, reported Nov 17",
+ "results": {
+  "title": "9M 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "€221.7M",
+    "change": "+48%",
+    "tone": "pos"
+   },
+   {
+    "metric": "EBITDA",
+    "value": "€328.7M",
+    "change": "vs €101.7M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Of which Almonty share sales",
+    "value": "about €160M",
+    "change": "one-off",
+    "tone": ""
+   },
+   {
+    "metric": "Net income",
+    "value": "€200.1M",
+    "change": "vs €22.0M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "€153.1M",
+    "change": "+29%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Output (Q3, barrels a day)",
+    "value": "23,650",
+    "change": "+60% vs Q2",
+    "tone": "pos"
+   },
+   {
+    "metric": "Oil price realized",
+    "value": "$80.04",
+    "change": "+21%",
+    "tone": "pos"
+   }
+  ],
+  "note": "Output is oil equivalent. 2026 guide: EBITDA €420–440M, of which about €270M from oil and gas, with about €330M of drilling. 2027 base at $75 oil: EBITDA €240–260M."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 4.707,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.008,
+    "rate": 0.13
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.03,
+    "rate": 0.12
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.06,
+    "rate": 0.11
+   }
+  ],
+  "condition": "Base ≈ free cash in a year with normal drilling (2025: €23.9M at $66 oil). Shale wells decline fast, so drilling is a running cost. Own estimates."
+ },
+ "chart": {
+  "title": "EBITDA: OIL AND GAS VS ONE-OFF",
+  "subtitle": "EUR m  |  2026 and 2027 = midpoints of the company guide",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY25",
+    "value": 132,
+    "text": "€132M"
+   },
+   {
+    "label": "2026e oil & gas",
+    "value": 270,
+    "text": "€270M",
+    "highlight": true
+   },
+   {
+    "label": "2026e Almonty",
+    "value": 160,
+    "text": "€160M"
+   },
+   {
+    "label": "2027e",
+    "value": 250,
+    "text": "€250M"
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Oil price  •  The 2026 guide assumes $95 WTI for Nov and Dec; 1.6M barrels are hedged at about $72 or more.",
+   "Cash  •  Drilling of about €330M in 2026 exceeds the oil and gas EBITDA; share sales fill the gap.",
+   "Shareholders  •  4.71M shares after the third buyback in a row; dividend €2.25 for 2025.",
+   "Watch  •  2027 drilling plan, oil price, sale of the remaining Almonty shares."
+  ]
+ },
+ "footnote": "Value = annual equity cash ÷ rate ÷ 4.707M shares; no growth. Not included: remaining Almonty shares, cash of €143.1M and the debt at Sep 30 (not in the release). Book equity €426.2M.",
+ "sources": "Deutsche Rohstoff releases via EQS: 9M 2026 (Nov 17, 2026), guide (Oct 27), buyback (Aug 3), FY2025 (Apr 22), TradingView closes.",
+ "notes": "Independent score 5.3: capable operator, fast growth, buybacks and a price below book equity, against negative free cash in heavy drilling years and dependence on the oil price. Price/earnings: 65.30 / (200.1 / 4.707) = 1.54 on nine months. Shares 4,706,735 on Aug 3, 2026. Insider transactions not checked. Stage from the last completed week (Dec 25): below a falling 40-week average."
+}

@@ -1,0 +1,125 @@
+{
+ "ticker": "HAG",
+ "exchange": "XETRA",
+ "currency": "EUR",
+ "name": "HENSOLDT AG",
+ "price": 98.78,
+ "score": 5.4,
+ "stage": {
+  "value": 2,
+  "asof": "Dec 25"
+ },
+ "tag": "9M 2026",
+ "headline": "Orders up 77% and margins rising, but the price already pays for the 2030 plan.",
+ "price_line": "€98.78  •  Dec 30, 2026 close  |  9M 2026 ended Sep 30, reported Nov 5",
+ "results": {
+  "title": "9M 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Order intake",
+    "value": "€3,564M",
+    "change": "+76.7%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Order backlog",
+    "value": "€10,367M",
+    "change": "+46.1%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Revenue",
+    "value": "€1,863M",
+    "change": "+21.3%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "€281M",
+    "change": "+33.0%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA margin",
+    "value": "15.1%",
+    "change": "+1.4 pts",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBIT",
+    "value": "€177M",
+    "change": "+45.4%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted free cash flow",
+    "value": "−€104M",
+    "change": "vs −€119M",
+    "tone": ""
+   }
+  ],
+  "note": "2026 guide raised: revenue about €2.8B, adjusted EBITDA margin about 19%, cash conversion about 50% of it (about €0.27B). Cash normally arrives in Q4."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 115.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.22,
+    "rate": 0.085
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.35,
+    "rate": 0.075
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.63,
+    "rate": 0.07
+   }
+  ],
+  "condition": "Base = €3.5B revenue at 20% margin, half turned into cash. Bull = the 2030 ambition: €6B at 21%. Estimates with no growth after that."
+ },
+ "chart": {
+  "title": "ADJUSTED FREE CASH FLOW",
+  "subtitle": "EUR m  |  company definition, helped by customer advances",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 249,
+    "text": "€249M"
+   },
+   {
+    "label": "FY25",
+    "value": 347,
+    "text": "€347M"
+   },
+   {
+    "label": "9M 2025",
+    "value": -119,
+    "text": "−€119M"
+   },
+   {
+    "label": "9M 2026",
+    "value": -104,
+    "text": "−€104M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Valuation  •  Even the Bull case, without growth after 2030, is below the price.",
+   "Plan  •  Revenue growth of 15–20% a year from 2027; €6B in 2030, €10B ambition for 2035.",
+   "Insiders  •  One supervisory board member sold €0.95M at €94.71 (Aug 17); search not complete.",
+   "Watch  •  PEGASUS order (may slip to early 2027); preliminary 2026 results on Feb 24, 2027."
+  ]
+ },
+ "footnote": "Value = annual cash ÷ rate ÷ 115.5M shares; no growth, no net debt deducted. Adjusted free cash flow excludes some items; stock pay is not disclosed in the releases read.",
+ "sources": "HENSOLDT 9M 2026 release (EQS, Nov 5, 2026), capital markets day release (Nov 10), voting-rights notice with 115,500,000 votes (Dec 29), managers' transaction (Aug 18), TradingView closes.",
+ "notes": "Independent score 5.4: very strong orders and rising margins, against a price of about 43 times the 2026 cash guide. 2026 cash guide derived: 2,800 x 19% x 50% = 266 EURm. FY24 and FY25 adjusted free cash flow from the company release of Feb 26, 2026 as quoted in search results; the document itself was not opened. Stage from the last completed week (Dec 25): above a rising 40-week average."
+}

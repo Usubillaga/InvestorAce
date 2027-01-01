@@ -1,0 +1,129 @@
+{
+ "ticker": "MP",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "name": "MP Materials Corp.",
+ "price": 42.14,
+ "score": 4.4,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 25"
+ },
+ "fx_eur": {
+  "per_eur": 1.05449,
+  "asof": "Dec 31"
+ },
+ "tag": "Q3 2026",
+ "headline": "Sales almost tripled under the US price floor, but the new magnet plants still burn cash.",
+ "price_line": "$42.14  •  Dec 31, 2026 close  |  Q3 2026 ended Sep 30, reported Nov 5",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$147.7M",
+    "change": "+176%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Price floor income (US)",
+    "value": "$8.1M",
+    "change": "new",
+    "tone": "pos"
+   },
+   {
+    "metric": "NdPr production",
+    "value": "1,018 t",
+    "change": "+41%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Adjusted EBITDA",
+    "value": "$41.1M",
+    "change": "vs −$12.6M",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net loss",
+    "value": "−$20.7M",
+    "change": "vs −$41.8M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating cash flow (9M)",
+    "value": "−$7.8M",
+    "change": "vs −$108.9M",
+    "tone": "pos"
+   },
+   {
+    "metric": "Equipment spending (9M)",
+    "value": "$420.3M",
+    "change": "vs $110.0M",
+    "tone": "neg"
+   }
+  ],
+  "note": "The US government guarantees $110 per kg of NdPr until the end of 2035. Q3 revenue includes a single $31.6M sale of heavy rare earths. First magnet sales to GM start in Q4."
+ },
+ "valuation": {
+  "title": "HYPOTHETICAL CASH VALUATION",
+  "shares_m": 234.5,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 0.12,
+    "rate": 0.11
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 0.4,
+    "rate": 0.095
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 0.9,
+    "rate": 0.085
+   }
+  ],
+  "condition": "Hypothetical: Base = about 6,000 t NdPr at the $110 floor plus both magnet plants running; Bull = higher prices and full plants. Cash and investments of $5.71 a share are not included; they fund the build-out."
+ },
+ "chart": {
+  "title": "FCF AFTER STOCK PAY",
+  "subtitle": "USD m  |  operating cash flow less equipment purchases and stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": -196.3,
+    "text": "−$196M"
+   },
+   {
+    "label": "FY25",
+    "value": -358.4,
+    "text": "−$358M"
+   },
+   {
+    "label": "9M 2026",
+    "value": -463.8,
+    "text": "−$464M"
+   },
+   {
+    "label": "TTM",
+    "value": -582.7,
+    "text": "−$583M",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Policy  •  The case rests on the contracts with the US government: price floor, magnet purchases, $400M preferred stock.",
+   "Dilution  •  178.3M shares today; about 234M with the preferred stock, the warrant and the 2030 notes.",
+   "Insiders  •  Three insiders bought $3.6M on the open market from Nov 10 to 17 at $35–37; no sales since July.",
+   "Watch  •  Magnet ramp for GM, 10X plant in Texas, cash burn in the Q4 report."
+  ]
+ },
+ "footnote": "Value = annual equity cash after stock pay ÷ rate ÷ 234.5M shares (178.3M plus 13.3M preferred, 3.2M net warrant, 39.7M from the 2030 notes at $21.74; capped calls ignored); no growth, no cash.",
+ "sources": "MP Materials Q3 2026 release (8-K EX-99.1, Nov 5, 2026), Q3 10-Q, Q4 2025 release, Forms 4 since July 2026, TradingView closes and FX (Dec 31).",
+ "notes": "Independent score 4.4: unique position, strong balance sheet and insider buying, against a cash-positive state not yet reached and a price far above the Base value. FCF after stock pay: FY24 13.3 - 186.4 - 23.2; FY25 -155.8 - 172.4 - 30.2; 9M26 -7.8 - 420.3 - 35.7; 9M25 -108.9 - 110.0 - 20.6; TTM = FY25 + 9M26 - 9M25. Warrant: 11.20M at 30.03, net shares at 42.14. Stage from the last completed week (Dec 25): below a falling 40-week average."
+}
