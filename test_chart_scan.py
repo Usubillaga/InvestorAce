@@ -115,11 +115,19 @@ class ChartScanPageTest(unittest.TestCase):
         used = set(re.findall(r'\bT\.(\w+)', (ROOT / 'chart-scan-page.html').read_text(encoding='utf-8')))
         self.assertEqual(used - set(v.T['en']), set())
 
-    def test_deploy_adds_the_candles_after_the_build_and_never_blocks_it(self):
-        text = (ROOT / '.github/workflows/deploy.yml').read_text(encoding='utf-8')
-        build, scan, upload = (text.index(x) for x in ('python publish_build.py', 'python chart_scan_data.py --output public/scan', 'upload-pages-artifact@v5'))
-        self.assertTrue(build < scan < upload)
-        self.assertIn('continue-on-error: true', text[build:scan])
+    def test_every_workflow_that_publishes_the_site_adds_the_candles_and_is_never_blocked_by_them(self):
+        publishers = []
+        for path in sorted((ROOT / '.github/workflows').glob('*.yml')):
+            text = path.read_text(encoding='utf-8')
+            if 'upload-pages-artifact@' not in text.split('jobs:', 1)[1]:
+                continue
+            publishers.append(path.name)                 # each publication replaces the whole site
+            with self.subTest(path.name):
+                jobs = text.split('jobs:', 1)[1]
+                build, scan, upload = (jobs.index(x) for x in ('--output public', 'python chart_scan_data.py --output public/scan', 'upload-pages-artifact@'))
+                self.assertTrue(build < scan < upload)
+                self.assertIn('continue-on-error: true', jobs[build:scan])
+        self.assertEqual(publishers, ['deploy.yml', 'research-pages.yml'])
 
 
 if __name__ == '__main__':
