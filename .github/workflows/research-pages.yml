@@ -79,6 +79,18 @@ jobs:
         run: |
           python -m unittest correction_study.test_model test_weekly_research test_daily_briefing test_claude_briefing test_market_scanner -v
           python weekly_research.py --output public
+      - name: Daily candles for the chart scan
+        # This run replaces the whole site: without this step it deletes the candles of the last scoreboard build.
+        # Files already online are reused. Nothing is committed.
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          set -o pipefail
+          python chart_scan_data.py --output public/scan | tee -a "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/configure-pages@v6
       - id: pages_artifact
         uses: actions/upload-pages-artifact@v5
