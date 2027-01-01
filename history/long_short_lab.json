@@ -1,10 +1,10 @@
 {
  "schema": "codex-long-short-v1",
- "archive_build": "20261231T180422025977-8c9140b5975c4ecebc469f664ec2db7c",
- "as_of": "2026-12-31T13:04:22.025977-05:00",
+ "archive_build": "20270101T044138757441-fb6014b465554d26a6a1121c3d45386c",
+ "as_of": "2026-12-31T23:41:38.757441-05:00",
  "opportunity_version": "opportunity-v18.1",
  "timing_version": "experimental-timing-v2",
- "verified_builds": 284,
+ "verified_builds": 285,
  "parameters": {
   "capital_usd": 10000.0,
   "position_usd": 500.0,
@@ -1017,14 +1017,14 @@
   }
  },
  "paper": {
-  "sessions": 26,
-  "decision_sessions": 23,
+  "sessions": 27,
+  "decision_sessions": 24,
   "first": "2026-11-23",
-  "last": "2026-12-30",
+  "last": "2026-12-31",
   "final_equity": null,
   "return_pct": null,
   "drawdown_pct": -1.4941641369892844,
-  "gap_sessions": 5,
+  "gap_sessions": 6,
   "execution_fees": 8.138593395328174,
   "borrow_cost": 1.9456969352093876,
   "borrow_stress_cost": 4.86424233802347,
@@ -1097,23 +1097,7 @@
     "net_return_pct": -0.1
    }
   },
-  "pending": [
-   {
-    "ticker": "RMD",
-    "symbol": "RMD",
-    "signal_session": "2026-12-30",
-    "submitted_at": "2026-12-31T08:25:06.152199-05:00",
-    "signal_build": "20261231T132506152199-7857453339f546d49a261bf2601609f3",
-    "signal_close": 237.7899932861328,
-    "sma36": 238.7144432067871,
-    "sma50": 239.8797085571289,
-    "sma200": 220.50915321350098,
-    "side": "LONG",
-    "action": "CLOSE",
-    "reason": "Close reversed through SMA36",
-    "status": "PENDING"
-   }
-  ],
+  "pending": [],
   "orders": [
    {
     "ticker": "AVGO",
@@ -1464,6 +1448,22 @@
     "execution_close": 152.8300018310547,
     "turnover": 500.0,
     "fee": 0.5
+   },
+   {
+    "ticker": "RMD",
+    "symbol": "RMD",
+    "signal_session": "2026-12-30",
+    "submitted_at": "2026-12-31T08:25:06.152199-05:00",
+    "signal_build": "20261231T132506152199-7857453339f546d49a261bf2601609f3",
+    "signal_close": 237.7899932861328,
+    "sma36": 238.7144432067871,
+    "sma50": 239.8797085571289,
+    "sma200": 220.50915321350098,
+    "side": "LONG",
+    "action": "CLOSE",
+    "reason": "Close reversed through SMA36",
+    "execution_session": "2026-12-31",
+    "status": "MISSED_PRICE"
    }
   ],
   "daily_equity": [
@@ -1614,6 +1614,16 @@
    },
    {
     "session": "2026-12-30",
+    "equity": null,
+    "missing": [
+     "BKNG",
+     "GIS",
+     "LULU",
+     "RMD"
+    ]
+   },
+   {
+    "session": "2026-12-31",
     "equity": null,
     "missing": [
      "BKNG",
