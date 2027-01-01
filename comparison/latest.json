@@ -1,7 +1,7 @@
 {
  "schema": "stock-comparison-v1",
- "generated_at": "2027-01-01T12:49:35.625012+00:00",
- "universe_count": 310,
+ "generated_at": "2027-01-01T19:16:10.527448+00:00",
+ "universe_count": 314,
  "rows": [
   {
    "ticker": "0700",
@@ -11,7 +11,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -45,7 +45,7 @@
    "financial_currency": null,
    "quote_currency": null,
    "retrieved_at": null,
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -399,7 +399,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-01T08:27:45.482377+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -1941,7 +1941,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-04T12:18:08.877691+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -7204,7 +7204,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -8072,7 +8072,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-02T19:30:27.634350+00:00",
-   "attempted_at": "2026-12-24T23:44:52.918663+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -8638,6 +8638,23 @@
    "quote_currency": null,
    "retrieved_at": null,
    "attempted_at": "2026-12-28T14:35:14.916571+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "DR0",
+   "listing": "DR0.DE",
+   "name": "DR0",
+   "sector": "Energy",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -9785,6 +9802,23 @@
    "quote_currency": null,
    "retrieved_at": null,
    "attempted_at": "2026-12-28T23:40:45.819414+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
+   "ticker": "FCX",
+   "listing": "FCX",
+   "name": "FCX",
+   "sector": "Materials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "UNAVAILABLE",
    "annual": [],
    "market": {},
@@ -12106,6 +12140,23 @@
      "url": "https://finance.yahoo.com/quote/GTLB/key-statistics/"
     }
    ]
+  },
+  {
+   "ticker": "HAG",
+   "listing": "HAG.DE",
+   "name": "HAG",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
   },
   {
    "ticker": "HCA",
@@ -22814,7 +22865,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-03T13:55:54.609483+00:00",
-   "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -23505,7 +23556,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-03T13:55:54.609483+00:00",
-   "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -24193,6 +24244,23 @@
    "sources": []
   },
   {
+   "ticker": "SYM",
+   "listing": "SYM",
+   "name": "SYM",
+   "sector": "Industrials",
+   "financial_currency": null,
+   "quote_currency": null,
+   "retrieved_at": null,
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
+   "status": "UNAVAILABLE",
+   "annual": [],
+   "market": {},
+   "warnings": [
+    "NO_STATEMENTS"
+   ],
+   "sources": []
+  },
+  {
    "ticker": "SZU",
    "listing": "SZU.DE",
    "name": "S\u00fcdzucker AG",
@@ -24200,7 +24268,7 @@
    "financial_currency": "EUR",
    "quote_currency": "EUR",
    "retrieved_at": "2026-12-07T20:15:06.910593+00:00",
-   "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -25439,7 +25507,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-11-30T19:17:05.292808+00:00",
-   "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -26164,7 +26232,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T20:15:06.910593+00:00",
-   "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
@@ -26965,7 +27033,7 @@
    "financial_currency": "USD",
    "quote_currency": "USD",
    "retrieved_at": "2026-12-07T20:15:06.910593+00:00",
-   "attempted_at": "2026-12-24T22:45:13.878034+00:00",
+   "attempted_at": "2027-01-01T19:16:10.527448+00:00",
    "status": "CACHED",
    "annual": [
     {
