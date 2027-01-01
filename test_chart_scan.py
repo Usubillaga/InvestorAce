@@ -41,7 +41,9 @@ class ChartScanDataTest(unittest.TestCase):
         f = frame()
         f.iloc[-1, 3] = float('nan')
         self.assertEqual(c.day_of(c.bars(f, date(2026, 12, 31))), date(2026, 12, 30))         # nothing filled in
-        self.assertIsNone(c.bars(frame(n=100), date(2026, 12, 31)))
+        self.assertIsNone(c.bars(frame(n=1), date(2026, 12, 31)))
+        files, pooled, missing = c.collect({'IPO': member('IPO')}, NOW, fetch=lambda s, now: {'IPO': frame(n=29)})      # a new listing
+        self.assertEqual((len(files['IPO']['bars']['t']), pooled['all']['n'], pooled['all']['t'], missing), (29, 0, None, []))
         self.assertIsNone(c.bars(None, date(2026, 12, 31)))
         self.assertEqual(c.bars(frame(), date(2026, 12, 31), since='2026-01-05')['t'][0], int(datetime(2026, 1, 5, tzinfo=timezone.utc).timestamp()))
 
