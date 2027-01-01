@@ -1,0 +1,129 @@
+{
+ "ticker": "FCX",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "name": "Freeport-McMoRan Inc.",
+ "price": 56.3,
+ "score": 5.8,
+ "stage": {
+  "value": 4,
+  "asof": "Dec 25"
+ },
+ "fx_eur": {
+  "per_eur": 1.05449,
+  "asof": "Dec 31"
+ },
+ "tag": "Q3 2026",
+ "headline": "High copper prices lift profit, while Grasberg still runs at about two thirds.",
+ "price_line": "$56.30  •  Dec 31, 2026 close (+12.5% that day)  |  Q3 2026 ended Sep 30, reported Oct 27",
+ "results": {
+  "title": "Q3 2026 RESULTS",
+  "rows": [
+   {
+    "metric": "Revenue",
+    "value": "$7,546M",
+    "change": "+8%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Operating income",
+    "value": "$2,353M",
+    "change": "+19%",
+    "tone": "pos"
+   },
+   {
+    "metric": "GAAP net income",
+    "value": "$1,174M",
+    "change": "+74%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Copper price realized",
+    "value": "$6.54/lb",
+    "change": "+40%",
+    "tone": "pos"
+   },
+   {
+    "metric": "Copper sales",
+    "value": "749M lb",
+    "change": "−23%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Unit net cash cost",
+    "value": "$2.07/lb",
+    "change": "+48%",
+    "tone": "neg"
+   },
+   {
+    "metric": "Operating cash flow",
+    "value": "$1,981M",
+    "change": "+17%",
+    "tone": "pos"
+   }
+  ],
+  "note": "2026 guide: 3.0B lb copper, operating cash flow about $8.5B, capital spending about $4.4B. Grasberg: 80% of capacity by mid-2027, near full by the end of 2027."
+ },
+ "valuation": {
+  "title": "NORMALIZED CASH VALUATION",
+  "shares_m": 1434.9,
+  "scenarios": [
+   {
+    "name": "Bear",
+    "fcf_bn": 1.5,
+    "rate": 0.1
+   },
+   {
+    "name": "Base",
+    "fcf_bn": 3.6,
+    "rate": 0.09
+   },
+   {
+    "name": "Bull",
+    "fcf_bn": 6.5,
+    "rate": 0.08
+   }
+  ],
+  "condition": "Base ≈ $5.25 copper with Grasberg restored, after minorities and stock pay; Bear ≈ $4; Bull ≈ $6.50, the Q3 2026 level. Peak prices are not a base."
+ },
+ "chart": {
+  "title": "FCF AFTER MINORITIES AND STOCK PAY",
+  "subtitle": "USD bn  |  operating cash flow less capex, payouts to minorities, stock pay",
+  "kind": "columns",
+  "items": [
+   {
+    "label": "FY24",
+    "value": 0.41,
+    "text": "$0.41B"
+   },
+   {
+    "label": "FY25",
+    "value": -0.279,
+    "text": "−$0.28B"
+   },
+   {
+    "label": "9M 2026",
+    "value": 1.532,
+    "text": "$1.53B"
+   },
+   {
+    "label": "TTM",
+    "value": 1.172,
+    "text": "$1.17B",
+    "highlight": true
+   }
+  ]
+ },
+ "watch": {
+  "title": "RISKS & WHAT TO WATCH",
+  "lines": [
+   "Tariff  •  Reports: 15% US duty on refined copper from Jan 1, 2027, 30% from 2028. The stock rose 12.5% on Dec 31.",
+   "Minorities  •  FCX owns only 48.76% of Grasberg; outside owners took $1.3B cash in 2025.",
+   "Insiders  •  Four insiders sold about $8.4M since July; no open-market buys found.",
+   "Watch  •  Bagdad expansion ($4.5B, first output mid-2030); Grasberg restart; gold export duty."
+  ]
+ },
+ "footnote": "Value = annual equity cash ÷ rate ÷ 1,434.9M shares (Oct 31, 2026); no growth. Net debt is not deducted ($1.8B without Indonesian smelter debt of $3.2B). Scenarios are own estimates.",
+ "sources": "Freeport Q3 2026 and Q4 2025 releases (8-K EX-99.1), Q3 call slides, Q3 10-Q, 8-Ks Nov 4 and Nov 24, Forms 4 since July 2026, TradingView closes and FX (Dec 31), press reports on the tariff.",
+ "notes": "Independent score 5.8: first-class mines, low debt and volume growth ahead, against a price that needs copper near its current high price. FCF: FY24 7,160 - 4,808 - 1,833 - 109; FY25 5,610 - 4,494 - 1,274 - 121; 9M26 5,524 - 3,236 - 625 - 131; 9M25 4,942 - 3,489 - 1,274 - 98; TTM = FY25 + 9M26 - 9M25. The tariff is taken from press reports, not from the proclamation. Stage from the last completed week (Dec 25): below a falling 40-week average (63.42); the Dec 31 jump does not change that."
+}
