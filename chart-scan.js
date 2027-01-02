@@ -87,8 +87,75 @@ function guess(d,I,H=AHEAD){const n=d.c.length,mv=[],fw=[];const score=i=>mean(v
  for(let i=60;i+H<n;i++){if(d.intra&&d.day[i+H]!=d.day[i])continue;const r=d.c[i+H]/d.c[i]-1;mv.push(Math.abs(r));if(i%5==0){const s=score(i);fw.push([s,r])}}
  const s=score(n-1),q=quant(mv,.8),side=s>=.2?1:s<=-.2?-1:0,same=fw.filter(x=>side&&Math.sign(x[0])==side&&Math.abs(x[0])>=.2);
  return{s,q,n:mv.length,side,lo:d.c[n-1]*(1-q),hi:d.c[n-1]*(1+q),hit:same.length?mean(same.map(x=>Math.sign(x[1])==side?1:0)):null,hn:same.length,base:side&&fw.length?mean(fw.map(x=>Math.sign(x[1])==side?1:0)):null}}
-return{run,stats,pool,looks,guess,votes,ind,FROM,MIN,YOUNG}})();
+// Forecast drawn in the chart (owner, 2 Jan 2027): how far all stocks moved over the next candles, in units of ATR x sqrt(candles),
+// and how often they rose, per reading of the indicators. Older candles (before SPLIT) set the ranges that later ones then check.
+const HZ=[1,2,3,5,10],BIN=.1,NB=81,SPLIT=Date.UTC(2025,0,1)/1e3,GAPS=[-1.5,-.75,-.25,.25,.75,1.5],rows=(...n)=>n.length>1?Array.from({length:n[0]},()=>rows(...n.slice(1))):Array(n[0]).fill(0);
+const level=s=>s<=-.6?0:s<=-.2?1:s<.2?2:s<.6?3:4,gapOf=z=>GAPS.filter(x=>z>=x).length,lean=(I,c,i)=>mean(votes(I,c,i).map(x=>x[1]));
+// z = [horizon][older, later][bins], u = [level][horizon][older n, older up, later n, later up], m = [level]{month:[n, up]} at the
+// last horizon, g = [gap]{n, closed above the close before, closed above its own open}
+function fcast(d,I){const n=d.c.length,F={z:rows(5,2,NB),u:rows(5,5,4),m:[{},{},{},{},{}],g:rows(7,3)};
+ for(let i=MIN-1;i+1<n;i++){const at=I.atr[i]/d.c[i];if(!(at>0))continue;const k=level(lean(I,d.c,i)),w=d.t[i]<SPLIT?0:1,G=F.g[gapOf((d.o[i+1]/d.c[i]-1)/at)];
+  G[0]++;G[1]+=d.c[i+1]>d.c[i]?1:0;G[2]+=d.c[i+1]>d.o[i+1]?1:0;
+  HZ.forEach((h,j)=>{if(i+h>=n||(!w&&d.t[i+h]>=SPLIT))return;const r=Math.log(d.c[i+h]/d.c[i]),z=r/(at*Math.sqrt(h)),up=r>0?1:0;F.z[j][w][Math.max(0,Math.min(NB-1,Math.round(z/BIN)+(NB>>1)))]++;F.u[k][j][2*w]++;F.u[k][j][2*w+1]+=up;
+   if(h==10){const m=new Date(d.t[i]*1e3).toISOString().slice(0,7),q=F.m[k][m]=F.m[k][m]||[0,0];q[0]++;q[1]+=up}})}
+ return F}
+// What the studies measured before and the usual oscillators, as conditions of one candle (owner, 2 Jan 2027). Every input uses candles
+// up to i only. COND = name -> true/false/null (not enough candles yet); FEAT = numbers of the forecast model, 0 while unknown.
+function extras(d,I){if(I.x)return I.x;const{o,h,l,c,v}=d,n=c.length,X={};const tp=c.map((x,i)=>(h[i]+l[i]+x)/3);
+ const m20=roll(c,20,mean),s20=roll(c,20,sd);X.bb=c.map((x,i)=>m20[i]==null?null:s20[i]?(x-m20[i])/s20[i]:0);
+ const tm=roll(tp,20,mean),td=roll(tp,20,a=>{const m=mean(a);return mean(a.map(x=>Math.abs(x-m)))});X.cci=c.map((_,i)=>tm[i]==null?null:td[i]?(tp[i]-tm[i])/(.015*td[i]):0);
+ X.mfi=c.map((_,i)=>{if(i<14)return null;let p=0,q=0;for(let j=i-13;j<=i;j++){const f=tp[j]*v[j];if(tp[j]>tp[j-1])p+=f;else if(tp[j]<tp[j-1])q+=f}return p+q?100*p/(p+q):50});
+ let s=0;const cs=[0];for(const x of c)cs.push(s+=x);X.m200=c.map((_,i)=>i<199?null:(cs[i+1]-cs[i-199])/200);
+ X.stage=c.map((x,i)=>i<219?null:x>X.m200[i]?(X.m200[i]>X.m200[i-20]?2:1):X.m200[i]>X.m200[i-20]?3:4);
+ X.top=c.map((x,i)=>i<251?null:x/Math.max(...h.slice(i-251,i+1))-1);const r=c.map((x,i)=>i?Math.log(x/c[i-1]):0);
+ X.sig=c.map((_,i)=>{if(i<61)return null;const w=sd(r.slice(i-60,i));return w?r[i]/w:0});X.vr=c.map((_,i)=>I.va[i]?v[i]/I.va[i]:null);
+ X.ham=c.map((x,i)=>{const b=Math.abs(x-o[i]),w=Math.min(x,o[i])-l[i],u=h[i]-Math.max(x,o[i]);return h[i]>l[i]&&w>=2*b&&u<=.25*(h[i]-l[i])&&i>=10&&x<c[i-10]});return I.x=X}
+const COND=['rsi-','rsi+','sto-','sto+','cci-','cci+','mfi-','mfi+','bb-','bb+','macd+','macd-','st1','st2','st3','st4','top','far','fall3','rise3','vol+','vol-','ham'];
+function conds(d,I,i){const X=extras(d,I),u=(x,f)=>x==null?null:f(x),R=I.rsi[i],K=I.k[i],C=X.cci[i],M=X.mfi[i],B=X.bb[i],H=i<35?null:I.hist[i],S=X.stage[i],T=X.top[i],Z=X.sig[i],V=X.vr[i],up=d.c[i]>d.c[i-1];
+ return[u(R,x=>x<=30),u(R,x=>x>=70),u(K,x=>x<=20),u(K,x=>x>=80),u(C,x=>x<=-100),u(C,x=>x>=100),u(M,x=>x<=20),u(M,x=>x>=80),u(B,x=>x<=-2),u(B,x=>x>=2),u(H,x=>x>0),u(H,x=>x<0),
+  u(S,x=>x==1),u(S,x=>x==2),u(S,x=>x==3),u(S,x=>x==4),u(T,x=>x>=-.05),u(T,x=>x<=-.4),u(Z,x=>x<=-3),u(Z,x=>x>=3),u(V,x=>x>=2&&up),u(V,x=>x>=2&&!up),X.ham[i]&&u(V,x=>x>=2)]}
+const NF=37,FULL=252,MH=[1,5,10];
+function feat(d,I,i){const X=extras(d,I),c=d.c,at=I.atr[i],ap=at/c[i],cl=(x,m=3)=>x==null||!Number.isFinite(x)?0:Math.max(-m,Math.min(m,x)),B=x=>x?1:0,C=conds(d,I,i),z=k=>B(C[COND.indexOf(k)]),ret=k=>i<k?null:Math.log(c[i]/c[i-k])/(ap*Math.sqrt(k));
+ return[1,cl((I.rsi[i]-50)/20),z('rsi-'),z('rsi+'),cl(i<19?null:(I.rsi[i]-I.rsi[i-5])/10),cl((I.k[i]-50)/30),z('sto-'),z('sto+'),cl((I.k[i]-I.d[i])/10),cl(i<35?null:5*I.hist[i]/at),cl((I.dip[i]-I.dim[i])/20),cl(4*I.cmf[i]),
+  cl((c[i]-I.e20[i])/at/2),cl((c[i]-I.e50[i])/at/4),cl(X.cci[i]/100),cl((X.mfi[i]-50)/20),z('mfi-'),z('mfi+'),cl(X.bb[i]),z('bb-'),z('bb+'),cl(ret(1)),cl(ret(5)),cl(ret(20)),cl(i<251?null:Math.log(c[i-21]/c[i-251])/.3),
+  z('st1'),z('st2'),z('st4'),cl(X.top[i]==null?null:X.top[i]/.25),z('fall3'),z('rise3'),B(z('rise3')&&z('rsi+')&&z('vol+')),B(z('fall3')&&z('rsi-')),z('vol+'),z('vol-'),cl(ap/.03),z('ham')]}
+// Sums for a least-squares model of "higher after 1, 5, 10 candles", for three periods (before 2025, 2025, later): they add up over stocks,
+// so a stock that is already online needs no second reading. Only candles with a full year behind them count: otherwise "no 200-day
+// average yet" would only tell the model which year it is. xx = upper triangle of X'X, xy = X'y per horizon.
+const YEAR=Date.UTC(2026,0,1)/1e3,part=t=>t<SPLIT?0:t<YEAR?1:2,num=x=>+x.toPrecision(8);
+function fit1(d,I){const n=d.c.length,xx=rows(3,NF*(NF+1)/2),xy=rows(3,3,NF),cn=rows(COND.length+1,4);
+ for(let i=MIN-1;i+10<n;i++){if(!(I.atr[i]>0))continue;const w=part(d.t[i]);if(part(d.t[i+10])!=w)continue;const up=d.c[i+10]>d.c[i]?1:0,y=w?2:0;[...conds(d,I,i),true].forEach((q,a)=>{if(q){cn[a][y]++;cn[a][y+1]+=up}});if(i<FULL-1)continue;const x=feat(d,I,i),A=xx[w];let k=0;for(let a=0;a<NF;a++){const q=x[a];if(!q){k+=NF-a;continue}for(let b=a;b<NF;b++)A[k++]+=q*x[b]}
+  MH.forEach((h,j)=>{if(d.c[i+h]>d.c[i])for(let a=0;a<NF;a++)xy[w][j][a]+=x[a]})}
+ return{xx:xx.map(a=>a.map(num)),xy:xy.map(a=>a.map(b=>b.map(num))),cn}}
+function solve(tri,y){const A=rows(NF,NF+1);let k=0;for(let a=0;a<NF;a++)for(let b=a;b<NF;b++){A[a][b]=A[b][a]=tri[k++]}const dg=A.map((r,a)=>r[a]);
+ // columns scaled to one, 1% ridge on everything but the constant; a column without cases stays at zero
+ const sc=dg.map(x=>x>0?1/Math.sqrt(x):0);for(let a=0;a<NF;a++){for(let b=0;b<NF;b++)A[a][b]*=sc[a]*sc[b];A[a][a]=sc[a]?1+(a?.01:0):1;A[a][NF]=y[a]*sc[a]}
+ for(let a=0;a<NF;a++){let p=a;for(let r=a+1;r<NF;r++)if(Math.abs(A[r][a])>Math.abs(A[p][a]))p=r;[A[a],A[p]]=[A[p],A[a]];for(let r=a+1;r<NF;r++){const f=A[r][a]/A[a][a];if(f)for(let q=a;q<=NF;q++)A[r][q]-=f*A[a][q]}}
+ const b=Array(NF).fill(0);for(let a=NF-1;a>=0;a--){let s=A[a][NF];for(let q=a+1;q<NF;q++)s-=A[a][q]*b[q];b[a]=s/A[a][a]}return b.map((x,a)=>x*sc[a])}
+const sse=(tri,xy,b)=>{let s=xy[0],k=0;for(let a=0;a<NF;a++){s-=2*b[a]*xy[a];for(let q=a;q<NF;q++)s+=(q==a?1:2)*b[a]*b[q]*tri[k++]}return s};
+// Learned before 2025, then checked on 2025 and on the time since 2026. ok = the squared error beat the plain share in both; only then it is used.
+function fitpool(list){if(!list.length)return null;let F=list[0];list.slice(1).forEach(x=>{F={xx:add(F.xx,x.xx),xy:add(F.xy,x.xy),cn:add(F.cn,x.cn)}});const all=F.xx[0].map((x,i)=>x+F.xx[1][i]+F.xx[2][i]);if(!all[0])return null;
+ const skill=MH.map((_,j)=>{const n0=F.xx[0][0];if(!n0)return[null,null];const b=solve(F.xx[0],F.xy[0][j]),p=F.xy[0][j][0]/n0;return[1,2].map(w=>{const n=F.xx[w][0],u=F.xy[w][j][0];return n?1-sse(F.xx[w],F.xy[w][j],b)/(n*p*p-2*p*u+u):null})});
+ return{n:F.xx.map(x=>x[0]),skill,ok:skill.map(s=>s.every(x=>x!=null&&x>0)),b:MH.map((_,j)=>solve(all,all.map((_,i)=>i<NF?F.xy[0][j][i]+F.xy[1][j][i]+F.xy[2][j][i]:0)).map(num)),
+  cn:F.cn.map(x=>[x[0],x[0]?x[1]/x[0]:null,x[2],x[2]?x[3]/x[2]:null]),base:[0,2].map(w=>{const q=F.cn[COND.length];return q[w]?q[w+1]/q[w]:null})}}
+function add(x,y){if(Array.isArray(x))return x.map((v,i)=>add(v,y[i]));return x+y}
+// quantile inside a histogram, linear within a bin; lo/hi limit it to falls or rises
+function hq(a,q,lo=-1/0,hi=1/0){const e=i=>(i-(NB>>1)-.5)*BIN,part=a.map((n,i)=>{const l=Math.max(lo,e(i)),r=Math.min(hi,e(i+1));return r>l?[n*(r-l)/BIN,l,r]:[0,0,0]});let k=q*part.reduce((s,x)=>s+x[0],0);
+ for(const[n,l,r]of part){if(n&&k<=n)return l+(r-l)*k/n;k-=n}return null}
+function inside(a,lo,hi){let s=0,n=0;a.forEach((x,i)=>{n+=x;const l=(i-(NB>>1)-.5)*BIN,r=l+BIN;s+=x*Math.max(0,Math.min(hi,r)-Math.max(lo,l))/BIN});return n?s/n:null}
+function fpool(list){if(!list.length)return null;let F=list[0];const M=[{},{},{},{},{}];list.forEach((x,i)=>{if(i)F={z:add(F.z,x.z),u:add(F.u,x.u),g:add(F.g,x.g)};x.m.forEach((o,k)=>{for(const m in o){const q=M[k][m]=M[k][m]||[0,0];q[0]+=o[m][0];q[1]+=o[m][1]}})});
+ const both=F.z.map(x=>add(x[0],x[1]));if(!both[4].some(x=>x))return null;const rate=(a,b)=>b?a/b:null,tot=(j,w)=>F.u.reduce((s,x)=>s+x[j][w],0),base=HZ.map((_,j)=>rate(tot(j,1)+tot(j,3),tot(j,0)+tot(j,2)));
+ const t=M.map(o=>{const v=Object.values(o).map(([n,u])=>u-base[4]*n),e=Math.sqrt(v.reduce((s,x)=>s+x*x,0));return v.length>=12&&e?v.reduce((s,x)=>s+x,0)/e:null});
+ let check=null;if(tot(4,0)&&tot(4,2)){const a=F.z[4][0],b=F.z[4][1],p0=tot(4,1)/tot(4,0);let x=0,y=0;F.u.forEach(v=>{const[n0,u0,n,u]=v[4],p=n0?u0/n0:p0;x+=u*(1-p)**2+(n-u)*p*p;y+=u*(1-p0)**2+(n-u)*p0*p0});
+  check={n:tot(4,2),c80:inside(b,hq(a,.1),hq(a,.9)),c50:inside(b,hq(a,.25),hq(a,.75)),skill:y?1-x/y:null,old:F.u.map(v=>rate(v[4][1],v[4][0])),late:F.u.map(v=>rate(v[4][3],v[4][2]))}}
+ return{q:both.map(a=>[.1,.25,.5,.75,.9].map(q=>hq(a,q))),side:both.map(a=>[hq(a,.5,-1/0,0),hq(a,.5,0)]),p:F.u.map(v=>v.map(x=>rate(x[1]+x[3],x[0]+x[2]))),n:F.u.map(v=>v[4][0]+v[4][2]),base,t,check,g:F.g.map(x=>[x[0],rate(x[1],x[0]),rate(x[2],x[0])])}}
+// The next ten candles from the last close: prices of the 10/25/50/75/90% marks, the middle rise and the middle fall, and their shares.
+function ahead(d,I,P){const n=d.c.length-1,at=I.atr[n]/d.c[n];if(!P||d.intra||!(at>0)||n+1<MIN)return null;const s=lean(I,d.c,n),k=level(s),px=(z,h)=>d.c[n]*Math.exp(z*at*Math.sqrt(h));
+ const M=n+1>=FULL?P.model:null,C=P.model,x=M?feat(d,I,n):null,mp=M?MH.map((_,j)=>M.ok[j]?Math.max(.05,Math.min(.95,M.b[j].reduce((s,q,a)=>s+q*x[a],0))):null):[null,null,null],p=mp[2]??P.p[k][4]??P.base[4];
+ const now=C?conds(d,I,n).map((q,a)=>q&&C.cn[a][0]>=200&&C.cn[a][2]>=200?[COND[a],...C.cn[a]]:null).filter(Boolean):[];return{mp,skill:C&&C.skill,now,cbase:C&&C.base,s,k,h:HZ,q:P.q.map((v,j)=>v.map(z=>px(z,HZ[j]))),side:P.side.map((v,j)=>v.map(z=>px(z,HZ[j]))),p,p1:P.p[k][0]??P.base[0],base:P.base[4],n:P.n[k],t:P.t[k],check:P.check}}
+function gap(d,I,P,price){const n=d.c.length-1,at=I.atr[n]/d.c[n];if(!P||!(at>0))return null;const z=(price/d.c[n]-1)/at,[m,above,on]=P.g[gapOf(z)];return m<200?null:{z,n:m,above,on}}
+return{run,stats,pool,looks,guess,votes,ind,fcast,fpool,fit1,fitpool,conds,feat,COND,NF,FULL,ahead,gap,FROM,MIN,YOUNG}})();
 if(typeof module!='undefined'){module.exports=Scan;
  if(require.main===module){ // stdin {"cost":x,"stocks":{ticker:{t,o,h,l,c,v}},"done":[rows]} -> {"rows":{ticker:row},"pool":...}
-  const q=JSON.parse(require('fs').readFileSync(0,'utf8')),rows={};for(const k in q.stocks){const d=q.stocks[k];d.day=d.t;rows[k]=Scan.stats(d,Scan.run(d),q.cost)}
-  process.stdout.write(JSON.stringify({rows,pool:Scan.pool([...Object.values(rows),...(q.done||[])])}))}}
+  const q=JSON.parse(require('fs').readFileSync(0,'utf8')),rows={};for(const k in q.stocks){const d=q.stocks[k];d.day=d.t;const r=Scan.run(d);rows[k]={...Scan.stats(d,r,q.cost),fc:Scan.fcast(d,r.I),fit:Scan.fit1(d,r.I)}}
+  const all=[...Object.values(rows),...(q.done||[])];const fc=Scan.fpool(all.map(x=>x.fc).filter(Boolean));process.stdout.write(JSON.stringify({rows,pool:{...Scan.pool(all),fc:fc&&{...fc,model:Scan.fitpool(all.map(x=>x.fit).filter(Boolean))}}}))}}
