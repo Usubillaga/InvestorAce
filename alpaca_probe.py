@@ -32,12 +32,12 @@ def request(params, key, secret):
         return json.loads(r.read().decode('utf-8'))
 
 
-def raw_bars(symbols, now, get, adjustment='split'):
-    """({symbol: [daily bar]}, number of requests); class shares are BRK.B at Alpaca, BRK-B at Yahoo."""
+def raw_bars(symbols, now, get, adjustment='split', timeframe='1Day', days=DAYS):
+    """({symbol: [bar]}, number of requests); class shares are BRK.B at Alpaca, BRK-B at Yahoo."""
     out, calls = {}, 0
     for i in range(0, len(symbols), BATCH):
-        params = dict(symbols=','.join(s.replace('-', '.') for s in symbols[i:i + BATCH]), timeframe='1Day',
-                      start=(now - timedelta(days=DAYS)).strftime('%Y-%m-%d'), adjustment=adjustment, feed='sip',
+        params = dict(symbols=','.join(s.replace('-', '.') for s in symbols[i:i + BATCH]), timeframe=timeframe,
+                      start=(now - timedelta(days=days)).strftime('%Y-%m-%d'), adjustment=adjustment, feed='sip',
                       end=(now - timedelta(minutes=16)).strftime('%Y-%m-%dT%H:%M:%SZ'), limit=10000)
         while True:
             page = get(params)

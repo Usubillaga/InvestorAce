@@ -66,6 +66,36 @@ class ChartScanDataTest(unittest.TestCase):
             out = json.loads(subprocess.run(['node', '-e', code], input=json.dumps(d), capture_output=True, text=True, check=True, cwd=ROOT).stdout)
             self.assertEqual(out, [[8, True, True, True], [8, True, True, True], [10, True, True, True], [10, True, True, True], [10, True, False, True]])
 
+    def test_forecast_shares_ranges_and_no_later_candles(self):
+        stocks = {f'S{i}': c.bars(frame(seed=i), date(2026, 12, 31)) for i in range(4)}
+        rows, pooled = c.scan(stocks)
+        f = pooled['fc']
+        self.assertEqual(c.scan({}, rows.values())[1]['fc'], f)                        # the same from stored records
+        for q in f['q']:
+            self.assertEqual(q, sorted(q))
+        for down, up in f['side']:
+            self.assertLess(down, 0)
+            self.assertGreater(up, 0)
+        self.assertEqual(sum(f['n']), 4 * (900 - 24 - 10) - 4 * 10)                    # windows across the split belong to neither part
+        self.assertAlmostEqual(sum(n * p[4] for n, p in zip(f['n'], f['p']) if n) / sum(f['n']), f['base'][4])
+        self.assertLess(abs(f['check']['c80'] - .8), .1)
+        self.assertTrue(.3 < f['g'][3][1] < .7)                                        # the test series has no gaps
+        m = f['model']
+        self.assertEqual((len(m['cn']), [len(b) for b in m['b']]), (len(c.CONDITIONS) + 1, [48] * 3))
+        self.assertEqual(m['ok'], [all(x is not None and x > 0 for x in s) for s in m['skill']])
+        self.assertIn('Brier', c.table({'stocks': [], 'date': '', 'years': 5, 'cost': .001, 'pool': pooled, 'missing': []}))
+        code = ("const S=require('./chart-scan.js'),{d,P}=JSON.parse(require('fs').readFileSync(0));d.day=d.t;const e={};for(const k in d)e[k]=d[k].slice(0,500);"
+                "const a=S.ahead(e,S.ind(e),P),b={...e,I:0},I=S.ind(d),J={};for(const k in I)J[k]=I[k].slice(0,500);const z=S.ahead(b,J,P),g=S.gap(e,S.ind(e),P,e.c[499]);"
+                "console.log(JSON.stringify([JSON.stringify(a)==JSON.stringify(z),a.q[4][0]<a.side[4][0]&&a.side[4][0]<e.c[499]&&e.c[499]<a.side[4][1]&&a.side[4][1]<a.q[4][4],a.p>0&&a.p<1,Math.abs(g.z)<1e-9,S.ahead({...e,intra:true},S.ind(e),P)]))")
+        out = subprocess.run(['node', '-e', code], input=json.dumps({'d': stocks['S1'], 'P': f}), capture_output=True, text=True, check=True, cwd=ROOT).stdout
+        self.assertEqual(json.loads(out), [True, True, True, True, None])
+
+    def test_logged_signals_name_only_kinds_the_page_explains(self):
+        out = c.known(c.members(), date(2026, 12, 31))
+        self.assertTrue(all(0 <= x['risk'] <= 1 for x in out['stocks'].values() if 'risk' in x))
+        self.assertLessEqual({e[0] for x in out['stocks'].values() for e in x.get('events', [])}, set(v.T['en']['ev']))
+        self.assertEqual(out, json.loads(json.dumps(out, allow_nan=False)))
+
     def test_sources_in_order(self):
         universe = {'NEW': member('NEW'), 'OLD': member('OLD'), 'ALP': member('ALP'), 'EUR': member('EUR.DE', 'EUR'), 'NOW': member('NOW')}
         first, _, _ = c.collect({'NOW': member('NOW')}, NOW, fetch=lambda s, now: {'NOW': frame()})
@@ -91,7 +121,10 @@ class ChartScanDataTest(unittest.TestCase):
             head = c.index(files, pooled, missing)
             c.write(Path(tmp) / 'scan', files, head)
             read = lambda name: json.loads((Path(tmp) / 'scan' / name).read_text(encoding='utf-8'))
-            self.assertEqual(set(c.online(universe, read)), {'NOW', 'NEW', 'OLD', 'ALP'})
+            again = c.online(universe, read)
+            self.assertEqual(set(again), {'NOW', 'NEW', 'OLD', 'ALP'})
+            self.assertNotIn('fit', read('NEW.json')['record'])
+            self.assertEqual(c.scan({}, [again[t]['record'] for t in files])[1]['fc']['model']['cn'], pooled['fc']['model']['cn'])
             self.assertIn('EUR', c.table(head))
             with unittest.mock.patch.object(c, 'VERSION', 99):
                 self.assertEqual(c.online(universe, read), {})
@@ -114,7 +147,7 @@ class ChartScanPageTest(unittest.TestCase):
         self.assertEqual(list(pages), ['chart-scan.html', 'chart-scan.de.html', 'chart-scan.es.html'])
         for page in pages.values():
             self.assertNotRegex(page, r'__[A-Z]+__|/\*(ENGINE|TEXT)\*/')
-            self.assertNotIn('https://', page)                                         # no outside request
+            self.assertEqual(re.findall(r'https://[\w./-]+', page), ['https://raw.githubusercontent.com/Usubillaga/InvestorAce/live-prices/extended.json'])
         self.assertIn('href="index.de.html"', pages['chart-scan.de.html'])
 
     def test_scripts_parse_and_every_text_exists(self):
