@@ -19,12 +19,19 @@
      "avg": 138.4143750667572,
      "gain": 0.11447957939655029,
      "weekly_stage": null,
-     "price": 154.1300048828125,
-     "price_date": "2026-12-28",
+     "price": 152.33999633789062,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "SPACE EXPLORATION TECHNOLOGIES CORP",
       "industry": "Services-Computer Programming, Data Processing, Etc.",
       "form": null
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 154.47999572753906,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 152.33999633789062,
+      "excess": 0.0052159439441893385
      }
     },
     {
@@ -39,12 +46,12 @@
      "gain": -0.22367181038461115,
      "weekly_stage": {
       "stage": 3,
-      "close": 760.1900024414062,
-      "sma40": 820.7389106750488,
+      "close": 760.0400390625,
+      "sma40": 820.5769905090332,
       "week": "2026-12-25"
      },
-     "price": 739.6799926757812,
-     "price_date": "2026-12-28",
+     "price": 680.030029296875,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "MICRON TECHNOLOGY INC",
       "industry": "Semiconductors & Related Devices",
@@ -52,12 +59,12 @@
       "growth_pct": 332.87483456229904,
       "operating_margin_pct": 79.69458063529848,
       "fcf_margin_pct": 49.67241398137128,
-      "fcf_yield_pct": 10.69861842820955,
+      "fcf_yield_pct": 11.637065511358859,
       "nd_ebitda": -0.4277107274162191,
       "share_change_pct": 0.7029876977152849,
-      "market_cap": 836322938334.5149,
-      "raw_market_cap": 836322938334.5149,
-      "raw_fcf_yield_pct": 10.878453266052826,
+      "market_cap": 768879404456.9404,
+      "raw_market_cap": 768879404456.9404,
+      "raw_fcf_yield_pct": 11.832674860664069,
       "basis": "TTM",
       "period_end": "2026-12-03",
       "revenue": 183158000000.0,
@@ -75,6 +82,13 @@
        "GROWTH_OUTLIER",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 739.0800170898438,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 680.030029296875,
+      "excess": -0.06082774355511378
      }
     },
     {
@@ -90,11 +104,11 @@
      "weekly_stage": {
       "stage": 3,
       "close": 601.030029296875,
-      "sma40": 726.2331932067871,
+      "sma40": 726.2331924438477,
       "week": "2026-12-25"
      },
-     "price": 600.64501953125,
-     "price_date": "2026-12-28",
+     "price": 599.9299926757812,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "Seagate Technology Holdings plc",
       "industry": "Computer Storage Devices",
@@ -102,12 +116,12 @@
       "growth_pct": 44.37120736555764,
       "operating_margin_pct": 39.59707225161244,
       "fcf_margin_pct": 30.12537140372491,
-      "fcf_yield_pct": 2.8523824255730053,
+      "fcf_yield_pct": 2.8557820389633197,
       "nd_ebitda": 0.19028551532033428,
       "share_change_pct": 2.6548672566371723,
-      "market_cap": 137884736798.9204,
-      "raw_market_cap": 137884736798.9204,
-      "raw_fcf_yield_pct": 3.0148369547691285,
+      "market_cap": 137720594441.01422,
+      "raw_market_cap": 137720594441.01422,
+      "raw_fcf_yield_pct": 3.0184301896695955,
       "basis": "TTM",
       "period_end": "2026-10-02",
       "revenue": 13799000000.0,
@@ -124,6 +138,13 @@
       "flags": [
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 600.0399780273438,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 599.9299926757812,
+      "excess": 0.01888556961521648
      }
     },
     {
@@ -142,8 +163,8 @@
       "sma40": 196.60774059295653,
       "week": "2026-12-25"
      },
-     "price": 140.3800048828125,
-     "price_date": "2026-12-28",
+     "price": 134.85000610351562,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "NVIDIA CORP",
       "industry": "Semiconductors & Related Devices",
@@ -151,12 +172,12 @@
       "growth_pct": 93.33340458047898,
       "operating_margin_pct": 66.0820103480299,
       "fcf_margin_pct": 41.105503471454476,
-      "fcf_yield_pct": 4.186493656917912,
+      "fcf_yield_pct": 4.358175553576621,
       "nd_ebitda": 0.013490628082867478,
       "share_change_pct": -1.21308663154025,
-      "market_cap": 3369120117187.5,
-      "raw_market_cap": 3369120117187.5,
-      "raw_fcf_yield_pct": 4.414297942103416,
+      "market_cap": 3236400146484.375,
+      "raw_market_cap": 3236400146484.375,
+      "raw_fcf_yield_pct": 4.595321754683341,
       "basis": "TTM",
       "period_end": "2026-10-25",
       "revenue": 361808000000.0,
@@ -173,6 +194,13 @@
       "flags": [
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 141.86000061035156,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 134.85000610351562,
+      "excess": -0.030346010858021466
      }
     },
     {
@@ -191,8 +219,8 @@
       "sma40": 63.222416687011716,
       "week": "2026-12-25"
      },
-     "price": 74.16999816894531,
-     "price_date": "2026-12-28",
+     "price": 73.55000305175781,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "Fox Corp",
       "industry": "Television Broadcasting Stations",
@@ -204,8 +232,8 @@
       "nd_ebitda": null,
       "share_change_pct": -5.934065934065935,
       "market_cap": null,
-      "raw_market_cap": 31744759216.308594,
-      "raw_fcf_yield_pct": 6.946028429370479,
+      "raw_market_cap": 31479401306.152344,
+      "raw_fcf_yield_pct": 7.004580482822124,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 17959000000.0,
@@ -227,6 +255,13 @@
        "BALANCE_DEFAULT",
        "DENOMINATOR_UNVERIFIED"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 73.91999816894531,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 73.55000305175781,
+      "excess": 0.014063520997385948
      }
     },
     {
@@ -245,8 +280,8 @@
       "sma40": 252.75575065612793,
       "week": "2026-12-25"
      },
-     "price": 273.7149963378906,
-     "price_date": "2026-12-28",
+     "price": 270.0199890136719,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "AMAZON COM INC",
       "industry": "Retail-Catalog & Mail-Order Houses",
@@ -254,12 +289,12 @@
       "growth_pct": 15.350845471771812,
       "operating_margin_pct": 13.087384241117054,
       "fcf_margin_pct": -5.880206406631095,
-      "fcf_yield_pct": -2.2557891487431734,
+      "fcf_yield_pct": -2.2866578168626925,
       "nd_ebitda": 0.3649105427310186,
       "share_change_pct": 0.7745504840940498,
-      "market_cap": 2959718111827.895,
-      "raw_market_cap": 2959718111827.895,
-      "raw_fcf_yield_pct": -1.5843400698399595,
+      "market_cap": 2919763486589.4346,
+      "raw_market_cap": 2919763486589.4346,
+      "raw_fcf_yield_pct": -1.6060204949947634,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 797455000000.0,
@@ -277,6 +312,13 @@
        "DIVIDENDS_NOT_TAGGED",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 273.2900085449219,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 270.0199890136719,
+      "excess": 0.007103483654630538
      }
     },
     {
@@ -295,12 +337,19 @@
       "sma40": 46.1050000667572,
       "week": "2026-12-25"
      },
-     "price": 37.71500015258789,
-     "price_date": "2026-12-28",
+     "price": 38.40999984741211,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "YPF SOCIEDAD ANONIMA",
       "industry": "Petroleum Refining",
       "form": "20-F"
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 37.9900016784668,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 38.40999984741211,
+      "excess": 0.030124358566458675
      }
     },
     {
@@ -319,8 +368,8 @@
       "sma40": 36.97050013542175,
       "week": "2026-12-25"
      },
-     "price": 53.7599983215332,
-     "price_date": "2026-12-28",
+     "price": 52.75,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "Unity Software Inc.",
       "industry": "Services-Prepackaged Software",
@@ -328,12 +377,12 @@
       "growth_pct": 20.85922053959233,
       "operating_margin_pct": -17.867669287444716,
       "fcf_margin_pct": 27.836534646061928,
-      "fcf_yield_pct": 1.2324650348216675,
+      "fcf_yield_pct": 1.2560629043291223,
       "nd_ebitda": null,
       "share_change_pct": 17.409779964930138,
-      "market_cap": 23860230650.88825,
-      "raw_market_cap": 23860230650.88825,
-      "raw_fcf_yield_pct": 2.543164854013724,
+      "market_cap": 23411964399.75,
+      "raw_market_cap": 23411964399.75,
+      "raw_fcf_yield_pct": 2.591858545652323,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 2179887000.0,
@@ -353,6 +402,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 54.130001068115234,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 52.75,
+      "excess": -0.006425333584076376
      }
     },
     {
@@ -371,8 +427,8 @@
       "sma40": 91.03350019454956,
       "week": "2026-12-25"
      },
-     "price": 76.0,
-     "price_date": "2026-12-28",
+     "price": 74.66999816894531,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "Sea Ltd",
       "industry": "Services-Miscellaneous Business Services",
@@ -384,8 +440,8 @@
       "nd_ebitda": null,
       "share_change_pct": 5.541985485435608,
       "market_cap": null,
-      "raw_market_cap": 48505262716.0,
-      "raw_fcf_yield_pct": 9.299432159372865,
+      "raw_market_cap": 47656419449.8412,
+      "raw_fcf_yield_pct": 9.465071132227141,
       "basis": "FY",
       "period_end": "2025-12-31",
       "revenue": 22938469000.0,
@@ -407,6 +463,13 @@
        "BALANCE_DEFAULT",
        "DENOMINATOR_UNVERIFIED"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 75.72000122070312,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 74.66999816894531,
+      "excess": 0.005201948270304513
      }
     },
     {
@@ -422,11 +485,11 @@
      "weekly_stage": {
       "stage": 4,
       "close": 179.0500030517578,
-      "sma40": 278.4393844604492,
+      "sma40": 278.4393848419189,
       "week": "2026-12-25"
      },
-     "price": 181.7550048828125,
-     "price_date": "2026-12-28",
+     "price": 172.2899932861328,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "LAM RESEARCH CORP",
       "industry": "Special Industry Machinery, NEC",
@@ -434,12 +497,12 @@
       "growth_pct": 33.36166663297908,
       "operating_margin_pct": 36.95062009301539,
       "fcf_margin_pct": 25.020591944981494,
-      "fcf_yield_pct": 2.701482012779918,
+      "fcf_yield_pct": 2.8498920167011472,
       "nd_ebitda": null,
       "share_change_pct": -1.0671126822147103,
-      "market_cap": 227043081204.46777,
-      "raw_market_cap": 227043081204.46777,
-      "raw_fcf_yield_pct": 2.8793495777625826,
+      "market_cap": 215219663203.2318,
+      "raw_market_cap": 215219663203.2318,
+      "raw_fcf_yield_pct": 3.0375310056250626,
       "basis": "TTM",
       "period_end": "2026-09-27",
       "revenue": 26127935000.0,
@@ -449,8 +512,8 @@
       "score": null,
       "coverage": 0.85,
       "bounds": {
-       "lower": 6.05,
-       "upper": 7.55
+       "lower": 6.2749999999999995,
+       "upper": 7.7749999999999995
       },
       "financial": false,
       "flags": [
@@ -458,6 +521,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 182.58999633789062,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 172.2899932861328,
+      "excess": -0.03734168879298683
      }
     },
     {
@@ -473,11 +543,11 @@
      "weekly_stage": {
       "stage": 4,
       "close": 120.04000091552734,
-      "sma40": 146.24331817626953,
+      "sma40": 146.24331855773926,
       "week": "2026-12-25"
      },
-     "price": 116.58000183105469,
-     "price_date": "2026-12-28",
+     "price": 111.04000091552734,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "ORACLE CORP",
       "industry": "Services-Prepackaged Software",
@@ -485,12 +555,12 @@
       "growth_pct": 27.520650321227215,
       "operating_margin_pct": 33.10199465350607,
       "fcf_margin_pct": -55.48401192679416,
-      "fcf_yield_pct": -13.10640100020511,
+      "fcf_yield_pct": -13.760304755083876,
       "nd_ebitda": null,
       "share_change_pct": 5.817932922655711,
-      "market_cap": 365996737008.49915,
-      "raw_market_cap": 365996737008.49915,
-      "raw_fcf_yield_pct": -11.795460351057033,
+      "market_cap": 348604197754.2496,
+      "raw_market_cap": 348604197754.2496,
+      "raw_fcf_yield_pct": -12.383958735469282,
       "basis": "TTM",
       "period_end": "2026-11-30",
       "revenue": 77808000000.0,
@@ -510,6 +580,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 118.1500015258789,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 111.04000091552734,
+      "excess": -0.04110887822811593
      }
     },
     {
@@ -525,11 +602,11 @@
      "weekly_stage": {
       "stage": 1,
       "close": 566.030029296875,
-      "sma40": 550.8842292785645,
+      "sma40": 550.8842323303222,
       "week": "2026-12-25"
      },
-     "price": 566.0499877929688,
-     "price_date": "2026-12-28",
+     "price": 550.8400268554688,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "MARTIN MARIETTA MATERIALS INC",
       "industry": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
@@ -540,9 +617,9 @@
       "fcf_yield_pct": null,
       "nd_ebitda": 6.077144226161955,
       "share_change_pct": 7.781456953642385,
-      "market_cap": 40256617566.10443,
-      "raw_market_cap": 40256617566.10443,
-      "raw_fcf_yield_pct": 2.173555685753239,
+      "market_cap": 39174908187.32025,
+      "raw_market_cap": 39174908187.32025,
+      "raw_fcf_yield_pct": 2.2335725608240518,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 7211000000.0,
@@ -559,6 +636,13 @@
       "flags": [
        "COMMODITY_MIDCYCLE_REQUIRED"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 564.969970703125,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 550.8400268554688,
+      "excess": -0.005941213117087729
      }
     },
     {
@@ -574,15 +658,22 @@
      "weekly_stage": {
       "stage": 3,
       "close": 1344.5400390625,
-      "sma40": 1595.6903411865235,
+      "sma40": 1595.690347290039,
       "week": "2026-12-25"
      },
-     "price": 1381.2950439453125,
-     "price_date": "2026-12-28",
+     "price": 1354.2900390625,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "ASML HOLDING NV",
       "industry": "Special Industry Machinery, NEC",
       "form": "20-F"
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 1389.0999755859375,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 1354.2900390625,
+      "excess": -0.00599047939540287
      }
     },
     {
@@ -601,8 +692,8 @@
       "sma40": 442.4284721374512,
       "week": "2026-12-25"
      },
-     "price": 299.9800109863281,
-     "price_date": "2026-12-28",
+     "price": 286.239990234375,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "APPLIED MATERIALS INC /DE",
       "industry": "Semiconductors & Related Devices",
@@ -610,12 +701,12 @@
       "growth_pct": 21.425549915397625,
       "operating_margin_pct": 32.186610927248445,
       "fcf_margin_pct": 17.9875747546885,
-      "fcf_yield_pct": 2.3195583362757977,
+      "fcf_yield_pct": 2.430901198081024,
       "nd_ebitda": -0.1378452564762395,
       "share_change_pct": -1.1138613861386149,
-      "market_cap": 236122537396.22177,
-      "raw_market_cap": 236122537396.22177,
-      "raw_fcf_yield_pct": 2.624061247318759,
+      "market_cap": 225307388236.2473,
+      "raw_market_cap": 225307388236.2473,
+      "raw_fcf_yield_pct": 2.7500207820540488,
       "basis": "FY",
       "period_end": "2026-10-25",
       "revenue": 34446000000.0,
@@ -632,6 +723,13 @@
       "flags": [
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 299.0,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 286.239990234375,
+      "excess": -0.023606751623814648
      }
     },
     {
@@ -647,11 +745,11 @@
      "weekly_stage": {
       "stage": 4,
       "close": 58.849998474121094,
-      "sma40": 67.70117244720458,
+      "sma40": 67.70117273330689,
       "week": "2026-12-25"
      },
-     "price": 58.119998931884766,
-     "price_date": "2026-12-28",
+     "price": 56.33000183105469,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "SOMNIGROUP INTERNATIONAL INC.",
       "industry": "Household Furniture",
@@ -659,12 +757,12 @@
       "growth_pct": 15.08509389671362,
       "operating_margin_pct": 11.897962826037071,
       "fcf_margin_pct": 8.90721807195125,
-      "fcf_yield_pct": 4.862456178175778,
+      "fcf_yield_pct": 5.016970330118332,
       "nd_ebitda": null,
       "share_change_pct": 3.6235294117647143,
-      "market_cap": 13382125743.786541,
-      "raw_market_cap": 13382125743.786541,
-      "raw_fcf_yield_pct": 5.221143586432175,
+      "market_cap": 12969979034.830215,
+      "raw_market_cap": 12969979034.830215,
+      "raw_fcf_yield_pct": 5.387055739440109,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 7844200000.0,
@@ -683,6 +781,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 58.150001525878906,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 56.33000183105469,
+      "excess": -0.012229493903287536
      }
     },
     {
@@ -701,8 +806,8 @@
       "sma40": 82.16049976348877,
       "week": "2026-12-25"
      },
-     "price": 56.44240188598633,
-     "price_date": "2026-12-28",
+     "price": 51.56999969482422,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "CoreWeave, Inc.",
       "industry": "Services-Prepackaged Software",
@@ -714,8 +819,8 @@
       "nd_ebitda": null,
       "share_change_pct": 12.248995983935739,
       "market_cap": null,
-      "raw_market_cap": 31551302654.266357,
-      "raw_fcf_yield_pct": -64.72315968620927,
+      "raw_market_cap": 28827629829.40674,
+      "raw_fcf_yield_pct": -70.83828993519533,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 9886000000.0,
@@ -737,6 +842,13 @@
        "GROWTH_OUTLIER",
        "DENOMINATOR_UNVERIFIED"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 59.08000183105469,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 51.56999969482422,
+      "excess": -0.10804694111721413
      }
     },
     {
@@ -752,11 +864,11 @@
      "weekly_stage": {
       "stage": 2,
       "close": 286.239990234375,
-      "sma40": 276.8785316467285,
+      "sma40": 276.8785346984863,
       "week": "2026-12-25"
      },
-     "price": 288.3599853515625,
-     "price_date": "2026-12-28",
+     "price": 279.7699890136719,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "Vulcan Materials CO",
       "industry": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
@@ -767,9 +879,9 @@
       "fcf_yield_pct": null,
       "nd_ebitda": 1.9557874032582203,
       "share_change_pct": -2.558314522197136,
-      "market_cap": 37009395647.874756,
-      "raw_market_cap": 37009395647.874756,
-      "raw_fcf_yield_pct": 2.110815338441929,
+      "market_cap": 35906917532.90607,
+      "raw_market_cap": 35906917532.90607,
+      "raw_fcf_yield_pct": 2.1756253493051507,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 8008900000.0,
@@ -786,6 +898,13 @@
       "flags": [
        "COMMODITY_MIDCYCLE_REQUIRED"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 287.05999755859375,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 279.7699890136719,
+      "excess": -0.006326551385409829
      }
     },
     {
@@ -804,8 +923,8 @@
       "sma40": 110.18934326171875,
       "week": "2026-12-25"
      },
-     "price": 107.49500274658203,
-     "price_date": "2026-12-28",
+     "price": 105.94999694824219,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "NEWMONT Corp /DE/",
       "industry": "Gold and Silver Ores",
@@ -816,9 +935,9 @@
       "fcf_yield_pct": null,
       "nd_ebitda": null,
       "share_change_pct": -4.454545454545455,
-      "market_cap": 111708074275.80432,
-      "raw_market_cap": 111708074275.80432,
-      "raw_fcf_yield_pct": 9.018148477904612,
+      "market_cap": 110102514779.38408,
+      "raw_market_cap": 110102514779.38408,
+      "raw_fcf_yield_pct": 9.149654774176225,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 26606000000.0,
@@ -837,6 +956,13 @@
        "BALANCE_DEFAULT",
        "COMMODITY_MIDCYCLE_REQUIRED"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 108.0,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 105.94999694824219,
+      "excess": 8.73565829212497e-05
      }
     },
     {
@@ -852,15 +978,22 @@
      "weekly_stage": {
       "stage": 4,
       "close": 35.70000076293945,
-      "sma40": 39.57652835845947,
+      "sma40": 39.5765287399292,
       "week": "2026-12-25"
      },
-     "price": 35.494998931884766,
-     "price_date": "2026-12-28",
+     "price": 34.880001068115234,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "BARRICK MINING CORP",
       "industry": "Gold and Silver Ores",
       "form": "40-F"
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 35.5099983215332,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 34.880001068115234,
+      "excess": 0.0013274615566679637
      }
     },
     {
@@ -876,15 +1009,22 @@
      "weekly_stage": {
       "stage": 4,
       "close": 171.4499969482422,
-      "sma40": 179.55911560058593,
+      "sma40": 179.55911598205566,
       "week": "2026-12-25"
      },
-     "price": 169.08999633789062,
-     "price_date": "2026-12-28",
+     "price": 165.77999877929688,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "AGNICO EAGLE MINES LTD",
       "industry": "Gold and Silver Ores",
       "form": "40-F"
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 169.72000122070312,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 165.77999877929688,
+      "excess": -0.0041458544720519575
      }
     },
     {
@@ -900,11 +1040,11 @@
      "weekly_stage": {
       "stage": 3,
       "close": 359.7699890136719,
-      "sma40": 428.5780799865723,
+      "sma40": 428.57808151245115,
       "week": "2026-12-25"
      },
-     "price": 356.03009033203125,
-     "price_date": "2026-12-28",
+     "price": 346.04998779296875,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "WESTERN DIGITAL CORP",
       "industry": "Computer Storage Devices",
@@ -912,12 +1052,12 @@
       "growth_pct": 43.017973533478184,
       "operating_margin_pct": 39.40754039497307,
       "fcf_margin_pct": 29.616075127744786,
-      "fcf_yield_pct": 3.0456887694684345,
+      "fcf_yield_pct": 3.1335266174488,
       "nd_ebitda": null,
       "share_change_pct": 2.127659574468077,
-      "market_cap": 133270347275.45123,
-      "raw_market_cap": 133270347275.45123,
-      "raw_fcf_yield_pct": 3.218270296193672,
+      "market_cap": 129534562668.07416,
+      "raw_market_cap": 129534562668.07416,
+      "raw_fcf_yield_pct": 3.3110854058235777,
       "basis": "TTM",
       "period_end": "2026-10-02",
       "revenue": 14482000000.0,
@@ -936,6 +1076,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 356.6099853515625,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 346.04998779296875,
+      "excess": -0.010543309423416192
      }
     },
     {
@@ -954,8 +1101,8 @@
       "sma40": 84.17624950408936,
       "week": "2026-12-25"
      },
-     "price": 93.8499984741211,
-     "price_date": "2026-12-28",
+     "price": 89.0999984741211,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "Champion Homes, Inc.",
       "industry": "Mobile Homes",
@@ -963,12 +1110,12 @@
       "growth_pct": 3.4527587511559155,
       "operating_margin_pct": 8.267842976357176,
       "fcf_margin_pct": 8.466579108840074,
-      "fcf_yield_pct": 4.143094394273191,
+      "fcf_yield_pct": 4.363966433665128,
       "nd_ebitda": -2.523483848799763,
       "share_change_pct": -3.8573520848405707,
-      "market_cap": 5045576569.265488,
-      "raw_market_cap": 5045576569.265488,
-      "raw_fcf_yield_pct": 4.556089811425952,
+      "market_cap": 4790206413.765488,
+      "raw_market_cap": 4790206413.765488,
+      "raw_fcf_yield_pct": 4.798979003063358,
       "basis": "TTM",
       "period_end": "2026-09-26",
       "revenue": 2715158000.0,
@@ -986,6 +1133,13 @@
        "DIVIDENDS_NOT_TAGGED",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 93.66000366210938,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 89.0999984741211,
+      "excess": -0.029617926436341757
      }
     },
     {
@@ -1004,12 +1158,19 @@
       "sma40": 402.16050033569337,
       "week": "2026-12-25"
      },
-     "price": 498.7200012207031,
-     "price_date": "2026-12-28",
+     "price": 493.239990234375,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "AppLovin Corp",
       "industry": "Services-Computer Programming, Data Processing, Etc.",
       "form": "10-K"
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 494.92999267578125,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 493.239990234375,
+      "excess": 0.01565423704775304
      }
     },
     {
@@ -1028,8 +1189,8 @@
       "sma40": 572.5910026550293,
       "week": "2026-12-25"
      },
-     "price": 660.3099975585938,
-     "price_date": "2026-12-28",
+     "price": 630.0999755859375,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "CAVCO INDUSTRIES, INC.",
       "industry": "Mobile Homes",
@@ -1037,12 +1198,12 @@
       "growth_pct": 11.833106164712648,
       "operating_margin_pct": 9.538853235385146,
       "fcf_margin_pct": 9.702901990358122,
-      "fcf_yield_pct": 4.362067332547631,
+      "fcf_yield_pct": 4.571205810675531,
       "nd_ebitda": null,
       "share_change_pct": -3.227526963515037,
-      "market_cap": 5038436668.781067,
-      "raw_market_cap": 5038436668.781067,
-      "raw_fcf_yield_pct": 4.616967827369312,
+      "market_cap": 4807921784.810669,
+      "raw_market_cap": 4807921784.810669,
+      "raw_fcf_yield_pct": 4.838327460627783,
       "basis": "TTM",
       "period_end": "2026-09-26",
       "revenue": 2397458000.0,
@@ -1052,8 +1213,8 @@
       "score": null,
       "coverage": 0.8,
       "bounds": {
-       "lower": 4.6,
-       "upper": 6.6
+       "lower": 4.75,
+       "upper": 6.75
       },
       "financial": false,
       "flags": [
@@ -1062,6 +1223,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 657.8200073242188,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 630.0999755859375,
+      "excess": -0.02307036846871202
      }
     },
     {
@@ -1080,8 +1248,8 @@
       "sma40": 212.37125053405762,
       "week": "2026-12-25"
      },
-     "price": 253.52000427246094,
-     "price_date": "2026-12-28",
+     "price": 253.4199981689453,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "MODEXUS SOLUTIONS, INC.",
       "industry": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
@@ -1089,12 +1257,12 @@
       "growth_pct": 35.0821015005399,
       "operating_margin_pct": 10.082968108272004,
       "fcf_margin_pct": -0.2728851401637311,
-      "fcf_yield_pct": -0.2765732202802199,
+      "fcf_yield_pct": -0.27668236324564033,
       "nd_ebitda": null,
       "share_change_pct": 0.18587360594795044,
-      "market_cap": 13486482878.641754,
-      "raw_market_cap": 13486482878.641754,
-      "raw_fcf_yield_pct": -0.07340683326472325,
+      "market_cap": 13481162862.153534,
+      "raw_market_cap": 13481162862.153534,
+      "raw_fcf_yield_pct": -0.07343580150487504,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 3627900000.0,
@@ -1114,6 +1282,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 253.57000732421875,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 253.4199981689453,
+      "excess": 0.018477277604534548
      }
     },
     {
@@ -1132,8 +1307,8 @@
       "sma40": 123.41925058364868,
       "week": "2026-12-25"
      },
-     "price": 67.91999816894531,
-     "price_date": "2026-12-28",
+     "price": 66.13999938964844,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "TTM TECHNOLOGIES INC",
       "industry": "Printed Circuit Boards",
@@ -1141,12 +1316,12 @@
       "growth_pct": 43.23870498704283,
       "operating_margin_pct": 11.088904591055076,
       "fcf_margin_pct": 0.38629070282286343,
-      "fcf_yield_pct": -0.8248027514654495,
+      "fcf_yield_pct": -0.847000330907807,
       "nd_ebitda": 1.402207651511138,
       "share_change_pct": 1.78335160473293,
-      "market_cap": 7157105125.45166,
-      "raw_market_cap": 7157105125.45166,
-      "raw_fcf_yield_pct": 0.2066198517527962,
+      "market_cap": 6969536828.483887,
+      "raw_market_cap": 6969536828.483887,
+      "raw_fcf_yield_pct": 0.21218052739979418,
       "basis": "TTM",
       "period_end": "2026-09-28",
       "revenue": 3828205000.0,
@@ -1164,6 +1339,13 @@
        "DIVIDENDS_NOT_TAGGED",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 67.62999725341797,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 66.13999938964844,
+      "excess": -0.002962745748389173
      }
     },
     {
@@ -1182,8 +1364,8 @@
       "sma40": 101.02524948120117,
       "week": "2026-12-25"
      },
-     "price": 127.79499816894531,
-     "price_date": "2026-12-28",
+     "price": 128.0,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "RHYTHM PHARMACEUTICALS, INC.",
       "industry": "Pharmaceutical Preparations",
@@ -1191,12 +1373,12 @@
       "growth_pct": 61.03972833755893,
       "operating_margin_pct": -66.69706176735637,
       "fcf_margin_pct": -29.649827068499395,
-      "fcf_yield_pct": -1.9941777451434297,
+      "fcf_yield_pct": -1.990983916321532,
       "nd_ebitda": null,
       "share_change_pct": 4.203064681055868,
-      "market_cap": 8860143005.32132,
-      "raw_market_cap": 8860143005.32132,
-      "raw_fcf_yield_pct": -0.9394995086423124,
+      "market_cap": 8874355968.0,
+      "raw_market_cap": 8874355968.0,
+      "raw_fcf_yield_pct": -0.9379948280208541,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 280747000.0,
@@ -1216,6 +1398,13 @@
        "BALANCE_DEFAULT",
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 127.9000015258789,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 128.0,
+      "excess": 0.019850715210614767
      }
     },
     {
@@ -1234,8 +1423,8 @@
       "sma40": 358.44617500305174,
       "week": "2026-12-25"
      },
-     "price": 438.8800048828125,
-     "price_date": "2026-12-28",
+     "price": 439.6000061035156,
+     "price_date": "2026-12-31",
      "draft": {
       "name": "HUMANA INC",
       "industry": "Hospital & Medical Service Plans",
@@ -1243,12 +1432,12 @@
       "growth_pct": 22.0184865703297,
       "operating_margin_pct": 1.5442487920355417,
       "fcf_margin_pct": 2.035866005123715,
-      "fcf_yield_pct": 5.516883937519871,
+      "fcf_yield_pct": 5.507848079661951,
       "nd_ebitda": -4.166942148760331,
       "share_change_pct": 0.8969315499606667,
-      "market_cap": 52710914946.44165,
-      "raw_market_cap": 52710914946.44165,
-      "raw_fcf_yield_pct": 5.955123342460411,
+      "market_cap": 52797389433.05206,
+      "raw_market_cap": 52797389433.05206,
+      "raw_fcf_yield_pct": 5.945369711849678,
       "basis": "TTM",
       "period_end": "2026-09-30",
       "revenue": 154185000000.0,
@@ -1265,13 +1454,20 @@
       "flags": [
        "REPORTED_FCF_SCENARIO"
       ]
+     },
+     "entry_date": "2026-12-29",
+     "entry_open": 442.45001220703125,
+     "latest": {
+      "date": "2026-12-31",
+      "close": 439.6000061035156,
+      "excess": 0.012627446895755456
      }
     }
    ]
   }
  ],
  "dataset": "https://www.sec.gov/files/datastandardsinnovation/data/form-13f-data-sets/01sep2026-30nov2026_form13f.zip",
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "verdict": {
   "matured": 0,
   "needed": 8
