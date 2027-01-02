@@ -28,7 +28,8 @@ review; v18 keeps its structure and changes the weights below.
   days old, then Alpaca under the same owner decision; never TradingView. It is display only, shows losing signals too,
   and keeps the comparison with random entries beside them. Its forecast (2 Jan 2027) shows measured shares and ranges of
   all stocks beside the rate without indicators, never a single target. Premarket and after-hours prices
-  (`extended_hours.py`, branch `live-prices`, written only by extended-hours.yml) are display only as well.
+  (`extended_hours.py`, branch `live-prices`, written only by extended-hours.yml; Yahoo, then Alpaca)
+  are display only as well.
 - Missing inputs remain unknown. A robust label can span a bounded partial
   score, but no midpoint score or neutral input is fabricated. Stale quotes
   withdraw price-dependent labels, including in an already-open browser.

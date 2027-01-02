@@ -27,7 +27,9 @@ YEARS, SHOWN, MIN_BARS, COST, STALE_DAYS, BATCH, EVENT_DAYS = 10, 504, 2, .001, 
 CONDITIONS = ('RSI <= 30', 'RSI >= 70', 'stochastic <= 20', 'stochastic >= 80', 'CCI <= -100', 'CCI >= 100', 'MFI <= 20', 'MFI >= 80',
               '2 sd under the 20-day mean', '2 sd over the 20-day mean', 'MACD histogram above 0', 'MACD histogram below 0', 'stage 1', 'stage 2',
               'stage 3', 'stage 4', 'within 5% of 52-week high', '40%+ under 52-week high', 'fall of 3 sigma', 'rise of 3 sigma',
-              'volume 2x, up day', 'volume 2x, down day', 'hammer with 2x volume')      # order of COND in chart-scan.js
+              'volume 2x, up day', 'volume 2x, down day', 'hammer with 2x volume', 'over the Ichimoku cloud',
+              'inside the cloud', 'under the cloud', 'Tenkan crosses up', 'Tenkan crosses down', 'breaks over the cloud', 'breaks under the cloud',
+              'ADX >= 25, up', 'ADX >= 25, down', 'ADX < 20, no trend')      # order of COND in chart-scan.js
 COLUMNS = (('Open', 'o'), ('High', 'h'), ('Low', 'l'), ('Close', 'c'))
 
 

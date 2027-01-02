@@ -109,16 +109,23 @@ function extras(d,I){if(I.x)return I.x;const{o,h,l,c,v}=d,n=c.length,X={};const 
  X.stage=c.map((x,i)=>i<219?null:x>X.m200[i]?(X.m200[i]>X.m200[i-20]?2:1):X.m200[i]>X.m200[i-20]?3:4);
  X.top=c.map((x,i)=>i<251?null:x/Math.max(...h.slice(i-251,i+1))-1);const r=c.map((x,i)=>i?Math.log(x/c[i-1]):0);
  X.sig=c.map((_,i)=>{if(i<61)return null;const w=sd(r.slice(i-60,i));return w?r[i]/w:0});X.vr=c.map((_,i)=>I.va[i]?v[i]/I.va[i]:null);
- X.ham=c.map((x,i)=>{const b=Math.abs(x-o[i]),w=Math.min(x,o[i])-l[i],u=h[i]-Math.max(x,o[i]);return h[i]>l[i]&&w>=2*b&&u<=.25*(h[i]-l[i])&&i>=10&&x<c[i-10]});return I.x=X}
-const COND=['rsi-','rsi+','sto-','sto+','cci-','cci+','mfi-','mfi+','bb-','bb+','macd+','macd-','st1','st2','st3','st4','top','far','fall3','rise3','vol+','vol-','ham'];
-function conds(d,I,i){const X=extras(d,I),u=(x,f)=>x==null?null:f(x),R=I.rsi[i],K=I.k[i],C=X.cci[i],M=X.mfi[i],B=X.bb[i],H=i<35?null:I.hist[i],S=X.stage[i],T=X.top[i],Z=X.sig[i],V=X.vr[i],up=d.c[i]>d.c[i-1];
+ X.ham=c.map((x,i)=>{const b=Math.abs(x-o[i]),w=Math.min(x,o[i])-l[i],u=h[i]-Math.max(x,o[i]);return h[i]>l[i]&&w>=2*b&&u<=.25*(h[i]-l[i])&&i>=10&&x<c[i-10]});
+ // Ichimoku 9/26/52 with the cloud drawn 26 candles ahead; ADX = the smoothed distance of the two DMI lines
+ const mid=k=>c.map((_,i)=>{if(i<k-1)return null;let a=-1/0,b=1/0;for(let j=i-k+1;j<=i;j++){a=Math.max(a,h[j]);b=Math.min(b,l[j])}return(a+b)/2});X.tk=mid(9);X.kj=mid(26);const sb=mid(52),J=i=>i>=77;
+ X.ct=c.map((_,i)=>J(i)?Math.max((X.tk[i-26]+X.kj[i-26])/2,sb[i-26]):null);X.cb=c.map((_,i)=>J(i)?Math.min((X.tk[i-26]+X.kj[i-26])/2,sb[i-26]):null);
+ let ad=null;X.adx=c.map((_,i)=>{const p=I.dip[i],m=I.dim[i];if(p==null)return null;const q=100*Math.abs(p-m)/((p+m)||1);ad=ad==null?q:(ad*13+q)/14;return i<27?null:ad});return I.x=X}
+const COND=['rsi-','rsi+','sto-','sto+','cci-','cci+','mfi-','mfi+','bb-','bb+','macd+','macd-','st1','st2','st3','st4','top','far','fall3','rise3','vol+','vol-','ham','ic+','ic0','ic-','tk+','tk-','icb+','icb-','adx+','adx-','adx0'];
+function conds(d,I,i){const X=extras(d,I),u=(x,f)=>x==null?null:f(x),R=I.rsi[i],K=I.k[i],C=X.cci[i],M=X.mfi[i],B=X.bb[i],H=i<35?null:I.hist[i],S=X.stage[i],T=X.top[i],Z=X.sig[i],V=X.vr[i],up=d.c[i]>d.c[i-1],c=d.c[i],W=X.ct[i],w=X.cb[i],q=i>=78,A=X.adx[i],dm=I.dip[i]>I.dim[i];
  return[u(R,x=>x<=30),u(R,x=>x>=70),u(K,x=>x<=20),u(K,x=>x>=80),u(C,x=>x<=-100),u(C,x=>x>=100),u(M,x=>x<=20),u(M,x=>x>=80),u(B,x=>x<=-2),u(B,x=>x>=2),u(H,x=>x>0),u(H,x=>x<0),
-  u(S,x=>x==1),u(S,x=>x==2),u(S,x=>x==3),u(S,x=>x==4),u(T,x=>x>=-.05),u(T,x=>x<=-.4),u(Z,x=>x<=-3),u(Z,x=>x>=3),u(V,x=>x>=2&&up),u(V,x=>x>=2&&!up),X.ham[i]&&u(V,x=>x>=2)]}
-const NF=37,FULL=252,MH=[1,5,10];
+  u(S,x=>x==1),u(S,x=>x==2),u(S,x=>x==3),u(S,x=>x==4),u(T,x=>x>=-.05),u(T,x=>x<=-.4),u(Z,x=>x<=-3),u(Z,x=>x>=3),u(V,x=>x>=2&&up),u(V,x=>x>=2&&!up),X.ham[i]&&u(V,x=>x>=2),
+  u(W,x=>c>x),u(W,x=>c<=x&&c>=w),u(w,x=>c<x),q?X.tk[i]>X.kj[i]&&X.tk[i-1]<=X.kj[i-1]:null,q?X.tk[i]<X.kj[i]&&X.tk[i-1]>=X.kj[i-1]:null,
+  q?c>W&&d.c[i-1]<=X.ct[i-1]:null,q?c<w&&d.c[i-1]>=X.cb[i-1]:null,u(A,x=>x>=25&&dm),u(A,x=>x>=25&&!dm),u(A,x=>x<20)]}
+const NF=48,FULL=252,MH=[1,5,10];
 function feat(d,I,i){const X=extras(d,I),c=d.c,at=I.atr[i],ap=at/c[i],cl=(x,m=3)=>x==null||!Number.isFinite(x)?0:Math.max(-m,Math.min(m,x)),B=x=>x?1:0,C=conds(d,I,i),z=k=>B(C[COND.indexOf(k)]),ret=k=>i<k?null:Math.log(c[i]/c[i-k])/(ap*Math.sqrt(k));
  return[1,cl((I.rsi[i]-50)/20),z('rsi-'),z('rsi+'),cl(i<19?null:(I.rsi[i]-I.rsi[i-5])/10),cl((I.k[i]-50)/30),z('sto-'),z('sto+'),cl((I.k[i]-I.d[i])/10),cl(i<35?null:5*I.hist[i]/at),cl((I.dip[i]-I.dim[i])/20),cl(4*I.cmf[i]),
   cl((c[i]-I.e20[i])/at/2),cl((c[i]-I.e50[i])/at/4),cl(X.cci[i]/100),cl((X.mfi[i]-50)/20),z('mfi-'),z('mfi+'),cl(X.bb[i]),z('bb-'),z('bb+'),cl(ret(1)),cl(ret(5)),cl(ret(20)),cl(i<251?null:Math.log(c[i-21]/c[i-251])/.3),
-  z('st1'),z('st2'),z('st4'),cl(X.top[i]==null?null:X.top[i]/.25),z('fall3'),z('rise3'),B(z('rise3')&&z('rsi+')&&z('vol+')),B(z('fall3')&&z('rsi-')),z('vol+'),z('vol-'),cl(ap/.03),z('ham')]}
+  z('st1'),z('st2'),z('st4'),cl(X.top[i]==null?null:X.top[i]/.25),z('fall3'),z('rise3'),B(z('rise3')&&z('rsi+')&&z('vol+')),B(z('fall3')&&z('rsi-')),z('vol+'),z('vol-'),cl(ap/.03),z('ham'),
+  cl(X.ct[i]==null?null:(c[i]-(X.ct[i]+X.cb[i])/2)/at/4),z('ic+'),z('ic-'),cl((X.tk[i]-X.kj[i])/at/2),z('tk+'),z('tk-'),z('icb+'),z('icb-'),cl(X.adx[i]/25),z('adx+'),z('adx-')]}
 // Sums for a least-squares model of "higher after 1, 5, 10 candles", for three periods (before 2025, 2025, later): they add up over stocks,
 // so a stock that is already online needs no second reading. Only candles with a full year behind them count: otherwise "no 200-day
 // average yet" would only tell the model which year it is. xx = upper triangle of X'X, xy = X'y per horizon.

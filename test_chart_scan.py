@@ -81,7 +81,7 @@ class ChartScanDataTest(unittest.TestCase):
         self.assertLess(abs(f['check']['c80'] - .8), .1)
         self.assertTrue(.3 < f['g'][3][1] < .7)                                        # the test series has no gaps
         m = f['model']
-        self.assertEqual((len(m['cn']), [len(b) for b in m['b']]), (len(c.CONDITIONS) + 1, [37] * 3))
+        self.assertEqual((len(m['cn']), [len(b) for b in m['b']]), (len(c.CONDITIONS) + 1, [48] * 3))
         self.assertEqual(m['ok'], [all(x is not None and x > 0 for x in s) for s in m['skill']])
         self.assertIn('Brier', c.table({'stocks': [], 'date': '', 'years': 5, 'cost': .001, 'pool': pooled, 'missing': []}))
         code = ("const S=require('./chart-scan.js'),{d,P}=JSON.parse(require('fs').readFileSync(0));d.day=d.t;const e={};for(const k in d)e[k]=d[k].slice(0,500);"

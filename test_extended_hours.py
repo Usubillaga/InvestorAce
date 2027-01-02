@@ -49,6 +49,32 @@ class ExtendedHoursTest(unittest.TestCase):
         got = x.collect({'A': 'AAA', 'B': 'BBB'}, lambda *a, **k: frame)
         self.assertEqual((list(got), got['A']['c'], got['A']['phase']), (['A'], 104, 'post'))
 
+    def test_alpaca_fills_only_what_yahoo_left_out(self):
+        bars = [dict(t='2027-01-04T20:55:00Z', o=100, h=101, l=99, c=100), dict(t='2027-01-04T22:00:00Z', o=101, h=102, l=101, c=102)]
+        asked = []
+
+        def get(params):
+            asked.append(params)
+            return {'bars': {'BRK.B': bars}}
+        got = x.alpaca(['BRK-B'], datetime(2027, 1, 5, tzinfo=NY), get)
+        self.assertEqual((asked[0]['symbols'], asked[0]['timeframe'], asked[0]['feed']), ('BRK.B', '5Min', 'sip'))
+        self.assertEqual((got['BRK-B']['phase'], got['BRK-B']['c'], got['BRK-B']['ref']['c'], got['BRK-B']['src']), ('post', 102, 100, 'Alpaca'))
+        wanted = []
+
+        def backup(symbols):
+            wanted.extend(symbols)
+            return got
+
+        def broken(symbols):
+            raise OSError
+        yahoo = {'A': {'phase': 'post', 'day': '2027-01-04', 'c': 5}}
+        both = {'A': 'AAA', 'BRK-B': 'BRK-B'}
+        self.assertEqual(x.with_backup(both, lambda s: dict(yahoo), backup), {**yahoo, **got})
+        self.assertEqual(wanted, ['BRK-B'])
+        self.assertEqual(x.with_backup(both, broken, backup), got)
+        self.assertEqual(x.with_backup(both, lambda s: dict(yahoo), broken), yahoo)
+        self.assertNotIn('102', x.compare(both, yahoo, got))
+
     def test_only_the_scheduled_workflow_replaces_the_price_branch(self):
         root = Path(x.__file__).parent
         text = (root / '.github/workflows/extended-hours.yml').read_text(encoding='utf-8')
