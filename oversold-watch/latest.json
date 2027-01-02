@@ -1,21 +1,8 @@
 {
  "schema": "oversold-watch-v1",
- "as_of": "2027-01-01T08:31+00:00",
+ "as_of": "2027-01-02T02:57+00:00",
  "level": 30.0,
- "new": [
-  {
-   "symbol": "BIDU",
-   "kind": "weekly",
-   "date": "2027-01-01",
-   "rsi": 29.3
-  },
-  {
-   "symbol": "HIMS",
-   "kind": "weekly",
-   "date": "2027-01-01",
-   "rsi": 29.0
-  }
- ],
+ "new": [],
  "weekly_below": [
   "3750.HK",
   "BIDU",
@@ -100,6 +87,12 @@
   "AG": {
    "weekly_rsi": 34.2,
    "daily_rsi": 38.3,
+   "weekly": null,
+   "daily": null
+  },
+  "ALAB": {
+   "weekly_rsi": 42.3,
+   "daily_rsi": 43.8,
    "weekly": null,
    "daily": null
   },
@@ -230,8 +223,8 @@
    "daily": null
   },
   "ASML.AS": {
-   "weekly_rsi": 46.4,
-   "daily_rsi": 53.8,
+   "weekly_rsi": 46.1,
+   "daily_rsi": 53.1,
    "weekly": null,
    "daily": null
   },
@@ -616,6 +609,12 @@
    "weekly": null,
    "daily": null
   },
+  "DR0.DE": {
+   "weekly_rsi": 39.5,
+   "daily_rsi": 46.5,
+   "weekly": null,
+   "daily": null
+  },
   "DT": {
    "weekly_rsi": 56.0,
    "daily_rsi": 66.1,
@@ -647,8 +646,8 @@
    "daily": null
   },
   "ELE.MC": {
-   "weekly_rsi": 61.3,
-   "daily_rsi": 54.9,
+   "weekly_rsi": 59.5,
+   "daily_rsi": 51.2,
    "weekly": null,
    "daily": null
   },
@@ -671,8 +670,8 @@
    "daily": null
   },
   "ENG.MC": {
-   "weekly_rsi": 56.3,
-   "daily_rsi": 43.1,
+   "weekly_rsi": 55.1,
+   "daily_rsi": 41.1,
    "weekly": null,
    "daily": null
   },
@@ -724,6 +723,12 @@
    "weekly": null,
    "daily": null
   },
+  "FCX": {
+   "weekly_rsi": 45.8,
+   "daily_rsi": 60.0,
+   "weekly": null,
+   "daily": null
+  },
   "FICO": {
    "weekly_rsi": 32.5,
    "daily_rsi": 35.8,
@@ -767,8 +772,8 @@
    "daily": null
   },
   "GAW.L": {
-   "weekly_rsi": 34.7,
-   "daily_rsi": 38.6,
+   "weekly_rsi": 35.6,
+   "daily_rsi": 41.7,
    "weekly": null,
    "daily": null
   },
@@ -844,6 +849,12 @@
    "weekly": null,
    "daily": null
   },
+  "HAG.DE": {
+   "weekly_rsi": 60.9,
+   "daily_rsi": 70.2,
+   "weekly": null,
+   "daily": null
+  },
   "HCA": {
    "weekly_rsi": 62.1,
    "daily_rsi": 61.0,
@@ -890,8 +901,8 @@
    "daily": null
   },
   "IBST.L": {
-   "weekly_rsi": 36.6,
-   "daily_rsi": 50.2,
+   "weekly_rsi": 35.8,
+   "daily_rsi": 48.3,
    "weekly": null,
    "daily": null
   },
@@ -928,6 +939,12 @@
   "INTU": {
    "weekly_rsi": 38.8,
    "daily_rsi": 41.2,
+   "weekly": null,
+   "daily": null
+  },
+  "IONQ": {
+   "weekly_rsi": 47.0,
+   "daily_rsi": 53.0,
    "weekly": null,
    "daily": null
   },
@@ -1046,8 +1063,8 @@
    "daily": null
   },
   "MC.PA": {
-   "weekly_rsi": 37.1,
-   "daily_rsi": 42.0,
+   "weekly_rsi": 36.3,
+   "daily_rsi": 39.6,
    "weekly": null,
    "daily": null
   },
@@ -1168,6 +1185,12 @@
   "MU": {
    "weekly_rsi": 43.6,
    "daily_rsi": 41.5,
+   "weekly": null,
+   "daily": null
+  },
+  "MXL": {
+   "weekly_rsi": 41.9,
+   "daily_rsi": 41.2,
    "weekly": null,
    "daily": null
   },
@@ -1436,8 +1459,8 @@
    "daily": null
   },
   "REP.MC": {
-   "weekly_rsi": 56.4,
-   "daily_rsi": 58.6,
+   "weekly_rsi": 57.9,
+   "daily_rsi": 62.4,
    "weekly": null,
    "daily": null
   },
@@ -1502,8 +1525,8 @@
    "daily": null
   },
   "SAN.PA": {
-   "weekly_rsi": 73.5,
-   "daily_rsi": 68.2,
+   "weekly_rsi": 73.9,
+   "daily_rsi": 68.8,
    "weekly": null,
    "daily": null
   },
@@ -1642,6 +1665,12 @@
   "SWK": {
    "weekly_rsi": 50.1,
    "daily_rsi": 37.1,
+   "weekly": null,
+   "daily": null
+  },
+  "SYM": {
+   "weekly_rsi": 37.7,
+   "daily_rsi": 36.1,
    "weekly": null,
    "daily": null
   },
@@ -1862,8 +1891,8 @@
    "daily": null
   },
   "WKL.AS": {
-   "weekly_rsi": 74.4,
-   "daily_rsi": 69.0,
+   "weekly_rsi": 74.5,
+   "daily_rsi": 69.1,
    "weekly": null,
    "daily": null
   },
